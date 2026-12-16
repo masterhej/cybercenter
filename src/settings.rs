@@ -87,6 +87,10 @@ struct Row {
     field: Field,
     label: String,
     value: String,
+    /// Shown instead of `value` while not editing, when the editable
+    /// text would clip silently (the Weather cities list). Editing still
+    /// starts from the full `value`.
+    preview: Option<String>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -612,6 +616,7 @@ impl Settings {
                 field,
                 label: label.into(),
                 value,
+                preview: None,
             })
         };
         match self.section() {
@@ -697,6 +702,17 @@ impl Settings {
                 add(Field::UseOpenSkyEnv, "Use environment", String::new());
             }
             Section::Widget(_) => self.widget_rows(&mut add),
+        }
+        // The full cities text clips mid-name at narrow widths, so two
+        // different lists can look identical. Lead the preview with the
+        // count, so adding a city is visible without reopening the editor.
+        if matches!(self.section(), Section::Widget(_)) && self.widget().kind == Kind::Weather {
+            let preview = preview_cities(&self.widget().cities);
+            for row in &mut rows {
+                if row.field == Field::Cities {
+                    row.preview = Some(preview.clone());
+                }
+            }
         }
         rows
     }
@@ -1033,10 +1049,10 @@ impl Settings {
             style,
         );
         let Some((key, input)) = edit else {
-            write(
+            theme::ellipsize(
                 frame.buffer_mut(),
                 value,
-                &field.value,
+                field.preview.as_deref().unwrap_or(&field.value),
                 if active { style } else { fg(TEAL) },
             );
             return;
@@ -1146,6 +1162,18 @@ fn parse_number(text: &str, min: u64, max: u64, label: &str) -> Result<u64, Stri
         return Err(format!("{label} must be {min}–{max}"));
     }
     Ok(value)
+}
+/// The collapsed Weather cities preview: the count first, then the names,
+/// so lists that share a prefix still differ at a glance. The coordinates
+/// stay in the editable value only.
+fn preview_cities(cities: &[City]) -> String {
+    let names: Vec<&str> = cities.iter().map(|c| c.name.as_str()).collect();
+    let noun = if cities.len() == 1 { "city" } else { "cities" };
+    if names.is_empty() {
+        format!("0 {noun}")
+    } else {
+        format!("{} {noun} · {}", cities.len(), names.join(", "))
+    }
 }
 fn format_cities(cities: &[City]) -> String {
     cities
@@ -1409,6 +1437,43 @@ mod tests {
         assert_eq!(probe.url, "https://example.com/health");
         assert_eq!(probe.warn_above, Some(150.0));
         assert!(s.set_text(Field::ProbeUrl, "ftp://bad.example").is_err());
+    }
+    #[test]
+    fn weather_cities_preview_leads_with_the_count() {
+        // Widget 1 is Weather, seeded with three cities.
+        let mut s = settings(Some(1));
+        let row = s
+            .rows()
+            .into_iter()
+            .find(|row| row.field == Field::Cities)
+            .unwrap();
+        assert_eq!(
+            row.preview.as_deref(),
+            Some("3 cities · San Francisco, London, Tokyo")
+        );
+        // The editable value keeps the full coordinates.
+        assert!(row.value.contains("Tokyo:35.68:139.69"), "{}", row.value);
+
+        // Appending a fourth city changes the collapsed preview even
+        // though the first three names are unchanged, and at 80 columns
+        // the clipped preview is marked with an ellipsis.
+        s.widget_mut().cities.push(City {
+            name: "Arkhangelsk".into(),
+            lat: 64.54,
+            lon: 40.54,
+        });
+        let mut terminal =
+            ratatui::Terminal::new(ratatui::backend::TestBackend::new(80, 24)).unwrap();
+        terminal.draw(|frame| s.draw(frame)).unwrap();
+        let text: String = terminal
+            .backend()
+            .buffer()
+            .content()
+            .iter()
+            .map(|cell| cell.symbol())
+            .collect();
+        assert!(text.contains("4 cities · San Francisco"), "{text}");
+        assert!(text.contains('…'), "{text}");
     }
     #[test]
     fn opensky_half_credentials_rejected_and_errors_are_provider_specific() {
