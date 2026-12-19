@@ -1,6 +1,7 @@
 use crate::{
     keymap::WidgetOp,
     model::{ExtPayload, Snapshot, SnapshotLookup},
+    ocean_cargo_lanes::{Cell, YEARS, archive_focus},
     providers::ocean_ais::{self, Class, Fix, OceanSnapshot, Vessel},
 };
 
@@ -59,6 +60,7 @@ pub(crate) const SECTORS: [Sector; 5] = [
 pub(crate) enum Pick {
     Ship(u32),
     Minute(usize),
+    Lane(Cell),
 }
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct CargoCtrl {
@@ -66,6 +68,9 @@ pub(crate) struct CargoCtrl {
     pub filter: usize,
     pub selected: Option<u32>,
     minute: usize,
+    pub lanes: bool,
+    pub lane_year: usize,
+    pub lane_cell: Cell,
     since: Option<u64>,
 }
 impl Default for CargoCtrl {
@@ -75,6 +80,9 @@ impl Default for CargoCtrl {
             filter: 0,
             selected: None,
             minute: 20,
+            lanes: false,
+            lane_year: 1,
+            lane_cell: Cell(0, 0),
             since: None,
         }
     }
@@ -153,9 +161,15 @@ impl CargoCtrl {
         match p {
             Pick::Ship(id) => self.selected = Some(id),
             Pick::Minute(m) => self.minute = m.min(20),
+            Pick::Lane(cell) if self.lanes => self.lane_cell = cell,
+            Pick::Lane(_) => {}
         }
     }
     pub fn action(&mut self, op: WidgetOp, tick: u64, rows: &[&Vessel]) {
+        if self.lanes {
+            self.lane_action(op);
+            return;
+        }
         match op {
             WidgetOp::Tab(d) => {
                 self.zone = (self.zone as isize + isize::from(d)).rem_euclid(SECTORS.len() as isize)
@@ -168,16 +182,43 @@ impl CargoCtrl {
                 self.filter = (self.filter + 1) % 3;
                 self.selected = None;
             }
-            WidgetOp::Zoom(d) if self.archive() => self.pick(
+            WidgetOp::Verb => self.verb(tick),
+            _ if self.archive() => self.replay_action(op, tick),
+            _ => {}
+        }
+    }
+    fn verb(&mut self, tick: u64) {
+        if self.archive() && self.selected.is_none() {
+            self.minute = self.minute(tick);
+            self.since = None;
+            self.lanes = true;
+            self.lane_cell = archive_focus(self.zone);
+        } else {
+            self.selected = None;
+        }
+    }
+    fn replay_action(&mut self, op: WidgetOp, tick: u64) {
+        match op {
+            WidgetOp::Zoom(d) => self.pick(
                 Pick::Minute(self.minute(tick).saturating_add_signed(isize::from(d))),
                 tick,
             ),
-            WidgetOp::Tour if self.archive() => {
+            WidgetOp::Tour => {
                 self.minute = self.minute(tick);
                 self.since = if self.touring() { None } else { Some(tick) };
             }
-            WidgetOp::Verb => {
-                self.selected = None;
+            _ => {}
+        }
+    }
+    fn lane_action(&mut self, op: WidgetOp) {
+        match op {
+            WidgetOp::Verb => self.lanes = false,
+            WidgetOp::View => self.lane_year = (self.lane_year + 1) % YEARS.len(),
+            WidgetOp::Item(d) => self.lane_cell.jog(0, d),
+            WidgetOp::Zoom(d) => self.lane_cell.jog(d, 0),
+            WidgetOp::Tab(_) => {
+                self.zone = if self.zone == 3 { 4 } else { 3 };
+                self.lane_cell = archive_focus(self.zone);
             }
             _ => {}
         }
@@ -197,5 +238,36 @@ impl CargoCtrl {
             ),
             tick,
         );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn lanes_keep_replay_at_the_same_minute_and_use_a_linked_cursor() {
+        let mut c = CargoCtrl {
+            zone: 3,
+            minute: 3,
+            ..CargoCtrl::default()
+        };
+        c.action(WidgetOp::Tour, 100, &[]);
+        c.action(WidgetOp::Verb, 196, &[]);
+        assert!(c.lanes);
+        assert!(!c.touring());
+        assert_eq!(c.minute(196), 5);
+        c.pick(Pick::Lane(Cell(50, 30)), 200);
+        c.action(WidgetOp::View, 200, &[]);
+        assert_eq!(c.lane_year, 0);
+        assert_eq!(c.lane_cell, Cell(50, 30));
+        c.action(WidgetOp::Zoom(-1), 200, &[]);
+        c.action(WidgetOp::Item(1), 200, &[]);
+        assert_eq!(c.lane_cell, Cell(49, 31));
+        c.action(WidgetOp::Tab(1), 200, &[]);
+        assert_eq!(c.lane_cell, archive_focus(4));
+        c.action(WidgetOp::Verb, 200, &[]);
+        assert!(!c.lanes);
+        assert_eq!(c.minute(200), 5);
     }
 }

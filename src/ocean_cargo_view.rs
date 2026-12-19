@@ -2,6 +2,7 @@ use crate::{
     holo::{self, kitty},
     ocean_cargo_ctrl::{self as ctrl, CargoCtrl, Pick, SECTORS},
     ocean_cargo_gpu::{self as gpu, MAP, RULER},
+    ocean_cargo_lanes as lanes,
     providers::ocean_ais::{Class, OceanSnapshot, Vessel},
     scenes::SceneState,
     theme::{self, AMBER, BAR, MINT, MUTED, TEAL, bold, fg, row, write},
@@ -186,7 +187,11 @@ fn compact(
     write(
         buf,
         row(r, 6),
-        " A/D Sector  W/S Ship  V Class  +/- Replay Minute",
+        if c.archive() && c.selected.is_none() {
+            " A/D Sector  W/S Ship  F Annual Lanes  +/- Minute"
+        } else {
+            " A/D Sector  W/S Ship  V Class  +/- Replay Minute"
+        },
         fg(MUTED),
     );
 }
@@ -253,8 +258,121 @@ fn canvas_text(
     }
 }
 
+const LANES_HELP: &str = " A/D Coast  V Year  W/S +/- Move cursor  Click inspect  F Exit";
+
+fn lane_readout(c: CargoCtrl) -> [String; 2] {
+    std::array::from_fn(|year| {
+        let value = lanes::count(c.zone, year, c.lane_cell)
+            .map_or("NO VALID CELL".into(), |n| n.to_string());
+        format!(
+            "{} {}  {value}",
+            if year == c.lane_year { ">" } else { " " },
+            lanes::YEARS[year]
+        )
+    })
+}
+
+fn render_lanes(buf: &mut Buffer, r: Rect, st: &SceneState, c: CargoCtrl) {
+    let head = row(r, 0);
+    theme::fill(buf, head, BAR);
+    write(
+        buf,
+        head,
+        " OCEAN CARGO RADAR / HISTORICAL LANES",
+        bold(TEAL),
+    );
+    write(
+        buf,
+        row(r, 1),
+        &format!(" {} | NOAA AIS ANNUAL / ALL CLASSES", SECTORS[c.zone].name),
+        fg(MUTED),
+    );
+    let readings = lane_readout(c);
+    if let Some(a) = area(r).filter(|_| !st.ascii && !st.reduced_color) {
+        let p = theme::pal();
+        let sig = holo::sig_hash(&[
+            9961,
+            c.zone as u64,
+            c.lane_year as u64,
+            c.lane_cell.0 as u64,
+            c.lane_cell.1 as u64,
+            u64::from(holo::palette_hash(p)),
+        ]);
+        if kitty::render_panel_raw(a, sig, |f| lanes::draw(f, &p, c)) {
+            holo::register_rect(a);
+            lane_labels(buf, a, c, &readings);
+            write(buf, row(r, r.height - 1), LANES_HELP, fg(MUTED));
+            return;
+        }
+    }
+    write(buf, row(r, 3), " PEAK TRANSITS / SOURCE CELL", bold(TEAL));
+    write(buf, row(r, 4), &readings[0], bold(MINT));
+    write(buf, row(r, 5), &readings[1], bold(MINT));
+    write(
+        buf,
+        row(r, 7),
+        " No valid cell does not mean zero traffic.",
+        fg(MUTED),
+    );
+    write(
+        buf,
+        row(r, 8),
+        " A/D Coast  V Year  W/S +/- Move cursor  F Exit",
+        fg(MUTED),
+    );
+}
+
+fn lane_labels(buf: &mut Buffer, a: Rect, c: CargoCtrl, lines: &[String; 2]) {
+    txt(buf, a, 0.036, 0.042, "ANNUAL TRANSIT INTENSITY", bold(TEAL));
+    let (lat, lon) = lanes::coordinates(c.zone, c.lane_cell);
+    let p = theme::pal();
+    txt(buf, a, 0.733, 0.108, "ANNUAL READOUT", bold(TEAL));
+    txt(
+        buf,
+        a,
+        0.733,
+        0.153,
+        &format!("{lat:.2} N / {:.2} W", -lon),
+        fg(MUTED),
+    );
+    txt(buf, a, 0.733, 0.245, &lines[0], bold(MINT));
+    txt(buf, a, 0.733, 0.316, &lines[1], bold(MINT));
+    txt(buf, a, 0.733, 0.433, "PEAK / SOURCE CELL", bold(TEAL));
+    txt(buf, a, 0.733, 0.545, "EAST-WEST PROFILE", bold(TEAL));
+    txt(
+        buf,
+        a,
+        0.733,
+        0.824,
+        "2023",
+        Style::default().fg(p.secondary),
+    );
+    txt(buf, a, 0.803, 0.824, "2024", Style::default().fg(p.warn));
+    txt(buf, a, 0.733, 0.913, "NOAA / BOEM / USCG", fg(MUTED));
+    txt(
+        buf,
+        a,
+        0.073,
+        0.827,
+        "NO VALID CELL DOES NOT MEAN ZERO TRAFFIC",
+        fg(MUTED),
+    );
+    txt(
+        buf,
+        a,
+        0.073,
+        0.914,
+        "1        LOG SCALE        100,000+",
+        fg(MUTED),
+    );
+}
+
 pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let c = state(st);
+    if c.lanes {
+        render_lanes(buf, r, st, c);
+        return;
+    }
     let s = ctrl::source(st.snapshots, st.demo, c, st.tick);
     let rows = ctrl::visible(s, c, st.clock);
     let head = row(r, 0);
@@ -296,7 +414,12 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     } else {
         compact(buf, r, c, &rows, s, st.clock);
     }
-    write(buf, row(r, r.height - 1), HELP, fg(MUTED));
+    let help = if c.archive() && c.selected.is_none() {
+        " A/D Sector  W/S Ship  V Class  F Annual Lanes  +/- Minute  T Play/Pause"
+    } else {
+        HELP
+    };
+    write(buf, row(r, r.height - 1), help, fg(MUTED));
 }
 
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
@@ -309,10 +432,13 @@ pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
         return None;
     }
     let c = state(st);
-    let s = ctrl::source(st.snapshots, st.demo, c, st.tick);
-    let rows = ctrl::visible(s, c, st.clock);
     let norm = (f32::from(x - a.x) + 0.5) / f32::from(a.width);
     let band = (f32::from(y - a.y) + 0.5) / f32::from(a.height);
+    if c.lanes {
+        return lanes::at(norm, band).map(Pick::Lane);
+    }
+    let s = ctrl::source(st.snapshots, st.demo, c, st.tick);
+    let rows = ctrl::visible(s, c, st.clock);
     pick_canvas(a, c, &rows, norm, band)
 }
 fn pick_canvas(a: Rect, c: CargoCtrl, rows: &[&Vessel], x: f32, y: f32) -> Option<Pick> {

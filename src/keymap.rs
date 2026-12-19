@@ -925,9 +925,44 @@ fn resolve_widget_dir(dir: Dir, spec: WidgetKeys) -> DeskIntent {
     }
 }
 
+pub(crate) fn active_widget_keys(state: &crate::ui::ViewState) -> WidgetKeys {
+    let kind = state.widget().kind;
+    let mut spec = widget_keys(kind);
+    let Some(c) = state
+        .tracking
+        .get(&state.widget().id)
+        .map(|t| t.ocean_cargo)
+    else {
+        return spec;
+    };
+    if kind == Kind::OceanCargo && c.archive() {
+        spec.verb = Some(if c.lanes {
+            "Replay"
+        } else if c.selected.is_none() {
+            "Annual Lanes"
+        } else {
+            "Clear Lock"
+        });
+        if c.lanes {
+            spec.tab = Some("Coast");
+            spec.item = Some("Cursor North/South");
+            spec.view = Some("Year");
+            spec.tour = None;
+            spec.zoom = Some("Cursor East/West");
+        }
+    }
+    spec
+}
+
 /// Builds ordered `(key, label)` footer items for Active Widget / Fullscreen mode.
 pub fn widget_footer_entries(kind: Kind, fullscreen: bool) -> Vec<(&'static str, &'static str)> {
-    let spec = widget_keys(kind);
+    footer_from_keys(widget_keys(kind), fullscreen)
+}
+
+pub(crate) fn footer_from_keys(
+    spec: WidgetKeys,
+    fullscreen: bool,
+) -> Vec<(&'static str, &'static str)> {
     let mut out = Vec::with_capacity(9);
     if spec.orbit {
         out.push(("WASD", "Orbit"));
@@ -959,7 +994,10 @@ pub fn widget_footer_entries(kind: Kind, fullscreen: bool) -> Vec<(&'static str,
 
 /// Builds `(key, description)` lines for the "This Widget" column of the Help overlay.
 pub fn widget_help_rows(kind: Kind) -> Vec<(&'static str, String)> {
-    let spec = widget_keys(kind);
+    help_from_keys(widget_keys(kind))
+}
+
+pub(crate) fn help_from_keys(spec: WidgetKeys) -> Vec<(&'static str, String)> {
     let mut rows = Vec::new();
     if spec.orbit {
         rows.push(("WASD / ↑↓←→", "Orbit 3D camera yaw & pitch".into()));

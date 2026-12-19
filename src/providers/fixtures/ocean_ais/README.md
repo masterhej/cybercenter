@@ -21,3 +21,25 @@ Shaded land: Natural Earth 1:10m land, v5.1.1, public domain,
 Use `tools/make_ocean_cargo_coasts.py` with the published `ne_10m_land.zip`
 and the destination `coasts.txt` (PyShp and Shapely required). Geometries are
 clipped and simplified for display; these are not nautical charts.
+
+## Annual transit layer
+
+`ocean-lanes.bin` is a reduced **all-vessel** historical observation product,
+from NOAA Office for Coastal Management, BOEM and USCG:
+[AIS Vessel Transit Counts 2023](https://www.fisheries.noaa.gov/inport/item/73063)
+and [AIS Vessel Transit Counts 2024](https://www.fisheries.noaa.gov/inport/item/75938).
+A source count records how often a reconstructed AIS track crosses, starts,
+or ends in a 100 m projected cell. It is not a unique vessel count. Each color
+bin keeps the maximum valid source-cell count in the bin, not a bin-wide sum.
+The source cells attaining the peak may differ between years. No valid source
+cell means missing, not a measured zero; coverage and recording can change.
+
+Regenerate with `/usr/bin/python3 tools/make_ocean_lane_fixture.py
+src/providers/fixtures/ocean_ais/ocean-lanes.bin` (GDAL and NumPy). The script
+reads bounded windows from the original NOAA cloud-optimized GeoTIFFs.
+The output starts with `AIS1`, four little-endian u16 fields (width, height,
+number of years, number of coasts), then little-endian u32 counts in
+year/coast/row/column order; 0 is no valid source cell. Because NOAA's
+[map service](https://coast.noaa.gov/arcgismc/rest/services/marinecadastre/AISVesselTransitCounts2023/MapServer)
+declares 3857, the exporter uses spherical Web Mercator rather than inferring
+an ellipsoidal Mercator from the legacy GeoTIFF metadata.

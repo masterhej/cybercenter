@@ -350,6 +350,15 @@ The line is a short trail of reports, not a predicted route. In the NOAA sectors
 **+/-** or a click on the time ruler scrubs the replay, and **T** plays/pauses it.
 Compact and non-Kitty terminals keep the selected report and keyboard controls.
 
+With no vessel locked in either NOAA sector, press **F** for **Historical
+Lanes**. **V** switches the active map between 2023 and 2024, and a click or
+**W/S** and **+/-** moves the same inspection cursor across both years.
+**A/D** switches coasts; **F** returns to replay. The annual chart is all-vessel
+[NOAA transit data](https://www.fisheries.noaa.gov/inport/item/75938), not the
+ship-class filter or a live route map. Each display cell is the largest
+observed count in its underlying source cells; blank cells do not establish
+zero traffic. Values from the two years remain readable in compact mode.
+
 ### Basin Replay
 
 Optional archived Lake Powell comparison, with a click-to-wipe curtain over two

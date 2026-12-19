@@ -114,6 +114,7 @@ mod basin_replay_gpu;
 mod basin_replay_view;
 mod ocean_cargo_ctrl;
 mod ocean_cargo_gpu;
+mod ocean_cargo_lanes;
 mod ocean_cargo_view;
 mod polar_ice_ctrl;
 mod polar_ice_data;

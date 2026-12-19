@@ -611,7 +611,10 @@ fn footer_entries(
     fullscreen: bool,
 ) -> Vec<(&'static str, &'static str)> {
     if active {
-        return crate::keymap::widget_footer_entries(state.widget().kind, fullscreen);
+        return crate::keymap::footer_from_keys(
+            crate::keymap::active_widget_keys(state),
+            fullscreen,
+        );
     }
     let engage = if state.nav.zone == DeskZone::Rail {
         "Hero"

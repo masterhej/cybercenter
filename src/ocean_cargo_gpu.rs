@@ -88,7 +88,7 @@ fn coast_edge(
     }
 }
 
-fn plot_back(f: &mut PixelFb, p: &Palette, s: Sector, zone: usize) {
+pub(crate) fn plot_back(f: &mut PixelFb, p: &Palette, s: Sector, zone: usize) {
     f.fill_bg(color_rgb(p.night_bg));
     let edge = color_rgb(p.edge);
     let sec = color_rgb(p.secondary);
