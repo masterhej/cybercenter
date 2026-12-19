@@ -118,6 +118,7 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 | [`examples/ocean-cargo.toml`](examples/ocean-cargo.toml) | **Ocean Cargo Radar**: regional commercial AIS and US coastal replays |
 | [`examples/surface-heat.toml`](examples/surface-heat.toml) | **Surface Heat Atlas**: two Landsat 9 overpasses over Las Vegas |
 | [`examples/ozone-archive.toml`](examples/ozone-archive.toml) | **Antarctic Ozone Archive**: paired daily NASA maps and season charts |
+| [`examples/canyon-relief.toml`](examples/canyon-relief.toml) | **Seafloor Canyon Atlas**: linked NOAA relief and transects |
 | [`examples/research-wall.toml`](examples/research-wall.toml) | Two-desk 12-widget **HOLOCORE GPU Research Wall** (`[` / `]` flips desks) |
 
 > [!TIP]
@@ -336,6 +337,16 @@ See [docs/validation.md](docs/validation.md) for multi-OS verification results a
 
 Cybercenter is free and open-source software licensed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**. See [LICENSE](LICENSE) for the full license text and [NOTICE](NOTICE) for complete third-party data and code attributions.
 
+
+### Seafloor Canyon Atlas
+
+Explore the Monterey and Hudson submarine canyons in the
+[NOAA ETOPO 2022 relief model](https://www.ncei.noaa.gov/products/etopo-global-relief-model).
+**A/D** switches canyon, **V** toggles height-exaggerated relief or north-up
+plan, and **F** switches between east–west and north–south sections without
+moving the selected point. **W/S** shifts the section, **+/-** steps along
+it, and either the terrain or the profile accepts clicks. The profile and
+readout show meters relative to the EGM2008 geoid. Not for navigation.
 
 ### Antarctic Ozone Archive
 

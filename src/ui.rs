@@ -533,6 +533,14 @@ impl ViewState {
             Kind::WeatherRadar => self.track_radar(raw, op),
             Kind::Solar | Kind::AuroralOval => self.track_aurora(kind, op),
             Kind::System => self.track_system(op),
+            Kind::CanyonRelief => {
+                let id = self.widget().id.clone();
+                self.tracking
+                    .entry(id)
+                    .or_default()
+                    .canyon_relief
+                    .action(op);
+            }
             Kind::OzoneArchive => {
                 let w = self.widget();
                 let tick = widget_tick(self, w);
@@ -867,6 +875,14 @@ impl ViewState {
                 apply_planetary_click(track, click);
                 true
             }
+            MapPick::CanyonRelief(pick) => {
+                self.tracking
+                    .entry(widget.id.clone())
+                    .or_default()
+                    .canyon_relief
+                    .pick(pick);
+                true
+            }
             MapPick::OzoneArchive(pick) => {
                 self.tracking
                     .entry(widget.id.clone())
@@ -1151,6 +1167,7 @@ enum MapPick {
     OceanCargo(crate::ocean_cargo_ctrl::Pick),
     SurfaceHeat(crate::surface_heat::Pick),
     OzoneArchive(crate::ozone_archive::Pick),
+    CanyonRelief(crate::canyon_relief::Pick),
     Ext(crate::ext_ui::ExtClick),
 }
 
@@ -1567,6 +1584,8 @@ fn find_map_pick(
             crate::exoplanet_view::pick_click(col, row_y, inner, cat, ctrl)
                 .map_or(MapPick::None, MapPick::Exoplanet)
         }
+        Kind::CanyonRelief => crate::canyon_relief::pick(inner, col, row_y, &sc)
+            .map_or(MapPick::None, MapPick::CanyonRelief),
         Kind::OzoneArchive => crate::ozone_archive::pick(inner, col, row_y, &sc)
             .map_or(MapPick::None, MapPick::OzoneArchive),
         Kind::SurfaceHeat => crate::surface_heat::pick(inner, col, row_y, &sc)
@@ -2072,6 +2091,7 @@ fn instance_snapshots<'a>(
             | Kind::OceanCargo
             | Kind::SurfaceHeat
             | Kind::OzoneArchive
+            | Kind::CanyonRelief
             | Kind::Coastal
             | Kind::GridPulse
             | Kind::RiverGauge
@@ -2605,6 +2625,13 @@ fn planetary_source_guide(kind: Kind) -> Option<(&'static str, &'static str)> {
 }
 
 fn source_lines(kind: Kind, snapshots: &dyn SnapshotLookup, clock: u64) -> Vec<String> {
+    if kind == Kind::CanyonRelief {
+        return vec![
+            "NOAA NCEI ETOPO 2022 / 15 ARC-SECOND SURFACE MODEL".into(),
+            crate::canyon_relief::URL.into(),
+            "Gridded elevations relative to EGM2008. Not for navigation.".into(),
+        ];
+    }
     if kind == Kind::OzoneArchive {
         return vec![
             "NASA OZONE WATCH / 2019 AND 2023 ANTARCTIC ARCHIVE".into(),

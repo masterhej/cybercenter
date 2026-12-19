@@ -98,3 +98,5 @@ Embedded planetary and geophysical benchmark fixtures:
   through Microsoft Planetary Computer.
 - NASA Goddard Space Flight Center Ozone Watch, Antarctic OMPS daily browse
   maps and ozone-hole summaries, 2019 and 2023 (https://ozonewatch.gsfc.nasa.gov/).
+- NOAA NCEI ETOPO 2022 15 Arc-Second Global Relief Model, surface elevation
+  (https://www.ncei.noaa.gov/products/etopo-global-relief-model).

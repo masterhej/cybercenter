@@ -112,6 +112,7 @@ mod basin_replay_ctrl;
 mod basin_replay_data;
 mod basin_replay_gpu;
 mod basin_replay_view;
+mod canyon_relief;
 mod ocean_cargo_ctrl;
 mod ocean_cargo_gpu;
 mod ocean_cargo_lanes;

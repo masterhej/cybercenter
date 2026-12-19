@@ -1323,6 +1323,7 @@ impl App {
                     | Kind::OceanCargo
                     | Kind::SurfaceHeat
                     | Kind::OzoneArchive
+                    | Kind::CanyonRelief
             )
             && self
                 .hits

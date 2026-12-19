@@ -702,6 +702,18 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         },
     ),
     (
+        Kind::CanyonRelief,
+        WidgetKeys {
+            tab: Some("Canyon"),
+            item: Some("Section"),
+            orbit: false,
+            view: Some("Plan/Relief"),
+            tour: None,
+            verb: Some("Section Axis"),
+            zoom: Some("Point"),
+        },
+    ),
+    (
         Kind::OzoneArchive,
         WidgetKeys {
             tab: None,
