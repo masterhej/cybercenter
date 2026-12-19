@@ -1,0 +1,28 @@
+# Surface Heat Atlas archive: cybercenter --demo --config examples/surface-heat.toml
+version = 2
+theme = "arctic_radar"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "surface-heat"
+name = "Surface Heat Atlas"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "surface-temperature"
+kind = "surface_heat"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

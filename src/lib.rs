@@ -120,3 +120,4 @@ mod polar_ice_ctrl;
 mod polar_ice_data;
 mod polar_ice_gpu;
 mod polar_ice_view;
+mod surface_heat;

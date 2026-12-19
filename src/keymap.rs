@@ -702,6 +702,18 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         },
     ),
     (
+        Kind::SurfaceHeat,
+        WidgetKeys {
+            tab: Some("Cursor East/West"),
+            item: Some("Cursor North/South"),
+            orbit: false,
+            view: Some("Date/Difference"),
+            tour: None,
+            verb: Some("Landmark"),
+            zoom: None,
+        },
+    ),
+    (
         Kind::OceanCargo,
         WidgetKeys {
             tab: Some("Sector"),

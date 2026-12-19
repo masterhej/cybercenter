@@ -116,6 +116,7 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 | [`examples/polar-ice-desk.toml`](examples/polar-ice-desk.toml) | **Polar Ice Observatory**: NOAA/NSIDC ice concentration and seasonal extent |
 | [`examples/basin-replay.toml`](examples/basin-replay.toml) | **Basin Replay**: Landsat image curtain and daily Lake Powell records |
 | [`examples/ocean-cargo.toml`](examples/ocean-cargo.toml) | **Ocean Cargo Radar**: regional commercial AIS and US coastal replays |
+| [`examples/surface-heat.toml`](examples/surface-heat.toml) | **Surface Heat Atlas**: two Landsat 9 overpasses over Las Vegas |
 | [`examples/research-wall.toml`](examples/research-wall.toml) | Two-desk 12-widget **HOLOCORE GPU Research Wall** (`[` / `]` flips desks) |
 
 > [!TIP]
@@ -334,6 +335,17 @@ See [docs/validation.md](docs/validation.md) for multi-OS verification results a
 
 Cybercenter is free and open-source software licensed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**. See [LICENSE](LICENSE) for the full license text and [NOTICE](NOTICE) for complete third-party data and code attributions.
 
+
+### Surface Heat Atlas
+
+An optional [USGS Landsat 9](https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature)
+desk for two July 2024 Las Vegas overpasses, both around 18:15 UTC. **V**
+cycles July 8, July 24 and the signed difference. Click the map or use **A/D**
+and **W/S** to inspect the same 250 m cell in both dates. The east–west profile
+shows that row on both dates and accepts clicks; **F** cycles three reference
+locations. Compact mode keeps the two values and the difference. Hatching
+means no valid estimate, not a measurement of zero. These are archived land
+surface temperatures, not air readings or a live heat alert.
 
 ### Ocean Cargo Radar
 
