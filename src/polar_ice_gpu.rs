@@ -15,20 +15,21 @@ type Pt = (f32, f32);
 type Rgb = [u8; 3];
 pub(crate) const LEFT: f32 = 0.105;
 pub(crate) const RIGHT: f32 = 0.965;
-pub(crate) const PLOTS: [[f32; 2]; 2] = [[0.735, 0.827], [0.874, 0.966]];
+pub(crate) const PLOTS: [[f32; 2]; 2] = [[0.745, 0.801], [0.909, 0.973]];
 const SHIFT: f32 = 0.050;
+const DEPTH: f32 = 0.421;
 
 pub(crate) fn plate(p: usize, u: f32, v: f32) -> Pt {
     (
         0.055 + 0.467 * p as f32 + 0.375 * u + SHIFT * v,
-        0.105 + 0.46 * v + 0.03 * u,
+        0.105 + DEPTH * v + 0.03 * u,
     )
 }
 
 pub(crate) fn plane(p: usize, (x, y): Pt) -> Pt {
     let (x, y) = (x - 0.055 - 0.467 * p as f32, y - 0.105);
-    let d = 0.375 * 0.46 - SHIFT * 0.03;
-    ((0.46 * x - SHIFT * y) / d, (0.375 * y - 0.03 * x) / d)
+    let d = 0.375 * DEPTH - SHIFT * 0.03;
+    ((DEPTH * x - SHIFT * y) / d, (0.375 * y - 0.03 * x) / d)
 }
 
 fn mix(a: Rgb, b: Rgb, w: f32) -> Rgb {

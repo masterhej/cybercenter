@@ -16,7 +16,7 @@ fn control(st: &SceneState) -> IceCtrl {
     st.tracking.map(|t| t.polar_ice).unwrap_or_default()
 }
 fn area(r: Rect) -> Option<Rect> {
-    (r.width >= 76 && r.height >= 21).then(|| Rect::new(r.x, r.y + 2, r.width, r.height - 3))
+    (r.width >= 76 && r.height >= 27).then(|| Rect::new(r.x, r.y + 2, r.width, r.height - 3))
 }
 
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
@@ -159,10 +159,10 @@ fn labels(buf: &mut Buffer, a: Rect, l: IceCtrl, tick: u64) {
     } else {
         "0 TO 100% | 15% ICE THRESHOLD | HATCH: POLE HOLE / MISSING"
     };
-    at(buf, a, 0.06, 0.615, hint, fg(MUTED));
+    at(buf, a, 0.06, 0.611, hint, fg(MUTED));
     let s =
         read_cell(l).unwrap_or_else(|| "CLICK A GRID CELL TO INSPECT THE ORIGINAL VALUE".into());
-    at(buf, a, 0.06, 0.655, &s, fg(TEAL));
+    at(buf, a, 0.06, 0.654, &s, fg(TEAL));
     let d = series()[l.day(tick)];
     let header = if l.anomaly {
         "VS CALENDAR MEDIAN"
@@ -179,7 +179,7 @@ fn labels(buf: &mut Buffer, a: Rect, l: IceCtrl, tick: u64) {
         "{} | OBSERVED 1981–2010 CALENDAR-DAY 10th–90th BAND",
         reading("S", d.readings[1], l.anomaly)
     );
-    at(buf, a, 0.06, 0.838, &s, bold(AMBER));
+    at(buf, a, 0.06, 0.856, &s, bold(AMBER));
     scale_labels(buf, a, l.anomaly);
 }
 
@@ -260,6 +260,17 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
 mod tests {
     use super::*;
     use crate::keymap::WidgetOp;
+
+    #[test]
+    fn chart_ticks_leave_clear_rows_for_both_headers() {
+        for h in 24..150 {
+            let rank = |y: f32| (y * h as f32) as u16;
+            let [[nt, nb], [st, _]] = gpu::PLOTS;
+            assert!(rank(0.701) < rank(nt + (nb - nt) * 0.12));
+            assert!(rank(nb - (nb - nt) * 0.10) < rank(0.856));
+            assert!(rank(0.856) < rank(st));
+        }
+    }
 
     #[test]
     fn linked_days_and_map_cell_picks_keep_independent_coordinates() {
