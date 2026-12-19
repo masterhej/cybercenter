@@ -91,6 +91,7 @@ pub enum Kind {
     BasinReplay,
     OceanCargo,
     SurfaceHeat,
+    OzoneArchive,
 }
 
 pub const PANELS: &[Kind] = &[
@@ -174,6 +175,7 @@ pub const PANELS: &[Kind] = &[
     Kind::BasinReplay,
     Kind::OceanCargo,
     Kind::SurfaceHeat,
+    Kind::OzoneArchive,
 ];
 
 impl Kind {
@@ -259,6 +261,7 @@ impl Kind {
             "basin_replay",
             "ocean_cargo",
             "surface_heat",
+            "ozone_archive",
         ];
         KEYS[self as usize]
     }
@@ -344,6 +347,7 @@ impl Kind {
             "BASIN REPLAY",
             "OCEAN CARGO RADAR",
             "SURFACE HEAT ATLAS",
+            "ANTARCTIC OZONE ARCHIVE",
         ];
         TITLES[self as usize]
     }
@@ -430,6 +434,7 @@ impl Kind {
             "NASA and USGS Landsat image curtain with daily Lake Powell stage and storage",
             "Commercial vessel tracks: regional Kystverket AIS and two NOAA archive sectors",
             "USGS Landsat 9 Las Vegas surface temperature, matched-date compare and spatial profile",
+            "NASA Ozone Watch paired Antarctic plates and daily ozone-hole area and minimum",
         ];
         DESCRIPTIONS[self as usize]
     }
@@ -618,6 +623,7 @@ pub fn render(buf: &mut Buffer, rect: Rect, kind: Kind, state: &SceneState) {
         Kind::PolarIce => crate::polar_ice_view::render(buf, rect, state),
         Kind::OceanCargo => crate::ocean_cargo_view::render(buf, rect, state),
         Kind::SurfaceHeat => crate::surface_heat::render(buf, rect, state),
+        Kind::OzoneArchive => crate::ozone_archive::render(buf, rect, state),
         Kind::BasinReplay => crate::basin_replay_view::render(buf, rect, state),
         other if crate::ext_registry::is_ext_kind(other) => {
             crate::ext_registry::render(buf, rect, other, state)

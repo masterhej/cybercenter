@@ -96,3 +96,5 @@ Embedded planetary and geophysical benchmark fixtures:
   2024-07-08 and 2024-07-24 (https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature),
   public-domain data courtesy of the U.S. Geological Survey, retrieved
   through Microsoft Planetary Computer.
+- NASA Goddard Space Flight Center Ozone Watch, Antarctic OMPS daily browse
+  maps and ozone-hole summaries, 2019 and 2023 (https://ozonewatch.gsfc.nasa.gov/).

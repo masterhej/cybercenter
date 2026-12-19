@@ -533,6 +533,15 @@ impl ViewState {
             Kind::WeatherRadar => self.track_radar(raw, op),
             Kind::Solar | Kind::AuroralOval => self.track_aurora(kind, op),
             Kind::System => self.track_system(op),
+            Kind::OzoneArchive => {
+                let w = self.widget();
+                let tick = widget_tick(self, w);
+                self.tracking
+                    .entry(w.id.clone())
+                    .or_default()
+                    .ozone_archive
+                    .action(op, tick);
+            }
             Kind::SurfaceHeat => {
                 let id = self.widget().id.clone();
                 self.tracking.entry(id).or_default().surface_heat.action(op);
@@ -858,6 +867,14 @@ impl ViewState {
                 apply_planetary_click(track, click);
                 true
             }
+            MapPick::OzoneArchive(pick) => {
+                self.tracking
+                    .entry(widget.id.clone())
+                    .or_default()
+                    .ozone_archive
+                    .pick(pick);
+                true
+            }
             MapPick::SurfaceHeat(pick) => {
                 self.tracking
                     .entry(widget.id.clone())
@@ -1133,6 +1150,7 @@ enum MapPick {
     BasinReplay(crate::basin_replay_ctrl::Pick),
     OceanCargo(crate::ocean_cargo_ctrl::Pick),
     SurfaceHeat(crate::surface_heat::Pick),
+    OzoneArchive(crate::ozone_archive::Pick),
     Ext(crate::ext_ui::ExtClick),
 }
 
@@ -1549,6 +1567,8 @@ fn find_map_pick(
             crate::exoplanet_view::pick_click(col, row_y, inner, cat, ctrl)
                 .map_or(MapPick::None, MapPick::Exoplanet)
         }
+        Kind::OzoneArchive => crate::ozone_archive::pick(inner, col, row_y, &sc)
+            .map_or(MapPick::None, MapPick::OzoneArchive),
         Kind::SurfaceHeat => crate::surface_heat::pick(inner, col, row_y, &sc)
             .map_or(MapPick::None, MapPick::SurfaceHeat),
         Kind::OceanCargo => crate::ocean_cargo_view::pick(inner, col, row_y, &sc)
@@ -2051,6 +2071,7 @@ fn instance_snapshots<'a>(
             | Kind::BasinReplay
             | Kind::OceanCargo
             | Kind::SurfaceHeat
+            | Kind::OzoneArchive
             | Kind::Coastal
             | Kind::GridPulse
             | Kind::RiverGauge
@@ -2584,6 +2605,13 @@ fn planetary_source_guide(kind: Kind) -> Option<(&'static str, &'static str)> {
 }
 
 fn source_lines(kind: Kind, snapshots: &dyn SnapshotLookup, clock: u64) -> Vec<String> {
+    if kind == Kind::OzoneArchive {
+        return vec![
+            "NASA OZONE WATCH / 2019 AND 2023 ANTARCTIC ARCHIVE".into(),
+            crate::ozone_archive::URL.into(),
+            "OMPS with assimilation where satellite data were missing. Archive, not a live UV index.".into(),
+        ];
+    }
     if kind == Kind::SurfaceHeat {
         return vec![
             "USGS LANDSAT COLLECTION 2 LEVEL-2 / JULY 2024 ARCHIVE".into(),

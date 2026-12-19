@@ -702,6 +702,18 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         },
     ),
     (
+        Kind::OzoneArchive,
+        WidgetKeys {
+            tab: None,
+            item: Some("Day"),
+            orbit: false,
+            view: Some("Area/Minimum"),
+            tour: Some("Tour/Lock"),
+            verb: Some("Map Date"),
+            zoom: Some("Week"),
+        },
+    ),
+    (
         Kind::SurfaceHeat,
         WidgetKeys {
             tab: Some("Cursor East/West"),

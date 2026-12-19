@@ -1,0 +1,28 @@
+# Antarctic Ozone Archive: cybercenter --demo --config examples/ozone-archive.toml
+version = 2
+theme = "arctic_radar"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "ozone-archive"
+name = "Antarctic Ozone Archive"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "antarctic-ozone"
+kind = "ozone_archive"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

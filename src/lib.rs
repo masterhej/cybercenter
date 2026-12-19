@@ -116,6 +116,7 @@ mod ocean_cargo_ctrl;
 mod ocean_cargo_gpu;
 mod ocean_cargo_lanes;
 mod ocean_cargo_view;
+mod ozone_archive;
 mod polar_ice_ctrl;
 mod polar_ice_data;
 mod polar_ice_gpu;

@@ -117,6 +117,7 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 | [`examples/basin-replay.toml`](examples/basin-replay.toml) | **Basin Replay**: Landsat image curtain and daily Lake Powell records |
 | [`examples/ocean-cargo.toml`](examples/ocean-cargo.toml) | **Ocean Cargo Radar**: regional commercial AIS and US coastal replays |
 | [`examples/surface-heat.toml`](examples/surface-heat.toml) | **Surface Heat Atlas**: two Landsat 9 overpasses over Las Vegas |
+| [`examples/ozone-archive.toml`](examples/ozone-archive.toml) | **Antarctic Ozone Archive**: paired daily NASA maps and season charts |
 | [`examples/research-wall.toml`](examples/research-wall.toml) | Two-desk 12-widget **HOLOCORE GPU Research Wall** (`[` / `]` flips desks) |
 
 > [!TIP]
@@ -335,6 +336,16 @@ See [docs/validation.md](docs/validation.md) for multi-OS verification results a
 
 Cybercenter is free and open-source software licensed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**. See [LICENSE](LICENSE) for the full license text and [NOTICE](NOTICE) for complete third-party data and code attributions.
 
+
+### Antarctic Ozone Archive
+
+Compare 2019 and 2023 [NASA Ozone Watch](https://ozonewatch.gsfc.nasa.gov/meteorology/ozone_2023_MERRA2_SH.html)
+maps and daily readings. **W/S** or a chart click moves the September–October
+cursor; **+/-** steps by a week, **T** tours and locks it, and **V** toggles
+hole area (below 220 DU) or daily minimum total ozone. **F** cycles through
+five matched map dates; clicking either map returns the cursor to that map day.
+Charts scrub independently of the published browse plates, whose dates stay
+visible. Compact mode keeps both years' selected observations.
 
 ### Surface Heat Atlas
 

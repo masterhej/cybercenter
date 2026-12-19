@@ -1318,7 +1318,11 @@ impl App {
             && self.view.is_widget_active()
             && matches!(
                 self.view.widget().kind,
-                Kind::PolarIce | Kind::BasinReplay | Kind::OceanCargo | Kind::SurfaceHeat
+                Kind::PolarIce
+                    | Kind::BasinReplay
+                    | Kind::OceanCargo
+                    | Kind::SurfaceHeat
+                    | Kind::OzoneArchive
             )
             && self
                 .hits
