@@ -1,0 +1,28 @@
+# Lake Powell Landsat and USBR replay: cybercenter --demo --config examples/basin-replay.toml
+version = 2
+theme = "arctic_radar"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "basin-replay"
+name = "Basin Replay"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "lake-powell"
+kind = "basin_replay"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

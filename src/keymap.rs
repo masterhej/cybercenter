@@ -702,6 +702,18 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         },
     ),
     (
+        Kind::BasinReplay,
+        WidgetKeys {
+            tab: Some("Curtain"),
+            item: Some("Day"),
+            orbit: false,
+            view: Some("Stage/Storage"),
+            tour: Some("Tour/Lock"),
+            verb: Some("Image Dates"),
+            zoom: Some("Two Weeks"),
+        },
+    ),
+    (
         Kind::PolarIce,
         WidgetKeys {
             tab: Some("Map Date"),

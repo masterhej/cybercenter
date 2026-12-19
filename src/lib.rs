@@ -108,6 +108,10 @@ mod threat_view;
 pub mod tracking;
 mod weather_view;
 
+mod basin_replay_ctrl;
+mod basin_replay_data;
+mod basin_replay_gpu;
+mod basin_replay_view;
 mod polar_ice_ctrl;
 mod polar_ice_data;
 mod polar_ice_gpu;

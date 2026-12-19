@@ -533,6 +533,16 @@ impl ViewState {
             Kind::WeatherRadar => self.track_radar(raw, op),
             Kind::Solar | Kind::AuroralOval => self.track_aurora(kind, op),
             Kind::System => self.track_system(op),
+            Kind::BasinReplay => {
+                let w = self.widget();
+                let tick = widget_tick(self, w);
+                let id = w.id.clone();
+                self.tracking
+                    .entry(id)
+                    .or_default()
+                    .basin_replay
+                    .action(op, tick);
+            }
             Kind::PolarIce => {
                 let w = self.widget();
                 let tick = widget_tick(self, w);
@@ -829,6 +839,15 @@ impl ViewState {
                 apply_planetary_click(track, click);
                 true
             }
+            MapPick::BasinReplay(pick) => {
+                let tick = widget_tick(self, widget);
+                self.tracking
+                    .entry(widget.id.clone())
+                    .or_default()
+                    .basin_replay
+                    .pick(pick, tick);
+                true
+            }
             MapPick::PolarIce(pick) => {
                 let tick = widget_tick(self, widget);
                 self.tracking
@@ -1075,6 +1094,7 @@ enum MapPick {
     EarthRot(crate::earth_rotation_view::EarthRotClick),
     Planetary(PlanetaryClick),
     PolarIce(crate::polar_ice_ctrl::Pick),
+    BasinReplay(crate::basin_replay_ctrl::Pick),
     Ext(crate::ext_ui::ExtClick),
 }
 
@@ -1491,6 +1511,8 @@ fn find_map_pick(
             crate::exoplanet_view::pick_click(col, row_y, inner, cat, ctrl)
                 .map_or(MapPick::None, MapPick::Exoplanet)
         }
+        Kind::BasinReplay => crate::basin_replay_view::pick(inner, col, row_y, &sc)
+            .map_or(MapPick::None, MapPick::BasinReplay),
         Kind::PolarIce => crate::polar_ice_view::pick(inner, col, row_y, &sc)
             .map_or(MapPick::None, MapPick::PolarIce),
         Kind::FlybyDesk
@@ -1984,6 +2006,7 @@ fn instance_snapshots<'a>(
             | Kind::SaturnOccultation
             | Kind::SubsurfaceLab
             | Kind::PolarIce
+            | Kind::BasinReplay
             | Kind::Coastal
             | Kind::GridPulse
             | Kind::RiverGauge
@@ -2517,6 +2540,14 @@ fn planetary_source_guide(kind: Kind) -> Option<(&'static str, &'static str)> {
 }
 
 fn source_lines(kind: Kind, snapshots: &dyn SnapshotLookup, clock: u64) -> Vec<String> {
+    if kind == Kind::BasinReplay {
+        return vec![
+            "LANDSAT OPTICAL CURTAIN / USBR DAILY REPLAY".into(),
+            crate::basin_replay_view::NASA.into(),
+            crate::basin_replay_view::USBR.into(),
+            "Fixed image dates. Timeline is a separate daily archive, not inferred imagery.".into(),
+        ];
+    }
     if kind == Kind::PolarIce {
         return vec!["NOAA/NSIDC SEA ICE INDEX v4 / ARCHIVE".into(),crate::polar_ice_view::URL.into(),"Observed maps and official daily extent. Below 15% is unreliable; masks are not zero ice.".into()];
     }

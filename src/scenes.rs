@@ -88,6 +88,7 @@ pub enum Kind {
     DsnNow,
     FleetRack,
     PolarIce,
+    BasinReplay,
 }
 
 pub const PANELS: &[Kind] = &[
@@ -168,6 +169,7 @@ pub const PANELS: &[Kind] = &[
     Kind::DsnNow,
     Kind::FleetRack,
     Kind::PolarIce,
+    Kind::BasinReplay,
 ];
 
 impl Kind {
@@ -250,6 +252,7 @@ impl Kind {
             "dsn_now",
             "fleet_rack",
             "polar_ice",
+            "basin_replay",
         ];
         KEYS[self as usize]
     }
@@ -332,6 +335,7 @@ impl Kind {
             "NASA DSN NOW",
             "FLEET 42U RACK",
             "POLAR ICE",
+            "BASIN REPLAY",
         ];
         TITLES[self as usize]
     }
@@ -415,6 +419,7 @@ impl Kind {
             "NASA JPL Deep Space Network 3D parabolic Cassegrain dish gantries & -170dBm rack",
             "Agentless 42U datacenter 3D chassis elevation, NDJSON fleet forge & ToR fabric",
             "NOAA/NSIDC paired polar ice concentration, seasonal extent and historical comparison",
+            "NASA and USGS Landsat image curtain with daily Lake Powell stage and storage",
         ];
         DESCRIPTIONS[self as usize]
     }
@@ -600,6 +605,7 @@ pub fn render(buf: &mut Buffer, rect: Rect, kind: Kind, state: &SceneState) {
         Kind::SaturnOccultation => crate::saturn_uvis_view::render(buf, rect, state),
         Kind::SubsurfaceLab => crate::subsurface_view::render(buf, rect, state),
         Kind::PolarIce => crate::polar_ice_view::render(buf, rect, state),
+        Kind::BasinReplay => crate::basin_replay_view::render(buf, rect, state),
         other if crate::ext_registry::is_ext_kind(other) => {
             crate::ext_registry::render(buf, rect, other, state)
         }

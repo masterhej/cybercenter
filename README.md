@@ -114,6 +114,7 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 | [`examples/saturn-occultation-desk.toml`](examples/saturn-occultation-desk.toml) | Cassini UVIS **Saturn Rings** 3D optical-depth ring system & EUV occultation laser |
 | [`examples/subsurface-lab.toml`](examples/subsurface-lab.toml) | Mars Perseverance **RIMFAX Jezero GPR** 3D trench & **Apollo 15/17** lunar thermal boreholes |
 | [`examples/polar-ice-desk.toml`](examples/polar-ice-desk.toml) | **Polar Ice Observatory**: NOAA/NSIDC ice concentration and seasonal extent |
+| [`examples/basin-replay.toml`](examples/basin-replay.toml) | **Basin Replay**: Landsat image curtain and daily Lake Powell records |
 | [`examples/research-wall.toml`](examples/research-wall.toml) | Two-desk 12-widget **HOLOCORE GPU Research Wall** (`[` / `]` flips desks) |
 
 > [!TIP]
@@ -332,6 +333,18 @@ See [docs/validation.md](docs/validation.md) for multi-OS verification results a
 
 Cybercenter is free and open-source software licensed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**. See [LICENSE](LICENSE) for the full license text and [NOTICE](NOTICE) for complete third-party data and code attributions.
 
+
+### Basin Replay
+
+Optional archived Lake Powell comparison, with a click-to-wipe curtain over two
+NASA Earth Observatory Landsat images and a daily [Bureau of Reclamation](https://www.usbr.gov/rsvrWater/table/HistoricTable.html?datatype=Daily+Data&elev=1928&endDate=21-Oct-2023&reservoirtype=Reservoir&siteID=919&siteName=LAKE+POWELL&startDate=22-Sep-2022&stor=1719) chart.
+**A/D** moves the image curtain, **W/S** steps the selected day, **+/-**
+jumps two weeks, **V** switches between reported pool elevation and storage,
+**F** jumps between the source image dates, and **T** tours or locks the
+timeline. Click the optical image to position the curtain or the graph to
+choose an archived day. The two source images stay fixed as you scrub the daily
+data; the view does not reconstruct unobserved shorelines or report live conditions.
+Compact and no-graphics modes keep the date and both readings.
 
 ### Polar Ice Observatory
 

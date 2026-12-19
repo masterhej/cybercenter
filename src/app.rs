@@ -1202,7 +1202,7 @@ impl App {
             MouseAction::FocusPane(index) => self.click_pane(index, col, row),
             MouseAction::FocusRail(index) => self.click_rail(index),
             MouseAction::ToggleFullscreen(index) => {
-                if !self.repeat_polar_pick(index, col, row) {
+                if !self.repeat_archive_pick(index, col, row) {
                     self.double_click_pane(index);
                 }
             }
@@ -1313,10 +1313,10 @@ impl App {
         self.view.nav.focus = FocusMode::Mainframe;
         self.view.nav.last_move = None;
     }
-    fn repeat_polar_pick(&mut self, index: usize, col: u16, row: u16) -> bool {
+    fn repeat_archive_pick(&mut self, index: usize, col: u16, row: u16) -> bool {
         index == self.view.selected
             && self.view.is_widget_active()
-            && self.view.widget().kind == Kind::PolarIce
+            && matches!(self.view.widget().kind, Kind::PolarIce | Kind::BasinReplay)
             && self
                 .hits
                 .focused_inner
