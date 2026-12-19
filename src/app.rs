@@ -1324,6 +1324,7 @@ impl App {
                     | Kind::SurfaceHeat
                     | Kind::OzoneArchive
                     | Kind::CanyonRelief
+                    | Kind::TransitLab
             )
             && self
                 .hits

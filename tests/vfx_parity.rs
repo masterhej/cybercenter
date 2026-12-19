@@ -204,7 +204,7 @@ fn parity_cases(tick: u64) -> Vec<(&'static str, ViewState)> {
     cases.extend(extra_cases(tick));
     for &kind in cybercenter::scenes::PANELS {
         let key = kind.config_key();
-        if key != "canyon_relief" && !cases.iter().any(|(name, _)| *name == key) {
+        if key != "transit_lab" && !cases.iter().any(|(name, _)| *name == key) {
             cases.push((
                 key,
                 build_state(

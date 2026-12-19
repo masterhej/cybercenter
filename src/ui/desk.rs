@@ -220,7 +220,8 @@ fn fixed_origin(kind: Kind, mode: Mode) -> Option<&'static str> {
         | Kind::PolarIce
         | Kind::SurfaceHeat
         | Kind::OzoneArchive
-        | Kind::CanyonRelief => Some("ARCHIVE"),
+        | Kind::CanyonRelief
+        | Kind::TransitLab => Some("ARCHIVE"),
         Kind::OceanCargo => Some("AIS / REPLAY"),
         Kind::Scope if mode == Mode::Demo => Some("SIM"),
         Kind::Scope => Some("AUDIO"),

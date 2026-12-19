@@ -533,6 +533,15 @@ impl ViewState {
             Kind::WeatherRadar => self.track_radar(raw, op),
             Kind::Solar | Kind::AuroralOval => self.track_aurora(kind, op),
             Kind::System => self.track_system(op),
+            Kind::TransitLab => {
+                let w = self.widget();
+                let tick = widget_tick(self, w);
+                self.tracking
+                    .entry(w.id.clone())
+                    .or_default()
+                    .transit_lab
+                    .action(op, tick);
+            }
             Kind::CanyonRelief => {
                 let id = self.widget().id.clone();
                 self.tracking
@@ -875,6 +884,15 @@ impl ViewState {
                 apply_planetary_click(track, click);
                 true
             }
+            MapPick::TransitLab(pick) => {
+                let tick = widget_tick(self, widget);
+                self.tracking
+                    .entry(widget.id.clone())
+                    .or_default()
+                    .transit_lab
+                    .set(pick, tick);
+                true
+            }
             MapPick::CanyonRelief(pick) => {
                 self.tracking
                     .entry(widget.id.clone())
@@ -1167,6 +1185,7 @@ enum MapPick {
     OceanCargo(crate::ocean_cargo_ctrl::Pick),
     SurfaceHeat(crate::surface_heat::Pick),
     OzoneArchive(crate::ozone_archive::Pick),
+    TransitLab(crate::transit_lab::Pick),
     CanyonRelief(crate::canyon_relief::Pick),
     Ext(crate::ext_ui::ExtClick),
 }
@@ -1584,6 +1603,8 @@ fn find_map_pick(
             crate::exoplanet_view::pick_click(col, row_y, inner, cat, ctrl)
                 .map_or(MapPick::None, MapPick::Exoplanet)
         }
+        Kind::TransitLab => crate::transit_lab::pick(inner, col, row_y, &sc)
+            .map_or(MapPick::None, MapPick::TransitLab),
         Kind::CanyonRelief => crate::canyon_relief::pick(inner, col, row_y, &sc)
             .map_or(MapPick::None, MapPick::CanyonRelief),
         Kind::OzoneArchive => crate::ozone_archive::pick(inner, col, row_y, &sc)
@@ -2092,6 +2113,7 @@ fn instance_snapshots<'a>(
             | Kind::SurfaceHeat
             | Kind::OzoneArchive
             | Kind::CanyonRelief
+            | Kind::TransitLab
             | Kind::Coastal
             | Kind::GridPulse
             | Kind::RiverGauge
@@ -2625,6 +2647,14 @@ fn planetary_source_guide(kind: Kind) -> Option<(&'static str, &'static str)> {
 }
 
 fn source_lines(kind: Kind, snapshots: &dyn SnapshotLookup, clock: u64) -> Vec<String> {
+    if kind == Kind::TransitLab {
+        return vec![
+            "NASA KEPLER / MAST DR25 Q2 LONG CADENCE".into(),
+            crate::transit_lab::URL.into(),
+            "Quality-zero PDCSAP relative to the out-of-transit median; archive, not a prediction."
+                .into(),
+        ];
+    }
     if kind == Kind::CanyonRelief {
         return vec![
             "NOAA NCEI ETOPO 2022 / 15 ARC-SECOND SURFACE MODEL".into(),

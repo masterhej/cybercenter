@@ -702,6 +702,18 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         },
     ),
     (
+        Kind::TransitLab,
+        WidgetKeys {
+            tab: Some("Target"),
+            item: Some("Bin"),
+            orbit: false,
+            view: Some("Folded/Single"),
+            tour: Some("Tour/Lock"),
+            verb: Some("Center"),
+            zoom: Some("Event"),
+        },
+    ),
+    (
         Kind::CanyonRelief,
         WidgetKeys {
             tab: Some("Canyon"),

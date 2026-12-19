@@ -1568,6 +1568,7 @@ pub struct Tracking {
     pub butterfly: ButterflyCtrl,
     pub saturn_uvis: SaturnUvisCtrl,
     pub subsurface: SubsurfaceCtrl,
+    pub(crate) transit_lab: crate::transit_lab::Ctrl,
     pub(crate) canyon_relief: crate::canyon_relief::Ctrl,
     pub(crate) ozone_archive: crate::ozone_archive::Ctrl,
     pub(crate) surface_heat: crate::surface_heat::Ctrl,

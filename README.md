@@ -119,6 +119,7 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 | [`examples/surface-heat.toml`](examples/surface-heat.toml) | **Surface Heat Atlas**: two Landsat 9 overpasses over Las Vegas |
 | [`examples/ozone-archive.toml`](examples/ozone-archive.toml) | **Antarctic Ozone Archive**: paired daily NASA maps and season charts |
 | [`examples/canyon-relief.toml`](examples/canyon-relief.toml) | **Seafloor Canyon Atlas**: linked NOAA relief and transects |
+| [`examples/transit-lab.toml`](examples/transit-lab.toml) | **Kepler Transit Lab**: measured dips in starlight from repeated exoplanet transits |
 | [`examples/research-wall.toml`](examples/research-wall.toml) | Two-desk 12-widget **HOLOCORE GPU Research Wall** (`[` / `]` flips desks) |
 
 > [!TIP]
@@ -337,6 +338,30 @@ See [docs/validation.md](docs/validation.md) for multi-OS verification results a
 
 Cybercenter is free and open-source software licensed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**. See [LICENSE](LICENSE) for the full license text and [NOTICE](NOTICE) for complete third-party data and code attributions.
 
+
+### Kepler Transit Lab
+
+```sh
+cargo run -- --demo --config examples/transit-lab.toml
+```
+
+The optical bench compares TrES-2 b and Kepler-10 b using NASA Kepler's
+[MAST](https://archive.stsci.edu/missions-and-data/kepler) Quarter 2, Data Release 25
+long-cadence photometry. The upper scope overlays measured cadences and
+20-minute median bins aligned on the published transit midpoint; the lower
+waterfall separates individual passages. Color is signed change in stellar
+brightness relative to that target's out-of-transit median, in parts per
+million, not absolute luminosity. The two targets have different vertical
+scales. Unreported or rejected cadences are not filled. This is a historical
+archive, not an ephemeris for a future observation. The star is a schematic
+with an enlarged minimum planet marker for legibility.
+
+- **A/D** switches target, **W/S** steps a time bin, **F** returns to the midpoint bin.
+- Click the upper scope to inspect a bin or the waterfall to lock a passage
+  and bin together. **+/-** steps through individual passages.
+- **V** switches folded/single, **T** starts or locks the passage tour.
+- Exact selected readings, phase interval and keyboard controls stay available
+  without Kitty graphics. See the [fixture provenance and processing notes](src/providers/fixtures/transit/README.md).
 
 ### Seafloor Canyon Atlas
 

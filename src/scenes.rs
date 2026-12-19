@@ -93,6 +93,7 @@ pub enum Kind {
     SurfaceHeat,
     OzoneArchive,
     CanyonRelief,
+    TransitLab,
 }
 
 pub const PANELS: &[Kind] = &[
@@ -178,6 +179,7 @@ pub const PANELS: &[Kind] = &[
     Kind::SurfaceHeat,
     Kind::OzoneArchive,
     Kind::CanyonRelief,
+    Kind::TransitLab,
 ];
 
 impl Kind {
@@ -265,6 +267,7 @@ impl Kind {
             "surface_heat",
             "ozone_archive",
             "canyon_relief",
+            "transit_lab",
         ];
         KEYS[self as usize]
     }
@@ -352,6 +355,7 @@ impl Kind {
             "SURFACE HEAT ATLAS",
             "ANTARCTIC OZONE ARCHIVE",
             "SEAFLOOR CANYON ATLAS",
+            "KEPLER TRANSIT LAB",
         ];
         TITLES[self as usize]
     }
@@ -440,6 +444,7 @@ impl Kind {
             "USGS Landsat 9 Las Vegas surface temperature, matched-date compare and spatial profile",
             "NASA Ozone Watch paired Antarctic plates and daily ozone-hole area and minimum",
             "NOAA ETOPO seafloor relief and linked Monterey/Hudson elevation sections",
+            "Kepler photometry, individual passages and phase-folded transit light curves",
         ];
         DESCRIPTIONS[self as usize]
     }
@@ -629,6 +634,7 @@ pub fn render(buf: &mut Buffer, rect: Rect, kind: Kind, state: &SceneState) {
         Kind::OceanCargo => crate::ocean_cargo_view::render(buf, rect, state),
         Kind::SurfaceHeat => crate::surface_heat::render(buf, rect, state),
         Kind::OzoneArchive => crate::ozone_archive::render(buf, rect, state),
+        Kind::TransitLab => crate::transit_lab::render(buf, rect, state),
         Kind::CanyonRelief => crate::canyon_relief::render(buf, rect, state),
         Kind::BasinReplay => crate::basin_replay_view::render(buf, rect, state),
         other if crate::ext_registry::is_ext_kind(other) => {
