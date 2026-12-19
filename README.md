@@ -115,6 +115,7 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 | [`examples/subsurface-lab.toml`](examples/subsurface-lab.toml) | Mars Perseverance **RIMFAX Jezero GPR** 3D trench & **Apollo 15/17** lunar thermal boreholes |
 | [`examples/polar-ice-desk.toml`](examples/polar-ice-desk.toml) | **Polar Ice Observatory**: NOAA/NSIDC ice concentration and seasonal extent |
 | [`examples/basin-replay.toml`](examples/basin-replay.toml) | **Basin Replay**: Landsat image curtain and daily Lake Powell records |
+| [`examples/ocean-cargo.toml`](examples/ocean-cargo.toml) | **Ocean Cargo Radar**: regional commercial AIS and US coastal replays |
 | [`examples/research-wall.toml`](examples/research-wall.toml) | Two-desk 12-widget **HOLOCORE GPU Research Wall** (`[` / `]` flips desks) |
 
 > [!TIP]
@@ -333,6 +334,21 @@ See [docs/validation.md](docs/validation.md) for multi-OS verification results a
 
 Cybercenter is free and open-source software licensed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**. See [LICENSE](LICENSE) for the full license text and [NOTICE](NOTICE) for complete third-party data and code attributions.
 
+
+### Ocean Cargo Radar
+
+An optional Air Traffic-style desk for commercial vessel reports. The first
+three sectors use the [Kystverket regional AIS feed](https://kystdatahuset.kystverket.no/ws/swagger/index.html)
+in live mode and a dated observation snapshot in demo. Southern California
+and the New York Bight are [NOAA/USCG archive samples](https://coast.noaa.gov/accessais/),
+00:00–00:20 UTC on January 15, 2025, even in live mode. Coverage is not global
+and gaps do not imply that no vessel is present. Do not use this desk for navigation.
+
+**A/D** selects the sector; **W/S** selects a ship; **V** filters cargo or
+tankers; **F** clears the lock. Click a contact or roster entry to lock it.
+The line is a short trail of reports, not a predicted route. In the NOAA sectors,
+**+/-** or a click on the time ruler scrubs the replay, and **T** plays/pauses it.
+Compact and non-Kitty terminals keep the selected report and keyboard controls.
 
 ### Basin Replay
 

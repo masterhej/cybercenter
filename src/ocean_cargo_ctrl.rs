@@ -1,0 +1,201 @@
+use crate::{
+    keymap::WidgetOp,
+    model::{ExtPayload, Snapshot, SnapshotLookup},
+    providers::ocean_ais::{self, Class, Fix, OceanSnapshot, Vessel},
+};
+
+#[derive(Clone, Copy)]
+pub(crate) struct Sector {
+    pub name: &'static str,
+    pub west: f32,
+    pub east: f32,
+    pub south: f32,
+    pub north: f32,
+}
+impl Sector {
+    pub fn contains(self, p: Fix) -> bool {
+        (self.west..=self.east).contains(&p.lon) && (self.south..=self.north).contains(&p.lat)
+    }
+}
+pub(crate) const SECTORS: [Sector; 5] = [
+    Sector {
+        name: "NORTH SEA / SKAGERRAK",
+        west: -4.,
+        east: 13.,
+        south: 53.,
+        north: 61.,
+    },
+    Sector {
+        name: "NORWEGIAN COAST",
+        west: 2.,
+        east: 16.,
+        south: 59.5,
+        north: 66.,
+    },
+    Sector {
+        name: "NORWEGIAN FAR NORTH",
+        west: 8.,
+        east: 33.,
+        south: 65.5,
+        north: 72.8,
+    },
+    Sector {
+        name: "SOUTHERN CALIFORNIA",
+        west: -120.,
+        east: -116.,
+        south: 32.,
+        north: 35.,
+    },
+    Sector {
+        name: "NEW YORK BIGHT",
+        west: -75.,
+        east: -71.,
+        south: 39.5,
+        north: 42.,
+    },
+];
+
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum Pick {
+    Ship(u32),
+    Minute(usize),
+}
+#[derive(Clone, Copy, Debug)]
+pub(crate) struct CargoCtrl {
+    pub zone: usize,
+    pub filter: usize,
+    pub selected: Option<u32>,
+    minute: usize,
+    since: Option<u64>,
+}
+impl Default for CargoCtrl {
+    fn default() -> Self {
+        Self {
+            zone: 0,
+            filter: 0,
+            selected: None,
+            minute: 20,
+            since: None,
+        }
+    }
+}
+
+pub(crate) fn source(
+    data: &dyn SnapshotLookup,
+    demo: bool,
+    c: CargoCtrl,
+    tick: u64,
+) -> Option<&OceanSnapshot> {
+    from_snapshot(data.get("ocean_ais"), demo, c, tick)
+}
+
+pub(crate) fn from_snapshot(
+    snap: Option<&Snapshot>,
+    demo: bool,
+    c: CargoCtrl,
+    tick: u64,
+) -> Option<&OceanSnapshot> {
+    if c.zone >= 3 {
+        return Some(ocean_ais::noaa(c.zone - 3, c.minute(tick)));
+    }
+    if demo {
+        return Some(ocean_ais::demo());
+    }
+    match snap?.ext.as_deref()? {
+        ExtPayload::OceanCargo(s) => Some(s),
+        _ => None,
+    }
+}
+
+pub(crate) fn visible(s: Option<&OceanSnapshot>, c: CargoCtrl, clock: u64) -> Vec<&Vessel> {
+    let Some(s) = s else {
+        return vec![];
+    };
+    let clock = if s.archive { s.as_of } else { clock as i64 };
+    s.vessels
+        .iter()
+        .filter(|v| {
+            let fresh = s.archive || (-60..=720).contains(&(clock - v.reported_at));
+            fresh && SECTORS[c.zone].contains(v.latest) && c.admits(v.class)
+        })
+        .collect()
+}
+
+impl CargoCtrl {
+    pub fn archive(self) -> bool {
+        self.zone >= 3
+    }
+    pub fn minute(self, tick: u64) -> usize {
+        (self.minute
+            + self
+                .since
+                .map_or(0, |s| (tick.saturating_sub(s) / 48 % 21) as usize))
+            % 21
+    }
+    pub fn touring(self) -> bool {
+        self.since.is_some()
+    }
+    pub fn admits(self, class: Class) -> bool {
+        matches!(
+            (self.filter, class),
+            (0, _) | (1, Class::Cargo) | (2, Class::Tanker)
+        )
+    }
+    pub fn focus<'a>(self, rows: &[&'a Vessel]) -> Option<&'a Vessel> {
+        match self.selected {
+            Some(id) => rows.iter().copied().find(|v| v.mmsi == id),
+            None => rows.first().copied(),
+        }
+    }
+    pub fn pick(&mut self, p: Pick, tick: u64) {
+        self.minute = self.minute(tick);
+        self.since = None;
+        match p {
+            Pick::Ship(id) => self.selected = Some(id),
+            Pick::Minute(m) => self.minute = m.min(20),
+        }
+    }
+    pub fn action(&mut self, op: WidgetOp, tick: u64, rows: &[&Vessel]) {
+        match op {
+            WidgetOp::Tab(d) => {
+                self.zone = (self.zone as isize + isize::from(d)).rem_euclid(SECTORS.len() as isize)
+                    as usize;
+                self.selected = None;
+                self.since = None;
+            }
+            WidgetOp::Item(d) => self.step(d, tick, rows),
+            WidgetOp::View => {
+                self.filter = (self.filter + 1) % 3;
+                self.selected = None;
+            }
+            WidgetOp::Zoom(d) if self.archive() => self.pick(
+                Pick::Minute(self.minute(tick).saturating_add_signed(isize::from(d))),
+                tick,
+            ),
+            WidgetOp::Tour if self.archive() => {
+                self.minute = self.minute(tick);
+                self.since = if self.touring() { None } else { Some(tick) };
+            }
+            WidgetOp::Verb => {
+                self.selected = None;
+            }
+            _ => {}
+        }
+    }
+    fn step(&mut self, d: i8, tick: u64, rows: &[&Vessel]) {
+        if rows.is_empty() {
+            return;
+        }
+        let index = self
+            .focus(rows)
+            .and_then(|v| rows.iter().position(|m| m.mmsi == v.mmsi))
+            .unwrap_or(0);
+        self.pick(
+            Pick::Ship(
+                rows[(index as isize + isize::from(d)).rem_euclid(rows.len() as isize) as usize]
+                    .mmsi,
+            ),
+            tick,
+        );
+    }
+}

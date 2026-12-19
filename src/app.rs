@@ -1316,7 +1316,10 @@ impl App {
     fn repeat_archive_pick(&mut self, index: usize, col: u16, row: u16) -> bool {
         index == self.view.selected
             && self.view.is_widget_active()
-            && matches!(self.view.widget().kind, Kind::PolarIce | Kind::BasinReplay)
+            && matches!(
+                self.view.widget().kind,
+                Kind::PolarIce | Kind::BasinReplay | Kind::OceanCargo
+            )
             && self
                 .hits
                 .focused_inner

@@ -533,6 +533,21 @@ impl ViewState {
             Kind::WeatherRadar => self.track_radar(raw, op),
             Kind::Solar | Kind::AuroralOval => self.track_aurora(kind, op),
             Kind::System => self.track_system(op),
+            Kind::OceanCargo => {
+                let w = self.widget();
+                let sc = scene(self, w, raw);
+                let id = w.id.clone();
+                let c = sc.tracking.map(|t| t.ocean_cargo).unwrap_or_default();
+                let tick = sc.tick;
+                let snap = raw_widget_snapshot(raw, w, "ocean_ais");
+                let source = crate::ocean_cargo_ctrl::from_snapshot(snap, sc.demo, c, tick);
+                let rows = crate::ocean_cargo_ctrl::visible(source, c, sc.clock);
+                self.tracking
+                    .entry(id)
+                    .or_default()
+                    .ocean_cargo
+                    .action(op, tick, &rows);
+            }
             Kind::BasinReplay => {
                 let w = self.widget();
                 let tick = widget_tick(self, w);
@@ -839,6 +854,15 @@ impl ViewState {
                 apply_planetary_click(track, click);
                 true
             }
+            MapPick::OceanCargo(pick) => {
+                let tick = widget_tick(self, widget);
+                self.tracking
+                    .entry(widget.id.clone())
+                    .or_default()
+                    .ocean_cargo
+                    .pick(pick, tick);
+                true
+            }
             MapPick::BasinReplay(pick) => {
                 let tick = widget_tick(self, widget);
                 self.tracking
@@ -1095,6 +1119,7 @@ enum MapPick {
     Planetary(PlanetaryClick),
     PolarIce(crate::polar_ice_ctrl::Pick),
     BasinReplay(crate::basin_replay_ctrl::Pick),
+    OceanCargo(crate::ocean_cargo_ctrl::Pick),
     Ext(crate::ext_ui::ExtClick),
 }
 
@@ -1511,6 +1536,8 @@ fn find_map_pick(
             crate::exoplanet_view::pick_click(col, row_y, inner, cat, ctrl)
                 .map_or(MapPick::None, MapPick::Exoplanet)
         }
+        Kind::OceanCargo => crate::ocean_cargo_view::pick(inner, col, row_y, &sc)
+            .map_or(MapPick::None, MapPick::OceanCargo),
         Kind::BasinReplay => crate::basin_replay_view::pick(inner, col, row_y, &sc)
             .map_or(MapPick::None, MapPick::BasinReplay),
         Kind::PolarIce => crate::polar_ice_view::pick(inner, col, row_y, &sc)
@@ -2007,6 +2034,7 @@ fn instance_snapshots<'a>(
             | Kind::SubsurfaceLab
             | Kind::PolarIce
             | Kind::BasinReplay
+            | Kind::OceanCargo
             | Kind::Coastal
             | Kind::GridPulse
             | Kind::RiverGauge
@@ -2540,6 +2568,14 @@ fn planetary_source_guide(kind: Kind) -> Option<(&'static str, &'static str)> {
 }
 
 fn source_lines(kind: Kind, snapshots: &dyn SnapshotLookup, clock: u64) -> Vec<String> {
+    if kind == Kind::OceanCargo {
+        return vec![
+            "KYSTVERKET REGIONAL AIS / NOAA SELECTED REPLAY".into(),
+            crate::providers::ocean_ais::URL.into(),
+            crate::ocean_cargo_view::NOAA.into(),
+            "Public commercial reports only; missing positions are not inferred.".into(),
+        ];
+    }
     if kind == Kind::BasinReplay {
         return vec![
             "LANDSAT OPTICAL CURTAIN / USBR DAILY REPLAY".into(),

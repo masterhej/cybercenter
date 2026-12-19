@@ -1,0 +1,23 @@
+# Commercial vessel records (preflight)
+
+- Live source: [Kystdatahuset Open API](https://kystdatahuset.kystverket.no/ws/swagger/index.html),
+  [Kystverket license and coverage](https://www.kystverket.no/en/sea-transport-and-ports/ais/access-to-ais-data/).
+  Attribute Kystverket, Norwegian Coastal Administration, under its published NLOD open-data terms.
+  `kystverket-cargo.json` is a commercial-only subset of a successfully obtained public GeoJSON
+  response at 2026-12-19 09:31:30 UTC. It preserves 30 vessels from three broad sectors,
+  with up to 64 positions each and no destinations. Fixes inside each live linestring do not carry
+  individual timestamps. The API is not a global service; silence means no report available here.
+  SHA-256 of original response: `ba19600a9320ccb8bac701e1be999da87d8db759698935c872cbb21339625efc`.
+- U.S. replay source: NOAA Office for Coastal Management/USCG [AIS bulk archive](https://noaaocm.blob.core.windows.net/ais/csv2/csv2025/index.html).
+  Source file `ais-2025-01-15.csv.zst`; retrieved byte range 0–2999999 inclusive, SHA-256
+  `76815b78c15d7d74965ff688b32aa4abc9fba780f8e2b810fc130a8a574878a6`.
+  `tools/select_ocean_ais_noaa.py` decompresses the readable prefix, discards the last partial row,
+  then selects reported cargo/tanker tracks from Southern California and the New York Bight up to
+  00:20 UTC. This is a bounded replay sample, not a coverage claim or vessel count. AIS positions
+  are reported, identities/categories can be stale or erroneous, and neither source is for navigation.
+
+Shaded land: Natural Earth 1:10m land, v5.1.1, public domain,
+[download and metadata](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/).
+Use `tools/make_ocean_cargo_coasts.py` with the published `ne_10m_land.zip`
+and the destination `coasts.txt` (PyShp and Shapely required). Geometries are
+clipped and simplified for display; these are not nautical charts.

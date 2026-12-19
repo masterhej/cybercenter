@@ -1568,6 +1568,7 @@ pub struct Tracking {
     pub butterfly: ButterflyCtrl,
     pub saturn_uvis: SaturnUvisCtrl,
     pub subsurface: SubsurfaceCtrl,
+    pub(crate) ocean_cargo: crate::ocean_cargo_ctrl::CargoCtrl,
     pub(crate) basin_replay: crate::basin_replay_ctrl::BasinCtrl,
     pub(crate) polar_ice: crate::polar_ice_ctrl::IceCtrl,
     pub ext: crate::ext_ui::ExtCtrl,

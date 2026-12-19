@@ -702,6 +702,18 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         },
     ),
     (
+        Kind::OceanCargo,
+        WidgetKeys {
+            tab: Some("Sector"),
+            item: Some("Ship"),
+            orbit: false,
+            view: Some("Class"),
+            tour: Some("Replay Play/Pause"),
+            verb: Some("Clear Lock"),
+            zoom: Some("Replay Minute"),
+        },
+    ),
+    (
         Kind::BasinReplay,
         WidgetKeys {
             tab: Some("Curtain"),

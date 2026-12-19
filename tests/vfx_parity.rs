@@ -204,7 +204,7 @@ fn parity_cases(tick: u64) -> Vec<(&'static str, ViewState)> {
     cases.extend(extra_cases(tick));
     for &kind in cybercenter::scenes::PANELS {
         let key = kind.config_key();
-        if key != "basin_replay" && !cases.iter().any(|(name, _)| *name == key) {
+        if key != "ocean_cargo" && !cases.iter().any(|(name, _)| *name == key) {
             cases.push((
                 key,
                 build_state(
@@ -955,4 +955,11 @@ fn basin_replay_canvas_palette_and_compact() {
     assert_rd_theme_and_ascii(Kind::BasinReplay);
     let config = std::path::PathBuf::from("examples/basin-replay.toml");
     assert!(!Config::load(Some(&config)).unwrap().dashboards.is_empty());
+}
+
+#[test]
+fn ocean_cargo_canvas_palette_and_compact() {
+    assert_rd_theme_and_ascii(Kind::OceanCargo);
+    let path = std::path::PathBuf::from("examples/ocean-cargo.toml");
+    assert!(!Config::load(Some(&path)).unwrap().dashboards.is_empty());
 }

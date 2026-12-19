@@ -89,6 +89,7 @@ pub enum Kind {
     FleetRack,
     PolarIce,
     BasinReplay,
+    OceanCargo,
 }
 
 pub const PANELS: &[Kind] = &[
@@ -170,6 +171,7 @@ pub const PANELS: &[Kind] = &[
     Kind::FleetRack,
     Kind::PolarIce,
     Kind::BasinReplay,
+    Kind::OceanCargo,
 ];
 
 impl Kind {
@@ -253,6 +255,7 @@ impl Kind {
             "fleet_rack",
             "polar_ice",
             "basin_replay",
+            "ocean_cargo",
         ];
         KEYS[self as usize]
     }
@@ -336,6 +339,7 @@ impl Kind {
             "FLEET 42U RACK",
             "POLAR ICE",
             "BASIN REPLAY",
+            "OCEAN CARGO RADAR",
         ];
         TITLES[self as usize]
     }
@@ -420,12 +424,14 @@ impl Kind {
             "Agentless 42U datacenter 3D chassis elevation, NDJSON fleet forge & ToR fabric",
             "NOAA/NSIDC paired polar ice concentration, seasonal extent and historical comparison",
             "NASA and USGS Landsat image curtain with daily Lake Powell stage and storage",
+            "Commercial vessel tracks: regional Kystverket AIS and two NOAA archive sectors",
         ];
         DESCRIPTIONS[self as usize]
     }
 
     pub fn source_key(self) -> Option<&'static str> {
         match self {
+            Self::OceanCargo => Some("ocean_ais"),
             Self::Satellites => Some("satellites"),
             Self::Flights => Some("flights"),
             Self::Threats | Self::GlobalThreats => Some("threats"),
@@ -605,6 +611,7 @@ pub fn render(buf: &mut Buffer, rect: Rect, kind: Kind, state: &SceneState) {
         Kind::SaturnOccultation => crate::saturn_uvis_view::render(buf, rect, state),
         Kind::SubsurfaceLab => crate::subsurface_view::render(buf, rect, state),
         Kind::PolarIce => crate::polar_ice_view::render(buf, rect, state),
+        Kind::OceanCargo => crate::ocean_cargo_view::render(buf, rect, state),
         Kind::BasinReplay => crate::basin_replay_view::render(buf, rect, state),
         other if crate::ext_registry::is_ext_kind(other) => {
             crate::ext_registry::render(buf, rect, other, state)
