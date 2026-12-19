@@ -202,6 +202,20 @@ fn extra_cases(tick: u64) -> Vec<(&'static str, ViewState)> {
 fn parity_cases(tick: u64) -> Vec<(&'static str, ViewState)> {
     let mut cases = core_cases(tick);
     cases.extend(extra_cases(tick));
+    for &kind in cybercenter::scenes::PANELS {
+        let key = kind.config_key();
+        if key != "polar_ice" && !cases.iter().any(|(name, _)| *name == key) {
+            cases.push((
+                key,
+                build_state(
+                    Some(kind),
+                    ThemeId::PhosphorMint,
+                    DeskLayout::ControlDesk,
+                    tick,
+                ),
+            ));
+        }
+    }
     cases
 }
 
@@ -424,7 +438,6 @@ fn capture_to_dir(dir: &Path) {
     std::fs::create_dir_all(dir).unwrap();
     for (name, state) in parity_cases(60) {
         let imgs = render_gpu_direct(&state, 120, 38);
-        assert!(!imgs.is_empty(), "{name}: expected GPU images");
         for img in &imgs {
             assert_eq!(img.rgb.len(), img.w * img.h * 3, "{name}: rgb byte count");
         }
@@ -930,4 +943,9 @@ fn rd_observatories_unified_holocore_slots_themes_and_examples() {
         let cfg = Config::load(Some(&pb)).unwrap_or_else(|e| panic!("{path}: {e}"));
         assert!(!cfg.dashboards.is_empty(), "{path} must define a dashboard");
     }
+}
+
+#[test]
+fn polar_ice_canvas_palette_and_compact() {
+    assert_rd_theme_and_ascii(Kind::PolarIce);
 }

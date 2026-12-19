@@ -1201,7 +1201,11 @@ impl App {
         match action {
             MouseAction::FocusPane(index) => self.click_pane(index, col, row),
             MouseAction::FocusRail(index) => self.click_rail(index),
-            MouseAction::ToggleFullscreen(index) => self.double_click_pane(index),
+            MouseAction::ToggleFullscreen(index) => {
+                if !self.repeat_polar_pick(index, col, row) {
+                    self.double_click_pane(index);
+                }
+            }
             MouseAction::CycleLayout => self.cycle_layout(),
             MouseAction::CycleTheme => self.cycle_theme(),
             MouseAction::SelectScopeTab(tab) => {
@@ -1308,6 +1312,15 @@ impl App {
         self.view.nav.zone = DeskZone::Rail;
         self.view.nav.focus = FocusMode::Mainframe;
         self.view.nav.last_move = None;
+    }
+    fn repeat_polar_pick(&mut self, index: usize, col: u16, row: u16) -> bool {
+        index == self.view.selected
+            && self.view.is_widget_active()
+            && self.view.widget().kind == Kind::PolarIce
+            && self
+                .hits
+                .focused_inner
+                .is_some_and(|inner| self.view.pick_map_item(&self.snapshots, inner, col, row))
     }
     fn double_click_pane(&mut self, index: usize) {
         self.focus_pane(index);

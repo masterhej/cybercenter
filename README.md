@@ -113,6 +113,7 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 | [`examples/solar-butterfly-desk.toml`](examples/solar-butterfly-desk.toml) | NASA Marshall **Solar Butterfly** 140-year sunspot spectrogram & 3D Solar Magnetic Dynamo |
 | [`examples/saturn-occultation-desk.toml`](examples/saturn-occultation-desk.toml) | Cassini UVIS **Saturn Rings** 3D optical-depth ring system & EUV occultation laser |
 | [`examples/subsurface-lab.toml`](examples/subsurface-lab.toml) | Mars Perseverance **RIMFAX Jezero GPR** 3D trench & **Apollo 15/17** lunar thermal boreholes |
+| [`examples/polar-ice-desk.toml`](examples/polar-ice-desk.toml) | **Polar Ice Observatory**: NOAA/NSIDC ice concentration and seasonal extent |
 | [`examples/research-wall.toml`](examples/research-wall.toml) | Two-desk 12-widget **HOLOCORE GPU Research Wall** (`[` / `]` flips desks) |
 
 > [!TIP]
@@ -330,3 +331,19 @@ See [docs/validation.md](docs/validation.md) for multi-OS verification results a
 **Copyright © 2026 ALEKSANDR ORESKIN and [CYBERFRACTURE.COM](https://cyberfracture.com).**
 
 Cybercenter is free and open-source software licensed under the **GNU Affero General Public License v3.0 or later (`AGPL-3.0-or-later`)**. See [LICENSE](LICENSE) for the full license text and [NOTICE](NOTICE) for complete third-party data and code attributions.
+
+
+### Polar Ice Observatory
+
+```sh
+cybercenter --demo --config examples/polar-ice-desk.toml
+```
+
+**A/D** selects a map date. **W/S** moves the seasonal extent cursor, **+/-**
+jumps two weeks, and **T** tours or locks. Click an Arctic or Antarctic map
+cell to inspect its measurement or mask, or either chart to lock the date.
+**V** switches between published daily extent and departure from a 1981–2010
+calendar-day median. **F** compares September 16 in 2012 and 2023 cell by cell;
+differences are not shown for missing or uncertain cells. Two snapshots
+are not a trend. Map dates and chart dates are independent.
+[Data provenance](src/providers/fixtures/polar_ice/README.md).

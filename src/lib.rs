@@ -107,3 +107,8 @@ mod theme;
 mod threat_view;
 pub mod tracking;
 mod weather_view;
+
+mod polar_ice_ctrl;
+mod polar_ice_data;
+mod polar_ice_gpu;
+mod polar_ice_view;

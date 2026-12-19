@@ -701,6 +701,18 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
             zoom: Some("Zoom"),
         },
     ),
+    (
+        Kind::PolarIce,
+        WidgetKeys {
+            tab: Some("Map Date"),
+            item: Some("Day"),
+            orbit: false,
+            view: Some("Anomaly"),
+            tour: Some("Tour/Lock"),
+            verb: Some("Compare"),
+            zoom: Some("Two Weeks"),
+        },
+    ),
 ];
 
 /// Returns the declarative key metadata for `kind`.
