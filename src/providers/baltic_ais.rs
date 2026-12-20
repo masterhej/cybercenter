@@ -239,7 +239,7 @@ struct Session {
 pub(super) fn read(agent: &ureq::Agent, url: &str) -> Option<Vec<u8>> {
     agent
         .get(url)
-        .header("Digitraffic-User", "Cybercenter/1.11")
+        .header("Digitraffic-User", "Cybercenter/1.12")
         .config()
         .timeout_global(Some(Duration::from_secs(18)))
         .build()

@@ -20,7 +20,9 @@ Georgia Tech IODA, CISA, FIRST EPSS, The Tor Project, Let's Encrypt, Google
 Trust Services, Cloudflare, mempool.space, OONI, Fintraffic Digitraffic,
 German BfS ODL / EURDEP, University of Oulu / NMDB, Pierre Auger Observatory,
 Event Horizon Telescope Collaboration, NASA JPL Deep Space Network,
-NASA Wind/WAVES, NASA AERONET, or the U.S. Energy Information Administration.
+NASA Wind/WAVES, NASA AERONET, the U.S. Energy Information Administration,
+EarthScope Consortium, Nevada Geodetic Laboratory, USDA NRCS,
+JWST/STScI, or the Zwicky Transient Facility.
 
 NetAPI Compromised IPs dataset
 https://netapi.com/compromised-ips/
@@ -93,8 +95,8 @@ Embedded planetary and geophysical benchmark fixtures:
 Whodis Domain Investigation Suite integration
 https://github.com/masterhej/whodis
 Copyright (c) Aleksandr Oreskin / CYBERFRACTURE.COM, distributed under the MIT License.
-Cybercenter optionally bridges the `whodis` v2 CLI JSON report schema (`schema_version: 6`)
-with a built-in pure-Rust RDAP / RFC 1035 DNS / HTTPS fallback engine.
+Cybercenter optionally bridges the `whodis` v2.6.0 CLI JSON report schema (`schema_version: 6`)
+with a built-in pure-Rust RDAP / RFC 1035 DNS / HTTPS / RFC 9116 security.txt fallback engine.
 - Fintraffic Digitraffic Marine AIS v1 positions and vessel metadata open data
   (https://www.digitraffic.fi/en/marine/, CC BY 4.0).
 - German Federal Office for Radiation Protection (BfS) ODL / EURDEP ambient
@@ -121,3 +123,16 @@ with a built-in pure-Rust RDAP / RFC 1035 DNS / HTTPS fallback engine.
   https://www.eia.gov/electricity/gridmonitor/).
 - NOAA National Data Buoy Center (NDBC) station 46026 (San Francisco) 47-band
   spectral wave density archive (https://www.ndbc.noaa.gov/station_page.php?station=46026).
+- 2018 Kilauea Volcano Temporary Deployment (Network 5L, EarthScope Consortium /
+  NSF NGF, doi:10.7914/SN/5L_2018, channels 5L.FIS8 & 5L.HLE7) and USGS catalog
+  event hv70432927.
+- Nevada Geodetic Laboratory daily final IGS20 North America GPS solutions
+  (Blewitt, Hammond & Kreemer 2018, doi:10.1029/2018EO104623; Dragert et al. 2001,
+  doi:10.1126/science.1060152; GSC PGC-WCDA & UW/UNAVCO stations NANO/ALBH/SEDR/NEAH).
+- USDA NRCS National Water and Climate Center SNOTEL daily WY2022–WY2023 records
+  (stations 428/652/462/846) and USGS 3DEP Sierra Nevada elevation archive.
+- JWST NIRISS/SOSS WASP-39b transmission spectrum (Feinstein et al., Nature 614,
+  670–675, doi:10.5281/zenodo.7709712, CC BY 4.0) and Hubble WFC3 G141
+  (Wakeford et al., AJ 155, 29, doi:10.3847/1538-3881/aa9e4e; figure repo MIT notice).
+- Zwicky Transient Facility Type Ia Supernova DR1 photometry (Dhawan et al. 2022,
+  MNRAS 510, 2228, doi:10.1093/mnras/stab3093).
