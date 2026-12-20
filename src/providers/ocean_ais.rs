@@ -312,18 +312,27 @@ mod tests {
     #[test]
     fn commercial_geojson_enters_the_live_http_path() {
         use crate::providers::tests::accept_deadline;
-        use std::io::Write;
+        use std::io::{BufRead, BufReader, Read, Write};
         let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
         let url = format!("http://{}/positions", listener.local_addr().unwrap());
         let body = include_str!("fixtures/ocean_ais/kystverket-cargo.json");
         let worker = std::thread::spawn(move || {
             let mut stream = accept_deadline(listener).expect("request");
+            let request: Vec<String> = BufReader::new(&stream)
+                .lines()
+                .map(Result::unwrap)
+                .take_while(|line| !line.is_empty())
+                .collect();
+            assert!(request[0].starts_with("GET /positions "));
             write!(
                 stream,
                 "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}",
                 body.len()
             )
             .unwrap();
+            stream.flush().unwrap();
+            let _ = stream.shutdown(std::net::Shutdown::Write);
+            let _ = stream.read(&mut [0u8; 1]);
         });
         let agent = ureq::Agent::config_builder()
             .proxy(None)
@@ -333,6 +342,7 @@ mod tests {
         let result = fetch_from(&agent, &url, DEMO_AS_OF).unwrap();
         assert!(!result.archive);
         assert_eq!(result.vessels.len(), demo().vessels.len());
+        drop(agent);
         worker.join().unwrap();
     }
 
