@@ -718,7 +718,7 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         WidgetKeys {
             tab: Some("View"),
             item: Some("Entity"),
-            orbit: true,
+            orbit: false,
             view: Some("Pivot/Demo"),
             tour: Some("Tour/Lock"),
             verb: Some("Target"),
@@ -730,7 +730,7 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         WidgetKeys {
             tab: Some("Capture"),
             item: Some("Minute"),
-            orbit: true,
+            orbit: false,
             view: Some("3D/2D Scale"),
             tour: Some("Tour/Lock"),
             verb: Some("Catalog onset"),
@@ -742,7 +742,7 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         WidgetKeys {
             tab: Some("Site"),
             item: Some("Report"),
-            orbit: true,
+            orbit: false,
             view: Some("AOD/Ratio"),
             tour: Some("Tour/Lock"),
             verb: Some("Peak report"),
@@ -754,7 +754,7 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         WidgetKeys {
             tab: Some("Grid"),
             item: Some("Hour"),
-            orbit: true,
+            orbit: false,
             view: Some("Pair/Diff"),
             tour: Some("Tour/Lock"),
             verb: Some("Eclipse peak"),
@@ -766,7 +766,7 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         WidgetKeys {
             tab: Some("Capture"),
             item: Some("Time"),
-            orbit: true,
+            orbit: false,
             view: Some("3D/2D Gain"),
             tour: Some("Tour/Lock"),
             verb: Some("Peak bin"),
@@ -778,7 +778,7 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         WidgetKeys {
             tab: Some("Window"),
             item: Some("Freq"),
-            orbit: true,
+            orbit: false,
             view: Some("dB Scale"),
             tour: Some("Tour/Lock"),
             verb: Some("Station"),
@@ -790,7 +790,7 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         WidgetKeys {
             tab: Some("Date"),
             item: Some("Site"),
-            orbit: true,
+            orbit: false,
             view: Some("Axis"),
             tour: Some("Tour/Lock"),
             verb: Some("Sep-Aug"),
@@ -802,7 +802,7 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         WidgetKeys {
             tab: Some("Day"),
             item: Some("Station"),
-            orbit: true,
+            orbit: false,
             view: Some("SWE/Depth"),
             tour: Some("Tour/Lock"),
             verb: Some("WY23 Peak"),
@@ -814,7 +814,7 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         WidgetKeys {
             tab: Some("Bin"),
             item: Some("Series"),
-            orbit: true,
+            orbit: false,
             view: Some("Zoom"),
             tour: Some("Tour/Lock"),
             verb: Some("Overlay"),
@@ -826,7 +826,7 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         WidgetKeys {
             tab: Some("Exposure"),
             item: Some("Filter"),
-            orbit: true,
+            orbit: false,
             view: Some("Flux/S/N"),
             tour: Some("Tour/Lock"),
             verb: Some("Object"),
@@ -1280,6 +1280,11 @@ mod tests {
             let entries = widget_footer_entries(kind, false);
             let spec = widget_keys(kind);
             assert_eq!(is_interactive(kind), !matches!(spec, PASSIVE_KEYS));
+            assert_eq!(
+                spec.orbit,
+                kind == Kind::Wireframe,
+                "only Wireframe routes WASD to Orbit; {kind:?} orbits by mouse drag"
+            );
             if spec.orbit {
                 assert_eq!(
                     resolve_desk(ev(KeyCode::Char('w')), FocusMode::Widget, false, kind),
