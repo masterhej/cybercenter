@@ -2237,12 +2237,8 @@ impl Settings {
             let style = if active { theme::selected() } else { fg(TEXT) };
             frame.buffer_mut().set_style(line, style);
             let mark = if active { "▸" } else { " " };
-            let off = if self.config.is_channel_disabled(*kind) {
-                "[OFF] "
-            } else {
-                ""
-            };
-            let text = format!("{mark} {:<20} {off}{}", kind.title(), kind.description());
+            let badge = self.chooser_badge(*kind);
+            let text = format!("{mark} {:<20} {badge}{}", kind.title(), kind.description());
             theme::ellipsize(frame.buffer_mut(), line, &text, style);
         }
         write(
@@ -2251,6 +2247,16 @@ impl Settings {
             "↑/↓ Select   Enter Replace   Esc Cancel",
             fg(TEAL),
         );
+    }
+    fn chooser_badge(&self, kind: Kind) -> String {
+        if self.config.is_channel_disabled(kind) {
+            return "[OFF] ".into();
+        }
+        self.config.dashboards[self.dashboard]
+            .widgets
+            .iter()
+            .position(|w| w.kind == kind)
+            .map_or_else(String::new, |slot| format!("[#{:02}] ", slot + 1))
     }
     fn draw_prompt(&self, frame: &mut Frame<'_>, prompt: Prompt) {
         let area = frame.area();

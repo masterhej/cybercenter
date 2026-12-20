@@ -3075,14 +3075,19 @@ fn source_lines(kind: Kind, snapshots: &dyn SnapshotLookup, clock: u64) -> Vec<S
         return lines;
     }
     let Some(key) = kind.source_key() else {
-        if matches!(kind, Kind::MarsRelief | Kind::EclipseShadow) {
-            return with_source_guide(
-                kind,
+        if planetary_source_guide(kind).is_some() {
+            let header = if kind == Kind::GridHum {
                 vec![
-                    "PLANETARY ARCHIVE DATASET".into(),
-                    "Embedded NASA PDS / GSFC observational dataset.".into(),
-                ],
-            );
+                    "LOCAL SIGNAL DSP".into(),
+                    "Zero-network Goertzel 50/60 Hz mains ENF estimator.".into(),
+                ]
+            } else {
+                vec![
+                    "SCIENTIFIC ARCHIVE DATASET".into(),
+                    "Embedded public observational archive.".into(),
+                ]
+            };
+            return with_source_guide(kind, header);
         }
         return vec![
             "LOCAL VISUALIZATION".into(),
@@ -3305,6 +3310,35 @@ mod tests {
             assert_eq!(buf.area.width, w);
             assert_eq!(buf.area.height, h);
         }
+    }
+
+    #[test]
+    fn scientific_archive_channels_expose_source_guides_and_origins() {
+        let empty = BTreeMap::new();
+        for kind in [
+            Kind::MarsRelief,
+            Kind::EclipseShadow,
+            Kind::SolarButterfly,
+            Kind::SaturnOccultation,
+            Kind::SubsurfaceLab,
+            Kind::EhtArray,
+            Kind::KilaueaPressure,
+            Kind::CascadiaGps,
+            Kind::SierraSnow,
+            Kind::Wasp39,
+            Kind::Supernova,
+        ] {
+            let lines = source_lines(kind, &empty, 1000);
+            assert!(
+                lines.iter().all(|l| l != "LOCAL VISUALIZATION"),
+                "{kind:?} fell back to LOCAL VISUALIZATION"
+            );
+            assert_eq!(desk::origin(kind, &empty, Mode::Live), "ARCHIVE");
+        }
+        let hum = source_lines(Kind::GridHum, &empty, 1000);
+        assert!(hum.iter().any(|l| l.contains("Goertzel")));
+        assert_eq!(desk::origin(Kind::GridHum, &empty, Mode::Live), "AUDIO");
+        assert_eq!(desk::origin(Kind::GridHum, &empty, Mode::Demo), "SIM");
     }
 
     #[test]

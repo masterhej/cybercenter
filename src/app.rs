@@ -968,9 +968,14 @@ impl App {
         false
     }
     fn open_picker(&mut self) {
+        let current = self.view.widget().kind;
+        let cursor = crate::ui::picker_items("")
+            .iter()
+            .position(|&k| k == current)
+            .unwrap_or(0);
         self.open_overlay(Screen::Picker {
             query: String::new(),
-            cursor: 0,
+            cursor,
         });
     }
     fn toggle_rotation(&mut self) {
@@ -2873,7 +2878,15 @@ mod tests {
     fn picker_consumes_shortcuts_and_preserves_id() {
         let mut a = app();
         let id = a.view.widget().id.clone();
+        let cur_kind = a.view.widget().kind;
         a.control(KeyCode::Char('r'));
+        let expected_cursor = crate::ui::picker_items("")
+            .iter()
+            .position(|&k| k == cur_kind)
+            .unwrap();
+        assert!(
+            matches!(&a.view.screen, Screen::Picker { query, cursor } if query.is_empty() && *cursor == expected_cursor)
+        );
         a.key(KeyEvent::new(KeyCode::Char('q'), event::KeyModifiers::NONE));
         assert!(matches!(&a.view.screen, Screen::Picker { query, .. } if query == "q"));
         a.replace(crate::scenes::Kind::Stocks);

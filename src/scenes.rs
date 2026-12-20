@@ -1808,20 +1808,22 @@ fn task_color(task: &crate::metrics::Task) -> Color {
 
 fn manuals(buf: &mut Buffer, rect: Rect) {
     const ROWS: &[&str] = &[
-        "CONTROL CENTER(1)",
+        "CYBERCENTER(1)",
         "",
         "NAVIGATION",
-        "  Tab / Shift-Tab  select pane",
-        "  Enter            expand pane",
-        "  L                toggle rotation",
-        "  Space            pause motion",
-        "  I                inspect source",
-        "  ?                help",
-        "  Q                quit",
+        "  WASD / Arrows    move highlight / widget",
+        "  E / Enter        engage / fullscreen",
+        "  Esc              step back one level",
+        "  Tab / Shift-Tab  next / prev channel",
+        "  PgUp / PgDn      prev / next page",
+        "  R / G            replace / config",
+        "  T / Space        rotate / pause motion",
+        "  X / ~ / Z        inspect / cmds / help",
+        "  QQ / Ctrl-Q      quit",
         "",
         "DATA",
         "  Source and age are shown in",
-        "  the inspector for each feed.",
+        "  the inspector (X) for each feed.",
     ];
     for (y, line) in ROWS.iter().enumerate().take(rect.height as usize) {
         put(buf, rect, 1, y, line, Color::White);

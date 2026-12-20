@@ -118,6 +118,7 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 | [`examples/polar-ice-desk.toml`](examples/polar-ice-desk.toml) | NOAA/NSIDC **Polar Ice Observatory** (paired Arctic & Antarctic 25 km concentration + seasonal extent bands) |
 | [`examples/ridgecrest.toml`](examples/ridgecrest.toml) | USGS 2019 **Ridgecrest Rupture Replay** (drag-orbit 3D finite-fault slip prism & 1,800-event aftershock catalog) |
 | [`examples/transit-lab.toml`](examples/transit-lab.toml) | NASA Kepler **Transit Lab** (Q2 DR25 phase-folded light curves, event waterfall & transit optic) |
+| [`examples/whodis-desk.toml`](examples/whodis-desk.toml) | **Whodis v2.6.0** Domain, IP, CIDR & ASN Investigation Deck (`Schema v6`, 4×4 Hardening Matrix & Pivot Graph) |
 | [`examples/harbor-basin.toml`](examples/harbor-basin.toml) | Live Fintraffic **Harbor Basin** Baltic AIS radar & Kelvin wake model basin |
 | [`examples/solar-radio.toml`](examples/solar-radio.toml) | NASA Wind/WAVES RAD2 **Solar Radio Replay** (May 2024 G5 3D spectrogram & cross-sections) |
 | [`examples/aerosol-prism.toml`](examples/aerosol-prism.toml) | NASA AERONET V3 **Aerosol Prism** (5-band 340–1020 nm 3D optical bench & dispersion prism) |

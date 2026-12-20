@@ -139,7 +139,7 @@ impl AiUsageState {
 
     pub fn summary_line(&self, now: u64) -> String {
         match self.status {
-            AiFeedStatus::Off => "OFF (press U to enable)".into(),
+            AiFeedStatus::Off => "OFF (~ Toggle usage HUD or G Top Bar)".into(),
             AiFeedStatus::Demo => "DEMO (simulated usage HUD)".into(),
             AiFeedStatus::Standby => {
                 if self.detail.is_empty() {

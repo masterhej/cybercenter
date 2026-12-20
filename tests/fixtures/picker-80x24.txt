@@ -2,15 +2,15 @@
 │                                                                              │
 │  / s▏                                                                        │
 │                                                                              │
-│   ORBITAL OBJECTS         ┌ PREVIEW ───────────────────────── DEMO PREVIEW ┐ │
-│   AIR TRAFFIC             │ Source reports and NetAPI vectors              │ │
-│ ▸ NETWORK THREATS         │                                                │ │
-│   GLOBAL THREATS          │SOURCES         REPORTS         ACTIVE IPS      │ │
-│   SEISMOLOGY              │6               333             33,849          │ │
-│   MARKET TAPE             │                                                │ │
-│   SOLAR ACTIVITY          │SANS ISC  /  REPORT VOLUME                      │ │
+│   ORBITAL OBJECTS   [07]  ┌ PREVIEW ───────────────────────── DEMO PREVIEW ┐ │
+│   AIR TRAFFIC       [08]  │ Source reports and NetAPI vectors              │ │
+│ ▸ NETWORK THREATS   [09]  │                                                │ │
+│   GLOBAL THREATS    [10]  │SOURCES         REPORTS         ACTIVE IPS      │ │
+│   SEISMOLOGY        [11]  │6               333             33,849          │ │
+│   MARKET TAPE       [01]  │                                                │ │
+│   SOLAR ACTIVITY    [04]  │SANS ISC  /  REPORT VOLUME                      │ │
 │   LUNAR PHASE             │01  192.0.2.10        ━━━━━━━━━━━━━━━━━━━━━━ 142│ │
-│   SYSTEM TELEMETRY        │02  198.51.100.8      ━━━━━━━━━━━━━━········· 87│ │
+│   SYSTEM TELEMETRY  [12]  │02  198.51.100.8      ━━━━━━━━━━━━━━········· 87│ │
 │   EVENT STREAM            │03  203.0.113.7       ━━━━━━━━━·············· 53│ │
 │   CIPHER STREAM           │04  192.0.2.21        ━━━━··················· 24│ │
 │   BANNERS                 │05  203.0.113.19      ━━━···················· 18│ │
@@ -23,4 +23,4 @@
 │ ↑↓ Select   Enter Replace   Esc Back                                         │
 └──────────────────────────────────────────────────────────────────────────────┘
 
-Styled buffer FNV: a89274be0f79f815
+Styled buffer FNV: 407ee6a80ef1f91e

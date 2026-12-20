@@ -83,22 +83,21 @@ fn run_with_fallback(
     kind: TargetKind,
     mut run: impl FnMut(&[&str]) -> Option<CmdOut>,
 ) -> Option<Vec<u8>> {
-    let domain = kind == TargetKind::Domain;
+    if kind != TargetKind::Domain {
+        let out = run(&[target, "--json", "--timeout", "8s"])?;
+        return valid_output(out.success, out.stdout);
+    }
     if !legacy.load(Ordering::Relaxed) {
-        let out = if domain {
-            run(&[
-                "investigate",
-                target,
-                "--json",
-                "--cloud-ranges",
-                "--enrich",
-                "rpki,ct",
-                "--timeout",
-                "18s",
-            ])?
-        } else {
-            run(&[target, "--json", "--cloud-ranges", "--timeout", "12s"])?
-        };
+        let out = run(&[
+            "investigate",
+            target,
+            "--json",
+            "--cloud-ranges",
+            "--enrich",
+            "rpki,ct",
+            "--timeout",
+            "5s",
+        ])?;
         if let Some(output) = valid_output(out.success, out.stdout) {
             return Some(output);
         }
@@ -107,11 +106,7 @@ fn run_with_fallback(
         }
         legacy.store(true, Ordering::Relaxed);
     }
-    let out = if domain {
-        run(&["investigate", target, "--json", "--timeout", "16s"])?
-    } else {
-        run(&[target, "--json", "--timeout", "12s"])?
-    };
+    let out = run(&["investigate", target, "--json", "--timeout", "5s"])?;
     valid_output(out.success, out.stdout)
 }
 
@@ -122,10 +117,15 @@ fn is_unknown_flag_err(stderr: &[u8]) -> bool {
         || msg.contains("unrecognized")
         || msg.contains("unknown option")
         || msg.contains("unexpected argument")
+        || msg.contains("require investigate")
 }
 
 fn valid_output(success: bool, bytes: Vec<u8>) -> Option<Vec<u8>> {
-    (success && !bytes.trim_ascii().is_empty()).then_some(bytes)
+    let trimmed = bytes.trim_ascii();
+    if trimmed.is_empty() {
+        return None;
+    }
+    (success || trimmed.starts_with(b"{")).then_some(bytes)
 }
 
 fn execute(bin: &Path, args: &[&str]) -> Option<CmdOut> {
@@ -139,7 +139,7 @@ fn execute(bin: &Path, args: &[&str]) -> Option<CmdOut> {
     let stderr = child.stderr.take()?;
     let out_reader = std::thread::spawn(move || read_bounded(stdout, MAX_CLI_STDOUT));
     let err_reader = std::thread::spawn(move || read_bounded(stderr, MAX_CLI_STDERR));
-    let status = wait_bounded(&mut child, Duration::from_secs(20))?;
+    let status = wait_bounded(&mut child, Duration::from_secs(24))?;
     Some(CmdOut {
         success: status.success(),
         stdout: out_reader.join().ok()?,
@@ -377,9 +377,15 @@ fn values(v: &Value) -> Vec<String> {
 }
 
 fn parse_dns_health(diag: &Value, d: &mut WhodisDossier) {
-    let h = diag
-        .get("dnssec_hygiene")
-        .unwrap_or(&diag["dns"]["dnssec_hygiene"]);
+    let h = [
+        diag.get("dnssec_hygiene"),
+        diag.get("dns").and_then(|x| x.get("dnssec_hygiene")),
+        diag.get("delegation").and_then(|x| x.get("dnssec_hygiene")),
+    ]
+    .into_iter()
+    .flatten()
+    .find(|v| v.is_object())
+    .unwrap_or(&Value::Null);
     let near = &h["near_expiry_signatures"];
     d.dnssec_hygiene = DnssecHygiene {
         weak_algorithms: values(&h["weak_algorithms"]),
@@ -393,22 +399,63 @@ fn parse_dns_health(diag: &Value, d: &mut WhodisDossier) {
             .as_bool()
             .or_else(|| diag["rdap_dns_ds_match"].as_bool()),
     };
-    let health = diag
-        .get("delegation_health")
-        .or_else(|| {
-            diag.get("delegation")
-                .and_then(|x| x.get("delegation_health"))
-        })
-        .or_else(|| diag.get("delegation").and_then(|x| x.get("health")))
-        .or_else(|| diag.get("dns").and_then(|x| x.get("delegation_health")))
-        .unwrap_or(&Value::Null);
-    d.delegation_health = DelegationHealth {
-        lame_count: number(&health["lame_count"]),
-        glue_ok: health["glue_ok"].as_bool(),
-        soa_ok: health["soa_ok"].as_bool(),
+    let health = [
+        diag.get("delegation_health"),
+        diag.get("delegation")
+            .and_then(|x| x.get("delegation_health")),
+        diag.get("delegation").and_then(|x| x.get("health")),
+        diag.get("dns").and_then(|x| x.get("delegation_health")),
+    ]
+    .into_iter()
+    .flatten()
+    .find(|v| v.is_object())
+    .unwrap_or(&Value::Null);
+    d.delegation_health = parse_delegation_health(health);
+}
+
+fn parse_delegation_health(health: &Value) -> DelegationHealth {
+    let has_v6_zone = !str_field(health, "zone").is_empty()
+        || health["child_ns"].as_array().is_some_and(|a| !a.is_empty());
+    let lame_count = number(&health["lame_count"]).or_else(|| {
+        health["lame_servers"]
+            .as_array()
+            .map(|a| a.len() as u32)
+            .or_else(|| has_v6_zone.then_some(0))
+    });
+    let tcp_ok = health["tcp_ok"].as_bool().or_else(|| {
+        health["tcp_failures"]
+            .as_array()
+            .map(Vec::is_empty)
+            .or_else(|| has_v6_zone.then_some(true))
+    });
+    DelegationHealth {
+        lame_count,
+        glue_ok: health["glue_ok"]
+            .as_bool()
+            .or_else(|| delegation_glue_ok(health, has_v6_zone)),
+        soa_ok: health["soa_ok"]
+            .as_bool()
+            .or_else(|| delegation_soa_ok(health)),
         edns_ok: health["edns_ok"].as_bool(),
-        tcp_ok: health["tcp_ok"].as_bool(),
-    };
+        tcp_ok,
+    }
+}
+
+fn delegation_soa_ok(health: &Value) -> Option<bool> {
+    let map = health["soa_serials"].as_object()?;
+    let mut vals = map.values().filter_map(Value::as_u64);
+    let first = vals.next()?;
+    Some(vals.all(|v| v == first))
+}
+
+fn delegation_glue_ok(health: &Value, has_v6_zone: bool) -> Option<bool> {
+    if !has_v6_zone {
+        return None;
+    }
+    let bad = health["findings"]
+        .as_array()
+        .is_some_and(|arr| arr.iter().any(|f| str_field(f, "id").contains("glue")));
+    Some(!bad)
 }
 
 fn parse_dane(tlsa: &Value, out: &mut DaneInfo) {
@@ -593,6 +640,14 @@ fn parse_mail(diag: &Value, d: &mut WhodisDossier) {
                 .and_then(Value::as_bool)
                 .unwrap_or(false);
         }
+    }
+    if let Some(policies) = diag.get("policies") {
+        d.mail.mta_sts |= policies["mta_sts"]
+            .as_array()
+            .is_some_and(|a| !a.is_empty());
+        d.mail.tls_rpt |= policies["tls_rpt"]
+            .as_array()
+            .is_some_and(|a| !a.is_empty());
     }
     parse_mail_records(d);
 }
@@ -948,11 +1003,63 @@ mod tests {
         assert_eq!(
             calls,
             [
-                "investigate example.org --json --cloud-ranges --enrich rpki,ct --timeout 18s",
-                "investigate example.org --json --timeout 16s",
-                "investigate example.org --json --timeout 16s"
+                "investigate example.org --json --cloud-ranges --enrich rpki,ct --timeout 5s",
+                "investigate example.org --json --timeout 5s",
+                "investigate example.org --json --timeout 5s"
             ]
         );
+    }
+
+    #[test]
+    fn partial_error_nonzero_exit_keeps_valid_json_report() {
+        let legacy = AtomicBool::new(false);
+        let payload = br#"{"schema_version":6,"reports":[{"subject":{"canonical":"example.com"},"errors":[{"message":"enrichment returned HTTP 502"}]}]}"#;
+        let out = run_with_fallback(&legacy, "example.com", TargetKind::Domain, |_| {
+            Some(CmdOut {
+                success: false,
+                stdout: payload.to_vec(),
+                stderr: b"whodis: 1 of 1 operations completed with errors".to_vec(),
+            })
+        })
+        .expect("valid JSON stdout preserved despite rc=1");
+        let root: Value = serde_json::from_slice(&out).unwrap();
+        let d = parse_response(&root, "example.com", TargetKind::Domain).unwrap();
+        assert_eq!(d.target, "example.com");
+        assert_eq!(d.errors, ["enrichment returned HTTP 502"]);
+        assert!(!legacy.load(Ordering::Relaxed));
+    }
+
+    #[test]
+    fn parses_live_v26_delegation_health_and_policy_map() {
+        let data = json!({
+            "schema_version": 6,
+            "reports": [{
+                "diagnosis": {
+                    "delegation": {
+                        "dnssec_hygiene": {"cds_consistency": "consistent"},
+                        "delegation_health": {
+                            "zone": "example.test",
+                            "child_ns": ["ns1.example.test", "ns2.example.test"],
+                            "soa_serials": {"ns1.example.test": 42, "ns2.example.test": 42},
+                            "lame_servers": ["ns3.example.test"],
+                            "tcp_failures": ["ns4.example.test"]
+                        }
+                    },
+                    "policies": {
+                        "mta_sts": ["v=STSv1; id=1;"],
+                        "tls_rpt": ["v=TLSRPTv1; rua=mailto:ops@example.test;"]
+                    }
+                }
+            }]
+        });
+        let d = parse_response(&data, "example.test", TargetKind::Domain).unwrap();
+        assert_eq!(d.dnssec_hygiene.cds_consistency, "consistent");
+        assert_eq!(d.delegation_health.lame_count, Some(1));
+        assert_eq!(d.delegation_health.tcp_ok, Some(false));
+        assert_eq!(d.delegation_health.soa_ok, Some(true));
+        assert_eq!(d.delegation_health.glue_ok, Some(true));
+        assert!(d.mail.mta_sts);
+        assert!(d.mail.tls_rpt);
     }
 
     #[test]
@@ -960,10 +1067,7 @@ mod tests {
         let legacy = AtomicBool::new(false);
         for kind in [TargetKind::Ip, TargetKind::Cidr, TargetKind::Asn] {
             let data = run_with_fallback(&legacy, "target", kind, |args| {
-                assert_eq!(
-                    args,
-                    ["target", "--json", "--cloud-ranges", "--timeout", "12s"]
-                );
+                assert_eq!(args, ["target", "--json", "--timeout", "8s"]);
                 Some(CmdOut {
                     success: true,
                     stdout: b"{\"subject\":{\"canonical\":\"target\"}}".to_vec(),

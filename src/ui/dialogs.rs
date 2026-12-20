@@ -41,19 +41,15 @@ pub(super) fn picker(
     } else {
         list.width
     };
-    let entries = items
+    let labels: Vec<(&'static str, String)> = items
         .iter()
-        .map(|k| {
-            (
-                k.title(),
-                if state.config.is_channel_disabled(*k) {
-                    "[OFF]"
-                } else {
-                    ""
-                },
-            )
-        })
-        .collect::<Vec<_>>();
+        .map(|k| (*k, picker_badge(state, *k)))
+        .map(|(k, b)| (k.title(), b))
+        .collect();
+    let entries: Vec<(&str, &str)> = labels
+        .iter()
+        .map(|(title, badge)| (*title, badge.as_str()))
+        .collect();
     results(
         frame,
         Rect {
@@ -84,6 +80,20 @@ pub(super) fn picker(
             fg(AMBER),
         );
     }
+}
+
+fn picker_badge(state: &ViewState, kind: Kind) -> String {
+    if state.config.is_channel_disabled(kind) {
+        return "[OFF]".into();
+    }
+    state
+        .widgets()
+        .iter()
+        .enumerate()
+        .find(|(_, w)| w.kind == kind)
+        .map_or_else(String::new, |(i, _)| {
+            format!("[{:02}]", state.channel_number(i))
+        })
 }
 
 pub(super) fn flights(

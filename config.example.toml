@@ -1,5 +1,5 @@
 # Cybercenter configuration version 2. An empty dashboard collection is
-# initialized in memory with the default sixteen widget positions and written
+# initialized in memory with the default twenty-four widget positions and written
 # as stable dashboard/widget IDs on the first successful save. A wireframe
 # widget accepts mesh = "trefoil", "torus", "mobius", "klein", "lorenz",
 # "harmonic_sphere", "tesseract", "double_helix", "dyson_core", "black_hole",
@@ -52,7 +52,7 @@ radar = 600
 # Slim 1-2 row HOLOCORE top bar mounted flush at row 0 (zero top padding).
 # style: "auto" (1 row standard, 2 rows wide when ai_usage = true), "compact" (1 row),
 #        "dual" (always 2 rows when row2 has active modules), or "off" (hidden).
-# ai_usage: false by default — press U or set true to switch to the usage HUD layout.
+# ai_usage: false by default — use ~ (Toggle usage HUD layout) or set true to enable.
 # Bring your own usage tracker via either:
 #   ai_source  = "/path/to/usage.json"     (or $CYBERCENTER_USAGE_SOURCE)
 #   ai_command = "my-tracker-script --json" (or $CYBERCENTER_USAGE_CMD)
