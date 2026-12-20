@@ -22,6 +22,7 @@ pub(crate) enum Target {
     CycleTopBarStyle,
     OpenTopBarSettings,
     OpenVisibleWidgets,
+    AddAllChannels,
     Quit,
 }
 
@@ -74,6 +75,7 @@ pub(crate) fn items(state: &ViewState, query: &str) -> Vec<Command> {
     let commands = [
         ("Configurations", "G", Key(Char('g'))),
         ("Visible widgets & slots", "", OpenVisibleWidgets),
+        ("Add all missing channels to desk", "", AddAllChannels),
         ("Engage / toggle fullscreen", "E", Key(Enter)),
         ("Replace widget", "R", Key(Char('r'))),
         ("Cycle desk layout", "V", Key(Char('v'))),

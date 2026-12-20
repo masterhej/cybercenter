@@ -11,7 +11,11 @@ fn legacy_migration_is_delayed_until_successful_save() {
     std::fs::write(&path, legacy).unwrap();
     let config = Config::load(Some(&path)).unwrap();
     assert_eq!(config.dashboards.len(), 1);
-    assert_eq!(config.dashboards[0].widgets.len(), 24);
+    assert_eq!(
+        config.dashboards[0].widgets.len(),
+        Dashboard::default_kinds().len()
+    );
+    assert!(config.dashboards[0].widgets.len() >= 78);
     assert_eq!(config.dashboards[0].widgets[0].symbols, ["AMD"]);
     assert_eq!(config.dashboards[0].widgets[0].refresh.stocks, 120);
     assert!(!config.animation);

@@ -93,14 +93,14 @@ pub struct HitRegion {
 
 #[derive(Clone, Debug)]
 pub struct HitMap {
-    pub regions: [Option<HitRegion>; 128],
+    pub regions: [Option<HitRegion>; 256],
     pub focused_inner: Option<Rect>,
 }
 
 impl Default for HitMap {
     fn default() -> Self {
         Self {
-            regions: [None; 128],
+            regions: [None; 256],
             focused_inner: None,
         }
     }
@@ -108,7 +108,7 @@ impl Default for HitMap {
 
 impl HitMap {
     pub fn clear(&mut self) {
-        self.regions = [None; 128];
+        self.regions = [None; 256];
         self.focused_inner = None;
     }
 
@@ -1000,13 +1000,13 @@ mod tests {
     }
 
     #[test]
-    fn hit_map_capacity_is_fixed_at_128() {
+    fn hit_map_capacity_is_fixed_at_256() {
         let mut hits = HitMap::default();
-        for index in 0..128 {
+        for index in 0..256 {
             assert!(hits.push(Rect::new(0, 0, 1, 1), HitTarget::Pane(index)));
         }
         assert!(!hits.push(Rect::new(0, 0, 1, 1), HitTarget::ThemePill));
-        assert_eq!(hits.len(), 128);
+        assert_eq!(hits.len(), 256);
     }
 
     #[test]

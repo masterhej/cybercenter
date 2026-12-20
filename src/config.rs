@@ -5,7 +5,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-pub const MAX_DASHBOARD_WIDGETS: usize = 24;
+pub const MAX_DASHBOARD_WIDGETS: usize = 128;
 pub(crate) const COASTAL_DEFAULT_STATION: &str = "9414290";
 pub(crate) const RELEASE_MAX_REPOS: usize = 12;
 pub(crate) const RELEASE_DEFAULT_REPOS: [&str; 4] = [
@@ -1097,9 +1097,9 @@ impl Widget {
     }
 }
 impl Dashboard {
-    pub fn new(config: &Config) -> Self {
+    pub fn default_kinds() -> &'static [crate::scenes::Kind] {
         use crate::scenes::Kind::*;
-        let kinds = [
+        const KINDS: &[crate::scenes::Kind] = &[
             Stocks,
             Weather,
             WeatherRadar,
@@ -1124,16 +1124,87 @@ impl Dashboard {
             AirQuality,
             StatusDeck,
             ReleaseRadar,
+            Whodis,
+            AuroralOval,
+            EarthContactSheet,
+            RadioAbsorption,
+            FireballArchive,
+            ExoplanetAtlas,
+            FlybyDesk,
+            Magnetometer,
+            EarthRotation,
+            DartTsunami,
+            SoundingDesk,
+            MarsRelief,
+            EclipseShadow,
+            OceanDrifters,
+            SolarButterfly,
+            SaturnOccultation,
+            SubsurfaceLab,
+            SocketMatrix,
+            PathPrism,
+            PodForge,
+            LanReef,
+            TraceLab,
+            LogRadar,
+            BgpStorm,
+            PatchGravity,
+            TorMesh,
+            CtFrontier,
+            MempoolQuarry,
+            OoniPressure,
+            ClockOrrery,
+            FleetRack,
+            EhtArray,
+            CosmicImpact,
+            HarborClockwork,
+            GridHum,
+            GammaLab,
+            RfFoundry,
+            DsnNow,
+            PolarIce,
+            OceanCargo,
+            CanyonRelief,
+            TransitLab,
+            Ridgecrest,
+            SolarRadio,
+            AerosolPrism,
+            GridEclipse,
+            WaveSpectrum,
+            KilaueaPressure,
+            CascadiaGps,
+            SierraSnow,
+            Wasp39,
+            Supernova,
+            PulseLog,
+            Moon,
         ];
+        KINDS
+    }
+    pub fn new(config: &Config) -> Self {
         Self {
             id: new_id(),
             name: "Control wall".into(),
             layout: DeskLayout::default(),
-            widgets: legacy_kinds(kinds, &config.enabled)
+            widgets: legacy_kinds(Self::default_kinds(), &config.enabled)
                 .into_iter()
                 .map(|k| Widget::new(k, config))
                 .collect(),
         }
+    }
+    /// Appends every default channel not yet present on this dashboard, up to `MAX_DASHBOARD_WIDGETS`.
+    pub fn add_missing_default_channels(&mut self, config: &Config) -> usize {
+        let mut added = 0;
+        for &kind in Self::default_kinds() {
+            if self.widgets.len() >= MAX_DASHBOARD_WIDGETS {
+                break;
+            }
+            if !self.widgets.iter().any(|w| w.kind == kind) {
+                self.widgets.push(Widget::new(kind, config));
+                added += 1;
+            }
+        }
+        added
     }
     pub fn duplicate(&self) -> Self {
         let mut copy = self.clone();
@@ -1188,7 +1259,7 @@ impl Dashboard {
             return Err("dashboard name must contain 1–80 characters".into());
         }
         if !(1..=MAX_DASHBOARD_WIDGETS).contains(&self.widgets.len()) {
-            return Err("each dashboard requires one to twenty-four positions".into());
+            return Err("each dashboard requires 1–128 positions".into());
         }
         for widget in &self.widgets {
             valid_id(&widget.id, ids)?;
@@ -1412,12 +1483,10 @@ fn valid_label(value: &str) -> bool {
     value.chars().count() <= 80 && !value.chars().any(char::is_control)
 }
 
-fn legacy_kinds<const N: usize>(
-    mut kinds: [crate::scenes::Kind; N],
-    enabled: &[String],
-) -> [crate::scenes::Kind; N] {
+fn legacy_kinds(kinds: &[crate::scenes::Kind], enabled: &[String]) -> Vec<crate::scenes::Kind> {
+    let mut out = kinds.to_vec();
     if enabled.is_empty() {
-        return kinds;
+        return out;
     }
     let mut allowed: Vec<_> = crate::scenes::PANELS
         .iter()
@@ -1431,12 +1500,12 @@ fn legacy_kinds<const N: usize>(
     if allowed.is_empty() {
         allowed.push(crate::scenes::Kind::Globe);
     }
-    for (index, kind) in kinds.iter_mut().enumerate() {
+    for (index, kind) in out.iter_mut().enumerate() {
         if !allowed.contains(kind) {
             *kind = allowed[index % allowed.len()];
         }
     }
-    kinds
+    out
 }
 fn matches_legacy_kind(kind: crate::scenes::Kind, entry: &str) -> bool {
     let normalized = entry.to_ascii_lowercase().replace([' ', '-'], "_");

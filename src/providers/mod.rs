@@ -350,6 +350,7 @@ pub struct FeedManager {
     provider_next: HashMap<&'static str, u64>,
     publish_all: bool,
     dirty_entries: HashSet<String>,
+    active_instances: Option<HashSet<String>>,
     cache_dir: Option<PathBuf>,
     cache_writes: u8,
 }
@@ -385,9 +386,22 @@ impl FeedManager {
             provider_next: HashMap::new(),
             publish_all: true,
             dirty_entries: HashSet::new(),
+            active_instances: None,
             cache_dir,
             cache_writes: 0,
         }
+    }
+
+    /// Restrict network scheduling to the given visible widget IDs while retaining
+    /// cached entries for all widgets on the dashboard.
+    pub fn set_active_instances(&mut self, ids: impl IntoIterator<Item = String>) {
+        self.active_instances = Some(ids.into_iter().collect());
+    }
+
+    fn is_binding_active(&self, binding: &Binding) -> bool {
+        self.active_instances
+            .as_ref()
+            .is_none_or(|active| active.contains(&binding.instance))
     }
 
     /// Configure only widgets on the currently visible dashboard.
@@ -686,17 +700,20 @@ impl FeedManager {
             return;
         }
         let now = now();
-        // On an idle frame no requests are due; don't build or sort owned keys.
+        // On an idle frame no active requests are due; don't build or sort owned keys.
         if !self.bindings.iter().any(|b| {
-            self.entries
-                .get(&b.key)
-                .is_some_and(|entry| self.is_due(entry, now))
+            self.is_binding_active(b)
+                && self
+                    .entries
+                    .get(&b.key)
+                    .is_some_and(|entry| self.is_due(entry, now))
         }) {
             return;
         }
         let mut keys: Vec<_> = self
             .bindings
             .iter()
+            .filter(|b| self.is_binding_active(b))
             .map(|b| b.key.clone())
             .collect::<HashSet<_>>()
             .into_iter()

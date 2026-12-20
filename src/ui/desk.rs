@@ -762,6 +762,7 @@ mod tests {
         config.ensure_dashboards();
         let template = config.clone();
         let widgets = &mut config.dashboards[0].widgets;
+        widgets.truncate(widget_count);
         while widgets.len() < widget_count {
             widgets.push(crate::config::Widget::new(
                 crate::scenes::Kind::PulseLog,
@@ -857,8 +858,8 @@ mod tests {
             .unwrap();
     }
 
-    fn render_desk_text(width: u16, height: u16, selected: usize) -> String {
-        let state = control_desk_state(24, selected);
+    fn render_desk_text_n(count: usize, width: u16, height: u16, selected: usize) -> String {
+        let state = control_desk_state(count, selected);
         let mut terminal = Terminal::new(TestBackend::new(width, height)).unwrap();
         terminal
             .draw(|frame| draw(frame, &state, &Sources::new()))
@@ -870,6 +871,10 @@ mod tests {
             .iter()
             .map(|c| c.symbol())
             .collect()
+    }
+
+    fn render_desk_text(width: u16, height: u16, selected: usize) -> String {
+        render_desk_text_n(24, width, height, selected)
     }
 
     #[test]
@@ -922,5 +927,15 @@ mod tests {
             .collect();
         assert!(text_2row.contains("01–21"));
         assert!(text_2row.contains("PgUp/Dn  1/2"));
+
+        // Default 78-channel desk fills the entire 160x50 rail (44 rows + pager, Whodis at #25).
+        let full_count = crate::config::Dashboard::default_kinds().len();
+        let full_p1 = render_desk_text_n(full_count, 160, 50, 0);
+        assert!(full_p1.contains("01–44"));
+        assert!(full_p1.contains("25 WHODIS DOMAIN"));
+        assert!(full_p1.contains("PgUp/Dn  1/2"));
+        let full_p2 = render_desk_text_n(full_count, 160, 50, 44);
+        assert!(full_p2.contains(&format!("45–{full_count:02}")));
+        assert!(full_p2.contains("PgUp/Dn  2/2"));
     }
 }

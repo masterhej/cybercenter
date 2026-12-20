@@ -3407,7 +3407,10 @@ mod tests {
     #[test]
     fn source_info_distinguishes_local_art() {
         assert!(source_lines(Kind::Matrix, &BTreeMap::new(), 0)[0].contains("LOCAL"));
-        assert_eq!(panel_count(&state()), 24);
+        assert_eq!(
+            panel_count(&state()),
+            crate::config::Dashboard::default_kinds().len()
+        );
         assert_eq!(utc_stamp(1_704_067_200), "2024-01-01 00:00:00 UTC");
         let display = BTreeMap::new();
         assert!(
@@ -3509,7 +3512,10 @@ mod tests {
         view.config.dashboards[0].widgets[4].kind = Kind::Weather;
         assert_eq!(view.widget().kind, Kind::Weather);
         assert!(text(&screen(160, 50, &view)).contains("5 WEATHER"));
-        assert_eq!(panel_count(&view), 24);
+        assert_eq!(
+            panel_count(&view),
+            crate::config::Dashboard::default_kinds().len()
+        );
     }
     #[test]
     fn duplicate_instances_resolve_only_their_own_snapshots() {

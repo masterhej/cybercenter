@@ -188,6 +188,13 @@ impl App {
             .collect()
     }
 
+    fn sync_active_feeds(&mut self) {
+        let visible = self.view.visible_widget_indices();
+        let widgets = self.view.widgets();
+        self.feeds
+            .set_active_instances(visible.into_iter().map(|i| widgets[i].id.clone()));
+    }
+
     fn configure_feeds(&mut self) {
         self.view.normalize_selection();
         self.hits.clear();
@@ -198,6 +205,7 @@ impl App {
             std::env::var(name).ok()
         });
         self.feeds.configure(&widgets, &resolved);
+        self.sync_active_feeds();
         self.snapshots.retain(|key, _| match key.as_str() {
             "system" => widgets.iter().any(|w| needs_host(w.kind)),
             "moon" => widgets.iter().any(|w| w.kind == Kind::Moon),
@@ -317,6 +325,7 @@ impl App {
     }
 
     fn poll_feeds(&mut self) -> bool {
+        self.sync_active_feeds();
         let updates = self.feeds.poll_updates();
         let changed = !updates.is_empty();
         for snapshot in updates {
@@ -1793,9 +1802,24 @@ impl App {
             Target::CycleTopBarStyle => self.cycle_top_bar_style(),
             Target::OpenTopBarSettings => self.open_top_bar_settings(),
             Target::OpenVisibleWidgets => self.open_visible_widgets_settings(),
+            Target::AddAllChannels => self.add_all_channels(),
             Target::Quit => return true,
         }
         false
+    }
+    fn add_all_channels(&mut self) {
+        let mut candidate = self.view.config.clone();
+        let template = candidate.clone();
+        let added =
+            candidate.dashboards[self.view.dashboard].add_missing_default_channels(&template);
+        if added == 0 {
+            self.view.notice = "All built-in channels are already on this desk".into();
+            return;
+        }
+        if self.save_candidate(candidate) {
+            self.configure_feeds();
+            self.view.notice = format!("Added {added} channels to desk");
+        }
     }
     fn cycle_wireframe_mesh(&mut self) {
         let mut candidate = self.view.config.clone();
@@ -3711,6 +3735,7 @@ mod tests {
     #[test]
     fn control_desk_paging_matches_rail_height_across_viewports() {
         let mut a = app();
+        a.view.config.dashboards[0].widgets.truncate(24);
         a.resize(120, 40);
         a.set_desk_hero(0);
         let custom_pins = [Some(2), Some(3), Some(4), Some(5), Some(6)];
@@ -3743,6 +3768,20 @@ mod tests {
         a.set_desk_hero(0);
         a.control(KeyCode::PageDown);
         assert_eq!(a.view.selected, 0);
+
+        // Full default 78-channel desk fills tall terminals (160x50 -> 44 rows/page).
+        let mut full = app();
+        assert_eq!(
+            full.view.widgets().len(),
+            crate::config::Dashboard::default_kinds().len()
+        );
+        full.resize(160, 50);
+        full.set_desk_hero(0);
+        full.control(KeyCode::PageDown);
+        assert_eq!(full.view.selected, 44);
+        full.control(KeyCode::PageUp);
+        assert_eq!(full.view.selected, 0);
         let _ = std::fs::remove_file(a.path);
+        let _ = std::fs::remove_file(full.path);
     }
 }

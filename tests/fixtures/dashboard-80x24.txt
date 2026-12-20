@@ -18,9 +18,9 @@
  │ 16 OPSEC MAINFRAME  ·│ │       ⢹⡏⡇⡞⡆⡇⠛   ⠁    ⠈⡶⢹⢠⢳⢸⠘⠃   ⠈    ⢱⡇⡇⡞⡆⡇⠙      │
  │ 17 COASTAL SIGNAL   ·│ │         ⠘⠁⠘     ⠁       ⠛⠈⠃     ⠈      ⠘⠁⠉        │
  │ 18 GRID PULSE       ·│ │         ⠁       ⠁       ⠈       ⠈       ⠈         │
- │ PgUp/Dn  1/2         │ ┃ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰··|···  RMS -10.3 dBFS ┃
+ │ PgUp/Dn  1/5         │ ┃ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰··|···  RMS -10.3 dBFS ┃
  └──────────────────────┘ ┗━━─────────────────────────────────── ▸ E Engage ━━┛
 ────────────────────────────────────────────────────────────────────────────────
  WASD Move  E Engage  R Replace  G Config  V Layout  T Rotate  Tab Ch     ▸ RUN
 
-Styled buffer FNV: 50b9d3d4fe049011
+Styled buffer FNV: bbf5b66e50600116

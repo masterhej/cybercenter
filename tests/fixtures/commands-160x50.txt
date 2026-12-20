@@ -1,52 +1,52 @@
 ▌CYBERCENTER ┃ 01/02 ▸ Control wall ┃ » [INFO · THREAT] NetAPI feed: 33,849 compromised IPs across 14 regions               ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┌ CHANNELS ────── 01–24 ──┐ ┏━━ ▸ 05 AUDIO ANALYZER ──────────────────────────────────────────────────────── [SIM] ━━┓ ┌ 12 SYSTEM TELEMETRY ─────────── SIM ┐
+ ┌ CHANNELS ────── 01–44 ──┐ ┏━━ ▸ 05 AUDIO ANALYZER ──────────────────────────────────────────────────────── [SIM] ━━┓ ┌ 12 SYSTEM TELEMETRY ─────────── SIM ┐
  │ 01 MARKET TAPE         3│ ┃  Wave   FFT   XY Phase   Waterfall   Radial   VU/RTA   3D Wave                A/D Mode ┃ │ CPU                           31.3% │
  │ 02 WEATHER             ·│ │  MICROPHONE                                                        DEMO  PK -3.5 dBFS  │ │ 100 ⠁ ⠁ ⠁⠁⠁ ⠁ ⠁ ⠁ ⠁⠈⠁ ⠁ ⠉ ⠁ ⠁⠈⠁ ⠁ ⠉ │
- │ 03 WEATHER RADA┌ [Tab] COMMANDS | CONFIGURATIONS ───────────────────────────────────────────────────────────────────────────── 27 matches ┐    ⠈    ⠈    ⠈ │
+ │ 03 WEATHER RADA┌ [Tab] COMMANDS | CONFIGURATIONS ───────────────────────────────────────────────────────────────────────────── 82 matches ┐    ⠈    ⠈    ⠈ │
  │ 04 SOLAR ACTIVI│                                                                                                                          │⠄ ⠄ ⢀⠤⠤⠒⠒⠤⢄⣀⣀⡀⠌ │
  │▸05 AUDIO ANALYZ│  ~ channel▏                                                                                                              │⠒⠒⠒⠒⠋ ⠅⠅⠅⠅⢐⠅⢕⠈⠒ │
  │ 06 WIREFRAME   │                                                                                                                          │⠤⠤⠔⠒⠒⠒⠒⠒⠦⠤⠤⠤⠴⠒⠢ │
- │ 07 ORBITAL OBJE│   Inspect channel source                                                                                              X  │······    43.3% │
- │ 08 AIR TRAFFIC │   Next channel page                                                                                                PgDn  │···  39%  V:50% │
- │ 09 NETWORK THRE│   Previous channel page                                                                                            PgUp  │↓1.5M/s ↑425K/s │
- │ 10 GLOBAL THREA│ ▸ Channel 01  MARKET TAPE                                                                                          Jump  │ R31M/s W5.7M/s │
- │ 11 SEISMOLOGY  │   Channel 02  WEATHER                                                                                              Jump  │      Load 2.82 │
- │ 12 SYSTEM TELEM│   Channel 03  WEATHER RADAR                                                                                        Jump  │                │
- │ 13 MATRIX      │   Channel 04  SOLAR ACTIVITY                                                                                       Jump  │                │
- │ 14 STARFIELD   │   Channel 05  AUDIO ANALYZER                                                                                       Jump  │                │
- │ 15 PLASMA      │   Channel 06  WIREFRAME                                                                                            Jump  │────────────────┘
- │ 16 OPSEC MAINFR│   Channel 07  ORBITAL OBJECTS                                                                                      Jump  │
- │ 17 COASTAL SIGN│   Channel 08  AIR TRAFFIC                                                                                          Jump  │───────── OPSEC ┐
- │ 18 GRID PULSE  │   Channel 09  NETWORK THREATS                                                                                      Jump  │ipes4D   Term   │
- │ 19 WAVE WATCH  │   Channel 10  GLOBAL THREATS                                                                                       Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │ 20 RIVER GAUGE │   Channel 11  SEISMOLOGY                                                                                           Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │ 21 YIELD CURVE │   Channel 12  SYSTEM TELEMETRY                                                                                     Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │ 22 AIR QUALITY │   Channel 13  MATRIX                                                                                               Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │ 23 STATUS DECK │   Channel 14  STARFIELD                                                                                            Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │ 24 RELEASE RADA│   Channel 15  PLASMA                                                                                               Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │                │   Channel 16  OPSEC MAINFRAME                                                                                      Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │                │   Channel 17  COASTAL SIGNAL                                                                                       Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │                │   Channel 18  GRID PULSE                                                                                           Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │                │   Channel 19  WAVE WATCH                                                                                           Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │                │   Channel 20  RIVER GAUGE                                                                                          Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │                │   Channel 21  YIELD CURVE                                                                                          Jump  │────────────────┘
- │                │   Channel 22  AIR QUALITY                                                                                          Jump  │
- │                │   Channel 23  STATUS DECK                                                                                          Jump  │─────────── SIM ┐
- │                │   Channel 24  RELEASE RADAR                                                                                        Jump  │Relief  [TOUR]  │
- │                │                                                                                                                          │PS              │
- │                │                                                                                                                          │ 4759 IPS       │
- │                │                                                                                                                          │                │
- │                │                                                                                                                          │ploit AS14061   │
- │                │                                                                                                                          │                │
- │                │                                                                                                                          │                │
- │                │                                                                                                                          │                │
- │                │                                                                                                                          │                │
- │                │                                                                                                                          │                │
- │                │ ↑↓ Select   Enter Run   Tab Configurations   Esc Close                                                                   │                │
- │                └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘                │
- │                         │ │   77.23 ⢕⢕⠈⠅⠅⢕⡀⢐⢕⢐⢐⠅⢕⠛⠣⠎⠈⣶⢾⠁⠅⠅⠅⠅⠅⢕⡀ ⢕⢐ │ │W/S Pick  +/- Zoom  V View  T Lock/Tour  │ │                                         │
+ │ 07 ORBITAL OBJE│   Add all missing channels to desk                                                                                       │······    43.3% │
+ │ 08 AIR TRAFFIC │   Inspect channel source                                                                                              X  │···  39%  V:50% │
+ │ 09 NETWORK THRE│   Next channel page                                                                                                PgDn  │↓1.5M/s ↑425K/s │
+ │ 10 GLOBAL THREA│ ▸ Previous channel page                                                                                            PgUp  │ R31M/s W5.7M/s │
+ │ 11 SEISMOLOGY  │   Channel 01  MARKET TAPE                                                                                          Jump  │      Load 2.82 │
+ │ 12 SYSTEM TELEM│   Channel 02  WEATHER                                                                                              Jump  │                │
+ │ 13 MATRIX      │   Channel 03  WEATHER RADAR                                                                                        Jump  │                │
+ │ 14 STARFIELD   │   Channel 04  SOLAR ACTIVITY                                                                                       Jump  │                │
+ │ 15 PLASMA      │   Channel 05  AUDIO ANALYZER                                                                                       Jump  │────────────────┘
+ │ 16 OPSEC MAINFR│   Channel 06  WIREFRAME                                                                                            Jump  │
+ │ 17 COASTAL SIGN│   Channel 07  ORBITAL OBJECTS                                                                                      Jump  │───────── OPSEC ┐
+ │ 18 GRID PULSE  │   Channel 08  AIR TRAFFIC                                                                                          Jump  │ipes4D   Term   │
+ │ 19 WAVE WATCH  │   Channel 09  NETWORK THREATS                                                                                      Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 20 RIVER GAUGE │   Channel 10  GLOBAL THREATS                                                                                       Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 21 YIELD CURVE │   Channel 11  SEISMOLOGY                                                                                           Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 22 AIR QUALITY │   Channel 12  SYSTEM TELEMETRY                                                                                     Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 23 STATUS DECK │   Channel 13  MATRIX                                                                                               Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 24 RELEASE RADA│   Channel 14  STARFIELD                                                                                            Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 25 WHODIS DOMAI│   Channel 15  PLASMA                                                                                               Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 26 AURORAL OVAL│   Channel 16  OPSEC MAINFRAME                                                                                      Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 27 EARTH L1 EPI│   Channel 17  COASTAL SIGNAL                                                                                       Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 28 HF ABSORPTIO│   Channel 18  GRID PULSE                                                                                           Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 29 CNEOS BOLIDE│   Channel 19  WAVE WATCH                                                                                           Jump  │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 30 EXOPLANET AT│   Channel 20  RIVER GAUGE                                                                                          Jump  │────────────────┘
+ │ 31 ASTEROID FLY│   Channel 21  YIELD CURVE                                                                                          Jump  │
+ │ 32 MAGNETOMETER│   Channel 22  AIR QUALITY                                                                                          Jump  │─────────── SIM ┐
+ │ 33 EARTH ROTATI│   Channel 23  STATUS DECK                                                                                          Jump  │Relief  [TOUR]  │
+ │ 34 DART TSUNAMI│   Channel 24  RELEASE RADAR                                                                                        Jump  │PS              │
+ │ 35 RADIOSONDE  │   Channel 25  WHODIS DOMAIN INTEL                                                                                  Jump  │ 4759 IPS       │
+ │ 36 MARS MOLA 3D│   Channel 26  AURORAL OVAL                                                                                         Jump  │                │
+ │ 37 SOLAR ECLIPS│   Channel 27  EARTH L1 EPIC                                                                                        Jump  │ploit AS14061   │
+ │ 38 OCEAN DRIFTE│   Channel 28  HF ABSORPTION                                                                                        Jump  │                │
+ │ 39 SOLAR BUTTER│   Channel 29  CNEOS BOLIDES                                                                                        Jump  │                │
+ │ 40 SATURN RINGS│   Channel 30  EXOPLANET ATLAS                                                                                      Jump  │                │
+ │ 41 SUBSURFACE L│   Channel 31  ASTEROID FLYBY                                                                                       Jump  │                │
+ │ 42 SOCKET MATRI│                                                                                                                          │                │
+ │ 43 PATH PRISM  │ ↑↓ Select   Enter Run   Tab Configurations   Esc Close                                                                   │                │
+ │ 44 POD FORGE   └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘                │
+ │ PgUp/Dn  1/2            │ │   77.23 ⢕⢕⠈⠅⠅⢕⡀⢐⢕⢐⢐⠅⢕⠛⠣⠎⠈⣶⢾⠁⠅⠅⠅⠅⠅⢕⡀ ⢕⢐ │ │W/S Pick  +/- Zoom  V View  T Lock/Tour  │ │                                         │
  └─────────────────────────┘ └────────────────────────────────────────┘ └─────────────────────────────────────────┘ └─────────────────────────────────────────┘
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  WASD Move  E Engage  R Replace  G Config  V Layout  T Rotate  Tab Ch  C Theme  X Src  ~ Cmds  Z Help  QQ Quit     ▸ RUN  /  MINT · DESK  /  30 FPS  /  ROTATE
 
-Styled buffer FNV: fec0fe2ab2a922c5
+Styled buffer FNV: a303d3dbe54c043f

@@ -1,5 +1,5 @@
 ▌CYBERCENTER ┃ 01/02 ▸ Control wall ┃ » [INFO · THREAT] NetAPI feed: 33,849 compromised IPs across 14 regions               ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┌ CHANNELS ────── 01–24 ──┐ ┏━━ ▸ 05 AUDIO ANALYZER ──────────────────────────────────────────────────────── [SIM] ━━┓ ┌ 12 SYSTEM TELEMETRY ─────────── SIM ┐
+ ┌ CHANNELS ────── 01–44 ──┐ ┏━━ ▸ 05 AUDIO ANALYZER ──────────────────────────────────────────────────────── [SIM] ━━┓ ┌ 12 SYSTEM TELEMETRY ─────────── SIM ┐
  │ 01 MARKET TAPE         3│ ┃  Wave   FFT   XY Phase   Waterfall   Radial   VU/RTA   3D Wave                A/D Mode ┃ │ CPU                           31.3% │
  │ 02 WEATHER             ·│ │  MICROPHONE                                                        DEMO  PK -3.5 dBFS  │ │ 100 ⠁ ⠁ ⠁⠁⠁ ⠁ ⠁ ⠁ ⠁⠈⠁ ⠁ ⠉ ⠁ ⠁⠈⠁ ⠁ ⠉ │
  │ 03 WEATHER RADA┌ [Tab] COMMANDS | CONFIGURATIONS ─────────────────────────────────────────────────────────────────────────────────────────┐    ⠈    ⠈    ⠈ │
@@ -24,29 +24,29 @@
  │ 22 AIR QUALITY │  8 AIR TRAFFIC                                                                                                           │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
  │ 23 STATUS DECK │  9 NETWORK THREATS                                                                                                       │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
  │ 24 RELEASE RADA│ 10 GLOBAL THREATS                                                                                                        │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │                │ 11 SEISMOLOGY                                                                                                            │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │                │ 12 SYSTEM TELEMETRY                                                                                                      │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │                │ 13 MATRIX                                                                                                                │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │                │ 14 STARFIELD                                                                                                             │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │                │ 15 PLASMA                                                                                                                │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
- │                │ 16 OPSEC MAINFRAME                                                                                                       │────────────────┘
- │                │ 17 COASTAL SIGNAL                                                                                                        │
- │                │ 18 GRID PULSE                                                                                                            │─────────── SIM ┐
- │                │ 19 WAVE WATCH                                                                                                            │Relief  [TOUR]  │
- │                │ 20 RIVER GAUGE                                                                                                           │PS              │
- │                │ 21 YIELD CURVE                                                                                                           │ 4759 IPS       │
- │                │ 22 AIR QUALITY                                                                                                           │                │
- │                │ 23 STATUS DECK                                                                                                           │ploit AS14061   │
- │                │ 24 RELEASE RADAR                                                                                                         │                │
- │                │                                                                                                                          │                │
- │                │                                                                                                                          │                │
- │                │                                                                                                                          │                │
- │                │ ↑/↓ or W/S Field   Enter/E/Space Activate   ←/A/Esc Sections                                                             │                │
- │                │ [/] Dashboard   Ctrl+S Save   Tab Commands                                                                               │                │
- │                └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘                │
- │                         │ │   77.23 ⢕⢕⠈⠅⠅⢕⡀⢐⢕⢐⢐⠅⢕⠛⠣⠎⠈⣶⢾⠁⠅⠅⠅⠅⠅⢕⡀ ⢕⢐ │ │W/S Pick  +/- Zoom  V View  T Lock/Tour  │ │                                         │
+ │ 25 WHODIS DOMAI│ 11 SEISMOLOGY                                                                                                            │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 26 AURORAL OVAL│ 12 SYSTEM TELEMETRY                                                                                                      │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 27 EARTH L1 EPI│ 13 MATRIX                                                                                                                │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 28 HF ABSORPTIO│ 14 STARFIELD                                                                                                             │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 29 CNEOS BOLIDE│ 15 PLASMA                                                                                                                │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+ │ 30 EXOPLANET AT│ 16 OPSEC MAINFRAME                                                                                                       │────────────────┘
+ │ 31 ASTEROID FLY│ 17 COASTAL SIGNAL                                                                                                        │
+ │ 32 MAGNETOMETER│ 18 GRID PULSE                                                                                                            │─────────── SIM ┐
+ │ 33 EARTH ROTATI│ 19 WAVE WATCH                                                                                                            │Relief  [TOUR]  │
+ │ 34 DART TSUNAMI│ 20 RIVER GAUGE                                                                                                           │PS              │
+ │ 35 RADIOSONDE  │ 21 YIELD CURVE                                                                                                           │ 4759 IPS       │
+ │ 36 MARS MOLA 3D│ 22 AIR QUALITY                                                                                                           │                │
+ │ 37 SOLAR ECLIPS│ 23 STATUS DECK                                                                                                           │ploit AS14061   │
+ │ 38 OCEAN DRIFTE│ 24 RELEASE RADAR                                                                                                         │                │
+ │ 39 SOLAR BUTTER│ 25 WHODIS DOMAIN INTEL                                                                                                   │                │
+ │ 40 SATURN RINGS│ 26 AURORAL OVAL                                                                                                          │                │
+ │ 41 SUBSURFACE L│ 27 EARTH L1 EPIC                                                                                                         │                │
+ │ 42 SOCKET MATRI│ ↑/↓ or W/S Field   Enter/E/Space Activate   ←/A/Esc Sections                                                             │                │
+ │ 43 PATH PRISM  │ [/] Dashboard   Ctrl+S Save   Tab Commands                                                                               │                │
+ │ 44 POD FORGE   └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘                │
+ │ PgUp/Dn  1/2            │ │   77.23 ⢕⢕⠈⠅⠅⢕⡀⢐⢕⢐⢐⠅⢕⠛⠣⠎⠈⣶⢾⠁⠅⠅⠅⠅⠅⢕⡀ ⢕⢐ │ │W/S Pick  +/- Zoom  V View  T Lock/Tour  │ │                                         │
  └─────────────────────────┘ └────────────────────────────────────────┘ └─────────────────────────────────────────┘ └─────────────────────────────────────────┘
 ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  WASD Move  E Engage  R Replace  G Config  V Layout  T Rotate  Tab Ch  C Theme  X Src  ~ Cmds  Z Help  QQ Quit     ▸ RUN  /  MINT · DESK  /  30 FPS  /  ROTATE
 
-Styled buffer FNV: 388ca416c2dfa65b
+Styled buffer FNV: d3ec19026446cc6e
