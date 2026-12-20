@@ -5,20 +5,30 @@ use serde_json::Value;
 use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 const MAX_CLI_STDOUT: usize = 4 * 1024 * 1024;
+const MAX_CLI_STDERR: usize = 8 * 1024;
 
 pub(super) fn try_whodis_cli(target: &str, kind: TargetKind) -> Option<WhodisDossier> {
     let bin = discover_whodis_bin()?;
     let json_bytes = run_whodis_cmd(&bin, target, kind)?;
     let root: Value = serde_json::from_slice(&json_bytes).ok()?;
-    let report = root
-        .get("reports")
-        .and_then(|r| r.as_array())
-        .and_then(|a| a.first())
-        .unwrap_or(&root);
-    parse_whodis_report(report, target, kind)
+    parse_response(&root, target, kind)
+}
+
+fn parse_response(root: &Value, target: &str, kind: TargetKind) -> Option<WhodisDossier> {
+    let report = if let Some(reports) = root.get("reports") {
+        reports.as_array()?.first()?
+    } else {
+        root
+    };
+    let mut d = parse_whodis_report(report, target, kind)?;
+    if report.get("schema_version").is_none() {
+        d.schema_version = schema_version(root).unwrap_or(d.schema_version);
+    }
+    Some(d)
 }
 
 pub(super) fn discover_whodis_bin() -> Option<PathBuf> {
@@ -56,27 +66,101 @@ fn find_on_path(name: &str) -> Option<PathBuf> {
     None
 }
 
+struct CmdOut {
+    success: bool,
+    stdout: Vec<u8>,
+    stderr: Vec<u8>,
+}
+
 fn run_whodis_cmd(bin: &Path, target: &str, kind: TargetKind) -> Option<Vec<u8>> {
-    let mut cmd = Command::new(bin);
-    if kind == TargetKind::Domain {
-        cmd.args(["investigate", target, "--json", "--timeout", "16s"]);
-    } else {
-        cmd.args([target, "--json", "--timeout", "12s"]);
+    static LEGACY: AtomicBool = AtomicBool::new(false);
+    run_with_fallback(&LEGACY, target, kind, |args| execute(bin, args))
+}
+
+fn run_with_fallback(
+    legacy: &AtomicBool,
+    target: &str,
+    kind: TargetKind,
+    mut run: impl FnMut(&[&str]) -> Option<CmdOut>,
+) -> Option<Vec<u8>> {
+    let domain = kind == TargetKind::Domain;
+    if !legacy.load(Ordering::Relaxed) {
+        let out = if domain {
+            run(&[
+                "investigate",
+                target,
+                "--json",
+                "--cloud-ranges",
+                "--enrich",
+                "rpki,ct",
+                "--timeout",
+                "18s",
+            ])?
+        } else {
+            run(&[target, "--json", "--cloud-ranges", "--timeout", "12s"])?
+        };
+        if let Some(output) = valid_output(out.success, out.stdout) {
+            return Some(output);
+        }
+        if !is_unknown_flag_err(&out.stderr) {
+            return None;
+        }
+        legacy.store(true, Ordering::Relaxed);
     }
+    let out = if domain {
+        run(&["investigate", target, "--json", "--timeout", "16s"])?
+    } else {
+        run(&[target, "--json", "--timeout", "12s"])?
+    };
+    valid_output(out.success, out.stdout)
+}
+
+fn is_unknown_flag_err(stderr: &[u8]) -> bool {
+    let msg = String::from_utf8_lossy(stderr).to_ascii_lowercase();
+    msg.contains("unknown flag")
+        || msg.contains("flag provided but not defined")
+        || msg.contains("unrecognized")
+        || msg.contains("unknown option")
+        || msg.contains("unexpected argument")
+}
+
+fn valid_output(success: bool, bytes: Vec<u8>) -> Option<Vec<u8>> {
+    (success && !bytes.trim_ascii().is_empty()).then_some(bytes)
+}
+
+fn execute(bin: &Path, args: &[&str]) -> Option<CmdOut> {
+    let mut cmd = Command::new(bin);
+    cmd.args(args);
     cmd.stdin(Stdio::null())
         .stdout(Stdio::piped())
-        .stderr(Stdio::null());
+        .stderr(Stdio::piped());
     let mut child = cmd.spawn().ok()?;
     let stdout = child.stdout.take()?;
-    let reader = std::thread::spawn(move || {
-        let mut buf = Vec::with_capacity(32 * 1024);
-        let _ = stdout.take(MAX_CLI_STDOUT as u64).read_to_end(&mut buf);
-        buf
-    });
-    let deadline = Instant::now() + Duration::from_secs(20);
+    let stderr = child.stderr.take()?;
+    let out_reader = std::thread::spawn(move || read_bounded(stdout, MAX_CLI_STDOUT));
+    let err_reader = std::thread::spawn(move || read_bounded(stderr, MAX_CLI_STDERR));
+    let status = wait_bounded(&mut child, Duration::from_secs(20))?;
+    Some(CmdOut {
+        success: status.success(),
+        stdout: out_reader.join().ok()?,
+        stderr: err_reader.join().ok()?,
+    })
+}
+
+fn read_bounded(stream: impl Read, limit: usize) -> Vec<u8> {
+    let mut buf = Vec::with_capacity(limit.min(32 * 1024));
+    let _ = stream.take(limit as u64).read_to_end(&mut buf);
+    buf
+}
+
+fn wait_bounded(
+    child: &mut std::process::Child,
+    budget: Duration,
+) -> Option<std::process::ExitStatus> {
+    let deadline = Instant::now() + budget;
     loop {
         match child.try_wait() {
-            Ok(Some(_)) => break,
+            Ok(Some(status)) => return Some(status),
             Ok(None) if Instant::now() < deadline => {
                 std::thread::sleep(Duration::from_millis(40));
             }
@@ -87,8 +171,25 @@ fn run_whodis_cmd(bin: &Path, target: &str, kind: TargetKind) -> Option<Vec<u8>>
             }
         }
     }
-    let bytes = reader.join().ok()?;
-    (!bytes.is_empty()).then_some(bytes)
+}
+
+fn has_report_content(obj: &serde_json::Map<String, Value>) -> bool {
+    [
+        "registration",
+        "diagnosis",
+        "investigation",
+        "findings",
+        "subject",
+    ]
+    .iter()
+    .any(|k| obj.get(*k).is_some_and(|v| !v.is_null()))
+}
+
+fn schema_version(v: &Value) -> Option<u32> {
+    let raw = &v["schema_version"];
+    raw.as_u64()
+        .and_then(|n| n.try_into().ok())
+        .or_else(|| raw.as_str()?.parse().ok())
 }
 
 pub(super) fn parse_whodis_report(
@@ -96,11 +197,16 @@ pub(super) fn parse_whodis_report(
     target: &str,
     kind: TargetKind,
 ) -> Option<WhodisDossier> {
+    let obj = report.as_object()?;
+    if !has_report_content(obj) {
+        return None;
+    }
     let canonical = str_at(report, &["subject", "canonical"])
         .filter(|s| !s.is_empty())
         .unwrap_or_else(|| target.to_string());
     let mut d = WhodisDossier {
         target: canonical,
+        schema_version: schema_version(report).unwrap_or(6),
         kind,
         origin: EngineOrigin::WhodisCli,
         observed_unix: now_unix(),
@@ -118,14 +224,19 @@ pub(super) fn parse_whodis_report(
     if let Some(arr) = report.get("findings").and_then(Value::as_array) {
         parse_findings(arr, &mut d.findings);
     }
-    if let Some(arr) = report.get("errors").and_then(Value::as_array) {
-        for e in arr.iter().take(6) {
-            if let Some(msg) = e.get("message").and_then(Value::as_str) {
-                d.errors.push(msg.to_string());
-            }
+    parse_report_errors(report, &mut d.errors);
+    Some(d)
+}
+
+fn parse_report_errors(report: &Value, out: &mut Vec<String>) {
+    let Some(arr) = report.get("errors").and_then(Value::as_array) else {
+        return;
+    };
+    for e in arr.iter().take(6) {
+        if let Some(msg) = e.get("message").and_then(Value::as_str) {
+            out.push(msg.to_string());
         }
     }
-    Some(d)
 }
 
 fn parse_registration(reg: &Value, out: &mut RegistrationInfo) {
@@ -225,9 +336,167 @@ fn parse_diagnosis(diag: &Value, d: &mut WhodisDossier) {
             });
         }
     }
+    parse_dns_health(diag, d);
+    parse_dane(&diag["tlsa"], &mut d.dane);
+    parse_security_txt(&diag["security_txt"], &mut d.security_txt);
     parse_delegation(diag, d);
     parse_http_tls(diag, d);
     parse_mail(diag, d);
+}
+
+fn number<T: TryFrom<u64>>(v: &Value) -> Option<T> {
+    v.as_u64()?.try_into().ok()
+}
+
+fn summary(v: &Value) -> String {
+    match v {
+        Value::Null => String::new(),
+        Value::String(s) => s.clone(),
+        Value::Array(a) => a.iter().take(8).map(summary).collect::<Vec<_>>().join(", "),
+        Value::Object(obj) => obj
+            .iter()
+            .take(8)
+            .map(|(k, v)| format!("{k}={}", summary(v)))
+            .collect::<Vec<_>>()
+            .join(" "),
+        _ => v.to_string(),
+    }
+}
+
+fn values(v: &Value) -> Vec<String> {
+    match v {
+        Value::Null | Value::Bool(false) => Vec::new(),
+        _ if v.as_u64() == Some(0) => Vec::new(),
+        Value::Array(items) => items
+            .iter()
+            .map(summary)
+            .filter(|s| !s.is_empty())
+            .collect(),
+        _ => vec![summary(v)],
+    }
+}
+
+fn parse_dns_health(diag: &Value, d: &mut WhodisDossier) {
+    let h = diag
+        .get("dnssec_hygiene")
+        .unwrap_or(&diag["dns"]["dnssec_hygiene"]);
+    let near = &h["near_expiry_signatures"];
+    d.dnssec_hygiene = DnssecHygiene {
+        weak_algorithms: values(&h["weak_algorithms"]),
+        weak_ds_digests: values(&h["weak_ds_digests"]),
+        excessive_nsec3_iterations: h["excessive_nsec3_iterations"].as_bool().unwrap_or(false),
+        max_nsec3_iterations: number(&h["max_nsec3_iterations"]),
+        near_expiry_signatures: number(near)
+            .unwrap_or_else(|| near.as_array().map_or(0, |a| a.len() as u32)),
+        cds_consistency: summary(&h["cds_consistency"]),
+        rdap_dns_ds_match: h["rdap_dns_ds_match"]
+            .as_bool()
+            .or_else(|| diag["rdap_dns_ds_match"].as_bool()),
+    };
+    let health = diag
+        .get("delegation_health")
+        .or_else(|| {
+            diag.get("delegation")
+                .and_then(|x| x.get("delegation_health"))
+        })
+        .or_else(|| diag.get("delegation").and_then(|x| x.get("health")))
+        .or_else(|| diag.get("dns").and_then(|x| x.get("delegation_health")))
+        .unwrap_or(&Value::Null);
+    d.delegation_health = DelegationHealth {
+        lame_count: number(&health["lame_count"]),
+        glue_ok: health["glue_ok"].as_bool(),
+        soa_ok: health["soa_ok"].as_bool(),
+        edns_ok: health["edns_ok"].as_bool(),
+        tcp_ok: health["tcp_ok"].as_bool(),
+    };
+}
+
+fn parse_dane(tlsa: &Value, out: &mut DaneInfo) {
+    let Some(entries) = tlsa.as_array() else {
+        return;
+    };
+    // Never combine a match on one endpoint with authentication on another.
+    let Some(best) = entries.iter().max_by_key(|v| {
+        (
+            v["present"].as_bool().unwrap_or(true),
+            v["authenticated"] == true,
+            v["matched"] == true,
+        )
+    }) else {
+        return;
+    };
+    out.tlsa_present = best["present"]
+        .as_bool()
+        .unwrap_or_else(|| best.get("usage").is_some());
+    out.matched = best["matched"].as_bool();
+    out.authenticated = best["authenticated"].as_bool();
+    out.usage = summary(&best["usage"]);
+    out.rollover = best["rollover"].as_bool().unwrap_or(false);
+    out.error = summary(&best["error"]);
+}
+
+fn parse_security_txt(v: &Value, out: &mut SecurityTxtInfo) {
+    if !v.is_object() {
+        return;
+    }
+    out.url = str_field(v, "url");
+    out.contact = values(&v["contact"]);
+    out.canonical = values(&v["canonical"]);
+    out.expires = str_field(v, "expires");
+    out.expired = v["expired"].as_bool().or_else(|| expired(&out.expires));
+    out.present = v["present"].as_bool().unwrap_or(!out.contact.is_empty());
+}
+
+fn parse_policies(diag: &Value, mail: &mut MailInfo) {
+    let spf = &diag["spf"];
+    if spf.is_object() {
+        mail.spf_present = spf["present"].as_bool().unwrap_or(true);
+        mail.spf_lookups = number(&spf["lookups"]).unwrap_or_default();
+        mail.spf_void_lookups = number(&spf["void_lookups"]);
+        mail.spf_unsafe_all = spf["unsafe_all"].as_bool().unwrap_or(false)
+            || spf["unsafe_all"].as_array().is_some_and(|a| !a.is_empty());
+        mail.spf_perm_error = spf["perm_error"].as_bool().unwrap_or(false);
+        mail.spf_unresolved = values(&spf["unresolved"]);
+        mail.spf_policy = if mail.spf_perm_error {
+            "permerror"
+        } else {
+            "configured"
+        }
+        .into();
+    }
+    let dm = &diag["dmarc"];
+    if dm.is_object() {
+        mail.dmarc_present = dm["present"].as_bool().unwrap_or(true);
+        mail.dmarc_policy = str_field(dm, "p");
+        mail.dmarc_sp = str_field(dm, "sp");
+        mail.dmarc_pct = number(&dm["pct"]).filter(|&n| n <= 100);
+        mail.dmarc_adkim = str_field(dm, "adkim");
+        mail.dmarc_aspf = str_field(dm, "aspf");
+        mail.dmarc_report_auth = summary(&dm["report_auth"]);
+    }
+}
+
+fn parse_related(v: &Value) -> Option<PivotTarget> {
+    let name = ["hostname", "domain", "name", "value", "target", "address"]
+        .iter()
+        .find_map(|k| v[*k].as_str().filter(|s| !s.trim().is_empty()))
+        .or_else(|| v.as_str().filter(|s| !s.trim().is_empty()))?;
+    let state = ["current", "live_state", "state", "status", "live"]
+        .iter()
+        .find_map(|k| v[*k].as_str())
+        .unwrap_or_default();
+    let live_state = match state.to_ascii_lowercase().as_str() {
+        "current" => LiveState::Current,
+        "stale" => LiveState::Stale,
+        _ => LiveState::Unknown,
+    };
+    Some(PivotTarget {
+        kind: PivotKind::Related,
+        value: name.trim().trim_end_matches('.').to_lowercase(),
+        source: v["source"].as_str().unwrap_or("ct").into(),
+        detail: str_field(v, "detail"),
+        live_state,
+    })
 }
 
 fn parse_delegation(diag: &Value, d: &mut WhodisDossier) {
@@ -264,7 +533,10 @@ fn parse_http_tls(diag: &Value, d: &mut WhodisDossier) {
         d.web.status = best.get("status").and_then(Value::as_u64).unwrap_or(0) as u16;
         d.web.server = str_field(best, "server");
         d.web.http3 = best.get("http3").and_then(Value::as_bool).unwrap_or(false);
-        d.web.hsts = best.get("hsts_max_age").is_some();
+        d.web.hsts = best
+            .get("hsts_max_age")
+            .and_then(Value::as_u64)
+            .is_some_and(|v| v > 0);
         d.web.hsts_preload = best
             .get("hsts_preload")
             .and_then(Value::as_bool)
@@ -292,6 +564,8 @@ fn parse_http_tls(diag: &Value, d: &mut WhodisDossier) {
             .unwrap_or(false);
         d.tls.sct_count = best.get("sct_count").and_then(Value::as_u64).unwrap_or(0) as u16;
         d.tls.sans = str_vec(best, "dns_names");
+        d.tls.chain_subjects = str_vec(best, "chain_subjects");
+        d.tls.error = summary(&best["error"]);
         let after = str_field(best, "not_after");
         if !after.starts_with("0001-")
             && let Some(days) = days_since_iso(&after)
@@ -306,19 +580,7 @@ fn parse_mail(diag: &Value, d: &mut WhodisDossier) {
         .get("null_mx")
         .and_then(Value::as_bool)
         .unwrap_or(false);
-    if let Some(spf) = diag.get("spf") {
-        d.mail.spf_present = true;
-        d.mail.spf_lookups = spf.get("lookups").and_then(Value::as_u64).unwrap_or(0) as u8;
-        let perm = spf
-            .get("perm_error")
-            .and_then(Value::as_bool)
-            .unwrap_or(false);
-        d.mail.spf_policy = if perm { "permerror" } else { "configured" }.into();
-    }
-    if let Some(dmarc) = diag.get("dmarc") {
-        d.mail.dmarc_present = true;
-        d.mail.dmarc_policy = str_field(dmarc, "p");
-    }
+    parse_policies(diag, &mut d.mail);
     if let Some(arr) = diag.get("mail").and_then(Value::as_array) {
         for m in arr.iter().take(6) {
             let host = str_field(m, "host");
@@ -379,6 +641,10 @@ fn parse_investigation(inv: &Value, d: &mut WhodisDossier) {
         }
     }
     parse_networks(inv, d);
+    parse_security_txt(&inv["security_txt"], &mut d.security_txt);
+    if let Some(related) = inv["related"].as_array() {
+        merge_related(d, related.iter().filter_map(parse_related));
+    }
     if let Some(links) = inv.get("links").and_then(Value::as_array) {
         for l in links.iter().take(8) {
             let label = str_field(l, "label");
@@ -450,6 +716,8 @@ fn parse_networks(inv: &Value, d: &mut WhodisDossier) {
             provider: str_field(n, "provider"),
             cloud_provider: str_field(n, "cloud_provider"),
             cloud_region: str_field(n, "cloud_region"),
+            cloud_service: str_field(n, "cloud_service"),
+            cloud_prefix: str_field(n, "cloud_prefix"),
             rpki_status: str_field(n, "rpki_status"),
             country: str_field(n, "country"),
             rtt_ms: 0.0,
@@ -468,6 +736,7 @@ fn parse_findings(arr: &[Value], out: &mut Vec<DiagFinding>) {
             title: str_field(f, "title"),
             summary: str_field(f, "summary"),
             subject: str_field(f, "subject"),
+            evidence: summary(&f["evidence"]),
         });
     }
 }
@@ -523,4 +792,185 @@ fn civil_to_days(y: i64, m: i64, d: i64) -> i64 {
     let doy = (153 * mp + 2) / 5 + d - 1;
     let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
     era * 146_097 + doe - 719_468
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    #[test]
+    fn v6_fields_and_live_ct_survive_normalization() {
+        let data = json!({
+            "schema_version":6, "reports":[{
+                "diagnosis":{
+                    "dnssec_hygiene":{"weak_algorithms":[5],"weak_ds_digests":[1],
+                        "excessive_nsec3_iterations":true, "max_nsec3_iterations":151,
+                        "near_expiry_signatures":2,"cds_consistency":"mismatch","rdap_dns_ds_match":false},
+                    "delegation_health":{"lame_count":1,"glue_ok":true,"soa_ok":false,"edns_ok":true,"tcp_ok":false},
+                    "tlsa":[{"present":true,"usage":3,"authenticated":true,"matched":true,"rollover":true}],
+                    "tls":[{"error":"expired","chain_subjects":["leaf","ca"],"dns_names":["a.example","b.example"]}],
+                    "spf":{"unsafe_all":true,"void_lookups":3,"unresolved":["spf.example"],"perm_error":true},
+                    "dmarc":{"p":"reject","sp":"none","pct":0,"adkim":"s","aspf":"r","report_auth":{"ok":false}},
+                    "security_txt":{"url":"https://example.org/.well-known/security.txt","contact":["mailto:ops@example.org"],
+                        "expires":"2000-01-01T00:00:00Z","canonical":"https://example.org/.well-known/security.txt"}
+                },
+                "investigation":{
+                    "networks":[{"address":"192.0.2.1","cloud_service":"CDN","cloud_prefix":"192.0.2.0/24"}],
+                    "related":[{"domain":"a.example","live_state":"current"},{"domain":"old.example","state":"stale"},
+                    {"domain":"new.example","state":"future"}]
+                },
+                "findings":[{"id":"dns.ds","evidence":[{"key_tag":1234}]}]
+            }]
+        });
+        let mut d = parse_response(&data, "example.org", TargetKind::Domain).unwrap();
+        finalize_dossier(&mut d);
+        assert_eq!(d.schema_version, 6);
+        assert_eq!(d.dnssec_hygiene.weak_algorithms, ["5"]);
+        assert_eq!(d.dnssec_hygiene.rdap_dns_ds_match, Some(false));
+        assert_eq!(d.delegation_health.tcp_ok, Some(false));
+        assert!(d.dane.rollover);
+        assert_eq!(d.dane.usage, "3");
+        assert_eq!(d.tls.chain_subjects, ["leaf", "ca"]);
+        assert_eq!(d.tls.error, "expired");
+        assert_eq!(d.mail.spf_void_lookups, Some(3));
+        assert!(d.mail.spf_unsafe_all);
+        assert_eq!(d.mail.dmarc_pct, Some(0));
+        assert_eq!(d.mail.dmarc_report_auth, "ok=false");
+        assert_eq!(d.security_txt.expired, Some(true));
+        assert_eq!(d.networks[0].cloud_service, "CDN");
+        assert_eq!(d.findings[0].evidence, "key_tag=1234");
+        assert!(d.pivots.iter().any(|p| p.kind == PivotKind::Ip));
+        assert!(d.pivots.iter().any(|p| p.kind == PivotKind::San));
+        let states: Vec<_> = d
+            .pivots
+            .iter()
+            .filter(|p| p.kind == PivotKind::Related)
+            .map(|p| p.live_state)
+            .collect();
+        assert_eq!(
+            states,
+            [LiveState::Current, LiveState::Stale, LiveState::Unknown]
+        );
+    }
+
+    #[test]
+    fn missing_unknown_and_wrapped_versions() {
+        let data = json!({"diagnosis":{"tls":[], "dmarc":null,"dnssec_hygiene":{"future":true}}});
+        let d = parse_response(&data, "example.org", TargetKind::Domain).unwrap();
+        assert_eq!(d.schema_version, 6);
+        assert_eq!(d.tls.days_left, None);
+        assert_eq!(d.dnssec_hygiene.max_nsec3_iterations, None);
+        assert_eq!(d.delegation_health.glue_ok, None);
+        assert!(!d.mail.dmarc_present);
+        let old = json!({"schema_version":5,"reports":[{"subject":{"canonical":"AS1"}}]});
+        assert_eq!(
+            parse_response(&old, "AS1", TargetKind::Asn)
+                .unwrap()
+                .schema_version,
+            5
+        );
+        // Empty objects and empty report arrays must return None so native fallback runs.
+        assert!(parse_response(&json!({}), "example.org", TargetKind::Domain).is_none());
+        assert!(
+            parse_response(
+                &json!({"schema_version":6,"reports":[]}),
+                "example.org",
+                TargetKind::Domain
+            )
+            .is_none()
+        );
+        // Explicit null or zero hsts_max_age must not mark HSTS enabled.
+        for val in [json!(null), json!(0)] {
+            let h = json!({"diagnosis":{"http":[{"url":"https://e.test","status":200,"healthy":true,"hsts_max_age":val}]}});
+            let parsed = parse_response(&h, "e.test", TargetKind::Domain).unwrap();
+            assert!(!parsed.web.hsts);
+        }
+        // Live whodis v2.6.0 shapes: hostname/current related items, string-array unsafe_all, delegation.delegation_health.
+        let live_v6 = json!({
+            "schema_version": 6,
+            "diagnosis": {
+                "spf": {"lookups": 3, "unsafe_all": ["+all"]},
+                "delegation": {"delegation_health": {"glue_ok": true, "soa_ok": true, "edns_ok": true, "tcp_ok": true}}
+            },
+            "investigation": {
+                "related": [{"hostname": "api.example.org", "current": "current"}]
+            }
+        });
+        let mut live_d = parse_response(&live_v6, "example.org", TargetKind::Domain).unwrap();
+        finalize_dossier(&mut live_d);
+        assert!(live_d.mail.spf_unsafe_all);
+        assert_eq!(live_d.delegation_health.glue_ok, Some(true));
+        assert!(live_d.pivots.iter().any(|p| p.kind == PivotKind::Related
+            && p.value == "api.example.org"
+            && p.live_state == LiveState::Current));
+    }
+
+    #[test]
+    fn fallback_is_cached_only_for_unknown_flag_errors() {
+        let legacy = AtomicBool::new(false);
+        let mut calls = vec![];
+        // Transient network failure must NOT permanently latch legacy mode.
+        let transient = run_with_fallback(&legacy, "example.org", TargetKind::Domain, |args| {
+            calls.push(args.join(" "));
+            Some(CmdOut {
+                success: false,
+                stdout: Vec::new(),
+                stderr: b"context deadline exceeded".to_vec(),
+            })
+        });
+        assert!(transient.is_none());
+        assert!(!legacy.load(Ordering::Relaxed));
+        assert_eq!(calls.len(), 1);
+
+        // Unknown-flag stderr latches legacy mode and retries cleanly.
+        calls.clear();
+        for _ in 0..2 {
+            let data = run_with_fallback(&legacy, "example.org", TargetKind::Domain, |args| {
+                calls.push(args.join(" "));
+                if args.contains(&"--cloud-ranges") {
+                    Some(CmdOut {
+                        success: false,
+                        stdout: Vec::new(),
+                        stderr: b"flag provided but not defined: -cloud-ranges".to_vec(),
+                    })
+                } else {
+                    Some(CmdOut {
+                        success: true,
+                        stdout: b"{\"subject\":{\"canonical\":\"example.org\"}}".to_vec(),
+                        stderr: Vec::new(),
+                    })
+                }
+            });
+            assert!(data.is_some());
+        }
+        assert!(legacy.load(Ordering::Relaxed));
+        assert_eq!(
+            calls,
+            [
+                "investigate example.org --json --cloud-ranges --enrich rpki,ct --timeout 18s",
+                "investigate example.org --json --timeout 16s",
+                "investigate example.org --json --timeout 16s"
+            ]
+        );
+    }
+
+    #[test]
+    fn networks_use_short_timeout_without_domain_enrichments() {
+        let legacy = AtomicBool::new(false);
+        for kind in [TargetKind::Ip, TargetKind::Cidr, TargetKind::Asn] {
+            let data = run_with_fallback(&legacy, "target", kind, |args| {
+                assert_eq!(
+                    args,
+                    ["target", "--json", "--cloud-ranges", "--timeout", "12s"]
+                );
+                Some(CmdOut {
+                    success: true,
+                    stdout: b"{\"subject\":{\"canonical\":\"target\"}}".to_vec(),
+                    stderr: Vec::new(),
+                })
+            });
+            assert!(data.is_some());
+        }
+    }
 }

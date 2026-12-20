@@ -12,7 +12,7 @@ use crate::{
         stage25d::{self, Box3D, StageBox25},
     },
     palette::Palette,
-    providers::whodis::WhodisDossier,
+    providers::whodis::{DaneInfo, DnssecHygiene, MailInfo, WhodisDossier},
     whodis_ctrl::WhodisView,
 };
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -109,8 +109,9 @@ fn draw_citadel_3d(fb: &mut PixelFb, ink: WhodisInk, d: &WhodisDossier, args: Re
         h,
     );
     draw_citadel_floor(fb, &stage, ink, d, args.phase);
-    draw_citadel_rings(fb, &stage, ink, args.phase);
+    draw_citadel_rings(fb, &stage, ink);
     draw_citadel_core(fb, &stage, ink, d, args.phase);
+    draw_crown(fb, &stage, ink, d, args.phase);
     draw_citadel_satellites(fb, &stage, ink, d, args);
     if args.scanning {
         draw_scan_helix(fb, &stage, ink, args.phase);
@@ -186,7 +187,10 @@ fn draw_lifecycle_halo(
     y: f32,
     phase: f32,
 ) {
-    let left = d.registration.days_to_expiry.unwrap_or(365).max(0) as f32;
+    let Some(days) = d.registration.days_to_expiry else {
+        return;
+    };
+    let left = days.max(0) as f32;
     let total = (d.registration.age_days.max(30) as f32 + left).max(365.0);
     let frac = (1.0 - (left / total).clamp(0.0, 0.92)).clamp(0.18, 0.96);
     let halo_rgb = if left < 45.0 {
@@ -210,7 +214,7 @@ fn draw_lifecycle_halo(
     fb.dot_glow(pulse.0, pulse.1, halo_rgb, 1.8, 5.5, 0.85, true);
 }
 
-fn draw_citadel_rings(fb: &mut PixelFb, stage: &StageBox25, ink: WhodisInk, phase: f32) {
+fn draw_citadel_rings(fb: &mut PixelFb, stage: &StageBox25, ink: WhodisInk) {
     stage25d::draw_plane_ring(
         fb,
         stage,
@@ -244,21 +248,73 @@ fn draw_citadel_rings(fb: &mut PixelFb, stage: &StageBox25, ink: WhodisInk, phas
         0.58,
         0,
     );
-    // Counter-tilted cryptographic gimbal ring above the citadel crown.
-    let tilt_a = phase * TAU;
-    let mut prev = stage
-        .pt((
-            tilt_a.cos() * 0.58,
-            0.54 + 0.10 * tilt_a.cos(),
-            tilt_a.sin() * 0.58,
-        ))
-        .0;
-    for i in 1..=36 {
-        let a = tilt_a + i as f32 * TAU / 36.0;
-        let y = 0.54 + 0.10 * a.cos();
-        let (p, dz) = stage.pt((a.cos() * 0.58, y, a.sin() * 0.58));
-        fb.line_aa(prev, p, ink.teal, 0.65, 1.4, 0.44 * stage.fade(dz), true);
-        prev = p;
+}
+
+fn draw_crown(fb: &mut PixelFb, stage: &StageBox25, ink: WhodisInk, d: &WhodisDossier, phase: f32) {
+    if !d.tls.error.is_empty() {
+        stage25d::draw_plane_ring(
+            fb,
+            stage,
+            (0.0, 0.4, 0.0),
+            0.30,
+            0.30,
+            ink.coral,
+            1.2,
+            0.94,
+            2,
+        );
+    } else {
+        let count = d
+            .tls
+            .chain_subjects
+            .len()
+            .clamp(usize::from(d.tls.verified), 4);
+        for i in 0..count {
+            let y = 0.32 + i as f32 * 0.054;
+            let radius = 0.23 + i as f32 * 0.025;
+            stage25d::draw_plane_ring(
+                fb,
+                stage,
+                (0.0, y, 0.0),
+                radius,
+                radius,
+                ink.teal,
+                0.78,
+                0.84,
+                0,
+            );
+        }
+    }
+    let tiles = hardening_flags(d);
+    for (axis, index) in [8, 10, 11].into_iter().enumerate() {
+        let state = tiles[index].1;
+        if state == TileState::Off {
+            continue;
+        }
+        let angle = phase * TAU + axis as f32 * TAU / 3.0;
+        let rgb = state.rgb(ink);
+        let point = |i: usize| {
+            let a = i as f32 * TAU / 48.0;
+            stage.pt((
+                a.cos() * 0.41,
+                0.57 + 0.14 * (a + angle).cos(),
+                a.sin() * 0.41,
+            ))
+        };
+        for i in 1..=48 {
+            let (pt, dz) = point(i);
+            fb.line_aa(
+                point(i - 1).0,
+                pt,
+                rgb,
+                0.65,
+                1.4,
+                0.68 * stage.fade(dz),
+                true,
+            );
+        }
+        let ((x, y), _) = point(axis * 16);
+        fb.dot_glow(x, y, rgb, 1.6, 4.8, 0.92, true);
     }
 }
 
@@ -306,6 +362,7 @@ struct SatNode {
     pos: (f32, f32, f32),
     rgb: [u8; 3],
     drop_floor: bool,
+    cloud: bool,
     size: f32,
     idx: usize,
 }
@@ -378,6 +435,19 @@ fn draw_one_satellite(
     } else {
         (1.5, 5.2, 0.60 * fade)
     };
+    if n.cloud {
+        stage25d::draw_plane_ring(
+            fb,
+            stage,
+            n.pos,
+            hs * 2.3,
+            hs * 2.3,
+            ink.teal,
+            0.96,
+            0.90 * fade,
+            2,
+        );
+    }
     fb.dot_glow(pt.0, pt.1, n.rgb, cr, gr, ga, true);
     if selected {
         fb.draw_target_reticle(pt.0, pt.1, ink.bright, ink.accent, 12.0, true);
@@ -394,6 +464,7 @@ fn build_citadel_nodes(ink: WhodisInk, d: &WhodisDossier, phase: f32) -> Vec<Sat
             pos: (a.cos() * 0.74, -0.18, a.sin() * 0.74),
             rgb: ink.teal,
             drop_floor: false,
+            cloud: false,
             size: 0.058,
             idx,
         });
@@ -413,6 +484,7 @@ fn build_citadel_nodes(ink: WhodisInk, d: &WhodisDossier, phase: f32) -> Vec<Sat
             pos: (a.cos() * 1.04, 0.16, a.sin() * 1.04),
             rgb,
             drop_floor: true,
+            cloud: !net.cloud_service.is_empty(),
             size: 0.070,
             idx,
         });
@@ -425,6 +497,7 @@ fn build_citadel_nodes(ink: WhodisInk, d: &WhodisDossier, phase: f32) -> Vec<Sat
             pos: (a.cos() * 0.54, 0.52, a.sin() * 0.54),
             rgb: ink.accent,
             drop_floor: false,
+            cloud: false,
             size: 0.050,
             idx,
         });
@@ -587,7 +660,16 @@ fn draw_delegation_cascade(
 ) {
     let x0 = w * 0.61;
     let x1 = w * 0.97;
-    let y0 = h * 0.10;
+    for (i, (_, state)) in delegation_checks(d).into_iter().enumerate() {
+        let x = w * column_center(i);
+        let y = h * 0.13;
+        let rgb = state.rgb(ink);
+        fb.ring_aa(x, y, 4.0, rgb, 0.9, 1.0, 0.95, true);
+        if state != TileState::Off {
+            fb.dot_glow(x, y, rgb, 1.9, 5.0, 0.9, true);
+        }
+    }
+    let y0 = h * 0.19;
     let y1 = h * 0.47;
     fb.fill_rect_over(
         x0 as usize,
@@ -597,8 +679,8 @@ fn draw_delegation_cascade(
         ink.bg,
         0.38,
     );
-    let hops = d.delegation.len().clamp(1, 4);
-    let slot_h = (y1 - y0) / hops as f32;
+    let hops = d.delegation.len().min(4);
+    let slot_h = (y1 - y0) / hops.max(1) as f32;
     for i in 0..hops {
         let hy = y0 + (i as f32 + 0.56) * slot_h;
         let hop = d.delegation.get(i);
@@ -646,74 +728,301 @@ fn draw_delegation_cascade(
     }
 }
 
-pub(crate) fn hardening_flags(d: &WhodisDossier) -> [(&'static str, bool); 12] {
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
+pub(crate) enum TileState {
+    Pass,
+    Warn,
+    Fail,
+    Off,
+}
+
+use TileState::{Fail, Off, Pass, Warn};
+
+impl TileState {
+    pub(crate) fn rgb(self, ink: WhodisInk) -> [u8; 3] {
+        match self {
+            Pass => ink.mint,
+            Warn => ink.amber,
+            Fail => ink.coral,
+            Off => ink.dim,
+        }
+    }
+}
+
+type Tile = (&'static str, TileState);
+
+fn check(ok: Option<bool>) -> TileState {
+    match ok {
+        Some(true) => Pass,
+        Some(false) => Fail,
+        None => Off,
+    }
+}
+
+pub(crate) fn delegation_checks(d: &WhodisDossier) -> [Tile; 4] {
+    let h = &d.delegation_health;
     [
-        ("HTTPS", d.web.status > 0 && d.web.status < 400),
-        ("TLS1.3", d.tls.version.contains("1.3")),
-        ("OCSP", d.tls.ocsp_stapled),
-        ("HSTS", d.web.hsts),
-        ("CSP", d.web.csp),
-        ("XFO", d.web.frame_protection),
-        ("NOSNIF", d.web.no_sniff),
-        ("HTTP/3", d.web.http3),
-        ("DNSSEC", d.registration.dnssec_signed),
-        ("SPF", d.mail.spf_present),
-        ("DMARC", d.mail.dmarc_present),
-        (
-            "RPKI",
-            d.networks
-                .iter()
-                .any(|n| n.rpki_status.eq_ignore_ascii_case("valid")),
-        ),
+        ("GLUE", check(h.glue_ok)),
+        ("SOA", check(h.soa_ok)),
+        ("EDNS", check(h.edns_ok)),
+        ("TCP", check(h.tcp_ok)),
     ]
 }
 
+fn dnssec_state(d: &WhodisDossier) -> TileState {
+    let h = &d.dnssec_hygiene;
+    if !h.weak_algorithms.is_empty()
+        || !h.weak_ds_digests.is_empty()
+        || h.near_expiry_signatures > 0
+    {
+        Warn
+    } else if d.registration.dnssec_signed {
+        Pass
+    } else if !d.delegation.is_empty() || !d.registration.nameservers.is_empty() {
+        Warn
+    } else {
+        Off
+    }
+}
+
+fn cds_state(h: &DnssecHygiene) -> TileState {
+    if h.rdap_dns_ds_match == Some(false) {
+        return Fail;
+    }
+    match h.cds_consistency.to_ascii_lowercase().as_str() {
+        "inconsistent" | "mismatch" | "false" => Fail,
+        "consistent" | "match" | "matched" | "true" => Pass,
+        "" | "absent" | "unknown" => check(h.rdap_dns_ds_match),
+        _ => Warn,
+    }
+}
+
+fn dane_state(dane: &DaneInfo) -> TileState {
+    if !dane.error.is_empty() {
+        return Fail;
+    }
+    if !dane.tlsa_present {
+        return Off;
+    }
+    match (dane.matched, dane.authenticated) {
+        (Some(true), Some(true)) => Pass,
+        (Some(false), _) if !dane.rollover => Fail,
+        _ => Warn,
+    }
+}
+
+fn spf_state(m: &MailInfo) -> TileState {
+    if m.spf_unsafe_all || m.spf_perm_error || m.spf_void_lookups.is_some_and(|n| n > 2) {
+        Fail
+    } else if !m.spf_present {
+        Off
+    } else if !m.spf_unresolved.is_empty() || m.spf_lookups > 10 {
+        Warn
+    } else {
+        Pass
+    }
+}
+
+fn dmarc_report_auth_failed(raw: &str) -> bool {
+    let low = raw.to_ascii_lowercase();
+    low.contains("unauthorized")
+        || low.contains("false")
+        || low.contains("fail")
+        || low.contains("mismatch")
+        || low.contains("invalid")
+}
+
+fn dmarc_state(m: &MailInfo) -> TileState {
+    if !m.dmarc_present {
+        return Off;
+    }
+    if m.dmarc_pct.is_some_and(|p| p < 100)
+        || m.dmarc_sp == "none"
+        || dmarc_report_auth_failed(&m.dmarc_report_auth)
+    {
+        return Warn;
+    }
+    match m.dmarc_policy.as_str() {
+        "reject" | "quarantine" => Pass,
+        _ => Warn,
+    }
+}
+
+fn rpki_state(d: &WhodisDossier) -> TileState {
+    let mut result = Off;
+    for n in &d.networks {
+        match n.rpki_status.to_ascii_lowercase().as_str() {
+            "invalid" => return Fail,
+            "valid" if result == Off => result = Pass,
+            "" | "unknown" | "valid" => (),
+            _ => result = Warn,
+        }
+    }
+    result
+}
+
+fn security_txt_state(d: &WhodisDossier) -> TileState {
+    let txt = &d.security_txt;
+    if !txt.present {
+        Off
+    } else if txt.expired == Some(true) {
+        Fail
+    } else if txt.expired.is_none() || txt.contact.is_empty() {
+        Warn
+    } else {
+        Pass
+    }
+}
+
+fn https_state(d: &WhodisDossier) -> TileState {
+    if !d.tls.error.is_empty() || d.web.status >= 400 {
+        Fail
+    } else if d.web.status == 0 {
+        Off
+    } else if d.web.final_url.starts_with("https://") || d.tls.verified {
+        Pass
+    } else {
+        Warn
+    }
+}
+
+pub(crate) fn hardening_flags(d: &WhodisDossier) -> [Tile; 16] {
+    let enabled = |ok| if ok { Pass } else { Off };
+    let h = &d.dnssec_hygiene;
+    [
+        ("HTTPS", https_state(d)),
+        ("TLS1.3", enabled(d.tls.version.contains("1.3"))),
+        ("OCSP", enabled(d.tls.ocsp_stapled)),
+        ("HSTS", enabled(d.web.hsts)),
+        ("CSP", enabled(d.web.csp)),
+        ("XFO", enabled(d.web.frame_protection)),
+        ("NOSNIF", enabled(d.web.no_sniff)),
+        ("HTTP/3", enabled(d.web.http3)),
+        ("DNSSEC", dnssec_state(d)),
+        (
+            "NSEC3",
+            if h.excessive_nsec3_iterations {
+                Warn
+            } else {
+                enabled(h.max_nsec3_iterations.is_some())
+            },
+        ),
+        ("DS/CDS", cds_state(h)),
+        ("DANE", dane_state(&d.dane)),
+        ("SPF", spf_state(&d.mail)),
+        ("DMARC", dmarc_state(&d.mail)),
+        ("SEC.TXT", security_txt_state(d)),
+        ("RPKI", rpki_state(d)),
+    ]
+}
+
+pub(crate) const CELL_WIDTH: f32 = 0.36 / 4.0;
+const CELL_HEIGHT: f32 = 0.38 / 4.0;
+
+pub(crate) fn column_center(i: usize) -> f32 {
+    0.61 + ((i % 4) as f32 + 0.5) * CELL_WIDTH
+}
+
+pub(crate) fn tile_center(i: usize) -> (f32, f32) {
+    (
+        column_center(i),
+        0.56 + ((i / 4) as f32 + 0.5) * CELL_HEIGHT,
+    )
+}
+
 fn draw_hardening_matrix(fb: &mut PixelFb, ink: WhodisInk, d: &WhodisDossier, w: f32, h: f32) {
-    let flags = hardening_flags(d);
-    let x0 = w * 0.61;
-    let y0 = h * 0.56;
-    let cell_w = (w * 0.35) / 3.0;
-    let cell_h = (h * 0.36) / 4.0;
-    for (idx, (_, on)) in flags.iter().enumerate() {
-        let col = (idx % 3) as f32;
-        let row_i = (idx / 3) as f32;
-        let rx = x0 + col * cell_w + 3.0;
-        let ry = y0 + row_i * cell_h + 3.0;
-        let rw = (cell_w - 6.0).max(8.0);
-        let rh = (cell_h - 6.0).max(6.0);
-        let rgb = if *on { ink.mint } else { ink.dim };
+    for (idx, (_, state)) in hardening_flags(d).into_iter().enumerate() {
+        let (cx, cy) = tile_center(idx);
+        let rw = (w * CELL_WIDTH - 5.0).max(1.0);
+        let rh = (h * CELL_HEIGHT - 5.0).max(1.0);
+        let rx = cx * w - rw * 0.5;
+        let ry = cy * h - rh * 0.5;
+        let rgb = state.rgb(ink);
+        let on = state != Off;
         fb.fill_rect_over(
             rx as usize,
             ry as usize,
             rw as usize,
             rh as usize,
             rgb,
-            if *on { 0.28 } else { 0.08 },
+            if on { 0.25 } else { 0.07 },
         );
-        let stroke = if *on { ink.mint } else { ink.edge };
-        let alpha = if *on { 0.85 } else { 0.42 };
-        fb.line_aa((rx, ry), (rx + rw, ry), stroke, 0.6, 0.8, alpha, *on);
-        fb.line_aa(
-            (rx, ry + rh),
-            (rx + rw, ry + rh),
-            stroke,
-            0.6,
-            0.8,
-            alpha,
-            *on,
+        let corners = [(rx, ry), (rx + rw, ry), (rx + rw, ry + rh), (rx, ry + rh)];
+        for i in 0..4 {
+            fb.line_aa(
+                corners[i],
+                corners[(i + 1) % 4],
+                rgb,
+                0.6,
+                0.8,
+                if on { 0.85 } else { 0.42 },
+                on,
+            );
+        }
+        let marks = match state {
+            Pass => 1,
+            Warn => 2,
+            Fail => 3,
+            Off => 0,
+        };
+        for i in 0..marks {
+            fb.pixel_blip(rx + rw - 4.0 - i as f32 * 4.0, ry + 3.0, rgb, ink.bright, 1);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{palette::ThemeId, providers::whodis::demo_dossier};
+
+    #[test]
+    fn matrix_order_and_states_follow_observations() {
+        let mut d = demo_dossier(0);
+        let tiles = hardening_flags(&d);
+        assert_eq!(
+            tiles.map(|t| t.0),
+            [
+                "HTTPS", "TLS1.3", "OCSP", "HSTS", "CSP", "XFO", "NOSNIF", "HTTP/3", "DNSSEC",
+                "NSEC3", "DS/CDS", "DANE", "SPF", "DMARC", "SEC.TXT", "RPKI"
+            ]
         );
-        fb.line_aa((rx, ry), (rx, ry + rh), stroke, 0.6, 0.8, alpha, *on);
-        fb.line_aa(
-            (rx + rw, ry),
-            (rx + rw, ry + rh),
-            stroke,
-            0.6,
-            0.8,
-            alpha,
-            *on,
+        assert_eq!(tiles.map(|t| t.1), [Pass; 16]);
+        assert_eq!(
+            hardening_flags(&WhodisDossier::default()).map(|t| t.1),
+            [Off; 16]
         );
-        if *on {
-            fb.pixel_blip(rx + rw - 5.0, ry + 5.0, ink.mint, ink.bright, 2);
+        d.dnssec_hygiene.excessive_nsec3_iterations = true;
+        d.dnssec_hygiene.rdap_dns_ds_match = Some(false);
+        d.mail.spf_unsafe_all = true;
+        d.networks[1].rpki_status = "invalid".into();
+        let states = hardening_flags(&d).map(|t| t.1);
+        assert_eq!(
+            [states[9], states[10], states[12], states[15]],
+            [Warn, Fail, Fail, Fail]
+        );
+    }
+
+    #[test]
+    fn all_views_render_distinctly_in_five_themes() {
+        let d = demo_dossier(0);
+        for view in WhodisView::ALL {
+            let mut images = std::collections::HashSet::new();
+            for theme in ThemeId::ALL {
+                let mut fb = PixelFb::default();
+                fb.resize_clear(360, 220);
+                let args = RenderArgs {
+                    view,
+                    sel: 0,
+                    zoom: 1.0,
+                    yaw: 0.0,
+                    pitch: 0.0,
+                    phase: 0.2,
+                    scanning: false,
+                };
+                render_fb(&mut fb, theme.palette(), &d, args);
+                assert!(images.insert(fb.rgba));
+            }
         }
     }
 }

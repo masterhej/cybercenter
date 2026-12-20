@@ -1,0 +1,28 @@
+# WASP-39b Transmission Desk: cybercenter --demo --config examples/wasp39.toml
+version = 2
+theme = "arctic_radar"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "wasp39"
+name = "WASP-39b Transmission Desk"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "wasp39-deck"
+kind = "wasp39"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

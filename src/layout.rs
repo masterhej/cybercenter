@@ -176,10 +176,30 @@ pub fn body_rect(area: Rect, header_height: u16) -> Rect {
     )
 }
 
-/// Number of enabled channels belonging to a single page of `mode` inside `body`.
-pub fn page_size(mode: DeskLayout, body: Rect, capacity: usize) -> usize {
+/// Maximum number of enabled channels that fit vertically inside the ControlDesk CHANNELS rail.
+pub fn control_rail_page_size(body_height: u16, enabled_len: usize) -> usize {
+    let inner_h = usize::from(body_height.saturating_sub(2));
+    if inner_h == 0 {
+        return 1;
+    }
+    if enabled_len <= inner_h {
+        inner_h
+    } else {
+        inner_h.saturating_sub(1).max(1)
+    }
+}
+
+/// Number of enabled channels belonging to a single page of `mode` inside `body`,
+/// given `capacity` and total `enabled_len`.
+pub fn page_size_for(mode: DeskLayout, body: Rect, capacity: usize, enabled_len: usize) -> usize {
     match mode {
-        DeskLayout::ControlDesk => capacity.max(1),
+        DeskLayout::ControlDesk => {
+            if capacity < 6 {
+                1
+            } else {
+                control_rail_page_size(body.height, enabled_len)
+            }
+        }
         DeskLayout::CommandGrid => {
             let (cols, rows) = grid_shape(body);
             (cols * rows) as usize
@@ -187,6 +207,11 @@ pub fn page_size(mode: DeskLayout, body: Rect, capacity: usize) -> usize {
         DeskLayout::DualScope => 2,
         DeskLayout::Cinema => 1,
     }
+}
+
+/// Number of enabled channels belonging to a single page of `mode` inside `body`.
+pub fn page_size(mode: DeskLayout, body: Rect, capacity: usize) -> usize {
+    page_size_for(mode, body, capacity, usize::MAX)
 }
 
 /// Picks default ControlDesk side pins from `page` excluding `hero`, preserving the classic
@@ -267,7 +292,7 @@ pub fn solve_anchored(
         add_pane_raw(&mut plan, *index, body, true);
         return plan;
     }
-    let n = page_size(mode, body, capacity);
+    let n = page_size_for(mode, body, capacity, enabled.len());
     let anchor = if mode == DeskLayout::ControlDesk {
         desk_hero
     } else {
@@ -317,7 +342,8 @@ pub fn solve(
     } else {
         selected % widget_count
     };
-    let pins = default_desk_pins(&enabled[..widget_count.min(capacity.max(1))], sel);
+    let page_len = page_size_for(mode, body, capacity, enabled.len());
+    let pins = default_desk_pins(&enabled[..widget_count.min(page_len)], sel);
     solve_anchored(mode, body, &enabled, sel, sel, pins, capacity)
 }
 
@@ -981,5 +1007,45 @@ mod tests {
         }
         assert!(!hits.push(Rect::new(0, 0, 1, 1), HitTarget::ThemePill));
         assert_eq!(hits.len(), 128);
+    }
+
+    #[test]
+    fn control_rail_page_size_uses_full_vertical_height() {
+        assert_eq!(control_rail_page_size(0, 24), 1);
+        assert_eq!(control_rail_page_size(2, 24), 1);
+        assert_eq!(control_rail_page_size(37, 24), 35);
+        assert_eq!(control_rail_page_size(23, 24), 20);
+        assert_eq!(control_rail_page_size(21, 24), 18);
+        assert_eq!(control_rail_page_size(25, 24), 22);
+        assert_eq!(control_rail_page_size(26, 24), 24);
+
+        let enabled: Vec<usize> = (0..24).collect();
+        let small = body_rect(Rect::new(0, 0, 40, 12), 1);
+        assert_eq!(page_size_for(DeskLayout::ControlDesk, small, 1, 24), 1);
+
+        let desk = |w, h, hero, cap| {
+            let b = body_rect(Rect::new(0, 0, w, h), 1);
+            solve_anchored(
+                DeskLayout::ControlDesk,
+                b,
+                &enabled,
+                hero,
+                hero,
+                [None; 5],
+                cap,
+            )
+        };
+        let p = desk(120, 40, 0, 6);
+        assert_eq!((p.page_start, p.page_len, p.pane_count), (0, 24, 1));
+        let p = desk(160, 26, 0, 6);
+        assert_eq!((p.page_start, p.page_len), (0, 20));
+        let p = desk(160, 26, 20, 6);
+        assert_eq!((p.page_start, p.page_len), (20, 4));
+        let p = desk(160, 28, 0, 24);
+        assert_eq!((p.page_start, p.page_len, p.pane_count), (0, 22, 6));
+        let p = desk(160, 28, 22, 24);
+        assert_eq!((p.page_start, p.page_len), (22, 2));
+        let p = desk(160, 29, 0, 24);
+        assert_eq!((p.page_start, p.page_len, p.pane_count), (0, 24, 6));
     }
 }

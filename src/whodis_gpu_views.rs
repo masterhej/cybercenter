@@ -6,7 +6,7 @@ use crate::{
         fb::PixelFb,
         stage25d::{self, Box3D, StageBox25},
     },
-    providers::whodis::{PivotKind, WhodisDossier},
+    providers::whodis::{LiveState, PivotKind, WhodisDossier},
 };
 use std::f32::consts::{FRAC_PI_2, TAU};
 
@@ -51,9 +51,10 @@ fn draw_dns_cathedral(fb: &mut PixelFb, ink: WhodisInk, d: &WhodisDossier, args:
         ink.edge,
         0.25,
     );
-    let count = d.dns_records.len().clamp(1, 12);
+    let count = d.dns_records.len().min(12);
+    let start = (args.sel / 12 * 12).min(d.dns_records.len().saturating_sub(count));
     for i in 0..count {
-        let rec = d.dns_records.get(i);
+        let rec = &d.dns_records[start + i];
         let t = if count > 1 {
             (i as f32 / (count - 1) as f32) * 2.0 - 1.0
         } else {
@@ -61,10 +62,10 @@ fn draw_dns_cathedral(fb: &mut PixelFb, ink: WhodisInk, d: &WhodisDossier, args:
         };
         let x = t * 1.16;
         let z = if i % 2 == 0 { -0.22 } else { 0.22 };
-        let (ttl, rtype) = rec.map_or((300, "A"), |r| (r.ttl.max(10), r.rtype.as_str()));
+        let (ttl, rtype) = (rec.ttl.max(10), rec.rtype.as_str());
         let height = (((ttl as f32).log10() - 0.8) / 4.4).clamp(0.18, 1.04);
         let rgb = dns_type_rgb(ink, rtype);
-        let selected = i == args.sel % count;
+        let selected = start + i == args.sel;
         let b = Box3D::new(x - 0.075, x + 0.075, 0.0, height, z - 0.075, z + 0.075);
         stage25d::draw_glass_prism(
             fb,
@@ -96,7 +97,7 @@ fn dns_type_rgb(ink: WhodisInk, rtype: &str) -> [u8; 3] {
         "A" | "AAAA" => ink.mint,
         "NS" | "SOA" => ink.teal,
         "MX" => ink.amber,
-        "DS" | "DNSKEY" | "CAA" => ink.accent,
+        "DS" | "DNSKEY" | "CAA" | "NSEC" | "NSEC3" | "CDS" | "TLSA" => ink.accent,
         _ => ink.bright,
     }
 }
@@ -111,46 +112,49 @@ fn draw_lifespan_chronometer(fb: &mut PixelFb, ink: WhodisInk, d: &WhodisDossier
 
     fb.ring_aa(cx, cy, r_out, ink.edge, 0.6, 0.8, 0.40, false);
     fb.ring_aa(cx, cy, r_in, ink.edge, 0.55, 0.8, 0.34, false);
-    let reg_left = d.registration.days_to_expiry.unwrap_or(365).max(0) as f32;
-    let reg_total = (d.registration.age_days.max(30) as f32 + reg_left).max(365.0);
-    let reg_frac = (1.0 - (reg_left / reg_total)).clamp(0.12, 0.96);
-    let reg_rgb = if reg_left < 45.0 {
-        ink.coral
-    } else if reg_left < 120.0 {
-        ink.amber
-    } else {
-        ink.mint
-    };
-    stage25d::draw_arc_band(
-        fb,
-        (cx, cy),
-        r_out * 0.82,
-        r_out,
-        -FRAC_PI_2,
-        -FRAC_PI_2 + TAU * reg_frac,
-        reg_rgb,
-        0.82,
-    );
-
-    let tls_left = d.tls.days_left.unwrap_or(60).clamp(0, 365) as f32;
-    let tls_frac = (tls_left / 90.0).clamp(0.08, 1.0);
-    let tls_rgb = if tls_left < 18.0 {
-        ink.coral
-    } else if tls_left < 35.0 {
-        ink.amber
-    } else {
-        ink.teal
-    };
-    stage25d::draw_arc_band(
-        fb,
-        (cx, cy),
-        r_in * 0.70,
-        r_in,
-        -FRAC_PI_2,
-        -FRAC_PI_2 + TAU * tls_frac,
-        tls_rgb,
-        0.86,
-    );
+    if let Some(days) = d.registration.days_to_expiry {
+        let reg_left = days.max(0) as f32;
+        let reg_total = (d.registration.age_days.max(30) as f32 + reg_left).max(365.0);
+        let reg_frac = (1.0 - (reg_left / reg_total)).clamp(0.12, 0.96);
+        let reg_rgb = if reg_left < 45.0 {
+            ink.coral
+        } else if reg_left < 120.0 {
+            ink.amber
+        } else {
+            ink.mint
+        };
+        stage25d::draw_arc_band(
+            fb,
+            (cx, cy),
+            r_out * 0.82,
+            r_out,
+            -FRAC_PI_2,
+            -FRAC_PI_2 + TAU * reg_frac,
+            reg_rgb,
+            0.82,
+        );
+    }
+    if let Some(days) = d.tls.days_left {
+        let tls_left = days.clamp(0, 365) as f32;
+        let tls_frac = (tls_left / 90.0).clamp(0.08, 1.0);
+        let tls_rgb = if tls_left < 18.0 {
+            ink.coral
+        } else if tls_left < 35.0 {
+            ink.amber
+        } else {
+            ink.teal
+        };
+        stage25d::draw_arc_band(
+            fb,
+            (cx, cy),
+            r_in * 0.70,
+            r_in,
+            -FRAC_PI_2,
+            -FRAC_PI_2 + TAU * tls_frac,
+            tls_rgb,
+            0.86,
+        );
+    }
     let a = -FRAC_PI_2 + phase * TAU;
     fb.dot_glow(
         cx + a.cos() * r_out * 0.91,
@@ -227,7 +231,7 @@ pub(super) fn draw_pivot_graph(
     let nodes = pivot_positions(d, cx, cy, rx, ry);
     draw_pivot_edges(fb, ink, (cx, cy), &nodes, args.sel, args.phase);
     draw_pivot_hub(fb, ink, (cx, cy), args.phase);
-    draw_pivot_nodes(fb, ink, &nodes, args.sel, args.phase);
+    draw_pivot_nodes(fb, ink, &nodes, d, args);
 }
 
 fn draw_pivot_rings(
@@ -262,9 +266,9 @@ fn pivot_positions(
     rx: f32,
     ry: f32,
 ) -> Vec<((f32, f32), PivotKind, usize)> {
-    let total = d.pivots.len().min(16);
+    let total = d.pivots.len();
     let mut out = Vec::with_capacity(total);
-    for (i, piv) in d.pivots.iter().take(16).enumerate() {
+    for (i, piv) in d.pivots.iter().enumerate() {
         let a = -FRAC_PI_2 + (i as f32 / total.max(1) as f32) * TAU;
         let ring = match piv.kind {
             PivotKind::Nameserver | PivotKind::Mail => 0.56,
@@ -353,16 +357,25 @@ fn draw_pivot_hub(fb: &mut PixelFb, ink: WhodisInk, hub: (f32, f32), phase: f32)
     fb.dot_glow(hub.0, hub.1, ink.mint, 3.0, 11.0, 0.80, true);
 }
 
+fn live_halo(fb: &mut PixelFb, ink: WhodisInk, pt: (f32, f32), r: f32, state: LiveState) {
+    let (color, alpha, dash) = match state {
+        LiveState::Current => (ink.mint, 0.96, 0),
+        LiveState::Stale => (ink.amber, 0.90, 3),
+        LiveState::Unknown => (ink.dim, 0.48, 0),
+    };
+    stage25d::draw_ellipse_ring(fb, pt, r, r, color, 1.1, alpha, dash);
+}
+
 fn draw_pivot_nodes(
     fb: &mut PixelFb,
     ink: WhodisInk,
     nodes: &[((f32, f32), PivotKind, usize)],
-    sel: usize,
-    phase: f32,
+    d: &WhodisDossier,
+    args: RenderArgs,
 ) {
     for (pt, kind, idx) in nodes {
         let rgb = pivot_rgb(ink, *kind);
-        let selected = *idx == sel;
+        let selected = *idx == args.sel;
         let r = if selected { 13.0 } else { 8.5 };
         match kind {
             PivotKind::Asn => {
@@ -386,9 +399,36 @@ fn draw_pivot_nodes(
                 fb.pixel_blip(pt.0, pt.1, rgb, ink.bright, if selected { 3 } else { 2 });
             }
         }
+        if *kind == PivotKind::Related {
+            live_halo(fb, ink, *pt, r + 2.0, d.pivots[*idx].live_state);
+        }
         if selected {
-            let rr = 14.0 + 2.0 * (phase * TAU).sin().abs();
+            let rr = 14.0 + 2.0 * (args.phase * TAU).sin().abs();
             fb.draw_target_reticle(pt.0, pt.1, ink.bright, ink.accent, rr, true);
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn absent_lifetimes_draw_only_reference_rings_and_marker() {
+        let ink = WhodisInk::from_pal(crate::theme::pal());
+        let mut fb = PixelFb::default();
+        fb.resize_clear(400, 200);
+        let mut d = WhodisDossier::default();
+        draw_lifespan_chronometer(&mut fb, ink, &d, 0.0);
+        let mut reference = PixelFb::default();
+        reference.resize_clear(400, 200);
+        reference.ring_aa(100.0, 156.0, 32.0, ink.edge, 0.6, 0.8, 0.40, false);
+        reference.ring_aa(100.0, 156.0, 32.0 * 0.64, ink.edge, 0.55, 0.8, 0.34, false);
+        reference.dot_glow(100.0, 156.0 - 32.0 * 0.91, ink.bright, 1.6, 4.8, 0.84, true);
+        assert!(reference.rgba == fb.rgba);
+        d.tls.days_left = Some(30);
+        fb.resize_clear(400, 200);
+        draw_lifespan_chronometer(&mut fb, ink, &d, 0.0);
+        assert!(reference.rgba != fb.rgba);
     }
 }

@@ -929,6 +929,11 @@ fn rd_observatories_unified_holocore_slots_themes_and_examples() {
         Kind::AerosolPrism,
         Kind::GridEclipse,
         Kind::WaveSpectrum,
+        Kind::KilaueaPressure,
+        Kind::CascadiaGps,
+        Kind::SierraSnow,
+        Kind::Wasp39,
+        Kind::Supernova,
     ] {
         assert_rd_theme_and_ascii(kind);
     }
@@ -960,6 +965,11 @@ fn rd_observatories_unified_holocore_slots_themes_and_examples() {
         "examples/aerosol-prism.toml",
         "examples/grid-eclipse.toml",
         "examples/wave-spectrum.toml",
+        "examples/kilauea-pressure.toml",
+        "examples/cascadia-gps.toml",
+        "examples/sierra-snow.toml",
+        "examples/wasp39.toml",
+        "examples/supernova.toml",
     ] {
         let pb = std::path::PathBuf::from(path);
         let cfg = Config::load(Some(&pb)).unwrap_or_else(|e| panic!("{path}: {e}"));
@@ -1027,6 +1037,11 @@ fn rd2_holocore_observatories_keep_single_canvas_and_exact_compact_receipts() {
             60,
             &["17.800 m^2/Hz", "0.058 Hz / 17.24 s", "SWELL 3.3 m / 17.4s"][..],
         ),
+        (Kind::KilaueaPressure, 60, &["FIS8", "dB", "RMS"][..]),
+        (Kind::CascadiaGps, 60, &["IGS20", "mm"][..]),
+        (Kind::SierraSnow, 60, &["WY2022", "WY2023"][..]),
+        (Kind::Wasp39, 60, &["um", "ppm"][..]),
+        (Kind::Supernova, 60, &["ZTF", "uJy"][..]),
     ] {
         let mut s = build_state(
             Some(kind),

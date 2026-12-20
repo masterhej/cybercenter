@@ -97,6 +97,11 @@ pub enum Kind {
     AerosolPrism,
     GridEclipse,
     WaveSpectrum,
+    KilaueaPressure,
+    CascadiaGps,
+    SierraSnow,
+    Wasp39,
+    Supernova,
 }
 
 pub const PANELS: &[Kind] = &[
@@ -186,6 +191,11 @@ pub const PANELS: &[Kind] = &[
     Kind::AerosolPrism,
     Kind::GridEclipse,
     Kind::WaveSpectrum,
+    Kind::KilaueaPressure,
+    Kind::CascadiaGps,
+    Kind::SierraSnow,
+    Kind::Wasp39,
+    Kind::Supernova,
 ];
 
 impl Kind {
@@ -277,6 +287,11 @@ impl Kind {
             "aerosol_prism",
             "grid_eclipse",
             "wave_spectrum",
+            "kilauea_pressure",
+            "cascadia_gps",
+            "sierra_snow",
+            "wasp39",
+            "supernova",
         ];
         KEYS[self as usize]
     }
@@ -368,6 +383,11 @@ impl Kind {
             "AEROSOL PRISM",
             "ECLIPSE GRID REPLAY",
             "WAVE SPECTRUM REPLAY",
+            "KILAUEA PRESSURE REPLAY",
+            "CASCADIA GPS REPLAY",
+            "SIERRA SNOWPACK REPLAY",
+            "WASP-39B TRANSMISSION",
+            "SUPERNOVA COLOR REPLAY",
         ];
         TITLES[self as usize]
     }
@@ -460,6 +480,11 @@ impl Kind {
             "NASA AERONET 3D dispersive optical crystal prism, 5-band AOD pillars & UTC observations",
             "EIA 2024 solar eclipse 3D generation-mix prism bank, signed storage wells & hourly curves",
             "NOAA NDBC 46026 3D ocean spectral energy ridge waterfall, frequency slice & swell partitions",
+            "2018 Kilauea 3D acoustic infrasound relief (FIS8/HLE7), spectrum slice & 10s RMS",
+            "1999 Cascadia slow-slip 3D geodetic displacement table, coastline & E/N/U daily traces",
+            "USGS 3DEP 3D Sierra Nevada cutaway terrain with paired WY22/WY23 SNOTEL snow towers",
+            "JWST NIRISS & Hubble WFC3 3D WASP-39b native transmission rails, error crosses & magnifier",
+            "ZTF Type Ia DR1 3D signed g/r/i supernova photometry chamber, negative baselines & S/N",
         ];
         DESCRIPTIONS[self as usize]
     }
@@ -656,6 +681,11 @@ pub fn render(buf: &mut Buffer, rect: Rect, kind: Kind, state: &SceneState) {
         Kind::AerosolPrism => crate::aerosol_prism::render(buf, rect, state),
         Kind::GridEclipse => crate::grid_eclipse::render(buf, rect, state),
         Kind::WaveSpectrum => crate::wave_spectrum::render(buf, rect, state),
+        Kind::KilaueaPressure => crate::kilauea_pressure::render(buf, rect, state),
+        Kind::CascadiaGps => crate::cascadia_gps::render(buf, rect, state),
+        Kind::SierraSnow => crate::sierra_snow::render(buf, rect, state),
+        Kind::Wasp39 => crate::wasp39::render(buf, rect, state),
+        Kind::Supernova => crate::supernova::render(buf, rect, state),
         other if crate::ext_registry::is_ext_kind(other) => {
             crate::ext_registry::render(buf, rect, other, state)
         }

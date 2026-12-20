@@ -7,15 +7,17 @@ use crate::{
     holo::{self, stage25d},
     model::{ExtPayload, SnapshotLookup},
     providers::whodis::{
-        AXIS_LABELS, FindingSev, PivotKind, TargetKind, WhodisDossier, parse_asn_u32, short_name,
+        AXIS_LABELS, FindingSev, PivotKind, PivotTarget, TargetKind, WhodisDossier, parse_asn_u32,
+        short_name,
     },
     scenes::SceneState,
     theme::{self, AMBER, BAR, BASE, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
     whodis_ctrl::{WhodisCtrl, WhodisSession, WhodisView},
-    whodis_gpu::{self, RenderArgs, hardening_flags},
+    whodis_gpu::{self, RenderArgs, TileState, WhodisInk, hardening_flags},
 };
 use ratatui::{buffer::Buffer, layout::Rect, style::Color};
 use std::f32::consts::{FRAC_PI_2, TAU};
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::Arc;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -129,7 +131,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         if st.ascii || st.reduced_color {
             render_ascii(buf, main_r, &d, ctrl.view, sel);
         } else if render_holo(buf, main_r, st, &d, ctrl, sel, scanning) {
-            overlay_canvas_hud(buf, main_r, &d, ctrl.view, sel, sess);
+            overlay_canvas_hud(buf, main_r, &d, ctrl, sel, sess);
         }
         if let Some(rail) = rail_r {
             draw_rail(buf, rail, &d, ctrl, sel, sess);
@@ -232,6 +234,61 @@ fn draw_subbar(
     }
 }
 
+fn dossier_signature(d: &WhodisDossier) -> u64 {
+    let mut h = DefaultHasher::new();
+    (
+        &d.target,
+        d.kind,
+        d.origin,
+        d.schema_version,
+        d.observed_unix,
+        d.elapsed_ms,
+    )
+        .hash(&mut h);
+    (
+        &d.registration,
+        &d.dns_records,
+        &d.dnssec_hygiene,
+        &d.delegation_health,
+        &d.dane,
+        &d.security_txt,
+    )
+        .hash(&mut h);
+    (&d.tls, &d.mail, &d.findings, &d.stack, &d.pivots).hash(&mut h);
+    for n in &d.networks {
+        (
+            &n.address,
+            &n.asn,
+            &n.cidr,
+            &n.rpki_status,
+            &n.cloud_provider,
+            &n.cloud_region,
+            &n.cloud_service,
+            &n.cloud_prefix,
+        )
+            .hash(&mut h);
+    }
+    for hop in &d.delegation {
+        (
+            &hop.zone,
+            &hop.server,
+            &hop.rcode,
+            &hop.dnssec,
+            hop.lame,
+            hop.rtt_ms.to_bits(),
+        )
+            .hash(&mut h);
+    }
+    (
+        d.scores.values.map(f32::to_bits),
+        d.scores.warn,
+        d.scores.error,
+    )
+        .hash(&mut h);
+    hardening_flags(d).hash(&mut h);
+    h.finish()
+}
+
 fn render_holo(
     buf: &mut Buffer,
     r: Rect,
@@ -244,15 +301,20 @@ fn render_holo(
     let pal = theme::pal();
     let period = if scanning { 48 } else { 144 };
     let phase = stage25d::anim_phase(st.tick, period);
-    let target_hash =
-        holo::sig_hash(&[d.observed_unix, d.target.len() as u64, d.elapsed_ms as u64]);
+    let ink = WhodisInk::from_pal(pal);
+    let color_key = |[r, g, b]: [u8; 3]| u64::from(u32::from_be_bytes([0, r, g, b]));
     let sig = holo::sig_hash(&[
         462,
         u64::from(ctrl.view.index()),
         sel as u64,
         ctrl.zoom as u64,
         u64::from(scanning),
-        target_hash,
+        dossier_signature(d),
+        ctrl.item as u64,
+        u64::from(ctrl.pinned),
+        ctrl.demo_idx as u64,
+        color_key(ink.accent),
+        color_key(ink.dim),
         u64::from(st.camera.yaw_off.to_bits()),
         u64::from(st.camera.pitch_off.to_bits()),
         stage25d::anim_step(st.tick, period),
@@ -288,18 +350,18 @@ fn overlay_canvas_hud(
     buf: &mut Buffer,
     r: Rect,
     d: &WhodisDossier,
-    view: WhodisView,
+    ctrl: WhodisCtrl,
     sel: usize,
     sess: Option<&WhodisSession>,
 ) {
     if r.width < 32 || r.height < 10 {
         return;
     }
-    match view {
+    match ctrl.view {
         WhodisView::Citadel3D => overlay_citadel(buf, r, d, sel),
         WhodisView::DiagRadar => overlay_radar(buf, r, d),
         WhodisView::DnsStack => overlay_dns_stack(buf, r, d, sel),
-        WhodisView::PivotGraph => overlay_pivots(buf, r, d, sel, sess),
+        WhodisView::PivotGraph => overlay_pivots(buf, r, d, sel, sess, ctrl.zoom_factor()),
     }
 }
 
@@ -399,21 +461,27 @@ fn overlay_radar(buf: &mut Buffer, r: Rect, d: &WhodisDossier) {
 }
 
 fn overlay_radar_right(buf: &mut Buffer, r: Rect, d: &WhodisDossier) {
-    let x0 = r.x + ((r.width as f32) * 0.62) as u16;
-    let rw = r.right().saturating_sub(x0 + 2);
-    if rw < 16 {
+    let x0 = r.x + ((r.width as f32) * 0.61) as u16;
+    let rw = r.right().saturating_sub(x0 + 1);
+    if rw < 16 || r.height < 13 {
         return;
     }
-    write(
-        buf,
-        Rect::new(x0, r.y + 1, rw, 1),
-        "DELEGATION TRACE",
-        bold(TEAL),
-    );
+    if r.height >= 20 {
+        write(
+            buf,
+            Rect::new(x0, r.y, rw, 1),
+            "DELEGATION TRACE",
+            bold(TEAL),
+        );
+    }
+    let label_y = r.y + (r.height as f32 * 0.065) as u16;
+    for (i, (name, state)) in whodis_gpu::delegation_checks(d).into_iter().enumerate() {
+        tile_label(buf, r, whodis_gpu::column_center(i), label_y, name, state);
+    }
     let hops = d.delegation.len().clamp(1, 4);
     for (i, hop) in d.delegation.iter().take(4).enumerate() {
-        let frac = 0.10 + (i as f32 + 0.16) * (0.37 / hops as f32);
-        let y = (r.y + ((r.height as f32) * frac) as u16).min(r.bottom().saturating_sub(2));
+        let frac = 0.19 + (i as f32 + 0.16) * (0.28 / hops as f32);
+        let y = r.y + ((r.height as f32) * frac) as u16;
         let z = if hop.zone.is_empty() { "." } else { &hop.zone };
         let line = format!(
             "{} -> {} {:.0}ms",
@@ -421,37 +489,45 @@ fn overlay_radar_right(buf: &mut Buffer, r: Rect, d: &WhodisDossier) {
             short_name(&hop.server, 16),
             hop.rtt_ms
         );
-        write(buf, Rect::new(x0, y, rw, 1), &line, fg(MINT));
+        write(
+            buf,
+            Rect::new(x0, y, rw, 1),
+            &short_name(&line, rw.into()),
+            fg(MINT),
+        );
     }
-    let hy = r.y + ((r.height as f32) * 0.51) as u16;
+    let hy = r.y + ((r.height as f32) * 0.50) as u16;
     write(
         buf,
         Rect::new(x0, hy, rw, 1),
         "HARDENING MATRIX",
         bold(TEAL),
     );
-    overlay_hardening_labels(buf, r, d);
+    for (i, (name, state)) in hardening_flags(d).into_iter().enumerate() {
+        let (fx, fy) = whodis_gpu::tile_center(i);
+        let cy = r.y + ((r.height as f32) * fy) as u16;
+        tile_label(buf, r, fx, cy, name, state);
+    }
 }
 
-fn overlay_hardening_labels(buf: &mut Buffer, r: Rect, d: &WhodisDossier) {
-    let flags = hardening_flags(d);
-    for (i, (name, on)) in flags.iter().enumerate() {
-        let col = (i % 3) as f32;
-        let row_i = (i / 3) as f32;
-        let fx = 0.61 + (col + 0.5) * (0.35 / 3.0);
-        let fy = 0.56 + (row_i + 0.5) * (0.36 / 4.0);
-        let cx = r.x + ((r.width as f32) * fx) as u16;
-        let cy = r.y + ((r.height as f32) * fy) as u16;
-        let lx = cx.saturating_sub((name.len() as u16) / 2);
-        if cy < r.bottom().saturating_sub(1) && lx + 6 <= r.right() {
-            write(
-                buf,
-                Rect::new(lx, cy, name.len() as u16, 1),
-                name,
-                if *on { bold(MINT) } else { fg(MUTED) },
-            );
-        }
-    }
+fn tile_label(buf: &mut Buffer, r: Rect, fx: f32, y: u16, name: &str, state: TileState) {
+    let cx = r.x + (r.width as f32 * fx) as u16;
+    let width = (r.width as f32 * whodis_gpu::CELL_WIDTH) as u16;
+    let name = short_name(name, width.into());
+    let len = name.chars().count() as u16;
+    let [red, green, blue] = state.rgb(WhodisInk::from_pal(theme::pal()));
+    let color = Color::Rgb(red, green, blue);
+    let style = if state == TileState::Off {
+        fg(color)
+    } else {
+        bold(color)
+    };
+    write(
+        buf,
+        Rect::new(cx.saturating_sub(len / 2), y, len, 1),
+        &name,
+        style,
+    );
 }
 
 fn overlay_dns_stack(buf: &mut Buffer, r: Rect, d: &WhodisDossier, sel: usize) {
@@ -532,6 +608,7 @@ fn overlay_pivots(
     d: &WhodisDossier,
     sel: usize,
     sess: Option<&WhodisSession>,
+    zoom: f32,
 ) {
     write(
         buf,
@@ -551,7 +628,7 @@ fn overlay_pivots(
             bold(AMBER),
         );
     }
-    overlay_pivot_node_labels(buf, r, d, sel);
+    overlay_pivot_node_labels(buf, r, d, sel, zoom);
     if let Some(s) = sess
         && !s.breadcrumbs.is_empty()
     {
@@ -573,13 +650,13 @@ fn overlay_pivots(
     }
 }
 
-fn overlay_pivot_node_labels(buf: &mut Buffer, r: Rect, d: &WhodisDossier, sel: usize) {
-    let total = d.pivots.len().min(16);
+fn overlay_pivot_node_labels(buf: &mut Buffer, r: Rect, d: &WhodisDossier, sel: usize, zoom: f32) {
+    let total = d.pivots.len();
     let cx = r.x as f32 + r.width as f32 * 0.50;
     let cy = r.y as f32 + r.height as f32 * 0.50;
-    let rx = r.width as f32 * 0.35;
-    let ry = r.height as f32 * 0.35;
-    for (i, piv) in d.pivots.iter().take(12).enumerate() {
+    let rx = r.width as f32 * 0.35 * zoom.clamp(0.8, 1.25);
+    let ry = r.height as f32 * 0.35 * zoom.clamp(0.8, 1.25);
+    for (i, piv) in d.pivots.iter().enumerate() {
         let a = -FRAC_PI_2 + (i as f32 / total.max(1) as f32) * TAU;
         let ring = match piv.kind {
             PivotKind::Nameserver | PivotKind::Mail => 0.56,
@@ -596,7 +673,7 @@ fn overlay_pivot_node_labels(buf: &mut Buffer, r: Rect, d: &WhodisDossier, sel: 
         };
         let px = lx.clamp(
             r.x as f32 + 1.0,
-            (r.right() as f32 - tag.len() as f32 - 1.0).max(r.x as f32),
+            (r.right() as f32 - tag.len() as f32 - 1.0).max(r.x as f32 + 1.0),
         ) as u16;
         let py = ny
             .round()
@@ -630,7 +707,11 @@ fn draw_rail(
     }
     draw_rail_vitals(buf, inner, d);
     let list_y = inner.y + 4;
-    let list_h = inner.bottom().saturating_sub(list_y + 4);
+    let list_h = inner.height.saturating_sub(10);
+    if inner.height < 11 {
+        return;
+    }
+    draw_rail_evidence(buf, inner, d, ctrl.view, sel);
     match ctrl.view {
         WhodisView::Citadel3D => draw_rail_entities(buf, inner, list_y, list_h, d, sel),
         WhodisView::DiagRadar => draw_rail_findings(buf, inner, list_y, list_h, d, sel),
@@ -639,11 +720,110 @@ fn draw_rail(
     }
 }
 
+fn pivot_detail(p: &PivotTarget) -> String {
+    if p.kind == PivotKind::Related {
+        format!("CT {:?} {}", p.live_state, p.detail)
+    } else {
+        p.detail.clone()
+    }
+}
+
+fn measured<T: ToString>(value: Option<T>) -> String {
+    value.map_or_else(|| "?".into(), |v| v.to_string())
+}
+
+fn cloud_detail(d: &WhodisDossier, sel: usize) -> String {
+    let net = sel
+        .checked_sub(d.registration.nameservers.len().min(6))
+        .and_then(|i| d.networks.get(i))
+        .or_else(|| d.networks.first());
+    net.filter(|n| !n.cloud_service.is_empty()).map_or_else(
+        || "Cloud unreported".into(),
+        |n| format!("{} {}", n.cloud_service, n.cloud_prefix),
+    )
+}
+
+fn rail_evidence(d: &WhodisDossier, view: WhodisView, sel: usize) -> [String; 3] {
+    let m = &d.mail;
+    let h = &d.dnssec_hygiene;
+    let t = hardening_flags(d);
+    match view {
+        WhodisView::Citadel3D => [
+            if d.tls.error.is_empty() {
+                format!(
+                    "TLS chain {}  DANE {:?}",
+                    d.tls.chain_subjects.len(),
+                    t[11].1
+                )
+            } else {
+                format!("TLS error {}", d.tls.error)
+            },
+            cloud_detail(d, sel),
+            format!(
+                "SEC.TXT {:?} {}",
+                t[14].1,
+                short_name(&d.security_txt.expires, 11)
+            ),
+        ],
+        WhodisView::DiagRadar => [
+            format!(
+                "Lame {}  SEC.TXT {:?}",
+                measured(d.delegation_health.lame_count),
+                t[14].1
+            ),
+            format!("SPF {:?}  void {}", t[12].1, measured(m.spf_void_lookups)),
+            format!(
+                "DMARC {} sp={} {}%",
+                m.dmarc_policy,
+                m.dmarc_sp,
+                measured(m.dmarc_pct)
+            ),
+        ],
+        WhodisView::DnsStack => [
+            format!(
+                "NSEC3 iter {}  expiring {}",
+                measured(h.max_nsec3_iterations),
+                h.near_expiry_signatures
+            ),
+            format!("DS/CDS {:?} {}", t[10].1, h.cds_consistency),
+            format!("DANE {:?} TLSA usage {}", t[11].1, d.dane.usage),
+        ],
+        WhodisView::PivotGraph => [
+            d.pivots
+                .get(sel)
+                .map_or_else(|| "No pivot".into(), |p| p.value.clone()),
+            d.pivots.get(sel).map(pivot_detail).unwrap_or_default(),
+            "CT solid current / dash stale".into(),
+        ],
+    }
+}
+
+fn draw_rail_evidence(
+    buf: &mut Buffer,
+    inner: Rect,
+    d: &WhodisDossier,
+    view: WhodisView,
+    sel: usize,
+) {
+    for (i, line) in rail_evidence(d, view, sel).iter().enumerate() {
+        write(
+            buf,
+            row(inner, inner.height - 6 + i as u16),
+            &short_name(line, inner.width.into()),
+            fg(MINT),
+        );
+    }
+}
+
 fn draw_rail_vitals(buf: &mut Buffer, inner: Rect, d: &WhodisDossier) {
     write(
         buf,
         Rect::new(inner.x, inner.y, inner.width, 1),
-        &format!("DOSSIER // {}", short_name(&d.target, 18)),
+        &format!(
+            "DOSSIER v{} // {}",
+            d.schema_version,
+            short_name(&d.target, 16)
+        ),
         bold(TEAL),
     );
     let reg = if !d.registration.registrar.is_empty() {
@@ -703,7 +883,7 @@ fn draw_rail_entities(
     draw_rail_footer(
         buf,
         inner,
-        &format!("TLS: {} {}", d.tls.version, short_name(&d.tls.issuer, 14)),
+        &format!("TLS {} {}", d.tls.version, short_name(&d.tls.issuer, 17)),
         "W/S Select  F Target",
     );
 }
@@ -732,7 +912,12 @@ fn draw_rail_findings(
             bold(col)
         };
         let line = format!("[{}] {}", f.severity.tag(), short_name(&f.title, 22));
-        write(buf, Rect::new(inner.x, ry, inner.width, 1), &line, style);
+        write(
+            buf,
+            Rect::new(inner.x, ry, inner.width, 1),
+            &short_name(&line, inner.width.into()),
+            style,
+        );
         write(
             buf,
             Rect::new(inner.x, ry + 1, inner.width, 1),
@@ -740,10 +925,13 @@ fn draw_rail_findings(
             fg(MUTED),
         );
     }
-    let detail = d
-        .findings
-        .get(sel)
-        .map_or("No findings", |f| f.summary.as_str());
+    let detail = d.findings.get(sel).map_or("No findings", |f| {
+        if f.evidence.is_empty() {
+            &f.summary
+        } else {
+            &f.evidence
+        }
+    });
     draw_rail_footer(buf, inner, detail, "W/S Finding  F Target");
 }
 
@@ -775,7 +963,12 @@ fn draw_rail_dns(
             rec.ttl,
             short_name(&rec.value, 16)
         );
-        write(buf, Rect::new(inner.x, ry, inner.width, 1), &line, style);
+        write(
+            buf,
+            Rect::new(inner.x, ry, inner.width, 1),
+            &short_name(&line, inner.width.into()),
+            style,
+        );
     }
     let val = d
         .dns_records
@@ -808,11 +1001,16 @@ fn draw_rail_pivots(
             fg(MINT)
         };
         let line = format!("[{:>3}] {}", piv.kind.tag(), short_name(&piv.value, 22));
-        write(buf, Rect::new(inner.x, ry, inner.width, 1), &line, style);
+        write(
+            buf,
+            Rect::new(inner.x, ry, inner.width, 1),
+            &short_name(&line, inner.width.into()),
+            style,
+        );
         write(
             buf,
             Rect::new(inner.x, ry + 1, inner.width, 1),
-            &short_name(&piv.detail, 28),
+            &short_name(&pivot_detail(piv), 30),
             fg(MUTED),
         );
     }
@@ -919,7 +1117,8 @@ pub(crate) fn pick_click(r: Rect, col: u16, row_y: u16) -> Option<WhodisClick> {
     }
     let (_, rail) = split_body(r);
     let rail = rail?;
-    if col >= rail.x && col < rail.right() && row_y >= rail.y + 5 {
+    let rows = rail.height.saturating_sub(11) / 2;
+    if col >= rail.x && col < rail.right() && (rail.y + 5..rail.y + 5 + rows * 2).contains(&row_y) {
         return Some(WhodisClick::Item(usize::from((row_y - (rail.y + 5)) / 2)));
     }
     None
@@ -979,8 +1178,145 @@ pub(crate) fn inspector_lines(d: &WhodisDossier) -> Vec<String> {
             d.mail.starttls
         ),
     ];
-    for f in d.findings.iter().take(10) {
+    lines.push(format!("Schema v{}", d.schema_version));
+    append_domain_evidence(d, &mut lines);
+    for n in &d.networks {
+        lines.push(format!(
+            "{} {} {} {} {} {} RPKI {}",
+            n.address,
+            n.asn,
+            n.cloud_provider,
+            n.cloud_region,
+            n.cloud_service,
+            n.cloud_prefix,
+            n.rpki_status
+        ));
+    }
+    for p in d.pivots.iter().filter(|p| p.kind == PivotKind::Related) {
+        lines.push(format!("{} {} {}", p.value, p.source, pivot_detail(p)));
+    }
+    for f in &d.findings {
         lines.push(format!("[{}] {}: {}", f.severity.tag(), f.title, f.summary));
+        if !f.evidence.is_empty() {
+            lines.push(format!("Evidence {}", f.evidence));
+        }
     }
     lines
+}
+
+fn append_domain_evidence(d: &WhodisDossier, lines: &mut Vec<String>) {
+    if d.kind != TargetKind::Domain {
+        return;
+    }
+    let h = &d.dnssec_hygiene;
+    let m = &d.mail;
+    let txt = &d.security_txt;
+    let dane = &d.dane;
+    lines.extend([
+        format!(
+            "DNSSEC weak algorithms {:?} weak DS digests {:?} expiring signatures {}",
+            h.weak_algorithms, h.weak_ds_digests, h.near_expiry_signatures
+        ),
+        format!(
+            "NSEC3 max iterations {} excessive={} CDS={} RDAP/DNS DS match={}",
+            measured(h.max_nsec3_iterations),
+            h.excessive_nsec3_iterations,
+            h.cds_consistency,
+            measured(h.rdap_dns_ds_match)
+        ),
+        format!(
+            "Delegation lame={} {}",
+            measured(d.delegation_health.lame_count),
+            whodis_gpu::delegation_checks(d)
+                .map(|(label, state)| format!("{label}={state:?}"))
+                .join(" ")
+        ),
+        format!(
+            "DANE TLSA present={} usage={} matched={} authenticated={} rollover={} {}",
+            dane.tlsa_present,
+            dane.usage,
+            measured(dane.matched),
+            measured(dane.authenticated),
+            dane.rollover,
+            dane.error
+        ),
+        format!(
+            "security.txt present={} {} expires={} expired={}",
+            txt.present,
+            txt.url,
+            txt.expires,
+            measured(txt.expired)
+        ),
+        format!(
+            "Canonical {} Contact {}",
+            txt.canonical.join(", "),
+            txt.contact.join(", ")
+        ),
+        format!(
+            "SPF lookups={} void={} unsafe_all={} perm_error={} unresolved={}",
+            m.spf_lookups,
+            measured(m.spf_void_lookups),
+            m.spf_unsafe_all,
+            m.spf_perm_error,
+            m.spf_unresolved.join(", ")
+        ),
+        format!(
+            "DMARC sp={} pct={} adkim={} aspf={} report_auth={}",
+            m.dmarc_sp,
+            measured(m.dmarc_pct),
+            m.dmarc_adkim,
+            m.dmarc_aspf,
+            m.dmarc_report_auth
+        ),
+    ]);
+    if !d.tls.error.is_empty() {
+        lines.push(format!("TLS error {}", d.tls.error));
+    }
+    for subject in &d.tls.chain_subjects {
+        lines.push(format!("TLS chain {subject}"));
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::providers::whodis::{LiveState, demo_dossier};
+
+    #[test]
+    fn signature_includes_ct_delegation_and_findings() {
+        let mut d = demo_dossier(0);
+        let before = dossier_signature(&d);
+        d.pivots
+            .iter_mut()
+            .find(|p| p.kind == PivotKind::Related)
+            .unwrap()
+            .live_state = LiveState::Stale;
+        assert_ne!(before, dossier_signature(&d));
+        let before = dossier_signature(&d);
+        d.delegation_health.tcp_ok = Some(false);
+        assert_ne!(before, dossier_signature(&d));
+        let before = dossier_signature(&d);
+        d.findings[0].evidence.push('!');
+        assert_ne!(before, dossier_signature(&d));
+    }
+
+    #[test]
+    fn matrix_labels_and_rail_fit_their_cells() {
+        let d = demo_dossier(0);
+        let area = Rect::new(0, 0, 120, 30);
+        let mut buf = Buffer::empty(area);
+        overlay_radar_right(&mut buf, area, &d);
+        let content: String = buf.content.iter().map(|c| c.symbol()).collect();
+        for (name, _) in hardening_flags(&d)
+            .into_iter()
+            .chain(whodis_gpu::delegation_checks(&d))
+        {
+            assert!(content.contains(name), "{name}");
+        }
+        for view in WhodisView::ALL {
+            for line in rail_evidence(&d, view, 0) {
+                assert!(line.chars().count() <= 31, "{line}");
+            }
+        }
+    }
 }

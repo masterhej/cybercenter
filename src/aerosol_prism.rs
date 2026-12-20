@@ -843,9 +843,7 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
         cam_key(cam),
         u64::from(holo::palette_hash(theme::pal())),
     ]);
-    if kitty::render_panel_raw(a, sig, |f| draw(f, c, cam)) {
-        holo::register_rect(a);
-    } else {
+    if !kitty::render_panel_raw(a, sig, |f| draw(f, c, cam)) {
         thread_local! {
             static FALLBACK_FB: std::cell::RefCell<PixelFb> =
                 std::cell::RefCell::new(PixelFb::default());
@@ -877,6 +875,7 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
             );
         });
     }
+    holo::register_rect(a);
     labels(buf, a, c);
 }
 

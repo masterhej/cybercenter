@@ -1,0 +1,28 @@
+# Cascadia GPS Replay: cybercenter --demo --config examples/cascadia-gps.toml
+version = 2
+theme = "arctic_radar"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "cascadia-gps"
+name = "Cascadia GPS Replay"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "cascadia-gps-deck"
+kind = "cascadia_gps"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

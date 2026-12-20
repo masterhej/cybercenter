@@ -1226,7 +1226,13 @@ impl App {
             return;
         }
         let body = self.view.effective_body();
-        let size = crate::layout::page_size(self.view.layout(), body, self.view.capacity).max(1);
+        let size = crate::layout::page_size_for(
+            self.view.layout(),
+            body,
+            self.view.capacity,
+            enabled.len(),
+        )
+        .max(1);
         let anchor = if self.view.layout() == DeskLayout::ControlDesk {
             self.view.desk_hero()
         } else {
@@ -1234,6 +1240,9 @@ impl App {
         };
         let pos = enabled.iter().position(|&i| i == anchor).unwrap_or(0);
         let pages = enabled.len().div_ceil(size);
+        if pages <= 1 {
+            return;
+        }
         let next_page = (pos as isize / size as isize + direction).rem_euclid(pages as isize);
         let next_pos = (next_page as usize * size + pos % size).min(enabled.len() - 1);
         let next = enabled[next_pos];
@@ -1449,6 +1458,11 @@ impl App {
                 | Kind::AerosolPrism
                 | Kind::GridEclipse
                 | Kind::WaveSpectrum
+                | Kind::KilaueaPressure
+                | Kind::CascadiaGps
+                | Kind::SierraSnow
+                | Kind::Wasp39
+                | Kind::Supernova
         ) || (kind == Kind::OceanDrifters
             && self
                 .view
@@ -1588,9 +1602,15 @@ impl App {
                 .tracking
                 .get(&w.id)
                 .is_none_or(|t| t.whodis.view.is_3d()),
-            Kind::SolarRadio | Kind::AerosolPrism | Kind::GridEclipse | Kind::WaveSpectrum => {
-                self.is_rd2_3d(w.kind, &w.id)
-            }
+            Kind::SolarRadio
+            | Kind::AerosolPrism
+            | Kind::GridEclipse
+            | Kind::WaveSpectrum
+            | Kind::KilaueaPressure
+            | Kind::CascadiaGps
+            | Kind::SierraSnow
+            | Kind::Wasp39
+            | Kind::Supernova => self.is_rd2_3d(w.kind, &w.id),
             Kind::SolarButterfly => self
                 .view
                 .tracking
@@ -1636,6 +1656,9 @@ impl App {
             Kind::AerosolPrism => t.is_none_or(|t| t.aerosol_prism.is_3d()),
             Kind::GridEclipse => t.is_none_or(|t| t.grid_eclipse.is_3d()),
             Kind::WaveSpectrum => t.is_none_or(|t| t.wave_spectrum.is_3d()),
+            Kind::KilaueaPressure | Kind::Wasp39 | Kind::SierraSnow => true,
+            Kind::CascadiaGps => t.is_none_or(|t| t.cascadia_gps.is_3d()),
+            Kind::Supernova => t.is_none_or(|t| t.supernova.is_3d()),
             _ => false,
         }
     }
@@ -2218,6 +2241,15 @@ pub fn run(config: &Config, options: &Options) -> io::Result<()> {
     }
 }
 
+fn sync_draw_area(app: &mut App, area: ratatui::layout::Rect) {
+    if area != app.screen_area {
+        app.screen_area = area;
+        app.view.nav.screen_area = area;
+        app.view.capacity = crate::ui::capacity(area.width, area.height);
+        app.view.normalize_selection();
+    }
+}
+
 fn event_loop(
     terminal: &mut Terminal<CrosstermBackend<TerminalOutput>>,
     app: &mut App,
@@ -2232,8 +2264,7 @@ fn event_loop(
             app.dirty = false;
             terminal.draw(|frame| {
                 let area = frame.area();
-                app.screen_area = area;
-                app.view.capacity = crate::ui::capacity(area.width, area.height);
+                sync_draw_area(app, area);
                 if !app.booted {
                     app.booted = true;
                     let seed = app.view.seed as u32;
@@ -2468,7 +2499,9 @@ mod tests {
         a.control(KeyCode::BackTab);
         assert_eq!(a.view.selected, 5);
         a.control(KeyCode::PageDown);
-        assert_eq!(a.view.selected, 11);
+        assert_eq!(a.view.selected, 23);
+        a.control(KeyCode::PageUp);
+        assert_eq!(a.view.selected, 5);
         a.control(KeyCode::Enter);
         assert_eq!(a.view.nav.focus, crate::keymap::FocusMode::Widget);
         assert!(matches!(a.view.screen, Screen::Dashboard));
@@ -3659,6 +3692,44 @@ mod tests {
         assert_eq!(a.view.aurora_ctrls[&id].view, AuroraView::SouthDetail);
         press(&mut a, KeyCode::Char('v'));
         assert_eq!(a.view.aurora_ctrls[&id].view, AuroraView::DualPoles);
+        let _ = std::fs::remove_file(a.path);
+    }
+
+    #[test]
+    fn control_desk_paging_matches_rail_height_across_viewports() {
+        let mut a = app();
+        a.resize(120, 40);
+        a.set_desk_hero(0);
+        let custom_pins = [Some(2), Some(3), Some(4), Some(5), Some(6)];
+        a.view.nav.pins = custom_pins;
+        a.control(KeyCode::PageDown);
+        assert_eq!(a.view.selected, 0);
+        assert_eq!(
+            a.view.nav.pins, custom_pins,
+            "single-page PgDn must preserve custom side pins"
+        );
+
+        a.resize(160, 26);
+        a.set_desk_hero(0);
+        a.control(KeyCode::PageDown);
+        assert_eq!(a.view.selected, 20);
+        a.control(KeyCode::PageUp);
+        assert_eq!(a.view.selected, 0);
+
+        a.resize(100, 24);
+        a.set_desk_hero(0);
+        a.control(KeyCode::PageDown);
+        assert_eq!(a.view.selected, 18);
+
+        a.resize(160, 28);
+        a.set_desk_hero(0);
+        a.control(KeyCode::PageDown);
+        assert_eq!(a.view.selected, 22);
+
+        a.resize(160, 29);
+        a.set_desk_hero(0);
+        a.control(KeyCode::PageDown);
+        assert_eq!(a.view.selected, 0);
         let _ = std::fs::remove_file(a.path);
     }
 }

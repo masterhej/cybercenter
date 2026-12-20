@@ -774,6 +774,66 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
         },
     ),
     (
+        Kind::KilaueaPressure,
+        WidgetKeys {
+            tab: Some("Window"),
+            item: Some("Freq"),
+            orbit: true,
+            view: Some("dB Scale"),
+            tour: Some("Tour/Lock"),
+            verb: Some("Station"),
+            zoom: Some("Tune"),
+        },
+    ),
+    (
+        Kind::CascadiaGps,
+        WidgetKeys {
+            tab: Some("Date"),
+            item: Some("Site"),
+            orbit: true,
+            view: Some("Axis"),
+            tour: Some("Tour/Lock"),
+            verb: Some("Sep-Aug"),
+            zoom: Some("Scale"),
+        },
+    ),
+    (
+        Kind::SierraSnow,
+        WidgetKeys {
+            tab: Some("Day"),
+            item: Some("Station"),
+            orbit: true,
+            view: Some("SWE/Depth"),
+            tour: Some("Tour/Lock"),
+            verb: Some("WY23 Peak"),
+            zoom: Some("Metric"),
+        },
+    ),
+    (
+        Kind::Wasp39,
+        WidgetKeys {
+            tab: Some("Bin"),
+            item: Some("Series"),
+            orbit: true,
+            view: Some("Zoom"),
+            tour: Some("Tour/Lock"),
+            verb: Some("Overlay"),
+            zoom: Some("Window"),
+        },
+    ),
+    (
+        Kind::Supernova,
+        WidgetKeys {
+            tab: Some("Exposure"),
+            item: Some("Filter"),
+            orbit: true,
+            view: Some("Flux/S/N"),
+            tour: Some("Tour/Lock"),
+            verb: Some("Object"),
+            zoom: Some("Band"),
+        },
+    ),
+    (
         Kind::TransitLab,
         WidgetKeys {
             tab: Some("Target"),

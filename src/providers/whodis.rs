@@ -18,7 +18,7 @@ use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
 pub use demo::{DEMO_TARGETS, demo_dossier, demo_for_target};
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Default, Hash, Eq, PartialEq)]
 pub enum TargetKind {
     #[default]
     Domain,
@@ -38,7 +38,7 @@ impl TargetKind {
     }
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Default, Hash, Eq, PartialEq)]
 pub enum EngineOrigin {
     WhodisCli,
     NativeRust,
@@ -56,7 +56,7 @@ impl EngineOrigin {
     }
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Ord, PartialOrd)]
+#[derive(Clone, Copy, Debug, Default, Hash, Eq, PartialEq, Ord, PartialOrd)]
 pub enum FindingSev {
     Pass,
     #[default]
@@ -85,7 +85,7 @@ impl FindingSev {
     }
 }
 
-#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Default, Hash, Eq, PartialEq)]
 pub enum PivotKind {
     #[default]
     Nameserver,
@@ -109,7 +109,7 @@ impl PivotKind {
     }
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Hash)]
 pub struct RegistrationInfo {
     pub protocol: String,
     pub authority: String,
@@ -132,7 +132,7 @@ pub struct RegistrationInfo {
     pub registrant_org: String,
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Hash)]
 pub struct DnsRec {
     pub owner: String,
     pub rtype: String,
@@ -161,12 +161,14 @@ pub struct NetworkNode {
     pub provider: String,
     pub cloud_provider: String,
     pub cloud_region: String,
+    pub cloud_service: String,
+    pub cloud_prefix: String,
     pub rpki_status: String,
     pub country: String,
     pub rtt_ms: f32,
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Hash)]
 pub struct TlsInfo {
     pub verified: bool,
     pub version: String,
@@ -178,6 +180,8 @@ pub struct TlsInfo {
     pub ocsp_stapled: bool,
     pub sct_count: u16,
     pub sans: Vec<String>,
+    pub chain_subjects: Vec<String>,
+    pub error: String,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -203,7 +207,47 @@ pub struct WebProfile {
     pub title: String,
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Hash)]
+pub struct DnssecHygiene {
+    pub weak_algorithms: Vec<String>,
+    pub weak_ds_digests: Vec<String>,
+    pub excessive_nsec3_iterations: bool,
+    pub max_nsec3_iterations: Option<u32>,
+    pub near_expiry_signatures: u32,
+    pub cds_consistency: String,
+    pub rdap_dns_ds_match: Option<bool>,
+}
+
+#[derive(Clone, Debug, Default, Hash)]
+pub struct DelegationHealth {
+    pub lame_count: Option<u32>,
+    pub glue_ok: Option<bool>,
+    pub soa_ok: Option<bool>,
+    pub edns_ok: Option<bool>,
+    pub tcp_ok: Option<bool>,
+}
+
+#[derive(Clone, Debug, Default, Hash)]
+pub struct DaneInfo {
+    pub tlsa_present: bool,
+    pub matched: Option<bool>,
+    pub authenticated: Option<bool>,
+    pub usage: String,
+    pub rollover: bool,
+    pub error: String,
+}
+
+#[derive(Clone, Debug, Default, Hash)]
+pub struct SecurityTxtInfo {
+    pub present: bool,
+    pub url: String,
+    pub expires: String,
+    pub expired: Option<bool>,
+    pub canonical: Vec<String>,
+    pub contact: Vec<String>,
+}
+
+#[derive(Clone, Debug, Default, Hash)]
 pub struct MailInfo {
     pub null_mx: bool,
     pub mx_hosts: Vec<String>,
@@ -212,13 +256,22 @@ pub struct MailInfo {
     pub spf_present: bool,
     pub spf_policy: String,
     pub spf_lookups: u8,
+    pub spf_void_lookups: Option<u8>,
+    pub spf_unsafe_all: bool,
+    pub spf_perm_error: bool,
+    pub spf_unresolved: Vec<String>,
     pub dmarc_present: bool,
     pub dmarc_policy: String,
+    pub dmarc_sp: String,
+    pub dmarc_pct: Option<u8>,
+    pub dmarc_adkim: String,
+    pub dmarc_aspf: String,
+    pub dmarc_report_auth: String,
     pub mta_sts: bool,
     pub tls_rpt: bool,
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Hash)]
 pub struct StackEntry {
     pub category: String,
     pub name: String,
@@ -228,7 +281,7 @@ pub struct StackEntry {
     pub evidence: String,
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Debug, Default, Hash)]
 pub struct DiagFinding {
     pub id: String,
     pub severity: FindingSev,
@@ -236,14 +289,24 @@ pub struct DiagFinding {
     pub title: String,
     pub summary: String,
     pub subject: String,
+    pub evidence: String,
 }
 
-#[derive(Clone, Debug, Default)]
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq, Hash)]
+pub enum LiveState {
+    Current,
+    Stale,
+    #[default]
+    Unknown,
+}
+
+#[derive(Clone, Debug, Default, Hash)]
 pub struct PivotTarget {
     pub kind: PivotKind,
     pub value: String,
     pub source: String,
     pub detail: String,
+    pub live_state: LiveState,
 }
 
 /// 6-axis diagnostic posture normalized to `[0.0, 1.0]`.
@@ -271,6 +334,11 @@ pub struct WhodisDossier {
     pub target: String,
     pub kind: TargetKind,
     pub origin: EngineOrigin,
+    pub schema_version: u32,
+    pub dnssec_hygiene: DnssecHygiene,
+    pub delegation_health: DelegationHealth,
+    pub dane: DaneInfo,
+    pub security_txt: SecurityTxtInfo,
     pub observed_unix: u64,
     pub elapsed_ms: u32,
     pub summary: String,
@@ -409,6 +477,11 @@ pub(crate) fn finalize_dossier(d: &mut WhodisDossier) {
     if d.summary.is_empty() {
         d.summary = synthesize_summary(d);
     }
+}
+
+fn expired(timestamp: &str) -> Option<bool> {
+    let expiry = sgp4::chrono::DateTime::parse_from_rfc3339(timestamp).ok()?;
+    Some(expiry.timestamp() <= now_unix() as i64)
 }
 
 pub(crate) fn now_unix() -> u64 {
@@ -655,6 +728,23 @@ pub(crate) fn extract_pivots(d: &WhodisDossier) -> Vec<PivotTarget> {
     out
 }
 
+/// Keep CT observations visible in the graph, including names also found in SANs.
+fn merge_related(d: &mut WhodisDossier, related: impl Iterator<Item = PivotTarget>) {
+    let mut seen = BTreeSet::from([d.target.to_ascii_lowercase()]);
+    let ct: Vec<_> = related
+        .filter(|p| !p.value.is_empty() && seen.insert(p.value.to_ascii_lowercase()))
+        .take(8)
+        .collect();
+    if ct.is_empty() {
+        return;
+    }
+    let mut pivots = extract_pivots(d);
+    pivots.retain(|p| p.kind != PivotKind::San || !seen.contains(&p.value.to_ascii_lowercase()));
+    let at = pivots.len().min(16 - ct.len());
+    pivots.splice(at..at, ct);
+    d.pivots = pivots;
+}
+
 fn push_pivot(
     out: &mut Vec<PivotTarget>,
     seen: &mut BTreeSet<String>,
@@ -674,6 +764,7 @@ fn push_pivot(
         value: v,
         source: source.into(),
         detail,
+        live_state: LiveState::Unknown,
     });
 }
 

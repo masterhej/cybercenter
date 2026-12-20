@@ -1,0 +1,28 @@
+# Sierra Snowpack Replay: cybercenter --demo --config examples/sierra-snow.toml
+version = 2
+theme = "arctic_radar"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "sierra-snow"
+name = "Sierra Snowpack Replay"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "sierra-snow-deck"
+kind = "sierra_snow"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

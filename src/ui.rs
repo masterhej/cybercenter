@@ -332,7 +332,12 @@ impl ViewState {
         if enabled.is_empty() {
             return Vec::new();
         }
-        let n = self.capacity.max(1);
+        let n = crate::layout::page_size_for(
+            crate::layout::DeskLayout::ControlDesk,
+            self.effective_body(),
+            self.capacity,
+            enabled.len(),
+        );
         let pos = enabled.iter().position(|&i| i == hero).unwrap_or(0);
         let start = (pos / n) * n;
         enabled[start..(start + n).min(enabled.len())].to_vec()
@@ -554,7 +559,12 @@ impl ViewState {
             | Kind::SolarRadio
             | Kind::AerosolPrism
             | Kind::GridEclipse
-            | Kind::WaveSpectrum => self.track_rd_option_a(kind, raw, op),
+            | Kind::WaveSpectrum
+            | Kind::KilaueaPressure
+            | Kind::CascadiaGps
+            | Kind::SierraSnow
+            | Kind::Wasp39
+            | Kind::Supernova => self.track_rd_option_a(kind, raw, op),
             Kind::Whodis => self.track_whodis(raw, op),
             Kind::Scope => {
                 if let crate::keymap::WidgetOp::Tab(delta) = op {
@@ -650,7 +660,7 @@ impl ViewState {
             Kind::AerosolPrism => t.aerosol_prism.action(op, tick),
             Kind::GridEclipse => t.grid_eclipse.action(op, tick),
             Kind::WaveSpectrum => t.wave_spectrum.action(op, tick),
-            _ => {}
+            _ => track_rd34(t, kind, tick, op),
         }
     }
 
@@ -1242,6 +1252,7 @@ enum RdArchivePick {
     Ridgecrest(crate::ridgecrest::Pick),
     Spurs(crate::spurs_compare::Pick),
     Rd2(Rd2Pick),
+    Rd34(Rd34Pick),
 }
 
 enum Rd2Pick {
@@ -1249,6 +1260,30 @@ enum Rd2Pick {
     AerosolPrism(crate::aerosol_prism::Pick),
     GridEclipse(crate::grid_eclipse::Pick),
     WaveSpectrum(crate::wave_spectrum::Pick),
+}
+
+enum Rd34Pick {
+    Kilauea(crate::kilauea_pressure::Pick),
+    Cascadia(crate::cascadia_gps::Pick),
+    Sierra(crate::sierra_snow::Pick),
+    Wasp39(crate::wasp39::Pick),
+    Supernova(crate::supernova::Pick),
+}
+
+fn track_rd34(
+    t: &mut crate::tracking::Tracking,
+    kind: Kind,
+    tick: u64,
+    op: crate::keymap::WidgetOp,
+) {
+    match kind {
+        Kind::KilaueaPressure => t.kilauea_pressure.action(op, tick),
+        Kind::CascadiaGps => t.cascadia_gps.action(op, tick),
+        Kind::SierraSnow => t.sierra_snow.action(op, tick),
+        Kind::Wasp39 => t.wasp39.action(op, tick),
+        Kind::Supernova => t.supernova.action(op, tick),
+        _ => {}
+    }
 }
 
 enum PlanetaryClick {
@@ -1419,6 +1454,7 @@ fn apply_rd_pick(track: &mut crate::tracking::Tracking, pick: RdArchivePick, tic
             c.pick(p, tick);
         }
         RdArchivePick::Rd2(p) => apply_rd2_pick(track, p, tick),
+        RdArchivePick::Rd34(p) => apply_rd34_pick(track, p, tick),
     }
     true
 }
@@ -1429,6 +1465,16 @@ fn apply_rd2_pick(track: &mut crate::tracking::Tracking, pick: Rd2Pick, tick: u6
         Rd2Pick::AerosolPrism(p) => track.aerosol_prism.set(p, tick),
         Rd2Pick::GridEclipse(p) => track.grid_eclipse.set(p, tick),
         Rd2Pick::WaveSpectrum(p) => track.wave_spectrum.set(p, tick),
+    }
+}
+
+fn apply_rd34_pick(track: &mut crate::tracking::Tracking, pick: Rd34Pick, tick: u64) {
+    match pick {
+        Rd34Pick::Kilauea(p) => track.kilauea_pressure.set(p, tick),
+        Rd34Pick::Cascadia(p) => track.cascadia_gps.set(p, tick),
+        Rd34Pick::Sierra(p) => track.sierra_snow.set(p, tick),
+        Rd34Pick::Wasp39(p) => track.wasp39.set(p, tick),
+        Rd34Pick::Supernova(p) => track.supernova.set(p, tick),
     }
 }
 
@@ -1711,7 +1757,12 @@ fn find_map_pick(
         | Kind::SolarRadio
         | Kind::AerosolPrism
         | Kind::GridEclipse
-        | Kind::WaveSpectrum => find_geospace_pick(widget.kind, &sc, data, inner, col, row_y),
+        | Kind::WaveSpectrum
+        | Kind::KilaueaPressure
+        | Kind::CascadiaGps
+        | Kind::SierraSnow
+        | Kind::Wasp39
+        | Kind::Supernova => find_geospace_pick(widget.kind, &sc, data, inner, col, row_y),
         other if crate::ext_registry::is_ext_kind(other) => {
             crate::ext_registry::pick_click(other, inner, col, row_y)
                 .map_or(MapPick::None, MapPick::Ext)
@@ -1857,9 +1908,27 @@ fn find_rd2_pick(kind: Kind, inner: Rect, col: u16, row_y: u16, sc: &SceneState)
         Kind::WaveSpectrum => {
             crate::wave_spectrum::pick(inner, col, row_y, sc).map(Rd2Pick::WaveSpectrum)
         }
-        _ => None,
+        _ => return find_rd34_pick(kind, inner, col, row_y, sc),
     };
     pick.map_or(MapPick::None, |p| MapPick::RdArchive(RdArchivePick::Rd2(p)))
+}
+
+fn find_rd34_pick(kind: Kind, inner: Rect, col: u16, row_y: u16, sc: &SceneState) -> MapPick {
+    let pick = match kind {
+        Kind::KilaueaPressure => {
+            crate::kilauea_pressure::pick(inner, col, row_y, sc).map(Rd34Pick::Kilauea)
+        }
+        Kind::CascadiaGps => {
+            crate::cascadia_gps::pick(inner, col, row_y, sc).map(Rd34Pick::Cascadia)
+        }
+        Kind::SierraSnow => crate::sierra_snow::pick(inner, col, row_y, sc).map(Rd34Pick::Sierra),
+        Kind::Wasp39 => crate::wasp39::pick(inner, col, row_y, sc).map(Rd34Pick::Wasp39),
+        Kind::Supernova => crate::supernova::pick(inner, col, row_y, sc).map(Rd34Pick::Supernova),
+        _ => None,
+    };
+    pick.map_or(MapPick::None, |p| {
+        MapPick::RdArchive(RdArchivePick::Rd34(p))
+    })
 }
 
 pub fn panel_count(state: &ViewState) -> usize {
@@ -2862,6 +2931,37 @@ fn rd2_source_lines(kind: Kind) -> Option<Vec<String>> {
             crate::wave_spectrum::URL.into(),
             "Measured variance density per Hz; summary displayed only at an exact UTC match."
                 .into(),
+        ],
+        _ => return rd34_source_lines(kind),
+    })
+}
+
+fn rd34_source_lines(kind: Kind) -> Option<Vec<String>> {
+    Some(match kind {
+        Kind::KilaueaPressure => vec![
+            "2018 KILAUEA VOLCANO TEMPORARY DEPLOYMENT (5L) / EARTHSCOPE".into(),
+            crate::kilauea_pressure::URL.into(),
+            "400 Hz infrasound PSD (0.5-12.0 Hz) at FIS8 & HLE7; USGS hv70432927 is an independent catalog marker.".into(),
+        ],
+        Kind::CascadiaGps => vec![
+            "NEVADA GEODETIC LABORATORY / IGS20 NA DAILY TENV3 (1999)".into(),
+            crate::cascadia_gps::URL.into(),
+            "Daily E/N/U positions & formal sigmas (NANO/ALBH/SEDR/NEAH); no slip inversion or interpolation.".into(),
+        ],
+        Kind::SierraSnow => vec![
+            "USDA NRCS SNOTEL + USGS 3DEP 96x96 SIERRA NEVADA RELIEF".into(),
+            crate::sierra_snow::URL.into(),
+            "Daily WY2022 vs WY2023 WTEQ & SNWD at 4 point stations; terrain is static elevation only.".into(),
+        ],
+        Kind::Wasp39 => vec![
+            "JWST NIRISS/SOSS (FEINSTEIN ET AL. 2023) & HUBBLE WFC3 G141".into(),
+            crate::wasp39::URL.into(),
+            "Native wavelength bins & published ppm errors; nirHiss & supreme-SPOON reduce the same transit.".into(),
+        ],
+        Kind::Supernova => vec![
+            "ZWICKY TRANSIENT FACILITY TYPE Ia DR1 (PALOMAR g/r/i)".into(),
+            crate::supernova::URL.into(),
+            "Unbinned AB 23.9 difference-image flux & S/N preserving negative baselines and raw flags.".into(),
         ],
         _ => return None,
     })

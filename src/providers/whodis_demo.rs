@@ -16,8 +16,53 @@ pub fn demo_dossier(idx: usize) -> WhodisDossier {
         2 => demo_ip_cloudflare(),
         _ => demo_asn_13335(),
     };
+    d.schema_version = 6;
+    if d.kind == TargetKind::Domain {
+        add_domain_observations(&mut d);
+    }
     finalize_dossier(&mut d);
     d
+}
+
+fn add_domain_observations(d: &mut WhodisDossier) {
+    let signed = d.registration.dnssec_signed;
+    d.delegation_health = DelegationHealth {
+        lame_count: Some(0),
+        glue_ok: Some(true),
+        soa_ok: Some(true),
+        edns_ok: Some(true),
+        tcp_ok: Some(signed),
+    };
+    let url = format!("https://{}/.well-known/security.txt", d.target);
+    d.security_txt = SecurityTxtInfo {
+        present: true,
+        canonical: vec![url.clone()],
+        url,
+        expires: if signed {
+            "2027-03-01T00:00:00Z"
+        } else {
+            "2026-02-01T00:00:00Z"
+        }
+        .into(),
+        expired: Some(!signed),
+        contact: vec![format!("mailto:security@{}", d.target)],
+    };
+    let domain = d.target.clone();
+    let related = [
+        ("status", LiveState::Current),
+        ("legacy", LiveState::Stale),
+        ("beta", LiveState::Unknown),
+    ];
+    merge_related(
+        d,
+        related.into_iter().map(|(host, live_state)| PivotTarget {
+            value: format!("{host}.{domain}"),
+            kind: PivotKind::Related,
+            source: "ct".into(),
+            detail: "Certificate Transparency".into(),
+            live_state,
+        }),
+    );
 }
 
 /// Resolves an offline demo dossier when pivoting inside `--demo` mode.
@@ -54,6 +99,19 @@ fn demo_cyberfracture() -> WhodisDossier {
         origin: EngineOrigin::Demo,
         observed_unix: 1_776_632_400,
         elapsed_ms: 412,
+        dnssec_hygiene: DnssecHygiene {
+            max_nsec3_iterations: Some(0),
+            cds_consistency: "consistent".into(),
+            rdap_dns_ds_match: Some(true),
+            ..Default::default()
+        },
+        dane: DaneInfo {
+            tlsa_present: true,
+            matched: Some(true),
+            authenticated: Some(true),
+            usage: "3".into(),
+            ..Default::default()
+        },
         summary: "Edge: Cloudflare · Framework: Astro · DNS: Cloudflare DNS · DNSSEC: Signed"
             .into(),
         registration: RegistrationInfo {
@@ -115,7 +173,7 @@ fn demo_cyberfracture() -> WhodisDossier {
                 "_dmarc.cyberfracture.com",
                 "TXT",
                 3600,
-                "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s",
+                "v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; pct=100; rua=mailto:reports@dmarc.example",
             ),
             rec(
                 "cyberfracture.com",
@@ -128,6 +186,24 @@ fn demo_cyberfracture() -> WhodisDossier {
                 "DS",
                 86400,
                 "2371 13 2 C988EC423E3880EB8DD8...",
+            ),
+            rec(
+                "cyberfracture.com",
+                "CDS",
+                3600,
+                "2371 13 2 C988EC423E3880EB8DD8...",
+            ),
+            rec(
+                "_443._tcp.cyberfracture.com",
+                "TLSA",
+                300,
+                "3 1 1 746830ab129da4dd1841b252171e400324fa1c2751106a29c2d19cfac8a54f22",
+            ),
+            rec(
+                "2ts1.cyberfracture.com",
+                "NSEC3",
+                300,
+                "1 0 0 - 4D2K... NS SOA MX TXT",
             ),
             rec("cyberfracture.com", "HTTPS", 300, "1 . alpn=\"h3,h2\""),
             rec(
@@ -198,6 +274,12 @@ fn demo_cyberfracture() -> WhodisDossier {
             issuer: "Google Trust Services WE1".into(),
             subject: "CN=cyberfracture.com".into(),
             days_left: Some(74),
+            chain_subjects: vec![
+                "CN=cyberfracture.com".into(),
+                "CN=WE1".into(),
+                "CN=GTS Root R4".into(),
+            ],
+            error: String::new(),
             ocsp_stapled: true,
             sct_count: 2,
             sans: vec![
@@ -243,6 +325,13 @@ fn demo_cyberfracture() -> WhodisDossier {
             dmarc_policy: "reject".into(),
             mta_sts: true,
             tls_rpt: true,
+            spf_void_lookups: Some(0),
+            dmarc_sp: "reject".into(),
+            dmarc_pct: Some(100),
+            dmarc_adkim: "s".into(),
+            dmarc_aspf: "s".into(),
+            dmarc_report_auth: "authorized".into(),
+            ..Default::default()
         },
         stack: vec![
             stack(
@@ -418,7 +507,7 @@ fn demo_atlas_bank() -> WhodisDossier {
                 "_dmarc.atlas-bank.example",
                 "TXT",
                 300,
-                "v=DMARC1; p=quarantine; pct=50",
+                "v=DMARC1; p=quarantine; sp=none; pct=50; rua=mailto:reports@dmarc.example",
             ),
             rec(
                 "atlas-bank.example",
@@ -470,6 +559,11 @@ fn demo_atlas_bank() -> WhodisDossier {
             issuer: "DigiCert Global G2 TLS RSA SHA256".into(),
             subject: "CN=atlas-bank.example".into(),
             days_left: Some(11),
+            chain_subjects: vec![
+                "CN=atlas-bank.example".into(),
+                "CN=DigiCert Global G2 TLS RSA SHA256".into(),
+            ],
+            error: String::new(),
             ocsp_stapled: false,
             sct_count: 2,
             sans: vec![
@@ -512,6 +606,13 @@ fn demo_atlas_bank() -> WhodisDossier {
             dmarc_policy: "quarantine".into(),
             mta_sts: false,
             tls_rpt: false,
+            spf_void_lookups: Some(2),
+            dmarc_sp: "none".into(),
+            dmarc_pct: Some(50),
+            dmarc_adkim: "r".into(),
+            dmarc_aspf: "r".into(),
+            dmarc_report_auth: "unauthorized".into(),
+            ..Default::default()
         },
         stack: vec![
             stack(
@@ -771,6 +872,18 @@ fn net(
         provider: provider.into(),
         cloud_provider: cloud_provider.into(),
         cloud_region: cloud_region.into(),
+        cloud_service: match address {
+            "1.1.1.0/24" => "Public DNS",
+            _ if provider == "Fastly" => "Fastly CDN",
+            _ => "Cloudflare CDN",
+        }
+        .into(),
+        cloud_prefix: match address {
+            "104.20.23.154" => "104.16.0.0/13",
+            "151.101.65.195" => "151.101.0.0/16",
+            _ => cidr,
+        }
+        .into(),
         rpki_status: rpki_status.into(),
         country: "US".into(),
         rtt_ms,
@@ -803,5 +916,15 @@ fn finding(id: &str, severity: FindingSev, title: &str, summary: &str) -> DiagFi
         title: title.into(),
         summary: summary.into(),
         subject: String::new(),
+        evidence: match id {
+            "dns.delegation" => "GLUE SOA EDNS TCP verified",
+            "web.tls" => "TLSA 3 1 1 matched",
+            "web.tls.expiry" => "11 days left, OCSP absent",
+            "net.rpki" => "RPKI origin valid",
+            "mail.dmarc" if severity == FindingSev::Info => "sp=none pct=50",
+            "mail.dmarc" => "sp=reject pct=100",
+            _ => "",
+        }
+        .into(),
     }
 }

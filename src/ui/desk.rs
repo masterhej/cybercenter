@@ -129,8 +129,10 @@ fn directory(
     if inner.is_empty() {
         return;
     }
-    let size = capacity(frame.area().width, frame.area().height);
-    let pages = panel_count(state).div_ceil(size);
+    let total = panel_count(state);
+    let cap = capacity(frame.area().width, frame.area().height);
+    let size = crate::layout::page_size_for(plan.mode, rect, cap, total);
+    let pages = total.div_ceil(size);
     let show_pager = pages > 1 && inner.height > 1;
     let rows = usize::from(inner.height.saturating_sub(u16::from(show_pager)));
     let scroll = rail_scroll(indices, state.selected, rows);
@@ -223,7 +225,12 @@ fn fixed_origin(kind: Kind, mode: Mode) -> Option<&'static str> {
         | Kind::SolarRadio
         | Kind::AerosolPrism
         | Kind::GridEclipse
-        | Kind::WaveSpectrum => Some("ARCHIVE"),
+        | Kind::WaveSpectrum
+        | Kind::KilaueaPressure
+        | Kind::CascadiaGps
+        | Kind::SierraSnow
+        | Kind::Wasp39
+        | Kind::Supernova => Some("ARCHIVE"),
         Kind::OceanCargo => Some("AIS / REPLAY"),
         Kind::Whodis if mode == Mode::Demo => Some("DEMO"),
         Kind::Whodis => Some("WHODIS"),
@@ -842,5 +849,72 @@ mod tests {
         terminal
             .draw(|frame| draw(frame, &state, &Sources::new()))
             .unwrap();
+    }
+
+    fn render_desk_text(width: u16, height: u16, selected: usize) -> String {
+        let state = control_desk_state(24, selected);
+        let mut terminal = Terminal::new(TestBackend::new(width, height)).unwrap();
+        terminal
+            .draw(|frame| draw(frame, &state, &Sources::new()))
+            .unwrap();
+        terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(|c| c.symbol())
+            .collect()
+    }
+
+    #[test]
+    fn control_rail_paging_fits_available_height_across_viewports() {
+        let tall_narrow = render_desk_text(120, 40, 0);
+        assert!(tall_narrow.contains("01–24"));
+        assert!(tall_narrow.contains("24 RELEASE RADAR"));
+        assert!(!tall_narrow.contains("PgUp/Dn"));
+
+        let wide_short_p1 = render_desk_text(160, 26, 0);
+        assert!(wide_short_p1.contains("01–20"));
+        assert!(wide_short_p1.contains("PgUp/Dn  1/2"));
+        assert!(!wide_short_p1.contains("24 RELEASE RADAR"));
+        let wide_short_p2 = render_desk_text(160, 26, 20);
+        assert!(wide_short_p2.contains("21–24"));
+        assert!(wide_short_p2.contains("PgUp/Dn  2/2"));
+        assert!(wide_short_p2.contains("24 RELEASE RADAR"));
+
+        let medium_short = render_desk_text(100, 24, 0);
+        assert!(medium_short.contains("01–18"));
+        assert!(medium_short.contains("PgUp/Dn  1/2"));
+
+        let edge_28_p1 = render_desk_text(160, 28, 0);
+        assert!(edge_28_p1.contains("01–22"));
+        assert!(edge_28_p1.contains("PgUp/Dn  1/2"));
+        assert!(!edge_28_p1.contains("24 RELEASE RADAR"));
+        let edge_28_p2 = render_desk_text(160, 28, 22);
+        assert!(edge_28_p2.contains("23–24"));
+        assert!(edge_28_p2.contains("PgUp/Dn  2/2"));
+        assert!(edge_28_p2.contains("24 RELEASE RADAR"));
+
+        let exact_29 = render_desk_text(160, 29, 0);
+        assert!(exact_29.contains("01–24"));
+        assert!(exact_29.contains("24 RELEASE RADAR"));
+        assert!(!exact_29.contains("PgUp/Dn"));
+
+        // 2-row AI Usage Top Bar reduces body.height by 1 row (28 -> body 24, inner 22 -> 21 + pager).
+        let mut state_2row = control_desk_state(24, 0);
+        state_2row.config.top_bar.ai_usage = true;
+        let mut terminal = Terminal::new(TestBackend::new(160, 28)).unwrap();
+        terminal
+            .draw(|frame| draw(frame, &state_2row, &Sources::new()))
+            .unwrap();
+        let text_2row: String = terminal
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(|c| c.symbol())
+            .collect();
+        assert!(text_2row.contains("01–21"));
+        assert!(text_2row.contains("PgUp/Dn  1/2"));
     }
 }

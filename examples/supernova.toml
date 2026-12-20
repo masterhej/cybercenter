@@ -1,0 +1,28 @@
+# Supernova Color Replay: cybercenter --demo --config examples/supernova.toml
+version = 2
+theme = "arctic_radar"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "supernova"
+name = "Supernova Color Replay"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "supernova-deck"
+kind = "supernova"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

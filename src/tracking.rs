@@ -1578,6 +1578,11 @@ pub struct Tracking {
     pub(crate) aerosol_prism: crate::aerosol_prism::Ctrl,
     pub(crate) grid_eclipse: crate::grid_eclipse::Ctrl,
     pub(crate) wave_spectrum: crate::wave_spectrum::Ctrl,
+    pub(crate) kilauea_pressure: crate::kilauea_pressure::Ctrl,
+    pub(crate) cascadia_gps: crate::cascadia_gps::Ctrl,
+    pub(crate) sierra_snow: crate::sierra_snow::Ctrl,
+    pub(crate) wasp39: crate::wasp39::Ctrl,
+    pub(crate) supernova: crate::supernova::Ctrl,
     pub whodis: crate::whodis_ctrl::WhodisCtrl,
     pub ext: crate::ext_ui::ExtCtrl,
 }

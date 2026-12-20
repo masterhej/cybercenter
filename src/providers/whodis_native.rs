@@ -18,6 +18,7 @@ pub(super) fn investigate_native(target: &str, kind: TargetKind) -> WhodisDossie
         target: target.to_string(),
         kind,
         origin: EngineOrigin::NativeRust,
+        schema_version: 6,
         observed_unix: now_unix(),
         ..Default::default()
     };
@@ -26,6 +27,7 @@ pub(super) fn investigate_native(target: &str, kind: TargetKind) -> WhodisDossie
     if kind == TargetKind::Domain {
         probe_dns_inventory(target, &mut d);
         probe_https(agent, target, &mut d);
+        probe_security_txt(agent, target, &mut d);
         enrich_primary_ip(agent, &mut d);
         synthesize_domain_findings(&mut d);
     } else {
@@ -194,10 +196,7 @@ fn probe_dns_inventory(domain: &str, d: &mut WhodisDossier) {
         }
     }
     for rec in query_rr(&format!("_dmarc.{domain}"), 16, "TXT") {
-        if rec.value.contains("v=DMARC1") {
-            d.mail.dmarc_present = true;
-            d.mail.dmarc_policy = extract_kv(&rec.value, "p=").unwrap_or_else(|| "none".into());
-        }
+        parse_dmarc(&rec.value, &mut d.mail);
         d.dns_records.push(rec);
     }
 }
@@ -225,42 +224,140 @@ fn classify_dns_rec(rec: &DnsRec, d: &mut WhodisDossier) {
                 d.mail.mx_hosts.push(host.trim_end_matches('.').to_string());
             }
         }
-        "TXT" if rec.value.contains("v=spf1") => {
-            d.mail.spf_present = true;
-            d.mail.spf_policy = if rec.value.contains("-all") {
-                "hardfail".into()
-            } else if rec.value.contains("~all") {
-                "softfail".into()
-            } else {
-                "neutral".into()
-            };
-        }
+        "TXT" => parse_spf(&rec.owner, &rec.value, &mut d.mail, spf_void),
         "DS" => d.registration.dnssec_signed = true,
         _ => {}
     }
 }
 
-fn extract_kv(txt: &str, key: &str) -> Option<String> {
-    txt.split(';')
-        .map(str::trim)
-        .find_map(|part| part.strip_prefix(key))
-        .map(|v| v.trim_matches('"').to_string())
+fn parse_dmarc(txt: &str, mail: &mut MailInfo) {
+    let mut tags = txt.split(';').map(str::trim);
+    if !tags
+        .next()
+        .is_some_and(|v| v.eq_ignore_ascii_case("v=DMARC1"))
+    {
+        return;
+    }
+    mail.dmarc_present = true;
+    for (key, value) in tags.filter_map(|t| t.split_once('=')) {
+        let value = value.trim().to_ascii_lowercase();
+        match key.trim().to_ascii_lowercase().as_str() {
+            "p" => mail.dmarc_policy = value,
+            "sp" => mail.dmarc_sp = value,
+            "pct" => mail.dmarc_pct = value.parse().ok().filter(|&n| n <= 100),
+            "adkim" => mail.dmarc_adkim = value,
+            "aspf" => mail.dmarc_aspf = value,
+            _ => {}
+        }
+    }
+}
+
+// Native mode counts direct DNS terms only. A timeout is not a void answer.
+fn parse_spf(
+    owner: &str,
+    txt: &str,
+    mail: &mut MailInfo,
+    lookup: impl Fn(&str, u16) -> Option<bool>,
+) {
+    let mut terms = txt.split_ascii_whitespace();
+    if !terms
+        .next()
+        .is_some_and(|v| v.eq_ignore_ascii_case("v=spf1"))
+    {
+        return;
+    }
+    if mail.spf_present {
+        mail.spf_perm_error = true;
+        return;
+    }
+    mail.spf_present = true;
+    mail.spf_void_lookups = Some(0);
+    mail.spf_policy = "neutral".into();
+    for term in terms {
+        let term = term.to_ascii_lowercase();
+        let mechanism = term.trim_start_matches(['+', '-', '~', '?']);
+        if mechanism == "all" {
+            mail.spf_unsafe_all = matches!(term.as_str(), "all" | "+all");
+            mail.spf_policy = match term.as_str() {
+                "-all" => "hardfail",
+                "~all" => "softfail",
+                "?all" => "neutral",
+                _ => "pass",
+            }
+            .into();
+            break;
+        }
+        if let Some((name, qtype)) = spf_query(owner, mechanism) {
+            count_spf_query(mail, name, qtype, &lookup);
+        }
+    }
+}
+
+fn spf_query<'a>(owner: &'a str, term: &'a str) -> Option<(&'a str, u16)> {
+    let base = term.split('/').next()?;
+    let (kind, name) = base.split_once([':', '=']).unwrap_or((base, owner));
+    match kind {
+        "a" | "exists" => Some((name, 1)),
+        "mx" => Some((name, 15)),
+        "include" | "redirect" => Some((name, 16)),
+        _ => None,
+    }
+}
+
+fn count_spf_query(
+    mail: &mut MailInfo,
+    name: &str,
+    qtype: u16,
+    lookup: impl Fn(&str, u16) -> Option<bool>,
+) {
+    mail.spf_lookups = mail.spf_lookups.saturating_add(1);
+    if mail.spf_lookups > 10 {
+        mail.spf_perm_error = true;
+        return;
+    }
+    let answer = (!name.contains('%') && !name.is_empty() && name.len() <= 253)
+        .then(|| lookup(name, qtype))
+        .flatten();
+    match answer {
+        Some(true) => {
+            let count = mail.spf_void_lookups.get_or_insert(0);
+            *count += 1;
+            mail.spf_perm_error |= *count > 2;
+        }
+        None => mail.spf_unresolved.push(name.into()),
+        Some(false) => {}
+    }
+}
+
+fn spf_void(name: &str, qtype: u16) -> Option<bool> {
+    let packet = dns_response(name, qtype)?;
+    match packet[3] & 15 {
+        3 => Some(true),
+        0 => Some(packet[6..8] == [0, 0]),
+        _ => None,
+    }
 }
 
 fn query_rr(domain: &str, qtype: u16, label: &str) -> Vec<DnsRec> {
-    let Ok(sock) = UdpSocket::bind("0.0.0.0:0") else {
-        return Vec::new();
-    };
-    let _ = sock.set_read_timeout(Some(Duration::from_millis(900)));
+    dns_response(domain, qtype)
+        .map(|pkt| decode_answers(&pkt, domain, qtype, label))
+        .unwrap_or_default()
+}
+
+fn dns_response(domain: &str, qtype: u16) -> Option<Vec<u8>> {
+    let sock = UdpSocket::bind("0.0.0.0:0").ok()?;
+    sock.set_read_timeout(Some(Duration::from_millis(900)))
+        .ok()?;
+    sock.connect(DNS_RESOLVER).ok()?;
     let pkt = encode_query(domain, qtype);
-    if sock.send_to(&pkt, DNS_RESOLVER).is_err() {
-        return Vec::new();
+    sock.send(&pkt).ok()?;
+    let mut buf = vec![0u8; 1400];
+    let n = sock.recv(&mut buf).ok()?;
+    buf.truncate(n);
+    if n < 12 || buf[..2] != pkt[..2] || buf[2] & 0x82 != 0x80 {
+        return None;
     }
-    let mut buf = [0u8; 1400];
-    let Ok((n, _)) = sock.recv_from(&mut buf) else {
-        return Vec::new();
-    };
-    decode_answers(&buf[..n], domain, qtype, label)
+    Some(buf)
 }
 
 fn encode_query(domain: &str, qtype: u16) -> Vec<u8> {
@@ -427,6 +524,43 @@ fn read_name(pkt: &[u8], mut pos: usize) -> Option<(String, usize)> {
     Some((labels.join("."), after))
 }
 
+fn probe_security_txt(agent: &ureq::Agent, domain: &str, d: &mut WhodisDossier) {
+    let url = format!("https://{domain}/.well-known/security.txt");
+    let Ok(mut response) = request(agent, &url) else {
+        return;
+    };
+    if !response.status().is_success() {
+        return;
+    }
+    let mut text = String::new();
+    let body = response.body_mut().as_reader();
+    if body.take(64 * 1024 + 1).read_to_string(&mut text).is_ok() && text.len() <= 64 * 1024 {
+        d.security_txt = parse_security_txt(url, &text);
+    }
+}
+
+fn parse_security_txt(url: String, text: &str) -> SecurityTxtInfo {
+    let mut info = SecurityTxtInfo {
+        url,
+        ..Default::default()
+    };
+    for (key, value) in text.lines().filter_map(|line| line.split_once(':')) {
+        let value = value.trim();
+        if value.is_empty() {
+            continue;
+        }
+        match key.trim().to_ascii_lowercase().as_str() {
+            "contact" => info.contact.push(value.into()),
+            "canonical" => info.canonical.push(value.into()),
+            "expires" => info.expires = value.into(),
+            _ => {}
+        }
+    }
+    info.expired = expired(&info.expires);
+    info.present = !info.contact.is_empty() || !info.expires.is_empty();
+    info
+}
+
 fn probe_https(agent: &ureq::Agent, domain: &str, d: &mut WhodisDossier) {
     let url = format!("https://{domain}/");
     let t0 = Instant::now();
@@ -437,7 +571,6 @@ fn probe_https(agent: &ureq::Agent, domain: &str, d: &mut WhodisDossier) {
     d.web.final_url = url;
     d.web.status = resp.status().as_u16();
     d.tls.verified = true;
-    d.tls.version = "TLS 1.3".into();
     let hdrs = resp.headers();
     d.web.server = hdr_str(hdrs, "server");
     d.web.hsts = hdrs.get("strict-transport-security").is_some();
@@ -576,6 +709,7 @@ fn synthesize_domain_findings(d: &mut WhodisDossier) {
             title: title.into(),
             summary: sum,
             subject: d.target.clone(),
+            evidence: String::new(),
         });
     };
     add(
@@ -602,7 +736,7 @@ fn synthesize_domain_findings(d: &mut WhodisDossier) {
             FindingSev::Error
         },
         "HTTPS / TLS reachability",
-        format!("Status {} via {}", d.web.status, d.tls.version),
+        format!("HTTPS status {}", d.web.status),
     );
     add(
         &mut d.findings,
@@ -621,7 +755,11 @@ fn synthesize_domain_findings(d: &mut WhodisDossier) {
     add(
         &mut d.findings,
         "mail.auth",
-        if d.mail.spf_present && d.mail.dmarc_present {
+        if d.mail.spf_present
+            && d.mail.dmarc_present
+            && !d.mail.spf_unsafe_all
+            && !d.mail.spf_perm_error
+        {
             FindingSev::Pass
         } else {
             FindingSev::Warn
@@ -646,5 +784,50 @@ fn synthesize_net_findings(d: &mut WhodisDossier) {
             d.registration.handle, d.registration.asn_name, d.registration.country
         ),
         subject: d.target.clone(),
+        evidence: String::new(),
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn policies_distinguish_void_unresolved_and_unsafe_all() {
+        let mut mail = MailInfo::default();
+        parse_spf(
+            "a.example",
+            "v=spf1 a include:b.example exists:c.example +all",
+            &mut mail,
+            |name, _| match name {
+                "a.example" => Some(false),
+                "b.example" => Some(true),
+                _ => None,
+            },
+        );
+        assert!(mail.spf_unsafe_all);
+        assert_eq!(mail.spf_lookups, 3);
+        assert_eq!(mail.spf_void_lookups, Some(1));
+        assert_eq!(mail.spf_unresolved, ["c.example"]);
+        parse_dmarc(
+            "v=DMARC1; sp=none; p=reject; pct=25; adkim=s; aspf=r",
+            &mut mail,
+        );
+        assert_eq!(mail.dmarc_policy, "reject");
+        assert_eq!(mail.dmarc_sp, "none");
+        assert_eq!(mail.dmarc_pct, Some(25));
+    }
+
+    #[test]
+    fn security_txt_preserves_contacts_and_checks_expiry() {
+        let info = parse_security_txt(
+            "https://example.org/.well-known/security.txt".into(),
+            "Contact: mailto:a@example.org\r\nContact: https://example.org/contact\nCanonical: https://example.org/.well-known/security.txt\nExpires: 2000-01-01T00:00:00Z",
+        );
+        assert!(info.present);
+        assert_eq!(info.contact.len(), 2);
+        assert_eq!(info.expired, Some(true));
+        assert_eq!(info.canonical, [info.url]);
+        assert!(!parse_security_txt(String::new(), "<html>Oops</html>").present);
+    }
 }
