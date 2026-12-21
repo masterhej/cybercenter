@@ -524,7 +524,9 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
     );
 }
 fn gpu(buf: &mut Buffer, r: Rect, st: &SceneState, c: Ctrl) -> bool {
-    let Some(a) = area(r).filter(|_| !st.ascii && !st.reduced_color) else {
+    let Some(plot) =
+        holo::grid::Plot::instrument(r, st, area(r)).filter(|_| st.tiled || kitty::is_active())
+    else {
         return false;
     };
     let p = theme::pal();
@@ -539,10 +541,22 @@ fn gpu(buf: &mut Buffer, r: Rect, st: &SceneState, c: Ctrl) -> bool {
         if c.plan { 0 } else { cam_key(cam) },
         holo::palette_hash(p) as u64,
     ]);
-    if !kitty::render_panel_raw(a, sig, |f| draw(f, &p, c, cam)) {
-        return false;
+    let a = plot.area;
+    holo::grid::present(buf, a, sig, |f| draw(f, &p, c, cam));
+    if let Some(info) = plot.summary {
+        let axis = if c.north_south { "N–S" } else { "W–E" };
+        let (lon, lat) = geo(c.region, c.point);
+        holo::grid::readings(
+            buf,
+            info,
+            [
+                REGIONS[c.region].name,
+                &read(c),
+                &format!("{axis} / {lat:.3}N {:.3}W", -lon),
+            ],
+        );
+        return true;
     }
-    holo::register_rect(a);
     canvas(buf, a, c);
     write(
         buf,
@@ -601,12 +615,8 @@ fn pick_mesh(c: Ctrl, at: Pt, cam: crate::input::OrbitCamera) -> Option<Pick> {
 }
 
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
-    let a = area(r)?;
-    if st.ascii
-        || st.reduced_color
-        || !kitty::runtime_caps().enabled()
-        || !a.contains((x, y).into())
-    {
+    let a = holo::grid::bounds(r, st, area(r))?;
+    if (!st.tiled && !kitty::runtime_caps().enabled()) || !a.contains((x, y).into()) {
         return None;
     }
     let p = (

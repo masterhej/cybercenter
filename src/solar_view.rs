@@ -14,22 +14,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, state: &SceneState, s: &Snapshot
     let top_h = (r.height / 2).clamp(4, 15).min(r.height);
     let w = (r.width * 2 / 5).max(1);
     let image = Rect::new(r.x, r.y, w, top_h);
-    holo::geo::render_solar_disc(
-        buf,
-        Rect {
-            height: top_h.saturating_sub(1),
-            ..image
-        },
-        state.tick,
-        state.ascii,
-        state.reduced_color,
-    );
-    let label = if w >= 21 {
-        "SOLAR DISC / HDR"
-    } else {
-        "DISC / HDR"
-    };
-    write(buf, row(image, top_h - 1), label, fg(MUTED));
+    disc(buf, image, state);
     let readout = Rect::new(r.x + w + 1, r.y, r.width.saturating_sub(w + 1), top_h);
     if readout.width >= 66 && readout.height >= 12 {
         let metrics_w = 34;
@@ -101,6 +86,27 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, state: &SceneState, s: &Snapshot
     }
 }
 
+fn disc(buf: &mut Buffer, image: Rect, state: &SceneState) {
+    let caption = image.height >= 4;
+    let area = Rect {
+        height: image.height - u16::from(caption),
+        ..image
+    };
+    if state.tiled {
+        holo::geo::solar_tile(buf, area, state.tick);
+    } else {
+        holo::geo::render_solar_disc(buf, area, state.tick, state.ascii, state.reduced_color);
+    }
+    let label = if image.width >= 21 {
+        "SOLAR DISC / HDR"
+    } else {
+        "DISC / HDR"
+    };
+    if caption {
+        write(buf, row(image, image.height - 1), label, fg(MUTED));
+    }
+}
+
 fn metrics(buf: &mut Buffer, r: Rect, state: &SceneState, s: &Snapshot) {
     let stride = if r.height >= 10 { 2 } else { 1 };
     if s.histories.is_empty() {
@@ -110,9 +116,7 @@ fn metrics(buf: &mut Buffer, r: Rect, state: &SceneState, s: &Snapshot) {
         return;
     }
     let last = |k: &str| s.histories.get(k).and_then(|v| v.last()).copied();
-    let flux = last("xray")
-        .map(|v| format!("{v:.2e} W/m²"))
-        .unwrap_or_else(|| "—".into());
+    let flux = flux_label(last("xray"), r.width, state.ascii);
     let mut kp = crate::maps::number(last("kp"), 2);
     if r.width >= 32
         && let Some(periods) = &s.solar_kp
@@ -138,16 +142,33 @@ fn metrics(buf: &mut Buffer, r: Rect, state: &SceneState, s: &Snapshot) {
         ),
     ];
     for (i, (key, value)) in vals.iter().enumerate() {
-        let l = row(r, (i * stride) as u16);
-        write(
-            buf,
-            l,
-            &format!("{key:<6} {value}"),
-            bold(if i == 0 { AMBER } else { TEXT }),
-        );
-        write(buf, l, key, fg(MUTED));
+        metric_row(buf, row(r, (i * stride) as u16), key, value, i == 0);
     }
     draw_aurora_metric(buf, r, stride, state);
+}
+
+fn flux_label(value: Option<f64>, width: u16, ascii: bool) -> String {
+    let unit = if ascii { "W/m2" } else { "W/m²" };
+    value
+        .map(|v| {
+            if width < 19 {
+                format!("{v:.1e} {unit}")
+            } else {
+                format!("{v:.2e} {unit}")
+            }
+        })
+        .unwrap_or_else(|| "—".into())
+}
+
+fn metric_row(buf: &mut Buffer, line: Rect, key: &str, value: &str, xray: bool) {
+    let (label, w) = match (line.width, xray) {
+        (0..=16, true) => ("X", 2),
+        (0..=18, _) => (key, 6),
+        _ => (key, 7),
+    };
+    let ink = if xray { AMBER } else { TEXT };
+    write(buf, line, &format!("{label:<w$}{value}"), bold(ink));
+    write(buf, line, label, fg(MUTED));
 }
 
 fn draw_aurora_metric(buf: &mut Buffer, r: Rect, stride: usize, state: &SceneState) {
@@ -359,15 +380,14 @@ fn draw_kp_bars(
     ascii: bool,
     reduced_color: bool,
 ) {
-    let sig = holo::sig_hash(&[
-        601,
-        fetched,
-        data.len() as u64,
-        data.first().copied().unwrap_or(0.0).to_bits(),
-        data.last().copied().unwrap_or(0.0).to_bits(),
-        data[data.len() / 2].to_bits(),
-        holo::palette_hash(theme::pal()) as u64,
-    ]);
+    let mut key = holo::Signature::new();
+    key.push(601);
+    key.push(fetched);
+    key.push(holo::palette_hash(theme::pal()).into());
+    for value in data {
+        key.push(value.to_bits());
+    }
+    let sig = key.finish();
     let gpu_drawn = kitty::render_panel(area, sig, |pix| {
         let levels: Vec<f32> = data
             .iter()

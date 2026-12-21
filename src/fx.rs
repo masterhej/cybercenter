@@ -147,7 +147,18 @@ impl FxEngine {
         enabled: bool,
         reduced_color: bool,
     ) {
-        if !enabled || reduced_color {
+        self.process_view(dt_ms, buf, area, enabled && !reduced_color, false);
+    }
+
+    pub(crate) fn process_view(
+        &mut self,
+        dt_ms: u32,
+        buf: &mut Buffer,
+        area: Rect,
+        enabled: bool,
+        tiled: bool,
+    ) {
+        if !enabled {
             if self.is_active() {
                 self.clear();
             }
@@ -156,14 +167,23 @@ impl FxEngine {
         if !self.is_active() {
             return;
         }
-        step_sweep(&mut self.boot, dt_ms, buf, area);
-        step_sweep(&mut self.switch, dt_ms, buf, area);
-        step_fade(&mut self.focus, dt_ms, buf, area);
+        // A native image survives a page sweep. Keep its cell-based
+        // counterpart visible from frame zero, even on a slow terminal.
+        let strength = if tiled { 112 } else { 256 };
+        step_sweep(&mut self.boot, dt_ms, buf, area, strength);
+        step_sweep(&mut self.switch, dt_ms, buf, area, strength);
+        step_fade(&mut self.focus, dt_ms, buf, area, strength);
         step_pulse(&mut self.pulse, dt_ms, buf, area);
     }
 }
 
-fn step_sweep(slot: &mut Option<SweepFx>, dt_ms: u32, buf: &mut Buffer, fallback: Rect) {
+fn step_sweep(
+    slot: &mut Option<SweepFx>,
+    dt_ms: u32,
+    buf: &mut Buffer,
+    fallback: Rect,
+    strength: u16,
+) {
     let Some(fx) = slot.as_mut() else {
         return;
     };
@@ -178,7 +198,7 @@ fn step_sweep(slot: &mut Option<SweepFx>, dt_ms: u32, buf: &mut Buffer, fallback
     } else {
         fx.area
     };
-    apply_sweep(buf, target, *fx, progress);
+    apply_sweep(buf, target, *fx, progress, strength);
 }
 
 #[inline(always)]
@@ -194,7 +214,7 @@ fn cell_jitter(seed: u32, x: u16, y: u16, span: u16) -> i32 {
     (h % u32::from(span + 1)) as i32
 }
 
-fn apply_sweep(buf: &mut Buffer, area: Rect, fx: SweepFx, progress: f32) {
+fn apply_sweep(buf: &mut Buffer, area: Rect, fx: SweepFx, progress: f32, strength: u16) {
     let clipped = area.intersection(buf.area);
     if clipped.is_empty() {
         return;
@@ -221,16 +241,22 @@ fn apply_sweep(buf: &mut Buffer, area: Rect, fx: SweepFx, progress: f32) {
                 continue;
             }
             let mask = if dist >= grad {
-                256u16
+                strength
             } else {
-                ((dist as u32 * 256) / grad as u32) as u16
+                ((dist as u32 * u32::from(strength)) / grad as u32) as u16
             };
             blend_cell_to(cell, fx.base, mask);
         }
     }
 }
 
-fn step_fade(slot: &mut Option<FadeFx>, dt_ms: u32, buf: &mut Buffer, fallback: Rect) {
+fn step_fade(
+    slot: &mut Option<FadeFx>,
+    dt_ms: u32,
+    buf: &mut Buffer,
+    fallback: Rect,
+    strength: u16,
+) {
     let Some(fx) = slot.as_mut() else {
         return;
     };
@@ -240,7 +266,7 @@ fn step_fade(slot: &mut Option<FadeFx>, dt_ms: u32, buf: &mut Buffer, fallback: 
         return;
     }
     let progress = Ease::SineOut.apply(fx.elapsed_ms as f32 / fx.duration_ms as f32);
-    let mask = ((1.0 - progress) * 256.0).round() as u16;
+    let mask = ((1.0 - progress) * f32::from(strength)).round() as u16;
     if mask == 0 {
         return;
     }
@@ -497,6 +523,19 @@ mod tests {
 
     fn palette() -> Palette {
         ThemeId::PhosphorMint.palette()
+    }
+
+    #[test]
+    fn grid_cells_remain_visible_from_the_first_frame_of_a_transition() {
+        let mut fx = FxEngine::new();
+        fx.trigger_boot(area(), palette(), 7);
+        fx.trigger_switch(area(), palette(), 12);
+        for dt in [0, 30, 120, 220, 350] {
+            let mut buf = solid_buffer();
+            fx.process_view(dt, &mut buf, area(), true, true);
+            assert!(buf.content.iter().all(|cell| cell.fg != cell.bg));
+            assert_eq!(buf == solid_buffer(), !fx.is_active());
+        }
     }
 
     #[test]

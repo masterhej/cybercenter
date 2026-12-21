@@ -505,9 +505,37 @@ pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
     let c = current(st);
     let s = c.week()[c.cell];
     let zone = if c.week == 0 { "CDT" } else { "CST" };
-    let Some(a) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(b, r, c, zone);
     };
+    let a = plot.area;
+    let dial = dial(st.camera).fitted(a);
+    display::present(b, a, TAG, (c, dial.key()), |f| {
+        native(f, c, dial, st.camera.moving())
+    });
+    if let Some(r) = plot.summary {
+        let label = match c.measure {
+            Measure::Battery if a.width < 32 => "NET MW",
+            m => m.name(),
+        };
+        display::tag(b, a, [0.048, 0.106, 0.403], label, TEAL);
+        for (i, (l, name)) in [(0.455, "JUL"), (0.713, "DEC")].into_iter().enumerate() {
+            display::tag(
+                b,
+                a,
+                [l, 0.106, l + 0.244],
+                name,
+                if c.week == i { MINT } else { MUTED },
+            );
+        }
+        let legend = match c.measure {
+            Measure::Battery => "DRAW / OUTPUT",
+            Measure::Solar => "0 TO 28 GW",
+            Measure::Demand => "0 TO 80 GW",
+        };
+        display::tag(b, a, [0.465, 0.867, 0.955], legend, TEAL);
+        return compact(b, r, c, zone);
+    }
     display::header(
         b,
         r,
@@ -529,10 +557,6 @@ pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
             mw(s.demand, false)
         ),
     );
-    let dial = dial(st.camera);
-    display::present(b, a, TAG, (c, dial.key()), |f| {
-        native(f, c, dial, st.camera.moving())
-    });
     labels(b, a, c, dial);
     display::footer(
         b,
@@ -559,7 +583,7 @@ fn pick_norm(dial: Dial, (x, y): P) -> Option<Pick> {
     Some(Pick::Hour((hour - 1).rem_euclid(H as i32) as usize))
 }
 pub(super) fn pick(hit: display::Hit, st: &SceneState) -> Option<Pick> {
-    pick_norm(dial(st.camera), hit.point)
+    pick_norm(dial(st.camera).fitted(hit.area), hit.point)
 }
 
 #[cfg(test)]

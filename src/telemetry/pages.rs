@@ -52,7 +52,7 @@ pub(super) fn memory_page(
         };
         let mut mem_ctrl = ctrl;
         mem_ctrl.sort = TaskSort::Mem;
-        draw_interactive_tasks(buf, procs_r, h, mem_ctrl, "TOP MEMORY CONSUMERS", s.ascii);
+        draw_interactive_tasks(buf, procs_r, h, mem_ctrl, "TOP MEMORY CONSUMERS", s);
         if !psi_r.is_empty() {
             draw_psi_and_swap(buf, psi_r, h, s.ascii);
         }
@@ -274,14 +274,20 @@ fn empty_gpu_detail() -> &'static str {
     }
 }
 
-fn draw_empty_gpu(buf: &mut Buffer, r: Rect) {
+pub(super) fn draw_empty_gpu(buf: &mut Buffer, r: Rect) {
     let badge = if cfg!(target_os = "linux") {
         "NO DRM GPU DETECTED"
     } else {
         "NO GPU DETECTED"
     };
-    section(buf, r, "GPU TELEMETRY", badge, AMBER);
-    write(buf, row(r, 2), empty_gpu_detail(), fg(MUTED));
+    if r.width < 36 {
+        section(buf, r, "GPU UNAVAILABLE", "", AMBER);
+    } else {
+        section(buf, r, "GPU TELEMETRY", badge, AMBER);
+    }
+    if r.height >= 6 {
+        theme::fields(buf, row(r, 2), empty_gpu_detail(), fg(MUTED));
+    }
 }
 
 fn meter_color(value: Option<f64>, high: f64, warn: f64, normal: Color) -> Color {
@@ -528,23 +534,33 @@ pub(super) fn draw_upgraded_io_chart(
     if r.is_empty() {
         return;
     }
-    let is_net = matches!(kind, Graph::Network);
-    let name = if is_net {
-        "NETWORK STREAM"
-    } else {
-        "DISK I/O STREAM"
+    let (name, up, dn, color) = match kind {
+        Graph::Network => ("NETWORK STREAM", "RX", "TX", TEAL),
+        _ => ("DISK I/O STREAM", "READ", "WRITE", AMBER),
     };
-    let (up, dn) = if is_net {
-        ("RX", "TX")
-    } else {
-        ("READ", "WRITE")
-    };
-    let tr = h.latest().map_or_else(
-        Default::default,
-        |p| {
-            if is_net { p.network } else { p.disk }
-        },
-    );
+    let (_, _, tr, _) = super::flow_data(h, kind);
+    if r.height == 2 {
+        let label = if matches!(kind, Graph::Network) {
+            "NET"
+        } else {
+            "DISK"
+        };
+        let rates = format!(
+            "{} / {}",
+            super::small_rate(tr.incoming),
+            super::small_rate(tr.outgoing)
+        );
+        section(buf, r, label, &rates, color);
+        return graph_opts(
+            buf,
+            row(r, 1),
+            h,
+            kind,
+            f64::from(ctrl.window_secs),
+            ctrl.net_log_scale,
+            ascii,
+        );
+    }
     let mode_tag = if ctrl.net_log_scale { "LOG" } else { "LIN" };
     let sign = if ascii { "+/-" } else { "±" };
     let tag = format!(
@@ -553,7 +569,7 @@ pub(super) fn draw_upgraded_io_chart(
         mode_tag,
         ctrl.window_secs
     );
-    section(buf, r, name, &tag, if is_net { TEAL } else { AMBER });
+    section(buf, r, name, &tag, color);
     let pk = rate(kind.peak(h));
     let left_s = format!(" {up} {}", rate(tr.incoming));
     let right_s = format!("{dn} {}   PK {pk} ", rate(tr.outgoing));
@@ -753,13 +769,86 @@ fn draw_mounts(buf: &mut Buffer, r: Rect, h: &Host, ascii: bool) {
 
 // ── 4. INTERACTIVE PROCESS MANAGER (TASKS PAGE) ──────────────────────────────
 
+fn task_bars(buf: &mut Buffer, bars: Rect, visible: &[Task], selected: usize, ceiling: f64) {
+    use ratatui::widgets::{Clear, Widget};
+    Clear.render(bars, buf);
+    crate::holo::grid::meters(buf, bars, |i| {
+        let ink = if i == selected { AMBER } else { MINT };
+        (
+            visible[i].cpu.map(|v| (v / ceiling) as f32),
+            theme::ink(ink),
+        )
+    });
+}
+
+fn task_summary(buf: &mut Buffer, line: Rect, task: &Task, selected: bool) {
+    let style = if selected {
+        theme::selected()
+    } else {
+        fg(TEXT)
+    };
+    buf.set_style(line, style);
+    let name = theme::trailing(buf, line, &pct(task.cpu), style);
+    theme::ellipsize(buf, name, &task.name, style);
+}
+
+/// Keep the selected process and sort order in the compact wall view.
+/// The meter column has the same ceiling and order as the full-page bars.
+pub(super) fn tile_tasks(buf: &mut Buffer, r: Rect, h: &Host, ctrl: TelemetryCtrl, s: &SceneState) {
+    let mut tasks = h.tasks.clone();
+    sort_tasks(&mut tasks, ctrl.sort, ctrl.sort_asc);
+    if tasks.is_empty() || r.height < 2 || r.width < 12 {
+        write(buf, row(r, 0), "Awaiting process sample", fg(MUTED));
+        return;
+    }
+    let selected = ctrl.selected_row.min(tasks.len() - 1);
+    let inspect = if r.width >= 56 && r.height >= 14 {
+        4
+    } else {
+        0
+    };
+    let avail = usize::from(r.height - inspect - 1);
+    let start = (selected + 1).saturating_sub(avail);
+    let ceiling = tasks.iter().filter_map(|t| t.cpu).fold(100.0_f64, f64::max);
+    let visible = &tasks[start..(start + avail).min(tasks.len())];
+    let width = (r.width * 2 / 5).min(r.width.saturating_sub(18)).max(4);
+    let bars = Rect::new(r.right() - width, r.y + 1, width, visible.len() as u16);
+    let label = if r.width < 28 {
+        "TASKS"
+    } else {
+        "PROCESS CONTROL"
+    };
+    let order = if ctrl.sort_asc { "ASC" } else { "DESC" };
+    section(
+        buf,
+        r,
+        label,
+        &format!("{} {order} / CPU %", ctrl.sort.label()),
+        MINT,
+    );
+    for (off, task) in visible.iter().enumerate() {
+        let line = cols(row(r, off as u16 + 1), 0, r.width - width - 1);
+        task_summary(buf, line, task, off + start == selected);
+    }
+    task_bars(buf, bars, visible, selected - start, ceiling);
+    if inspect > 0 {
+        draw_task_inspector(
+            buf,
+            rows(r, r.height - inspect, inspect),
+            Some(&tasks[selected]),
+            h,
+            s.ascii,
+        );
+    }
+}
+
 pub(super) fn tasks_page(buf: &mut Buffer, r: Rect, h: &Host, ctrl: TelemetryCtrl, s: &SceneState) {
     if r.height < 5 {
         return;
     }
     let insp_h: u16 = if r.height >= 12 { 4 } else { 0 };
     let list_r = rows(r, 0, r.height.saturating_sub(insp_h));
-    let selected = draw_interactive_tasks(buf, list_r, h, ctrl, "PROCESS CONTROL", s.ascii);
+    let selected = draw_interactive_tasks(buf, list_r, h, ctrl, "PROCESS CONTROL", s);
     if insp_h > 0 {
         draw_task_inspector(
             buf,
@@ -777,7 +866,7 @@ pub(super) fn draw_interactive_tasks(
     h: &Host,
     ctrl: TelemetryCtrl,
     title: &str,
-    ascii: bool,
+    scene: &SceneState,
 ) -> Option<Task> {
     if r.height < 2 {
         return None;
@@ -819,7 +908,18 @@ pub(super) fn draw_interactive_tasks(
             is_sel,
             ram_tot,
             ceiling,
-            ascii,
+            scene.ascii,
+        );
+    }
+    if scene.tiled && r.width >= 68 {
+        let count = avail.min(sorted.len() - start);
+        let meter = Rect::new(r.right() - 37, r.y + 2, 11, count as u16);
+        task_bars(
+            buf,
+            meter,
+            &sorted[start..start + count],
+            sel - start,
+            ceiling,
         );
     }
     sorted.get(sel).cloned()

@@ -171,6 +171,27 @@ pub(crate) fn render(buf: &mut Buffer, area: Rect, state: &SceneState) {
         0
     };
     let (body, live) = header(buf, area, state, snap, report, &data);
+    if state.tiled
+        && holo::grid::fits(area, state)
+        && (body.height < 8 || area.width < 32)
+        && body.height >= 2
+    {
+        let skip = body.height.saturating_sub(2).min(2);
+        let summary = Rect {
+            height: skip,
+            ..body
+        };
+        write(
+            buf,
+            row(summary, 0),
+            &format!("OBS {:.2} m MLLW", data.observed()),
+            bold(MINT),
+        );
+        write(buf, row(summary, 1), &data.comparison(), fg(TEXT));
+        let plot = Rect::new(body.x, body.y + skip, body.width, body.height - skip);
+        let key = signature(data.axes, data.forecast, data.samples);
+        return chart(buf, plot, state, &data, key);
+    }
     if wide {
         cards(buf, body, left, &data, state.ascii);
     } else {
@@ -587,7 +608,7 @@ fn chart(buf: &mut Buffer, area: Rect, state: &SceneState, data: &Hydro, sig: u6
         area.width - label_width,
         area.height,
     );
-    if plot::panel(state, graph, sig, |pix| {
+    if holo::grid::panel(buf, graph, state, sig, |pix| {
         draw_tides(pix, axes, forecast, samples)
     }) {
         return;
@@ -612,7 +633,7 @@ fn column(
         height: area.height - dial,
         ..area
     };
-    let gpu = plot::panel(state, area, sig, |pix| {
+    let gpu = holo::grid::panel(buf, area, state, sig, |pix| {
         let height = (pix.h * usize::from(scale.height) + usize::from(area.height / 2))
             / usize::from(area.height);
         cutaway(pix, data, height, tick);
@@ -1594,9 +1615,7 @@ pub(crate) mod plot {
             braille::BrailleGrid,
             cache, color_rgb,
             fb::{self, PixelFb},
-            kitty,
         },
-        scenes::SceneState,
         theme,
     };
     use ratatui::{layout::Rect, style::Color};
@@ -1629,22 +1648,6 @@ pub(crate) mod plot {
             area.width,
             area.height.saturating_sub(rows),
         )
-    }
-
-    pub fn panel(
-        state: &SceneState,
-        area: Rect,
-        sig: u64,
-        draw: impl FnOnce(&mut PixelFb),
-    ) -> bool {
-        if state.ascii || state.reduced_color || area.width < 4 || area.height < 3 {
-            return false;
-        }
-        if !kitty::render_panel_raw(area, sig, draw) {
-            return false;
-        }
-        holo::register_rect(area);
-        true
     }
 
     pub fn backdrop(pix: &mut PixelFb, tag: u16, params: u64, draw: impl FnOnce(&mut PixelFb)) {
@@ -1821,6 +1824,7 @@ pub(crate) mod tests {
 
     pub fn scene(snapshots: &BTreeMap<String, Snapshot>) -> SceneState<'_> {
         SceneState {
+            tiled: false,
             tick: 14,
             clock: 1_800_000_000,
             seed: 1,

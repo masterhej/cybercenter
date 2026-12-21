@@ -25,7 +25,7 @@ pub(super) fn draw_into(frame: &mut Frame, state: &ViewState, raw: &Sources, hit
     } else {
         enabled.first().copied().unwrap_or(0)
     };
-    if area.width < 20 || area.height < 8 {
+    if !crate::layout::has_chrome(area) {
         if enabled.is_empty() {
             return;
         }
@@ -167,12 +167,28 @@ fn source_origin(kind: Kind, key: &str, data: &dyn SnapshotLookup) -> &'static s
         .unwrap_or("WAIT")
 }
 
+fn widget_origin(state: &ViewState, widget: &Widget, scene: &SceneState) -> &'static str {
+    let data = scene.snapshots;
+    if state.mode != Mode::Demo {
+        match widget.kind {
+            Kind::HarborClockwork => return crate::harbor_view::origin(scene),
+            Kind::GridHum
+                if !scene
+                    .audio
+                    .is_some_and(crate::grid_hum_view::has_live_audio) =>
+            {
+                return "SIM";
+            }
+            Kind::OceanCargo => return cargo_origin(state, widget, data),
+            _ => {}
+        }
+    }
+    origin(widget.kind, data, state.mode)
+}
+
 // A single cargo instrument can switch both provider and playback mode
 // without changing its widget ID.
-fn widget_origin(state: &ViewState, widget: &Widget, data: &dyn SnapshotLookup) -> &'static str {
-    if widget.kind != Kind::OceanCargo || state.mode == Mode::Demo {
-        return origin(widget.kind, data, state.mode);
-    }
+fn cargo_origin(state: &ViewState, widget: &Widget, data: &dyn SnapshotLookup) -> &'static str {
     let ctrl = state
         .tracking
         .get(&widget.id)
@@ -203,7 +219,12 @@ fn fixed_origin(kind: Kind, mode: Mode) -> Option<&'static str> {
 }
 
 fn snapshot_origin(kind: Kind, s: &Snapshot) -> &'static str {
-    if s.source.starts_with("LOCAL DISPLAY DATA") {
+    if s.source.starts_with("LOCAL DISPLAY DATA")
+        || s.ext
+            .as_deref()
+            .and_then(|e| crate::ext_registry::live_reading(kind, e))
+            == Some(false)
+    {
         return "SIM";
     }
     if s.error.is_some() {
@@ -252,16 +273,23 @@ fn pane(
     } else {
         TEXT
     };
-    let inner = crate::holo::hud::plate(
-        frame,
-        r,
-        &title,
-        widget_origin(state, widget, data),
-        accent,
-        pfocus,
-        state.ascii,
-    );
+    let origin = widget_origin(state, widget, &scene);
+    let inner = if scene.tiled && tight_tile(r) {
+        // A detached terminal or a split can be only a few lines high.
+        // Trade the rails for the plot, retaining its name and feed status.
+        let buf = frame.buffer_mut();
+        theme::fill(buf, r, theme::PANEL);
+        let header = row(r, 0);
+        theme::fill(buf, header, BAR);
+        let left = theme::trailing(buf, header, origin, fg(MUTED));
+        theme::fields(buf, left, label, bold(accent));
+        Rect::new(r.x, r.y + 1, r.width, r.height - 1)
+    } else {
+        crate::holo::hud::plate(frame, r, &title, origin, accent, pfocus, state.ascii)
+    };
+    crate::holo::kitty::begin_instrument(widget.kind, &widget.id);
     scenes::render(frame.buffer_mut(), inner, widget.kind, &scene);
+    crate::holo::grid::standby::feed(frame.buffer_mut(), inner, &scene, widget.kind, origin);
     if pfocus == PaneFocus::Highlighted {
         draw_highlight_prompt(frame, r, widget.kind, state.ascii);
         return;
@@ -269,6 +297,10 @@ fn pane(
     if pfocus == PaneFocus::Active {
         draw_active_chrome(frame, inner, state, widget.kind, &scene, data, hits);
     }
+}
+
+fn tight_tile(r: Rect) -> bool {
+    r.width >= 16 && r.height >= 5 && (r.width < 18 || r.height < 6)
 }
 
 fn draw_highlight_prompt(frame: &mut Frame, r: Rect, kind: Kind, ascii: bool) {
@@ -505,10 +537,12 @@ fn write_rule(buf: &mut ratatui::buffer::Buffer, r: Rect, style: ratatui::style:
     }
 }
 
-fn footer(frame: &mut Frame, area: Rect, state: &ViewState, hits: &mut HitMap) {
-    let top = row(area, area.height - 2);
-    let line = row(area, area.height - 1);
-    let buf = frame.buffer_mut();
+fn footer_status(
+    buf: &mut ratatui::buffer::Buffer,
+    top: Rect,
+    state: &ViewState,
+    hits: &mut HitMap,
+) {
     write_rule(buf, top, fg(EDGE));
     if !matches!(state.ops.dvr_mode, crate::dvr::DvrMode::Live) {
         draw_dvr_bar(buf, top, state);
@@ -524,6 +558,13 @@ fn footer(frame: &mut Frame, area: Rect, state: &ViewState, hits: &mut HitMap) {
     } else {
         wall_status(buf, top, state, hits);
     }
+}
+
+fn footer(frame: &mut Frame, area: Rect, state: &ViewState, hits: &mut HitMap) {
+    let top = row(area, area.height - 2);
+    let line = row(area, area.height - 1);
+    let buf = frame.buffer_mut();
+    footer_status(buf, top, state, hits);
     theme::fill(buf, line, BAR);
     if state.nav.quit_armed {
         write(
@@ -942,16 +983,25 @@ mod tests {
                 ..Default::default()
             },
         )]);
-        assert_eq!(widget_origin(&state, &widget, &data), "WAIT");
+        assert_eq!(
+            widget_origin(&state, &widget, &scene(&state, &widget, &data)),
+            "WAIT"
+        );
         state
             .tracking
             .entry(widget.id.clone())
             .or_default()
             .ocean_cargo
             .zone = 5;
-        assert_eq!(widget_origin(&state, &widget, &data), "ERROR");
+        assert_eq!(
+            widget_origin(&state, &widget, &scene(&state, &widget, &data)),
+            "ERROR"
+        );
         state.tracking.get_mut(&widget.id).unwrap().ocean_cargo.zone = 3;
-        assert_eq!(widget_origin(&state, &widget, &data), "ARCHIVE");
+        assert_eq!(
+            widget_origin(&state, &widget, &scene(&state, &widget, &data)),
+            "ARCHIVE"
+        );
     }
 
     #[test]

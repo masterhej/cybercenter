@@ -161,6 +161,7 @@ Press `/`, type `ship` and press **Enter**. The wall switches to **Ocean Cargo R
 - **Browse** with `\` or click the menu in the top bar. Use the arrows to explore a topic. Choose **Overview** for a selection across its collections, **All in topic** for every channel, or a collection for a dedicated wall.
 - **Search** with `/`. Switch between **Explore**, **Channels A–Z** and **Favorites** with Left and Right. Try `ais`, `cpu`, `logistics shipping` or `ocean_cargo`. Press `*` on a channel to favorite it.
 - **Make it yours** with `R`. Replace a Home slot or save an independent copy of a collection. Press `H` for Home and `Backspace` for the previous wall.
+- **See the whole wall** with `V` to cycle to Command Grid. Each instrument keeps its plot or character effect as the panes shrink. See the [grid graphics guide](docs/grid-graphics.md) for the per-channel review, terminal modes and smallest supported sizes.
 
 Try `ports` for **Panama Canal Replay** and **Port of LA Container Flow**, available under both Ocean and Logistics. Search `cern` for **Collision Spectrum** or `bird migration` for **Night Migration Radar**. The [archive viewer guide](docs/observatories.md) links the data, presets and controls for all 21 additions.
 

@@ -19,7 +19,9 @@ Try `ports` for the shared **Ports & canals** collection. Open it from **Ocean**
 
 Drag a 3D plot to rotate it. Click a plotted observation to select it. A window around 110 columns by 34 rows gives these instruments room for the full graphics in single-channel view.
 
-At small sizes, in ASCII mode or with reduced color, use the keyboard to explore the readings. A compact plot uses `*` for the selected sample and `|` for its location. A missing reading has no star. Short series show labels and rounded values under each point when space allows. A double dash in that row means no measurement was available.
+In [Command Grid](grid-graphics.md), each archive keeps its plot beneath a short reading. The plot uses the available terminal cells when native images are disabled. Click the smaller plot to select a sample, or use the keyboard to step through it.
+
+In a small standalone view, ASCII mode or reduced color, a compact series uses `*` for the selected sample and `|` for its location. A missing reading has no star. Short series show labels and rounded values under each point when space allows. A double dash in that row means no measurement was available.
 
 These archives are built into the executable. Opening them requires no key or network. They cover the periods described below and cannot provide current travel, weather, safety or navigation guidance.
 

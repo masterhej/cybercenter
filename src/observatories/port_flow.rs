@@ -646,9 +646,17 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
 }
 pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let c = state(st);
-    let Some(a) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(buf, r, c);
     };
+    let a = plot.area;
+    let (yaw, pitch) = pose(st.camera);
+    display::present(buf, a, TAG, (c, yaw.to_bits(), pitch.to_bits()), |f| {
+        draw(f, c, st.camera)
+    });
+    if let Some(r) = plot.summary {
+        return compact(buf, r, c);
+    }
     let p = c.amounts(c.lane);
     theme::fill(buf, row(r, 0), BAR);
     write(
@@ -683,10 +691,6 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         ),
         bold(MINT),
     );
-    let (yaw, pitch) = pose(st.camera);
-    display::present(buf, a, TAG, (c, yaw.to_bits(), pitch.to_bits()), |f| {
-        draw(f, c, st.camera)
-    });
     labels(buf, a, c);
     let note = if c.flagged() {
         " * PUBLISHED TOTALS DISAGREE OR ARE MALFORMED / ALL LANES USES THE FOUR LANE SUM"

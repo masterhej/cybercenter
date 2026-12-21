@@ -14,7 +14,7 @@ use crate::{
     palette::Palette,
     providers::tor_mesh::TorMeshSnapshot,
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -87,18 +87,22 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     ext_ui::draw_header(
         buf,
         r,
-        " TOR MESH / ASN CONSENSUS",
+        if ext_ui::companion(split_body(r).0, st, c.view % 3) {
+            " ONION TORUS  /  CHORD WHEEL"
+        } else {
+            " TOR MESH / ASN CONSENSUS"
+        },
         PILLS,
         c.view % 3,
         badge,
         if snap.nakamoto_asn <= 2 { AMBER } else { MINT },
     );
     draw_subbar(buf, r, &snap, sel, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -125,11 +129,13 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &TorMeshSnapshot, sel: usize, c:
         " GUARDS {} | EXITS {} | NAKAMOTO-ASN {} | {}",
         snap.guard_count, snap.exit_count, snap.nakamoto_asn, cur
     );
-    write(buf, row(r, 1), &txt, bold(MINT));
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &txt, bold(MINT));
 }
 
 fn render_holo(
@@ -143,8 +149,10 @@ fn render_holo(
     let pal = theme::pal();
     let view = c.view % 3;
     let phase = stage25d::anim_phase(st.tick, 120);
+    let companion = ext_ui::companion(r, st, view);
     let sig = holo::sig_hash(&[
         444,
+        u64::from(companion),
         u64::from(view),
         sel as u64,
         c.zoom as u64,
@@ -153,33 +161,36 @@ fn render_holo(
         stage25d::anim_step(st.tick, 120),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         444,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
+            0 if companion => ext_ui::pair(
+                fb,
+                p,
+                |fb| draw_onion_torus_3d(fb, p, st, snap, sel, phase, c),
+                |fb| draw_chord_wheel(fb, p, snap, sel, phase),
+            ),
             0 => draw_onion_torus_3d(fb, p, st, snap, sel, phase, c),
             1 => draw_chord_wheel(fb, p, snap, sel, phase),
             _ => draw_asn_gauge(fb, p, snap, phase),
         },
-    ) {
-        if let Some(rl) = snap.relays.get(sel) {
-            let s = format!(
-                " {} [{}] | {} ({}) | AS{} {} | {:.0} Mbps ",
-                rl.nickname, rl.role, rl.ip, rl.country, rl.asn, rl.as_name, rl.bw_mbps
-            );
-            write(
-                buf,
-                Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-                &s,
-                bold(if rl.role == "EXIT" { CORAL } else { MINT }),
-            );
-        }
-    } else {
-        render_ascii(buf, r, snap, sel);
+    );
+    if let Some(rl) = snap.relays.get(sel) {
+        let s = format!(
+            " {} [{}] | {} ({}) | AS{} {} | {:.0} Mbps ",
+            rl.nickname, rl.role, rl.ip, rl.country, rl.asn, rl.as_name, rl.bw_mbps
+        );
+        theme::fields(
+            buf,
+            ext_ui::caption(r),
+            &s,
+            bold(if rl.role == "EXIT" { CORAL } else { MINT }),
+        );
     }
 }
 
@@ -216,7 +227,7 @@ fn draw_onion_torus_3d(
     let yaw = 0.42 + st.camera.yaw_off;
     let pitch = (0.32 + st.camera.pitch_off).clamp(-0.6, 1.25);
     let zoom = c.zoom_factor();
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         yaw,
         pitch,
         6.2,
@@ -228,9 +239,7 @@ fn draw_onion_torus_3d(
             -2.25 / zoom,
             2.25 / zoom,
         ),
-        [24.0, 20.0, 24.0, 24.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     let text = color_rgb(pal.text);
     for (rad, tilt, role) in [
@@ -327,7 +336,8 @@ fn draw_chord_wheel(
     let text = color_rgb(pal.text);
     let (cx, cy) = (fb.w as f32 * 0.5, fb.h as f32 * 0.51);
     let rad = (fb.w.min(fb.h) as f32) * 0.40;
-    let n = snap.relays.len().clamp(2, 16);
+    let n = snap.relays.len().min(16);
+    fb.ring_aa(cx, cy, rad, color_rgb(pal.edge), 0.8, 1.5, 0.68, false);
     let mut pts = Vec::with_capacity(n);
     for (i, rl) in snap.relays.iter().take(n).enumerate() {
         let a = -FRAC_PI_2 + TAU * i as f32 / n as f32;
@@ -344,6 +354,9 @@ fn draw_chord_wheel(
             if i == sel { 0.95 } else { 0.65 },
         );
         pts.push((cx + rad * 0.86 * a.cos(), cy + rad * 0.86 * a.sin()));
+    }
+    if n < 2 {
+        return;
     }
     for i in 0..n {
         let j = (i + n / 3 + 1) % n;
@@ -366,14 +379,12 @@ fn draw_chord_wheel(
 }
 
 fn draw_asn_gauge(fb: &mut PixelFb, pal: Palette, snap: &TorMeshSnapshot, _phase: f32) {
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         0.52,
         0.36,
         6.0,
-        Box3D::new(-2.2, 2.2, 0.0, 1.6, -1.0, 1.0),
-        [30.0, 24.0, 30.0, 26.0],
-        fb.w as f32,
-        fb.h as f32,
+        Box3D::new(-2.10, 2.10, 0.0, 1.5, -0.34, 0.34),
+        fb,
     );
     let primary = color_rgb(pal.primary);
     let warn = color_rgb(pal.warn);
@@ -460,5 +471,24 @@ fn render_ascii(buf: &mut Buffer, r: Rect, snap: &TorMeshSnapshot, sel: usize) {
             &s,
             fg(if rl.role == "EXIT" { CORAL } else { MINT }),
         );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_sparse_chord_wheel_keeps_its_scale_without_drawing_missing_links() {
+        let mut fb = PixelFb::default();
+        let mut snap = crate::providers::tor_mesh::demo_tor_mesh();
+        for count in [1, 0] {
+            snap.relays.truncate(count);
+            fb.resize_clear(120, 88);
+            draw_chord_wheel(&mut fb, theme::pal(), &snap, 0, 0.);
+            assert!(fb.rgba.as_chunks::<4>().0.iter().any(|p| p[1] > 25));
+            let center = (fb.h / 2 * fb.w + fb.w / 2) * 4;
+            assert_eq!(&fb.rgba[center..center + 3], &[0; 3]);
+        }
     }
 }

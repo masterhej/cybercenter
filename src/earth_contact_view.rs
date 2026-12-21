@@ -2,7 +2,7 @@
 //! photography, contact-sheet gallery, smooth rotation timelapse, orthographic
 //! observer-dayside reticle, 24-bit true-color half-block fallback, and ASCII mode.
 use crate::{
-    holo::{self, color_rgb, fb::PixelFb, kitty, pool, stage25d},
+    holo::{self, color_rgb, fb::PixelFb, pool, stage25d},
     model::{EarthContactSheet, EarthExposure, Snapshot},
     palette::Palette,
     scenes::SceneState,
@@ -44,7 +44,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         return;
     };
     draw_subbar(buf, r, frame, selected, sheet.frames.len(), ctrl);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, sheet, selected, ctrl);
@@ -60,7 +60,7 @@ fn draw_header(
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " NASA EPIC / DSCOVR L1", bold(TEAL));
+    theme::fields(buf, head, " NASA EPIC / DSCOVR L1", bold(TEAL));
     if r.width >= 54 {
         let mode_x = head.x + 24;
         let full_sty = if ctrl.view == EarthView::FullDisk {
@@ -89,7 +89,7 @@ fn draw_header(
     let badge = archive_status(st.demo, snap, sheet, ctrl);
     if r.width >= 76 {
         right(buf, head, badge.0, bold(badge.1));
-    } else if r.height > 1 {
+    } else if r.height == 2 {
         write(buf, row(r, 1), badge.0, bold(badge.1));
     }
 }
@@ -134,16 +134,18 @@ fn draw_subbar(
         " CAPTURED {utc}  |  CENTER {:+.1}, {:+.1}",
         frame.latitude, frame.longitude
     );
-    write(buf, line, &left, bold(MINT));
-    if r.width >= 74 {
+    let reading = if r.width >= 74 {
         let hud = if ctrl.show_hud { "HUD" } else { "RAW" };
         let label = format!(
             " EXP {}/{total} / {:.2}x / {hud} ",
             selected + 1,
             ctrl.zoom_factor()
         );
-        right(buf, line, &label, fg(TEAL));
-    }
+        theme::trailing(buf, line, &label, fg(TEAL))
+    } else {
+        line
+    };
+    theme::fields(buf, reading, &left, bold(MINT));
 }
 
 fn draw_body(
@@ -155,7 +157,7 @@ fn draw_body(
     ctrl: EarthCtrl,
 ) {
     let wide = r.width >= 96 && r.height >= 16;
-    let body_h = r.height.saturating_sub(3);
+    let body_h = holo::grid::chart_height(r, st);
     let canvas = Rect::new(
         r.x,
         r.y + 2,
@@ -167,7 +169,7 @@ fn draw_body(
         let rail = Rect::new(canvas.right(), canvas.y, RAIL_W, canvas.height);
         draw_dossier_rail(buf, rail, st, sheet, selected, ctrl);
     }
-    let foot = row(r, r.height - 1);
+    let foot = row(r, body_h + 2);
     let hint = if r.width >= 82 {
         " A/D View / W/S Frame / T Lapse / F HUD / +/- Zoom   |   ARCHIVE IMAGERY (NOT LIVE VIDEO)"
     } else {
@@ -203,13 +205,10 @@ fn render_canvas(
         obs_sig,
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel(area, sig, |fb| {
+    if holo::grid::graphical(st) {
+        holo::grid::present(buf, area, sig, |fb| {
             draw_gpu_canvas(fb, pal, sheet, selected, ctrl, st.observer);
-        })
-    {
-        holo::register_rect(area);
+        });
         return;
     }
     if !st.ascii && !st.reduced_color {

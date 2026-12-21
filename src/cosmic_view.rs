@@ -14,7 +14,7 @@ use crate::{
     palette::Palette,
     providers::cosmic::CosmicSnapshot,
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::TAU;
@@ -71,11 +71,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         AMBER,
     );
     draw_subbar(buf, r, &snap, sel, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -105,11 +105,13 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &CosmicSnapshot, sel: usize, c: 
         snap.tanks.len(),
         cur
     );
-    write(buf, row(r, 1), &txt, bold(MINT));
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &txt, bold(MINT));
 }
 
 fn render_holo(
@@ -133,11 +135,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 108),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         450,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -145,21 +147,18 @@ fn render_holo(
             1 => draw_geiger_bank(fb, p, snap, sel, phase),
             _ => draw_wavefront_2d(fb, p, snap, phase),
         },
-    ) {
-        if let Some(s) = snap.stations.get(sel) {
-            let txt = format!(
-                " NMDB {} ({}) | CUTOFF {:.2} GV | FLUX {:.0} c/min | FORBUSH {:+.1}% ",
-                s.code, s.name, s.rigidity_gv, s.count_rate, s.delta_pct
-            );
-            write(
-                buf,
-                Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-                &txt,
-                bold(if s.delta_pct < -2.0 { CORAL } else { MINT }),
-            );
-        }
-    } else {
-        render_ascii(buf, r, snap, sel);
+    );
+    if let Some(s) = snap.stations.get(sel) {
+        let txt = format!(
+            " NMDB {} ({}) | CUTOFF {:.2} GV | FLUX {:.0} c/min | FORBUSH {:+.1}% ",
+            s.code, s.name, s.rigidity_gv, s.count_rate, s.delta_pct
+        );
+        theme::fields(
+            buf,
+            ext_ui::caption(r),
+            &txt,
+            bold(if s.delta_pct < -2.0 { CORAL } else { MINT }),
+        );
     }
 }
 
@@ -174,14 +173,12 @@ fn draw_air_shower_3d(
     let yaw = 0.58 + st.camera.yaw_off;
     let pitch = (0.38 + st.camera.pitch_off).clamp(0.12, 1.15);
     let zoom = c.zoom_factor();
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         yaw,
         pitch,
         12.0,
         Box3D::new(-2.9 / zoom, 2.9 / zoom, 0.0, 2.95, -2.9 / zoom, 2.9 / zoom),
-        [24.0, 18.0, 24.0, 22.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     let primary = color_rgb(pal.primary);
     let secondary = color_rgb(pal.secondary);
@@ -252,12 +249,14 @@ fn draw_geiger_bank(fb: &mut PixelFb, pal: Palette, snap: &CosmicSnapshot, sel: 
     let alert = color_rgb(pal.alert);
     let edge = color_rgb(pal.edge);
     let n = snap.stations.len().clamp(1, 8);
-    let pad = 38.0;
+    let pad = (fb.w as f32 * 0.06).min(38.);
     let slot_w = (fb.w as f32 - pad * 2.0) / n as f32;
-    let h = (fb.h as f32 - 96.0).max(48.0);
+    let top = (fb.h as f32 * 0.1).min(40.);
+    let h = fb.h as f32 - 2. * top;
     for (i, st) in snap.stations.iter().take(n).enumerate() {
         let x0 = pad + i as f32 * slot_w + slot_w * 0.14;
-        let bw = (slot_w * 0.72).max(18.0);
+        let bw = slot_w * 0.72;
+        let inset = (bw * 0.15).min(4.);
         let norm = (st.count_rate / 12_500.0).clamp(0.1, 1.0);
         let col = if st.delta_pct <= -2.0 {
             alert
@@ -266,19 +265,19 @@ fn draw_geiger_bank(fb: &mut PixelFb, pal: Palette, snap: &CosmicSnapshot, sel: 
         } else {
             primary
         };
-        fill_rect_f(fb, x0, 40.0, bw, h, stage25d::scale_rgb(edge, 0.35), 0.45);
+        fill_rect_f(fb, x0, top, bw, h, stage25d::scale_rgb(edge, 0.35), 0.45);
         let fh = h * norm;
         fill_rect_f(
             fb,
-            x0 + 4.0,
-            40.0 + h - fh,
-            bw - 8.0,
+            x0 + inset,
+            top + h - fh,
+            bw - 2. * inset,
             fh,
             col,
             if i == sel { 0.88 } else { 0.58 },
         );
         // Stochastic Geiger discharge pulse spark inside tube.
-        let sy = 40.0 + h - fh * ((phase * 3.0 + i as f32 * 0.31).fract());
+        let sy = top + h - fh * ((phase * 3.0 + i as f32 * 0.31).fract());
         fb.dot_glow(x0 + bw * 0.5, sy, col, 3.2, 11.0, 0.94, true);
     }
 }
@@ -297,7 +296,7 @@ fn draw_wavefront_2d(fb: &mut PixelFb, pal: Palette, snap: &CosmicSnapshot, phas
         let py = cy + t.z_km * scale;
         let norm = (t.vem_signal.ln() / 7.8).clamp(0.08, 1.0);
         let col = heat_rgb(pal, norm);
-        let rr = 6.0 + norm * 22.0;
+        let rr = (6.0 + norm * 22.0).min(scale * 0.48);
         stage25d::fill_hex_glass(fb, (px, py), rr, 0.0, col, 0.35);
         stage25d::draw_hex_ring(fb, (px, py), rr, 0.0, col, 1.2, 2.5, 0.92, true);
     }

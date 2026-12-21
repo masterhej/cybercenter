@@ -255,8 +255,20 @@ fn parse_kv(header: &str, key: &str) -> Option<usize> {
         .find_map(|kv| kv.strip_prefix(key)?.strip_prefix('=')?.parse().ok())
 }
 
+fn unpack_image(mut image: DecodedImage, compressed: bool) -> DecodedImage {
+    if compressed {
+        use std::io::Read;
+        let payload = std::mem::take(&mut image.rgb);
+        flate2::read::ZlibDecoder::new(&payload[..])
+            .read_to_end(&mut image.rgb)
+            .unwrap();
+    }
+    image
+}
+
 fn decode_kitty_stream(bytes: &[u8]) -> Vec<DecodedImage> {
     let mut images = Vec::new();
+    let mut compressed = false;
     let mut cur: Option<DecodedImage> = None;
     let mut pos = 0usize;
     while pos + 3 < bytes.len() {
@@ -275,6 +287,7 @@ fn decode_kitty_stream(bytes: &[u8]) -> Vec<DecodedImage> {
         let hdr = std::str::from_utf8(&body[..semi]).unwrap_or("");
         let payload = &body[semi + 1..];
         if hdr.contains("a=T") && hdr.contains("t=d") {
+            compressed = hdr.contains("o=z");
             let w = parse_kv(hdr, "s").unwrap_or(0);
             let h = parse_kv(hdr, "v").unwrap_or(0);
             let id = parse_kv(hdr, "i").unwrap_or(0) as u32;
@@ -287,7 +300,7 @@ fn decode_kitty_stream(bytes: &[u8]) -> Vec<DecodedImage> {
         if !hdr.contains("m=1")
             && let Some(img) = cur.take()
         {
-            images.push(img);
+            images.push(unpack_image(img, compressed));
         }
     }
     images
@@ -1068,3 +1081,6 @@ fn rd2_holocore_observatories_keep_single_canvas_and_exact_compact_receipts() {
         }
     }
 }
+
+#[path = "vfx_parity/grid.rs"]
+mod grid;

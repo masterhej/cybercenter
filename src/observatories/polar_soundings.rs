@@ -524,9 +524,21 @@ fn compact(b: &mut Buffer, r: Rect, c: Ctrl) {
 
 pub(super) fn render(b: &mut Buffer, r: Rect, s: &SceneState) {
     let c = current(s);
-    let Some(a) = Ctrl::canvas(r, s) else {
+    let Some(plot) = Ctrl::canvas(r, s) else {
         return compact(b, r, c);
     };
+    let a = plot.area;
+    let p = Stage::new(s.camera);
+    display::present(
+        b,
+        a,
+        TAG,
+        (c, p.0.sin_y.to_bits(), p.0.sin_p.to_bits()),
+        |f| native(f, p, c, s.camera.moving()),
+    );
+    if let Some(r) = plot.summary {
+        return compact(b, r, c);
+    }
     let state = if c.tour.is_some() { "TOUR" } else { "LOCK" };
     theme::fill(b, row(r, 0), BAR);
     write(
@@ -569,14 +581,6 @@ pub(super) fn render(b: &mut Buffer, r: Rect, s: &SceneState) {
             area(c.p, 1)
         ),
         fg(AMBER),
-    );
-    let p = Stage::new(s.camera);
-    display::present(
-        b,
-        a,
-        TAG,
-        (c, p.0.sin_y.to_bits(), p.0.sin_p.to_bits()),
-        |f| native(f, p, c, s.camera.moving()),
     );
     labels(b, a, c);
     write(

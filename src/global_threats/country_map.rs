@@ -34,7 +34,7 @@ pub(super) fn render_country_map(
     rotation: &Rotation<'_>,
     state: &SceneState,
 ) {
-    if area.width < 12 || area.height < 6 {
+    if area.width < 12 || area.height < if state.tiled { 4 } else { 6 } {
         return;
     }
     let spec = atlas::cached(rotation.focus);

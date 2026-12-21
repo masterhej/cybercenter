@@ -568,9 +568,26 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
 }
 pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let c = current(st);
-    let Some(a) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(buf, r, c);
     };
+    let a = plot.area;
+    let s = stage(st.camera);
+    display::present(buf, a, TAG, (c, s.key()), |f| {
+        native(f, c, s, st.camera.moving())
+    });
+    if let Some(r) = plot.summary {
+        for (i, start) in TABS.into_iter().enumerate() {
+            display::tag(
+                buf,
+                a,
+                [start, 0.086, start + TAB_W],
+                PERIODS[i],
+                if i == c.k { MINT } else { MUTED },
+            );
+        }
+        return compact(buf, r, c);
+    }
     let measure = if c.absolute { "SST" } else { "SST ANOMALY" };
     display::header(
         buf,
@@ -587,10 +604,6 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         ),
         &format!("GRID CELL  {}", receipt(c)),
     );
-    let s = stage(st.camera);
-    display::present(buf, a, TAG, (c, s.key()), |f| {
-        native(f, c, s, st.camera.moving())
-    });
     labels(buf, a, c);
     display::footer(
         buf,

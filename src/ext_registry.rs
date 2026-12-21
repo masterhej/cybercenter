@@ -4,7 +4,7 @@
 use crate::{
     ext_ui::{ExtClick, ExtCtrl},
     focus::FocusEntity,
-    model::SnapshotLookup,
+    model::{ExtPayload, SnapshotLookup},
     scenes::{Kind, SceneState},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
@@ -44,50 +44,53 @@ fn is_3d_primary_w4(kind: Kind) -> bool {
     )
 }
 
-pub(crate) fn source_key(kind: Kind) -> Option<&'static str> {
-    source_key_w2(kind)
-        .or_else(|| source_key_w3(kind))
-        .or_else(|| source_key_w4(kind))
+// Each data-driven extension has one lookup key and one typed payload.
+// A stored status line or an unrelated payload cannot supply its readings.
+macro_rules! feeds {
+    ($($kind:ident => $key:literal, $payload:ident;)*) => {
+        pub(crate) fn source_key(kind: Kind) -> Option<&'static str> {
+            match kind {
+                $(Kind::$kind => Some($key),)*
+                Kind::HarborClockwork => Some("harbor"),
+                _ => None,
+            }
+        }
+
+        pub(crate) fn live_reading(kind: Kind, payload: &ExtPayload) -> Option<bool> {
+            match (kind, payload) {
+                $((Kind::$kind, ExtPayload::$payload(data)) => Some(data.live),)*
+                // The Harbor view evaluates AIS timestamps against the playback clock.
+                _ => None,
+            }
+        }
+    };
 }
 
-fn source_key_w2(kind: Kind) -> Option<&'static str> {
-    Some(match kind {
-        Kind::SocketMatrix => "sockets",
-        Kind::PathPrism => "net_recon",
-        Kind::PodForge => "pod_forge",
-        Kind::LanReef => "lan_reef",
-        Kind::TraceLab => "trace_lab",
-        Kind::LogRadar => "log_radar",
-        _ => return None,
-    })
-}
-
-fn source_key_w3(kind: Kind) -> Option<&'static str> {
-    Some(match kind {
-        Kind::BgpStorm => "bgp_storm",
-        Kind::PatchGravity => "patch_gravity",
-        Kind::TorMesh => "tor_mesh",
-        Kind::CtFrontier => "ct_frontier",
-        Kind::MempoolQuarry => "mempool",
-        Kind::OoniPressure => "ooni_pressure",
-        Kind::ClockOrrery => "clock_orrery",
-        _ => return None,
-    })
-}
-
-fn source_key_w4(kind: Kind) -> Option<&'static str> {
-    Some(match kind {
-        Kind::CosmicImpact => "cosmic_impact",
-        Kind::HarborClockwork => "harbor",
-        Kind::GammaLab => "gamma_lab",
-        Kind::RfFoundry => "rf_foundry",
-        Kind::DsnNow => "dsn_now",
-        Kind::FleetRack => "fleet_rack",
-        _ => return None,
-    })
+feeds! {
+    SocketMatrix => "sockets", Sockets;
+    PathPrism => "net_recon", NetRecon;
+    PodForge => "pod_forge", PodForge;
+    LanReef => "lan_reef", LanReef;
+    TraceLab => "trace_lab", TraceLab;
+    LogRadar => "log_radar", LogRadar;
+    BgpStorm => "bgp_storm", BgpStorm;
+    PatchGravity => "patch_gravity", PatchGravity;
+    TorMesh => "tor_mesh", TorMesh;
+    CtFrontier => "ct_frontier", CtFrontier;
+    MempoolQuarry => "mempool", Mempool;
+    OoniPressure => "ooni_pressure", Ooni;
+    ClockOrrery => "clock_orrery", ClockOrrery;
+    CosmicImpact => "cosmic_impact", Cosmic;
+    GammaLab => "gamma_lab", Gamma;
+    RfFoundry => "rf_foundry", RfFoundry;
+    DsnNow => "dsn_now", Dsn;
+    FleetRack => "fleet_rack", Fleet;
 }
 
 pub(crate) fn render(buf: &mut Buffer, r: Rect, kind: Kind, st: &SceneState) {
+    if st.tiled && !st.demo && crate::holo::grid::standby::extension(buf, r, kind, st) {
+        return;
+    }
     match kind {
         Kind::SocketMatrix => crate::sockets_view::render(buf, r, st),
         Kind::PathPrism => crate::net_recon_view::render(buf, r, st),

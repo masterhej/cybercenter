@@ -7,7 +7,7 @@ use crate::{
         braille::with_braille,
         cache, color_rgb,
         fb::{self, PixelFb},
-        kitty, pip, stage25d as stage,
+        pip, stage25d as stage,
     },
     model::{AirCity, AirSample, Snapshot},
     scenes::SceneState,
@@ -26,7 +26,9 @@ type Rgb = [u8; 3];
 
 pub(crate) fn render(buf: &mut Buffer, area: Rect, state: &SceneState) {
     let snap = state.snapshots.get("air");
-    let title = if state.demo {
+    let title = if state.tiled && area.width < 34 {
+        "US AQI / MODEL"
+    } else if state.demo {
         "DEMO / MODELED AIR"
     } else {
         "OPEN-METEO / MODELED AIR"
@@ -53,6 +55,17 @@ pub(crate) fn render(buf: &mut Buffer, area: Rect, state: &SceneState) {
     };
     deck.status(buf, row(area, 0), state, title);
     if area.width < 40 || area.height < 12 {
+        if let Some(plot) = holo::grid::below(area, state, if area.height >= 8 { 4 } else { 2 }) {
+            deck.compact(
+                buf,
+                Rect {
+                    height: plot.y - area.y,
+                    ..area
+                },
+                state,
+            );
+            return hero(buf, plot, state, cities);
+        }
         deck.compact(buf, area, state);
         return;
     }
@@ -180,12 +193,54 @@ impl Deck<'_> {
     }
 
     fn compact(&self, buf: &mut Buffer, r: Rect, state: &SceneState) {
+        if state.tiled && r.height <= 2 {
+            return self.dial_readings(buf, row(r, 1), state.ascii);
+        }
         for (i, c) in self.cities.iter().enumerate() {
             let aqi = number(c.current.and_then(|s| s.us_aqi));
             let pm = particle(c.current.and_then(|s| s.pm25));
             let name = source(&c.name, state.ascii);
             let text = format!("{name}  AQI {aqi}  PM2.5 {pm}");
-            write(buf, row(r, 1 + i as u16), &text, fg(TEXT));
+            let line = row(r, 1 + i as u16);
+            if ratatui::text::Span::raw(&text).width() <= usize::from(line.width) {
+                write(buf, line, &text, fg(TEXT));
+            } else {
+                let short = source(&code(c), state.ascii).into_owned();
+                theme::fields(
+                    buf,
+                    line,
+                    &format!("{short} AQI {aqi} / PM2.5 {pm}"),
+                    fg(TEXT),
+                );
+            }
+        }
+    }
+
+    // Each miniature gauge has the same centre as its city and AQI value.
+    fn dial_readings(&self, buf: &mut Buffer, line: Rect, ascii: bool) {
+        let n = self.cities.len() as u16;
+        for (i, c) in self.cities.iter().enumerate() {
+            let x = i as u16 * line.width / n;
+            let width = (i as u16 + 1) * line.width / n - x;
+            let value = number(c.current.and_then(|s| s.us_aqi));
+            let code = source(&code(c), ascii).into_owned();
+            let label = format!("{code} {value}");
+            let text = if ratatui::text::Span::raw(&label).width() > usize::from(width) {
+                &value
+            } else {
+                &label
+            };
+            let pad = width.saturating_sub(ratatui::text::Span::raw(text).width() as u16) / 2;
+            write(
+                buf,
+                Rect {
+                    x: line.x + x + pad,
+                    width: width - pad,
+                    ..line
+                },
+                text,
+                bold(TEXT),
+            );
         }
     }
 
@@ -465,13 +520,11 @@ fn hero(buf: &mut Buffer, r: Rect, state: &SceneState, cities: &[AirCity]) {
         stage::anim_step(state.tick, 1800),
     ]);
     let scan = Scan::new(cities, state.tick);
-    if !state.ascii
-        && !state.reduced_color
-        && kitty::render_panel_raw(r, sig, |pix| scan.draw(pix, cities, key))
-    {
-        holo::register_rect(r);
-    } else {
+    if !holo::grid::panel(buf, r, state, sig, |pix| scan.draw(pix, cities, key)) {
         scan.braille(buf, r, state, cities);
+    }
+    if state.tiled && r.height < 6 {
+        return;
     }
     let pal = theme::pal();
     let title = if r.width >= 26 {
@@ -927,11 +980,7 @@ fn forecast(buf: &mut Buffer, r: Rect, state: &SceneState, cities: &[AirCity], s
         write(buf, plot, "No hourly AQI available", fg(MUTED));
         return;
     }
-    if !state.ascii
-        && !state.reduced_color
-        && kitty::render_panel_raw(plot, chart.signature(), |pix| chart.draw(pix))
-    {
-        holo::register_rect(plot);
+    if holo::grid::panel(buf, plot, state, chart.signature(), |pix| chart.draw(pix)) {
         return;
     }
     with_braille(plot, buf, state.ascii, state.reduced_color, |g| {
@@ -995,6 +1044,7 @@ pub(crate) fn demo(snap: &mut Snapshot, cities: &[City]) {
 mod tests {
     use super::*;
     use crate::grid_view::tests::{check_modes, pixels};
+    use crate::holo::kitty;
     use crate::status_view::test_scene;
     use std::collections::BTreeMap;
 

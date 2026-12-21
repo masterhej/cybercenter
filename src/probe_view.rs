@@ -5,7 +5,7 @@ use crate::{
         braille::{self, BrailleGrid},
         color_rgb,
         fb::PixelFb,
-        kitty, palette_hash, sig_hash,
+        kitty, palette_hash,
     },
     model::{Snapshot, now},
     probe::{ProbeLevel, ProbeSpec},
@@ -125,14 +125,16 @@ fn render_compact(
     }
     let freshness = freshness_label(snap, now());
     draw_reading(buf, row(inner, 1), value, unit, level, freshness.as_deref());
-    if inner.height < 4 {
+    if inner.height < 3 {
         return;
     }
     let series = probe_series(snap);
-    let chart_h = inner.height.saturating_sub(3);
+    let chart_h = inner.height.saturating_sub(3).max(1);
     let chart = Rect::new(inner.x, inner.y + 2, inner.width, chart_h);
     draw_sparkline(buf, chart, series, spec, ascii);
-    draw_footer(buf, row(inner, inner.height - 1), series, unit, ascii);
+    if inner.height >= 4 {
+        draw_footer(buf, row(inner, inner.height - 1), series, unit, ascii);
+    }
 }
 
 fn render_fullscreen(
@@ -357,8 +359,9 @@ fn probe_unit(spec: Option<&ProbeSpec>) -> &str {
 fn probe_series(snap: &Snapshot) -> &[f64] {
     snap.histories
         .get("probe")
+        .filter(|s| !s.is_empty())
         .map(Vec::as_slice)
-        .unwrap_or(&[])
+        .unwrap_or_else(|| snap.values.get(..1).unwrap_or_default())
 }
 
 fn probe_title(spec: Option<&ProbeSpec>, snap: &Snapshot) -> String {
@@ -394,15 +397,17 @@ fn level_color(level: ProbeLevel) -> Color {
 
 fn draw_header(buf: &mut Buffer, r: Rect, title: &str, level: ProbeLevel, ascii: bool) {
     theme::fill(buf, r, BAR);
-    write_safe(buf, r, &format!(" {title}"), bold(TEAL), ascii);
-    if r.width >= 16 {
-        theme::right(
+    let area = if r.width >= 16 {
+        theme::trailing(
             buf,
             r,
             &format!("[{}] ", level.label()),
             bold(level_color(level)),
-        );
-    }
+        )
+    } else {
+        r
+    };
+    write_safe(buf, area, &format!(" {title}"), bold(TEAL), ascii);
 }
 
 fn draw_reading(
@@ -418,7 +423,9 @@ fn draw_reading(
         None => " AWAITING PROBE".into(),
     };
     write(buf, r, &text, bold(level_color(level)));
-    if let Some(age) = freshness {
+    if let Some(age) = freshness
+        && text.len() + age.len() < r.width as usize
+    {
         theme::right(buf, r, age, fg(MUTED));
     }
 }
@@ -434,15 +441,7 @@ fn draw_sparkline(
         return;
     }
     let (lo, hi) = chart_bounds(series, spec);
-    let sig = sig_hash(&[
-        530,
-        series.len() as u64,
-        series.first().copied().unwrap_or(0.0).to_bits(),
-        series.last().copied().unwrap_or(0.0).to_bits(),
-        lo.to_bits(),
-        hi.to_bits(),
-        palette_hash(theme::pal()) as u64,
-    ]);
+    let sig = sparkline_key(series, spec);
     let gpu_drawn = kitty::render_panel(area, sig, |pix| {
         draw_sparkline_gpu(pix, series, lo, hi, spec);
     });
@@ -453,6 +452,27 @@ fn draw_sparkline(
     braille::with_braille(area, buf, ascii, holo::reduced_color_flag(), |grid| {
         draw_sparkline_braille(grid, series, lo, hi, spec);
     });
+}
+
+fn sparkline_key(series: &[f64], spec: Option<&ProbeSpec>) -> u64 {
+    let mut sig = holo::Signature::new();
+    sig.push(530);
+    sig.push(palette_hash(theme::pal()).into());
+    sig.push(series.len() as u64);
+    for value in series {
+        sig.push(value.to_bits());
+    }
+    if let Some(spec) = spec {
+        for level in [
+            spec.warn_above,
+            spec.crit_above,
+            spec.warn_below,
+            spec.crit_below,
+        ] {
+            sig.push(level.map_or(u64::MAX, f64::to_bits));
+        }
+    }
+    sig.finish()
 }
 
 fn draw_sparkline_gpu(
@@ -478,7 +498,11 @@ fn draw_sparkline_gpu(
     );
     let mut prev: Option<(f32, f32)> = None;
     for (i, &v) in series.iter().enumerate() {
-        let px = (i as f64 / denom) as f32 * w;
+        let px = if series.len() == 1 {
+            w * 0.5
+        } else {
+            (i as f64 / denom) as f32 * w
+        };
         let py = h * (1.0 - ((v - lo) / (hi - lo)).clamp(0.0, 1.0) as f32);
         let rgb = match spec.map_or(ProbeLevel::Ok, |s| s.evaluate(v)) {
             ProbeLevel::Ok => ok,
@@ -512,7 +536,11 @@ fn draw_sparkline_braille(
     let denom = (series.len().saturating_sub(1)).max(1) as f64;
     let mut prev: Option<(f64, f64)> = None;
     for (i, &v) in series.iter().enumerate() {
-        let px = i as f64 * w / denom;
+        let px = if series.len() == 1 {
+            w * 0.5
+        } else {
+            i as f64 * w / denom
+        };
         let py = h * (1.0 - ((v - lo) / (hi - lo)).clamp(0.0, 1.0));
         let ink = spec.map_or(MINT, |s| level_color(s.evaluate(v)));
         if let Some(a) = prev {
@@ -613,7 +641,13 @@ fn draw_footer(buf: &mut Buffer, r: Rect, series: &[f64], unit: &str, ascii: boo
     }
     let (lo, hi) = bounds(series);
     let avg = series.iter().sum::<f64>() / series.len() as f64;
-    let text = format!("MIN {lo:.1}  AVG {avg:.1}  MAX {hi:.1} {unit}");
+    let text = if series.len() == 1 {
+        "FIRST SAMPLE".to_string()
+    } else if r.width < 36 {
+        format!("MIN {lo:.1}  MAX {hi:.1}")
+    } else {
+        format!("MIN {lo:.1}  AVG {avg:.1}  MAX {hi:.1} {unit}")
+    };
     write_safe(buf, r, &text, fg(MUTED), ascii);
 }
 
@@ -642,6 +676,23 @@ fn write_safe(buf: &mut Buffer, r: Rect, text: &str, style: ratatui::style::Styl
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn plot_tracks_the_first_reading_interior_samples_and_limits() {
+        let snap = Snapshot {
+            values: vec![34.0, 0.0],
+            ..Default::default()
+        };
+        assert_eq!(probe_series(&snap), &[34.0]);
+        let s = &[1., 2., 3., 4.];
+        let key = sparkline_key(s, None);
+        assert_ne!(key, sparkline_key(&[1., 3., 2., 4.], None));
+        let spec = ProbeSpec {
+            warn_above: Some(3.),
+            ..Default::default()
+        };
+        assert_ne!(key, sparkline_key(s, Some(&spec)));
+    }
 
     #[test]
     fn probe_view_renders_across_sizes_and_ascii() {

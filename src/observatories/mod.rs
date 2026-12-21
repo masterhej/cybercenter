@@ -76,8 +76,8 @@ macro_rules! instruments {
                 const KIND: Kind = Kind::$kind;
                 const TAG: u16 = 1100 + Self::KIND as u16;
 
-                fn canvas(r:Rect, state:&SceneState)->Option<Rect>{
-                    display::canvas(Self::KIND, r, state, $module::BANDS)
+                fn canvas(r:Rect, state:&SceneState)->Option<crate::holo::grid::Plot>{
+                    crate::holo::grid::Plot::layout(Self::KIND, r, state, $module::BANDS)
                 }
                 fn read(state: &SceneState) -> Self {
                     state.tracking.map(|t| Self::from(t.observatory)).unwrap_or_default()
@@ -97,7 +97,7 @@ macro_rules! instruments {
                         *control = Control::$kind(c);
                     },
                     pick: |r, x, y, state| {
-                        let area=$module::Ctrl::canvas(r,state)?;
+                        let area=$module::Ctrl::canvas(r,state)?.area;
                         let hit=$module::pick(display::Hit::new(area, x, y)?,state)?;
                         let mut c = $module::Ctrl::read(state);
                         c.set(hit, state.tick);

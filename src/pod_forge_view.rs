@@ -13,7 +13,7 @@ use crate::{
     palette::Palette,
     providers::containers::{ContainerCell, PodForgeSnapshot},
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -71,11 +71,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         if ooms > 0 { CORAL } else { MINT },
     );
     draw_subbar(buf, r, &snap, ooms, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -98,16 +98,18 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &PodForgeSnapshot, ooms: u32, c:
         snap.psi.io_some,
         ooms
     );
-    write(
+    let reading = if r.width >= 96 {
+        let mode = if c.pinned { "LOCK" } else { "SCAN" };
+        theme::trailing(buf, row(r, 1), &format!(" CGROUP v2 / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
         buf,
-        row(r, 1),
+        reading,
         &txt,
         bold(if ooms > 0 { CORAL } else { MINT }),
     );
-    if r.width >= 96 {
-        let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" CGROUP v2 / {mode} "), fg(TEAL));
-    }
 }
 
 fn render_holo(
@@ -129,11 +131,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 96),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         438,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -141,16 +143,13 @@ fn render_holo(
             1 => draw_psi_scope(fb, p, snap, phase),
             _ => draw_port_topo(fb, p, snap, sel, phase),
         },
-    ) {
-        overlay_labels(buf, r, snap, sel, view);
-    } else {
-        render_ascii(buf, r, snap, sel);
-    }
+    );
+    overlay_labels(buf, r, snap, sel, view);
 }
 
 fn hex_positions(w: f32, h: f32, n: usize) -> (f32, Vec<(f32, f32)>) {
     let (cx, cy) = (w * 0.5, h * 0.51);
-    let rad = (w.min(h) * 0.142).clamp(26.0, 124.0);
+    let rad = w.min(h) * if n > 8 { 0.098 } else { 0.145 };
     let ring_r = rad * 2.12;
     let mut out = Vec::with_capacity(n);
     for i in 0..n {
@@ -274,14 +273,12 @@ fn draw_honeycomb(fb: &mut PixelFb, pal: Palette, snap: &PodForgeSnapshot, sel: 
 }
 
 fn draw_psi_scope(fb: &mut PixelFb, pal: Palette, snap: &PodForgeSnapshot, phase: f32) {
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         0.52,
         0.34,
         6.0,
         Box3D::new(-1.8, 1.8, 0.0, 1.6, -1.2, 1.2),
-        [36.0, 32.0, 36.0, 32.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     let primary = color_rgb(pal.primary);
     let secondary = color_rgb(pal.secondary);
@@ -317,16 +314,18 @@ fn draw_port_topo(fb: &mut PixelFb, pal: Palette, snap: &PodForgeSnapshot, sel: 
     let lx = fb.w as f32 * 0.22;
     let rx = fb.w as f32 * 0.74;
     let n = snap.cells.len().clamp(1, 10);
+    let rows = ext_ui::BarRows::new(fb, n);
+    let radius = (rows.height * 0.72).min(14.);
     for (i, cell) in snap.cells.iter().take(n).enumerate() {
-        let y = 32.0 + (fb.h as f32 - 64.0) * (i as f32 + 0.5) / n as f32;
+        let y = rows.center(i);
         let col = cell_color(cell, pal);
         let focused = i == sel;
-        fb.ring_aa(lx, y, 5.0, primary, 1.0, 2.0, 0.85, true);
-        stage25d::fill_hex_glass(fb, (rx, y), 14.0, 0.0, col, 0.3);
+        fb.ring_aa(lx, y, radius * 0.4, primary, 1.0, 2.0, 0.85, true);
+        stage25d::fill_hex_glass(fb, (rx, y), radius, 0.0, col, 0.3);
         stage25d::draw_hex_ring(
             fb,
             (rx, y),
-            14.0,
+            radius,
             0.0,
             col,
             if focused { 1.5 } else { 0.9 },
@@ -336,10 +335,10 @@ fn draw_port_topo(fb: &mut PixelFb, pal: Palette, snap: &PodForgeSnapshot, sel: 
         );
         draw_bezier_conduit(
             fb,
-            (lx + 6.0, y),
+            (lx + radius * 0.4, y),
             (lx + (rx - lx) * 0.4, y),
             (rx - (rx - lx) * 0.4, y),
-            (rx - 15.0, y),
+            (rx - radius, y),
             col,
             text,
             phase + i as f32 * 0.14,
@@ -351,7 +350,7 @@ fn draw_port_topo(fb: &mut PixelFb, pal: Palette, snap: &PodForgeSnapshot, sel: 
 }
 
 fn overlay_labels(buf: &mut Buffer, r: Rect, snap: &PodForgeSnapshot, sel: usize, view: u8) {
-    if r.height < 6 || r.width < 32 {
+    if r.height < 6 {
         return;
     }
     if view == 0
@@ -361,9 +360,9 @@ fn overlay_labels(buf: &mut Buffer, r: Rect, snap: &PodForgeSnapshot, sel: usize
             " CELL {} ({}) | NET {} | CPU {:.1}% | MEM {:.0}/{:.0}MiB | OOM {} ",
             c.name, c.image, c.network, c.cpu_pct, c.mem_mib, c.mem_limit_mib, c.oom_events
         );
-        write(
+        theme::fields(
             buf,
-            Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
+            ext_ui::caption(r),
             &s,
             bold(if c.oom_events > 0 { CORAL } else { MINT }),
         );
@@ -372,12 +371,7 @@ fn overlay_labels(buf: &mut Buffer, r: Rect, snap: &PodForgeSnapshot, sel: usize
             " CGROUP v2 PSI: CPU {:.1}% | MEM SOME {:.1}% FULL {:.1}% | IO {:.1}% ",
             snap.psi.cpu_some, snap.psi.mem_some, snap.psi.mem_full, snap.psi.io_some
         );
-        write(
-            buf,
-            Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-            &s,
-            bold(AMBER),
-        );
+        theme::fields(buf, ext_ui::caption(r), &s, bold(AMBER));
     }
 }
 

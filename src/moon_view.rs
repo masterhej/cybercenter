@@ -19,6 +19,8 @@ pub(crate) fn render(buf: &mut Buffer, area: Rect, snap: &Snapshot, state: &Scen
     let phase_frac = phase_fraction(snap, illum);
     if area.width >= 68 && area.height >= 16 {
         fullscreen(buf, area, snap, phase_frac, illum, state);
+    } else if state.tiled && holo::grid::fits(area, state) {
+        tile(buf, area, snap, phase_frac, illum, state.ascii);
     } else {
         compact(buf, area, snap, phase_frac, illum, state.ascii);
     }
@@ -84,6 +86,72 @@ fn fullscreen(
         body.height,
     );
     draw_telemetry(buf, side, snap, phase, illum, state);
+}
+
+fn tile(buf: &mut Buffer, area: Rect, snap: &Snapshot, phase: f64, illum: f64, ascii: bool) {
+    let width = (area.height * 2 + 2).min(area.width.saturating_sub(18).max(area.width * 2 / 5));
+    let disc = Rect { width, ..area };
+    holo::geo::moon_tile(buf, disc, phase);
+    let text = Rect::new(
+        disc.right() + 1,
+        area.y,
+        area.width - width - 1,
+        area.height,
+    );
+    let name = snap
+        .points
+        .first()
+        .map(|p| p.label.as_str())
+        .or_else(|| snap.lines.first().map(String::as_str))
+        .unwrap_or("PHASE")
+        .split(':')
+        .next()
+        .unwrap_or_default()
+        .trim_start_matches("PHASE ")
+        .trim()
+        .to_ascii_uppercase();
+    let phase_label = if text.width < 11 {
+        name.strip_suffix(" MOON").unwrap_or(&name)
+    } else {
+        &name
+    };
+    theme::ellipsize(buf, row(text, 0), phase_label, bold(MINT));
+    write(
+        buf,
+        row(text, 1),
+        &format!("{:.0}% LIT", illum * 100.),
+        bold(AMBER),
+    );
+    let age = phase * SYNODIC_DAYS;
+    let angle = phase * 360.;
+    let units = if ascii { " deg" } else { "°" };
+    let (age, angle) = if text.width >= 13 {
+        (
+            format!("AGE {age:.1} d"),
+            format!("ANGLE {angle:.0}{units}"),
+        )
+    } else {
+        (format!("AGE {age:.1}d"), format!("{angle:.0}{units}"))
+    };
+    write(buf, row(text, 2), &age, fg(TEAL));
+    write(buf, row(text, 3), &angle, fg(MUTED));
+    if text.height >= 6 {
+        let full = ((0.5 - phase).rem_euclid(1.0)) * SYNODIC_DAYS;
+        let next = if text.width >= 12 {
+            format!("FULL +{full:.1} d")
+        } else {
+            format!("FULL +{full:.0}d")
+        };
+        write(buf, row(text, 4), &next, fg(TEXT));
+    }
+    if text.height >= 10 && text.width >= 16 {
+        draw_cycle_curve(
+            buf,
+            Rect::new(text.x, text.y + 6, text.width, text.height - 6),
+            phase,
+            ascii,
+        );
+    }
 }
 
 fn compact(buf: &mut Buffer, area: Rect, snap: &Snapshot, phase: f64, illum: f64, ascii: bool) {
@@ -193,7 +261,16 @@ fn draw_illum_bar(buf: &mut Buffer, r: Rect, illum: f64, ascii: bool) {
 
 fn draw_cycle_curve(buf: &mut Buffer, area: Rect, phase: f64, ascii: bool) {
     theme::fill(buf, row(area, 0), BAR);
-    write(buf, row(area, 0), " SYNODIC ILLUMINATION CYCLE", bold(TEAL));
+    write(
+        buf,
+        row(area, 0),
+        if area.width >= 27 {
+            " SYNODIC ILLUMINATION CYCLE"
+        } else {
+            " LUNAR CYCLE"
+        },
+        bold(TEAL),
+    );
     let chart = Rect::new(
         area.x,
         area.y + 1,
@@ -259,22 +336,52 @@ fn draw_cycle_curve(buf: &mut Buffer, area: Rect, phase: f64, ascii: bool) {
             grid.dot(mx, my, MINT, 5);
         });
     }
-    let foot = row(area, area.height - 1);
-    for (frac, label) in [(0.0, "NEW"), (0.25, "1Q"), (0.50, "FULL"), (0.75, "3Q")] {
-        let x = foot.x + ((f64::from(foot.width.saturating_sub(4)) * frac).round() as u16);
-        write(
-            buf,
-            Rect::new(x, foot.y, foot.right().saturating_sub(x), 1),
-            label,
-            fg(MUTED),
-        );
-    }
+    cycle_axis(buf, row(area, area.height - 1));
+}
+
+fn cycle_axis(buf: &mut Buffer, foot: Rect) {
+    write(buf, foot, "NEW", fg(MUTED));
     right(buf, foot, "NEW", fg(MUTED));
+    for (quarter, label) in [(1, "1Q"), (2, "FULL"), (3, "3Q")] {
+        if quarter != 2 && foot.width < 21 {
+            continue;
+        }
+        let center = (usize::from(foot.width) * quarter / 4) as u16;
+        let width = label.len() as u16;
+        let x = foot.x + center.saturating_sub(width / 2);
+        write(buf, Rect::new(x, foot.y, width, 1), label, fg(MUTED));
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tile_fits_the_phase_name_and_whole_cycle_labels() {
+        let snap = Snapshot {
+            lines: vec!["Waning moon: 45.0% illuminated".into()],
+            ..Snapshot::default()
+        };
+        let area = Rect::new(2, 3, 41, 13);
+        let mut buf = Buffer::empty(area);
+        tile(&mut buf, area, &snap, 0.73, 0.45, false);
+        let line = |r: Rect| r.positions().map(|p| buf[p].symbol()).collect::<String>();
+        assert!(line(row(area, 0)).trim_end().ends_with("WANING MOON"));
+        assert!(line(row(area, 1)).trim_end().ends_with("45% LIT"));
+        for width in 16..=64 {
+            let foot = Rect::new(3, 2, width, 1);
+            let mut buf = Buffer::empty(foot);
+            cycle_axis(&mut buf, foot);
+            let s: String = buf.content.iter().map(|c| c.symbol()).collect();
+            let expected = if width < 21 {
+                "NEW FULL NEW"
+            } else {
+                "NEW 1Q FULL 3Q NEW"
+            };
+            assert_eq!(s.split_whitespace().collect::<Vec<_>>().join(" "), expected);
+        }
+    }
 
     #[test]
     fn moon_view_renders_compact_fullscreen_and_ascii() {
@@ -295,6 +402,7 @@ mod tests {
             (160, 44, true),
         ] {
             let state = SceneState {
+                tiled: false,
                 tick: 15,
                 clock: 1_791_072_000,
                 seed: 42,

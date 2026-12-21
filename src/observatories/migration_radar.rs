@@ -640,9 +640,21 @@ fn compact(b: &mut Buffer, r: Rect, c: Ctrl, z: Reading) {
 pub(super) fn render(b: &mut Buffer, r: Rect, s: &SceneState) {
     let c = current(s);
     let z = reading(c.n, c.k, c.t, c.a);
-    let Some(q) = Ctrl::canvas(r, s) else {
+    let Some(plot) = Ctrl::canvas(r, s) else {
         return compact(b, r, c, z);
     };
+    let q = plot.area;
+    let p = Table::new(s.camera);
+    display::present(
+        b,
+        q,
+        TAG,
+        (c, p.0.sin_y.to_bits(), p.0.sin_p.to_bits()),
+        |f| native(f, p, c, s.camera.moving()),
+    );
+    if let Some(r) = plot.summary {
+        return compact(b, r, c, z);
+    }
     let h = 800 + 200 * c.a;
     display::header(
         b,
@@ -665,14 +677,6 @@ pub(super) fn render(b: &mut Buffer, r: Rect, s: &SceneState) {
             scan_stamp(1 - c.n, reading(1 - c.n, c.k, c.t, c.a).second),
             value(reading(1 - c.n, c.k, c.t, c.a), c.speed)
         ),
-    );
-    let p = Table::new(s.camera);
-    display::present(
-        b,
-        q,
-        TAG,
-        (c, p.0.sin_y.to_bits(), p.0.sin_p.to_bits()),
-        |f| native(f, p, c, s.camera.moving()),
     );
     labels(b, q, p, c);
     display::footer(

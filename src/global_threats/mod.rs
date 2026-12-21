@@ -16,7 +16,7 @@ use crate::{
         braille::{self, BrailleGrid},
         color_rgb,
         fb::PixelFb,
-        kitty, palette_hash,
+        palette_hash,
         pip::{self, PipId, PipLayout},
         sig_hash,
     },
@@ -400,6 +400,8 @@ fn render_all_sections(
         let bot_r = Rect::new(body.x, body.y + top_h, body.width, body.height - top_h);
         globe::render_world_threat_grid(buf, top_r, ind, state);
         analysis::render_analysis_section(buf, bot_r, ind, ctrl.inspect_salt, state);
+    } else if state.tiled && body.height >= 4 {
+        globe::render_world_threat_grid(buf, body, ind, state);
     } else {
         compact_summary(buf, body, ind, rot, state.ascii);
     }
@@ -543,7 +545,7 @@ impl<'a> ThreatPane<'a> {
         let key = target.as_ref().map_or(0, Target::key);
         let tick = state.tick;
         let seed = state.seed ^ key;
-        let (effect, progress) = pip::acquire(id, key, tick, state.seed, state.demo);
+        let (effect, progress) = pip::acquire_for_view(id, key, state);
         let safe = dock.map_or(map, |d| d.safe_map);
         let signature = sig_hash(&[
             950 + id as u64,
@@ -575,14 +577,13 @@ impl<'a> ThreatPane<'a> {
         gpu: impl FnOnce(&mut PixelFb, usize) -> Option<Pixel>,
         fallback: impl FnOnce(&mut BrailleGrid) -> Option<Dot>,
     ) {
-        let drawn = kitty::render_panel_raw(self.map, self.signature, |fb| {
-            let (_, _, w, _) = pip::cell_rect_px(fb, self.map, self.safe);
-            let tip = gpu(fb, w);
-            fb.draw_hud_ticks(color_rgb(theme::pal().edge));
-            self.card_gpu(fb, tip);
-        });
-        if drawn {
-            holo::register_rect(self.map);
+        if holo::grid::graphical(state) {
+            holo::grid::present(buf, self.map, self.signature, |fb| {
+                let (_, _, w, _) = pip::cell_rect_px(fb, self.map, self.safe);
+                let tip = gpu(fb, w);
+                fb.draw_hud_ticks(color_rgb(theme::pal().edge));
+                self.card_gpu(fb, tip);
+            });
         } else {
             let tip =
                 braille::with_braille(self.safe, buf, state.ascii, state.reduced_color, fallback);
@@ -667,7 +668,12 @@ impl<'a> ThreatPane<'a> {
         };
         let Some(layout) = self.dock else {
             let ip = t.record.map_or("", |r| r.ip.as_str());
-            let text = format!(" {} {}  {} IPS  {ip}", t.spec.code, t.label(), t.count);
+            let primary = format!(" {} {}  {} IPS", t.spec.code, t.label(), t.count);
+            let text = if primary.len() + ip.len() + 2 <= usize::from(foot.width) {
+                format!("{primary}  {ip}")
+            } else {
+                primary
+            };
             pip::put_pal_text(buf, foot, &ascii_text(&text), pal.warn, true, ascii);
             return;
         };
@@ -748,6 +754,7 @@ mod tests {
                 let area = Rect::new(0, 0, w, h);
                 let mut buf = Buffer::empty(area);
                 let state = SceneState {
+                    tiled: false,
                     tick: 120,
                     clock: 1_791_072_000,
                     seed: 42,

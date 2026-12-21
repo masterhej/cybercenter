@@ -1,26 +1,26 @@
 ▌≡ CYBERCENTER ┃ Ocean / Shipping           ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
  ┏━━ ▸ [1] OCEAN CARGO RADAR ─────────────────────────────────────── [DEMO] ━━┓
- ┃ OCEAN CARGO RADAR                                                    [SCAN]┃
- │ NORTH SEA / SKAGERRAK | KYSTVERKET / ARCHIVE 2026-12-19                    │
- │ CARGO + TANKER | 11 visible                                                │
- │ CARGO / FRIGG W                                                            │
- │ 11.8 kt | 175 deg | report 09:31:08 UTC                                    │
- │ 09:31:30 UTC | NOT FOR NAVIGATION                                          │
- │ A/D Sector  W/S Ship  V Class  +/- Replay Minute                           │
- ┃                                                                            ┃
+ ┃NORTH SEA / SKAGERRAK | KYSTVERKET / ARCHIVE 2026-12-19                     ┃
+ │CARGO + TANKER / 11 SHIPS                                                   │
+ │11.8 kt / FRIGG W                                                           │
+ │▀▀⢰▄▄▄▄▄⡤▄⢤⡤⠄▄▄⡶▄▄▄▄▄▄▄▄⢶⣠▟▀⡳⠦▄▄⣀⣀▖⠤⠤▄▄▄⢶▄▄▄▄▄▄▄▄▄▄▄▄⡆▀⣀⣀⣀⣀⣀⣀CARGO⣀⣀⣀⣀⣀⣀⣀⡀▀▀│
+ │▀▀▐⣠⠔⠖⠂⠒⢒⠒⠒⠒⠒⠒⠒⡗⠒⠒⠒⠒⠒⠒⠒⠠⢼▐▜⠇▜⠤⣄⡘⠶▄▄⣀⣀⣠▄▖⢺⠤⠒⠒⠒⢋⠙⠒⠦▄▖⠒⠒▌▀⣉⣉⣉⣉⣉11.8 kt⣉⣉⣉⣉⣉⣉⡁▀▀│
+ │▀▀▐⠄▀⠄⠢⠂⢍⢁▀▀▀▀▀▛▀▀▀▀▀▀▀▀⠈⠓▜⠗▘⠻⠈▘▀⠉⠉⠉⠉⠙⠁▄⢒⠐⠒▝⡒⢦▙⣋⡀⢄▄▄⡶▌▀⠒⠒⠒⠒⠒⠒COURSE⠒⠒⠒⠒⠒⠒⠂▀▀│
+ │▀▀⢀⣀⣃⣠⣀⣀⣀⣀⣀⣀⣂⣀⣄⣄⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣈⣀⣀⣀⣀⣀⣀⣀⣠⣀⣀⣀⣠⣄⣄⣂⣀⣄⣀⣀⣈⣀▄⣌⣁⣀⣀⡂▀▀▀▀▀▀175 deg▀▀▀▀▀▀▀▀▀│
+ ┃▀▀⠈⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠉⠁▀▐⠶⠶⠶⠶⠶⠶⠶⠶⠆⠶⠶⠶⠶⠶⠶⠶⠶▀▀▀┃
  ┗━━──────────────────────────────────────────────────────────── ▸ E Engage ━━┛
 
  ┌ [2] HARBOR BASIN ──────────────────────────────────────────────────── DEMO ┐
- │ HARBOR / KELVIN BASIN       ADMIRALTY BASIN   QUAY TIMELINE                │
+ │ HARBOR / KELVIN BASIN       ADMIRALTY BASIN   QUAY TIMELINE   VTS ROSE     │
  │ BALTIC / FINLAND AIS | VESSELS 10                                          │
- │  VESSEL           CLASS      SPEED     COG  DEST                           │
- │> SILJA SERENADE   PASSENGER 19.4kt COG 212°  HELSINKI                      │
- │  MEGASTAR         PASSENGER 24.8kt COG  18°  TALLINN                       │
- │  BALTIC PRINCESS  PASSENGER 18.2kt COG 276°  TURKU                         │
- │  NESTE TEMPERA    TANKER    12.6kt COG  84°  PORVOO                        │
- │  FINNMAID         CARGO     16.8kt COG 242°  VUOSAARI                      │
+ │⠋▀▀▀▘▀▀▀▘▀▀▀▘▀▀▀▘▌▌▌▘▌⣘▟⣆⣄▀▀▀▌▀▀▜▀▀▀▌▀▀▌⢀▄⢀⣀⢀⣀⣀⢴⡆▀▀▀▘▀▀▀▘▀▀▀▘▀▀▀▀⠉▌▐▙▟▖⢀⡀▙▐⠉│
+ │▘▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▗▄▄▄⢲▐⣀⣀▗▙⣴⣠▖▀▀▜▀⢀⢀▖⣠▄▌⠟▀⢬⢋⠉⠉▌⠸⠇▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▌▞▙▐⣀⡸⠁▖▚▝│
+ │▖▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▝⠻▀▌▀⡔⠈⠉▀⠟▖▞⢦▄⣄⡠⠤⠼⠸▀▀⠁⡅▄▖⠰▖▄▗▌⠄▐▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▌▗⠂⣲⢡⡆▀▌▐▌│
+ │▖▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▌⠐▌▄▌⠁⠰⠓⠉⠙⠋⠐⠞⠫▄⠖▘⣰⠏⠁⢀⣀⡀▄▌▐⠓▐▄▄⣸⠂▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▗▌▚⠈▄▜▌⠈▘⡴▗│
+ │▖▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▌▘▛▀▘▐▘▝▐▘▀▘▛▀⠁⢀⡺⠧▘⠒⠚⠉⠉⠙⠒⠦⠤⠤⢤⠇▀▜▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⣠▌▝▀▀⠏⠇▛▘▝⣠│
+ │ SILJA SERENADE  PASSENGER  19.4kt                                          │
  └────────────────────────────────────────────────────────────────────────────┘
  2 channels ────────────────────────────────────────────────────────────────────
  WASD Move  E Engage  / Library  \ Directory  * Favorite  H Home          ▸ RUN
 
-Styled buffer FNV: 10d519791b1ac3b6
+Styled buffer FNV: 69857699104fb4f7

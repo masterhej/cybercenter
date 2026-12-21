@@ -692,6 +692,7 @@ mod tests {
         };
         let empty = std::collections::BTreeMap::new();
         let state = SceneState {
+            tiled: false,
             tick: 12,
             clock: 0,
             seed: 1,

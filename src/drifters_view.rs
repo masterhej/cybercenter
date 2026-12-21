@@ -3,13 +3,14 @@
 //! mesoscale eddy experiment (`36300`, `37658`, `37663`, `37702`, doi:10.25921/x46c-3620),
 //! featuring Lagrangian current trajectory chart + speed lanes, interactive drag-orbit
 //! 3D Fresnel Ocean Globe, and machined Polar Current Velocity Rose / Velocity Bench.
+use crate::holo::grid::format_utc;
+use crate::holo::grid::label as put_lbl;
 use crate::{
     holo::{
         self,
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, Box3D, StageBox25},
     },
     maps::{Globe, globe_coast_rings, globe_graticule_rings},
@@ -76,13 +77,6 @@ fn track_ink(idx: usize) -> Color {
     }
 }
 
-fn format_utc(ts: u64, fmt: &str) -> String {
-    i64::try_from(ts)
-        .ok()
-        .and_then(|t| sgp4::chrono::DateTime::from_timestamp(t, 0))
-        .map_or_else(|| "--".into(), |t| t.format(fmt).to_string())
-}
-
 fn geo_vec(lat_deg: f64, lon_deg: f64) -> Vec3 {
     let (slat, clat) = lat_deg.to_radians().sin_cos();
     let (slon, clon) = lon_deg.to_radians().sin_cos();
@@ -113,7 +107,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     }
     let utc = ctrl.resolved_utc(&times, st.tick);
     draw_subbar(buf, r, &arr, utc, ctrl);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, &arr, &times, utc, ctrl);
@@ -129,7 +123,7 @@ fn draw_header(
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " NOAA GDP / OCEAN DRIFTERS", bold(TEAL));
+    theme::fields(buf, head, " NOAA GDP / OCEAN DRIFTERS", bold(TEAL));
     if r.width >= 76 {
         let x0 = head.x + 28;
         write(
@@ -164,7 +158,7 @@ fn draw_header(
     };
     if r.width >= 96 {
         right(buf, head, badge, bold(col));
-    } else if r.height > 1 {
+    } else if r.height == 2 {
         write(buf, row(r, 1), badge, bold(col));
     }
 }
@@ -194,20 +188,22 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, arr: &DrifterArray, utc: u64, ctrl: Dr
         ),
         None => format!(" {stamp} | {} | GAP (NO FIX REPORTED)", tr.label),
     };
-    write(
-        buf,
-        row(r, 1),
-        &info,
-        bold(if fix.is_none() { CORAL } else { MINT }),
-    );
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let lock = if ctrl.tour_disabled || ctrl.pinned_utc.is_some() {
             "LOCK"
         } else {
             "DRIFT"
         };
-        right(buf, row(r, 1), &format!(" {} / {lock} ", tr.id), fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &format!(" {} / {lock} ", tr.id), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
+        buf,
+        reading,
+        &info,
+        bold(if fix.is_none() { CORAL } else { MINT }),
+    );
 }
 
 fn draw_body(
@@ -220,7 +216,7 @@ fn draw_body(
     ctrl: DrifterCtrl,
 ) {
     let wide = r.width >= 100 && r.height >= 16;
-    let body_h = r.height.saturating_sub(3);
+    let body_h = holo::grid::chart_height(r, st);
     let canvas = Rect::new(
         r.x,
         r.y + 2,
@@ -232,7 +228,7 @@ fn draw_body(
         let rail = Rect::new(canvas.right(), canvas.y, RAIL_W, canvas.height);
         draw_drifter_rail(buf, rail, arr, utc, ctrl);
     }
-    let foot = row(r, r.height - 1);
+    let foot = row(r, body_h + 2);
     let hint = if r.width >= 92 {
         " A/D View / W/S Time / F Track-2012Ref / T Drift-Lock / Drag 3D Globe / +/- Zoom | NOAA GDP"
     } else {
@@ -417,7 +413,7 @@ fn render_canvas(
     utc: u64,
     ctrl: DrifterCtrl,
 ) {
-    if area.width < 12 || area.height < 6 {
+    if area.width < 12 || area.height < 2 {
         return;
     }
     let pal = theme::pal();
@@ -437,13 +433,10 @@ fn render_canvas(
         pulse_tick,
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel(area, sig, |fb| {
+    if holo::grid::graphical(st) {
+        holo::grid::present(buf, area, sig, |fb| {
             draw_gpu_canvas(fb, &pal, st, arr, times, utc, ctrl, pulse_tick);
-        })
-    {
-        holo::register_rect(area);
+        });
         overlay_labels(buf, area, arr, times, utc, ctrl);
         return;
     }
@@ -1429,15 +1422,6 @@ fn draw_rose_cursors(
     }
 }
 
-fn put_lbl(buf: &mut Buffer, area: Rect, rx: f32, ry: f32, text: &str, sty: ratatui::style::Style) {
-    let x = area.x + (rx.round().max(1.0) as u16).min(area.width.saturating_sub(2));
-    let y = area.y + (ry.round().max(0.0) as u16).min(area.height.saturating_sub(1));
-    let max_w = area.right().saturating_sub(x);
-    if max_w >= 3 {
-        write(buf, Rect::new(x, y, max_w, 1), text, sty);
-    }
-}
-
 fn overlay_labels(
     buf: &mut Buffer,
     area: Rect,
@@ -1453,20 +1437,26 @@ fn overlay_labels(
         DrifterView::CurrentTracks => overlay_tracks_labels(buf, area, arr, times, utc),
         DrifterView::OceanGlobe3D => {
             let (aw, ah) = (f32::from(area.width), f32::from(area.height));
-            put_lbl(
+            holo::grid::band(
                 buf,
                 area,
-                2.0,
-                1.0,
-                "3D FRESNEL OCEAN GLOBE — ATLANTIC GYRE | DRAG TO ORBIT",
+                [2.0, 1.0, aw * 0.52],
+                &[
+                    "3D FRESNEL OCEAN GLOBE — ATLANTIC GYRE | DRAG TO ORBIT",
+                    "3D OCEAN GLOBE",
+                    "OCEAN GLOBE",
+                ],
                 bold(TEAL),
             );
-            put_lbl(
+            holo::grid::band(
                 buf,
                 area,
-                aw * 0.55,
-                ah * 0.05,
-                "3D EDDY CURRENTS VOLUME (SPEED CURTAIN)",
+                [aw * 0.55, ah * 0.05, f32::from(area.width) - 1.],
+                &[
+                    "3D EDDY CURRENTS VOLUME (SPEED CURTAIN)",
+                    "EDDY SPEED CURTAIN",
+                    "EDDY SPEED",
+                ],
                 bold(MINT),
             );
         }
@@ -1484,15 +1474,18 @@ fn overlay_tracks_labels(
     let (aw, ah) = (f32::from(area.width), f32::from(area.height));
     let bounds = arr.bounds();
     let mbox = (aw * 0.03, ah * 0.08, aw * 0.51, ah * 0.82);
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        aw * 0.03,
-        ah * 0.04,
-        &format!(
-            "LAGRANGIAN CURRENT TRACKS ({:.1}..{:.1}N, {:.1}..{:.1}E)",
-            bounds.0, bounds.1, bounds.2, bounds.3
-        ),
+        [aw * 0.03, ah * 0.04, aw * 0.54],
+        &[
+            &format!(
+                "LAGRANGIAN CURRENT TRACKS ({:.1}..{:.1}N, {:.1}..{:.1}E)",
+                bounds.0, bounds.1, bounds.2, bounds.3
+            ),
+            "LAGRANGIAN CURRENT TRACKS",
+            "CURRENT TRACKS",
+        ],
         bold(TEAL),
     );
     for (i, tr) in arr.tracks.iter().enumerate() {
@@ -1501,33 +1494,19 @@ fn overlay_tracks_labels(
             put_lbl(buf, area, bx + 1.2, by - 0.6, &tr.id, bold(track_ink(i)));
         }
         let ly = ah * (0.048 + i as f32 * 0.215);
-        put_lbl(
+        holo::grid::band(
             buf,
             area,
-            aw * 0.57,
-            ly,
-            &format!("{} (MAX {:.2} m/s)", tr.label, tr.max_speed_ms()),
+            [aw * 0.57, ly, aw * 0.99],
+            &[
+                &format!("{} (MAX {:.2} m/s)", tr.label, tr.max_speed_ms()),
+                &tr.label,
+                &tr.id,
+            ],
             bold(track_ink(i)),
         );
     }
-    if let (Some(&t0), Some(&t1)) = (times.first(), times.last()) {
-        put_lbl(
-            buf,
-            area,
-            aw * 0.57,
-            ah * 0.925,
-            &format_utc(t0, "%m-%d %HZ"),
-            fg(MUTED),
-        );
-        put_lbl(
-            buf,
-            area,
-            aw * 0.88,
-            ah * 0.925,
-            &format_utc(t1, "%m-%d %HZ"),
-            fg(MUTED),
-        );
-    }
+    holo::grid::time_axis(buf, area, times, [0.57, 0.98, ah * 0.925], 2, "%m-%d %HZ");
 }
 
 fn overlay_roses_labels(
@@ -1540,12 +1519,15 @@ fn overlay_roses_labels(
     let (aw, ah) = (f32::from(area.width), f32::from(area.height));
     let max_spd = arr.max_speed_ms().max(0.25) * 1.10;
     let tr = &arr.tracks[ctrl.track_focus % arr.tracks.len()];
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        aw * 0.06,
-        ah * 0.04,
-        &format!("CURRENT VELOCITY ROSE (MAX {max_spd:.2} m/s)"),
+        [aw * 0.06, ah * 0.04, aw * 0.50],
+        &[
+            &format!("CURRENT VELOCITY ROSE (MAX {max_spd:.2} m/s)"),
+            "VELOCITY ROSE (m/s)",
+            "CURRENT (m/s)",
+        ],
         bold(MINT),
     );
     put_lbl(buf, area, aw * 0.252, ah * 0.095, "N", fg(TEAL));
@@ -1568,40 +1550,29 @@ fn overlay_roses_labels(
         &format!("{:.2}", max_spd * 0.67),
         fg(MUTED),
     );
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        aw * 0.52,
-        ah * 0.045,
-        "FLEET DRIFT SPEED COMPARISON (m/s)",
+        [aw * 0.52, ah * 0.045, f32::from(area.width) - 1.],
+        &[
+            "FLEET DRIFT SPEED COMPARISON (m/s)",
+            "DRIFT SPEED (m/s)",
+            "SPEED (m/s)",
+        ],
         bold(TEAL),
     );
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        aw * 0.52,
-        ah * 0.505,
-        &format!("{} — EAST Ve (TEAL) & NORTH Vn (AMBER) m/s", tr.label),
+        [aw * 0.52, ah * 0.505, f32::from(area.width) - 1.],
+        &[
+            &format!("{} — EAST Ve (TEAL) & NORTH Vn (AMBER) m/s", tr.label),
+            &format!("{} E/N (m/s)", tr.id),
+            "E/N (m/s)",
+        ],
         bold(AMBER),
     );
-    if let (Some(&t0), Some(&t1)) = (times.first(), times.last()) {
-        put_lbl(
-            buf,
-            area,
-            aw * 0.52,
-            ah * 0.93,
-            &format_utc(t0, "%m-%d %HZ"),
-            fg(MUTED),
-        );
-        put_lbl(
-            buf,
-            area,
-            aw * 0.87,
-            ah * 0.93,
-            &format_utc(t1, "%m-%d %HZ"),
-            fg(MUTED),
-        );
-    }
+    holo::grid::time_axis(buf, area, times, [0.52, 0.98, ah * 0.93], 2, "%m-%d %HZ");
 }
 
 fn render_text_fallback(

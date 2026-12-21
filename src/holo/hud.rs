@@ -153,13 +153,27 @@ fn draw_header_badges(
         PaneFocus::Highlighted => bold(accent),
         PaneFocus::Idle => fg(accent),
     };
-    write(
+    let line = Rect::new(title_x, area.top(), title_w, 1);
+    // A small pane can hide the source badge inside the instrument.
+    // Reserve the simulation label even with a long user title or focus.
+    if tag == "SIM" {
+        let tag = if focus == PaneFocus::Active && title_w >= 26 {
+            " SIM [ESC] "
+        } else {
+            " SIM "
+        };
+        let left = theme::trailing(buf, line, tag, bold(theme::AMBER));
+        theme::ellipsize(buf, left, &badge, style);
+        return;
+    }
+    write(buf, line, &badge, style);
+    draw_tag_badge(
         buf,
-        Rect::new(title_x, area.top(), title_w, 1),
-        &badge,
-        style,
+        area,
+        usize::from(title_x) + Span::raw(&badge).width(),
+        tag,
+        focus,
     );
-    draw_tag_badge(buf, area, Span::raw(&badge).width(), tag, focus);
 }
 
 fn badge_text(title: &str, focus: PaneFocus, ascii: bool) -> String {
@@ -172,13 +186,13 @@ fn badge_text(title: &str, focus: PaneFocus, ascii: bool) -> String {
     }
 }
 
-fn draw_tag_badge(buf: &mut Buffer, area: Rect, badge_w: usize, tag: &str, focus: PaneFocus) {
+fn draw_tag_badge(buf: &mut Buffer, area: Rect, title_end: usize, tag: &str, focus: PaneFocus) {
     let display_tag = if focus == PaneFocus::Active {
         "ESC"
     } else {
         tag
     };
-    if display_tag.is_empty() || badge_w + display_tag.len() + 9 >= usize::from(area.width) {
+    if display_tag.is_empty() {
         return;
     }
     let focused = focus != PaneFocus::Idle;
@@ -187,7 +201,7 @@ fn draw_tag_badge(buf: &mut Buffer, area: Rect, badge_w: usize, tag: &str, focus
     } else {
         format!(" {display_tag} ")
     };
-    let tw = tag_text.len() as u16;
+    let tw = Span::raw(&tag_text).width() as u16;
     let tx = area.right().saturating_sub(
         tw + if focus == PaneFocus::Highlighted {
             3
@@ -195,6 +209,9 @@ fn draw_tag_badge(buf: &mut Buffer, area: Rect, badge_w: usize, tag: &str, focus
             1
         },
     );
+    if title_end > usize::from(tx) {
+        return;
+    }
     write(
         buf,
         Rect::new(tx, area.top(), tw, 1),

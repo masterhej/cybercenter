@@ -5,7 +5,6 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, Box3D, StageBox25, lerp_rgb as mix},
     },
     input::OrbitCamera,
@@ -14,7 +13,7 @@ use crate::{
     theme::{self, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect, style::Style};
-use std::{cell::RefCell, sync::OnceLock};
+use std::sync::OnceLock;
 
 pub(crate) const URL: &str = "https://geodesy.unr.edu/";
 const TAG: u16 = 1013;
@@ -377,23 +376,7 @@ fn base(i: usize) -> World {
 }
 fn coastlines() -> &'static [Vec<World>] {
     static DATA: OnceLock<Vec<Vec<World>>> = OnceLock::new();
-    DATA.get_or_init(|| {
-        crate::asset_codec::inflate_zlib_str(COASTS)
-            .lines()
-            .filter(|s| !s.is_empty() && !s.starts_with('#'))
-            .map(|line| {
-                line.split_whitespace()
-                    .map(|coord| {
-                        let (x, y) = coord.split_once(',').unwrap();
-                        datum(
-                            x.parse::<f32>().unwrap() / 10000.,
-                            y.parse::<f32>().unwrap() / 10000.,
-                        )
-                    })
-                    .collect()
-            })
-            .collect()
-    })
+    DATA.get_or_init(|| crate::asset_codec::land_rings(COASTS, datum))
 }
 fn rim(f: &mut PixelFb, q: [Pt; 4], ink: Ink, a: f32) {
     for i in 0..4 {
@@ -869,17 +852,8 @@ fn labels(buf: &mut Buffer, a: Rect, c: Ctrl, s: StageBox25) {
     }
 }
 
-thread_local! {
-    static FALLBACK_FB: RefCell<PixelFb> = RefCell::new(PixelFb::default());
-}
-
 fn frame_size(a: Rect) -> (usize, usize) {
-    let caps = kitty::runtime_caps();
-    if caps.enabled() {
-        holo::fb::fit_fb_size(a.width, a.height, caps.cell_w, caps.cell_h)
-    } else {
-        (usize::from(a.width), usize::from(a.height) * 2)
-    }
+    holo::grid::pixels(a)
 }
 fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
     let p = theme::pal();
@@ -900,16 +874,7 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
         rgb(p.reticle),
         rgb(p.muted),
     ]);
-    if !kitty::render_panel_raw(a, sig, |f| draw(f, c, cam)) {
-        FALLBACK_FB.with_borrow_mut(|f| {
-            f.resize_no_clear(usize::from(a.width), usize::from(a.height) * 2);
-            draw(f, c, cam);
-            f.present_halfblock(buf, a);
-        });
-    }
-    holo::register_rect(a);
-    let (w, h) = frame_size(a);
-    labels(buf, a, c, stage(cam, w as f32, h as f32));
+    holo::grid::present(buf, a, sig, |f| draw(f, c, cam));
 }
 fn wrap_ascii(buf: &mut Buffer, r: Rect, y: &mut u16, text: &str) {
     let mut rest = text;
@@ -996,7 +961,38 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         .map(|t| t.cascadia_gps)
         .unwrap_or_default()
         .resolved(st.tick);
-    let Some(a) = canvas(r).filter(|_| !st.ascii && !st.reduced_color) else {
+    if let Some((info, area)) = holo::grid::compact(r, st, canvas(r)) {
+        let reading = c
+            .fix(c.site)
+            .map_or_else(|| "NO OBS".into(), |f| daily(f, c.component, "+/-"));
+        holo::grid::readings(
+            buf,
+            info,
+            [
+                &format!("{} / {}", SITES[c.site].id, date(c.day)),
+                &reading,
+                &format!("DELTA {} mm", delta(c.site)),
+            ],
+        );
+        panel(buf, area, c, st.camera);
+        let pal = theme::pal();
+        for (i, site) in SITES.iter().enumerate() {
+            let p = card(i);
+            let value = c
+                .fix(i)
+                .map_or_else(|| "GAP".into(), |f| format!("{:+.2}", f.rel[c.component]));
+            let name = format!("{} {value}", site.id);
+            holo::grid::tag(
+                buf,
+                area,
+                [p.0, p.pt(0., 0.5).1, p.2],
+                &name,
+                if i == c.site { pal.primary } else { pal.muted },
+            );
+        }
+        return;
+    }
+    let Some(a) = canvas(r).filter(|_| holo::grid::supports_plot(st)) else {
         compact(buf, r, c);
         return;
     };
@@ -1035,6 +1031,8 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         bold(p.secondary),
     );
     panel(buf, a, c, st.camera);
+    let (w, h) = frame_size(a);
+    labels(buf, a, c, stage(st.camera, w as f32, h as f32));
     write(
         buf,
         row(r, r.height - 1),
@@ -1044,8 +1042,8 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
 }
 
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
-    let a = canvas(r)?;
-    if st.ascii || st.reduced_color || !a.contains((x, y).into()) {
+    let a = holo::grid::bounds(r, st, canvas(r))?;
+    if !a.contains((x, y).into()) {
         return None;
     }
     let p = (
@@ -1078,6 +1076,7 @@ pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::holo::kitty;
     use crate::{palette::ThemeId, tracking::Tracking};
     use std::collections::BTreeMap;
 
@@ -1282,7 +1281,7 @@ mod tests {
                 let colors: Vec<_> = buf
                     .content
                     .iter()
-                    .filter(|cell| cell.symbol() == "▀")
+                    .filter(|cell| crate::holo::grid::is_graphic_cell(cell))
                     .map(|c| (c.fg, c.bg))
                     .collect();
                 assert!(colors.iter().any(|(fg, bg)| fg != bg));

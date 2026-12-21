@@ -7,20 +7,20 @@
 │ ▸ AUDIO ANALYZER          │                                                │ │
 │   ORBITAL OBJECTS         │  Wave   FFT   XY Phase   Waterfall   Radial    │ │
 │   SEISMOLOGY              │  MICROPHONE                DEMO  PK -3.5 dBFS  │ │
-│   SYSTEM TELEMETRY   [2]  │ ⣀      ⠈⢀⡀     ⠁⢀⡀     ⠁      ⠈  ⣀    ⠁  ⣀     │ │
-│   STARFIELD               │ ⠘⠲⡠⡄   ⢰⠋⢱⣤⣀   ⢀⡎⠑⢆⣤   ⠁⡎⠉⣦⢄  ⠈⡀⡴⠋⠦⣀⡄ ⠁ ⣰⠋⢲⢠⡄  │ │
-│   STATUS DECK             │ ⠁ ⠁⠑⡄⡖⠋⠊⠁ ⠁⠈⣇⣰⠛⠋⠁ ⠁⠈⢦⢰⠑⠙⠁ ⠁⠈⢱⢠⠜⠛⠁ ⠁ ⢱⣀⡞⠛⠁ ⠁⠁⠑⡆ │ │
-│   RADIOSONDE              │     ⠈  ⠈    ⠈  ⠁     ⠁ ⠁     ⠁⠈      ⠈⠁      ⠘ │ │
+│   SYSTEM TELEMETRY   [2]  │ ⣄⠉▀▀▘▀▀▝▗⡀▀▀▘▀▀▘⣠▖▀▀▘▀▝▀⢀⣀⡀▀▘▀▝▀▚▄⡀▀▘▀▘▀▚▄⡀▀⠉⢹ │ │
+│   STARFIELD               │ ⠙▚▄▖▄▄⣀▟⠉▚⣦▄▄⢀⡀⣠⡏⠓⣦⣦▖▄▗⣀⡏⠙▙⣦⡀▄⢀⣀▞▀⠧▄⣄▄⢀⣀⣸⠏▜⣴⣆▄ │ │
+│   STATUS DECK             │ ▀⠈⠈⠻▄⡶▀▘▀▀▝⠸⣆▟▀▘▀▀⠈▝⢦⣸▀⠙⠁▀⠈⠈▜⣠⠞▀⠁▀▀⠉⢹⣀⡞▀⠉▀▝⠁⠙⣆ │ │
+│   RADIOSONDE              │ ⣇⣀▀▝▀▘▀▝▀▀▀▝⠉▘▀▘▀▀▀▀⠈⠉▝▀▀▀▀▀⠈⠋▝▀▀▀▀▀▝⠈⠁▀▀▀▀▀⣀▝ │ │
 │   SOLAR ECLIPSE           │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰··|··  RMS -9.8 dBFS │ │
 │   SOLAR BUTTERFLY         │  SPEAKERS                  DEMO  PK -4.8 dBFS  │ │
-│   SATURN RINGS            │  ⢀⡀    ⠈       ⠁⣀      ⠁      ⢀⡀      ⠁      ⣀ │ │
-│   SUBSURFACE LAB          │ ⠱⠎⢣⠞⡄⣤ ⠈    ⣰⣄⠏⠶⠙⣴⢳⢀⡄  ⠁  ⢀⣤⣰⠱⠜⢣⠎⡆⣠   ⠁  ⢠⣄⠎⠷⠋ │ │
-│   SOCKET MATRIX           │ ⠁ ⠁ ⠈⠉⠦⠳⣰⢲⡼⠳⠇ ⠁⠁⠁ ⠈⠁⠹⡜⢆⡔⣄⠏⠞ ⠁ ⠉ ⠁⠈⠉⠧⠻⣠⢲⡸⠱⠇⠈ ⠁  │ │
-│   SEAFLOOR CANYON ATLAS   │        ⠈⠁      ⠁      ⠈⠁      ⠈      ⠁⠁        │ │
+│   SATURN RINGS            │ ⡀⣀⡀▄▘▀▀▝▘▀▀▀▘▀⣀⢀⣀▗▖▀▘▀▝▀▘▀▀▀⢀⡀⢀⡀▚▀▀▀▘▀▘▀▘▀▀⢀⡀⣀ │ │
+│   SUBSURFACE LAB          │ ⠷⠏▚▜⣄▄▄▟▄▄⢀⡀⡴⣴⠟⠾⠹▞▚⣠▖▄▟▄▄⣀▗▄▟⠹⠟⢳▛⣇▄⡀▄▄▙⢀⡀⣰⣦▛⠷⠇ │ │
+│   SOCKET MATRIX           │ ▀▀▀▝⠉⠸▟⢳⣴⢧⡞⠻▘⠉▀▘▀▀⠈⠉▜⡞⣇▞▄⠟▀⠉⠁▀▝▀▀⠉⠉▙▜⣴▚▟⠹⠏⠈⠁▀▀ │ │
+│   SEAFLOOR CANYON ATLAS   │ ⣇⣀▀▀▀▀▀⠈⠁⠈⠁▀▀▀▀▘▀▀▀▀▀▀⠈⠁⠉▀▀▀▀▀▝▀▀▀▀▀▝⠉⠈⠁▀▀▀▀⣀⣸ │ │
 │   SOLAR RADIO REPLAY      │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰··|··  RMS -10.3 dBFS │ │
 │   SIERRA SNOWPACK REPLA   └────────────────────────────────────────────────┘ │
 │                                                                              │
 │ ↑↓ Select   Enter Swap Home slots   Esc Back                                 │
 └──────────────────────────────────────────────────────────────────────────────┘
 
-Styled buffer FNV: 1cb3d496418a3c1e
+Styled buffer FNV: 95d917b48174cdf2

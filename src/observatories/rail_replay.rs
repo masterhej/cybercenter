@@ -703,9 +703,30 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
 }
 pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let c = Ctrl::read(st).resolved(st.tick);
-    let Some(a) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(buf, r, c);
     };
+    let a = plot.area;
+    let route = Route::new(c, st.camera);
+    display::present(buf, a, TAG, (c, route.key()), |f| {
+        draw(f, c, route, st.camera.moving())
+    });
+    if let Some(r) = plot.summary {
+        let speed = c
+            .fix()
+            .map_or_else(|| "GAP".to_owned(), |fix| fix.kmh.to_string());
+        display::legend(
+            buf,
+            a,
+            [0.735, 0.075, 0.963, 0.85],
+            &[
+                ("KM/H", &speed),
+                ("PLAN UTC", &wall(c.stop().0.planned)),
+                ("TIME UTC", &wall(c.time)),
+            ],
+        );
+        return compact(buf, r, c);
+    }
     display::header(
         buf,
         r,
@@ -719,10 +740,6 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         ),
         &c.delays(),
     );
-    let route = Route::new(c, st.camera);
-    display::present(buf, a, TAG, (c, route.key()), |f| {
-        draw(f, c, route, st.camera.moving())
-    });
     labels(buf, a, c);
     display::footer(
         buf,

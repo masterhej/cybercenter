@@ -503,9 +503,17 @@ fn compact(b: &mut Buffer, r: Rect, c: Ctrl) {
 
 pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
     let c = Ctrl::read(st).resolved(st.tick);
-    let Some(a) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(b, r, c);
     };
+    let a = plot.area;
+    let cal = Calendar::new(st.camera);
+    display::present(b, a, TAG, (c, cal.0.to_bits(), cal.1.to_bits()), |f| {
+        native(f, c, cal, st.camera.moving())
+    });
+    if let Some(r) = plot.summary {
+        return compact(b, r, c);
+    }
     let [base, d, e] = c.vals(c.port);
     let border = if c.port < 4 { "CANADA" } else { "MEXICO" };
     display::header(
@@ -526,10 +534,6 @@ pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
         ),
         &format!("{}   /   {}", MONTHS[c.month], counts(c.vals(c.port))),
     );
-    let cal = Calendar::new(st.camera);
-    display::present(b, a, TAG, (c, cal.0.to_bits(), cal.1.to_bits()), |f| {
-        native(f, c, cal, st.camera.moving())
-    });
     labels(b, a, c);
     display::footer(
         b,

@@ -1,3 +1,4 @@
+mod streams;
 use std::collections::BTreeMap;
 
 use ratatui::{
@@ -55,6 +56,8 @@ impl Kind {
 }
 
 pub struct SceneState<'a> {
+    /// A channel sharing the wall with peers, including a narrow last page.
+    pub tiled: bool,
     pub tick: u64,
     pub clock: u64,
     pub seed: u64,
@@ -96,6 +99,7 @@ impl<'a> SceneState<'a> {
         tracking: &'a crate::tracking::Tracking,
     ) -> Self {
         Self {
+            tiled: false,
             tick: 120,
             clock: 1_791_072_300,
             seed: 42,
@@ -155,17 +159,18 @@ pub fn render(buf: &mut Buffer, rect: Rect, kind: Kind, state: &SceneState) {
         Kind::Matrix => {
             crate::matrix::render(buf, rect, state, state.matrix_mode, state.matrix_salt)
         }
-        Kind::Code => code(buf, rect, state),
-        Kind::Hex => hex(buf, rect, state),
+        Kind::Code => streams::code(buf, rect, state),
+        Kind::Hex => streams::hex(buf, rect, state),
         Kind::Logs => logs(buf, rect, state),
-        Kind::Passwords => passwords(buf, rect, state),
-        Kind::Randomart => randomart(buf, rect, state),
-        Kind::Banners => banners(buf, rect, state),
+        Kind::Passwords => streams::cipher(buf, rect, state),
+        Kind::Randomart => streams::randomart(buf, rect, state),
+        Kind::Banners => streams::banners(buf, rect, state),
         Kind::Trees => trees(buf, rect, state),
+        Kind::Manuals if state.tiled => streams::manual(buf, rect),
         Kind::Manuals => manuals(buf, rect),
         Kind::Files => files(buf, rect, state),
         Kind::Transfers => transfers(buf, rect, state),
-        Kind::Ascii => ascii_art(buf, rect, state),
+        Kind::Ascii => streams::ship(buf, rect, state),
         Kind::Starfield => {
             crate::starfield::render(buf, rect, state, state.starfield_mode, state.starfield_salt)
         }
@@ -255,7 +260,7 @@ fn radar_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
 fn pulse_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     let fallback = crate::signals::SignalBus::default();
     let bus = state.signals.unwrap_or(&fallback);
-    crate::pulse_view::render(buf, rect, bus, state.clock, state.ascii);
+    crate::pulse_view::render(buf, rect, bus, state.clock, state.ascii, state.tiled);
 }
 
 fn probe_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
@@ -263,6 +268,12 @@ fn probe_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
         return;
     };
     let area = below(rect, top);
+    if state.tiled
+        && snapshot.values.is_empty()
+        && snapshot.histories.get("probe").is_none_or(Vec::is_empty)
+    {
+        return empty_feed(buf, area, state, "AWAITING PROBE");
+    }
     crate::probe_view::render(buf, area, state.probe, snapshot, state.ascii);
 }
 
@@ -361,14 +372,99 @@ fn observed_feed<'a>(
 }
 
 // Compact panes and their mouse hit tests must choose the same presentation.
-fn show_track_map(rect: Rect, kind: Kind, snapshot: &Snapshot, table: bool) -> bool {
+fn show_track_map(rect: Rect, kind: Kind, snapshot: &Snapshot, table: bool, tiled: bool) -> bool {
     !table
-        && (rect.height >= 11
+        && (tiled
+            || rect.height >= 11
             || snapshot.points.first().is_some_and(|p| match kind {
                 Kind::Satellites => p.orbit.is_some(),
                 Kind::Flights => p.aircraft.is_some(),
                 _ => false,
             }))
+}
+
+fn tile_list(
+    buf: &mut Buffer,
+    area: Rect,
+    kind: Kind,
+    state: &SceneState,
+    snapshot: &Snapshot,
+) -> bool {
+    use crate::theme::{self, bold, fg, row, write};
+    let Some((list, map)) = crate::maps::list_layout(area, state) else {
+        return false;
+    };
+    let pal = theme::pal();
+    let orbital = kind == Kind::Satellites;
+    let (source, label, unit) = if orbital {
+        ("OBJECTS", "OBJECT", "KM")
+    } else {
+        ("AIRCRAFT", "CALLSIGN", "M/S")
+    };
+    let count = snapshot.points.len();
+    write(
+        buf,
+        row(area, 0),
+        &format!(" {count} {source}"),
+        bold(pal.secondary),
+    );
+    if count == 0 {
+        write(buf, row(list, 0), "NO TARGETS", fg(pal.muted));
+        return false;
+    }
+    let track = state.tracking.cloned().unwrap_or_default();
+    let (first, locked) = track.selection(snapshot, state.tick);
+    draw_list_tour_pill(buf, area, 0, locked, state);
+    let head = theme::trailing(buf, row(list, 0), unit, fg(pal.muted));
+    theme::ellipsize(buf, head, label, fg(pal.muted));
+    for i in 0..count.min(usize::from(list.height - 1)) {
+        let p = &snapshot.points[(i + first) % count];
+        let line = row(list, i as u16 + 1);
+        let style = if i == 0 {
+            bold(pal.primary)
+        } else {
+            fg(pal.text)
+        };
+        let value = if orbital {
+            format!("{:.1}", p.value)
+        } else {
+            crate::maps::speed(p)
+        };
+        let key = theme::trailing(buf, line, &value, style);
+        theme::ellipsize(buf, key, &p.label, style);
+    }
+    crate::maps::list_map(buf, map, kind, state, snapshot);
+    true
+}
+
+fn track_panel(
+    buf: &mut Buffer,
+    rect: Rect,
+    top: usize,
+    kind: Kind,
+    state: &SceneState,
+    snapshot: &Snapshot,
+    track: &crate::tracking::Tracking,
+) -> bool {
+    let area = below(rect, top);
+    if area.is_empty() {
+        return true;
+    }
+    if track.radar {
+        let idx = track.index(snapshot, state.tick);
+        let obs = crate::pass_radar::Observer {
+            name: state.observer.0,
+            lat: state.observer.1,
+            lon: state.observer.2,
+        };
+        crate::pass_radar::render(buf, area, &snapshot.points, idx, obs, state.ascii);
+        return true;
+    }
+    if show_track_map(rect, kind, snapshot, track.table, state.tiled) {
+        crate::maps::render(buf, area, kind, state, snapshot);
+        return true;
+    }
+    track.table && tile_list(buf, area, kind, state, snapshot)
 }
 
 fn satellite_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
@@ -377,27 +473,7 @@ fn satellite_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     };
 
     let track = state.tracking.cloned().unwrap_or_default();
-    if track.radar {
-        let area = below(rect, top);
-        let idx = track.index(snapshot, state.tick);
-        let obs = crate::pass_radar::Observer {
-            name: state.observer.0,
-            lat: state.observer.1,
-            lon: state.observer.2,
-        };
-        crate::pass_radar::render(buf, area, &snapshot.points, idx, obs, state.ascii);
-        return;
-    }
-    if show_track_map(rect, Kind::Satellites, snapshot, track.table) {
-        let area = Rect::new(
-            rect.x,
-            rect.y + top as u16,
-            rect.width,
-            rect.height.saturating_sub(top as u16),
-        );
-        if !area.is_empty() {
-            crate::maps::render(buf, area, Kind::Satellites, state, snapshot);
-        }
+    if track_panel(buf, rect, top, Kind::Satellites, state, snapshot, &track) {
         return;
     }
     let count = snapshot.points.len();
@@ -490,27 +566,7 @@ fn flight_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     };
 
     let track = state.tracking.cloned().unwrap_or_default();
-    if track.radar {
-        let area = below(rect, top);
-        let idx = track.index(snapshot, state.tick);
-        let obs = crate::pass_radar::Observer {
-            name: state.observer.0,
-            lat: state.observer.1,
-            lon: state.observer.2,
-        };
-        crate::pass_radar::render(buf, area, &snapshot.points, idx, obs, state.ascii);
-        return;
-    }
-    if show_track_map(rect, Kind::Flights, snapshot, track.table) {
-        let area = Rect::new(
-            rect.x,
-            rect.y + top as u16,
-            rect.width,
-            rect.height.saturating_sub(top as u16),
-        );
-        if !area.is_empty() {
-            crate::maps::render(buf, area, Kind::Flights, state, snapshot);
-        }
+    if track_panel(buf, rect, top, Kind::Flights, state, snapshot, &track) {
         return;
     }
     let compact = rect.width < 50;
@@ -603,7 +659,7 @@ pub(crate) fn tracked_list_hits(
     if track.radar {
         return (None, Vec::new());
     }
-    if show_track_map(rect, kind, snapshot, track.table) {
+    if show_track_map(rect, kind, snapshot, track.table, state.tiled) {
         let map = Rect::new(
             rect.x,
             rect.y + top as u16,
@@ -614,7 +670,10 @@ pub(crate) fn tracked_list_hits(
         return ((!pill.is_empty()).then_some(pill), Vec::new());
     }
     let tour = list_tour_pill(rect, top);
-    let pad = if kind == Kind::Satellites { 3 } else { 2 };
+    let (width, pad) = match crate::maps::list_layout(below(rect, top), state) {
+        Some((list, _)) => (list.width, 2),
+        None => (rect.width, if kind == Kind::Satellites { 3 } else { 2 }),
+    };
     let rows = (rect.height as usize).saturating_sub(top + pad);
     let offset = track.index(snapshot, state.tick);
     let count = snapshot.points.len();
@@ -623,7 +682,7 @@ pub(crate) fn tracked_list_hits(
         let y = rect.y + (top + 2 + r) as u16;
         if y < rect.bottom() {
             let idx = (offset + r) % count;
-            hits.push((Rect::new(rect.x, y, rect.width, 1), idx as u16));
+            hits.push((Rect::new(rect.x, y, width, 1), idx as u16));
         }
     }
     (tour, hits)
@@ -792,7 +851,7 @@ fn feed(buf: &mut Buffer, rect: Rect, kind: Kind, state: &SceneState) {
         put(buf, rect, 1, 0, error, ink(state, Color::Yellow));
     }
     let start = usize::from(snap.error.is_some());
-    if snap.lines.is_empty() {
+    if snap.lines.is_empty() && !snap.has_observations() {
         let msg = if snap.error.is_some() {
             "SOURCE UNAVAILABLE"
         } else {
@@ -856,11 +915,16 @@ fn host_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     if let Some(host) = snap.host.as_deref() {
         crate::telemetry::render(buf, area, state, host);
     } else {
-        crate::telemetry::legacy(buf, area, snap, state.ascii);
+        crate::telemetry::legacy(buf, area, snap, state);
     }
 }
 
 fn empty_feed(buf: &mut Buffer, rect: Rect, state: &SceneState, label: &str) {
+    if state.tiled {
+        let offset = usize::from(label == "SOURCE UNAVAILABLE");
+        put(buf, rect, 1, offset, label, ink(state, Color::Cyan));
+        return;
+    }
     let cy = rect.height as usize / 2;
     put(
         buf,
@@ -906,70 +970,6 @@ fn empty_feed(buf: &mut Buffer, rect: Rect, state: &SceneState, label: &str) {
     }
 }
 
-fn code(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    const LINES: &[&str] = &[
-        "fn trace(signal: &mut Stream) {",
-        "  let origin = signal.source();",
-        "  for packet in signal.iter() {",
-        "    let route = mesh.resolve(packet);",
-        "    if route.verified() {",
-        "      archive.write(packet.hash());",
-        "      telemetry.emit(route.latency());",
-        "    }",
-        "  }",
-        "}",
-        "",
-        "// watching the wire...",
-    ];
-    for y in 0..rect.height as usize {
-        let idx = (y + (state.tick / 18) as usize) % LINES.len();
-        let line = format!("{:03} {}", idx + 1, LINES[idx]);
-        put(
-            buf,
-            rect,
-            1,
-            y,
-            &line,
-            ink(
-                state,
-                if LINES[idx].trim().starts_with("//") {
-                    Color::DarkGray
-                } else {
-                    Color::Cyan
-                },
-            ),
-        );
-    }
-}
-
-fn hex(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    for y in 0..rect.height as usize {
-        let address = ((y as u64 + state.tick / 4) * 16) & 0xffff;
-        let mut line = format!("{:04X}  ", address);
-        for x in 0..((rect.width as usize).saturating_sub(12) / 3).min(16) {
-            line.push_str(&format!(
-                "{:02X} ",
-                hash(state.seed ^ address ^ x as u64) & 255
-            ));
-        }
-        put(
-            buf,
-            rect,
-            0,
-            y,
-            &line,
-            ink(
-                state,
-                if y % 4 == 0 {
-                    Color::White
-                } else {
-                    Color::Cyan
-                },
-            ),
-        );
-    }
-}
-
 fn logs(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     if !state.demo {
         live_logs(buf, rect, state);
@@ -990,28 +990,32 @@ fn logs(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     ];
     for y in 0..rect.height as usize {
         let n = hash(state.seed ^ (state.tick / 12 + y as u64));
-        let line = format!(
-            "{:02}:{:02}:{:02}  {}",
-            (n / 3600) % 24,
-            (n / 60) % 60,
-            n % 60,
-            EVENTS[n as usize % EVENTS.len()]
-        );
-        put(
-            buf,
-            rect,
-            0,
-            y,
-            &line,
-            ink(
-                state,
-                if n.is_multiple_of(7) {
-                    Color::Yellow
-                } else {
-                    Color::Green
-                },
-            ),
-        );
+        let clock = format!("{:02}:{:02}:{:02}", (n / 3600) % 24, (n / 60) % 60, n % 60);
+        let event = EVENTS[n as usize % EVENTS.len()];
+        let accent = if event.starts_with('E') {
+            Color::Yellow
+        } else {
+            Color::Green
+        };
+        if state.tiled {
+            streams::log_row(
+                buf,
+                crate::theme::row(rect, y as u16),
+                &clock,
+                event,
+                ink(state, accent),
+                state.ascii,
+            );
+        } else {
+            put(
+                buf,
+                rect,
+                0,
+                y,
+                &format!("{clock}  {event}"),
+                ink(state, accent),
+            );
+        }
     }
 }
 
@@ -1036,8 +1040,27 @@ fn live_logs(buf: &mut Buffer, rect: Rect, state: &SceneState) {
         return;
     }
     for (y, row) in rows.iter().take(rect.height as usize).enumerate() {
-        let line = format!("{} {:<4} {}", log_clock(row.clock), row.tag, row.text);
-        put(buf, rect, 0, y, &line, ink(state, row.color));
+        let line = format!("{:<4} {}", row.tag, row.text);
+        let clock = log_clock(row.clock);
+        if state.tiled {
+            streams::log_row(
+                buf,
+                crate::theme::row(rect, y as u16),
+                &clock,
+                &line,
+                ink(state, row.color),
+                state.ascii,
+            );
+        } else {
+            put(
+                buf,
+                rect,
+                0,
+                y,
+                &format!("{clock} {line}"),
+                ink(state, row.color),
+            );
+        }
     }
 }
 
@@ -1094,84 +1117,6 @@ fn pulse_log(event: &crate::signals::PulseEvent) -> LiveLog {
     }
 }
 
-fn passwords(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    const ALPHABET: &[u8] = b"ABCDEFGHJKLMNPQRSTUVWXYZ23456789!@#$%&*";
-    for y in 0..rect.height as usize {
-        let mut line = String::new();
-        for x in 0..rect.width.saturating_sub(2) as usize {
-            if x % 5 == 4 {
-                line.push(' ');
-                continue;
-            }
-            let n = hash(state.seed ^ ((x as u64) << 24) ^ y as u64 ^ (state.tick / 3));
-            line.push(ALPHABET[n as usize % ALPHABET.len()] as char);
-        }
-        put(
-            buf,
-            rect,
-            1,
-            y,
-            &line,
-            ink(
-                state,
-                if y % 3 == 0 {
-                    Color::Magenta
-                } else {
-                    Color::Cyan
-                },
-            ),
-        );
-    }
-}
-
-fn randomart(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    let chars: Vec<char> = " .o+=*BOX@%&#/^".chars().collect();
-    for y in 0..rect.height as usize {
-        let mut line = String::new();
-        for x in 0..rect.width as usize {
-            let n = hash(state.seed ^ (x as u64 * 17) ^ (y as u64 * 977) ^ (state.tick / 30));
-            line.push(chars[((n & 7) + ((x ^ y) % 3) as u64) as usize % chars.len()]);
-        }
-        put(buf, rect, 0, y, &line, ink(state, Color::Magenta));
-    }
-}
-
-fn banners(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    let art = [
-        " ██████╗██╗   ██╗██████╗ ███████╗██████╗ ",
-        "██╔════╝╚██╗ ██╔╝██╔══██╗██╔════╝██╔══██╗",
-        "██║      ╚████╔╝ ██████╔╝█████╗  ██████╔╝",
-        "██║       ╚██╔╝  ██╔══██╗██╔══╝  ██╔══██╗",
-        "╚██████╗   ██║   ██████╔╝███████╗██║  ██║",
-        " ╚═════╝   ╚═╝   ╚═════╝ ╚══════╝╚═╝  ╚═╝",
-    ];
-    for (i, line) in art.iter().enumerate() {
-        put(
-            buf,
-            rect,
-            1,
-            i + 1,
-            line,
-            ink(
-                state,
-                if i % 2 == 0 {
-                    Color::Cyan
-                } else {
-                    Color::Magenta
-                },
-            ),
-        );
-    }
-    put(
-        buf,
-        rect,
-        2,
-        9,
-        "C O N T R O L   C E N T E R",
-        ink(state, Color::White),
-    );
-}
-
 fn trees(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     if !state.demo {
         live_trees(buf, rect, state);
@@ -1190,21 +1135,39 @@ fn trees(buf: &mut Buffer, rect: Rect, state: &SceneState) {
         "   ├─ compositor",
         "   └─ animation",
     ];
-    for (y, line) in ROWS.iter().enumerate().take(rect.height as usize) {
+    let short: &[&str] = &[
+        "root",
+        "├─ kernel",
+        "├─ network",
+        "│  ├─ orbital",
+        "│  └─ telemetry",
+        "└─ display",
+    ];
+    let nodes = if rect.height >= ROWS.len() as u16 {
+        ROWS
+    } else {
+        short
+    };
+    let focus = ((state.tick / 12) as usize) % nodes.len().min(rect.height as usize);
+    for (i, line) in nodes.iter().enumerate().take(rect.height as usize) {
+        let r = crate::theme::row(rect, i as u16);
+        if i == focus {
+            crate::theme::fill(buf, r, crate::theme::BAR);
+        }
+        let col = if i == focus {
+            Color::Yellow
+        } else {
+            Color::Green
+        };
+        let (stem, node) = line.split_at(line.find(|c: char| c.is_ascii_alphabetic()).unwrap_or(0));
+        put(buf, rect, 1, i, stem, ink(state, Color::Cyan));
         put(
             buf,
             rect,
-            1,
-            y,
-            line,
-            ink(
-                state,
-                if line.contains('├') {
-                    Color::Cyan
-                } else {
-                    Color::Green
-                },
-            ),
+            1 + stem.chars().count(),
+            i,
+            node,
+            ink(state, col),
         );
     }
 }
@@ -1374,14 +1337,18 @@ fn files(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     ];
     for y in 0..rect.height as usize {
         let name = NAMES[(y + (state.tick / 60) as usize) % NAMES.len()];
-        put(
-            buf,
-            rect,
-            1,
-            y,
-            &format!("{:06X}  {}", hash(state.seed ^ y as u64) & 0xffffff, name),
-            ink(state, Color::Cyan),
-        );
+        let id = format!("{:06X}", hash(state.seed ^ y as u64) & 0xffffff);
+        put(buf, rect, 0, y, &id, ink(state, Color::DarkGray));
+        let start = if rect.width < 26 {
+            name.rfind('/').unwrap_or(0)
+        } else {
+            0
+        };
+        let path = &name[start..];
+        put(buf, rect, 8, y, path, ink(state, Color::Cyan));
+        if let Some((dir, file)) = path.rsplit_once('/') {
+            put(buf, rect, 9 + dir.len(), y, file, ink(state, Color::Green));
+        }
     }
 }
 
@@ -1543,27 +1510,12 @@ fn transfers(buf: &mut Buffer, rect: Rect, state: &SceneState) {
         let label = LABELS[y % LABELS.len()];
         let value =
             ((state.tick / (3 + y as u64) + hash(state.seed ^ y as u64) % 60) % 100) as usize;
-        let width = rect.width.saturating_sub(20) as usize;
-        let fill = value * width / 100;
-        let bar = format!(
-            "{}{}",
-            "█".repeat(fill),
-            "░".repeat(width.saturating_sub(fill))
-        );
-        put(
+        streams::transfer(
             buf,
-            rect,
-            1,
-            y,
-            &format!("{:8} [{}] {:02}%", label, bar, value),
-            ink(
-                state,
-                if value > 80 {
-                    Color::Magenta
-                } else {
-                    Color::Cyan
-                },
-            ),
+            crate::theme::row(rect, y as u16),
+            label,
+            value as u16,
+            state.ascii,
         );
     }
 }
@@ -1666,41 +1618,6 @@ fn transfer_color(row: &TransferRow, max: f64) -> Color {
     }
 }
 
-fn ascii_art(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    const SHIP: &[&str] = &[
-        r"       /\       ",
-        r"  ____/  \____  ",
-        r" /            \ ",
-        r"| [O]      [O] |",
-        r" \____/\/\____/ ",
-    ];
-    let span = rect.width.saturating_sub(18).max(1) as u64;
-    let x = (state.tick / 3 + state.seed % span) % span;
-    let y = rect.height.saturating_sub(5) as usize / 2;
-    for row in 0..rect.height as usize {
-        for col in 0..rect.width as usize {
-            if hash(state.seed ^ ((col as u64 + state.tick / 4) << 12) ^ row as u64)
-                .is_multiple_of(71)
-            {
-                put(buf, rect, col, row, ".", ink(state, Color::DarkGray));
-            }
-        }
-    }
-    for (i, line) in SHIP.iter().enumerate() {
-        put(buf, rect, x as usize, y + i, line, ink(state, Color::Cyan));
-    }
-    if rect.height > 8 {
-        put(
-            buf,
-            rect,
-            1,
-            rect.height as usize - 1,
-            "[  ORBITAL CINEMA  ]",
-            ink(state, Color::Magenta),
-        );
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1713,6 +1630,7 @@ mod tests {
         signals: Option<&'a crate::signals::SignalBus>,
     ) -> SceneState<'a> {
         SceneState {
+            tiled: false,
             tick: 0,
             clock: 1_791_072_000,
             seed: 1,

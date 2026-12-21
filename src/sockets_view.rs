@@ -12,7 +12,7 @@ use crate::{
     palette::Palette,
     providers::sockets::{SocketFlow, SocketSnapshot},
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::{
@@ -117,11 +117,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         if snap.threat_hits > 0 { CORAL } else { MINT },
     );
     draw_subbar(buf, r, &snap, sel, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel, c);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -148,17 +148,19 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &SocketSnapshot, sel: usize, c: 
         snap.threat_hits,
         sel_s
     );
-    write(
+    let reading = if r.width >= 96 {
+        let mode = if c.pinned { "LOCK" } else { "SCAN" };
+        let filt = if c.flag % 2 == 1 { "THREATS" } else { "ALL" };
+        theme::trailing(buf, row(r, 1), &format!(" {filt} / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
         buf,
-        row(r, 1),
+        reading,
         &txt,
         bold(if snap.threat_hits > 0 { CORAL } else { MINT }),
     );
-    if r.width >= 96 {
-        let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        let filt = if c.flag % 2 == 1 { "THREATS" } else { "ALL" };
-        right(buf, row(r, 1), &format!(" {filt} / {mode} "), fg(TEAL));
-    }
 }
 
 fn render_holo(
@@ -182,11 +184,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 90),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         436,
         sig,
-        pal,
         u64::from(view),
         |dst, p| draw_static_grid(dst, p, view),
         |fb, p| match view {
@@ -194,11 +196,8 @@ fn render_holo(
             1 => draw_fd_spine(fb, p, snap, sel, phase),
             _ => draw_port_matrix(fb, p, snap, sel, phase),
         },
-    ) {
-        overlay_labels(buf, r, snap, sel, view);
-    } else {
-        render_ascii(buf, r, snap, sel, c);
-    }
+    );
+    overlay_labels(buf, r, snap, sel, view);
 }
 
 fn draw_static_grid(fb: &mut PixelFb, pal: Palette, view: u8) {
@@ -250,9 +249,9 @@ fn unique_proc_keys(flows: &[SocketFlow]) -> Vec<String> {
 }
 
 fn draw_proc_busbars(fb: &mut PixelFb, lx: f32, n_proc: usize, edge: [u8; 3], primary: [u8; 3]) {
-    let bh = ((fb.h as f32 - 80.0) / n_proc as f32 * 0.65).clamp(12.0, 32.0);
+    let bh = (fb.h as f32 / n_proc as f32 * 0.54).clamp(3.0, 32.0);
     for i in 0..n_proc {
-        let y = 34.0 + (fb.h as f32 - 68.0) * (i as f32 + 0.5) / n_proc as f32;
+        let y = fb.h as f32 * 0.075 + (fb.h as f32 * 0.85) * (i as f32 + 0.5) / n_proc as f32;
         fill_rect_f(
             fb,
             (lx - 118.0).max(12.0),
@@ -300,8 +299,8 @@ fn draw_patch_bay(
         }
         let key = format!("{}#{}", flow.process, flow.pid.unwrap_or(0));
         let pi = procs.iter().position(|p| p == &key).unwrap_or(0);
-        let ly = 34.0 + (fb.h as f32 - 68.0) * (pi as f32 + 0.5) / n_proc as f32;
-        let ry = 30.0 + (fb.h as f32 - 60.0) * (i as f32 + 0.5) / n_flow as f32;
+        let ly = fb.h as f32 * 0.075 + (fb.h as f32 * 0.85) * (pi as f32 + 0.5) / n_proc as f32;
+        let ry = fb.h as f32 * 0.075 + (fb.h as f32 * 0.85) * (i as f32 + 0.5) / n_flow as f32;
         let focused = is_flow_focused(flow, i == sel);
         let col = flow_color(flow, primary, secondary, warn, alert);
         let span = rx - lx;
@@ -510,44 +509,41 @@ fn draw_port_matrix(fb: &mut PixelFb, pal: Palette, snap: &SocketSnapshot, sel: 
 }
 
 fn overlay_labels(buf: &mut Buffer, r: Rect, snap: &SocketSnapshot, sel: usize, view: u8) {
-    if r.height < 6 || r.width < 36 {
-        return;
-    }
-    if view == 0 {
-        let n = snap.flows.len().clamp(1, 10);
-        for (i, f) in snap.flows.iter().take(n).enumerate() {
-            let y = r.y + 1 + ((i * usize::from(r.height.saturating_sub(2))) / n) as u16;
-            let sty = if f.threat_hit {
-                bold(CORAL)
-            } else if i == sel {
-                bold(MINT)
-            } else {
-                fg(TEAL)
-            };
-            let left_s = format!("{:<11}", f.process.chars().take(11).collect::<String>());
-            write(buf, Rect::new(r.x + 2, y, 12, 1), &left_s, sty);
-            let ep = format!("{}:{}", f.remote_addr, f.remote_port);
-            let rx = r.x + (r.width * 77 / 100).min(r.width.saturating_sub(18));
-            write(
+    if view != 0 || r.width < 70 || r.height < 13 {
+        if let Some(flow) = snap.flows.get(sel) {
+            let endpoint = format!(
+                " {} → {}:{}",
+                flow.process, flow.remote_addr, flow.remote_port
+            );
+            theme::fields(
                 buf,
-                Rect::new(rx, y, r.width.saturating_sub(rx - r.x), 1),
-                &ep,
-                sty,
+                ext_ui::caption(r),
+                &endpoint,
+                bold(if flow.threat_hit { CORAL } else { MINT }),
             );
         }
-    } else if view == 1
-        && let Some(f) = snap.flows.get(sel)
-    {
-        let label = format!(
-            " PID {:?} ({}) FD ARCHITECTURE ",
-            f.pid.unwrap_or(0),
-            f.process
-        );
+        return;
+    }
+    let r = ext_ui::chamber(r);
+    let n = snap.flows.len().clamp(1, 10);
+    for (i, f) in snap.flows.iter().take(n).enumerate() {
+        let y = r.y + 1 + ((i * usize::from(r.height.saturating_sub(2))) / n) as u16;
+        let sty = if f.threat_hit {
+            bold(CORAL)
+        } else if i == sel {
+            bold(MINT)
+        } else {
+            fg(TEAL)
+        };
+        let left_s = format!("{:<11}", f.process.chars().take(11).collect::<String>());
+        write(buf, Rect::new(r.x + 2, y, 12, 1), &left_s, sty);
+        let ep = format!("{}:{}", f.remote_addr, f.remote_port);
+        let rx = r.x + (r.width * 77 / 100).min(r.width.saturating_sub(18));
         write(
             buf,
-            Rect::new(r.x + 2, r.y + 1, r.width.saturating_sub(4), 1),
-            &label,
-            bold(MINT),
+            Rect::new(rx, y, r.width.saturating_sub(rx - r.x), 1),
+            &ep,
+            sty,
         );
     }
 }

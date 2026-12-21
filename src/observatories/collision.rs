@@ -302,21 +302,25 @@ fn ceiling(c: Ctrl) -> f32 {
     let max = *archive().bins[c.window][0].iter().max().unwrap() as f32;
     10_f32.powf(max.log10().ceil())
 }
-struct Chamber(OrthoCam25);
+struct Chamber(OrthoCam25, Point);
 impl Chamber {
-    fn new(c: OrbitCamera) -> Self {
-        Self(display::camera(
-            0.81 + c.yaw_off,
-            (0.31 + c.pitch_off).clamp(-0.8, 0.85),
-            0.779,
-            0.533,
-            1.,
-            8.,
-        ))
+    fn new(c: OrbitCamera, area: Rect) -> Self {
+        Self(
+            display::camera(
+                0.81 + c.yaw_off,
+                (0.31 + c.pitch_off).clamp(-0.8, 0.85),
+                0.779,
+                0.533,
+                1.,
+                8.,
+            ),
+            display::fitted_scale(area, (0.112, 0.206)),
+        )
     }
     fn p(&self, v: Vec3) -> Point {
         let ((x, y), _, _) = self.0.project(v);
-        (0.779 + (x - 0.779) * 0.112, 0.533 + (y - 0.533) * 0.206)
+        let (sx, sy) = self.1;
+        (0.779 + (x - 0.779) * sx, 0.533 + (y - 0.533) * sy)
     }
 }
 fn ring_v(r: f32, z: f32, k: usize) -> Vec3 {
@@ -711,9 +715,32 @@ fn compact(b: &mut Buffer, r: Rect, c: Ctrl) {
 
 pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
     let c = Ctrl::read(st).resolved(st.tick);
-    let Some(rect) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(b, r, c);
     };
+    let rect = plot.area;
+    let p = Chamber::new(st.camera, rect);
+    display::present(
+        b,
+        rect,
+        TAG,
+        (c, p.0.sin_y.to_bits(), p.0.sin_p.to_bits()),
+        |f| native(f, c, &p, st.camera.moving()),
+    );
+    if let Some(r) = plot.summary {
+        let upsilon = if rect.width < 35 { "UPS" } else { "UPSILON" };
+        for (i, mode) in ["ALL", "J/PSI", upsilon, "Z"].into_iter().enumerate() {
+            let l = TAB_START + i as f32 * TAB_W;
+            display::tag(
+                b,
+                rect,
+                [l, 0.082, l + TAB_W - 0.009],
+                mode,
+                if i == c.window { TEAL } else { MUTED },
+            );
+        }
+        return compact(b, r, c);
+    }
     let (opp, same) = c.charges();
     let total = c.bins().iter().sum::<u32>();
     display::header(
@@ -725,14 +752,6 @@ pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
         ),
         &header(c),
         receipt(c).trim(),
-    );
-    let p = Chamber::new(st.camera);
-    display::present(
-        b,
-        rect,
-        TAG,
-        (c, p.0.sin_y.to_bits(), p.0.sin_p.to_bits()),
-        |f| native(f, c, &p, st.camera.moving()),
     );
     labels(b, rect, c);
     write(

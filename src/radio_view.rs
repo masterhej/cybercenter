@@ -4,7 +4,7 @@
 //! spectrum rail, 24-bit half-block fallback, and strict 7-bit ASCII mode.
 use crate::{
     astro,
-    holo::{self, color_rgb, fb::PixelFb, geo, kitty, pool, stage25d},
+    holo::{self, color_rgb, fb::PixelFb, geo, pool, stage25d},
     maps,
     model::{DRAP_BANDS, DrapReport, Snapshot},
     orbit::{Vec3, cross, direction, dot},
@@ -113,7 +113,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         return;
     };
     draw_subbar(buf, r, st, report, ctrl);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, report, ctrl);
@@ -129,7 +129,7 @@ fn draw_header(
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " NOAA D-RAP / HF ABSORPTION", bold(TEAL));
+    theme::fields(buf, head, " NOAA D-RAP / HF ABSORPTION", bold(TEAL));
     if r.width >= 58 {
         let x0 = head.x + 29;
         let g_sty = pill_style(ctrl.view == RadioView::Globe3D);
@@ -140,7 +140,7 @@ fn draw_header(
     let (badge, color) = status_badge(st, snap, report);
     if r.width >= 76 {
         right(buf, head, &badge, bold(color));
-    } else if r.height > 1 {
+    } else if r.height == 2 {
         write(buf, row(r, 1), &badge, bold(color));
     }
 }
@@ -185,21 +185,23 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, st: &SceneState, report: &DrapReport, 
     let (scale, label, col) = r_scale(peak);
     let left =
         format!(" VALID {utc} | PEAK {peak:.1} MHz ({plat:+.0},{plon:+.0}) | R{scale} {label}");
-    write(buf, line, &left, bold(col));
-    if r.width >= 82 {
+    let reading = if r.width >= 82 {
         let local = report.sample(st.observer.1 as f32, st.observer.2 as f32);
         let filter = match ctrl.active_band_mhz() {
             Some(f) => format!("BAND {f:.1} MHz"),
             None => "ALL BANDS".into(),
         };
         let info = format!(" {filter} / OBS {local:.1} MHz ");
-        right(buf, line, &info, fg(TEAL));
-    }
+        theme::trailing(buf, line, &info, fg(TEAL))
+    } else {
+        line
+    };
+    theme::fields(buf, reading, &left, bold(col));
 }
 
 fn draw_body(buf: &mut Buffer, r: Rect, st: &SceneState, report: &DrapReport, ctrl: RadioCtrl) {
     let wide = r.width >= 96 && r.height >= 16;
-    let body_h = r.height.saturating_sub(3);
+    let body_h = holo::grid::chart_height(r, st);
     let canvas = Rect::new(
         r.x,
         r.y + 2,
@@ -211,7 +213,7 @@ fn draw_body(buf: &mut Buffer, r: Rect, st: &SceneState, report: &DrapReport, ct
         let rail = Rect::new(canvas.right(), canvas.y, RAIL_W, canvas.height);
         draw_spectrum_rail(buf, rail, st, report, ctrl);
     }
-    let foot = row(r, r.height - 1);
+    let foot = row(r, body_h + 2);
     let hint = if r.width >= 84 {
         " A/D View / W/S Band Filter / T Spin / Drag Orbit / +/- Zoom   |   NOAA D-RAP 1 dB CUTOFF"
     } else {
@@ -397,13 +399,10 @@ fn render_canvas(
         u64::from(st.camera.zoom.to_bits()),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel(area, sig, |fb| {
+    if holo::grid::graphical(st) {
+        holo::grid::present(buf, area, sig, |fb| {
             draw_gpu_canvas(fb, &pal, st, report, ctrl, spin_tick, pulse_tick);
-        })
-    {
-        holo::register_rect(area);
+        });
         return;
     }
     if !st.ascii && !st.reduced_color {

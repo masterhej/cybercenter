@@ -15,6 +15,8 @@ use ratatui::{
 mod desk;
 mod dialogs;
 mod directory;
+#[cfg(test)]
+mod grid_tests;
 mod library;
 pub(crate) use library::page_size as library_page_size;
 pub(crate) mod top_bar;
@@ -276,6 +278,25 @@ impl ViewState {
             .filter(|(_, w)| !self.config.is_channel_disabled(w.kind))
             .map(|(index, _)| index)
             .collect()
+    }
+
+    fn tiled(&self) -> bool {
+        if matches!(self.screen, Screen::Fullscreen) {
+            return false;
+        }
+        match self.layout() {
+            crate::layout::DeskLayout::Cinema => false,
+            crate::layout::DeskLayout::CommandGrid => true,
+            _ => {
+                let desk = &self.config.dashboards[self.dashboard];
+                self.ops.workspace.wall != crate::workspace::Wall::Desk
+                    || if desk.is_catalog() {
+                        desk.home.len() > 1
+                    } else {
+                        desk.widgets.len() > 1
+                    }
+            }
+        }
     }
 
     pub fn wall_indices(&self) -> Vec<usize> {
@@ -2041,6 +2062,7 @@ pub fn draw_with_fx(
         state.reduced_color,
         state.config.crt_scanlines,
     );
+    crate::holo::kitty::set_viewport(area);
     if should_suppress_kitty(state) {
         crate::holo::kitty::suppress_frame();
     }
@@ -2105,12 +2127,12 @@ pub fn draw_with_fx(
                         }
                     }
                     if let Some((engine, dt_ms)) = fx {
-                        engine.process(
+                        engine.process_view(
                             dt_ms,
                             frame.buffer_mut(),
                             area,
-                            state.config.fx_transitions && !state.paused,
-                            state.reduced_color,
+                            state.config.fx_transitions && !state.paused && !state.reduced_color,
+                            state.tiled(),
                         );
                     }
                     crate::holo::skip_rects(|rects| {
@@ -2712,6 +2734,7 @@ fn scene<'a>(
     data: &'a dyn SnapshotLookup,
 ) -> SceneState<'a> {
     SceneState {
+        tiled: state.tiled(),
         tick: widget_tick(state, widget),
         clock: match state.ops.dvr_mode {
             crate::dvr::DvrMode::Live => state.clock(),
@@ -3329,7 +3352,7 @@ mod tests {
     use super::*;
     use ratatui::{Terminal, backend::TestBackend, buffer::Buffer};
 
-    fn state() -> ViewState {
+    pub(super) fn state() -> ViewState {
         let mut config = crate::config::Config::default();
         config
             .dashboards

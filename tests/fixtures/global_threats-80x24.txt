@@ -11,7 +11,7 @@
  ┃                       ⠓⣵⡀⣀⣀⣇⠈⡀⢴⡕⠃                       198.51.100.10      ┃
  ┃                         ⠉⠒⠢⠤⠟⠋⠁                          ms17-010-exploit  ┃
  ┃                                                                            ┃
- ┃ IP ANALYSIS STREAM · LIVE FEED                                 112 SAMPLES ┃
+ ┃ IP ANALYSIS STREAM · DEMO                                      112 SAMPLES ┃
  ┃ CAT CC IP ADDRESS       ASN      THREAT VECTOR        SEN  ST              ┃
  ┃▸ A  ID 192.0.2.204     AS7739   router-rce            6S  INSP             ┃
  ┃  B  US 198.51.100.126  AS14113  ssh-tunnel-abuse      4S  FLAG             ┃
@@ -23,4 +23,4 @@
  6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
  ◆ GLOBAL THREATS  A/D Section  W/S Country  T Tour  F Inspect IP         ▸ RUN
 
-Styled buffer FNV: 58545572ea393d42
+Styled buffer FNV: eef63deb079ea70a

@@ -1,7 +1,7 @@
 ▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT] NetAPI feed: 33,849 compromised IPs across 14 regions                             ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
  ┌ DIRECTORY ───────── \ ┐ ┏━━ ▸ [1] GLOBAL TRACKING ──────────────────────────────────────────────────────── [DEMO] ━━┓ ┌ [2] SYSTEM TELEMETRY ──────── DEMO ┐
- │                       │ ┃                                                                                           ┃ │ CPU                          31.3% │
- │▸Home                H │ │                                           ▀▀▀▀▀                                           │ │ 100 ⠁ ⠁ ⠁⠁⠁ ⠁ ⠁ ⠁ ⠁⠁⠁ ⠁⠈⠁ ⠁ ⠉ ⠁ ⠁⠈ │
+ │                       │ ┃⢰⠒⠂▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀⢀⣀⣀⡀▖▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀⠐⠒⡆┃ │ CPU                          31.3% │
+ │▸Home                H │ │⠈▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⠒▀⠉⠉⠉⣉⣉▀⣒⣦⣄⣀⡀▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⠁│ │ 100 ⠁ ⠁ ⠁⠁⠁ ⠁ ⠁ ⠁ ⠁⠁⠁ ⠁⠈⠁ ⠁ ⠉ ⠁ ⠁⠈ │
  │ Favorites      ┌ [Tab] COMMANDS | CONFIGURATIONS ─────────────────────────────────────────────────────────────────────────────────────────┐⠁   ⠈    ⠈    ⠈ │
  │ All channels   │ SECTIONS                     MARKET TAPE                                                                                 │⠁⠄ ⠄⠈⡤⠤⠒⠒⠤⢄⣀⣀⡀⠈ │
  │ Search library │ Settings index               Shared channel  /  Markets                                                                  │⠒⠒⠒⠒⠊ ⠅⠅⠅⠅⢐ ⢕⠈⠒ │
@@ -18,35 +18,35 @@
  │ Systems & Ops  │                                                                                                                          │────────── DEMO ┐
  │ Audio & Radio  │                                                                                                                          │E           6/6 │
  │ Visuals & Termi│                                                                                                                          │t   Ortho 3D    │
- │                │                                                                                                                          │⡇ ⡁ ⠐⢂⣀⠒⡀ ⡀ ⡀⠉⠊⠉│
- │ ON THE WALL ───│                                                                                                                          │⠉⠑⠁             │
- │ [1] GLOBAL TRAC│                                                                                                                          │⢔⢒⠷             │
- │ [2] SYSTEM TELE│                                                                                                                          │⠁⠁⠁             │
+ │                │                                                                                                                          │⠊⢉⣙⡣            │
+ │ ON THE WALL ───│                                                                                                                          │⠞⠛⠁             │
+ │ [1] GLOBAL TRAC│                                                                                                                          │  ⠁             │
+ │ [2] SYSTEM TELE│                                                                                                                          │⠅⠄⠁             │
  │ [3] WEATHER RAD│                                                                                                                          │⠅⠁⠁             │
- │ [4] SOLAR ACTIV│                                                                                                                          │⠒⠒⠉             │
- │ [5] MARKET TAPE│                                                                                                                          │  ⠁        ⠄⠄   │
- │ [6] AUDIO ANALY│                                                                                                                          │ C4⠄⠄⠄⠒⠤⠅⠅⠅⠅⠅⠅⠅⠁│
- │                │                                                                                                                          │  ⠁ ⠁⠁⠁⠁⠁⠁⠁⠅⠁   │
- │ IN FOCUS ──────│                                                                                                                          │  ⠁  ⡀          │
- │ GLOBAL TRACKING│                                                                                                                          │5KT · 944MB · NW│
+ │ [4] SOLAR ACTIV│                                                                                                                          │⠤⠔⠊             │
+ │ [5] MARKET TAPE│                                                                                                                          │⠁ ⠁             │
+ │ [6] AUDIO ANALY│                                                                                                                          │ C4        ⠄    │
+ │                │                                                                                                                          │  ⠁ ⠰  ⠄⠄⠄⠄⠅⠅⠅⠅⠄│
+ │ IN FOCUS ──────│                                                                                                                          │⠅ ⠅⠅⠅⠅⠑⠒⢢⠅⠅⠅⠅⠅⠅⠅│
+ │ GLOBAL TRACKING│                                                                                                                          │5KT · 944MB     │
  │                │                                                                                                                          │────────────────┘
  │ Orbital, air an│                                                                                                                          │
  │ network overlay│                                                                                                                          │────────── DEMO ┐
  │                │                                                                                                                          │Waterfall       │
  │ FEED           │                                                                                                                          │  PK -3.5 dBFS  │
- │ Orbit & mission│                                                                                                                          │ ⠈  ⡀   ⠁ ⢀⡀    │
- │ Aviation       │                                                                                                                          │ ⠈⢀⠜⠱⢄⣄ ⠁ ⡜⠑⣦⣄  │
- │                │                                                                                                                          │⣠⠜⠛⠁ ⠁⠸⣀⡞⠊⠁⠁⠈⠘⡆ │
- │                │                                                                                                                          │⠉⠈     ⠈⠁     ⠘ │
+ │ Orbit & mission│                                                                                                                          │▀▝▀▗⣄▀▀▘▘▀▗▖▀⠉⢹ │
+ │ Aviation       │                                                                                                                          │▄⢀⣠⡞⠹⢤▄▄⢀⢀▟⠙▙⣦▄ │
+ │                │                                                                                                                          │▄⠾▀⠁▀⠈▐⣄⡞▀⠁▀⠉▝⣦ │
+ │                │                                                                                                                          │⠋▝▀▀▀▀▀⠈⠁▀▀▀▀⣀▝ │
  │                │                                                                                                                          │  RMS -9.8 dBFS │
  │                │                                                                                                                          │  PK -4.8 dBFS  │
- │                │                                                                                                                          │ ⢀      ⠁     ⣀ │
- │                │ ↑/↓ or W/S Field   Enter/E/Space Activate   ←/A/Esc Sections                                                             │⠻⠞⢧⠾⣀⡀  ⠁  ⣤⡼⠣⠋ │
- │                │ / Find channel   [/] Dashboard   Ctrl+S Save   Tab Commands                                                              │ ⠉ ⠁⠁⠱⠞⣤⢲⡜⠟⠁⠁⠁  │
- │                └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘ ⠈     ⠁⠁       │
- │                       │ │0  ▇████▅▄▃▃▃▃▃▄▇███▇▆▄▃▃▃▃▃▄▆▇███▇▄▃▃▃▃▃│ │   77.23 ⠅⢕⠈⠅⢐⢐⠅⢕⢐⠅⡀⢐⢐⠘⠛⠴⠁⢱⢶⡜⢐⢐⢕ ⡀⠅⢕ ⡀⢕⢐ │ │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰·|··  RMS -10.3 dBFS │
+ │                │                                                                                                                          │⣀⢀⡀▙▀▀▀▘▘▀▀▘⢀⡀⣀ │
+ │                │ ↑/↓ or W/S Field   Enter/E/Space Activate   ←/A/Esc Sections                                                             │⠻⠟▚▜▄▖▄▄▙⢀⣀▄▟⠻⠏ │
+ │                │ / Find channel   [/] Dashboard   Ctrl+S Save   Tab Commands                                                              │▀▝▀⠈⠉▜▛▄⢶▞▀▘⠁▀▀ │
+ │                └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘▀▝▀▀▀▀▀⠉⠈⠁▀▀▀⣀⣸ │
+ │                       │ │0  ▇████▅▄▃▃▃▃▃▅▇███▇▆▄▃▃▃▃▃▄▆████▇▄▃▃▃▃▃│ │   77.23 ⣇▄▄▌▟⠆▀▙⣦▐▄▄▄▌⠇▙▄⣴▄⠸⠸▄▄▌▄▖▙▟▐▝⣸ │ │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰·|··  RMS -10.3 dBFS │
  └───────────────────────┘ └─────────────────────────────────────────┘ └─────────────────────────────────────────┘ └──────────────────────────────────────────┘
  6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  WASD Move  E Full  / Library  \ Directory  * Favorite  H Home  R Replace  G Config  V Layout  C Theme  ~ Cmds  Z Help  QQ Quit           ▸ RUN  /  MINT · DESK
 
-Styled buffer FNV: 4c04e436a91526a0
+Styled buffer FNV: ea824ea68c14e453

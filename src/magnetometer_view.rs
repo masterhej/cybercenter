@@ -2,13 +2,14 @@
 //! synchronized 3-observatory volumetric fluxgate pickup coils & strip charts,
 //! interactive 3D geomagnetic perturbation vector hodogram (`dX, dY, dZ`), and
 //! GIC rate-of-change (`|dB/dt|` nT/min) storm intensity bench.
+use crate::holo::grid::format_utc;
+use crate::holo::grid::label as put_lbl;
 use crate::{
     holo::{
         self,
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, Box3D, StageBox25},
     },
     model::Snapshot,
@@ -51,13 +52,6 @@ pub(crate) fn common_times(arr: Option<&MagnetometerArray>) -> Vec<u64> {
 
 fn mag_ctrl(st: &SceneState) -> MagnetometerCtrl {
     st.tracking.map(|t| t.magnetometer).unwrap_or_default()
-}
-
-fn format_utc(ts: u64, fmt: &str) -> String {
-    i64::try_from(ts)
-        .ok()
-        .and_then(|t| sgp4::chrono::DateTime::from_timestamp(t, 0))
-        .map_or_else(|| "--".into(), |t| t.format(fmt).to_string())
 }
 
 fn pill_style(active: bool) -> ratatui::style::Style {
@@ -129,7 +123,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     }
     let cursor_utc = ctrl.resolved_utc(&times, st.tick);
     draw_subbar(buf, r, arr, cursor_utc, ctrl);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, arr, &times, cursor_utc, ctrl);
@@ -145,7 +139,7 @@ fn draw_header(
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " USGS GEOMAG / MAG ARRAY", bold(TEAL));
+    theme::fields(buf, head, " USGS GEOMAG / MAG ARRAY", bold(TEAL));
     if r.width >= 72 {
         let x0 = head.x + 26;
         write(
@@ -188,7 +182,7 @@ fn draw_status_badge(
     };
     if r.width >= 88 {
         right(buf, row(r, 0), badge, bold(col));
-    } else if r.height > 1 {
+    } else if r.height == 2 {
         write(buf, row(r, 1), badge, bold(col));
     }
 }
@@ -217,16 +211,18 @@ fn draw_subbar(
         " {} | {ax} ({unit}) |{vals}",
         format_utc(cursor_utc, "%Y-%m-%d %H:%MZ")
     );
-    write(buf, row(r, 1), &left, bold(MINT));
-    if r.width >= 86 {
+    let reading = if r.width >= 86 {
         let mode = if ctrl.tour_disabled || ctrl.pinned_utc.is_some() {
             "LOCK"
         } else {
             "TOUR"
         };
         let info = format!(" FOCUS {} / {mode} ", CODES[ctrl.station_focus % 3]);
-        right(buf, row(r, 1), &info, fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &info, fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &left, bold(MINT));
 }
 
 fn draw_body(
@@ -239,7 +235,7 @@ fn draw_body(
     ctrl: MagnetometerCtrl,
 ) {
     let wide = r.width >= 98 && r.height >= 16;
-    let body_h = r.height.saturating_sub(3);
+    let body_h = holo::grid::chart_height(r, st);
     let canvas = Rect::new(
         r.x,
         r.y + 2,
@@ -251,7 +247,7 @@ fn draw_body(
         let rail = Rect::new(canvas.right(), canvas.y, RAIL_W, canvas.height);
         draw_station_rail(buf, rail, st.ascii, arr, times, cursor_utc, ctrl);
     }
-    let foot = row(r, r.height - 1);
+    let foot = row(r, body_h + 2);
     let hint = if r.width >= 88 {
         " A/D View / W/S Minute / F Axis-Mode / T Tour-Lock / Drag 3D Orbit / +/- Zoom | USGS XYZ"
     } else {
@@ -537,13 +533,10 @@ fn render_canvas(
         u64::from(st.camera.zoom.to_bits()),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel(area, sig, |fb| {
+    if holo::grid::graphical(st) {
+        holo::grid::present(buf, area, sig, |fb| {
             draw_gpu_canvas(fb, &pal, st, arr, times, cursor_utc, ctrl, pulse_tick);
-        })
-    {
-        holo::register_rect(area);
+        });
         overlay_labels(buf, area, st, arr, times, cursor_utc, ctrl);
         return;
     }
@@ -1212,15 +1205,6 @@ fn overlay_labels(
     }
 }
 
-fn put_lbl(buf: &mut Buffer, area: Rect, rx: f32, ry: f32, text: &str, sty: ratatui::style::Style) {
-    let x = area.x + (rx.round().max(1.0) as u16).min(area.width.saturating_sub(2));
-    let y = area.y + (ry.round().max(0.0) as u16).min(area.height.saturating_sub(1));
-    let max_w = area.right().saturating_sub(x);
-    if max_w >= 3 {
-        write(buf, Rect::new(x, y, max_w, 1), text, sty);
-    }
-}
-
 fn overlay_array_labels(
     buf: &mut Buffer,
     area: Rect,
@@ -1235,12 +1219,15 @@ fn overlay_array_labels(
     let cx = f32::from(area.width) * 0.07;
     for (i, slot) in arr.iter().enumerate() {
         let y_head = f32::from(area.height) * (0.055 + i as f32 * 0.305);
-        put_lbl(
+        holo::grid::band(
             buf,
             area,
-            lx,
-            y_head,
-            &format!("{} {}  (+/-{scale:.0} {unit})", CODES[i], NAMES[i]),
+            [lx, y_head, f32::from(area.width) * 0.98],
+            &[
+                &format!("{} {}  (+/-{scale:.0} {unit})", CODES[i], NAMES[i]),
+                &format!("{} +/-{scale:.0} {unit}", CODES[i]),
+                CODES[i],
+            ],
             bold(station_ink(i)),
         );
         let cur_str = slot
@@ -1250,21 +1237,14 @@ fn overlay_array_labels(
         let y_coil = f32::from(area.height) * (0.295 + i as f32 * 0.305);
         put_lbl(buf, area, cx, y_coil, &cur_str, bold(station_ink(i)));
     }
-    overlay_utc_ticks(buf, area, times, 0.25, 0.965, f32::from(area.height) * 0.94);
-}
-
-fn overlay_utc_ticks(buf: &mut Buffer, area: Rect, times: &[u64], u0: f32, u1: f32, y_row: f32) {
-    let (Some(&t0), Some(&t1)) = (times.first(), times.last()) else {
-        return;
-    };
-    let span = t1.saturating_sub(t0);
-    for k in 0..=4 {
-        let f = k as f32 / 4.0;
-        let ts = t0 + ((span as f64) * f64::from(f)).round() as u64;
-        let lbl = format_utc(ts, "%H:%MZ");
-        let x = f32::from(area.width) * (u0 + f * (u1 - u0)) - if k == 4 { 6.0 } else { 0.0 };
-        put_lbl(buf, area, x, y_row, &lbl, fg(MUTED));
-    }
+    holo::grid::time_axis(
+        buf,
+        area,
+        times,
+        [0.25, 0.965, f32::from(area.height) * 0.94],
+        5,
+        "%H:%MZ",
+    );
 }
 
 fn overlay_hodogram_labels(
@@ -1275,20 +1255,21 @@ fn overlay_hodogram_labels(
     cursor_utc: u64,
     ctrl: MagnetometerCtrl,
 ) {
-    let caps = kitty::runtime_caps();
-    let (cw, ch) = (f32::from(caps.cell_w.max(1)), f32::from(caps.cell_h.max(1)));
+    let (cw, ch) = holo::grid::cell_size(area);
     let stage = hodogram_stage(
         st,
         ctrl,
         f32::from(area.width) * cw,
         f32::from(area.height) * ch,
     );
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        2.0,
-        1.0,
-        "3D PERTURBATION VECTOR (dX, dY, dZ nT) | DRAG TO ORBIT",
+        [2.0, 1.0, f32::from(area.width) - 1.],
+        &[
+            "3D PERTURBATION VECTOR (dX, dY, dZ nT) | DRAG TO ORBIT",
+            "3D PERTURBATION (nT)",
+        ],
         fg(TEAL),
     );
     for (p3, txt, col) in [
@@ -1330,18 +1311,19 @@ fn overlay_gic_labels(
     times: &[u64],
     cursor_utc: u64,
 ) {
-    let caps = kitty::runtime_caps();
-    let (cw, ch) = (f32::from(caps.cell_w.max(1)), f32::from(caps.cell_h.max(1)));
+    let (cw, ch) = holo::grid::cell_size(area);
     let gbox = gic_box_px(f32::from(area.width) * cw, f32::from(area.height) * ch);
     let (x0, y0, pw, ph) = gbox;
     let y1 = y0 + ph;
     let max_rate = gic_peak(arr).max(60.0);
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        2.0,
-        1.0,
-        &format!("GIC INDUCTION RATE |dB/dt| (PEAK {max_rate:.0} nT/m | CMO / BOU / TUC)"),
+        [2.0, 1.0, f32::from(area.width) - 1.],
+        &[
+            &format!("GIC INDUCTION RATE |dB/dt| (PEAK {max_rate:.0} nT/m | CMO / BOU / TUC)"),
+            &format!("|dB/dt| MAX {max_rate:.0} nT/m"),
+        ],
         bold(CORAL),
     );
     for (rate, txt, col) in [
@@ -1372,13 +1354,17 @@ fn overlay_gic_labels(
             put_lbl(buf, area, tx, py - 0.8, &tag, bold(MINT));
         }
     }
-    overlay_utc_ticks(
+    holo::grid::time_axis(
         buf,
         area,
         times,
-        x0 / (f32::from(area.width) * cw),
-        (x0 + pw) / (f32::from(area.width) * cw),
-        y1 / ch + 0.5,
+        [
+            x0 / (f32::from(area.width) * cw),
+            (x0 + pw) / (f32::from(area.width) * cw),
+            y1 / ch + 0.5,
+        ],
+        5,
+        "%H:%MZ",
     );
 }
 

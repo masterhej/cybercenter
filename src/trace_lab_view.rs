@@ -17,7 +17,7 @@ use crate::{
     palette::Palette,
     providers::trace_lab::{KernelLock, TraceLabSnapshot, TraceSpan},
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -101,11 +101,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         if blocked > 0 { CORAL } else { MINT },
     );
     draw_subbar(buf, r, &snap, sel, blocked, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -139,16 +139,18 @@ fn draw_subbar(
         delay,
         sp
     );
-    write(
+    let reading = if r.width >= 96 {
+        let mode = if c.pinned { "LOCK" } else { "SCAN" };
+        theme::trailing(buf, row(r, 1), &format!(" [+/-] DELAY / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
         buf,
-        row(r, 1),
+        reading,
         &txt,
         bold(if blocked > 0 { AMBER } else { MINT }),
     );
-    if r.width >= 96 {
-        let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" [+/-] DELAY / {mode} "), fg(TEAL));
-    }
 }
 
 fn render_holo(
@@ -171,11 +173,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 96),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         440,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -183,11 +185,8 @@ fn render_holo(
             1 => draw_wind_tunnel(fb, p, snap, phase, delay),
             _ => draw_lockbreaker(fb, p, snap, phase),
         },
-    ) {
-        overlay_labels(buf, r, snap, sel, c);
-    } else {
-        render_ascii(buf, r, snap, sel);
-    }
+    );
+    overlay_labels(buf, r, snap, sel, c);
 }
 
 fn draw_span_engine(
@@ -219,11 +218,12 @@ fn draw_span_engine(
         );
     }
     let n = snap.spans.len().clamp(1, 10);
-    let row_h = ((fb.h as f32 - 84.0) / n as f32).clamp(22.0, 108.0);
+    let rows = ext_ui::BarRows::new(fb, n);
+    let row_h = rows.height / 0.60;
     for (i, sp) in snap.spans.iter().take(n).enumerate() {
-        let cy = 36.0 + row_h * (i as f32 + 0.5);
+        let cy = rows.center(i);
         let sx = x0 + (sp.start_ms / total) * span_w;
-        let sw = (((sp.end_ms - sp.start_ms) / total) * span_w).max(8.0);
+        let sw = (((sp.end_ms - sp.start_ms) / total) * span_w).max(3.0);
         let self_w = ((sp.self_ms / total) * span_w).clamp(3.0, sw);
         let col = span_color(sp, primary, secondary, warn, alert);
         let focused = i == sel;
@@ -257,9 +257,9 @@ fn draw_span_engine(
             true,
         );
         if let Some(pid) = &sp.parent
-            && let Some(pi) = snap.spans.iter().position(|p| &p.id == pid)
+            && let Some(pi) = snap.spans.iter().take(n).position(|p| &p.id == pid)
         {
-            let py = 36.0 + row_h * (pi as f32 + 0.5);
+            let py = rows.center(pi);
             draw_bezier_conduit(
                 fb,
                 (sx - 4.0, py),
@@ -305,6 +305,7 @@ fn draw_wind_tunnel(
     // Hydraulic laminar-to-turbulent streamlines passing target monolith.
     let mid_x = fb.w as f32 * 0.48;
     let mid_y = fb.h as f32 * 0.50;
+    let scale = (fb.h as f32 / 340.).min(1.);
     for lane in 0..11 {
         let base_y = fb.h as f32 * (0.14 + lane as f32 * 0.072);
         let mut pts = Vec::with_capacity(24);
@@ -320,7 +321,7 @@ fn draw_wind_tunnel(
                 (-((x - mid_x) / 60.0).powi(2)).exp() * if base_y < mid_y { -28.0 } else { 28.0 };
             let swirl =
                 wake * (8.0 + turb * 34.0) * (t * 14.0 - phase * TAU * 2.0 + lane as f32).sin();
-            pts.push((x, base_y + deflect + swirl));
+            pts.push((x, base_y + scale * (deflect + swirl)));
         }
         stage25d::draw_conduit_pulse(
             fb,
@@ -332,14 +333,12 @@ fn draw_wind_tunnel(
             0.95,
         );
     }
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         0.45,
         0.28,
         5.5,
         Box3D::new(-1.5, 1.5, -1.0, 1.0, -1.0, 1.0),
-        [24.0, 24.0, 24.0, 24.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     stage25d::draw_glass_prism(
         fb,
@@ -374,7 +373,7 @@ fn draw_lockbreaker(fb: &mut PixelFb, pal: Palette, snap: &TraceLabSnapshot, pha
     let grid = color_rgb(pal.grid);
     let text = color_rgb(pal.text);
     let (cx, cy) = (fb.w as f32 * 0.50, fb.h as f32 * 0.50);
-    let core_r = (fb.w.min(fb.h) as f32 * 0.155).clamp(32.0, 140.0);
+    let core_r = (fb.w.min(fb.h) as f32 * 0.155).min(140.0);
     for mult in [1.32f32, 1.92, 2.48] {
         fb.ring_aa(
             cx,
@@ -495,7 +494,7 @@ fn draw_lock_jaw(
 }
 
 fn overlay_labels(buf: &mut Buffer, r: Rect, snap: &TraceLabSnapshot, sel: usize, c: ExtCtrl) {
-    if r.height < 6 || r.width < 32 {
+    if r.height < 6 {
         return;
     }
     let msg = match c.view % 3 {
@@ -524,12 +523,7 @@ fn overlay_labels(buf: &mut Buffer, r: Rect, snap: &TraceLabSnapshot, sel: usize
             )
         }
     };
-    write(
-        buf,
-        Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-        &msg,
-        bold(MINT),
-    );
+    theme::fields(buf, ext_ui::caption(r), &msg, bold(MINT));
 }
 
 fn draw_locks_rail(buf: &mut Buffer, r: Rect, locks: &[KernelLock], sel: usize) {

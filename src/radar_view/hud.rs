@@ -151,7 +151,7 @@ pub(crate) fn draw_storm_strip(
     } else {
         strip.width
     };
-    write(
+    theme::fields(
         buf,
         Rect::new(strip.x, strip.y, left_max, 1),
         &left_text,
@@ -442,7 +442,7 @@ fn draw_compact_ticker(buf: &mut Buffer, foot: Rect, active: Option<&Cyclone>, s
             },
         ),
     };
-    write(buf, foot, &text, bold(col));
+    theme::fields(buf, foot, &text, bold(col));
 }
 
 /// Braille / ASCII renderer for `2D RADAR` across all 6 `AirProjection` modes.

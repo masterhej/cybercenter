@@ -167,66 +167,25 @@ pub fn render(buf: &mut Buffer, rect: Rect, state: &SceneState, mode: StarfieldM
 }
 
 pub fn tab_rects(area: Rect, active: StarfieldMode) -> [(Rect, u8); 6] {
-    let mut out = [(Rect::default(), 0u8); 6];
+    let out = [(Rect::default(), 0u8); 6];
     if area.height < 8 || area.width < 30 {
         return out;
     }
     let bar = row(area, 0);
-    let start = tab_window_start(bar.width, active.index() as usize);
-    let mut x = bar.x + 1;
-    let max_x = bar.right();
-    for (idx, slot) in out.iter_mut().enumerate().skip(start) {
-        let mode = StarfieldMode::ALL[idx];
-        let w = (mode.label().len() as u16 + 2).min(max_x.saturating_sub(x));
-        if w < 3 {
-            break;
-        }
-        *slot = (Rect::new(x, bar.y, w, 1), idx as u8);
-        x = x.saturating_add(w + 1);
-    }
-    out
-}
-
-fn tab_window_start(width: u16, active: usize) -> usize {
-    let total: u16 = StarfieldMode::ALL
-        .iter()
-        .map(|m| m.label().len() as u16 + 3)
-        .sum::<u16>()
-        + 1;
-    if width >= total {
-        return 0;
-    }
-    let mut start = active;
-    let mut used = StarfieldMode::ALL[active].label().len() as u16 + 3;
-    while start > 0 {
-        let prev = StarfieldMode::ALL[start - 1].label().len() as u16 + 3;
-        if used + prev + 2 > width {
-            break;
-        }
-        used += prev;
-        start -= 1;
-    }
-    start
+    theme::tab_positions(
+        bar,
+        StarfieldMode::ALL.map(StarfieldMode::label),
+        active.index() as usize,
+    )
 }
 
 fn draw_tabs(buf: &mut Buffer, r: Rect, active: StarfieldMode, ascii: bool) {
-    theme::fill(buf, r, BAR);
-    let mut x = r.x + 1;
-    let start = tab_window_start(r.width, active.index() as usize);
-    for mode in &StarfieldMode::ALL[start..] {
-        let text = format!(" {} ", mode.label());
-        let w = (text.len() as u16).min(r.right().saturating_sub(x));
-        if w < 3 {
-            break;
-        }
-        let style = if *mode == active {
-            theme::selected()
-        } else {
-            fg(MUTED).bg(BAR)
-        };
-        write(buf, Rect::new(x, r.y, w, 1), &text, style);
-        x = x.saturating_add(w + 1);
-    }
+    let x = theme::paint_tabs(
+        buf,
+        r,
+        StarfieldMode::ALL.map(StarfieldMode::label),
+        active.index() as usize,
+    );
     draw_tab_hint(buf, r, x, ascii);
 }
 
@@ -651,6 +610,10 @@ fn braille_star(
             let lane = unit(s >> 16);
             (p * w, ((lane + p * 0.5).fract()) * h, ink, 3)
         }
+        StarfieldMode::NebulaCluster => {
+            let (x, y, brightness) = cluster_star(i, s, tick, w, h);
+            (x, y, ink, if brightness > 0.7 { 4 } else { 2 })
+        }
         _ => {
             let (sa, ca) = (unit(s) * TAU).sin_cos();
             let sp = 0.04 + unit(mix(s ^ 0x2545_f491)).powf(1.3) * 0.72;
@@ -662,7 +625,34 @@ fn braille_star(
     }
 }
 
+// Stratified distant stars keep even a narrow tile populated as nearby
+// stars move off the edges. One point per sector prevents overlap.
+fn distant_stars(buf: &mut Buffer, r: Rect, state: &SceneState, seed: u64) {
+    let cells = u64::from(r.width) * u64::from(r.height);
+    let n = (cells / 54).clamp(8, 96).min(cells);
+    let ink = if state.reduced_color {
+        Color::White
+    } else {
+        theme::pal().muted
+    };
+    for i in 0..n {
+        let s = mix(seed ^ (i + 23).wrapping_mul(0x517c_c1b7));
+        let pos = (i * cells / n) + s % (cells / n);
+        let x = (pos % u64::from(r.width)) as u16;
+        let y = (pos / u64::from(r.width)) as u16;
+        let ch = if (state.tick / 9).wrapping_add(s).is_multiple_of(23) {
+            '+'
+        } else {
+            '.'
+        };
+        buf[(r.x + x, r.y + y)].set_char(ch).set_fg(ink);
+    }
+}
+
 fn render_ascii(buf: &mut Buffer, rect: Rect, state: &SceneState, mode: StarfieldMode, seed: u64) {
+    if state.tiled {
+        distant_stars(buf, rect, state, seed);
+    }
     let w = f64::from(rect.width.max(1));
     let h = f64::from(rect.height.max(1));
     let count = ((rect.width as usize * rect.height as usize) / 8).clamp(8, 180);
@@ -682,6 +672,16 @@ fn render_ascii(buf: &mut Buffer, rect: Rect, state: &SceneState, mode: Starfiel
             .set_char(ch)
             .set_fg(fg_col);
     }
+}
+
+fn cluster_star(i: usize, s: u64, tick: u64, w: f64, h: f64) -> (f64, f64, f64) {
+    let t = tick as f64 * 0.012;
+    let (cx, cy) = [(0.22, 0.39), (0.5, 0.61), (0.78, 0.32)][i % 3];
+    let r = unit(s >> 16);
+    let (dy, dx) = (unit(s) * TAU).sin_cos();
+    let x = (cx + 0.21 * r * dx + t * 0.025).fract();
+    let y = cy + 0.28 * r * dy + 0.03 * t.sin();
+    (w * x, h * y, 0.95 - 0.85 * r)
 }
 
 fn ascii_star_pos(
@@ -706,7 +706,29 @@ fn ascii_star_pos(
             let p = (unit(s) + tick as f64 * (0.012 + unit(s >> 8) * 0.012)).fract();
             (p * w, ((unit(s >> 16) + p * 0.5).fract()) * h, p)
         }
-        _ => {
+        StarfieldMode::NebulaCluster => cluster_star(i, s, tick, w, h),
+        StarfieldMode::PulsarArray => {
+            let a = 0.44 + (tick as f64 * 0.03).sin() * 0.24;
+            let r = (unit(s) - 0.5) * w.min(2. * h) * 0.95;
+            let (x, y) = if i.is_multiple_of(2) {
+                (r * a.sin(), -r * a.cos())
+            } else {
+                let radius = 0.18 * w.min(2. * h);
+                let (dy, dx) = (unit(s) * TAU).sin_cos();
+                (dx * radius, dy * radius)
+            };
+            (w * 0.54 + x, h * 0.52 + y * 0.5, 1. - r.abs() / h)
+        }
+        StarfieldMode::WarpTunnel => {
+            let t = tick as f64 * 0.022;
+            let phase = ((i % 4) as f64 * 0.25 + t * 0.4).fract();
+            let radius = (0.08 + phase * 0.5) * w.min(2. * h);
+            let (dy, dx) = (unit(s) * TAU).sin_cos();
+            let x = w * (0.5 + t.sin() * 0.08) + radius * dx;
+            let y = h * (0.5 + (t * 0.7).cos() * 0.08) + radius * dy * 0.5;
+            (x, y, phase)
+        }
+        StarfieldMode::DeepSpace => {
             let rate = 0.005 + unit(s >> 8) * 0.008;
             let depth = (unit(s >> 16) + tick as f64 * rate).fract();
             let x = ((unit(s) - 0.5) * (0.2 + depth * 1.6) + 0.5) * w;
@@ -724,6 +746,7 @@ mod tests {
     fn test_state(tick: u64, ascii: bool, reduced: bool) -> SceneState<'static> {
         static EMPTY: OnceLock<BTreeMap<String, crate::model::Snapshot>> = OnceLock::new();
         SceneState {
+            tiled: false,
             tick,
             clock: 1_791_072_000,
             seed: 42,
@@ -789,6 +812,24 @@ mod tests {
                 let mut ascii_buf = Buffer::empty(rect);
                 render(&mut ascii_buf, rect, &test_state(45, true, true), mode, 0);
                 assert!(ascii_buf.content.iter().all(|c| c.symbol().is_ascii()));
+            }
+        }
+    }
+
+    #[test]
+    fn tiny_character_fields_keep_distinct_patterns_as_the_camera_moves() {
+        for tick in [0, 1, 42, 72, 192, 540] {
+            let mut state = test_state(tick, true, true);
+            state.tiled = true;
+            let mut frames = Vec::new();
+            for mode in StarfieldMode::ALL {
+                let area = Rect::new(3, 7, 16, 4);
+                let mut buf = Buffer::empty(area);
+                render(&mut buf, area, &state, mode, 0);
+                let n = buf.content.iter().filter(|p| p.symbol() != " ").count();
+                assert!(n >= 8, "sparse {mode:?} at {tick}");
+                assert!(!frames.contains(&buf), "duplicate {mode:?} at {tick}");
+                frames.push(buf);
             }
         }
     }

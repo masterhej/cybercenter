@@ -1,26 +1,26 @@
 ▌≡ CYBERCENTER ┃ Ocean / Shipping           ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
  ┏━━ ▸ [1] OCEAN CARGO RADAR ─────────────────────────────────────── [DEMO] ━━┓
- ┃ OCEAN CARGO RADAR                                                    [SCAN]┃
- │ NORTH SEA / SKAGERRAK | KYSTVERKET / ARCHIVE 2026-12-19                    │
- │ CARGO + TANKER | 11 visible                                                │
- │ CARGO / FRIGG W                                                            │
- │ 11.8 ┌ SAVE AS DESK ────────────────────────────────────────────────┐      │
- │ 09:31│ Copy all 2 instruments to an editable desk.                  │      │
- │ A/D S│ The original collection will stay available.                 │      │
- ┃      │                                                              │      ┃
+ ┃NORTH SEA / SKAGERRAK | KYSTVERKET / ARCHIVE 2026-12-19                     ┃
+ │CARGO + TANKER / 11 SHIPS                                                   │
+ │11.8 kt / FRIGG W                                                           │
+ │▀▀⢰▄▄▄▄▄⡤▄⢤⡤⠄▄▄⡶▄▄▄▄▄▄▄▄⢶⣠▟▀⡳⠦▄▄⣀⣀▖⠤⠤▄▄▄⢶▄▄▄▄▄▄▄▄▄▄▄▄⡆▀⣀⣀⣀⣀⣀⣀CARGO⣀⣀⣀⣀⣀⣀⣀⡀▀▀│
+ │▀▀▐⣠⠔⠖┌ SAVE AS DESK ────────────────────────────────────────────────┐⣉⣉⣉⡁▀▀│
+ │▀▀▐⠄▀⠄│ Copy all 2 instruments to an editable desk.                  │⠒⠒⠒⠂▀▀│
+ │▀▀⢀⣀⣃⣠│ The original collection will stay available.                 │▀▀▀▀▀▀│
+ ┃▀▀⠈⠉⠉⠉│                                                              │⠶⠶⠶▀▀▀┃
  ┗━━────│ DESK NAME                                                    │age ━━┛
         │  Shipping desk_                                              │
  ┌ [2] H│ Ctrl+U Clear name                                            │ DEMO ┐
- │ HARBO│                                                              │      │
+ │ HARBO│                                                              │E     │
  │ BALTI│                                                              │      │
- │  VESS│                                                              │      │
- │> SILJ│  Enter Save & replace   Esc Cancel                           │      │
- │  MEGA└──────────────────────────────────────────────────────────────┘      │
- │  BALTIC PRINCESS  PASSENGER 18.2kt COG 276°  TURKU                         │
- │  NESTE TEMPERA    TANKER    12.6kt COG  84°  PORVOO                        │
- │  FINNMAID         CARGO     16.8kt COG 242°  VUOSAARI                      │
+ │⠋▀▀▀▘▀│                                                              │▖⢀⡀▙▐⠉│
+ │▘▀▀▀▀▀│  Enter Save & replace   Esc Cancel                           │⣀⡸⠁▖▚▝│
+ │▖▄▄▄▄▄└──────────────────────────────────────────────────────────────┘⢡⡆▀▌▐▌│
+ │▖▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▌⠐▌▄▌⠁⠰⠓⠉⠙⠋⠐⠞⠫▄⠖▘⣰⠏⠁⢀⣀⡀▄▌▐⠓▐▄▄⣸⠂▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▗▌▚⠈▄▜▌⠈▘⡴▗│
+ │▖▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▌▘▛▀▘▐▘▝▐▘▀▘▛▀⠁⢀⡺⠧▘⠒⠚⠉⠉⠙⠒⠦⠤⠤⢤⠇▀▜▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⣠▌▝▀▀⠏⠇▛▘▝⣠│
+ │ SILJA SERENADE  PASSENGER  19.4kt                                          │
  └────────────────────────────────────────────────────────────────────────────┘
  2 channels ────────────────────────────────────────────────────────────────────
  WASD Move  E Engage  / Library  \ Directory  * Favorite  H Home          ▸ RUN
 
-Styled buffer FNV: f7675a881b0eb3bd
+Styled buffer FNV: 5d841c064b9c5e1e

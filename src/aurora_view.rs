@@ -10,7 +10,7 @@ use crate::{
     holo::{
         self, Signature, braille, color_rgb,
         fb::{self, PixelFb},
-        kitty, stage25d,
+        stage25d,
     },
     maps,
     model::{AuroraForecast, KpPhase, Snapshot, SolarWind},
@@ -819,13 +819,17 @@ pub(crate) fn render_ctrl(buf: &mut Buffer, area: Rect, state: &SceneState, ctrl
         render_missing(buf, area, snap, fresh);
         return;
     };
-    render_time_strip(buf, row(area, 1), model, ctrl, state.ascii);
+    // A single row can be only 12 pixels, below the renderer's minimum.
+    // Keep both the freshness badge and the visibility caveat on small grids.
+    let lines = if state.tiled && area.height == 4 {
+        1
+    } else {
+        render_time_strip(buf, row(area, 1), model, ctrl, state.ascii);
+        2
+    };
     let legend_y = area.height - 1;
-    let body_h = area.height.saturating_sub(3);
-    if body_h > 0 {
-        let body = Rect::new(area.x, area.y + 2, area.width, body_h);
-        render_body(buf, body, state, model, ctrl, fresh.is_dimmed());
-    }
+    let body = Rect::new(area.x, area.y + lines, area.width, legend_y - lines);
+    render_body(buf, body, state, model, ctrl, fresh.is_dimmed());
     let flags = (fresh.is_dimmed(), state.ascii, state.reduced_color);
     render_legend(buf, row(area, legend_y), ctrl, flags);
 }
@@ -1328,11 +1332,8 @@ fn render_visual_slot(
     let obs = (state.observer.1, state.observer.2);
     let pal = theme::pal();
     let sig = aurora_sig(model, ctrl, dim, obs, holo::palette_hash(pal));
-    let gpu_drawn = kitty::render_panel_raw(plot, sig, |pix| {
-        render_gpu(pix, model, ctrl, dim, obs);
-    });
-    if gpu_drawn {
-        holo::register_rect(plot);
+    if holo::grid::graphical(state) {
+        holo::grid::present(buf, plot, sig, |pix| render_gpu(pix, model, ctrl, dim, obs));
     } else {
         let flags = (dim, state.ascii, state.reduced_color);
         render_fallback_with_sig(buf, plot, model, ctrl, obs, flags, sig);
@@ -2594,7 +2595,7 @@ fn sample_profile_fallback(
 mod tests {
     use super::*;
     use crate::{
-        holo::kitty::{GpuCaps, GpuMode},
+        holo::kitty::{self, GpuCaps, GpuMode},
         model::{KpPeriod, SolarWindMinute},
         palette::ThemeId,
     };
@@ -2608,6 +2609,7 @@ mod tests {
         demo: bool,
     ) -> SceneState<'a> {
         SceneState {
+            tiled: false,
             tick,
             clock,
             seed: 7,

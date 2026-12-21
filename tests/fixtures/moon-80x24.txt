@@ -18,9 +18,9 @@
  ┃         ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀           SYNODIC ILLUMINATION CYCLE        ┃
  ┃           ▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀                    ⢀⣀⠠⠤⠒⠒⠉⠉⠉⠉⠉⠉⠒⠒⠤⢤⣀⡀         ┃
  ┃               ▀▀▀▀▀▀▀▀▀▀                ⣀⣀⣀⡤⠤⠖⠒⠉⠉⢕⢸⠅⠅⢐⢐⢐⢐⢐⢐⢐⢐⠅⠅⢐⠁⠈⠉⠒⠲⠤⢤⣀⣀⣀ ┃
- ┃                                         NEW     1Q     FULL    3Q      NEW ┃
+ ┃                                         NEW    1Q      FULL     3Q     NEW ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
  6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
  ◆ LUNAR PHASE  E Back  R Replace  Esc Back               ▸ RUN  /  MINT · FULL
 
-Styled buffer FNV: e781795d40844487
+Styled buffer FNV: 7f0879438f5a22e7

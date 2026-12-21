@@ -8,19 +8,19 @@
 │   HARBOR BASIN        FEED │  OCEAN CARGO RADAR / HARBOR BASIN
 │   OCEAN CARGO RADAR  MIXED │  Lead channel   /   OCEAN CARGO RADAR
 │   GATUN            ARCHIVE │ ┌ PREVIEW ──────────────────────── DEMO PREVIEW ┐
-│   PORT OF LA       ARCHIVE │ │ OCEAN CARGO RADAR                       [SCAN]│
-│                            │ │ NORTH SEA / SKAGERRAK | KYSTVERKET / ARCHIVE 2│
-│                            │ │ CARGO + TANKER | 11 visible                   │
-│                            │ │ CARGO / FRIGG W                               │
-│                            │ │ 11.8 kt | 175 deg | report 09:31:08 UTC       │
-│                            │ │ 09:31:30 UTC | NOT FOR NAVIGATION             │
-│                            │ │ A/D Sector  W/S Ship  V Class                 │
-│                            │ │                                               │
-│                            │ │                                               │
-│                            │ │                                               │
-│                            │ │                                               │
+│   PORT OF LA       ARCHIVE │ │NORTH SEA / SKAGERRAK | KYSTVERKET             │
+│                            │ │CARGO + TANKER / 11 SHIPS                      │
+│                            │ │11.8 kt / FRIGG W                              │
+│                            │ │▀⢀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+│                            │ │▀▐▀⢀▀▐⠺▘▀▀▀▀▀⢀⡴⠚⠦⠆▜⠒⢄⠋▄▄▐▌▄▄▄⠄▄▄▐▌⠤⠤⠤CARGO⠤⠤⠤⠄▀│
+│                            │ │▀▐⡲⠏⠉⠉⠉⠉⠉▀⠉⠉⢹⠋⡹⠻▐⠆⠬⠻⢀⢤⡀⣀⡠⠕⠋⠉⠁⠹⣥▖⢙▌▀▀11.8 kt▀▀▀▀│
+│                            │ │▀▐⠈⣀⡠⠞⠤⠤⠤▄⠤⠤⠤⠤⠦⠴⠥⡧⠴⠤⠬⠈⠉⠆▄▄⡴⢧▌⡂⡈⠳⢄▌⣉⣉⣉⣉⣉⣉⣉⣉⣉⣉⣉⡁▀│
+│                            │ │▀▐⠁⠓⠑⠢▖⣀⣀▄⣀⣀▐⣀⣣⣀⣓⡗⣋⣀▌⣀⣃⣈▚▌⣠▞▐▚⢒⣪▛▌▀▀COURSE▀▀▀▘▀│
+│                            │ │▀▐⠙▄▀▐⠈⢐⣢⡀⠭⠭⠭⠉⠦⣍⡉▌⣉⡭⠟⠁⣀⣀⣉▘⣈▀⠫▛⠭⠥⠂▌▀▀175 deg▀▀▀▀│
+│                            │ │▀⠐⠚▀⠓⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒▀⠒⠚▀⠒▀⠒⠒⠒⠒⠒⠒⠒⠒⠂⣀⣀⣀⣀⣀⢀⣀⣀⣀⣀⣀⡀▀│
+│                            │ │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▘▀▝▀▀▘▀▝⠇▀│
 └────────────────────────────┘ └───────────────────────────────────────────────┘
 
  Enter Open collection   Esc Close
 
-Styled buffer FNV: bfa860dc986f99f0
+Styled buffer FNV: db47302d4038395c

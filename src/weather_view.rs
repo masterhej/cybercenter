@@ -193,6 +193,10 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, state: &SceneState, s: &Snapshot
     }
     theme::right(buf, head, &pos, fg(MUTED));
     let wide = r.width >= 96 && r.height >= 20 && s.weather.len() > 1;
+    if !wide && state.tiled && holo::grid::fits(r, state) {
+        let body = Rect::new(r.x, r.y + 1, r.width, r.height - 1);
+        return weather_tile(buf, body, c, state.tick);
+    }
     let current_h = conditions_height(r.height, wide);
     let current = Rect::new(
         r.x,
@@ -349,6 +353,97 @@ fn city_compare(buf: &mut Buffer, r: Rect, weather: &[CityWeather], selected: us
 fn clip_city(name: &str, max: usize) -> String {
     name.chars().take(max).collect()
 }
+fn weather_tile(buf: &mut Buffer, body: Rect, city: &CityWeather, tick: u64) {
+    let forecast = if city.days.is_empty() || body.height < 7 {
+        0
+    } else {
+        (body.height / 2).clamp(4, 8)
+    };
+    let now = Rect {
+        height: body.height - forecast,
+        ..body
+    };
+    let w = (now.width * 2 / 5).min(now.height * 5);
+    let icon = Rect { width: w, ..now };
+    let sky = Sky::from(city.code);
+    let sig = sig_hash(&[525, sky as u64, tick / 4, palette_hash(theme::pal()) as u64]);
+    holo::grid::present(buf, icon, sig, |fb| {
+        fb.fill_bg(color_rgb(theme::pal().panel));
+        draw_sky_gpu(
+            fb,
+            (0., 0., fb.w as f32, fb.h as f32),
+            sky,
+            (tick / 4) as f32 * 0.14,
+            true,
+        );
+    });
+    let live = Rect::new(icon.right() + 1, now.y, now.width - w - 1, now.height);
+    tile_readings(buf, live, city);
+    if forecast > 0 {
+        let outlook = Rect::new(body.x, now.bottom(), body.width, forecast);
+        tile_forecast(buf, outlook, &city.days, tick);
+    }
+}
+
+fn tile_readings(buf: &mut Buffer, r: Rect, c: &CityWeather) {
+    let temp = format!("{:.1}°C", c.temperature);
+    let sky = describe(c.code);
+    let feels = number(c.feels, 0);
+    let rh = number(c.humidity, 0);
+    let wind = number(c.wind_ms, 1);
+    if r.width >= 21 && r.height >= 4 {
+        write(buf, row(r, 0), &format!("{temp}  {sky}"), bold(TEXT));
+        write(
+            buf,
+            row(r, 1),
+            &format!("Feels {feels}°  RH {rh}%"),
+            fg(MUTED),
+        );
+        write(buf, row(r, 2), &format!("Wind {wind} m/s"), fg(TEAL));
+        if let Some((_, time)) = c.local_time.split_once('T') {
+            theme::ellipsize(buf, row(r, 3), &format!("Local {time}"), fg(MUTED));
+        }
+    } else {
+        write(buf, row(r, 0), &temp, bold(TEXT));
+        theme::ellipsize(buf, row(r, 1), sky, bold(MINT));
+        write(buf, row(r, 2), &format!("{wind} m/s"), fg(TEAL));
+        write(buf, row(r, 3), &format!("RH {rh}%"), fg(MUTED));
+        write(buf, row(r, 4), &format!("Feels {feels}°"), fg(TEXT));
+    }
+}
+
+/// Keep whole day cards. Share one image across the strip so the daily
+/// icons move and invalidate together as the terminal resizes.
+fn tile_forecast(buf: &mut Buffer, r: Rect, days: &[ForecastDay], tick: u64) {
+    let n = (r.width / 7).min(days.len() as u16).min(7);
+    let days = &days[..usize::from(n)];
+    let rain = u16::from(r.height >= 6);
+    theme::fill(buf, row(r, 0), BAR);
+    for (i, d) in days.iter().enumerate() {
+        let x = r.x + i as u16 * r.width / n;
+        let w = r.x + (i as u16 + 1) * r.width / n - x;
+        let mut center = |y, t: &str, ink| {
+            let pad = w.saturating_sub(t.chars().count() as u16) / 2;
+            write(buf, Rect::new(x + pad, r.y + y, w - pad, 1), t, fg(ink));
+        };
+        center(0, &weekday(d), TEAL);
+        center(
+            r.height - 1 - rain,
+            &format!("{}/{}", number(d.high, 0), number(d.low, 0)),
+            TEXT,
+        );
+        if rain > 0 {
+            center(r.height - 1, &format!("{}%", number(d.rain_pct, 0)), MUTED);
+        }
+    }
+    let strip = Rect::new(r.x, r.y + 1, r.width, r.height - 2 - rain);
+    let key = forecast_key(days, tick);
+    holo::grid::present(buf, strip, key, |fb| {
+        fb.fill_bg(color_rgb(theme::pal().panel));
+        sky_strip(fb, days, tick);
+    });
+}
+
 fn conditions(buf: &mut Buffer, r: Rect, c: &CityWeather, tick: u64, ascii: bool) {
     if r.is_empty() {
         return;
@@ -462,36 +557,43 @@ fn render_forecast_strip_gpu(strip: Rect, days: &[ForecastDay], tick: u64) -> bo
     if strip.is_empty() || days.is_empty() {
         return false;
     }
+    kitty::render_panel(strip, forecast_key(days, tick), |fb| {
+        sky_strip(fb, days, tick)
+    })
+}
+
+fn forecast_key(days: &[ForecastDay], tick: u64) -> u64 {
     let codes = days.iter().fold(0u64, |acc, d| {
         acc.wrapping_mul(31)
             .wrapping_add(Sky::from(d.code) as u64 + 1)
     });
-    let sig = sig_hash(&[
+    sig_hash(&[
         522,
         days.len() as u64,
         codes,
         tick / 4,
         palette_hash(theme::pal()) as u64,
-    ]);
-    kitty::render_panel(strip, sig, |fb| {
-        let phase = (tick / 4) as f32 * 0.14;
-        let n = days.len() as f32;
-        let edge = color_rgb(theme::pal().grid);
-        for (i, d) in days.iter().enumerate() {
-            let x0 = (i as f32 * fb.w as f32) / n;
-            let x1 = ((i + 1) as f32 * fb.w as f32) / n;
-            if i > 0 {
-                fb.vline_1px(x0.round() as usize, edge, 0.25, 3);
-            }
-            draw_sky_gpu(
-                fb,
-                (x0, 0.0, (x1 - x0).max(1.0), fb.h as f32),
-                Sky::from(d.code),
-                phase + i as f32 * 0.7,
-                false,
-            );
+    ])
+}
+
+fn sky_strip(fb: &mut PixelFb, days: &[ForecastDay], tick: u64) {
+    let phase = (tick / 4) as f32 * 0.14;
+    let n = days.len() as f32;
+    let edge = color_rgb(theme::pal().grid);
+    for (i, d) in days.iter().enumerate() {
+        let x0 = (i as f32 * fb.w as f32) / n;
+        let x1 = ((i + 1) as f32 * fb.w as f32) / n;
+        if i > 0 {
+            fb.vline_1px(x0.round() as usize, edge, 0.25, 3);
         }
-    })
+        draw_sky_gpu(
+            fb,
+            (x0, 0.0, (x1 - x0).max(1.0), fb.h as f32),
+            Sky::from(d.code),
+            phase + i as f32 * 0.7,
+            false,
+        );
+    }
 }
 
 fn day_card(buf: &mut Buffer, r: Rect, d: &ForecastDay, skip_art: bool, ascii: bool) {

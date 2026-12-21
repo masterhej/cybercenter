@@ -1,21 +1,15 @@
 //! Presentation shared by the instrument modules. Geometry is expressed
 //! relative to one canvas so cell picks agree with both pixel backends.
 use crate::{
-    catalog::Kind,
     holo::{
         self, color_rgb,
-        fb::{MAX_FB_H, MAX_FB_W, PixelFb},
-        kitty,
+        fb::PixelFb,
         stage25d::{Box3D, OrthoCam25, lerp_rgb, scale_rgb},
     },
     theme,
 };
 use ratatui::{buffer::Buffer, layout::Rect};
-use std::{
-    cell::RefCell,
-    collections::VecDeque,
-    hash::{DefaultHasher, Hash, Hasher},
-};
+use std::hash::{DefaultHasher, Hash, Hasher};
 
 pub(super) const MONTHS: [&str; 12] = [
     "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC",
@@ -91,22 +85,6 @@ pub(super) fn palette_hash() -> u32 {
     ]) as u32
 }
 
-/// Above and below are the rows reserved for this instrument's readout.
-/// Rendering and picking always share these bounds and the fallback rule.
-pub(super) fn canvas(
-    kind: Kind,
-    r: Rect,
-    state: &crate::scenes::SceneState,
-    (above, below): (u16, u16),
-) -> Option<Rect> {
-    let (w, h) = kind.info().size.graphics?;
-    if state.ascii || state.reduced_color || r.width < w || r.height < h {
-        return None;
-    }
-    let height = r.height.checked_sub(above)?.checked_sub(below)?;
-    (height > 0).then(|| Rect::new(r.x, r.y + above, r.width, height))
-}
-
 /// Cell centers in the same normalized coordinates used by the renderer.
 pub(super) struct Hit {
     pub area: Rect,
@@ -135,6 +113,15 @@ pub(super) fn camera(
 ) -> OrthoCam25 {
     let (yaw, pitch) = angles(yaw, pitch);
     OrthoCam25::new(yaw, pitch, x, y, scale, distance)
+}
+
+/// Fit equal lengths along the screen axes to the same number of pixels.
+/// Keep the instrument inside both limits, including on narrow terminal fonts.
+pub(super) fn fitted_scale(area: Rect, limits: Point) -> Point {
+    let (w, h) = pixels(area);
+    let (w, h) = (w.max(1) as f32, h.max(1) as f32);
+    let px = (w * limits.0).min(h * limits.1);
+    (px / w, px / h)
 }
 
 /// A parallel projection for comparing multiple maps, clocks and columns.
@@ -238,6 +225,16 @@ impl Dial {
         );
         Self { stage, yaw }
     }
+    pub fn fitted(mut self, area: Rect) -> Self {
+        // Preserve the centre of the world box, including the bars above
+        // the clock face. The tilt of the camera determines foreshortening.
+        let centre = self.stage.at(0., 0.16, 0.);
+        self.stage.scale = fitted_scale(area, self.stage.scale);
+        let moved = self.stage.at(0., 0.16, 0.);
+        self.stage.origin.0 += centre.0 - moved.0;
+        self.stage.origin.1 += centre.1 - moved.1;
+        self
+    }
     pub fn key(self) -> u64 {
         self.stage.key() ^ (u64::from(self.yaw.to_bits()) << 32)
     }
@@ -267,111 +264,15 @@ pub(super) fn present(
     area: Rect,
     tag: u16,
     selection: impl Hash,
-    mut draw: impl FnMut(&mut PixelFb),
+    draw: impl FnMut(&mut PixelFb),
 ) {
     let mut signature = DefaultHasher::new();
     (tag, palette_hash(), selection).hash(&mut signature);
     let key = signature.finish();
-    if !kitty::render_panel_raw(area, key, &mut draw) {
-        thread_local! {
-            static FRAMES: RefCell<HalfBlocks> = RefCell::default();
-        }
-        FRAMES.with_borrow_mut(|frames| frames.present(buf, area, key, draw));
-    }
-    holo::register_rect(area);
+    holo::grid::present(buf, area, key, draw);
 }
 
-// At one sample per half cell, pixel-sized reticles obscure entire data
-// series. Draw once at an integral multiple, then reduce to terminal cells.
-// Keep just the small, finished frames for static panels on a busy desk.
-#[derive(Default)]
-struct HalfBlocks {
-    scratch: PixelFb,
-    recent: VecDeque<(u64, PixelFb)>,
-}
-
-fn half_size(area: Rect) -> (usize, usize, usize) {
-    let w = usize::from(area.width).min(MAX_FB_W as usize);
-    let h = (2 * usize::from(area.height)).min(MAX_FB_H as usize);
-    let multiple = (MAX_FB_W as usize / w.max(1))
-        .min(MAX_FB_H as usize / h.max(1))
-        .min(5);
-    (w, h, multiple)
-}
-
-impl HalfBlocks {
-    fn present(&mut self, buf: &mut Buffer, area: Rect, key: u64, draw: impl FnOnce(&mut PixelFb)) {
-        let (w, h, scale) = half_size(area);
-        let hit = self
-            .recent
-            .iter()
-            .position(|(sig, f)| *sig == key && (f.w, f.h) == (w, h));
-        if let Some(index) = hit {
-            let entry = self.recent.remove(index).unwrap();
-            entry.1.present_halfblock(buf, area);
-            self.recent.push_front(entry);
-            return;
-        }
-        let mut frame = if self.recent.len() >= 6 {
-            self.recent.pop_back().unwrap().1
-        } else {
-            PixelFb::default()
-        };
-        frame.resize_no_clear(w, h);
-        if scale == 1 {
-            draw(&mut frame);
-        } else {
-            self.scratch.resize_no_clear(w * scale, h * scale);
-            draw(&mut self.scratch);
-            reduce(&self.scratch, &mut frame, scale);
-        }
-        frame.present_halfblock(buf, area);
-        self.recent.push_front((key, frame));
-    }
-}
-
-// A quarter of the brightest sample keeps thin, isolated traces legible.
-// Use an actual sample for the highlight so crossing strokes retain hue.
-fn reduce(source: &PixelFb, target: &mut PixelFb, scale: usize) {
-    let src = source.rgba.as_chunks::<4>().0;
-    let n = (scale * scale) as u32;
-    for (i, out) in target.rgba.as_chunks_mut::<4>().0.iter_mut().enumerate() {
-        let base = (i / target.w * source.w + i % target.w) * scale;
-        let mut sum = [0u32; 3];
-        let mut peak = [0u32; 3];
-        let mut luminance = 0;
-        for y in 0..scale {
-            let start = base + y * source.w;
-            for &[r, g, b, _] in &src[start..start + scale] {
-                let [r, g, b] = [r, g, b].map(u32::from);
-                sum[0] += r;
-                sum[1] += g;
-                sum[2] += b;
-                let brightness = r + 2 * g + b;
-                if brightness > luminance {
-                    peak = [r, g, b];
-                    luminance = brightness;
-                }
-            }
-        }
-        for j in 0..3 {
-            out[j] = ((sum[j] * 3 + (peak[j] + 2) * n) / (4 * n)) as u8;
-        }
-        out[3] = 255;
-    }
-}
-
-/// Native and half-block backends have different pixel aspect ratios. Use
-/// the same dimensions as the active presenter for fitted camera hit tests.
-pub(super) fn pixels(area: Rect) -> (usize, usize) {
-    let caps = kitty::runtime_caps();
-    if caps.enabled() && kitty::is_active() {
-        holo::fb::fit_fb_size(area.width, area.height, caps.cell_w, caps.cell_h)
-    } else {
-        let (w, h, scale) = half_size(area);
-        (w * scale, h * scale)
-    }
-}
+pub(super) use crate::holo::grid::{legend, pixels, tag};
 
 pub(super) fn angles(yaw: f32, pitch: f32) -> (f32, f32) {
     let quant = |a: f32| (a * 96.0).round() / 96.0;
@@ -417,6 +318,10 @@ pub(super) fn readout(buf: &mut Buffer, r: Rect, lines: &[&str]) -> Rect {
     let p = theme::pal();
     let mut offset = 0;
     if r.is_empty() {
+        return Rect::default();
+    }
+    if r.width >= 16 && r.height <= 3 && lines.len() >= 3 {
+        holo::grid::readings(buf, r, [lines[0], lines[1], lines[2]]);
         return Rect::default();
     }
     let limit = usize::from(r.width);
@@ -738,28 +643,6 @@ pub(super) fn rgb([r, g, b]: Ink) -> ratatui::style::Style {
 mod tests {
     use super::*;
 
-    #[test]
-    fn half_block_cache_reuses_pixels_at_another_origin_and_evicts_old_frames() {
-        let mut cache = HalfBlocks::default();
-        let (a, b) = (Rect::new(0, 0, 32, 8), Rect::new(11, 9, 32, 8));
-        let mut buf = Buffer::empty(Rect::new(0, 0, 47, 18));
-        cache.present(&mut buf, a, 0, |fb| fb.fill_bg([10, 70, 80]));
-        cache.present(&mut buf, b, 0, |_| panic!("unnecessary redraw"));
-        assert_eq!(buf[(0, 0)], buf[(11, 9)]);
-        assert_eq!(buf[(42, 16)].symbol(), "▀");
-        assert_eq!(buf[(43, 16)].symbol(), " ");
-        for i in 1..=5 {
-            cache.present(&mut buf, a, i, |fb| fb.fill_bg([20, 40, 80]));
-        }
-        cache.present(&mut buf, b, 0, |_| panic!("unnecessary redraw"));
-        cache.present(&mut buf, a, 6, |fb| fb.fill_bg([250, 240, 210]));
-        assert_eq!(cache.recent.len(), 6);
-        assert!(!cache.recent.iter().any(|(key, _)| *key == 1));
-        assert_ne!(buf[(0, 0)], buf[(11, 9)]);
-        let changed = Rect::new(0, 0, 24, 7);
-        cache.present(&mut buf, changed, 0, |fb| fb.fill_bg([22, 33, 44]));
-        assert_ne!(buf[(0, 0)], buf[(11, 9)]);
-    }
     #[test]
     fn discrete_readings_stay_under_their_labels_even_with_gaps() {
         let area = Rect::new(4, 2, 76, 11);

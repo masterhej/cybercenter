@@ -711,6 +711,7 @@ mod tests {
         crate::holo::kitty::suppress_frame();
         let snapshots = std::collections::BTreeMap::new();
         let state = SceneState {
+            tiled: false,
             tick,
             clock: 0,
             seed: 42,

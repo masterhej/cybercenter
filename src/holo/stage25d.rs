@@ -431,6 +431,31 @@ pub struct StageBox25 {
 }
 
 impl StageBox25 {
+    /// Instrument chambers use small symmetric margins. An absolute bezel
+    /// measured in pixels can consume most of a short dashboard viewport.
+    pub(crate) fn chamber(yaw: f32, pitch: f32, persp_d: f32, bounds: Box3D, fb: &PixelFb) -> Self {
+        Self::framed(yaw, pitch, persp_d, bounds.corners(), fb)
+    }
+
+    /// Fit the outline of a tapered or round model. Empty corners of a
+    /// cuboid can otherwise dominate the perspective projection.
+    pub(crate) fn framed(
+        yaw: f32,
+        pitch: f32,
+        persp_d: f32,
+        points: impl IntoIterator<Item = (f32, f32, f32)>,
+        fb: &PixelFb,
+    ) -> Self {
+        let inset = (fb.w.min(fb.h) as f32 * 0.058).min(24.);
+        Self::fit_points(
+            OrthoCam25::new(yaw, pitch, 0., 0., 1., persp_d),
+            points,
+            [inset; 4],
+            fb.w as f32,
+            fb.h as f32,
+        )
+    }
+
     /// Fits the 8 corners of `bounds` into `[pad_l..w-pad_r, pad_t..h-pad_b]` using `OrthoCam25`.
     #[allow(clippy::too_many_arguments)]
     pub fn fit(
@@ -442,11 +467,26 @@ impl StageBox25 {
         w: f32,
         h: f32,
     ) -> Self {
-        let probe = OrthoCam25::new(yaw, pitch, 0.0, 0.0, 1.0, persp_d);
+        Self::fit_points(
+            OrthoCam25::new(yaw, pitch, 0., 0., 1., persp_d),
+            bounds.corners(),
+            margins,
+            w,
+            h,
+        )
+    }
+
+    fn fit_points(
+        probe: OrthoCam25,
+        points: impl IntoIterator<Item = (f32, f32, f32)>,
+        margins: [f32; 4],
+        w: f32,
+        h: f32,
+    ) -> Self {
         let (mut min_x, mut max_x) = (f32::INFINITY, f32::NEG_INFINITY);
         let (mut min_y, mut max_y) = (f32::INFINITY, f32::NEG_INFINITY);
         let (mut z_min, mut z_max) = (f32::INFINITY, f32::NEG_INFINITY);
-        for c in bounds.corners() {
+        for c in points {
             let ((px, py), dz, _) = probe.project(c);
             min_x = min_x.min(px);
             max_x = max_x.max(px);
@@ -463,7 +503,12 @@ impl StageBox25 {
         let cx = margins[0] + avail_w * 0.5 - (min_x + max_x) * 0.5 * scale;
         let cy = margins[1] + avail_h * 0.5 - (min_y + max_y) * 0.5 * scale;
         Self {
-            cam: OrthoCam25::new(yaw, pitch, cx, cy, scale, persp_d),
+            cam: OrthoCam25 {
+                cx,
+                cy,
+                scale,
+                ..probe
+            },
             z_min,
             z_max,
         }
@@ -479,6 +524,15 @@ impl StageBox25 {
     pub fn fade(&self, dz: f32) -> f32 {
         self.cam.depth_fade(dz, self.z_min, self.z_max)
     }
+}
+
+/// A silhouette independent of animation phase, so rotating markers
+/// cannot make the camera pump. `radius` is in the local XZ plane.
+pub(crate) fn ring_points(radius: f32, y: f32) -> impl Iterator<Item = (f32, f32, f32)> {
+    (0..32).map(move |i| {
+        let (s, c) = (TAU * i as f32 / 32.).sin_cos();
+        (radius * c, y, radius * s)
+    })
 }
 
 /// Axis-aligned 3D bounding box for architectural monoliths and stage fitting.
@@ -725,6 +779,27 @@ pub fn draw_drop_pillar(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tapered_models_fit_at_every_angle_and_use_the_limiting_axis() {
+        let mut fb = PixelFb::default();
+        for (w, h) in [(280, 48), (82, 186), (204, 204)] {
+            fb.resize_fill_bg(w, h, [0; 3]);
+            for i in 0..16 {
+                let outline = || ring_points(2.30, 1.35).chain(ring_points(0.28, -2.));
+                let yaw = i as f32 * TAU / 16.;
+                let cam = StageBox25::framed(yaw, 0.28, 6.2, outline(), &fb);
+                let mut used = 0.0f32;
+                for p in outline() {
+                    let ((x, y), _) = cam.pt(p);
+                    let dx = (2. * x / w as f32 - 1.).abs();
+                    let dy = (2. * y / h as f32 - 1.).abs();
+                    used = used.max(dx.max(dy));
+                }
+                assert!((0.88..0.999).contains(&used), "{w}×{h}, {yaw}: {used}");
+            }
+        }
+    }
 
     #[test]
     fn stage_box_and_glass_prism_render_for_both_yaw_signs() {

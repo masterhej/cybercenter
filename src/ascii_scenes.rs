@@ -23,6 +23,7 @@ mod tests {
 
     fn state(tick: u64) -> SceneState<'static> {
         SceneState {
+            tiled: false,
             tick,
             clock: 1_791_072_000,
             seed: 0xabc1_2312,

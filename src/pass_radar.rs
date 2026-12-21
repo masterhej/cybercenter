@@ -95,18 +95,20 @@ fn draw_header(buf: &mut Buffer, r: Rect, obs: Observer<'_>, visible: usize, asc
     theme::fill(buf, r, BAR);
     let deg = if ascii { "deg" } else { "°" };
     let sep = if ascii { "-" } else { "·" };
-    let title = format!(
-        " PASS RADAR  {sep}  {} ({:+.1}{deg}, {:+.1}{deg})",
-        obs.name, obs.lat, obs.lon
-    );
-    if ascii {
-        write(buf, r, &title, bold(TEAL));
+    let count = if r.width >= 44 {
+        format!("{visible} ABOVE HORIZON ")
     } else {
-        theme::ellipsize(buf, r, &title, bold(TEAL));
-    }
-    if r.width >= 44 {
-        theme::right(buf, r, &format!("{visible} ABOVE HORIZON "), fg(MINT));
-    }
+        format!("{visible} UP ")
+    };
+    let left = theme::trailing(buf, r, &count, fg(MINT));
+    let coords = format!("({:+.1}{deg}, {:+.1}{deg})", obs.lat, obs.lon);
+    let title = format!(" PASS RADAR  {sep}  {}", obs.name);
+    let full = format!("{title} {coords}");
+    let label = [&*full, &title, " PASS RADAR", "RADAR"]
+        .into_iter()
+        .find(|s| ratatui::text::Span::raw(*s).width() <= usize::from(left.width))
+        .unwrap_or("");
+    write(buf, left, label, bold(TEAL));
 }
 
 fn quantized_bits(value: f64, quantum: f64) -> u64 {
@@ -137,7 +139,7 @@ fn draw_disc(
     obs: Observer<'_>,
     ascii: bool,
 ) {
-    if area.width < 4 || area.height < 4 {
+    if area.width < 4 || area.height < 2 {
         return;
     }
     let sig = sig_hash(&[
@@ -274,6 +276,9 @@ fn polar_xy(cx: f64, cy: f64, radius: f64, look: LookAngle) -> (f64, f64) {
 }
 
 fn draw_cardinals(buf: &mut Buffer, area: Rect, cx: f64, cy: f64, radius: f64) {
+    if area.height < 5 || area.width < 10 {
+        return;
+    }
     let mx = area.x + (cx / 2.0) as u16;
     let my = area.y + (cy / 4.0) as u16;
     let top = area.y + ((cy - radius).max(0.0) / 4.0) as u16;

@@ -124,14 +124,30 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         let sel = ctrl.resolved_item(item_count(&d, ctrl.view), st.tick);
         draw_header(buf, r, ctrl.view, &d, scanning);
         draw_subbar(buf, r, &d, ctrl, sess, st.tick);
-        if r.height < 8 || r.width < 24 {
+        if !crate::holo::grid::fits(r, st) {
             return;
         }
         let (main_r, rail_r) = split_body(r);
-        if st.ascii || st.reduced_color {
+        if !crate::holo::grid::graphical(st) {
             render_ascii(buf, main_r, &d, ctrl.view, sel);
-        } else if render_holo(buf, main_r, st, &d, ctrl, sel, scanning) {
-            overlay_canvas_hud(buf, main_r, &d, ctrl, sel, sess);
+        } else {
+            let compact = st.tiled && (main_r.width < 64 || main_r.height < 14);
+            let area = if compact {
+                crate::ext_ui::chamber(main_r)
+            } else {
+                main_r
+            };
+            render_holo(buf, area, st, &d, ctrl, sel, scanning);
+            if compact {
+                let caption = crate::ext_ui::caption(main_r);
+                let label = match ctrl.view {
+                    WhodisView::Citadel3D => citadel_entity_label(&d, sel),
+                    _ => rail_evidence(&d, ctrl.view, sel)[0].clone(),
+                };
+                theme::fields(buf, caption, &format!(" {label}"), bold(AMBER));
+            } else {
+                overlay_canvas_hud(buf, main_r, &d, ctrl, sel, sess);
+            }
         }
         if let Some(rail) = rail_r {
             draw_rail(buf, rail, &d, ctrl, sel, sess);
@@ -142,7 +158,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
 fn draw_header(buf: &mut Buffer, r: Rect, active: WhodisView, d: &WhodisDossier, scanning: bool) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " WHODIS DOMAIN INTEL", bold(TEAL));
+    theme::fields(buf, head, " WHODIS DOMAIN INTEL", bold(TEAL));
     if r.width >= 76 {
         let mut x = head.x + 22;
         for view in WhodisView::ALL {
@@ -215,8 +231,7 @@ fn draw_subbar(
     } else {
         MINT
     };
-    write(buf, line, &txt, bold(col));
-    if r.width >= 98 {
+    let reading = if r.width >= 98 {
         let hint = if ctrl.view == WhodisView::PivotGraph {
             " V PIVOT | F TARGET "
         } else if ctrl.view.is_3d() {
@@ -230,8 +245,11 @@ fn draw_subbar(
         } else {
             " F TARGET | SCAN "
         };
-        right(buf, line, hint, fg(TEAL));
-    }
+        theme::trailing(buf, line, hint, fg(TEAL))
+    } else {
+        line
+    };
+    theme::fields(buf, reading, &txt, bold(col));
 }
 
 fn dossier_signature(d: &WhodisDossier) -> u64 {
@@ -297,7 +315,7 @@ fn render_holo(
     ctrl: WhodisCtrl,
     sel: usize,
     scanning: bool,
-) -> bool {
+) {
     let pal = theme::pal();
     let period = if scanning { 48 } else { 144 };
     let phase = stage25d::anim_phase(st.tick, period);
@@ -329,21 +347,17 @@ fn render_holo(
         phase,
         scanning,
     };
-    let rendered = render_holo_pane(
+    render_holo_pane(
+        buf,
         r,
         462,
         sig,
-        pal,
         u64::from(ctrl.view.index()),
         |_, _| {},
         |fb, p| {
             whodis_gpu::render_fb(fb, p, d, args);
         },
     );
-    if !rendered {
-        render_ascii(buf, r, d, ctrl.view, sel);
-    }
-    rendered
 }
 
 fn overlay_canvas_hud(

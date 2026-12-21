@@ -151,7 +151,7 @@ fn every_view_key_changes_the_text_readout() {
 fn blocks(buf: &Buffer) -> Vec<(ratatui::style::Color, ratatui::style::Color)> {
     buf.content
         .iter()
-        .filter(|c| c.symbol() == "▀")
+        .filter(|cell| crate::holo::grid::is_graphic_cell(cell))
         .map(|c| (c.fg, c.bg))
         .collect()
 }
@@ -184,7 +184,9 @@ fn every_theme_reaches_both_graphics_backends() {
                 let area = checked_plot(r);
                 let colors = blocks(&buf);
                 assert!(
-                    colors.len() > 500 && blocks_set.insert(colors),
+                    colors.len() > 500
+                        && colors.windows(2).any(|pair| pair[0] != pair[1])
+                        && blocks_set.insert(colors),
                     "{kind:?} {id:?}"
                 );
                 let gpu = frame(kind, r, &sc, caps);
@@ -231,5 +233,73 @@ fn graphic_modes_change_the_picture_and_accept_cell_picks_at_an_offset() {
         let changed = blocks(&frame(kind, r, &sc, GpuCaps::default()));
         assert!(baseline != changed, "view {kind:?}");
     }
+    holo::begin_frame(Default::default(), false, false, false);
+}
+
+#[test]
+fn compact_plots_accept_picks_only_in_the_visible_graphic() {
+    let snapshots = BTreeMap::new();
+    let track = Tracking::default();
+    let mut sc = SceneState::demo_for_test(&snapshots, &track);
+    sc.tiled = true;
+    let native = GpuCaps {
+        mode: GpuMode::KittyDirect,
+        cell_w: 7,
+        cell_h: 16,
+    };
+    for (kind, instrument) in instruments() {
+        for r in [Rect::new(9, 7, 41, 13), Rect::new(39, 11, 30, 7)] {
+            for caps in [GpuCaps::default(), native] {
+                kitty::set_runtime_caps(caps);
+                frame(kind, r, &sc, caps);
+                let plot = checked_plot(r);
+                assert!(plot.y > r.y && plot.bottom() == r.bottom(), "{kind:?}");
+                let pick =
+                    |p: ratatui::layout::Position| (instrument.pick)(r, p.x, p.y, &sc).is_some();
+                assert!(
+                    plot.positions().any(pick),
+                    "no pick for {kind:?} in {plot:?}"
+                );
+                let summary = Rect {
+                    height: plot.y - r.y,
+                    ..r
+                };
+                assert!(
+                    !summary.positions().any(pick),
+                    "picked a label for {kind:?}"
+                );
+                kitty::cleanup_on_exit(&mut std::io::sink());
+            }
+        }
+    }
+    kitty::set_runtime_caps(GpuCaps::default());
+    holo::begin_frame(Default::default(), false, false, false);
+}
+
+#[test]
+fn dials_preserve_their_tilt_and_mouse_projection_at_any_cell_aspect() {
+    let caps = GpuCaps {
+        mode: GpuMode::KittyDirect,
+        cell_w: 7,
+        cell_h: 17,
+    };
+    for backend in [GpuCaps::default(), caps] {
+        kitty::set_runtime_caps(backend);
+        holo::begin_frame(backend, false, false, false);
+        for (w, h) in [(24, 16), (68, 5), (42, 10)] {
+            let area = Rect::new(11, 5, w, h);
+            let d = display::Dial::new(Default::default(), [0.03, 0.17, 0.4, 0.92]).fitted(area);
+            let (pw, ph) = display::pixels(area);
+            let p = d.point(0., 1., 0.);
+            let q = d.point(std::f32::consts::FRAC_PI_2, 1., 0.);
+            let ratio = (p.1 - q.1).abs() * ph as f32 / ((q.0 - p.0).abs() * pw as f32);
+            assert!((ratio - 0.9f32.sin()).abs() < 0.01, "{area:?} {ratio}");
+            let (angle, radius) = d.polar(q).unwrap();
+            assert!(
+                (angle - std::f32::consts::FRAC_PI_2).abs() < 1e-4 && (radius - 1.).abs() < 1e-4
+            );
+        }
+    }
+    kitty::set_runtime_caps(GpuCaps::default());
     holo::begin_frame(Default::default(), false, false, false);
 }

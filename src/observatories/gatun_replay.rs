@@ -587,9 +587,21 @@ fn compact(b: &mut Buffer, r: Rect, c: Ctrl) {
 }
 pub(super) fn render(b: &mut Buffer, r: Rect, s: &SceneState) {
     let c = current(s);
-    let Some(a) = Ctrl::canvas(r, s) else {
+    let Some(plot) = Ctrl::canvas(r, s) else {
         return compact(b, r, c);
     };
+    let a = plot.area;
+    let p = Table::new(s.camera);
+    display::present(
+        b,
+        a,
+        TAG,
+        (c, p.0.sin_y.to_bits(), p.0.sin_p.to_bits()),
+        |f| native(f, p, c, s.camera.moving()),
+    );
+    if let Some(r) = plot.summary {
+        return compact(b, r, c);
+    }
     let m = month(c.d);
     display::header(
         b,
@@ -609,14 +621,6 @@ pub(super) fn render(b: &mut Buffer, r: Rect, s: &SceneState) {
             traffic()[m].total,
             rate(m)
         ),
-    );
-    let p = Table::new(s.camera);
-    display::present(
-        b,
-        a,
-        TAG,
-        (c, p.0.sin_y.to_bits(), p.0.sin_p.to_bits()),
-        |f| native(f, p, c, s.camera.moving()),
     );
     labels(b, a, p, c);
     display::footer(

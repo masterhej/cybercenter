@@ -10,7 +10,7 @@ use crate::{
     palette::Palette,
     providers::clock_orrery::ClockOrrerySnapshot,
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -71,11 +71,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         },
     );
     draw_subbar(buf, r, &snap, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -97,11 +97,13 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &ClockOrrerySnapshot, c: ExtCtrl
         snap.peers.len(),
         healthy
     );
-    write(buf, row(r, 1), &txt, bold(MINT));
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" STRATUM-1 / {mode} "), fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &format!(" STRATUM-1 / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &txt, bold(MINT));
 }
 
 fn render_holo(
@@ -122,11 +124,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 120),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         448,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -134,21 +136,13 @@ fn render_holo(
             1 => draw_allan_scope(fb, p, snap, phase),
             _ => draw_root_honeycomb(fb, p, snap, phase),
         },
-    ) {
-        if let Some(peer) = snap.peers.get(sel) {
-            let s = format!(
-                " {} | STRATUM {} | REF {} | OFFSET {:+.2}ms | RTT {:.1}ms ",
-                peer.host, peer.stratum, peer.ref_id, peer.offset_ms, peer.delay_ms
-            );
-            write(
-                buf,
-                Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-                &s,
-                bold(MINT),
-            );
-        }
-    } else {
-        render_ascii(buf, r, snap, sel);
+    );
+    if let Some(peer) = snap.peers.get(sel) {
+        let s = format!(
+            " {} | STRATUM {} | REF {} | OFFSET {:+.2}ms | RTT {:.1}ms ",
+            peer.host, peer.stratum, peer.ref_id, peer.offset_ms, peer.delay_ms
+        );
+        theme::fields(buf, ext_ui::caption(r), &s, bold(MINT));
     }
 }
 
@@ -283,7 +277,7 @@ fn draw_root_honeycomb(fb: &mut PixelFb, pal: Palette, snap: &ClockOrrerySnapsho
     let warn = color_rgb(pal.warn);
     let text = color_rgb(pal.text);
     let (cx, cy) = (fb.w as f32 * 0.50, fb.h as f32 * 0.51);
-    let rad = (fb.w.min(fb.h) as f32 * 0.095).clamp(20.0, 82.0);
+    let rad = (fb.w.min(fb.h) as f32 * 0.095).min(82.0);
     // 1 center root + 6 inner ring + 6 outer ring = 13 DNS Root servers (A..M)!
     for (i, root) in snap.roots.iter().take(13).enumerate() {
         let (px, py) = if i == 0 {

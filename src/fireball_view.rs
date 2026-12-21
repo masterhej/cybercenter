@@ -8,7 +8,7 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        geo, kitty, palette_hash, pool, stage25d,
+        geo, palette_hash, pool, stage25d,
     },
     maps,
     model::{FireballEvent, Snapshot},
@@ -161,7 +161,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let ordered = ordered_events(raw, ctrl.sort);
     let active_idx = ctrl.resolved_index(&ordered, st.tick);
     draw_subbar(buf, r, &ordered, active_idx, ctrl);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, &ordered, active_idx, ctrl);
@@ -185,7 +185,7 @@ fn draw_header(
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " NASA CNEOS / BOLIDE ARCHIVE", bold(TEAL));
+    theme::fields(buf, head, " NASA CNEOS / BOLIDE ARCHIVE", bold(TEAL));
     if r.width >= 68 {
         let x0 = head.x + 29;
         write(
@@ -210,7 +210,7 @@ fn draw_header(
     let (badge, col) = header_badge(st.demo, snap, raw, ctrl);
     if r.width >= 82 {
         right(buf, head, badge, bold(col));
-    } else if r.height > 1 {
+    } else if r.height == 2 {
         write(buf, row(r, 1), badge, bold(col));
     }
 }
@@ -261,8 +261,7 @@ fn draw_subbar(
         " {} EVENTS ({located} LOC) | {utc} / {yield_str} / {alt_str}",
         ordered.len()
     );
-    write(buf, row(r, 1), &left, bold(event_tier_ink(ev)));
-    if r.width >= 84 {
+    let reading = if r.width >= 84 {
         let mode = if ctrl.tour_disabled || ctrl.pinned_utc.is_some() {
             "LOCK"
         } else {
@@ -274,8 +273,11 @@ fn draw_subbar(
             ctrl.sort.label(),
             len = ordered.len()
         );
-        right(buf, row(r, 1), &info, fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &info, fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &left, bold(event_tier_ink(ev)));
 }
 
 fn draw_body(
@@ -287,7 +289,7 @@ fn draw_body(
     ctrl: FireballCtrl,
 ) {
     let wide = r.width >= 96 && r.height >= 16;
-    let body_h = r.height.saturating_sub(3);
+    let body_h = holo::grid::chart_height(r, st);
     let canvas = Rect::new(
         r.x,
         r.y + 2,
@@ -299,7 +301,7 @@ fn draw_body(
         let rail = Rect::new(canvas.right(), canvas.y, RAIL_W, canvas.height);
         draw_dossier_rail(buf, rail, ordered, active_idx, ctrl, st.ascii);
     }
-    let foot = row(r, r.height - 1);
+    let foot = row(r, body_h + 2);
     let hint = if r.width >= 86 {
         " A/D View / W/S Event / F Sort / T Tour/Lock / Drag Orbit / +/- Zoom   |   HISTORICAL ARCHIVE"
     } else {
@@ -529,13 +531,10 @@ fn render_canvas(
         u64::from(st.camera.zoom.to_bits()),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel(area, sig, |fb| {
+    if holo::grid::graphical(st) {
+        holo::grid::present(buf, area, sig, |fb| {
             draw_gpu_canvas(fb, &pal, st, ordered, active_idx, ctrl, pulse_tick);
-        })
-    {
-        holo::register_rect(area);
+        });
         overlay_canvas_labels(buf, area, ctrl.view);
         return;
     }
@@ -641,10 +640,15 @@ fn overlay_canvas_labels(buf: &mut Buffer, area: Rect, view: FireballView) {
         FireballView::Map2D => {
             let y = area.y + (f32::from(area.height) * 0.74) as u16;
             if y < area.bottom() {
-                write(
+                holo::grid::band(
                     buf,
-                    Rect::new(area.x + 2, y, area.width.saturating_sub(4), 1),
-                    "UTC LOG-ENERGY TIMELINE (HOLLOW DIAMOND = UNLOCATED)",
+                    area,
+                    [2., f32::from(y - area.y), f32::from(area.width) - 2.],
+                    &[
+                        "UTC LOG-ENERGY TIMELINE (HOLLOW DIAMOND = UNLOCATED)",
+                        "UTC LOG ENERGY / HOLLOW = UNLOCATED",
+                        "UTC LOG ENERGY",
+                    ],
                     fg(TEAL),
                 );
             }
@@ -671,10 +675,11 @@ fn overlay_atmo_labels(buf: &mut Buffer, area: Rect) {
         ),
     ] {
         if y < area.bottom() {
-            write(
+            holo::grid::band(
                 buf,
-                Rect::new(area.x + 2, y, area.width.saturating_sub(4), 1),
-                lbl,
+                area,
+                [2., f32::from(y - area.y), f32::from(area.width) - 2.],
+                &[lbl, "N/A  UNREPORTED ALT"],
                 fg(col),
             );
         }

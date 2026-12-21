@@ -2,13 +2,13 @@
 //! interactive drag-orbit Z-buffered 3D planetary relief slab (`Olympus Mons`, `Hebes Chasma`)
 //! shaded purely from `theme::pal()` with Lambertian lighting, iso-elevation contours,
 //! live laser transect slicing, top-down hillshade map, and orthogonal E-W / N-S cross-sections.
+use crate::holo::grid::label as put_lbl;
 use crate::{
     holo::{
         self,
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, OrthoCam25},
     },
     mola_data::{self, Site},
@@ -49,7 +49,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let (cur_r, cur_c) = ctrl.resolved_rc(site.rows, site.cols, st.tick);
     draw_header(buf, r, ctrl);
     draw_subbar(buf, r, site, (cur_r, cur_c), ctrl);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, site, (cur_r, cur_c), ctrl);
@@ -58,7 +58,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
 fn draw_header(buf: &mut Buffer, r: Rect, ctrl: MarsCtrl) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " NASA MOLA / MARS RELIEF", bold(TEAL));
+    theme::fields(buf, head, " NASA MOLA / MARS RELIEF", bold(TEAL));
     if r.width >= 76 {
         let x0 = head.x + 26;
         write(
@@ -92,7 +92,7 @@ fn draw_header(buf: &mut Buffer, r: Rect, ctrl: MarsCtrl) {
             badge,
             bold(if ctrl.coverage { AMBER } else { MINT }),
         );
-    } else if r.height > 1 {
+    } else if r.height == 2 {
         write(buf, row(r, 1), badge, bold(MINT));
     }
 }
@@ -114,21 +114,23 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, site: &Site, rc: (usize, usize), ctrl:
         slope,
         cell.observations
     );
-    write(
-        buf,
-        row(r, 1),
-        &left,
-        bold(if cell.metres > 10_000 { CORAL } else { MINT }),
-    );
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let lock = if ctrl.tour_disabled || ctrl.pinned_row.is_some() {
             "LOCK"
         } else {
             "SCAN"
         };
         let mode = if ctrl.coverage { "SHOTS" } else { "HYPSO" };
-        right(buf, row(r, 1), &format!(" {mode} / {lock} "), fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &format!(" {mode} / {lock} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
+        buf,
+        reading,
+        &left,
+        bold(if cell.metres > 10_000 { CORAL } else { MINT }),
+    );
 }
 
 fn draw_body(
@@ -140,7 +142,7 @@ fn draw_body(
     ctrl: MarsCtrl,
 ) {
     let wide = r.width >= 100 && r.height >= 16;
-    let body_h = r.height.saturating_sub(3);
+    let body_h = holo::grid::chart_height(r, st);
     let canvas = Rect::new(
         r.x,
         r.y + 2,
@@ -152,7 +154,7 @@ fn draw_body(
         let rail = Rect::new(canvas.right(), canvas.y, RAIL_W, canvas.height);
         draw_geodesy_rail(buf, rail, site, rc, ctrl);
     }
-    let foot = row(r, r.height - 1);
+    let foot = row(r, body_h + 2);
     let hint = if r.width >= 92 {
         " A/D View / W/S Transect / F Site-Coverage / T Scan-Lock / Drag 3D Orbit / +/- Zoom | MOLA"
     } else {
@@ -324,13 +326,10 @@ fn render_canvas(
         u64::from(st.camera.zoom.to_bits()),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel(area, sig, |fb| {
+    if holo::grid::graphical(st) {
+        holo::grid::present(buf, area, sig, |fb| {
             draw_gpu_canvas(fb, &pal, st, site, rc, ctrl, pulse_tick);
-        })
-    {
-        holo::register_rect(area);
+        });
         overlay_labels(buf, area, st, site, rc, ctrl);
         return;
     }
@@ -847,24 +846,10 @@ fn draw_topo_static(
         fb.line_aa(a, b, edge, 0.75, 0.0, 0.80, false);
     }
     let hi = color_rgb(pal.kernel);
-    let night = color_rgb(pal.night_bg);
-    let caps = kitty::runtime_caps();
-    let (cw, ch) = (f32::from(caps.cell_w.max(1)), f32::from(caps.cell_h.max(1)));
-    for (i, lm) in site.landmarks.iter().enumerate() {
+    for lm in site.landmarks.iter() {
         let lx = x0 + (lm.col as f32 / (site.cols.max(2) - 1) as f32) * w;
         let ly = y0 + (lm.row as f32 / (site.rows.max(2) - 1) as f32) * h;
         fb.ring_aa(lx, ly, 4.5, hi, 0.85, 1.6, 0.90, true);
-        let (dx, dy) = landmark_offset(i, lm.name.len());
-        let bx = lx + dx * cw - 4.0;
-        let by = ly + dy * ch - 2.0;
-        let bw = lm.name.len() as f32 * cw + 8.0;
-        let bh = ch + 3.0;
-        stage25d::fill_scan_quad(
-            fb,
-            [(bx, by), (bx + bw, by), (bx + bw, by + bh), (bx, by + bh)],
-            night,
-            195,
-        );
     }
 }
 
@@ -901,15 +886,6 @@ fn draw_transect_lab(fb: &mut PixelFb, pal: &Palette, site: &Site, rc: (usize, u
     );
 }
 
-fn put_lbl(buf: &mut Buffer, area: Rect, rx: f32, ry: f32, text: &str, sty: ratatui::style::Style) {
-    let x = area.x + (rx.round().max(1.0) as u16).min(area.width.saturating_sub(2));
-    let y = area.y + (ry.round().max(0.0) as u16).min(area.height.saturating_sub(1));
-    let max_w = area.right().saturating_sub(x);
-    if max_w >= 3 {
-        write(buf, Rect::new(x, y, max_w, 1), text, sty);
-    }
-}
-
 fn overlay_labels(
     buf: &mut Buffer,
     area: Rect,
@@ -925,20 +901,25 @@ fn overlay_labels(
     let (lat, lon) = site.lat_lon(rc.0, rc.1);
     match ctrl.view {
         MarsView::Relief3D => {
-            put_lbl(
+            holo::grid::band(
                 buf,
                 area,
-                2.0,
-                1.0,
-                &format!("{} — 3D MOLA RELIEF | DRAG TO ORBIT", site.subtitle),
+                [2.0, 1.0, aw - 1.],
+                &[
+                    &format!("{} — 3D MOLA RELIEF | DRAG TO ORBIT", site.subtitle),
+                    &site.subtitle,
+                    &site.name,
+                ],
                 bold(TEAL),
             );
-            put_lbl(
+            holo::grid::band(
                 buf,
                 area,
-                aw * 0.04,
-                ah * 0.68,
-                &format!("LATITUDE TRANSECT ({lat:.2}N)  |  0m AREOID LINE"),
+                [aw * 0.04, ah * 0.68, aw * 0.96],
+                &[
+                    &format!("LATITUDE TRANSECT ({lat:.2}N)  |  0m AREOID LINE"),
+                    &format!("TRANSECT {lat:.2}N / 0m AREOID"),
+                ],
                 bold(MINT),
             );
             let m = site.get(rc.0, rc.1).unwrap().metres;
@@ -953,48 +934,61 @@ fn overlay_labels(
             put_lbl(buf, area, tx, ah * 0.74, &tag, bold(AMBER));
         }
         MarsView::TopoContour => {
-            put_lbl(
+            holo::grid::band(
                 buf,
                 area,
-                2.0,
-                1.0,
-                &format!(
-                    "{} — HILLSHADED MOLA CONTOUR MAP ({}..{} m)",
-                    site.name, site.min_m, site.max_m
-                ),
+                [2.0, 1.0, f32::from(area.width) - 1.],
+                &[
+                    &format!(
+                        "{} — HILLSHADED MOLA CONTOUR MAP ({}..{} m)",
+                        site.name, site.min_m, site.max_m
+                    ),
+                    &format!("MOLA CONTOURS  {}..{} m", site.min_m, site.max_m),
+                    "MOLA CONTOURS",
+                ],
                 bold(TEAL),
             );
-            let caps = kitty::runtime_caps();
-            let (cw, ch) = (f32::from(caps.cell_w.max(1)), f32::from(caps.cell_h.max(1)));
+            let (cw, ch) = holo::grid::cell_size(area);
             let tbox = topo_box(aw * cw, ah * ch, site);
             for (i, lm) in site.landmarks.iter().enumerate() {
                 let lx = (tbox.0 + (lm.col as f32 / (site.cols.max(2) - 1) as f32) * tbox.2) / cw;
                 let ly = (tbox.1 + (lm.row as f32 / (site.rows.max(2) - 1) as f32) * tbox.3) / ch;
                 let (dx, dy) = landmark_offset(i, lm.name.len());
-                put_lbl(buf, area, lx + dx, ly + dy, &lm.name, bold(MINT));
+                put_lbl(
+                    buf,
+                    area,
+                    lx + dx,
+                    ly + dy,
+                    &lm.name,
+                    bold(MINT).bg(theme::pal().night_bg),
+                );
             }
         }
         MarsView::TransectLab => {
-            put_lbl(
+            holo::grid::band(
                 buf,
                 area,
-                aw * 0.05,
-                ah * 0.045,
-                &format!(
-                    "E-W LATITUDE CROSS-SECTION ({lat:.2}N | PEAK {:+}m)",
-                    site.max_m
-                ),
+                [aw * 0.05, ah * 0.045, f32::from(area.width) - 1.],
+                &[
+                    &format!(
+                        "E-W LATITUDE CROSS-SECTION ({lat:.2}N | PEAK {:+}m)",
+                        site.max_m
+                    ),
+                    &format!("E-W  {lat:.2}N  PEAK {:+}m", site.max_m),
+                ],
                 bold(MINT),
             );
-            put_lbl(
+            holo::grid::band(
                 buf,
                 area,
-                aw * 0.05,
-                ah * 0.505,
-                &format!(
-                    "N-S LONGITUDE CROSS-SECTION ({lon:.2}E | LOW {:+}m)",
-                    site.min_m
-                ),
+                [aw * 0.05, ah * 0.505, f32::from(area.width) - 1.],
+                &[
+                    &format!(
+                        "N-S LONGITUDE CROSS-SECTION ({lon:.2}E | LOW {:+}m)",
+                        site.min_m
+                    ),
+                    &format!("N-S  {lon:.2}E  LOW {:+}m", site.min_m),
+                ],
                 bold(AMBER),
             );
         }

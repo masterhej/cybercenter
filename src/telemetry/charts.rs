@@ -453,7 +453,7 @@ pub(super) fn heatmap(buf: &mut Buffer, r: Rect, h: &Host, plain: bool) {
         }
     }
 }
-fn group(cores: &[CoreLoad], first: u32, last: u32) -> Option<f64> {
+pub(super) fn group(cores: &[CoreLoad], first: u32, last: u32) -> Option<f64> {
     let start = cores.partition_point(|c| c.id < first);
     let end = cores.partition_point(|c| c.id <= last);
     let (total, n) = cores[start..end]

@@ -8,6 +8,7 @@ use std::{
 const INPUTS: &[&str] = &[
     "src/providers/fixtures/ocean_ais/ocean-lanes.bin",
     "src/providers/fixtures/ocean_ais/coasts.txt",
+    "src/providers/fixtures/ocean_ais/harbor-coast.txt",
     "src/providers/fixtures/ocean_ais/kystverket-cargo.json",
     "src/providers/fixtures/ocean_ais/baltic-capture.json",
     "src/providers/fixtures/solar_butterfly/solar-butterfly.cbf",

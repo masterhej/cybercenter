@@ -94,10 +94,11 @@ fn draw_flowing_log(
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
     let s = super::sep(state.ascii);
-    write(
+    let label = if state.demo { "DEMO" } else { "FEED" };
+    theme::fields(
         buf,
         head,
-        &format!(" IP ANALYSIS STREAM {s} LIVE FEED"),
+        &format!(" IP ANALYSIS STREAM {s} {label}"),
         bold(TEAL),
     );
     if r.width >= 44 {
@@ -106,30 +107,69 @@ fn draw_flowing_log(
     if r.height < 3 {
         return;
     }
-    let cols_hdr = if r.width >= 62 {
-        " CAT CC IP ADDRESS       ASN      THREAT VECTOR        SEN  ST"
-    } else {
-        " CAT CC IP ADDRESS      VECTOR"
-    };
-    write(buf, row(r, 1), cols_hdr, fg(MUTED));
     let rows_avail = r.height.saturating_sub(2) as usize;
     let step = (state.tick / 10) as usize;
     let n = records.len();
-    for i in 0..rows_avail {
-        let rec_idx = if i == 0 && rows_avail >= 4 {
+    let visible = |i: usize| {
+        if i == 0 && rows_avail >= 4 {
             inspected_idx
         } else {
             (step + i) % n
-        };
+        }
+    };
+    let list = log_meters(buf, r, state, |i| &records[visible(i)]);
+    let cols_hdr = if list.width >= 62 {
+        " CAT CC IP ADDRESS       ASN      THREAT VECTOR        SEN  ST"
+    } else if list.width >= 30 {
+        " CAT CC IP ADDRESS      VECTOR"
+    } else {
+        " CAT CC IP ADDRESS"
+    };
+    write(buf, row(list, 1), cols_hdr, fg(MUTED));
+    for i in 0..rows_avail {
+        let rec_idx = visible(i);
         let is_target = rec_idx == inspected_idx;
         draw_log_row(
             buf,
-            row(r, 2 + i as u16),
+            row(list, 2 + i as u16),
             &records[rec_idx],
             is_target,
             state.ascii,
             state.reduced_color,
         );
+    }
+}
+
+fn log_meters<'a>(
+    buf: &mut Buffer,
+    r: Rect,
+    st: &SceneState,
+    visible: impl Fn(usize) -> &'a ThreatIp,
+) -> Rect {
+    use crate::holo::grid;
+    if !st.tiled || st.global_threat_ctrl.view != super::GlobalThreatView::Log {
+        return r;
+    }
+    let width = (r.width / 4).clamp(5, 18);
+    let bars = Rect::new(r.right() - width, r.y + 2, width, r.height - 2);
+    let head = Rect::new(bars.x, r.y + 1, width, 1);
+    let label = if width >= 7 { "SENSORS" } else { "SENS" };
+    right(buf, head, label, fg(MUTED));
+    let peak = (0..usize::from(bars.height))
+        .map(|i| visible(i).sensors)
+        .max()
+        .unwrap_or(1)
+        .max(1);
+    grid::meters(buf, bars, |i| {
+        let record = visible(i);
+        (
+            Some(record.sensors as f32 / peak as f32),
+            theme::ink(severity_color(&record.category, false)),
+        )
+    });
+    Rect {
+        width: r.width - width - 1,
+        ..r
     }
 }
 
@@ -173,11 +213,13 @@ fn format_log_text(width: u16, mark: char, status: &str, rec: &ThreatIp) -> Stri
             truncate(&rec.top_threat, 20),
             rec.sensors.min(99),
         )
-    } else {
+    } else if width >= 30 {
         format!(
             "{mark} {:<1} {:<2} {:<15} {}",
             rec.category, rec.country, rec.ip, rec.top_threat
         )
+    } else {
+        format!("{mark} {:<1} {:<2} {}", rec.category, rec.country, rec.ip)
     }
 }
 

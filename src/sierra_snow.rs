@@ -6,7 +6,7 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty, stage25d,
+        stage25d,
     },
     input::OrbitCamera,
     keymap::WidgetOp,
@@ -886,18 +886,7 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
         rgb(p.reticle),
         rgb(p.muted),
     ]);
-    if !kitty::render_panel_raw(a, sig, |f| draw(f, c, cam)) {
-        thread_local! {
-            static FALLBACK_FB: std::cell::RefCell<PixelFb> = std::cell::RefCell::new(PixelFb::default());
-        }
-        FALLBACK_FB.with_borrow_mut(|f| {
-            f.resize_no_clear(usize::from(a.width), 2 * usize::from(a.height));
-            draw(f, c, cam);
-            f.present_halfblock(buf, a);
-        });
-    }
-    holo::register_rect(a);
-    labels(buf, a, c);
+    holo::grid::present(buf, a, sig, |f| draw(f, c, cam));
 }
 
 fn header(buf: &mut Buffer, r: Rect, c: Ctrl) {
@@ -1035,9 +1024,45 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         return;
     }
     let c = Ctrl::from_state(st);
-    if let Some(a) = canvas(r).filter(|_| !st.ascii && !st.reduced_color) {
+    if let Some((info, area)) = holo::grid::compact(r, st, canvas(r)) {
+        let metric = c.metric();
+        let site = &SITES[c.site];
+        let title = format!("{} {} {}", site.id, day_text(c.day), site.short);
+        let [earlier, later] = c.values(c.site, metric).map(|v| value(v, metric));
+        let summary = format!("{title} / {} ft", site.alt_ft);
+        let first = if info.height == 2 {
+            format!(
+                "{} 22/23 {earlier} / {later}",
+                if c.depth { "DEPTH" } else { "SWE" }
+            )
+        } else {
+            format!("WY22 {} {earlier}", c.unit())
+        };
+        let second = format!("WY23 {} {later}", c.unit());
+        holo::grid::readings(buf, info, [&summary, &first, &second]);
+        panel(buf, area, c, st.camera);
+        let pal = theme::pal();
+        for (i, site) in SITES.iter().enumerate() {
+            let p = card(i);
+            let label = if area.width >= 34 {
+                site.short
+            } else {
+                site.id
+            };
+            holo::grid::tag(
+                buf,
+                area,
+                [p.0, p.pt(0., 0.25).1, p.2],
+                label,
+                if i == c.site { pal.primary } else { pal.muted },
+            );
+        }
+        return;
+    }
+    if let Some(a) = canvas(r).filter(|_| holo::grid::supports_plot(st)) {
         header(buf, r, c);
         panel(buf, a, c, st.camera);
+        labels(buf, a, c);
         write(
             buf,
             row(r, r.height - 1),
@@ -1050,12 +1075,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
 }
 
 fn pick_tower(a: Rect, p: Pt, c: Ctrl, cam: OrbitCamera) -> Option<Pick> {
-    let caps = kitty::runtime_caps();
-    let (w, h) = if caps.enabled() && kitty::is_active() {
-        holo::fb::fit_fb_size(a.width, a.height, caps.cell_w, caps.cell_h)
-    } else {
-        (usize::from(a.width), 2 * usize::from(a.height))
-    };
+    let (w, h) = holo::grid::pixels(a);
     let s = stage(cam, w, h);
     let pixel = (p.0 * w as f32, p.1 * h as f32);
     let tolerance = 0.105 * s.cam.scale + h as f32 / f32::from(a.height) * 0.55;
@@ -1103,8 +1123,8 @@ fn pick_card(a: Rect, x: f32, row: u16) -> Option<Pick> {
 
 #[allow(dead_code)] // Scene host pointer dispatcher.
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
-    let a = canvas(r)?;
-    if st.ascii || st.reduced_color || !a.contains((x, y).into()) {
+    let a = holo::grid::bounds(r, st, canvas(r))?;
+    if !a.contains((x, y).into()) {
         return None;
     }
     let p = (
@@ -1129,6 +1149,7 @@ pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::holo::kitty;
     use crate::{palette::ThemeId, tracking::Tracking};
     use std::collections::{BTreeMap, HashSet};
 
@@ -1363,7 +1384,7 @@ mod tests {
                 let colors: Vec<_> = buf
                     .content
                     .iter()
-                    .filter(|c| c.symbol() == "▀")
+                    .filter(|cell| crate::holo::grid::is_graphic_cell(cell))
                     .map(|c| (c.fg, c.bg))
                     .collect();
                 assert!(colors.len() > 500 && blocks.insert(colors));

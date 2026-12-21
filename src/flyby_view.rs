@@ -2,13 +2,13 @@
 //! interactive 3D Earth-Moon-NEO approach corridor (`LD` shells, GEO ring,
 //! hyperbolic flyby pulse conduit, 3-sigma uncertainty arcs), logarithmic
 //! Range vs. TDB time scatter, and Velocity vs. Diameter hazard matrix.
+use crate::holo::grid::label as put_lbl;
 use crate::{
     holo::{
         self,
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, OrthoCam25},
     },
     model::Snapshot,
@@ -104,7 +104,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     }
     let idx = ctrl.resolved_index(&list, st.tick);
     draw_subbar(buf, r, &list, idx, ctrl);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, &list, idx, ctrl);
@@ -120,7 +120,7 @@ fn draw_header(
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " NASA/JPL CAD / NEO FLYBY", bold(TEAL));
+    theme::fields(buf, head, " NASA/JPL CAD / NEO FLYBY", bold(TEAL));
     if r.width >= 72 {
         let x0 = head.x + 27;
         write(
@@ -166,7 +166,7 @@ fn draw_status_badge(
     };
     if r.width >= 88 {
         right(buf, row(r, 0), badge, bold(col));
-    } else if r.height > 1 {
+    } else if r.height == 2 {
         write(buf, row(r, 1), badge, bold(col));
     }
 }
@@ -190,8 +190,7 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, list: &[&FlybyApproach], idx: usize, c
         a.relative_km_s,
         a.calendar_tdb
     );
-    write(buf, row(r, 1), &left, bold(risk_ink(ld)));
-    if r.width >= 88 {
+    let reading = if r.width >= 88 {
         let sort = if ctrl.apophis {
             "REF"
         } else if ctrl.by_distance {
@@ -205,8 +204,11 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, list: &[&FlybyApproach], idx: usize, c
             "TOUR"
         };
         let info = format!(" {}/{} / {sort} / {lock} ", idx + 1, list.len());
-        right(buf, row(r, 1), &info, fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &info, fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &left, bold(risk_ink(ld)));
 }
 
 fn draw_body(
@@ -218,7 +220,7 @@ fn draw_body(
     ctrl: FlybyCtrl,
 ) {
     let wide = r.width >= 100 && r.height >= 16;
-    let body_h = r.height.saturating_sub(3);
+    let body_h = holo::grid::chart_height(r, st);
     let canvas = Rect::new(
         r.x,
         r.y + 2,
@@ -230,7 +232,7 @@ fn draw_body(
         let rail = Rect::new(canvas.right(), canvas.y, RAIL_W, canvas.height);
         draw_dossier_rail(buf, rail, list, idx, ctrl);
     }
-    let foot = row(r, r.height - 1);
+    let foot = row(r, body_h + 2);
     let hint = if r.width >= 90 {
         " A/D View / W/S Target / F Apophis-Sort / T Tour-Lock / Drag Orbit / +/- Zoom | TDB SCALE"
     } else {
@@ -438,13 +440,10 @@ fn render_canvas(
         u64::from(st.camera.zoom.to_bits()),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel(area, sig, |fb| {
+    if holo::grid::graphical(st) {
+        holo::grid::present(buf, area, sig, |fb| {
             draw_gpu_canvas(fb, &pal, st, list, idx, ctrl, anim, pulse_tick);
-        })
-    {
-        holo::register_rect(area);
+        });
         overlay_labels(buf, area, st, list, idx, ctrl);
         return;
     }
@@ -992,9 +991,7 @@ fn overlay_corridor_labels(
     sel: &FlybyApproach,
     ctrl: FlybyCtrl,
 ) {
-    let caps = kitty::runtime_caps();
-    let cw = f32::from(caps.cell_w.max(1));
-    let ch = f32::from(caps.cell_h.max(1));
+    let (cw, ch) = holo::grid::cell_size(area);
     let cam = corridor_cam(
         st,
         ctrl,
@@ -1025,19 +1022,21 @@ fn overlay_corridor_labels(
         &tag,
         bold(risk_ink(sel.ld())),
     );
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        2.0,
-        1.0,
-        "LOG-RADIAL LD SHELLS (GEO 0.11 / 1 / 5 / 10 / 20 LD) | SCHEMATIC AZIMUTH",
+        [2.0, 1.0, f32::from(area.width) - 1.],
+        &[
+            "LOG-RADIAL LD SHELLS (GEO 0.11 / 1 / 5 / 10 / 20 LD) | SCHEMATIC AZIMUTH",
+            "LOG LD SHELLS / SCHEMATIC AZIMUTH",
+            "SCHEMATIC AZIMUTH",
+        ],
         fg(TEAL),
     );
 }
 
 fn overlay_range_labels(buf: &mut Buffer, area: Rect, list: &[&FlybyApproach], idx: usize) {
-    let caps = kitty::runtime_caps();
-    let (cw, ch) = (f32::from(caps.cell_w.max(1)), f32::from(caps.cell_h.max(1)));
+    let (cw, ch) = holo::grid::cell_size(area);
     let cbox = chart_box_px(f32::from(area.width) * cw, f32::from(area.height) * ch);
     for (ld, txt, col) in [
         (20.0, "20 LD", MUTED),
@@ -1073,8 +1072,7 @@ fn overlay_range_labels(buf: &mut Buffer, area: Rect, list: &[&FlybyApproach], i
 }
 
 fn overlay_size_labels(buf: &mut Buffer, area: Rect, sel: &FlybyApproach) {
-    let caps = kitty::runtime_caps();
-    let (cw, ch) = (f32::from(caps.cell_w.max(1)), f32::from(caps.cell_h.max(1)));
+    let (cw, ch) = holo::grid::cell_size(area);
     let cbox = chart_box_px(f32::from(area.width) * cw, f32::from(area.height) * ch);
     for (d, txt, col) in [
         (500.0, "500m PHA CLASS", CORAL),
@@ -1126,15 +1124,6 @@ fn overlay_size_labels(buf: &mut Buffer, area: Rect, sel: &FlybyApproach) {
             &format!("{v:.0}k/s"),
             fg(MUTED),
         );
-    }
-}
-
-fn put_lbl(buf: &mut Buffer, area: Rect, rx: f32, ry: f32, text: &str, sty: ratatui::style::Style) {
-    let x = area.x + (rx.round().max(1.0) as u16).min(area.width.saturating_sub(2));
-    let y = area.y + (ry.round().max(0.0) as u16).min(area.height.saturating_sub(1));
-    let max_w = area.right().saturating_sub(x);
-    if max_w >= 3 {
-        write(buf, Rect::new(x, y, max_w, 1), text, sty);
     }
 }
 

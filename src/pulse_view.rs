@@ -6,7 +6,14 @@ use crate::{
 };
 use ratatui::{buffer::Buffer, layout::Rect, style::Color};
 
-pub fn render(buf: &mut Buffer, area: Rect, signals: &SignalBus, clock: u64, ascii: bool) {
+pub fn render(
+    buf: &mut Buffer,
+    area: Rect,
+    signals: &SignalBus,
+    clock: u64,
+    ascii: bool,
+    tiled: bool,
+) {
     if area.is_empty() {
         return;
     }
@@ -22,14 +29,89 @@ pub fn render(buf: &mut Buffer, area: Rect, signals: &SignalBus, clock: u64, asc
         render_fullscreen(buf, inner, signals, clock, ascii);
         return;
     }
-    draw_meters(buf, row(inner, 1), signals, ascii);
+    let start = summary(buf, inner, signals, clock, ascii, tiled);
     let log_area = Rect::new(
         inner.x,
-        inner.y + 3.min(inner.height),
+        inner.y + start,
         inner.width,
-        inner.height.saturating_sub(3),
+        inner.height.saturating_sub(start),
     );
     draw_events(buf, log_area, signals, clock, ascii);
+}
+
+fn summary(
+    buf: &mut Buffer,
+    inner: Rect,
+    signals: &SignalBus,
+    clock: u64,
+    ascii: bool,
+    tiled: bool,
+) -> u16 {
+    if tiled && inner.height >= 4 {
+        let bars = (inner.height * 2 / 5).clamp(1, 7);
+        let band = Rect::new(inner.x, inner.y + 2, inner.width, bars);
+        if signals.pulses.is_empty() && signals.audio.spectrum.iter().any(|&level| level > 0.) {
+            draw_meters(buf, row(inner, 1), signals, ascii);
+            draw_spectrum(buf, band, signals, ascii);
+        } else {
+            timeline(buf, row(inner, 1), band, signals, clock);
+        }
+        2 + bars
+    } else {
+        draw_meters(buf, row(inner, 1), signals, ascii);
+        3
+    }
+}
+
+/// Ages come from the pulse bus. The unchanged quiet baseline is also
+/// useful when an idle microphone has no audio spectrum to display.
+fn timeline(buf: &mut Buffer, axis: Rect, band: Rect, bus: &SignalBus, clock: u64) {
+    let events = bus.pulses.iter_recent(64);
+    let window = bus
+        .pulses
+        .iter_recent(64)
+        .map(|p| clock.saturating_sub(p.clock))
+        .max()
+        .unwrap_or(0)
+        .max(60);
+    let key = events.fold(0u64, |hash, p| {
+        holo::sig_hash(&[hash, clock.saturating_sub(p.clock), p.severity as u64])
+    });
+    let pal = theme::pal();
+    let sig = holo::sig_hash(&[541, key, window, u64::from(holo::palette_hash(pal))]);
+    write(buf, axis, &format!("{} AGO", format_age(window)), fg(MUTED));
+    theme::right(buf, axis, "NOW", bold(TEAL));
+    holo::grid::present(buf, band, sig, |fb| {
+        fb.fill_bg(holo::color_rgb(pal.panel));
+        let grid = holo::color_rgb(pal.edge);
+        let w = fb.w as f32 * 0.94;
+        let left = fb.w as f32 * 0.03;
+        let h = fb.h as f32;
+        let y0 = h * 0.85;
+        let scale = holo::color_rgb(pal.secondary);
+        let step = w / 12.;
+        for i in 0..=12 {
+            let x = left + step * i as f32;
+            fb.vline_1px(x as usize, grid, 0.55, 3);
+            let mark = if i % 3 == 0 { 0.12 } else { 0.06 };
+            fb.line_aa((x, y0), (x, y0 - h * mark), scale, 0.65, 0., 0.9, false);
+        }
+        fb.line_aa((left, y0), (left + w, y0), scale, 0.65, 0., 0.82, false);
+        for ev in bus.pulses.iter_recent(64) {
+            let age = clock.saturating_sub(ev.clock) as f32;
+            let x = left + w * (1. - age / window as f32);
+            let y = h * match ev.severity {
+                Severity::Info => 0.55,
+                Severity::Warn => 0.34,
+                Severity::Crit => 0.16,
+            };
+            let color = holo::color_rgb(pal.remap_color(severity_color(ev.severity)));
+            fb.line_aa((x, y0), (x, y), color, 0.9, 1.6, 0.94, true);
+            let radius = (h * 0.066).clamp(1., 6.);
+            fb.ring_aa(x, y, radius * 1.7, color, 0.9, 1.6, 0.78, true);
+            fb.dot_glow(x, y, color, radius * 0.72, radius * 3.5, 0.88, true);
+        }
+    });
 }
 
 fn render_fullscreen(buf: &mut Buffer, inner: Rect, signals: &SignalBus, clock: u64, ascii: bool) {
@@ -82,17 +164,19 @@ fn draw_spectrum(buf: &mut Buffer, area: Rect, signals: &SignalBus, ascii: bool)
     let sp = &signals.audio.spectrum;
     let sig = holo::sig_hash(&[
         540,
-        u64::from(sp[0].to_bits()),
-        u64::from(sp[sp.len() / 2].to_bits()),
-        u64::from(sp[sp.len() - 1].to_bits()),
+        sp.iter()
+            .chain(&signals.audio.peak_hold)
+            .fold(0u64, |hash, v| {
+                hash.rotate_left(9).wrapping_add(u64::from(v.to_bits()))
+            }),
         u64::from(signals.audio.beat_env.to_bits()),
         holo::palette_hash(theme::pal()) as u64,
     ]);
-    let gpu_drawn = holo::kitty::render_panel(area, sig, |pix| {
-        holo::fb::draw_bars_gpu(pix, sp, Some(&signals.audio.peak_hold));
-    });
-    if gpu_drawn {
-        holo::register_rect(area);
+    if !ascii && !holo::reduced_color_flag() {
+        holo::grid::present(buf, area, sig, |pix| {
+            holo::fb::draw_cockpit_backdrop(pix);
+            holo::fb::draw_bars_gpu(pix, sp, Some(&signals.audio.peak_hold));
+        });
         return;
     }
     holo::encode::draw_bars(
@@ -233,6 +317,19 @@ fn draw_banner(buf: &mut Buffer, r: Rect, signals: &SignalBus, ascii: bool) {
     } else {
         "· IDLE"
     };
+    if r.width < 46 {
+        let events = format!(" {} EVENTS", signals.pulses.len());
+        write(buf, r, &events, bold(TEAL));
+        if r.width >= 24 {
+            theme::right(
+                buf,
+                r,
+                &format!("DRIVE {:.0}% ", signals.drive * 100.),
+                bold(MINT),
+            );
+        }
+        return;
+    }
     let status = format!(
         " WORLD PULSE   {} events   DRIVE {:02.0}%",
         signals.pulses.len(),
@@ -449,7 +546,7 @@ mod tests {
         ] {
             let area = Rect::new(0, 0, w, h);
             let mut buf = Buffer::empty(area);
-            render(&mut buf, area, &bus, 1020, ascii);
+            render(&mut buf, area, &bus, 1020, ascii, false);
             if ascii {
                 assert!(buf.content.iter().all(|c| c.symbol().is_ascii()));
             }

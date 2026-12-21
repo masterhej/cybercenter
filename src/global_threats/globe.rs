@@ -97,7 +97,7 @@ pub(super) fn render_world_threat_grid(
     ind: &Indicators,
     state: &SceneState,
 ) {
-    if area.width < 10 || area.height < 5 {
+    if area.width < 10 || area.height < if state.tiled { 4 } else { 5 } {
         return;
     }
     let tick = state.tick;

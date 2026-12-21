@@ -377,6 +377,80 @@ fn draw_line(
     }
 }
 
+/// Four concentric segments mirror the four layers of the simulation.
+/// Keep the trace readable next to the meter, even on a very short tile.
+fn layer_meter(
+    buf: &mut Buffer,
+    body: Rect,
+    st: &SceneState,
+    snap: &BattleSnap,
+    ink: &OpsecColors,
+) -> Rect {
+    use crate::holo::{self, grid, stage25d};
+    use std::f32::consts::{FRAC_PI_2, TAU};
+    if !st.tiled || body.width < 16 || body.height < 3 {
+        return body;
+    }
+    let width = (body.width / 4).clamp(5, 22);
+    let gauge = Rect::new(body.right() - width, body.y, width, body.height);
+    let key = holo::sig_hash(&[
+        0x4c41_5945_5253,
+        snap.seed,
+        snap.tick,
+        snap.strike_pulse.to_bits() as u64,
+        snap.intensity.into(),
+        holo::palette_hash(crate::theme::pal()).into(),
+    ]);
+    grid::present(buf, gauge, key, |f| {
+        let c = (f.w as f32 * 0.5, f.h as f32 * 0.5);
+        let r = c.0.min(c.1) * 0.88;
+        let alert = lerp_rgb(ink.primary, ink.danger, snap.emergency);
+        stage25d::draw_chamber_frame(f, ink.grid, alert);
+        for (i, value) in snap.firewall.iter().enumerate() {
+            let outer = r * (1. - 0.18 * i as f32);
+            let inner = outer - r * 0.11;
+            let tint = lerp_rgb(ink.danger, ink.secondary, *value / 100.);
+            stage25d::draw_arc_band(f, c, inner, outer, 0., TAU, ink.grid, 0.48);
+            stage25d::draw_arc_band(
+                f,
+                c,
+                inner,
+                outer,
+                -FRAC_PI_2,
+                TAU * value / 100. - FRAC_PI_2,
+                tint,
+                0.98,
+            );
+        }
+        f.dot_glow(c.0, c.1, alert, r * 0.115, r * 0.31, 0.86, true);
+        for dy in [-1., 1.] {
+            let at = c.1 + dy * (c.1 + r) * 0.5;
+            f.line_aa(
+                (c.0 * 0.16, at),
+                (c.0 * 1.84, at),
+                ink.grid,
+                0.7,
+                0.,
+                0.9,
+                false,
+            );
+            f.dot_glow(
+                c.0 * (0.16 + snap.integrity * 0.0168),
+                at,
+                alert,
+                1.,
+                4.,
+                0.94,
+                true,
+            );
+        }
+    });
+    Rect {
+        width: body.width - width,
+        ..body
+    }
+}
+
 pub fn render(
     buf: &mut Buffer,
     body: Rect,
@@ -384,6 +458,7 @@ pub fn render(
     snap: &BattleSnap,
     cols: &OpsecColors,
 ) {
+    let body = layer_meter(buf, body, state, snap, cols);
     let area = body.intersection(buf.area);
     if area.is_empty() {
         return;
@@ -423,6 +498,7 @@ mod tests {
     fn state(tick: u64) -> SceneState<'static> {
         static EMPTY: BTreeMap<String, crate::model::Snapshot> = BTreeMap::new();
         SceneState {
+            tiled: false,
             tick,
             clock: 0,
             seed: 42,

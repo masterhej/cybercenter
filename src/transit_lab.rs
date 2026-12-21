@@ -584,7 +584,9 @@ fn reading_labels(buf: &mut Buffer, a: Rect, c: Ctrl, event: usize) {
     label(buf, a, 0.71, 0.937, "GAPS: NO CADENCE", fg(MUTED));
 }
 fn gpu(buf: &mut Buffer, r: Rect, st: &SceneState, c: Ctrl, event: usize) -> bool {
-    let Some(a) = area(r).filter(|_| !st.ascii && !st.reduced_color) else {
+    let Some(plot) =
+        holo::grid::Plot::instrument(r, st, area(r)).filter(|_| st.tiled || kitty::is_active())
+    else {
         return false;
     };
     let sig = holo::sig_hash(&[
@@ -595,10 +597,21 @@ fn gpu(buf: &mut Buffer, r: Rect, st: &SceneState, c: Ctrl, event: usize) -> boo
         c.single as u64,
         holo::palette_hash(theme::pal()) as u64,
     ]);
-    if !kitty::render_panel_raw(a, sig, |f| draw(f, c, event)) {
-        return false;
+    let a = plot.area;
+    holo::grid::present(buf, a, sig, |f| draw(f, c, event));
+    if let Some(info) = plot.summary {
+        let mode = if c.single { "SINGLE" } else { "FOLDED" };
+        holo::grid::readings(
+            buf,
+            info,
+            [
+                TARGETS[c.target].name,
+                &value(c, event),
+                &format!("{mode} / EVENT {:02}", event + 1),
+            ],
+        );
+        return true;
     }
-    holo::register_rect(a);
     scope_labels(buf, a, c);
     reading_labels(buf, a, c, event);
     true
@@ -639,6 +652,8 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     );
     if !gpu(buf, r, st, c, event) {
         compact(buf, r, c, event);
+    } else if area(r).is_none() {
+        return;
     }
     write(
         buf,
@@ -661,12 +676,8 @@ fn pick_at(c: Ctrl, p: Pt) -> Option<Pick> {
     })
 }
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
-    let a = area(r)?;
-    if st.ascii
-        || st.reduced_color
-        || !kitty::runtime_caps().enabled()
-        || !a.contains((x, y).into())
-    {
+    let a = holo::grid::bounds(r, st, area(r))?;
+    if (!st.tiled && !kitty::runtime_caps().enabled()) || !a.contains((x, y).into()) {
         return None;
     }
     let p = (

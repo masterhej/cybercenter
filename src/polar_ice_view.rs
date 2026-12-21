@@ -20,12 +20,8 @@ fn area(r: Rect) -> Option<Rect> {
 }
 
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
-    let a = area(r)?;
-    if !a.contains((x, y).into())
-        || st.ascii
-        || st.reduced_color
-        || !kitty::runtime_caps().enabled()
-    {
+    let a = holo::grid::bounds(r, st, area(r))?;
+    if !a.contains((x, y).into()) || (!st.tiled && !kitty::runtime_caps().enabled()) {
         return None;
     }
     let l = control(st);
@@ -229,7 +225,9 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         );
     }
     write(buf, row(r, 1), &format!(" {}", map_label(l)), fg(MUTED));
-    let Some(a) = area(r) else {
+    let Some(plot) =
+        holo::grid::Plot::instrument(r, st, area(r)).filter(|_| st.tiled || kitty::is_active())
+    else {
         compact(buf, r, l, st.tick);
         return;
     };
@@ -244,15 +242,21 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         u64::from(l.anomaly),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel_raw(a, sig, |f| gpu::draw(f, &pal, l, st.tick))
-    {
-        holo::register_rect(a);
-        labels(buf, a, l, st.tick);
-    } else {
-        compact(buf, r, l, st.tick);
+    holo::grid::present(buf, plot.area, sig, |f| gpu::draw(f, &pal, l, st.tick));
+    if let Some(info) = plot.summary {
+        let d = series()[l.day(st.tick)];
+        let [north, south] = d.readings.map(|v| val(v.extent_mkm2));
+        return holo::grid::readings(
+            buf,
+            info,
+            [
+                &format!("{} / 10^6 km²", d.date),
+                &format!("N {north}  S {south}"),
+                &map_label(l),
+            ],
+        );
     }
+    labels(buf, plot.area, l, st.tick);
     write(buf, row(r, r.height - 1), HINT, fg(MUTED));
 }
 

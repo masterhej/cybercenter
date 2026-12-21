@@ -13,7 +13,7 @@ use crate::{
     palette::Palette,
     providers::gamma::GammaSnapshot,
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -63,18 +63,22 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     ext_ui::draw_header(
         buf,
         r,
-        " GAMMA LAB / SCINTILLATOR",
+        if ext_ui::companion(split_body(r).0, st, c.view % 3) {
+            " CRYSTAL  /  AUTORADIOGRAPH"
+        } else {
+            " GAMMA LAB / SCINTILLATOR"
+        },
         PILLS,
         c.view % 3,
         badge,
         if snap.peak_usvh >= 0.20 { AMBER } else { MINT },
     );
     draw_subbar(buf, r, &snap, sel, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -101,16 +105,18 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &GammaSnapshot, sel: usize, c: E
         " MEAN {:.3} μSv/h | PEAK {:.3} μSv/h | {}",
         snap.mean_usvh, snap.peak_usvh, cur
     );
-    write(
+    let reading = if r.width >= 96 {
+        let mode = if c.pinned { "LOCK" } else { "SCAN" };
+        theme::trailing(buf, row(r, 1), &format!(" NaI(Tl) / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
         buf,
-        row(r, 1),
+        reading,
         &txt,
         bold(if snap.peak_usvh >= 0.20 { AMBER } else { MINT }),
     );
-    if r.width >= 96 {
-        let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" NaI(Tl) / {mode} "), fg(TEAL));
-    }
 }
 
 fn render_holo(
@@ -124,8 +130,10 @@ fn render_holo(
     let pal = theme::pal();
     let view = c.view % 3;
     let phase = stage25d::anim_phase(st.tick, 90);
+    let companion = ext_ui::companion(r, st, view);
     let sig = holo::sig_hash(&[
         453,
+        u64::from(companion),
         u64::from(view),
         sel as u64,
         c.zoom as u64,
@@ -134,33 +142,36 @@ fn render_holo(
         stage25d::anim_step(st.tick, 90),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         453,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
+            0 if companion => ext_ui::pair(
+                fb,
+                p,
+                |fb| draw_scintillator_3d(fb, p, st, snap, sel, phase, c),
+                |fb| draw_autoradiograph(fb, p, snap, sel, phase),
+            ),
             0 => draw_scintillator_3d(fb, p, st, snap, sel, phase, c),
             1 => draw_autoradiograph(fb, p, snap, sel, phase),
             _ => draw_decade_caliper(fb, p, snap, sel),
         },
-    ) {
-        if let Some(s) = snap.stations.get(sel) {
-            let txt = format!(
-                " {} [{}] | ALT {:.0}m | TOTAL {:.3} μSv/h | COSMIC {:.3} | TERRESTRIAL {:.3} ",
-                s.name, s.id, s.altitude_m, s.total_usvh, s.cosmic_usvh, s.terrestrial_usvh
-            );
-            write(
-                buf,
-                Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-                &txt,
-                bold(if s.elevated { CORAL } else { MINT }),
-            );
-        }
-    } else {
-        render_ascii(buf, r, snap, sel);
+    );
+    if let Some(s) = snap.stations.get(sel) {
+        let txt = format!(
+            " {} [{}] | ALT {:.0}m | TOTAL {:.3} μSv/h | COSMIC {:.3} | TERRESTRIAL {:.3} ",
+            s.name, s.id, s.altitude_m, s.total_usvh, s.cosmic_usvh, s.terrestrial_usvh
+        );
+        theme::fields(
+            buf,
+            ext_ui::caption(r),
+            &txt,
+            bold(if s.elevated { CORAL } else { MINT }),
+        );
     }
 }
 
@@ -176,14 +187,12 @@ fn draw_scintillator_3d(
     let yaw = 0.55 + st.camera.yaw_off + phase * 0.3;
     let pitch = (0.34 + st.camera.pitch_off).clamp(0.10, 1.15);
     let zoom = c.zoom_factor();
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         yaw,
         pitch,
         6.0,
         Box3D::new(-2.1 / zoom, 2.1 / zoom, -1.4, 1.4, -2.1 / zoom, 2.1 / zoom),
-        [24.0, 20.0, 24.0, 24.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     let primary = color_rgb(pal.primary);
     let secondary = color_rgb(pal.secondary);
@@ -279,21 +288,33 @@ fn draw_decade_caliper(fb: &mut PixelFb, pal: Palette, snap: &GammaSnapshot, sel
     let secondary = color_rgb(pal.secondary);
     let alert = color_rgb(pal.alert);
     let n = snap.stations.len().clamp(1, 10);
-    let pad = 38.0;
-    let w = (fb.w as f32 - pad * 2.0).max(40.0);
-    let rh = ((fb.h as f32 - 76.0) / n as f32).clamp(24.0, 76.0);
+    let rows = ext_ui::BarRows::new(fb, n);
+    let max_total = snap
+        .stations
+        .iter()
+        .take(n)
+        .map(|s| s.cosmic_usvh + s.terrestrial_usvh)
+        .fold(0.25, f32::max);
+    let scale = rows.width / max_total;
     for (i, s) in snap.stations.iter().take(n).enumerate() {
-        let y = 34.0 + i as f32 * rh;
-        let cos_w = ((s.cosmic_usvh / 0.25) * w).clamp(6.0, w * 0.6);
-        let ter_w = ((s.terrestrial_usvh / 0.25) * w).clamp(6.0, w * 0.6);
+        let cos_w = s.cosmic_usvh * scale;
+        let ter_w = s.terrestrial_usvh * scale;
         let alpha = if i == sel { 0.90 } else { 0.62 };
-        fill_rect_f(fb, pad, y + 6.0, cos_w, rh * 0.56, secondary, alpha);
         fill_rect_f(
             fb,
-            pad + cos_w,
-            y + 6.0,
+            rows.left,
+            rows.y(i),
+            cos_w,
+            rows.height,
+            secondary,
+            alpha,
+        );
+        fill_rect_f(
+            fb,
+            rows.left + cos_w,
+            rows.y(i),
             ter_w,
-            rh * 0.56,
+            rows.height,
             if s.elevated { alert } else { primary },
             alpha,
         );

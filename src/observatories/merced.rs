@@ -675,9 +675,27 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
 }
 pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let c = state(st);
-    let Some(a) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(buf, r, c);
     };
+    let a = plot.area;
+    let v = Valley::new(c, st.camera);
+    display::present(buf, a, TAG, (c, v.key()), |f| {
+        draw(f, c, v, st.camera.moving())
+    });
+    if let Some(r) = plot.summary {
+        let other = 1 - c.site;
+        let rates = data()[other].each_ref().map(|y| report(y[c.day]));
+        let label = if other == 0 { "HAPPY ISLES" } else { "POHONO" };
+        display::tag(
+            buf,
+            a,
+            [0.052, 0.881, 0.95],
+            &format!("{label} / {} | {} cfs", rates[0], rates[1]),
+            TEAL,
+        );
+        return compact(buf, r, c);
+    }
     display::header(
         buf,
         r,
@@ -698,10 +716,6 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
             peak_note(c, 1)
         ),
     );
-    let v = Valley::new(c, st.camera);
-    display::present(buf, a, TAG, (c, v.key()), |f| {
-        draw(f, c, v, st.camera.moving())
-    });
     labels(buf, a, c, v);
     display::footer(
         buf,

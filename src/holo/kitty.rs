@@ -15,8 +15,10 @@ mod simd_b64;
 
 const MAX_SLOTS: usize = 32;
 const ID_BASE: u32 = 4200;
-const SHM_RETAIN_FRAMES: u64 = 4;
-const SHM_RETAIN_MS: u64 = 250;
+// A terminal can initialize its renderer or pause image processing for
+// several frames. Bound outstanding work, never expire an unread image.
+const SHM_BACKLOG: Duration = Duration::from_secs(2);
+const SHM_BUDGET: usize = 32 * 1024 * 1024;
 const SHM_HARD_CAP: usize = MAX_SLOTS * 8;
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -145,6 +147,7 @@ fn detect_cell_pixels(cols: u16, rows: u16) -> (u16, u16) {
 
 #[derive(Default)]
 struct SlotState {
+    owner: u64,
     area: Rect,
     w: usize,
     h: usize,
@@ -159,6 +162,15 @@ struct SlotState {
 }
 
 impl SlotState {
+    fn claim(&mut self, owner: u64, was_active: bool) {
+        self.idle_frames = 0;
+        if !was_active || self.owner != owner {
+            self.owner = owner;
+            self.sig = 0;
+            self.prev_rgba.clear();
+        }
+    }
+
     fn bytes_len(&self) -> usize {
         self.w * self.h * 4
     }
@@ -193,8 +205,18 @@ impl SlotState {
     }
 }
 
+struct ShmImage {
+    name: String,
+    bytes: usize,
+    created: Instant,
+    #[cfg(all(test, target_os = "linux"))]
+    frame: u64,
+}
+
 struct KittyState {
     caps: GpuCaps,
+    owner: u64,
+    viewport: Option<Rect>,
     active_for_frame: bool,
     crt_scanlines: bool,
     postfx: super::postfx::PostFxConfig,
@@ -208,13 +230,16 @@ struct KittyState {
     slots: [SlotState; MAX_SLOTS],
     #[cfg(all(unix, not(target_os = "macos")))]
     ring: shm_ring::Ring,
-    shm_files: VecDeque<(u64, Instant, String)>,
+    shm_files: VecDeque<ShmImage>,
+    shm_stalled: bool,
 }
 
 impl Default for KittyState {
     fn default() -> Self {
         Self {
             caps: GpuCaps::default(),
+            owner: 0,
+            viewport: None,
             active_for_frame: false,
             crt_scanlines: false,
             postfx: super::postfx::PostFxConfig::default(),
@@ -229,6 +254,7 @@ impl Default for KittyState {
             #[cfg(all(unix, not(target_os = "macos")))]
             ring: shm_ring::Ring::default(),
             shm_files: VecDeque::new(),
+            shm_stalled: false,
         }
     }
 }
@@ -247,10 +273,26 @@ pub fn runtime_caps() -> GpuCaps {
 }
 
 pub fn update_runtime_size(cols: u16, rows: u16) {
+    // Even a resize burst back to the original dimensions may have
+    // erased every placement between successive frames.
+    KITTY.with_borrow_mut(|st| st.viewport = None);
     RUNTIME_CAPS.with(|c| {
         let mut caps = c.get();
         caps.update_size(cols, rows);
         c.set(caps);
+    });
+}
+
+/// A cleared terminal may lose an image whose grid cell happens to be
+/// unchanged after layout rounding. Refresh its placement on acquisition,
+/// retaining the cached framebuffer. Unused slots follow normal deletion.
+pub(crate) fn set_viewport(area: Rect) {
+    KITTY.with_borrow_mut(|st| {
+        if st.viewport.replace(area) != Some(area) {
+            for (i, slot) in st.slots.iter_mut().enumerate() {
+                slot.moved |= st.prev_mask & (1 << i) != 0;
+            }
+        }
     });
 }
 
@@ -269,12 +311,37 @@ pub fn set_postfx(cfg: super::postfx::PostFxConfig) {
 pub fn begin_frame(caps: GpuCaps, ascii: bool, reduced_color: bool, crt_scanlines: bool) {
     KITTY.with(|cell| {
         let mut st = cell.borrow_mut();
+        if st.caps != caps {
+            st.viewport = None;
+        }
         st.caps = caps;
+        st.owner = 0;
         st.active_for_frame = caps.enabled() && !ascii && !reduced_color;
         st.crt_scanlines = crt_scanlines;
         st.used_mask = 0;
         st.next_slot = 0;
     });
+}
+
+/// Slots follow draw order. A slot can change channel even when its
+/// screen rectangle and the channel-local data signature stay the same.
+pub(crate) fn begin_instrument(kind: crate::catalog::Kind, widget_id: &str) {
+    let mut key = super::Signature::new();
+    key.push(kind as u64);
+    key.push(super::palette_hash(crate::theme::pal()).into());
+    for &b in widget_id.as_bytes() {
+        key.push(b.into());
+    }
+    KITTY.with_borrow_mut(|st| st.owner = key.finish());
+}
+
+/// The cell cache is shared across the wall, so a scene-local key also
+/// needs its owner. Like the native slots, zero means always redraw.
+pub(super) fn cell_key(key: u64) -> u64 {
+    if key == 0 {
+        return 0;
+    }
+    KITTY.with_borrow(|st| super::sig_hash(&[st.owner, key]))
 }
 
 /// Suppresses all pixel layers for this frame (e.g. when a modal dialog covers the desk).
@@ -374,10 +441,13 @@ fn acquire_slot(
     let bg = super::color_rgb(crate::theme::pal().panel);
     let scanlines = (default_scanlines || crt).then_some((crt, bg));
     let was_active = (st.prev_mask & (1u64 << slot_idx)) != 0;
-    let postfx_dynamic = postfx_is_dynamic(st);
+    // The loupe and afterglow modify the cached pixels in place. A clean
+    // frame is needed on the first draw after either effect is disabled.
+    let sig = if postfx_is_dynamic(st) { 0 } else { sig };
     let slot = &mut st.slots[slot_idx];
-    slot.idle_frames = 0;
-    if was_active && !postfx_dynamic && slot_matches(slot, area, pw, ph, sig, scanlines) {
+    slot.claim(st.owner, was_active);
+    if slot_matches(slot, area, pw, ph, sig, scanlines) {
+        slot.dirty |= slot.moved;
         return Some((slot_idx, None));
     }
     sync_slot_afterglow(slot, area, pw, ph, bg);
@@ -462,24 +532,59 @@ fn state_has_work(st: &KittyState) -> bool {
 }
 
 pub fn has_pending_work() -> bool {
-    KITTY.with(|cell| state_has_work(&cell.borrow()))
+    KITTY.with_borrow(|st| {
+        state_has_work(st) || (!st.shm_stalled && waiting_for_terminal(st, Instant::now()))
+    })
 }
 
+fn waiting_for_terminal(st: &KittyState, now: Instant) -> bool {
+    st.caps.mode == GpuMode::KittyShm
+        && st
+            .shm_files
+            .front()
+            .is_some_and(|img| now.saturating_duration_since(img.created) >= SHM_BACKLOG)
+}
+
+// The terminal unlinks each name after opening it. A time-based eviction
+// can leave a cached, static image missing for the rest of the session.
 fn prune_old_shm(st: &mut KittyState, now: Instant) {
     #[cfg(all(unix, not(target_os = "macos")))]
     st.ring.reclaim(st.frame_gen);
-    let min_age = Duration::from_millis(SHM_RETAIN_MS);
-    while let Some((fgen, created, _)) = st.shm_files.front() {
-        let old_enough = st.frame_gen.saturating_sub(*fgen) >= SHM_RETAIN_FRAMES
-            && now.saturating_duration_since(*created) >= min_age;
-        if old_enough || st.shm_files.len() > SHM_HARD_CAP {
-            if let Some((_, _, path)) = st.shm_files.pop_front() {
-                release_shm(&path);
-            }
-        } else {
-            break;
+    while st
+        .shm_files
+        .front()
+        .is_some_and(|img| shm_consumed(&img.name))
+    {
+        st.shm_files.pop_front();
+    }
+    let stalled = waiting_for_terminal(st, now);
+    if stalled && !st.shm_stalled {
+        // The terminal may be in another IPC namespace. Retry cached
+        // images once over the direct path, without rerunning the scenes.
+        for (i, slot) in st.slots.iter_mut().enumerate() {
+            slot.dirty |= st.used_mask & (1 << i) != 0;
         }
     }
+    st.shm_stalled = stalled;
+}
+
+#[cfg(not(target_os = "macos"))]
+fn shm_consumed(name: &str) -> bool {
+    matches!(std::path::Path::new(name).try_exists(), Ok(false))
+}
+
+#[cfg(target_os = "macos")]
+fn shm_consumed(name: &str) -> bool {
+    let Ok(name) = std::ffi::CString::new(name) else {
+        return false;
+    };
+    // SAFETY: probe our own NUL-terminated name without creating a file.
+    let fd = unsafe { libc::shm_open(name.as_ptr(), libc::O_RDONLY, 0 as libc::c_uint) };
+    if fd < 0 {
+        return io::Error::last_os_error().kind() == io::ErrorKind::NotFound;
+    }
+    close_fd(fd);
+    false
 }
 
 /// Flushes Kitty deletions and updated image placements into the synchronized frame writer.
@@ -571,14 +676,26 @@ fn emit_slot_payload(
 }
 
 fn emit_slot_shm(out: &mut impl Write, st: &mut KittyState, i: usize, id: u32) -> io::Result<bool> {
+    let bytes = st.slots[i].bytes_len();
+    if st.shm_stalled
+        || st.shm_files.len() >= SHM_HARD_CAP
+        || st.shm_files.iter().map(|img| img.bytes).sum::<usize>() + bytes > SHM_BUDGET
+    {
+        return Ok(false);
+    }
     let name = shm_name(st.pid, i, st.seq);
     let record = shm_record(&name);
     if write_shm(st, i, &record).is_err() {
         return Ok(false);
     }
     // Never unlink mid-frame: the terminal reads & shm_unlinks asynchronously after stdout flush.
-    st.shm_files
-        .push_back((st.frame_gen, Instant::now(), record));
+    st.shm_files.push_back(ShmImage {
+        name: record,
+        bytes,
+        created: Instant::now(),
+        #[cfg(all(test, target_os = "linux"))]
+        frame: st.frame_gen,
+    });
     let name_b64 = encode_shm_name_b64(&name);
     let slot = &st.slots[i];
     let (area, w, h) = (slot.area, slot.w, slot.h);
@@ -705,8 +822,9 @@ pub fn cleanup_on_exit(out: &mut impl Write) {
             if st.caps.mode != GpuMode::Disabled || st.prev_mask != 0 {
                 emit_clear = true;
             }
-            for (_, _, path) in st.shm_files.drain(..) {
-                release_shm(&path);
+            st.shm_stalled = false;
+            for img in st.shm_files.drain(..) {
+                release_shm(&img.name);
             }
             #[cfg(all(unix, not(target_os = "macos")))]
             st.ring.clear();
@@ -1286,6 +1404,91 @@ mod tests {
     }
 
     #[test]
+    fn disabling_loupe_redraws_static_grid_images_exactly_once() {
+        let caps = GpuCaps {
+            mode: GpuMode::KittyDirect,
+            ..GpuCaps::default()
+        };
+        let area = Rect::new(0, 0, 32, 9);
+        let mut redraws = 0;
+        for enabled in [true, false, false] {
+            set_postfx(super::super::postfx::PostFxConfig {
+                loupe: enabled,
+                loupe_cell: Some((11, 4)),
+                ..Default::default()
+            });
+            begin_frame(caps, false, false, false);
+            begin_instrument(crate::catalog::Kind::Collision, "a");
+            render_panel(area, 17, |_| redraws += 1);
+            flush_pending(&mut io::sink()).unwrap();
+        }
+        cleanup_on_exit(&mut io::sink());
+        set_postfx(Default::default());
+        assert_eq!(redraws, 2);
+    }
+
+    #[test]
+    fn afterglow_stays_with_the_instrument_that_generated_it() {
+        use crate::catalog::Kind::*;
+        let caps = GpuCaps {
+            mode: GpuMode::KittyShm,
+            ..GpuCaps::default()
+        };
+        set_postfx(super::super::postfx::PostFxConfig {
+            afterglow: true,
+            ..Default::default()
+        });
+        // Simulate the frame boundary without publishing a shared file.
+        let frame = |kind, id, color| {
+            begin_frame(caps, false, false, false);
+            begin_instrument(kind, id);
+            render_panel(Rect::new(1, 1, 16, 4), 42, |pix| pix.fill_bg(color));
+            KITTY.with_borrow_mut(|st| {
+                st.prev_mask = st.used_mask;
+                st.slots[0].fb.rgba[0]
+            })
+        };
+        assert_eq!(frame(Collision, "a", [255, 0, 0]), 255);
+        assert!(frame(Collision, "a", [0; 3]) > 100);
+        assert_eq!(frame(Collision, "b", [0; 3]), 0);
+        assert_eq!(frame(Collision, "b", [255, 0, 0]), 255);
+        assert_eq!(frame(MigrationRadar, "b", [0; 3]), 0);
+        set_postfx(Default::default());
+        cleanup_on_exit(&mut io::sink());
+    }
+
+    #[test]
+    fn resize_replaces_stationary_images_once_without_redrawing_pixels() {
+        let caps = GpuCaps {
+            mode: GpuMode::KittyDirect,
+            ..GpuCaps::default()
+        };
+        let area = Rect::new(1, 1, 22, 6);
+        let paint = |width: u16, initial: bool| {
+            begin_frame(caps, false, false, false);
+            set_viewport(Rect::new(0, 0, width, 34));
+            for x in [1, 24] {
+                assert!(render_panel(Rect { x, ..area }, u64::from(x), |_| assert!(
+                    initial
+                )));
+            }
+            let mut bytes = Vec::new();
+            flush_pending(&mut bytes).unwrap();
+            String::from_utf8(bytes).unwrap()
+        };
+        assert_eq!(paint(132, true).matches("a=T,").count(), 2);
+        assert!(paint(132, false).is_empty());
+        let wire = paint(133, false);
+        assert_eq!(wire.matches("a=d,d=I,").count(), 2);
+        assert_eq!(wire.matches("a=T,").count(), 2);
+        assert!(paint(133, false).is_empty());
+        update_runtime_size(133, 34);
+        assert_eq!(paint(133, false).matches("a=T,").count(), 2);
+        assert!(paint(133, false).is_empty());
+        cleanup_on_exit(&mut io::sink());
+    }
+
+    #[test]
     fn failed_direct_write_remains_dirty_across_a_cache_hit() {
         let caps = GpuCaps {
             mode: GpuMode::KittyDirect,
@@ -1546,12 +1749,61 @@ mod tests {
             let paths: Vec<_> = st
                 .shm_files
                 .iter()
-                .filter(|(frame, _, _)| *frame == st.frame_gen)
-                .map(|(_, _, path)| path.clone())
+                .filter(|img| img.frame == st.frame_gen)
+                .map(|img| img.name.clone())
                 .collect();
             assert_eq!(paths.len(), widths.len());
             paths
         })
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn delayed_reader_keeps_the_image_and_gets_a_single_direct_retry() {
+        let _guard = SHM_TEST.lock().unwrap();
+        if !shm_supported() {
+            return;
+        }
+        let name = shm_frame(&[2], 92).pop().unwrap();
+        for _ in 0..10 {
+            flush_pending(&mut io::sink()).unwrap();
+        }
+        KITTY.with_borrow_mut(|st| {
+            st.shm_files[0].created -= SHM_BACKLOG;
+        });
+        assert!(has_pending_work());
+        let mut wire = Vec::new();
+        flush_pending(&mut wire).unwrap();
+        assert!(String::from_utf8(wire).unwrap().contains("a=T,t=d,f=24"));
+        assert_eq!(std::fs::read(&name).unwrap()[0], 92);
+        assert!(!has_pending_work());
+        let mut again = Vec::new();
+        flush_pending(&mut again).unwrap();
+        assert!(again.is_empty());
+        std::fs::remove_file(name).unwrap();
+        let next = shm_frame(&[2], 67);
+        assert_eq!(std::fs::read(&next[0]).unwrap()[0], 67);
+        cleanup_on_exit(&mut io::sink());
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn backlog_uses_direct_bytes_instead_of_dropping_the_oldest_image() {
+        let _guard = SHM_TEST.lock().unwrap();
+        if !shm_supported() {
+            return;
+        }
+        let name = shm_frame(&[2], 11).pop().unwrap();
+        KITTY.with_borrow_mut(|st| {
+            st.shm_files[0].bytes = SHM_BUDGET;
+            st.slots[0].dirty = true;
+        });
+        let mut wire = Vec::new();
+        flush_pending(&mut wire).unwrap();
+        assert!(String::from_utf8(wire).unwrap().contains("a=T,t=d,f=24"));
+        assert_eq!(std::fs::read(&name).unwrap()[0], 11);
+        cleanup_on_exit(&mut io::sink());
+        assert!(!std::path::Path::new(&name).exists());
     }
 
     #[cfg(target_os = "linux")]
@@ -1640,7 +1892,7 @@ mod tests {
             cell.borrow()
                 .shm_files
                 .iter()
-                .map(|(_, _, p)| p.clone())
+                .map(|img| img.name.clone())
                 .collect()
         });
         assert_eq!(records.len(), 24);

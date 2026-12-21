@@ -5,7 +5,7 @@ use crate::{
         braille::{BrailleGrid, with_braille},
         cache, color_rgb,
         fb::{self, PixelFb},
-        kitty, pip, stage25d as stage,
+        pip, stage25d as stage,
     },
     model::{Snapshot, TreasuryCurve, TreasuryYield},
     scenes::SceneState,
@@ -39,6 +39,9 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, state: &SceneState) {
     let cached = snap.is_some_and(|s| s.error.is_some());
     headline(buf, r, state.demo, report, cached, wide);
     if r.width < 40 || r.height < 12 {
+        if let Some(plot) = holo::grid::below(r, state, 3) {
+            return surface(buf, plot, state, report, false);
+        }
         write(buf, row(r, 3), &prior_date(report), fg(MUTED));
         write(buf, row(r, 4), "No trading signals", fg(MUTED));
         return;
@@ -108,6 +111,21 @@ fn source(demo: bool) -> &'static str {
     if demo { "DEMO" } else { "U.S. TREASURY" }
 }
 
+fn shallow_headline(buf: &mut Buffer, r: Rect, report: &TreasuryCurve, cached: bool) {
+    let rate = if cached {
+        "[CACHED]".to_owned()
+    } else {
+        format!("10Y {}", pct(report.latest.basis_points[5]))
+    };
+    write(buf, row(r, 0), &rate, bold(theme::pal().primary));
+    write(
+        buf,
+        row(r, 1),
+        &format!("10Y-2Y {}", bp_text(spreads(report)[0])),
+        bold(TEAL),
+    );
+}
+
 fn headline(
     buf: &mut Buffer,
     r: Rect,
@@ -116,15 +134,32 @@ fn headline(
     cached: bool,
     wide: bool,
 ) {
+    let top = row(r, 0);
+    fill(buf, top, BAR);
+    if r.height == 4 {
+        return shallow_headline(buf, r, report, cached);
+    }
     let date = format!("{} / {}", source(demo), report.latest.date);
     let data = report.latest.basis_points;
-    let yields = format!("2Y {}    10Y {}", pct(data[3]), pct(data[5]));
+    let yields = if r.width < 22 {
+        format!("2Y {} | 10Y {}", pct(data[3]), pct(data[5]))
+    } else {
+        format!("2Y {}    10Y {}", pct(data[3]), pct(data[5]))
+    };
     let s = spreads(report);
     let slope = format!("10Y - 2Y  {}", bp_text(s[0]));
     let (badge, ink) = regime(s);
-    let top = row(r, 0);
-    fill(buf, top, BAR);
-    write(buf, top, &date, bold(theme::pal().primary));
+    let date_row = if cached && !wide {
+        theme::trailing(buf, top, "[CACHED]", bold(AMBER))
+    } else {
+        top
+    };
+    write(
+        buf,
+        date_row,
+        theme::complete_fields(&date, date_row.width),
+        bold(theme::pal().primary),
+    );
     if wide {
         write(
             buf,
@@ -133,16 +168,28 @@ fn headline(
             bold(TEXT),
         );
     } else {
-        write(buf, row(r, 1), &yields, fg(TEXT));
+        write(
+            buf,
+            row(r, 1),
+            theme::complete_fields(&yields, r.width),
+            fg(TEXT),
+        );
         write(buf, row(r, 2), &slope, bold(TEAL));
     }
     if r.width >= 33 {
         let status = if wide { top } else { row(r, 2) };
         right(buf, status, badge, bold(theme::pal().base).bg(ink));
     }
-    if cached {
-        let w = if wide { r.width - 12 } else { r.width };
-        right(buf, Rect { width: w, ..top }, "[CACHED]", bold(AMBER));
+    if cached && wide {
+        right(
+            buf,
+            Rect {
+                width: r.width - 12,
+                ..top
+            },
+            "[CACHED]",
+            bold(AMBER),
+        );
     }
 }
 
@@ -181,6 +228,14 @@ fn tenor_strip(buf: &mut Buffer, r: Rect, report: &TreasuryCurve, ascii: bool) {
         let delta = change(report, i);
         let (label, detail, ink) = if r.width >= 76 {
             (format!("{name} {value}"), bp_text(delta), tint(delta))
+        } else if r.width < 42 {
+            // The plot header carries the unit. Leave a column between
+            // adjacent rates when seven percent signs would run together.
+            (
+                name.to_string(),
+                value.trim_end_matches('%').to_string(),
+                TEXT,
+            )
         } else {
             (name.to_string(), value, TEXT)
         };
@@ -391,10 +446,6 @@ impl Scale {
     }
 }
 
-fn gpu_enabled(state: &SceneState) -> bool {
-    !state.ascii && !state.reduced_color && kitty::is_active()
-}
-
 fn surface(
     buf: &mut Buffer,
     r: Rect,
@@ -406,19 +457,17 @@ fn surface(
         write(buf, row(r, 0), "Par yields unavailable", fg(MUTED));
         return;
     };
-    if gpu_enabled(state)
-        && kitty::render_panel_raw(r, signature(report, state.tick), |pix| {
-            draw_gpu(pix, report, scale, state.tick)
-        })
-    {
-        holo::register_rect(r);
-    } else {
+    if !holo::grid::panel(buf, r, state, signature(report, state.tick), |pix| {
+        draw_gpu(pix, report, scale, state.tick)
+    }) {
         with_braille(r, buf, state.ascii, state.reduced_color, |g| {
             braille_surface(g, report, scale)
         });
     }
     let latest = (show_yields && r.width >= 62).then_some(&report.latest);
-    callouts(buf, r, latest, scale, state.ascii);
+    if !state.tiled || (r.height >= 8 && r.width >= 40) {
+        callouts(buf, r, latest, scale, state.ascii);
+    }
 }
 
 fn signature(report: &TreasuryCurve, tick: u64) -> u64 {
@@ -899,9 +948,7 @@ fn dial_cluster(buf: &mut Buffer, r: Rect, state: &SceneState, report: &Treasury
         s[1].map_or(u64::MAX, |v| v as u32 as u64),
         s[2].map_or(u64::MAX, |v| v as u32 as u64),
     ]);
-    if gpu_enabled(state) && kitty::render_panel_raw(body, sig, |pix| draw_dials(pix, s, limit)) {
-        holo::register_rect(body);
-    } else {
+    if !holo::grid::panel(buf, body, state, sig, |pix| draw_dials(pix, s, limit)) {
         with_braille(body, buf, state.ascii, state.reduced_color, |g| {
             for (i, v) in s.into_iter().enumerate() {
                 Dial::new(g.width() as f32, g.height() as f32, i).braille(g, v, limit);
@@ -1035,6 +1082,7 @@ pub(crate) fn demo(snap: &mut Snapshot) {
 mod tests {
     use super::*;
     use crate::grid_view::tests::{ascii_text, check_modes, pixels, test_state};
+    use crate::holo::kitty;
 
     #[test]
     fn treasury_ascii_tiny_and_kitty_panels() {

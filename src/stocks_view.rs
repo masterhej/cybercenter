@@ -19,11 +19,23 @@ struct Quote<'a> {
     history: &'a [f64],
 }
 
+mod changes;
+
+fn change_color(pct: f64) -> Color {
+    if pct < 0. { CORAL } else { MINT }
+}
+
 pub(crate) fn render(buf: &mut Buffer, rect: Rect, snap: &Snapshot, state: &SceneState) {
     if rect.is_empty() {
         return;
     }
     let quotes = parse_quotes(snap);
+    if state.tiled && holo::grid::fits(rect, state) {
+        let index = selected_index(&quotes, state);
+        if quotes.get(index).is_some_and(|q| q.history.len() < 2) {
+            return changes::render(buf, rect, &quotes, index);
+        }
+    }
     if rect.width >= 88 && rect.height >= 20 && !quotes.is_empty() {
         fullscreen(buf, rect, &quotes, state);
     } else {
@@ -39,7 +51,11 @@ fn parse_quotes(snap: &Snapshot) -> Vec<Quote<'_>> {
             let symbol = parts.next()?;
             let price = parts.next()?;
             let change = parts.next()?;
-            let pct = change.trim_end_matches('%').parse::<f64>().unwrap_or(0.0);
+            let pct = change
+                .trim_end_matches('%')
+                .parse::<f64>()
+                .ok()
+                .filter(|v| v.is_finite())?;
             let history = snap.histories.get(symbol).map(Vec::as_slice).unwrap_or(&[]);
             Some(Quote {
                 symbol,
@@ -232,6 +248,26 @@ fn format_delta_pill(q: &Quote<'_>, ascii: bool) -> String {
     format!(" {arrow}{:>6} ", q.change)
 }
 
+fn history_key(values: &[f64]) -> u64 {
+    let mut sig = holo::Signature::new();
+    sig.push(values.len() as u64);
+    for value in values {
+        sig.push(value.to_bits());
+    }
+    sig.finish()
+}
+
+fn performance_key(ratios: &[f32], active: usize) -> u64 {
+    let mut sig = holo::Signature::new();
+    sig.push(502);
+    sig.push(active as u64);
+    sig.push(palette_hash(theme::pal()).into());
+    for value in ratios {
+        sig.push(value.to_bits().into());
+    }
+    sig.finish()
+}
+
 fn render_sparkline_strip(
     area: Rect,
     quotes: &[&Quote<'_>],
@@ -248,15 +284,14 @@ fn render_sparkline_strip(
         return false;
     }
     let pal = theme::pal();
-    let mut h_acc = 509u64 ^ (quotes.len() as u64).wrapping_mul(0x9e37_79b9);
+    let mut group = holo::Signature::new();
     for q in quotes {
-        h_acc = h_acc.rotate_left(7)
-            ^ q.history.first().map_or(0, |v| v.to_bits())
-            ^ q.history.last().map_or(0, |v| v.to_bits()).rotate_left(13);
+        group.push(history_key(q.history));
+        group.push(u64::from(q.pct < 0.));
     }
     let sig = sig_hash(&[
         509,
-        h_acc,
+        group.finish(),
         active_rel.unwrap_or(999) as u64,
         stride as u64,
         palette_hash(pal) as u64,
@@ -428,7 +463,7 @@ fn hero_chart(buf: &mut Buffer, area: Rect, q: &Quote<'_>, ascii: bool) {
     if area.height < 6 || area.width < 20 {
         return;
     }
-    let color = if q.pct < 0.0 { CORAL } else { MINT };
+    let color = change_color(q.pct);
     let head = row(area, 0);
     theme::fill(buf, head, BAR);
     write(
@@ -517,26 +552,20 @@ fn draw_price_plot(
     }
     let span = (hi - lo).max(1e-6);
     let denom = (history.len() - 1) as f64;
-    let first = history.first().copied().unwrap_or(0.0).to_bits();
-    let last = history.last().copied().unwrap_or(0.0).to_bits();
-    let mid_v = history[history.len() / 2].to_bits();
     let sig = sig_hash(&[
         501,
         history.len() as u64,
-        first,
-        mid_v,
-        last,
+        history_key(history),
         lo.to_bits(),
         hi.to_bits(),
         u64::from(color == CORAL),
         palette_hash(theme::pal()) as u64,
     ]);
-    let gpu_drawn = kitty::render_panel(area, sig, |pix| {
-        draw_price_plot_gpu(pix, history, lo, avg, span, color);
-    });
-    if gpu_drawn {
-        holo::register_rect(area);
-        return;
+    if !ascii && !holo::reduced_color_flag() {
+        return holo::grid::present(buf, area, sig, |pix| {
+            pix.fill_bg(color_rgb(theme::pal().panel));
+            draw_price_plot_gpu(pix, history, lo, avg, span, color);
+        });
     }
     braille::with_braille(area, buf, ascii, holo::reduced_color_flag(), |grid| {
         let w = (grid.width() - 1.0).max(1.0);
@@ -623,7 +652,7 @@ fn draw_price_plot_gpu(
     let white = color_rgb(pal.text);
     let candles = build_candles(history);
     let pad = 6.0f32.min(pix.h as f32 * 0.12);
-    let vol_h = (pix.h as f32 * 0.22).clamp(14.0, 72.0);
+    let vol_h = (pix.h as f32 * 0.22).clamp(3.0, 72.0);
     let price_h = (pix.h as f32 - vol_h - 2.0 * pad - 6.0).max(8.0);
     let price_bot = pad + price_h;
     draw_market_grid_gpu(pix, pad, price_h, price_bot, grid, edge);
@@ -823,15 +852,7 @@ fn performance_bars(
         .take(rows)
         .map(|q| (q.pct / max_abs) as f32)
         .collect();
-    let sig = sig_hash(&[
-        502,
-        rows as u64,
-        active as u64,
-        max_abs.to_bits(),
-        ratios.first().map_or(0, |v| u64::from(v.to_bits())),
-        ratios.last().map_or(0, |v| u64::from(v.to_bits())),
-        palette_hash(theme::pal()) as u64,
-    ]);
+    let sig = performance_key(&ratios, active);
     let gpu_drawn = kitty::render_panel(bar_rect, sig, |pix| {
         fb::draw_signed_bars_gpu(pix, &ratios, active);
     });
@@ -840,7 +861,7 @@ fn performance_bars(
     }
     for (i, q) in quotes.iter().take(rows).enumerate() {
         let line = row(area, 1 + i as u16);
-        let color = if q.pct < 0.0 { CORAL } else { MINT };
+        let color = change_color(q.pct);
         write(
             buf,
             line,
@@ -929,11 +950,14 @@ fn compact(
         return;
     }
     let show_chart = !quotes.is_empty() && inner.height >= 10 && inner.width >= 24;
-    let active_idx = if quotes.is_empty() {
-        0
-    } else {
-        selected_index(quotes, state)
-    };
+    let active_idx = selected_index(quotes, state);
+    if state.tiled
+        && holo::grid::fits(rect, state)
+        && !show_chart
+        && let Some(quote) = quotes.get(active_idx).filter(|q| q.history.len() >= 2)
+    {
+        return compact_chart(buf, inner, quote, state.ascii);
+    }
     let list_rows = compact_list_rows(inner.height, snap.lines.len(), show_chart);
     draw_compact_table(
         buf,
@@ -1095,10 +1119,10 @@ fn draw_compact_quote_row(
 }
 
 fn compact_chart(buf: &mut Buffer, area: Rect, q: &Quote<'_>, ascii: bool) {
-    if area.height < 5 || area.width < 20 || q.history.len() < 2 {
+    if area.height < 3 || area.width < 14 || q.history.len() < 2 {
         return;
     }
-    let color = if q.pct < 0.0 { CORAL } else { MINT };
+    let color = change_color(q.pct);
     let head = row(area, 0);
     theme::fill(buf, head, BAR);
     write(
@@ -1183,6 +1207,36 @@ mod tests {
     }
 
     #[test]
+    fn grid_uses_current_changes_while_price_history_is_warming_up() {
+        let mut snap = sample_stocks();
+        snap.histories.clear();
+        let sources = BTreeMap::new();
+        let tracking = crate::tracking::Tracking::default();
+        let mut sc = SceneState::demo_for_test(&sources, &tracking);
+        sc.tiled = true;
+        let area = Rect::new(3, 2, 36, 8);
+        let mut buf = Buffer::empty(area);
+        holo::begin_frame(Default::default(), false, false, false);
+        render(&mut buf, area, &snap, &sc);
+        holo::skip_rects(|plots| assert_eq!(plots.len(), 1));
+        let text: String = buf.content.iter().map(|cell| cell.symbol()).collect();
+        for expected in ["NVDA", "AAPL", "+6.67%", "-1.71%"] {
+            assert!(text.contains(expected));
+        }
+        assert!(!text.contains("OHLC"));
+        holo::begin_frame(Default::default(), false, false, false);
+    }
+
+    #[test]
+    fn an_intermediate_price_changes_the_image_key() {
+        assert_ne!(history_key(&[9., 11., 14.]), history_key(&[9., 12., 14.]));
+        assert_ne!(
+            performance_key(&[0.4, 0.1, 0.3], 0),
+            performance_key(&[0.4, 0.2, 0.3], 0)
+        );
+    }
+
+    #[test]
     fn stocks_view_renders_compact_fullscreen_ultrawide_and_ascii() {
         let snap = sample_stocks();
         let snaps = BTreeMap::new();
@@ -1197,6 +1251,7 @@ mod tests {
             (240, 45, false),
         ] {
             let state = SceneState {
+                tiled: false,
                 tick: 15,
                 clock: 1_791_072_000,
                 seed: 42,

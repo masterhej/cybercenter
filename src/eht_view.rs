@@ -13,7 +13,7 @@ use crate::{
     },
     palette::Palette,
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -65,11 +65,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         MINT,
     );
     draw_subbar(buf, r, mask, max_b, beam_uas, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, mask, max_b, beam_uas);
     } else {
         render_holo(buf, main_r, st, mask, sel, beam_uas, c);
@@ -88,16 +88,18 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, mask: u16, max_b: f32, beam_uas: f32, 
     let txt = format!(
         " STATIONS {n_on}/7 | BASELINES {pairs} | MAX {max_b:.2} Gλ | SYNTH BEAM {beam_uas:.1} μas | [F]/Click toggle dish"
     );
-    write(
+    let reading = if r.width >= 96 {
+        let mode = if c.pinned { "LOCK" } else { "SCAN" };
+        theme::trailing(buf, row(r, 1), &format!(" M87* VLBI / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
         buf,
-        row(r, 1),
+        reading,
         &txt,
         bold(if n_on >= 5 { MINT } else { AMBER }),
     );
-    if r.width >= 96 {
-        let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" M87* VLBI / {mode} "), fg(TEAL));
-    }
 }
 
 fn render_holo(
@@ -123,11 +125,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 120),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         449,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -135,19 +137,16 @@ fn render_holo(
             1 => draw_psf_beam(fb, p, mask, phase),
             _ => draw_vlbi_globe_3d(fb, p, st, mask, phase, c),
         },
-    ) {
-        let s = format!(
-            " M87* SHADOW ~42 μas | SYNTHESIZED BEAM {beam_uas:.1} μas | ACTIVE MASK 0b{mask:07b} "
-        );
-        write(
-            buf,
-            Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-            &s,
-            bold(if beam_uas <= 28.0 { MINT } else { CORAL }),
-        );
-    } else {
-        render_ascii(buf, r, mask, eht_data::max_baseline_glam(mask), beam_uas);
-    }
+    );
+    let s = format!(
+        " M87* SHADOW ~42 μas | SYNTHESIZED BEAM {beam_uas:.1} μas | ACTIVE MASK 0b{mask:07b} "
+    );
+    theme::fields(
+        buf,
+        ext_ui::caption(r),
+        &s,
+        bold(if beam_uas <= 28.0 { MINT } else { CORAL }),
+    );
 }
 
 fn draw_uv_plane(fb: &mut PixelFb, pal: Palette, mask: u16, phase: f32) {
@@ -223,7 +222,7 @@ fn draw_baseline_track(
 fn draw_psf_beam(fb: &mut PixelFb, pal: Palette, mask: u16, phase: f32) {
     const N: usize = 44;
     let psf = eht_data::synthesize_psf(mask, N);
-    let side = (fb.w.min(fb.h) as f32 * 0.84).max(88.0);
+    let side = fb.w.min(fb.h) as f32 * 0.84;
     let ox = (fb.w as f32 - side) * 0.5;
     let oy = (fb.h as f32 - side) * 0.5;
     let cell = side / N as f32;
@@ -271,7 +270,7 @@ fn draw_vlbi_globe_3d(
     let yaw = 0.65 + st.camera.yaw_off + phase * TAU * 0.12;
     let pitch = (0.32 + st.camera.pitch_off).clamp(-0.7, 1.15);
     let zoom = c.zoom_factor();
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         yaw,
         pitch,
         6.0,
@@ -283,9 +282,7 @@ fn draw_vlbi_globe_3d(
             -1.35 / zoom,
             1.35 / zoom,
         ),
-        [24.0, 22.0, 24.0, 24.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     let grid = color_rgb(pal.grid);
     let primary = color_rgb(pal.primary);

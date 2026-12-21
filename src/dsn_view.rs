@@ -14,7 +14,7 @@ use crate::{
     palette::Palette,
     providers::dsn::{DsnDish, DsnSnapshot},
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -71,11 +71,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         MINT,
     );
     draw_subbar(buf, r, &snap, sel, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -99,11 +99,13 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &DsnSnapshot, sel: usize, c: Ext
         },
     );
     let txt = format!(" ACTIVE DISHES {} | {}", snap.dishes.len(), cur);
-    write(buf, row(r, 1), &txt, bold(MINT));
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &txt, bold(MINT));
 }
 
 fn render_holo(
@@ -127,11 +129,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 96),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         455,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -139,29 +141,19 @@ fn render_holo(
             1 => draw_carrier_rack(fb, p, snap, sel),
             _ => draw_skyplot(fb, p, snap, sel, phase),
         },
-    ) {
-        if let Some(d) = snap.dishes.get(sel) {
-            let link = if d.uplink { "TX+RX LOCK" } else { "RX LOCK" };
-            let s = format!(
-                " {} {} -> {} | AZ {:.1}° EL {:.1}° | {:.1} dBm | {:.0} bps | {} ",
-                d.complex,
-                d.name,
-                d.spacecraft,
-                d.az_deg,
-                d.el_deg,
-                d.power_dbm,
-                d.data_rate_bps,
-                link
-            );
-            write(
-                buf,
-                Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-                &s,
-                bold(if d.uplink { AMBER } else { MINT }),
-            );
-        }
-    } else {
-        render_ascii(buf, r, snap, sel);
+    );
+    if let Some(d) = snap.dishes.get(sel) {
+        let link = if d.uplink { "TX+RX LOCK" } else { "RX LOCK" };
+        let s = format!(
+            " {} {} -> {} | AZ {:.1}° EL {:.1}° | {:.1} dBm | {:.0} bps | {} ",
+            d.complex, d.name, d.spacecraft, d.az_deg, d.el_deg, d.power_dbm, d.data_rate_bps, link
+        );
+        theme::fields(
+            buf,
+            ext_ui::caption(r),
+            &s,
+            bold(if d.uplink { AMBER } else { MINT }),
+        );
     }
 }
 
@@ -187,14 +179,12 @@ fn draw_dish_gantries_3d(
     let yaw = 0.36 + st.camera.yaw_off;
     let pitch = (0.28 + st.camera.pitch_off).clamp(0.05, 1.10);
     let zoom = c.zoom_factor();
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         yaw,
         pitch,
         6.5,
         Box3D::new(-3.0 / zoom, 3.0 / zoom, 0.0, 2.4, -1.4, 1.4),
-        [22.0, 18.0, 22.0, 24.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     let grid = color_rgb(pal.grid);
     let text = color_rgb(pal.text);
@@ -329,25 +319,22 @@ fn draw_parabolic_dish(
 
 fn draw_carrier_rack(fb: &mut PixelFb, pal: Palette, snap: &DsnSnapshot, sel: usize) {
     let n = snap.dishes.len().clamp(1, 10);
-    let pad = 38.0;
-    let w = (fb.w as f32 - pad * 2.0).max(40.0);
-    let rh = ((fb.h as f32 - 76.0) / n as f32).clamp(24.0, 74.0);
+    let rows = ext_ui::BarRows::new(fb, n);
     for (i, d) in snap.dishes.iter().take(n).enumerate() {
-        let y = 34.0 + i as f32 * rh;
         let norm = ((d.power_dbm + 175.0) / 65.0).clamp(0.08, 1.0);
         let col = band_rgb(&d.band, pal);
         fill_rect_f(
             fb,
-            pad,
-            y + 6.0,
-            w * norm,
-            rh * 0.56,
+            rows.left,
+            rows.y(i),
+            rows.width * norm,
+            rows.height,
             col,
             if i == sel { 0.88 } else { 0.55 },
         );
         fb.dot_glow(
-            pad + w * norm,
-            y + 6.0 + rh * 0.28,
+            rows.left + rows.width * norm,
+            rows.center(i),
             color_rgb(pal.text),
             2.8,
             8.5,
@@ -443,5 +430,24 @@ fn render_ascii(buf: &mut Buffer, r: Rect, snap: &DsnSnapshot, sel: usize) {
             &s,
             fg(if d.uplink { AMBER } else { MINT }),
         );
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_shallow_carrier_rack_draws_all_eight_demo_dishes() {
+        let snap = crate::providers::dsn::demo_dsn();
+        let mut fb = PixelFb::default();
+        fb.resize_clear(260, 104);
+        draw_carrier_rack(&mut fb, theme::pal(), &snap, 0);
+        let rows = ext_ui::BarRows::new(&fb, snap.dishes.len());
+        assert_eq!(snap.dishes.len(), 8);
+        for i in 0..snap.dishes.len() {
+            let at = (rows.center(i) as usize * fb.w + rows.left as usize + 1) * 4;
+            assert!(fb.rgba[at..at + 3].iter().any(|v| *v > 36), "dish {i}");
+        }
     }
 }

@@ -555,6 +555,7 @@ pub(super) fn check_frames(view: fn(&mut Buffer, Rect, &SceneState, &BattleSnap,
     let frame = |area, ascii, seed, tick| {
         crate::holo::kitty::suppress_frame();
         let state = SceneState {
+            tiled: false,
             tick,
             clock: 0,
             seed,

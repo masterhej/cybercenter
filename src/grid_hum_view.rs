@@ -8,7 +8,7 @@ use crate::{
     holo::{self, color_rgb, fb::PixelFb, stage25d},
     palette::Palette,
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -49,11 +49,14 @@ struct EnfState {
     harmonics: [f32; 5],
 }
 
+pub(crate) fn has_live_audio(audio: &crate::audio::AudioFrame) -> bool {
+    let lane = &audio.lanes[0];
+    lane.status == "LIVE" && lane.meters().1 > 0.005
+}
+
 fn measure_enf(st: &SceneState, c: ExtCtrl) -> EnfState {
     let nominal_hz = if c.flag % 2 == 1 { 50.0 } else { 60.0 };
-    let live_audio = st
-        .audio
-        .is_some_and(|a| a.lanes[0].status == "LIVE" && a.lanes[0].meters().1 > 0.005);
+    let live_audio = st.audio.is_some_and(has_live_audio);
     let mut history_mhz = [0.0f32; 48];
     let t = st.tick as f32 * 0.04;
     for (i, slot) in history_mhz.iter_mut().enumerate() {
@@ -116,11 +119,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         },
     );
     draw_subbar(buf, r, &enf);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &enf);
     } else {
         render_holo(buf, main_r, st, &enf, c);
@@ -139,13 +142,23 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, enf: &EnfState) {
     } else {
         "US 60Hz"
     };
+    let source = if enf.live_audio {
+        "MEASURED"
+    } else {
+        "SIMULATED"
+    };
     let txt = format!(
-        " NOMINAL {grid_name} | MEASURED {:.4} Hz | Δ {:+.1} mHz | [F] Toggle 50/60Hz",
+        " NOMINAL {grid_name} | {source} {:.4} Hz | Δ {:+.1} mHz | [F] Toggle 50/60Hz",
         enf.freq_hz, enf.dev_mhz
     );
-    write(
+    let reading = if r.width >= 96 {
+        theme::trailing(buf, row(r, 1), " ZERO-NET GOERTZEL ", fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
         buf,
-        row(r, 1),
+        reading,
         &txt,
         bold(if enf.dev_mhz.abs() > 28.0 {
             CORAL
@@ -153,9 +166,6 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, enf: &EnfState) {
             MINT
         }),
     );
-    if r.width >= 96 {
-        right(buf, row(r, 1), " ZERO-NET GOERTZEL ", fg(TEAL));
-    }
 }
 
 fn render_holo(buf: &mut Buffer, r: Rect, st: &SceneState, enf: &EnfState, c: ExtCtrl) {
@@ -166,14 +176,17 @@ fn render_holo(buf: &mut Buffer, r: Rect, st: &SceneState, enf: &EnfState, c: Ex
         452,
         u64::from(view),
         u64::from(c.flag),
+        u64::from(enf.live_audio),
+        u64::from(enf.dev_mhz.to_bits()),
+        holo::sig_hash(&enf.harmonics.map(|h| u64::from(h.to_bits()))),
         stage25d::anim_step(st.tick, 96),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         452,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -181,22 +194,14 @@ fn render_holo(buf: &mut Buffer, r: Rect, st: &SceneState, enf: &EnfState, c: Ex
             1 => draw_enf_spectrum(fb, p, enf, phase),
             _ => draw_inertia_pendulum(fb, p, enf, phase),
         },
-    ) {
-        let s = format!(
-            " ENF {:.4} Hz ({:+.1} mHz) | THD 3f {:.0}% | SYNC LOCK ±50 mHz BAND ",
-            enf.freq_hz,
-            enf.dev_mhz,
-            enf.harmonics[2] * 100.0
-        );
-        write(
-            buf,
-            Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-            &s,
-            bold(MINT),
-        );
-    } else {
-        render_ascii(buf, r, enf);
-    }
+    );
+    let s = format!(
+        " ENF {:.4} Hz ({:+.1} mHz) | THD 3f {:.0}% | SYNC LOCK ±50 mHz BAND ",
+        enf.freq_hz,
+        enf.dev_mhz,
+        enf.harmonics[2] * 100.0
+    );
+    theme::fields(buf, ext_ui::caption(r), &s, bold(MINT));
 }
 
 fn draw_phasor_spiral(fb: &mut PixelFb, pal: Palette, enf: &EnfState, phase: f32) {

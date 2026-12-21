@@ -198,8 +198,16 @@ impl AirProj {
         let east = direction(0.0, lon_c + 90.0);
         let north = cross(front, east);
         let (sx, sy, center_y_off, scale) = match kind {
-            AirProjection::Mercator => (w * zoom / 360.0, h * zoom / TAU, merc_y_exact(lat_c), 1.0),
-            AirProjection::Equirectangular => (w * zoom / 360.0, h * zoom / 180.0, lat_c, 1.0),
+            // The viewport crops the projection about the tracked target.
+            // Scale both axes equally at the equator even in very wide tiles.
+            AirProjection::Mercator => {
+                let world = w.max(h) * zoom;
+                (world / 360.0, world / TAU, merc_y_exact(lat_c), 1.0)
+            }
+            AirProjection::Equirectangular => {
+                let unit = w.max(2.0 * h) * zoom / 360.0;
+                (unit, unit, lat_c, 1.0)
+            }
             AirProjection::Orthographic => (0.0, 0.0, 0.0, w.min(h) * 0.44 * zoom),
             AirProjection::Azimuthal => (0.0, 0.0, 0.0, w.min(h) * 0.45 * zoom / PI),
             AirProjection::Mollweide => {
@@ -896,66 +904,25 @@ fn vec3_to_latlon(v: Vec3) -> (f64, f64) {
 }
 
 pub fn tab_rects(area: Rect, active: AirProjection) -> [(Rect, u8); 6] {
-    let mut out = [(Rect::default(), 0u8); 6];
+    let out = [(Rect::default(), 0u8); 6];
     if area.height < 10 || area.width < 34 {
         return out;
     }
     let bar = row(area, 1);
-    let start = tab_window_start(bar.width, active.index() as usize);
-    let mut x = bar.x + 1;
-    let max_x = bar.right();
-    for (idx, slot) in out.iter_mut().enumerate().skip(start) {
-        let mode = AirProjection::ALL[idx];
-        let w = (mode.label().len() as u16 + 2).min(max_x.saturating_sub(x));
-        if w < 3 {
-            break;
-        }
-        *slot = (Rect::new(x, bar.y, w, 1), idx as u8);
-        x = x.saturating_add(w + 1);
-    }
-    out
-}
-
-fn tab_window_start(width: u16, active: usize) -> usize {
-    let total: u16 = AirProjection::ALL
-        .iter()
-        .map(|m| m.label().len() as u16 + 3)
-        .sum::<u16>()
-        + 1;
-    if width >= total {
-        return 0;
-    }
-    let mut start = active;
-    let mut used = AirProjection::ALL[active].label().len() as u16 + 3;
-    while start > 0 {
-        let prev = AirProjection::ALL[start - 1].label().len() as u16 + 3;
-        if used + prev + 2 > width {
-            break;
-        }
-        used += prev;
-        start -= 1;
-    }
-    start
+    theme::tab_positions(
+        bar,
+        AirProjection::ALL.map(AirProjection::label),
+        active.index() as usize,
+    )
 }
 
 pub fn draw_tabs(buf: &mut Buffer, r: Rect, active: AirProjection, ascii: bool) {
-    theme::fill(buf, r, BAR);
-    let mut x = r.x + 1;
-    let start = tab_window_start(r.width, active.index() as usize);
-    for mode in &AirProjection::ALL[start..] {
-        let text = format!(" {} ", mode.label());
-        let w = (text.len() as u16).min(r.right().saturating_sub(x));
-        if w < 3 {
-            break;
-        }
-        let style = if *mode == active {
-            theme::selected()
-        } else {
-            fg(MUTED).bg(BAR)
-        };
-        write(buf, Rect::new(x, r.y, w, 1), &text, style);
-        x = x.saturating_add(w + 1);
-    }
+    let x = theme::paint_tabs(
+        buf,
+        r,
+        AirProjection::ALL.map(AirProjection::label),
+        active.index() as usize,
+    );
     let hint = if ascii { "A/D Projection" } else { "A/D Proj" };
     let free = r.right().saturating_sub(x);
     if free as usize >= hint.len() + 2 {
@@ -972,6 +939,18 @@ pub fn draw_tabs(buf: &mut Buffer, r: Rect, active: AirProjection, ascii: bool) 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn flat_maps_preserve_equatorial_scale_across_extreme_tile_aspects() {
+        for kind in [AirProjection::Mercator, AirProjection::Equirectangular] {
+            for (w, h) in [(77., 360.), (410., 190.), (600., 40.)] {
+                let proj = AirProj::new(w, h, 0., 0., 1., kind);
+                let east = proj.project(0., 1.).unwrap().0 - w / 2.;
+                let north = h / 2. - proj.project(1., 0.).unwrap().1;
+                assert!((east / north - 1.).abs() < 0.001, "{kind:?} {w}x{h}");
+            }
+        }
+    }
 
     #[test]
     fn mercator_table_preserves_dot_rows_at_max_zoom() {

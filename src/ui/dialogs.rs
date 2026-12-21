@@ -311,11 +311,14 @@ pub(super) fn preview_widget(
         )
     };
     let mut scene = scene(state, &widget, &data);
+    scene.tiled = true;
     if demo {
         scene.clock = demo_clock(state.tick);
         scene.demo = true;
     }
+    crate::holo::kitty::begin_instrument(widget.kind, &widget.id);
     scenes::render(frame.buffer_mut(), body, kind, &scene);
+    crate::holo::grid::standby::feed(frame.buffer_mut(), body, &scene, kind, origin);
 }
 
 fn preview_data(state: &ViewState, widget: &Widget, data: &mut Sources) -> bool {
@@ -325,7 +328,12 @@ fn preview_data(state: &ViewState, widget: &Widget, data: &mut Sources) -> bool 
         .flatten()
     {
         if let Some(s) = data.get(key).filter(|s| s.has_observations()) {
-            demo |= s.source.starts_with("LOCAL DISPLAY DATA") || state.mode == Mode::Demo;
+            demo |= s.source.starts_with("LOCAL DISPLAY DATA")
+                || state.mode == Mode::Demo
+                || s.ext
+                    .as_deref()
+                    .and_then(|e| crate::ext_registry::live_reading(widget.kind, e))
+                    == Some(false);
         } else {
             let sample = instance_demo(key, widget, state.seed, widget_tick(state, widget));
             if sample.has_observations() {

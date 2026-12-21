@@ -7,7 +7,7 @@ use crate::{
         braille::with_braille,
         cache, color_rgb,
         fb::{self, PixelFb},
-        kitty, pip, stage25d as stage,
+        pip, stage25d as stage,
     },
     model::{RiverReport, RiverSample, Snapshot},
     scenes::SceneState,
@@ -34,6 +34,15 @@ pub(crate) fn render(buf: &mut Buffer, area: Rect, ctx: &SceneState) {
     let failed = source.is_some_and(|s| s.error.is_some());
     header(buf, row(area, 0), ctx, report, failed);
     if area.width < 40 || area.height < 12 {
+        if let Some(plot) = holo::grid::below(area, ctx, 2) {
+            theme::fields(
+                buf,
+                row(area, 1),
+                &tile_reading(report, area.width),
+                bold(theme::pal().primary),
+            );
+            return hero(buf, plot, ctx, report, signature(report), false);
+        }
         indicators(
             buf,
             Rect::new(
@@ -282,6 +291,19 @@ fn cockpit(
     recent(buf, Rect::new(x, chart.bottom(), width, log), report);
 }
 
+fn tile_reading(r: &RiverReport, width: u16) -> String {
+    let flow = Channel::Flow.current(r);
+    let height = Channel::Height.current(r);
+    match (r.flow.last(), r.height.last()) {
+        (None, _) => height,
+        (_, None) => flow,
+        (Some(f), Some(h)) if flow.len() + 3 + height.len() > usize::from(width) => {
+            format!("{:.2} cfs / {:.2} ft", f.value, h.value)
+        }
+        _ => format!("{flow} / {height}"),
+    }
+}
+
 fn tile(buf: &mut Buffer, r: Rect, ctx: &SceneState, report: &RiverReport, sig: u64) {
     let line = row(r, 1);
     write(
@@ -363,10 +385,7 @@ fn readings(series: &[RiverSample]) -> impl Iterator<Item = (u64, f64)> + '_ {
 fn charts(buf: &mut Buffer, r: Rect, ctx: &SceneState, report: &RiverReport, sig: u64) {
     let gutter = 19;
     let panel = Rect::new(r.x + gutter, r.y, r.width - gutter, r.height - 1);
-    if !ctx.ascii && !ctx.reduced_color && kitty::render_panel_raw(panel, sig, |p| dual(p, report))
-    {
-        holo::register_rect(panel);
-    } else {
+    if !holo::grid::panel(buf, panel, ctx, sig, |p| dual(p, report)) {
         text_charts(buf, panel, ctx, report);
     }
     for (i, c) in CHANNELS.into_iter().enumerate() {
@@ -669,15 +688,12 @@ fn hero(buf: &mut Buffer, r: Rect, ctx: &SceneState, report: &RiverReport, sig: 
     let flume = Flume::new(report, rating);
     let phase = flume.phase(ctx.tick);
     let key = holo::sig_hash(&[816, sig, u64::from(phase.to_bits()), u64::from(rating)]);
-    if !ctx.ascii
-        && !ctx.reduced_color
-        && kitty::render_panel_raw(r, key, |p| flume.draw(p, sig, phase))
-    {
-        holo::register_rect(r);
-    } else {
+    if !holo::grid::panel(buf, r, ctx, key, |p| flume.draw(p, sig, phase)) {
         flume.braille(buf, r, ctx, phase);
     }
-    flume.labels(buf, r, ctx.ascii);
+    if !ctx.tiled || (r.height >= 7 && r.width >= 38) {
+        flume.labels(buf, r, ctx.ascii);
+    }
 }
 
 fn bank_x(y: f32) -> f32 {
@@ -979,6 +995,7 @@ pub(crate) fn demo(snap: &mut Snapshot) {
 mod tests {
     use super::*;
     use crate::coastal_view::tests::{check_modes, pixels};
+    use crate::holo::kitty;
     use crate::status_view::test_scene;
     use std::collections::BTreeMap;
 

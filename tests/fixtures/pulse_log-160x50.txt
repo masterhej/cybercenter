@@ -3,17 +3,17 @@
  ┃  WORLD PULSE   3 events   DRIVE 00%                                                                                                                · IDLE  ┃
  ┃                                                                                                                                                            ┃
  ┃  LIVE SPECTRUM (64-BAND FFT)                           IDLE  │  CROSS-FEED ANOMALY STREAM                                                          3 / 64  ┃
- ┃                                                              │ SEV  SRC    EVENT                                                                       AGE ┃
- ┃                                                              │ INFO THREAT NetAPI feed: 33,849 compromised IPs across 14 regions                        6s ┃
- ┃                                                              │ WARN SOLAR  GOES X-ray flare C1.3 · solar wind 428 km/s                                 19s ┃
- ┃                                                              │ INFO ORBIT  KESTREL-01 ascending pass visible over horizon                              42s ┃
- ┃                                                              │                                                                                             ┃
- ┃                                                              │                                                                                             ┃
- ┃                                                              │                                                                                             ┃
- ┃                                                              │                                                                                             ┃
- ┃                                                              │                                                                                             ┃
- ┃                                                              │                                                                                             ┃
- ┃                                                              │                                                                                             ┃
+ ┃ ⡏⠉▀▀▘▀▘▀▘▀▀▀▘▀▀▀▘▀▘▀▘▀▀▀▘▀▗⣀▙▄▄▄⣁▖▀▀▘▀▀▀▘▀▘▀▘▀▀▀▘▀▀▀▘▀▘▀▘▀⠉⢹ │ SEV  SRC    EVENT                                                                       AGE ┃
+ ┃ ▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▗▖⠂▀▝▀▝▘▀▘▀⠐▄▖▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀ │ INFO THREAT NetAPI feed: 33,849 compromised IPs across 14 regions                        6s ┃
+ ┃ ⣀⣀⣀⣀⣀⣀⣄⣀⣀⣀⣀⣀⣄⣀⣀⣀⣀⣀⣄⣀⣀⣀⣀⣁⣄⣀⣀⣀⣀⣀⣄⣀⣀⣀⣀⣀⣆⣀⣀⣀⣀⣀⣄⣀⣀⣀⣀⣀⣄⣀⣀⣀⣀⣀⣄⣀⣀⣀⣀⣀ │ WARN SOLAR  GOES X-ray flare C1.3 · solar wind 428 km/s                                 19s ┃
+ ┃ ▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▗⠈▘▀▘▀▀▀▀▀▘▀▀▀▀▀▘▝⠁▖▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀ │ INFO ORBIT  KESTREL-01 ascending pass visible over horizon                              42s ┃
+ ┃ ▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▐▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▌▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀ │                                                                                             ┃
+ ┃ ⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤ │                                                                                             ┃
+ ┃ ▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▐▄▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▄▌▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀ │                                                                                             ┃
+ ┃ ▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▝⢀▖▀▘▀▀▀▀▀▘▀▀▀▀▀▘▗⡀▘▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀ │                                                                                             ┃
+ ┃ ⠒⠒⠒⠒⠒⠒⠖⠒⠒⠒⠒⠒⠖⠒⠒⠒⠒⠒⠖⠒⠒⠒⠒⡲⠖⠒⠒⠒⠒⠒⠖⠒⠒⠒⠒⠒⢖⠒⠒⠒⠒⠒⠖⠒⠒⠒⠒⠒⠖⠒⠒⠒⠒⠒⠖⠒⠒⠒⠒⠒ │                                                                                             ┃
+ ┃ ▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▝▘⠄▄▗▀▗▖▀▖▄⠠▛▘▘▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀ │                                                                                             ┃
+ ┃ ⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀ │                                                                                             ┃
  ┃                                                              │                                                                                             ┃
  ┃  SIGNAL BUS CHANNELS                                         │                                                                                             ┃
  ┃  AUDIO BASS ··········································    0% │                                                                                             ┃
@@ -49,4 +49,4 @@
  6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  ◆ WORLD PULSE  E Back  R Replace  Esc Back                                                                        ▸ RUN  /  MINT · FULL  /  30 FPS  /  ROTATE
 
-Styled buffer FNV: 46916189dca058d9
+Styled buffer FNV: d798aeac8850156b

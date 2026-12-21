@@ -26,7 +26,7 @@
  ┃                                                                              │⠑⡞⠒⠒⢠⠃⠤⡧⠤⠤⢄⣀⣠⣃⣀⡀  ⢸     ⡜     ⡇    ⢨⠋⠉⡤⠓⠑⢺⠒⠒⣠⠜⠧⠖⠋⠤⢄⠁⣀⣇⣀⡀                     ┃
  ┃                                                                              │⢀⠇  ⡜ ⢸     ⡸  ⠈⠉⠉⡏⠉⠑⠒⠒⢒⠗⠢⠤⠤⠤⢼⢄⣀⣀⣀⣀⡸⣰⡉⢈⣉⠝⠒⠤⢤⡽ ⢀⠇    ⢸  ⠈⠉                    ┃
  ┃────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┃
- ┃ IP ANALYSIS STREAM · LIVE FEED                                             112 SAMPLES │ IP DEEP INSPECTION · TARGET LOCK                         [F] NEXT ┃
+ ┃ IP ANALYSIS STREAM · DEMO                                                  112 SAMPLES │ IP DEEP INSPECTION · TARGET LOCK                         [F] NEXT ┃
  ┃ CAT CC IP ADDRESS       ASN      THREAT VECTOR        SEN  ST                          │ 192.0.2.204                             RISK 99/100 ███████░ CRIT ┃
  ┃▸ A  ID 192.0.2.204     AS7739   router-rce            6S  INSP                         │ GEO     ID · INDONESIA                                            ┃
  ┃  B  US 198.51.100.126  AS14113  ssh-tunnel-abuse      4S  FLAG                         │ REGION  ID-SUL (Makassar / Sulaw) (5.2S 119.7E)                   ┃
@@ -49,4 +49,4 @@
  6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  ◆ GLOBAL THREATS  A/D Section  W/S Country  T Tour  F Inspect IP  E Back  R Replace  Esc Back                     ▸ RUN  /  MINT · FULL  /  30 FPS  /  ROTATE
 
-Styled buffer FNV: 7b294cd9274618da
+Styled buffer FNV: f63cccce5839388c

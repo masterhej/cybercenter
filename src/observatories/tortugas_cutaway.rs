@@ -553,9 +553,21 @@ fn compact(b: &mut Buffer, r: Rect, c: Ctrl) {
 }
 pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
     let c = current(st);
-    let Some(a) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(b, r, c);
     };
+    let a = plot.area;
+    let p = Stage::new(st.camera);
+    display::present(
+        b,
+        a,
+        TAG,
+        (c, p.0.sin_y.to_bits(), p.0.sin_p.to_bits()),
+        |f| native(f, c, p, st.camera.moving()),
+    );
+    if let Some(r) = plot.summary {
+        return compact(b, r, c);
+    }
     display::header(
         b,
         r,
@@ -570,14 +582,6 @@ pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
             brief(c.cell, 0)
         ),
         &format!("WATER {}   /   NAVD88 ELEVATION", c.water_label()),
-    );
-    let p = Stage::new(st.camera);
-    display::present(
-        b,
-        a,
-        TAG,
-        (c, p.0.sin_y.to_bits(), p.0.sin_p.to_bits()),
-        |f| native(f, c, p, st.camera.moving()),
     );
     labels(b, a, c);
     display::footer(

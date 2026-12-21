@@ -780,6 +780,35 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
         }
     }
 }
+fn tile_labels(buf: &mut Buffer, area: Rect, c: Ctrl) {
+    let rail = [0.714, 0.065, 0.968, 0.74];
+    if c.catalog {
+        let q = &archive().quakes[c.event];
+        holo::grid::legend(
+            buf,
+            area,
+            rail,
+            &[
+                ("DEPTH km", &format!("{:+.2}", q.depth)),
+                ("LAT", &format!("{:.3}N", q.lat)),
+                ("LON", &format!("{:.3}W", -q.lon)),
+            ],
+        );
+    } else {
+        let cell = &archive().cells[c.cell];
+        holo::grid::legend(
+            buf,
+            area,
+            rail,
+            &[
+                ("DEPTH km", &format!("{:.3}", cell.depth)),
+                ("ONSET", &format!("{:.1} s", cell.onset)),
+                ("RISE", &format!("{:.1} s", cell.rise)),
+            ],
+        );
+    }
+}
+
 pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let c = st
         .tracking
@@ -806,28 +835,33 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         fg(MUTED),
     );
     let cam = st.camera;
-    let drawn = canvas(r)
-        .filter(|_| !st.ascii && !st.reduced_color)
-        .is_some_and(|a| {
-            let sig = holo::sig_hash(&[
-                u64::from(TAG),
-                c.catalog as u64,
-                c.alternate as u64,
-                c.frame as u64,
-                c.cell as u64,
-                c.day as u64,
-                c.event as u64,
-                if c.catalog { 0 } else { cam_key(cam) },
-                u64::from(holo::palette_hash(theme::pal())),
-            ]);
-            if !kitty::render_panel_raw(a, sig, |f| draw(f, c, cam)) {
-                return false;
-            }
-            holo::register_rect(a);
-            labels(buf, a, c, cam);
-            true
-        });
-    if !drawn {
+    if let Some(plot) =
+        holo::grid::Plot::instrument(r, st, canvas(r)).filter(|_| st.tiled || kitty::is_active())
+    {
+        let sig = holo::sig_hash(&[
+            u64::from(TAG),
+            c.catalog as u64,
+            c.alternate as u64,
+            c.frame as u64,
+            c.cell as u64,
+            c.day as u64,
+            c.event as u64,
+            if c.catalog { 0 } else { cam_key(cam) },
+            u64::from(holo::palette_hash(theme::pal())),
+        ]);
+        holo::grid::present(buf, plot.area, sig, |f| draw(f, c, cam));
+        if let Some(info) = plot.summary {
+            tile_labels(buf, plot.area, c);
+            let lines = reading(c);
+            let title = if c.catalog {
+                lines[4].clone()
+            } else {
+                format!("MODEL T+{:.1}s", c.frame as f32 / 5.)
+            };
+            return holo::grid::readings(buf, info, [&title, &lines[0], &lines[1]]);
+        }
+        labels(buf, plot.area, c, cam);
+    } else {
         compact(buf, r, c);
     }
     if r.height >= 8 {
@@ -867,12 +901,8 @@ fn pick_normal(c: Ctrl, p: Pt, aspect: f32, cam: crate::input::OrbitCamera) -> O
         .map(|(i, _)| Pick::Event(i))
 }
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
-    let a = canvas(r)?;
-    if st.ascii
-        || st.reduced_color
-        || !kitty::runtime_caps().enabled()
-        || !a.contains((x, y).into())
-    {
+    let a = holo::grid::bounds(r, st, canvas(r))?;
+    if (!st.tiled && !kitty::runtime_caps().enabled()) || !a.contains((x, y).into()) {
         return None;
     }
     let w = f32::from(a.width);
@@ -881,13 +911,14 @@ pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
         (f32::from(x - a.x) + 0.5) / w,
         (f32::from(y - a.y) + 0.5) / h,
     );
+    let (pw, ph) = holo::grid::pixels(a);
     pick_normal(
         st.tracking
             .map(|x| x.ridgecrest)
             .unwrap_or_default()
             .resolved(st.tick),
         p,
-        0.5 * w / h,
+        pw as f32 / ph as f32,
         st.camera,
     )
 }

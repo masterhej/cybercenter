@@ -6,7 +6,6 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, Box3D, StageBox25, lerp_rgb, scale_rgb},
     },
     input::OrbitCamera,
@@ -16,7 +15,7 @@ use crate::{
     theme::{self, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect, style::Style};
-use std::{cell::RefCell, sync::OnceLock};
+use std::sync::OnceLock;
 
 pub(crate) const URL: &str = "https://doi.org/10.7914/SN/5L_2018";
 const TAG: u16 = 1011;
@@ -755,10 +754,6 @@ fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
     }
 }
 
-thread_local! {
-    static FALLBACK_FB: RefCell<PixelFb> = RefCell::new(PixelFb::default());
-}
-
 fn signature(c: Ctrl, cam: OrbitCamera) -> u64 {
     let p = theme::pal();
     let rgb = |color| {
@@ -779,15 +774,7 @@ fn signature(c: Ctrl, cam: OrbitCamera) -> u64 {
 }
 
 fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
-    if !kitty::render_panel_raw(a, signature(c, cam), |f| draw(f, c, cam)) {
-        FALLBACK_FB.with_borrow_mut(|fb| {
-            fb.resize_no_clear(usize::from(a.width), usize::from(a.height) * 2);
-            draw(fb, c, cam);
-            fb.present_halfblock(buf, a);
-        });
-    }
-    holo::register_rect(a);
-    labels(buf, a, c);
+    holo::grid::present(buf, a, signature(c, cam), |f| draw(f, c, cam));
 }
 
 fn state(st: &SceneState) -> Ctrl {
@@ -869,7 +856,28 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         return;
     }
     let c = state(st);
-    let Some(a) = canvas(r).filter(|_| !st.ascii && !st.reduced_color) else {
+    if let Some((info, area)) = holo::grid::compact(r, st, canvas(r)) {
+        compact(buf, info, c);
+        panel(buf, area, c, st.camera);
+        let pal = theme::pal();
+        for i in [c.site, 1 - c.site] {
+            let site = SITES[i];
+            let l = TABS.pt(i as f32 / 2., 0.).0;
+            let r = TABS.pt((i + 1) as f32 / 2., 0.).0;
+            holo::grid::tag(
+                buf,
+                area,
+                [l, 0.05, r],
+                site,
+                if i == c.site { pal.primary } else { pal.muted },
+            );
+        }
+        let rms = archive().rms[c.site][c.sample]
+            .map_or_else(|| "NO DATA".to_owned(), |n| format!("{n:.3} Pa"));
+        holo::grid::legend(buf, area, [RAIL.0, 0.65, RAIL.2, RAIL.3], &[("RMS", &rms)]);
+        return;
+    }
+    let Some(a) = canvas(r).filter(|_| holo::grid::supports_plot(st)) else {
         compact(buf, r, c);
         return;
     };
@@ -906,6 +914,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         bold(p.primary),
     );
     panel(buf, a, c, st.camera);
+    labels(buf, a, c);
     write(
         buf,
         row(r, r.height - 1),
@@ -949,8 +958,8 @@ fn pick_at(a: Rect, x: u16, y: u16, c: Ctrl, cam: OrbitCamera) -> Option<Pick> {
 }
 
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
-    let a = canvas(r)?;
-    if st.ascii || st.reduced_color || !a.contains((x, y).into()) {
+    let a = holo::grid::bounds(r, st, canvas(r))?;
+    if !a.contains((x, y).into()) {
         return None;
     }
     pick_at(a, x - a.x, y - a.y, state(st), st.camera)
@@ -959,6 +968,7 @@ pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::holo::kitty;
 
     #[test]
     fn native_archive_and_window_starts_are_exact() {
@@ -1228,7 +1238,7 @@ mod tests {
                 let pixels: Vec<_> = buf
                     .content
                     .iter()
-                    .filter(|v| v.symbol() == "▀")
+                    .filter(|cell| crate::holo::grid::is_graphic_cell(cell))
                     .map(|v| (v.fg, v.bg))
                     .collect();
                 assert!(pixels.iter().any(|(fg, bg)| fg != bg));

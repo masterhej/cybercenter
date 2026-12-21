@@ -5,7 +5,7 @@ use crate::{
         braille::{BrailleGrid, with_braille},
         cache, color_rgb,
         fb::{self, PixelFb},
-        kitty, pip,
+        pip,
         stage25d::{self as stage, Box3D, StageBox25},
     },
     model::{GridFuel, GridMix, GridPeriod, GridReport, Snapshot},
@@ -121,8 +121,8 @@ impl Grid<'_> {
         } else {
             theme::pal().primary
         };
-        write(buf, row(r, 0), &now, bold(ink));
-        write(
+        theme::fields(buf, row(r, 0), &now, bold(ink));
+        theme::fields(
             buf,
             row(r, 1),
             &low,
@@ -130,7 +130,37 @@ impl Grid<'_> {
         );
     }
 
+    fn tile(&self, buf: &mut Buffer, r: Rect, plot: Rect, state: &SceneState, note: &str) {
+        let lines = plot.y - r.y;
+        self.cards(buf, rows(r, 1, lines - 1 - u16::from(!note.is_empty())));
+        if !note.is_empty() {
+            write(buf, row(r, lines - 1), note, fg(AMBER));
+        }
+        let forecast = self.forecast(plot.height);
+        match (&self.report.mix, forecast) {
+            (Some(mix), Some(f)) if plot.width >= 26 && plot.width > 4 * plot.height => {
+                let (model, trend) = columns(plot, plot.width * 2 / 5);
+                self.core(buf, model, state, mix);
+                plot_forecast(buf, trend, state, &f);
+            }
+            (Some(mix), _) => self.core(buf, plot, state, mix),
+            (_, Some(f)) => plot_forecast(buf, plot, state, &f),
+            _ => write(
+                buf,
+                row(plot, 0),
+                "No generation mix or forecast",
+                fg(MUTED),
+            ),
+        }
+    }
+
     fn compact(&self, buf: &mut Buffer, mut r: Rect, state: &SceneState, note: &str) {
+        if (r.width < 40 || r.height < 12)
+            && let Some(plot) = holo::grid::below(r, state, 3)
+        {
+            self.tile(buf, r, plot, state, note);
+            return;
+        }
         self.cards(buf, rows(r, 1, r.height.saturating_sub(1)));
         let mut start = 3;
         if !note.is_empty() {
@@ -510,10 +540,6 @@ fn mix_signature(mix: &GridMix) -> u64 {
     ])
 }
 
-fn gpu_enabled(state: &SceneState) -> bool {
-    !state.ascii && !state.reduced_color && kitty::is_active()
-}
-
 const BUS_X: [f32; 4] = [-1.10, -0.37, 0.37, 1.10];
 const BUSHING_X: [f32; 4] = [-0.39, -0.13, 0.13, 0.39];
 const REAR: f32 = -0.56;
@@ -582,22 +608,18 @@ struct Station<'a> {
 impl Grid<'_> {
     fn core(&self, buf: &mut Buffer, r: Rect, state: &SceneState, mix: &GridMix) {
         let station = self.station(r, mix);
-        let caps = kitty::runtime_caps();
-        let (w, h) = fb::fit_fb_size(r.width, r.height, caps.cell_w, caps.cell_h);
+        let (w, h) = holo::grid::pixels(r);
         let mut view = station.view(w as f32, h as f32);
-        if r.height >= 3
-            && gpu_enabled(state)
-            && kitty::render_panel_raw(r, station.signature(state.tick), |pix| {
-                station.draw(pix, state.tick)
-            })
-        {
-            holo::register_rect(r);
-        } else {
+        if !holo::grid::panel(buf, r, state, station.signature(state.tick), |pix| {
+            station.draw(pix, state.tick)
+        }) {
             view = with_braille(r, buf, state.ascii, state.reduced_color, |g| {
                 station.wireframe(g)
             });
         }
-        station.labels(buf, r, view, state.ascii);
+        if !state.tiled || r.height >= 6 {
+            station.labels(buf, r, view, state.ascii);
+        }
     }
 
     fn station<'a>(&self, r: Rect, mix: &'a GridMix) -> Station<'a> {
@@ -645,8 +667,12 @@ impl View {
 
 impl Station<'_> {
     fn view(&self, width: f32, height: f32) -> View {
-        let top = height * f32::from(self.header + 1) / f32::from(self.rows.max(1));
         let margin = width.min(height) * 0.022;
+        let top = if self.rows < 6 {
+            margin
+        } else {
+            height * f32::from(self.header + 1) / f32::from(self.rows)
+        };
         let stage = StageBox25::fit(
             -0.44,
             0.36,
@@ -1420,8 +1446,7 @@ impl Grid<'_> {
 }
 
 fn plot_forecast(buf: &mut Buffer, r: Rect, state: &SceneState, f: &Forecast) {
-    if gpu_enabled(state) && kitty::render_panel_raw(r, f.signature(), |pix| f.draw(pix)) {
-        holo::register_rect(r);
+    if holo::grid::panel(buf, r, state, f.signature(), |pix| f.draw(pix)) {
         return;
     }
     with_braille(r, buf, state.ascii, state.reduced_color, |g| {
@@ -1510,9 +1535,11 @@ pub(crate) fn demo(snap: &mut Snapshot) {
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
+    use crate::holo::kitty;
 
     pub(crate) fn test_state(snapshots: &dyn crate::model::SnapshotLookup) -> SceneState<'_> {
         SceneState {
+            tiled: false,
             tick: 0,
             clock: 1_791_072_000,
             seed: 1,

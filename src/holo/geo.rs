@@ -156,10 +156,14 @@ pub fn render_globe(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     if rect.is_empty() {
         return;
     }
+    let area = Rect {
+        height: rect.height - u16::from(state.tiled && rect.height >= 4),
+        ..rect
+    };
     let phase_step = (state.tick / 3 + state.rotation * 120) % 2400;
     let phase_deg = phase_step as f64 * 360.0 / 2400.0;
     let sweep_rad = ((state.tick % 120) as f64 * TAU) / 120.0;
-    let gpu_drawn = kitty::is_active() && {
+    if state.tiled || kitty::is_active() {
         let sig = sig_hash(&[
             201,
             state.tick,
@@ -167,14 +171,14 @@ pub fn render_globe(buf: &mut Buffer, rect: Rect, state: &SceneState) {
             globe_contact_key(state),
             palette_hash(theme::pal()) as u64,
         ]);
-        kitty::render_panel_raw(rect, sig, |fb| {
-            render_globe_gpu(fb, state, phase_step, sweep_rad);
-        })
-    };
-    if gpu_drawn {
-        super::register_rect(rect);
+        let draw = |fb: &mut PixelFb| render_globe_gpu(fb, state, phase_step, sweep_rad);
+        if kitty::render_panel_raw(area, sig, draw) {
+            super::register_rect(area);
+        } else {
+            super::grid::present(buf, area, sig, draw);
+        }
     } else {
-        render_globe_halfblock(buf, rect, state, phase_deg, sweep_rad);
+        render_globe_halfblock(buf, area, state, phase_deg, sweep_rad);
     }
     draw_globe_legend(buf, rect, state);
 }
@@ -483,6 +487,19 @@ fn paint_globe_sweep_gpu(
     );
 }
 
+/// The geographic reference layer is also available before the first
+/// observations arrive. Use a fixed meridian and no contacts or trails.
+pub(super) fn reference_globe(fb: &mut PixelFb, center: (f32, f32), radius: f32) {
+    let p = theme::pal();
+    let rows = (0, fb.h);
+    globe_graticule(center, radius, 0., |line| {
+        globe_line(fb, rows, line, color_rgb(p.edge), false);
+    });
+    globe_coasts(center, radius, 0., |line| {
+        globe_line(fb, rows, line, color_rgb(p.muted), true);
+    });
+}
+
 fn globe_graticule(center: (f32, f32), rad: f32, phase_rad: f64, mut emit: impl FnMut([f32; 4])) {
     let front = direction(0.0, phase_rad.to_degrees());
     let east = direction(0.0, phase_rad.to_degrees() + 90.0);
@@ -748,13 +765,17 @@ fn draw_globe_legend(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     } else {
         ("◆", "◌")
     };
-    let legend = format!(
-        "{} {}  {} RADAR  {}",
-        sym.0,
-        Kind::Globe.title(),
-        sym.1,
-        globe_status(state, total)
-    );
+    let status = globe_status(state, total);
+    let legend = if state.tiled && rect.width < 44 {
+        format!("{} RADAR  {}  {status}", sym.0, sym.1)
+    } else {
+        format!(
+            "{} {}  {} RADAR  {status}",
+            sym.0,
+            Kind::Globe.title(),
+            sym.1
+        )
+    };
     let y = rect.bottom().saturating_sub(1);
     let ink = if state.reduced_color {
         Color::White
@@ -804,12 +825,7 @@ pub fn render_moon_disc(
     if area.width < 4 || area.height < 4 {
         return;
     }
-    let pal = theme::pal();
-    let sig = sig_hash(&[
-        202,
-        (phase.rem_euclid(1.0) * 1000.0).round() as u64,
-        palette_hash(pal) as u64,
-    ]);
+    let sig = moon_key(phase);
     let gpu_drawn = kitty::render_panel(area, sig, |fb| {
         render_moon_gpu(fb, phase);
     });
@@ -818,6 +834,18 @@ pub fn render_moon_disc(
         return;
     }
     render_moon_halfblock(buf, area, phase, ascii, reduced_color);
+}
+
+fn moon_key(phase: f64) -> u64 {
+    sig_hash(&[
+        202,
+        phase.rem_euclid(1.).to_bits(),
+        palette_hash(theme::pal()) as u64,
+    ])
+}
+
+pub(crate) fn moon_tile(buf: &mut Buffer, area: Rect, phase: f64) {
+    super::grid::present(buf, area, moon_key(phase), |fb| render_moon_gpu(fb, phase));
 }
 
 const MOON_MAP: usize = 256;
@@ -1185,6 +1213,12 @@ pub fn render_solar_disc(
         return;
     }
     render_solar_halfblock(buf, area, phase, ascii, reduced_color);
+}
+
+pub(crate) fn solar_tile(buf: &mut Buffer, area: Rect, tick: u64) {
+    let phase = (tick % 36_000) as f64 * 0.045;
+    let sig = sig_hash(&[203, tick, palette_hash(theme::pal()) as u64]);
+    super::grid::present(buf, area, sig, |fb| render_solar_gpu(fb, phase));
 }
 
 #[derive(Clone, Copy)]

@@ -620,9 +620,17 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
 }
 pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let c = state(st);
-    let Some(a) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(buf, r, c);
     };
+    let a = plot.area;
+    let views = stages(st.camera);
+    display::present(buf, a, TAG, (c, views[0].key()), |f| {
+        render_native(f, c, views, st.camera.moving())
+    });
+    if let Some(r) = plot.summary {
+        return compact(buf, r, c);
+    }
     display::header(
         buf,
         r,
@@ -640,10 +648,6 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         ),
         readout(c).trim(),
     );
-    let views = stages(st.camera);
-    display::present(buf, a, TAG, (c, views[0].key()), |f| {
-        render_native(f, c, views, st.camera.moving())
-    });
     labels(buf, a, c);
     display::footer(
         buf,

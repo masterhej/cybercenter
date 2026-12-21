@@ -17,7 +17,7 @@ use crate::{
     palette::Palette,
     providers::bgp::{BgpPrefixEvent, BgpStormSnapshot, hilbert_d2xy},
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 
@@ -100,11 +100,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         },
     );
     draw_subbar(buf, r, &snap, sel, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -129,9 +129,15 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &BgpStormSnapshot, sel: usize, c
         snap.outages.len(),
         cur
     );
-    write(
+    let reading = if r.width >= 96 {
+        let mode = if c.pinned { "LOCK" } else { "SCAN" };
+        theme::trailing(buf, row(r, 1), &format!(" HILBERT /8 / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
         buf,
-        row(r, 1),
+        reading,
         &txt,
         bold(if snap.rpki_invalid_count > 0 {
             CORAL
@@ -139,10 +145,6 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &BgpStormSnapshot, sel: usize, c
             MINT
         }),
     );
-    if r.width >= 96 {
-        let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" HILBERT /8 / {mode} "), fg(TEAL));
-    }
 }
 
 fn render_holo(
@@ -163,11 +165,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 96),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         442,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -175,21 +177,18 @@ fn render_holo(
             1 => draw_as_loom(fb, p, snap, sel, phase),
             _ => draw_ioda_scope(fb, p, snap, phase),
         },
-    ) {
-        if let Some(ev) = snap.events.get(sel) {
-            let s = format!(
-                " {} | AS{} {} | +{} ANN / -{} WDR | RPKI {} ",
-                ev.prefix, ev.asn, ev.org, ev.announcements, ev.withdrawals, ev.rpki
-            );
-            write(
-                buf,
-                Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-                &s,
-                bold(if ev.rpki == "INVALID" { CORAL } else { MINT }),
-            );
-        }
-    } else {
-        render_ascii(buf, r, snap, sel);
+    );
+    if let Some(ev) = snap.events.get(sel) {
+        let s = format!(
+            " {} | AS{} {} | +{} ANN / -{} WDR | RPKI {} ",
+            ev.prefix, ev.asn, ev.org, ev.announcements, ev.withdrawals, ev.rpki
+        );
+        theme::fields(
+            buf,
+            ext_ui::caption(r),
+            &s,
+            bold(if ev.rpki == "INVALID" { CORAL } else { MINT }),
+        );
     }
 }
 
@@ -204,10 +203,11 @@ fn draw_hilbert_canyon(
     let text = color_rgb(pal.text);
     let alert = color_rgb(pal.alert);
     // Left 58%: 16x16 Hilbert /8 IPv4 space-filling churn matrix
-    let side = ((fb.w as f32 * 0.52).min(fb.h as f32 - 56.0)).max(96.0);
-    let ox = 28.0;
+    let side = (fb.w as f32 * 0.50).min(fb.h as f32 * 0.86);
+    let ox = (fb.w as f32 * 0.055).min(28.0);
     let oy = (fb.h as f32 - side) * 0.5;
     let cell = side / 16.0;
+    let gap = (cell * 0.12).min(1.5);
     let sel_s8 = snap.events.get(sel).map(|e| usize::from(e.slash8));
     let mut prev_center: Option<(f32, f32)> = None;
     for d in 0..256usize {
@@ -223,12 +223,12 @@ fn draw_hilbert_canyon(
         };
         fill_rect_f(
             fb,
-            ox + gx as f32 * cell + 1.5,
-            oy + gy as f32 * cell + 1.5,
-            (cell - 3.0).max(2.0),
-            (cell - 3.0).max(2.0),
+            ox + gx as f32 * cell + gap,
+            oy + gy as f32 * cell + gap,
+            cell - 2. * gap,
+            cell - 2. * gap,
             col,
-            0.18 + norm * 0.72,
+            0.31 + norm * 0.64,
         );
         if let Some(p) = prev_center {
             fb.line_aa(
@@ -248,26 +248,27 @@ fn draw_hilbert_canyon(
         prev_center = Some((cx, cy));
     }
     // Right 40%: Prefix-length churn canyon bars with RPKI seals
-    let rx = ox + side + 34.0;
-    let rw = (fb.w as f32 - rx - 24.0).max(80.0);
+    let rx = 2. * ox + side;
+    let rw = fb.w as f32 - rx - ox;
     let n = snap.events.len().clamp(1, 8);
-    let bh = ((fb.h as f32 - 72.0) / n as f32).clamp(24.0, 84.0);
+    let rows = ext_ui::BarRows::new(fb, n);
+    let bh = rows.height / 0.60;
     for (i, ev) in snap.events.iter().take(n).enumerate() {
-        let y = 34.0 + i as f32 * bh;
+        let y = rows.y(i);
         let col = rpki_rgb(ev, pal);
-        let ann_w = ((ev.announcements as f32 / 320.0) * rw * 0.78).clamp(8.0, rw * 0.82);
-        let wdr_w = ((ev.withdrawals as f32 / 160.0) * rw * 0.55).clamp(4.0, rw * 0.55);
+        let ann_w = ((ev.announcements as f32 / 320.0) * 0.78).min(0.82) * rw;
+        let wdr_w = (ev.withdrawals as f32 / 160.0).min(1.) * rw * 0.55;
         fill_rect_f(
             fb,
             rx,
-            y + 6.0,
+            y,
             ann_w,
             bh * 0.30,
             col,
             if i == sel { 0.85 } else { 0.55 },
         );
-        fill_rect_f(fb, rx, y + 6.0 + bh * 0.36, wdr_w, bh * 0.24, alert, 0.75);
-        fb.dot_glow(rx + ann_w, y + 6.0 + bh * 0.15, col, 2.2, 6.0, 0.9, true);
+        fill_rect_f(fb, rx, y + bh * 0.36, wdr_w, bh * 0.24, alert, 0.75);
+        fb.dot_glow(rx + ann_w, y + bh * 0.15, col, 2.2, 6.0, 0.9, true);
     }
 }
 
@@ -351,14 +352,12 @@ fn draw_as_loom(fb: &mut PixelFb, pal: Palette, snap: &BgpStormSnapshot, sel: us
 }
 
 fn draw_ioda_scope(fb: &mut PixelFb, pal: Palette, snap: &BgpStormSnapshot, _phase: f32) {
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         0.52,
         0.36,
         6.2,
         Box3D::new(-2.2, 2.2, 0.0, 1.5, -1.2, 1.2),
-        [30.0, 26.0, 30.0, 26.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     let primary = color_rgb(pal.primary);
     let warn = color_rgb(pal.warn);

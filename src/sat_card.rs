@@ -69,7 +69,7 @@ fn update_transition(p: &Point, state: &SceneState) -> (LoadEffect, f32) {
         (acc ^ u64::from(b)).wrapping_mul(0x0000_0100_0000_01b3)
     });
     let key = norad.wrapping_mul(0x9e37_79b9) ^ label_hash;
-    pip::acquire(PipId::SatRecon, key, state.tick, state.seed, state.demo)
+    pip::acquire_for_view(PipId::SatRecon, key, state)
 }
 
 pub fn lookup_dossier(p: &Point) -> SatDossier {
@@ -305,15 +305,18 @@ pub fn render_abridged(buf: &mut Buffer, r: Rect, p: &Point, state: &SceneState)
         );
     }
     if my + 2 < r.bottom() {
-        let ln = format!("LNCH {}", dossier.launch);
-        put_fit(
-            buf,
-            Rect::new(r.x, my + 2, r.width, 1),
-            &ln,
-            fg(MUTED),
-            state.ascii,
-        );
+        launch_date(buf, row(r, my + 2 - r.y), dossier.launch, state.ascii);
     }
+}
+
+fn launch_date(buf: &mut Buffer, line: Rect, date: &str, ascii: bool) {
+    let label = format!("LNCH {date}");
+    let text = if label.len() > usize::from(line.width) {
+        date
+    } else {
+        &label
+    };
+    put_fit(buf, line, text, fg(MUTED), ascii);
 }
 
 fn draw_recon_screen(
@@ -374,9 +377,15 @@ fn draw_viewport(
         norad,
         class as u64,
         effect as u64,
+        u64::from(progress.to_bits()),
         state.tick,
         palette_hash(pal) as u64,
     ]);
+    if state.tiled {
+        return holo::grid::present(buf, area, sig, |fb| {
+            render_blueprint_gpu(fb, class, effect, progress, norad, state.tick);
+        });
+    }
     let gpu_drawn = kitty::render_panel(area, sig, |fb| {
         render_blueprint_gpu(fb, class, effect, progress, norad, state.tick);
     });
@@ -526,6 +535,7 @@ mod tests {
     fn test_state(tick: u64, ascii: bool, reduced: bool) -> SceneState<'static> {
         static EMPTY: OnceLock<BTreeMap<String, crate::model::Snapshot>> = OnceLock::new();
         SceneState {
+            tiled: false,
             tick,
             clock: 1_791_072_000,
             seed: 42,

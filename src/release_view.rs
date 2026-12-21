@@ -6,7 +6,6 @@ use crate::{
     holo::{
         self, braille, cache, color_rgb,
         fb::{self, PixelFb},
-        kitty,
         stage25d::{self as stage, Box3D, StageBox25},
     },
     model::{ReleaseRadar, ReleaseReading, Snapshot},
@@ -235,6 +234,25 @@ pub(crate) fn render(buf: &mut Buffer, area: Rect, state: &SceneState) {
     let n = targets.len() as u16;
     if area.width < 40 || area.height < 12 {
         let cols = CompactColumns::new(area.width, &targets);
+        if let Some(plot) = holo::grid::below(area, state, 2) {
+            let target = targets.get(active).unwrap_or(&targets[0]);
+            let tag = target.tag(state.ascii);
+            let line = row(area, 1);
+            let repo = safe_text(target.repo, state.ascii);
+            let short = repo.rsplit('/').next().unwrap_or(&repo);
+            if Span::raw(&tag).width() + short.len() < usize::from(area.width) {
+                let rest = theme::trailing(buf, line, &tag, bold(target.hue()));
+                let label = if repo.len() <= usize::from(rest.width) {
+                    &repo
+                } else {
+                    short
+                };
+                write(buf, rest, label, bold(TEXT));
+            } else {
+                theme::fields(buf, line, &repo, bold(TEXT));
+            }
+            return vault.render(buf, plot, state);
+        }
         table(
             buf,
             rows(area, 1, n),
@@ -836,10 +854,9 @@ impl<'a> Vault<'a> {
             self.active as u64,
             self.phase.to_bits().into(),
         ]);
-        let gpu = lanes::panel(area, state, sig, |pix| self.draw(pix));
+        let gpu = holo::grid::panel(buf, area, state, sig, |pix| self.draw(pix));
         let (w, h) = if gpu {
-            let caps = kitty::runtime_caps();
-            let (w, h) = fb::fit_fb_size(area.width, area.height, caps.cell_w, caps.cell_h);
+            let (w, h) = holo::grid::pixels(area);
             (w as f32, h as f32)
         } else {
             (f32::from(area.width) * 2., f32::from(area.height) * 4.)
@@ -851,7 +868,9 @@ impl<'a> Vault<'a> {
             });
         }
         let cell = (w / f32::from(area.width), h / f32::from(area.height));
-        self.labels(buf, area, &cam, cell, gpu, state.ascii);
+        if !state.tiled || area.height >= 7 {
+            self.labels(buf, area, &cam, cell, gpu, state.ascii);
+        }
     }
 
     fn backdrop(&self, pix: &PixelFb) -> cache::BackdropKey {
@@ -1245,7 +1264,7 @@ fn histogram(buf: &mut Buffer, area: Rect, bins: [u64; 6], state: &SceneState) {
         key.push(value)
     }
     let sig = holo::sig_hash(&[833, holo::palette_hash(theme::pal()) as u64, key.finish()]);
-    if !lanes::panel(plot, state, sig, |pix| bars(pix, bins)) {
+    if !holo::grid::panel(buf, plot, state, sig, |pix| bars(pix, bins)) {
         braille::with_braille(plot, buf, state.ascii, state.reduced_color, |grid| {
             let dx = grid.width() / 6.;
             let scale = grid.height() / peak(bins);

@@ -16,7 +16,7 @@ use crate::{
     palette::Palette,
     providers::net_recon::{HopStat, NetReconReport},
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -90,18 +90,22 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     ext_ui::draw_header(
         buf,
         r,
-        " PATH PRISM / DNS + TLS",
+        if ext_ui::companion(split_body(r).0, st, c.view % 3) {
+            " PATH TUNNEL  /  TLS"
+        } else {
+            " PATH PRISM / DNS + TLS"
+        },
         PILLS,
         c.view % 3,
         badge,
         if rep.split_horizon { AMBER } else { MINT },
     );
     draw_subbar(buf, r, &rep, sel, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &rep, sel);
     } else {
         render_holo(buf, main_r, st, &rep, sel, c);
@@ -130,16 +134,18 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, rep: &NetReconReport, sel: usize, c: E
         },
     );
     let txt = format!(" TARGET {} | {} | {}", rep.target, split, hop_s);
-    write(
+    let reading = if r.width >= 96 {
+        let mode = if c.pinned { "LOCK" } else { "SCAN" };
+        theme::trailing(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
         buf,
-        row(r, 1),
+        reading,
         &txt,
         bold(if rep.split_horizon { AMBER } else { MINT }),
     );
-    if r.width >= 96 {
-        let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL));
-    }
 }
 
 fn render_holo(
@@ -153,8 +159,10 @@ fn render_holo(
     let pal = theme::pal();
     let view = c.view % 3;
     let phase = stage25d::anim_phase(st.tick, 96);
+    let companion = ext_ui::companion(r, st, view);
     let sig = holo::sig_hash(&[
         437,
+        u64::from(companion),
         u64::from(view),
         sel as u64,
         c.zoom as u64,
@@ -163,23 +171,26 @@ fn render_holo(
         stage25d::anim_step(st.tick, 96),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         437,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
+            0 if companion => ext_ui::pair(
+                fb,
+                p,
+                |fb| draw_tunnel_3d(fb, p, st, rep, sel, phase, c),
+                |fb| draw_tls_chamber(fb, p, rep, phase),
+            ),
             0 => draw_tunnel_3d(fb, p, st, rep, sel, phase, c),
             1 => draw_dns_prism(fb, p, rep, phase),
             _ => draw_tls_chamber(fb, p, rep, phase),
         },
-    ) {
-        overlay_text(buf, r, rep, sel, view);
-    } else {
-        render_ascii(buf, r, rep, sel);
-    }
+    );
+    overlay_text(buf, r, rep, sel, view);
 }
 
 fn draw_tunnel_3d(
@@ -194,14 +205,12 @@ fn draw_tunnel_3d(
     let yaw = 0.44 + st.camera.yaw_off;
     let pitch = (0.28 + st.camera.pitch_off).clamp(-0.6, 1.15);
     let zoom = c.zoom_factor();
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         yaw,
         pitch,
         5.5,
         Box3D::new(-1.6 / zoom, 1.6 / zoom, -1.1, 1.2, -2.6, 2.6),
-        [24.0, 24.0, 24.0, 24.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     let primary = color_rgb(pal.primary);
     let secondary = color_rgb(pal.secondary);
@@ -457,10 +466,10 @@ fn draw_tls_chamber(fb: &mut PixelFb, pal: Palette, rep: &NetReconReport, phase:
 }
 
 fn overlay_text(buf: &mut Buffer, r: Rect, rep: &NetReconReport, sel: usize, view: u8) {
-    if r.height < 6 || r.width < 32 {
+    if r.height < 6 {
         return;
     }
-    if view == 1 {
+    if view == 1 && r.width >= 70 && r.height >= 12 {
         for (i, ans) in rep.dns.iter().take(3).enumerate() {
             let y = r.y + ((r.height as f32) * (0.22 + i as f32 * 0.26)) as u16;
             let x = r.x + (r.width * 79 / 100).min(r.width.saturating_sub(20));
@@ -490,9 +499,9 @@ fn overlay_text(buf: &mut Buffer, r: Rect, rep: &NetReconReport, sel: usize, vie
             " CERT EXPIRY: {}d | TCP {:.1}ms | TLS {:.1}ms | HTTP {} ",
             d.expiry_days, d.tcp_ms, d.tls_ms, d.http_status
         );
-        write(
+        theme::fields(
             buf,
-            Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
+            ext_ui::caption(r),
             &line,
             bold(if d.expiry_days <= 14 { CORAL } else { MINT }),
         );
@@ -501,12 +510,7 @@ fn overlay_text(buf: &mut Buffer, r: Rect, rep: &NetReconReport, sel: usize, vie
             " GATE TTL {} | {} ({}) | p50 {:.1}ms p95 {:.1}ms ",
             h.ttl, h.host, h.asn, h.p50_ms, h.p95_ms
         );
-        write(
-            buf,
-            Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-            &line,
-            bold(MINT),
-        );
+        theme::fields(buf, ext_ui::caption(r), &line, bold(MINT));
     }
 }
 

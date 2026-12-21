@@ -566,7 +566,23 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState, c: Ctrl) {
         &format!(" {} 2012 / BUOY {} / NOAA ARCHIVE [{mode}]", date(d), t.id),
         fg(MUTED),
     );
-    if !gpu(buf, r, st, t, c, d, p) {
+    if let Some(plot) =
+        holo::grid::Plot::instrument(r, st, area(r)).filter(|_| st.tiled || kitty::is_active())
+    {
+        plot_currents(buf, plot.area, t, c, d, p);
+        if let Some(info) = plot.summary {
+            return holo::grid::readings(
+                buf,
+                info,
+                [
+                    &format!("SPURS / {} 2012 / {}", date(d), t.id),
+                    &format!("BUOY {} m/s", metric(p.buoy)),
+                    &format!("SAT  {} m/s", metric(p.sat)),
+                ],
+            );
+        }
+        labels(buf, plot.area, t, c, d, p);
+    } else {
         compact(buf, r, p);
     }
     write(
@@ -576,18 +592,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState, c: Ctrl) {
         fg(MUTED),
     );
 }
-fn gpu(
-    buf: &mut Buffer,
-    r: Rect,
-    st: &SceneState,
-    t: &DrifterTrack,
-    c: Ctrl,
-    d: usize,
-    p: Pair,
-) -> bool {
-    let Some(a) = area(r).filter(|_| !st.ascii && !st.reduced_color) else {
-        return false;
-    };
+fn plot_currents(buf: &mut Buffer, a: Rect, t: &DrifterTrack, c: Ctrl, d: usize, p: Pair) {
     let cell = c.cell.map_or(0, |(x, y)| 1 + (x + W * y) as u64);
     let sig = holo::sig_hash(&[
         1001,
@@ -596,12 +601,7 @@ fn gpu(
         cell,
         holo::palette_hash(theme::pal()) as u64,
     ]);
-    if !kitty::render_panel_raw(a, sig, |f| draw(f, t, c, d, p)) {
-        return false;
-    }
-    holo::register_rect(a);
-    labels(buf, a, t, c, d, p);
-    true
+    holo::grid::present(buf, a, sig, |f| draw(f, t, c, d, p));
 }
 fn at(p: Pt) -> Option<Pick> {
     if let Some((u, v)) = MAP.within(p) {
@@ -615,12 +615,8 @@ fn at(p: Pt) -> Option<Pick> {
         .map(|(u, _)| Pick::Day((u * DAYS as f32) as usize))
 }
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
-    let a = area(r)?;
-    if st.ascii
-        || st.reduced_color
-        || !kitty::runtime_caps().enabled()
-        || !a.contains((x, y).into())
-    {
+    let a = holo::grid::bounds(r, st, area(r))?;
+    if !(st.tiled || kitty::runtime_caps().enabled()) || !a.contains((x, y).into()) {
         return None;
     }
     at((

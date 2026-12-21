@@ -5,7 +5,6 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, Box3D, StageBox25, lerp_rgb as mix},
     },
     input::OrbitCamera,
@@ -19,7 +18,7 @@ use ratatui::{
     layout::Rect,
     style::{Color, Style},
 };
-use std::{cell::RefCell, sync::OnceLock};
+use std::sync::OnceLock;
 
 #[allow(dead_code)] // Entry point for the scene host.
 pub(crate) const URL: &str = "https://doi.org/10.5281/zenodo.7709712";
@@ -743,9 +742,6 @@ fn labels(buf: &mut Buffer, a: Rect, c: Ctrl) {
     receipts(buf, a, c);
 }
 
-thread_local! {
-    static FALLBACK_FB: RefCell<PixelFb> = RefCell::new(PixelFb::default());
-}
 fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
     let p = theme::pal();
     let rgb = |color| {
@@ -764,15 +760,7 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
         rgb(p.reticle),
         rgb(p.muted),
     ]);
-    if !kitty::render_panel_raw(a, sig, |f| draw(f, c, cam)) {
-        FALLBACK_FB.with_borrow_mut(|f| {
-            f.resize_no_clear(usize::from(a.width), usize::from(a.height) * 2);
-            draw(f, c, cam);
-            f.present_halfblock(buf, a);
-        });
-    }
-    holo::register_rect(a);
-    labels(buf, a, c);
+    holo::grid::present(buf, a, sig, |f| draw(f, c, cam));
 }
 
 fn status(c: Ctrl) -> String {
@@ -829,7 +817,29 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         return;
     }
     let c = state(st);
-    let Some(a) = canvas(r).filter(|_| !st.ascii && !st.reduced_color) else {
+    if let Some((info, area)) = holo::grid::compact(r, st, canvas(r)) {
+        compact(buf, info, c);
+        panel(buf, area, c, st.camera);
+        let pal = theme::pal();
+        for s in 0..SERIES.len() {
+            let p = chip(s);
+            let i = c.nearby(s);
+            let text = format!("{:.0} ppm", data()[s][i].depth);
+            holo::grid::tag(
+                buf,
+                area,
+                [p.0 + 0.02, p.pt(0., 0.5).1, p.2],
+                &text,
+                if s == c.series {
+                    pal.primary
+                } else {
+                    pal.muted
+                },
+            );
+        }
+        return;
+    }
+    let Some(a) = canvas(r).filter(|_| holo::grid::supports_plot(st)) else {
         compact(buf, r, c);
         return;
     };
@@ -863,6 +873,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         bold(p.text),
     );
     panel(buf, a, c, st.camera);
+    labels(buf, a, c);
     write(buf, row(r, r.height - 1), HELP, fg(p.muted));
 }
 
@@ -937,8 +948,8 @@ fn pick_at(a: Rect, p: Pt, c: Ctrl, cam: OrbitCamera) -> Option<Pick> {
 }
 #[allow(dead_code)] // Entry point for the scene host.
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
-    let a = canvas(r)?;
-    if st.ascii || st.reduced_color || !a.contains((x, y).into()) {
+    let a = holo::grid::bounds(r, st, canvas(r))?;
+    if !a.contains((x, y).into()) {
         return None;
     }
     let p = (
@@ -951,6 +962,7 @@ pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::holo::kitty;
     use crate::{palette::ThemeId, tracking::Tracking};
     use std::collections::{BTreeMap, HashSet};
 
@@ -1148,7 +1160,7 @@ mod tests {
                 let pixels: Vec<_> = buf
                     .content
                     .iter()
-                    .filter(|c| c.symbol() == "▀")
+                    .filter(|cell| crate::holo::grid::is_graphic_cell(cell))
                     .map(|c| (c.fg, c.bg))
                     .collect();
                 assert!(pixels.len() > 500);

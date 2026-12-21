@@ -512,7 +512,7 @@ impl<'a> SeismicPane<'a> {
         let key = active.map_or(0, globe::event_hash);
         let tick = state.tick;
         let seed = state.seed ^ key;
-        let (effect, progress) = pip::acquire(PipId::Seismology, key, tick, state.seed, state.demo);
+        let (effect, progress) = pip::acquire_for_view(PipId::Seismology, key, state);
         let safe = dock.map_or(map, |d| d.safe_map);
         let signature = sig_hash(&[
             960 + u64::from(ctrl.view.index()),
@@ -827,6 +827,7 @@ mod tests {
         snapshots: &'a BTreeMap<String, crate::model::Snapshot>,
     ) -> SceneState<'a> {
         SceneState {
+            tiled: false,
             tick,
             clock: 1_791_072_000,
             seed: 42,

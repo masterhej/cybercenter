@@ -1,0 +1,89 @@
+# Six offline instruments. From the repository root, run
+# cybercenter --demo --config examples/grid-graphics.toml
+version = 3
+theme = "phosphor_mint"
+fps = 24
+ticker = false
+audio_reactive = false
+fx_transitions = true
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "archive-sampler"
+name = "Archive Sampler"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "grid-migration-radar"
+kind = "migration_radar"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "grid-collision"
+kind = "collision"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "grid-port-flow"
+kind = "port_flow"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "grid-battery-clock"
+kind = "battery_clock"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "grid-canyon-relief"
+kind = "canyon_relief"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "grid-ice-core"
+kind = "ice_core"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

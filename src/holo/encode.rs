@@ -12,7 +12,7 @@ const QUAD_STRS: [&str; 16] = [
     " ", "▘", "▝", "▀", "▖", "▌", "▞", "▛", "▗", "▚", "▐", "▜", "▄", "▙", "▟", "█",
 ];
 
-const ASCII_STRS: [&str; 10] = [" ", ".", ":", "-", "=", "+", "*", "#", "%", "@"];
+pub(super) const ASCII_STRS: [&str; 10] = [" ", ".", ":", "-", "=", "+", "*", "#", "%", "@"];
 const BAR_STRS: [&str; 9] = [" ", "▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"];
 const ASCII_BAR_STRS: [&str; 9] = [" ", ".", ":", "-", "=", "+", "*", "#", "@"];
 
@@ -307,6 +307,23 @@ fn emit_ascii_cell(dst: &mut ratatui::buffer::Cell, c: [[u8; 3]; 4], base: [u8; 
         .set_fg(Color::Rgb(brightest[0], brightest[1], brightest[2]));
 }
 
+/// Keep a one-bin peak visible when a small plot has fewer columns than
+/// the series. Expanding a plot repeats samples without interpolating.
+pub(super) fn bar_values(
+    levels: &[f32],
+    peaks: Option<&[f32]>,
+    x: usize,
+    width: usize,
+) -> (f32, f32) {
+    let start = x * levels.len() / width;
+    let end = ((x + 1) * levels.len() / width).max(start + 1);
+    let max = |data: &[f32]| data.iter().copied().fold(0.0f32, f32::max).min(1.);
+    let peak = peaks
+        .and_then(|p| p.get(start..end.min(p.len())))
+        .map_or(0., max);
+    (max(&levels[start..end]), peak)
+}
+
 /// 8-level vertical fractional bar renderer (`▁▂▃▄▅▆▇█`) with peak-hold LED caps.
 pub fn draw_bars(
     buf: &mut Buffer,
@@ -323,12 +340,7 @@ pub fn draw_bars(
     let rows = usize::from(area.height);
     let glyphs = if ascii { &ASCII_BAR_STRS } else { &BAR_STRS };
     for x in 0..cols {
-        let bin = (x * levels.len() / cols.max(1)).min(levels.len() - 1);
-        let mag = levels[bin].clamp(0.0, 1.0);
-        let peak = peaks
-            .and_then(|p| p.get(bin).copied())
-            .unwrap_or(0.0)
-            .clamp(0.0, 1.0);
+        let (mag, peak) = bar_values(levels, peaks, x, cols);
         draw_bar_column(
             buf,
             area.x + x as u16,
@@ -441,6 +453,21 @@ mod tests {
         assert_eq!(ch, '▞');
         assert_eq!(fg, Color::Rgb(hi[0], hi[1], hi[2]));
         assert_eq!(bg, Color::Rgb(lo[0], lo[1], lo[2]));
+    }
+
+    #[test]
+    fn narrow_bars_preserve_even_an_isolated_bin_and_its_peak() {
+        for count in [1, 7, 14, 37, 64, 92] {
+            for bin in 0..64 {
+                let mut levels = [0.; 64];
+                let mut peaks = [0.; 64];
+                levels[bin] = 0.7;
+                peaks[bin] = 0.85;
+                assert!(
+                    (0..count).any(|x| bar_values(&levels, Some(&peaks), x, count) == (0.7, 0.85))
+                );
+            }
+        }
     }
 
     #[test]

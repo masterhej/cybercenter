@@ -4,23 +4,23 @@
  ┃  Mercator   Equirect   Ortho 3D   Azimuth   Mollweide   Sinusoid           ┃
  ┃  ⠁      ⠁     ⠈      ⠁      ⠁     ⠈    FLIGHT TELEMETRY DOSSIER            ┃
  ┃  ⠁      ⠁     ⠈      ⠁      ⠁     ⠈    CALLSIGN   CCA201                   ┃
- ┃  ⠁      ⠁     ⠈      ⠁      ⠁     ⠈    ICAO24 HEX F00000                   ┃
- ┃  ⠁ ⢀⣀⡠⠤⠤⠤⠤⣀⡀  ⠈      ⠁      ⠁     ⠈    SQUAWK     1200                     ┃
- ┃  ⡔⠉⠁    ⠁  ⠈⠉⠱⡀  ⢀⠤⠒⢒⠤⠤⡊⠩⣧⡀ ⠁     ⠈    TYPE / REG B738 / N738CC            ┃
- ┃⣆⡀⠁      ⠁     ⢀⡄⠤⠣⢯⣴⠟⠁   ⢰⠁ ⠁⢾⢟⠂ ⠋⠈    OPERATOR   Cobalt Airways           ┃
- ┃⠁⠣⠤⣀⣙⣂   ⠁ ⢀   ⣽⡿⣝⡿⡯⣁⠉⢳ ⢀⡤⠂  ⠁    ⢠⡾⢋⣠⡴ COUNTRY    United States            ┃
- ┃⠊⠉⠉⠉⠉⠙⠒⠒⠢⠤⣀⣀⠉⠙⠉⠙⠒⠚⢋╵⢀⡠⠔⠊⠁⠖⢡⡄ ⢀⡔⣉⠩⡶⣀⡠⠤⠔⠒ BARO ALT   33136 ft / 10100 m       ┃
- ┃⠁ ⠁ ⢴⡒⡾⠛⠉⠁⠸⠖⠉⠑⠒⠤⢤╌⣔⊕⠁╌⢤⠈⠁ ⠁⣀⣀⡤⠴⠒⠊⠉⠁⠈⠁ ⠁ CLIMB/DESC -1152 fpm                ┃
- ┃  ⣄⡤⣺⠃   ⠁     ⣇⠈ ⠈╷⡩⠉⠉⠉⠉⠉⠉⠠⣞⣵⡴⣤⣶⠦⣶⡀  ⢀ GND SPEED  439 kt / 814 km/h        ┃
- ┃⠠⡤⣎⠈⠁    ⠁     ⠈⠳⢆⡀⡲⠧ ⠁    ⡔⠁⠁⠈⠉⠙⣤⠑⡶⠢⡀⠐ HEADING    63°                      ┃
- ┃⠠⠂⢼⢂⣀⡀⠄ ⠄⠁⠄ ⠄ ⠄⠈⠄ ⠈⠙⡏⠉⠓⠦⣀⡀⠄⠙⠒⠒⡀ ⠄⡨⠝⠈⠄⠙⢸ STATUS     AIRBORNE                 ┃
- ┃⠈⢩⠴⠊⠚⠫⡀  ⠁     ⠈  ⢸ ⠑⡆⠁⢀⠞⠁   ⠁⠉ ⢠⠫⡖⠈  ⡸ LAT / LON  +61.2968° -83.7130°      ┃
- ┃ ⠘⠒⠉⠲⠴⠃⠒⡢⠁     ⠈  ⠈⡆⢰⢁⠔⠋     ⠁⠈⠒⠉  ⠈  ⡇ DIST / BRG 3729.6 km / 032.9°       ┃
- ┃⠒⠒⠒⠤⠤⢄⣀⡀ ⠁     ⠈   ⡇⠸⠏⠁      ⢀⣀⡠⠤⠤⠒⠒⠒⠒⠒ OBSERVER   San Francisco            ┃
- ┃⣄⣠⣀⣠⢄⣀⠁⠈⠉⠑⠒⠢⠤⠤⣄⣀⣀⣀⣀⣀⣀⣀⣠⠤⠤⠔⠒⠊⠉⠁⠁ ⠁ ⣀⢄⡀⢀⣀                                     ┃
+ ┃  ⠁  ⣀⣀⠤⠤⠤⢄⣀   ⠈      ⠁      ⠁     ⠈    ICAO24 HEX F00000                   ┃
+ ┃  ⢠⠊⠉    ⠁  ⠉⠉⢢⠈   ⡠⠔⠤⣀⣀⠖⢒⡦  ⠁     ⠈    SQUAWK     1200                     ┃
+ ┃⡄⡔⠁      ⠁     ⠳⡀⡀⡜⣦⢀⣜⠁ ⠁ ⢩⠇ ⠁⣠⣔⠄ ⠆⠈    TYPE / REG B738 / N738CC            ┃
+ ┃⠿⡄⠁ ⣀⡀   ⠁     ⡰⣤⣩⣬⣯⠞⣇⡀   ⢸  ⠁⠙⠑   ⡠⡤ ⢀ OPERATOR   Cobalt Airways           ┃
+ ┃⡇⣀⣀⣀⣀⠤⣀⡀⡀⠁ ⣀⣀⡀⣀⣾⡛⢾⣾⣟⡦⡀⢸ ⢀⡤⠂  ⠁ ⣀⣀ ⠰⡏⢠⡶⠎ COUNTRY    United States            ┃
+ ┃⠉ ⠁  ⠉⠉⠑⠒⠢⢄⣀ ⠈⠁⠉⠋⠑⢋╵⢀⡠⠔⠊⠁⠎⢱⡆ ⢀⠜⣠⠸⡗⣀⡤⠔⠒⠊ BARO ALT   33136 ft / 10100 m       ┃
+ ┃⠂ ⠃ ⣰⠒⣞⡟⠁⠁⢘⡶⠉⠒⠢⢤⣀╌⠔⊕⠁╌⢄⠈⠃ ⠂ ⢀⣀⠤⠔⠊⠉⠂⠈⠂ ⠂ CLIMB/DESC -1152 fpm                ┃
+ ┃  ⡀⢀⢾⠇   ⠁     ⡇⠈⠈⠉╷⠒⠒⠒⠒⠒⠒⠋⠉⠁⣁⢤⡀⣠⡄⣤⡀    GND SPEED  439 kt / 814 km/h        ┃
+ ┃  ⣫⠳⠂    ⠁     ⠑⣄ ⣀⡤⠉ ⠁    ⢠⠛⠋⠫⠭⢶⡂⢦⡀  ⢀ HEADING    63°                      ┃
+ ┃⣐⡎⠵⡀     ⠁     ⠈⠈⠓⠂⣯⣑⣀⡀    ⡇ ⠁   ⢳⣬⠛⠙⢦⠎ STATUS     AIRBORNE                 ┃
+ ┃⠐⠁⠾⠠⣤⣄⠂ ⠂⠁⠂ ⠂ ⠂⠈⠂ ⢸ ⡇ ⠈⠳⢀⡀⠂⠈⠉⠉⣀ ⠂⡰⠊⠈⠂ ⢸ LAT / LON  +61.2968° -83.7130°      ┃
+ ┃ ⢠⠔⠋⠓⢢   ⠁     ⠈  ⢸ ⠑⡄⠁⢀⠎    ⠁⠈ ⢀⠷⡞⠈  ⡼ DIST / BRG 3729.6 km / 032.9°       ┃
+ ┃ ⠘⠒⠒⠢⡤⠃⠤⣤⠁     ⠈  ⠘⡄⢠⢃⡠⠊     ⠁⠘⠖⠊  ⠈  ⡇ OBSERVER   San Francisco            ┃
+ ┃⢤⣀⣀⣀   ⠈⠃⠁     ⠈   ⡇⢸⡸⠁      ⠁   ⣀⣀⣀⠤⠤⠤                                     ┃
  ┃W/S/Click Flight  +/- Zoom  F Search  A/D Proj  V List  T Lock/Tour         ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
  6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
  ◆ FLIGHTS  A/D Proj  W/S Flight  V Map/List  T Tour  F Search  +/- Zoom  ▸ RUN
 
-Styled buffer FNV: 637586186a4825ab
+Styled buffer FNV: 3e14748b1aa55650

@@ -43,6 +43,20 @@ pub(crate) fn render(buf: &mut Buffer, area: Rect, state: &SceneState) {
     let wide = area.width >= 96 && area.height >= 24;
     let cached = snap.is_some_and(|s| s.error.is_some());
     let mut body = station(buf, area, state, &report.station, last, cached);
+    if state.tiled && (area.height < 12 || area.width < 30) && body.height >= 2 {
+        let lines = body.height.saturating_sub(2).min(2);
+        compact(
+            buf,
+            Rect {
+                height: lines,
+                ..body
+            },
+            last,
+        );
+        body.y += lines;
+        body.height -= lines;
+        return ocean(buf, body, state, report, last, false);
+    }
     if !wide {
         compact(buf, body, last);
         body.y = body.y.saturating_add(2);
@@ -193,12 +207,14 @@ fn compact(buf: &mut Buffer, area: Rect, last: &WaveSample) {
         &format!("WAVE HEIGHT {:.1} m", last.meters),
         bold(TEXT),
     );
-    write(
-        buf,
-        row(area, 1),
-        &format!("PERIOD {}  FROM {}", period(last), direction(last)),
-        fg(TEXT),
-    );
+    let detail = format!("PERIOD {}  FROM {}", period(last), direction(last));
+    let brief = format!("{} / {}", period(last), direction(last));
+    let text = if detail.len() <= usize::from(area.width) {
+        &detail
+    } else {
+        &brief
+    };
+    theme::fields(buf, row(area, 1), text, fg(TEXT));
     if area.width >= 48 {
         right(buf, row(area, 0), "SWELL / SCHEMATIC", fg(theme::TEAL));
     }
@@ -349,7 +365,7 @@ fn heights(buf: &mut Buffer, area: Rect, state: &SceneState, report: &WaveReport
         min: 0.0,
         scale,
     };
-    if plot::panel(state, chart, height_signature(report), |pix| {
+    if holo::grid::panel(buf, chart, state, height_signature(report), |pix| {
         draw_heights(pix, axes, report, f64::from(peak))
     }) {
         return;
@@ -453,7 +469,7 @@ fn ocean(
     wide: bool,
 ) {
     let sig = ocean_signature(report, last, state.tick, wide);
-    if plot::panel(state, area, sig, |pix| {
+    if holo::grid::panel(buf, area, state, sig, |pix| {
         draw_compass(pix, last, state.tick, wide);
         polar(pix, report, last);
     }) {

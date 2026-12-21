@@ -10,7 +10,6 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, OrthoCam25},
     },
     palette::Palette,
@@ -77,7 +76,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let cr = c.resolved_cr(st.tick);
     draw_header(buf, r, c);
     draw_subbar(buf, r, cr, c);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, cr, c);
@@ -86,7 +85,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
 fn draw_header(buf: &mut Buffer, r: Rect, c: ButterflyCtrl) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " NASA MARSHALL / SOLAR BUTTERFLY", bold(TEAL));
+    theme::fields(buf, head, " NASA MARSHALL / SOLAR BUTTERFLY", bold(TEAL));
     if r.width >= 82 {
         let x0 = head.x + 34;
         write(
@@ -125,25 +124,27 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, cr: u16, c: ButterflyCtrl) {
         " CR {cr} (~{yr:.1}) | TOTAL {total} uSH | NORTH {north} | SOUTH {south} | PEAK BIN {} uSH",
         areas.iter().copied().max().unwrap_or(0)
     );
-    write(
-        buf,
-        row(r, 1),
-        &txt,
-        bold(if total > 2500 { CORAL } else { MINT }),
-    );
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let lock = if c.tour_disabled || c.pinned_cr.is_some() {
             "LOCK"
         } else {
             "SCAN"
         };
-        right(
+        theme::trailing(
             buf,
             row(r, 1),
             &format!(" RGO/USAF/NOAA / {lock} "),
             fg(TEAL),
-        );
-    }
+        )
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
+        buf,
+        reading,
+        &txt,
+        bold(if total > 2500 { CORAL } else { MINT }),
+    );
 }
 
 fn draw_body(buf: &mut Buffer, r: Rect, st: &SceneState, cr: u16, c: ButterflyCtrl) {
@@ -155,7 +156,7 @@ fn draw_body(buf: &mut Buffer, r: Rect, st: &SceneState, cr: u16, c: ButterflyCt
         body.width
     };
     let main_r = Rect::new(body.x, body.y, main_w, body.height);
-    if st.ascii || st.reduced_color {
+    if !holo::grid::graphical(st) {
         render_ascii(buf, main_r, cr, c);
     } else {
         render_visual(buf, main_r, st, cr, c);
@@ -177,12 +178,10 @@ fn render_visual(buf: &mut Buffer, area: Rect, st: &SceneState, cr: u16, c: Butt
         stage25d::anim_step(st.tick, 60),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if kitty::render_panel(area, sig, |fb| draw_scene_fb(fb, st, cr, c, pal)) {
-        holo::register_rect(area);
+    holo::grid::present(buf, area, sig, |fb| draw_scene_fb(fb, st, cr, c, pal));
+    if !st.tiled || (area.width >= 64 && area.height >= 14) {
         overlay_labels(buf, area, cr, c);
-        return;
     }
-    render_ascii(buf, area, cr, c);
 }
 
 fn draw_scene_fb(fb: &mut PixelFb, st: &SceneState, cr: u16, c: ButterflyCtrl, pal: Palette) {

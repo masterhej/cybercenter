@@ -13,7 +13,7 @@ use crate::{
     palette::Palette,
     providers::log_radar::{LogRadarSnapshot, LogSev},
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -70,11 +70,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         if snap.z_score >= 3.0 { CORAL } else { MINT },
     );
     draw_subbar(buf, r, &snap, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -94,16 +94,18 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &LogRadarSnapshot, c: ExtCtrl) {
         " Z-SCORE {:.2}σ | ERR {} | CRIT {} | SRC {}",
         snap.z_score, errs, crits, snap.source_label
     );
-    write(
+    let reading = if r.width >= 96 {
+        let mode = if c.pinned { "LOCK" } else { "SCAN" };
+        theme::trailing(buf, row(r, 1), &format!(" EWMA+MAD / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
         buf,
-        row(r, 1),
+        reading,
         &txt,
         bold(if snap.z_score >= 3.0 { CORAL } else { MINT }),
     );
-    if r.width >= 96 {
-        let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" EWMA+MAD / {mode} "), fg(TEAL));
-    }
 }
 
 fn render_holo(
@@ -126,11 +128,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 96),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         441,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -138,10 +140,7 @@ fn render_holo(
             1 => draw_z_radar(fb, p, snap, phase),
             _ => draw_stream_bars(fb, p, snap, sel),
         },
-    ) {
-        render_ascii(buf, r, snap, sel);
-        return;
-    }
+    );
     if view == 2 {
         render_stream_overlay(buf, r, snap, sel);
     } else if let Some(ev) = snap.events.get(sel) {
@@ -152,12 +151,7 @@ fn render_holo(
             ev.service,
             ev.message
         );
-        write(
-            buf,
-            Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-            &s,
-            bold(sev_color(ev.sev)),
-        );
+        theme::fields(buf, ext_ui::caption(r), &s, bold(sev_color(ev.sev)));
     }
 }
 
@@ -185,14 +179,12 @@ fn draw_burst_ridge(
 ) {
     let yaw = 0.48 + st.camera.yaw_off;
     let pitch = (0.42 + st.camera.pitch_off).clamp(0.15, 1.15);
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         yaw,
         pitch,
         6.0,
         Box3D::new(-2.4, 2.4, 0.0, 1.6, -1.3, 1.3),
-        [24.0, 22.0, 24.0, 26.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     draw_ridge_floor(fb, &stage, color_rgb(pal.grid));
     let lane_cols = [

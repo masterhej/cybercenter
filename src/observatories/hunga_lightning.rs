@@ -580,9 +580,21 @@ fn compact(b: &mut Buffer, r: Rect, c: Ctrl) {
 }
 pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
     let c = Ctrl::read(st).resolved(st.tick);
-    let Some(area) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(b, r, c);
     };
+    let area = plot.area;
+    let t = Table::new(0, st.camera).0;
+    display::present(
+        b,
+        area,
+        TAG,
+        (c, t.sin_y.to_bits(), t.sin_p.to_bits()),
+        |f| native(f, c, st.camera),
+    );
+    if let Some(r) = plot.summary {
+        return compact(b, r, c);
+    }
     let a = archive();
     display::header(
         b,
@@ -600,14 +612,6 @@ pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
             a.count(c.time, 1, c.cell)
         ),
         &format!("{}   /   VAN EATON ET AL.", height(c)),
-    );
-    let t = Table::new(0, st.camera).0;
-    display::present(
-        b,
-        area,
-        TAG,
-        (c, t.sin_y.to_bits(), t.sin_p.to_bits()),
-        |f| native(f, c, st.camera),
     );
     labels(b, area, c);
     display::footer(b, r, &notice(c));

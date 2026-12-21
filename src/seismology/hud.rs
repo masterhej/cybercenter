@@ -309,7 +309,14 @@ fn draw_compact_footer(
     };
     let text = format!(" {title} {s} D:{:.0}km {s} {plate}", ev.depth_km.abs());
     let col = ink(event_banner_color(ev, pal), reduced);
-    pip::put_pal_text(buf, foot, &text, col, true, ascii);
+    pip::put_pal_text(
+        buf,
+        foot,
+        crate::theme::complete_fields(&text, foot.width),
+        col,
+        true,
+        ascii,
+    );
 }
 
 fn draw_pip_dossier(

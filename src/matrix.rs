@@ -142,66 +142,25 @@ pub fn render(buf: &mut Buffer, rect: Rect, state: &SceneState, mode: MatrixMode
 }
 
 pub fn tab_rects(area: Rect, active: MatrixMode) -> [(Rect, u8); 6] {
-    let mut out = [(Rect::default(), 0u8); 6];
+    let out = [(Rect::default(), 0u8); 6];
     if area.height < 8 || area.width < 30 {
         return out;
     }
     let bar = row(area, 0);
-    let start = tab_window_start(bar.width, active.index() as usize);
-    let mut x = bar.x + 1;
-    let max_x = bar.right();
-    for (idx, slot) in out.iter_mut().enumerate().skip(start) {
-        let mode = MatrixMode::ALL[idx];
-        let w = (mode.label().len() as u16 + 2).min(max_x.saturating_sub(x));
-        if w < 3 {
-            break;
-        }
-        *slot = (Rect::new(x, bar.y, w, 1), idx as u8);
-        x = x.saturating_add(w + 1);
-    }
-    out
-}
-
-fn tab_window_start(width: u16, active: usize) -> usize {
-    let total: u16 = MatrixMode::ALL
-        .iter()
-        .map(|m| m.label().len() as u16 + 3)
-        .sum::<u16>()
-        + 1;
-    if width >= total {
-        return 0;
-    }
-    let mut start = active;
-    let mut used = MatrixMode::ALL[active].label().len() as u16 + 3;
-    while start > 0 {
-        let prev = MatrixMode::ALL[start - 1].label().len() as u16 + 3;
-        if used + prev + 2 > width {
-            break;
-        }
-        used += prev;
-        start -= 1;
-    }
-    start
+    theme::tab_positions(
+        bar,
+        MatrixMode::ALL.map(MatrixMode::label),
+        active.index() as usize,
+    )
 }
 
 fn draw_tabs(buf: &mut Buffer, r: Rect, active: MatrixMode, ascii: bool) {
-    theme::fill(buf, r, BAR);
-    let mut x = r.x + 1;
-    let start = tab_window_start(r.width, active.index() as usize);
-    for mode in &MatrixMode::ALL[start..] {
-        let text = format!(" {} ", mode.label());
-        let w = (text.len() as u16).min(r.right().saturating_sub(x));
-        if w < 3 {
-            break;
-        }
-        let style = if *mode == active {
-            theme::selected()
-        } else {
-            fg(MUTED).bg(BAR)
-        };
-        write(buf, Rect::new(x, r.y, w, 1), &text, style);
-        x = x.saturating_add(w + 1);
-    }
+    let x = theme::paint_tabs(
+        buf,
+        r,
+        MatrixMode::ALL.map(MatrixMode::label),
+        active.index() as usize,
+    );
     draw_tab_hint(buf, r, x, ascii);
 }
 
@@ -596,6 +555,11 @@ fn render_stream_layer(
     for x in 0..rect.width {
         let base = mix(seed ^ u64::from(x));
         let length = min_len + (base >> 16) % len_span;
+        let length = if state.tiled {
+            length.min((h * 3 / 4).max(3))
+        } else {
+            length
+        };
         let period = h + length + 1;
         let speed = min_speed + base % speed_span;
         let head = (base % period + (state.tick / speed) % period) % period;
@@ -630,6 +594,7 @@ mod tests {
     fn test_state(tick: u64, ascii: bool, reduced: bool) -> SceneState<'static> {
         static EMPTY: OnceLock<BTreeMap<String, crate::model::Snapshot>> = OnceLock::new();
         SceneState {
+            tiled: false,
             tick,
             clock: 1_791_072_000,
             seed: 42,

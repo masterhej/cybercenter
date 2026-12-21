@@ -7,7 +7,7 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty, stage25d,
+        stage25d,
     },
     input::OrbitCamera,
     keymap::WidgetOp,
@@ -689,19 +689,7 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
         c.bin as u64,
         u64::from(holo::palette_hash(theme::pal())),
     ]);
-    if !kitty::render_panel_raw(a, sig, |f| draw(f, c, cam)) {
-        thread_local! {
-            static FALLBACK_FB: std::cell::RefCell<PixelFb> =
-                std::cell::RefCell::new(PixelFb::default());
-        }
-        FALLBACK_FB.with_borrow_mut(|f| {
-            f.resize_no_clear(usize::from(a.width), 2 * usize::from(a.height));
-            draw(f, c, cam);
-            f.present_halfblock(buf, a);
-        });
-    }
-    holo::register_rect(a);
-    labels(buf, a, c);
+    holo::grid::present(buf, a, sig, |f| draw(f, c, cam));
 }
 
 fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
@@ -711,11 +699,39 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
     }
 }
 
+fn tile(buf: &mut Buffer, info: Rect, area: Rect, c: Ctrl, cam: OrbitCamera) {
+    let values = readout(c);
+    holo::grid::readings(
+        buf,
+        info,
+        [
+            &format!("{} UTC", c.frame().utc.format("%Y-%m-%d %H:%M")),
+            &format!("{}  {}", values[0], values[1]),
+            &values[3],
+        ],
+    );
+    panel(buf, area, c, cam);
+    let meters = |h: Option<f32>| h.map_or_else(|| "N/A".to_owned(), |h| format!("{h:.1} m"));
+    let summary = c.frame().summary;
+    holo::grid::legend(
+        buf,
+        area,
+        [0.752, 0.175, 0.962, 0.878],
+        &[
+            ("TOTAL", &meters(summary.and_then(|s| s.total_m))),
+            ("WIND", &meters(summary.and_then(|s| s.wind_m))),
+            ("NDBC", "46026"),
+        ],
+    );
+}
 pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, state: &SceneState, ctrl: Ctrl) {
     if r.is_empty() {
         return;
     }
     let c = ctrl.resolved(state.tick);
+    if let Some((info, area)) = holo::grid::compact(r, state, canvas(r)) {
+        return tile(buf, info, area, c, state.camera);
+    }
     let p = theme::pal();
     theme::fill(buf, row(r, 0), p.bar);
     write(
@@ -735,8 +751,9 @@ pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, state: &SceneState, ctrl: Ctr
         &format!(" {stamp} UTC / {capture} [{lock}] / {view} {gain}"),
         fg(p.muted),
     );
-    if let Some(a) = canvas(r).filter(|_| !state.ascii && !state.reduced_color) {
+    if let Some(a) = canvas(r).filter(|_| holo::grid::supports_plot(state)) {
         panel(buf, a, c, state.camera);
+        labels(buf, a, c);
     } else {
         compact(buf, r, c);
     }
@@ -776,8 +793,7 @@ fn pick_norm(p: Pt, c: Ctrl) -> Option<Pick> {
     None
 }
 
-pub fn pick_with_ctrl(r: Rect, col: u16, row_y: u16, ctrl: Ctrl, tick: u64) -> Option<Pick> {
-    let a = canvas(r)?;
+fn pick_plot(a: Rect, col: u16, row_y: u16, ctrl: Ctrl, tick: u64) -> Option<Pick> {
     if !a.contains((col, row_y).into()) {
         return None;
     }
@@ -791,16 +807,23 @@ pub fn pick_with_ctrl(r: Rect, col: u16, row_y: u16, ctrl: Ctrl, tick: u64) -> O
 }
 
 pub fn pick(r: Rect, col: u16, row_y: u16, state: &SceneState) -> Option<Pick> {
-    if state.ascii || state.reduced_color {
+    if !holo::grid::supports_plot(state) {
         return None;
     }
     let ctrl = state.tracking.map(|t| t.wave_spectrum).unwrap_or_default();
-    pick_with_ctrl(r, col, row_y, ctrl, state.tick)
+    pick_plot(
+        holo::grid::bounds(r, state, canvas(r))?,
+        col,
+        row_y,
+        ctrl,
+        state.tick,
+    )
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::holo::kitty;
 
     #[test]
     fn sample_and_slice_picks_share_render_coordinates() {
@@ -952,7 +975,7 @@ mod tests {
                     fallback.insert(
                         buf.content
                             .iter()
-                            .filter(|c| c.symbol() == "▀")
+                            .filter(|cell| crate::holo::grid::is_graphic_cell(cell))
                             .map(|c| (c.fg, c.bg))
                             .collect::<Vec<_>>()
                     )

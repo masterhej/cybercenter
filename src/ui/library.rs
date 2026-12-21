@@ -384,7 +384,7 @@ fn details(
     let y = 1 + routes + info;
     let tag = if let Match::Channel(k) = item {
         match k.info().size.graphics {
-            Some((w, h)) => format!("{}   /   Graphics {w} x {h}", k.info().source.label()),
+            Some((w, h)) => format!("{}   /   Full plot {w} x {h}", k.info().source.label()),
             _ => k.info().source.label().into(),
         }
     } else {

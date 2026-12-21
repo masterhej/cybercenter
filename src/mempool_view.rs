@@ -14,7 +14,7 @@ use crate::{
     palette::Palette,
     providers::mempool::MempoolSnapshot,
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -71,11 +71,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         if snap.fastest_sat >= 40 { AMBER } else { MINT },
     );
     draw_subbar(buf, r, &snap, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -97,11 +97,13 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &MempoolSnapshot, c: ExtCtrl) {
         snap.hour_sat,
         snap.blocks.len()
     );
-    write(buf, row(r, 1), &txt, bold(AMBER));
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &txt, bold(AMBER));
 }
 
 fn render_holo(
@@ -125,11 +127,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 96),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         446,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -137,26 +139,23 @@ fn render_holo(
             1 => draw_fee_strata(fb, p, snap, sel),
             _ => draw_tx_quarry(fb, p, snap, phase),
         },
-    ) {
-        if let Some(b) = snap.blocks.get(sel) {
-            let s = format!(
-                " NEXT BLOCK +{} | {} TXS | {:.2} vMB | MEDIAN {:.1} sat/vB ({:.1}..{:.1}) ",
-                b.index + 1,
-                b.tx_count,
-                b.vbytes as f32 / 1_000_000.0,
-                b.median_fee,
-                b.min_fee,
-                b.max_fee
-            );
-            write(
-                buf,
-                Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-                &s,
-                bold(if b.median_fee >= 40.0 { CORAL } else { MINT }),
-            );
-        }
-    } else {
-        render_ascii(buf, r, snap, sel);
+    );
+    if let Some(b) = snap.blocks.get(sel) {
+        let s = format!(
+            " NEXT BLOCK +{} | {} TXS | {:.2} vMB | MEDIAN {:.1} sat/vB ({:.1}..{:.1}) ",
+            b.index + 1,
+            b.tx_count,
+            b.vbytes as f32 / 1_000_000.0,
+            b.median_fee,
+            b.min_fee,
+            b.max_fee
+        );
+        theme::fields(
+            buf,
+            ext_ui::caption(r),
+            &s,
+            bold(if b.median_fee >= 40.0 { CORAL } else { MINT }),
+        );
     }
 }
 
@@ -172,14 +171,12 @@ fn draw_block_press_3d(
     let yaw = 0.56 + st.camera.yaw_off;
     let pitch = (0.38 + st.camera.pitch_off).clamp(0.12, 1.15);
     let zoom = c.zoom_factor();
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         yaw,
         pitch,
         6.5,
         Box3D::new(-2.8 / zoom, 2.8 / zoom, 0.0, 2.1, -1.2, 1.2),
-        [24.0, 24.0, 24.0, 26.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     let text = color_rgb(pal.text);
     let edge = color_rgb(pal.edge);

@@ -2,13 +2,13 @@
 //! live 00Z/12Z global upper-air soundings (IEM RAOB) + authentic June 2021 PNW Heat Dome
 //! NOAA IGRA 2.2 benchmark with Skew-T/Log-P diagram, machined polar Wind Hodograph,
 //! interactive 3D Wind Shear Spiral, and Thermal/Jet-Stream bench.
+use crate::holo::grid::label as put_lbl;
 use crate::{
     holo::{
         self,
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, Box3D, StageBox25},
     },
     model::Snapshot,
@@ -81,7 +81,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     };
     let idx = ctrl.resolved_level(snd.levels.len(), st.tick);
     draw_subbar(buf, r, snd, idx, ctrl);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, snd, idx, ctrl);
@@ -97,7 +97,7 @@ fn draw_header(
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " UPPER-AIR / RADIOSONDE", bold(TEAL));
+    theme::fields(buf, head, " UPPER-AIR / RADIOSONDE", bold(TEAL));
     if r.width >= 76 {
         let x0 = head.x + 25;
         write(
@@ -143,7 +143,7 @@ fn draw_status_badge(
     };
     if r.width >= 96 {
         right(buf, row(r, 0), badge, bold(col));
-    } else if r.height > 1 {
+    } else if r.height == 2 {
         write(buf, row(r, 1), badge, bold(col));
     }
 }
@@ -172,21 +172,23 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snd: &Sounding, idx: usize, ctrl: Soun
         " {} {} ({}) | {:.0} hPa | T {t_str} Td {td_str} | {w_str}",
         snd.station, snd.name, snd.valid_utc, lv.pres_hpa
     );
-    write(
-        buf,
-        row(r, 1),
-        &left,
-        bold(if lv.qc_removed { CORAL } else { MINT }),
-    );
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let ceil = if ctrl.stratosphere { "10hPa" } else { "150hPa" };
         let lock = if ctrl.tour_disabled || ctrl.pinned_level.is_some() {
             "LOCK"
         } else {
             "ASCENT"
         };
-        right(buf, row(r, 1), &format!(" TOP {ceil} / {lock} "), fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &format!(" TOP {ceil} / {lock} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
+        buf,
+        reading,
+        &left,
+        bold(if lv.qc_removed { CORAL } else { MINT }),
+    );
 }
 
 fn draw_body(
@@ -198,7 +200,7 @@ fn draw_body(
     ctrl: SoundingCtrl,
 ) {
     let wide = r.width >= 100 && r.height >= 16;
-    let body_h = r.height.saturating_sub(3);
+    let body_h = holo::grid::chart_height(r, st);
     let canvas = Rect::new(
         r.x,
         r.y + 2,
@@ -210,7 +212,7 @@ fn draw_body(
         let rail = Rect::new(canvas.right(), canvas.y, RAIL_W, canvas.height);
         draw_sounding_rail(buf, rail, snd, idx, ctrl);
     }
-    let foot = row(r, r.height - 1);
+    let foot = row(r, body_h + 2);
     let hint = if r.width >= 92 {
         " A/D View / W/S Level / F Station-Ceiling / T Lock / Drag 3D Spiral / +/- Zoom | RAOB"
     } else {
@@ -480,13 +482,10 @@ fn render_canvas(
         u64::from(st.camera.zoom.to_bits()),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel(area, sig, |fb| {
+    if holo::grid::graphical(st) {
+        holo::grid::present(buf, area, sig, |fb| {
             draw_gpu_canvas(fb, &pal, st, snd, idx, ctrl, pulse_tick);
-        })
-    {
-        holo::register_rect(area);
+        });
         overlay_labels(buf, area, st, snd, idx, ctrl);
         return;
     }
@@ -1258,15 +1257,6 @@ fn step_thermo_wind(
     Some(pt)
 }
 
-fn put_lbl(buf: &mut Buffer, area: Rect, rx: f32, ry: f32, text: &str, sty: ratatui::style::Style) {
-    let x = area.x + (rx.round().max(1.0) as u16).min(area.width.saturating_sub(2));
-    let y = area.y + (ry.round().max(0.0) as u16).min(area.height.saturating_sub(1));
-    let max_w = area.right().saturating_sub(x);
-    if max_w >= 3 {
-        write(buf, Rect::new(x, y, max_w, 1), text, sty);
-    }
-}
-
 fn overlay_labels(
     buf: &mut Buffer,
     area: Rect,
@@ -1289,15 +1279,20 @@ fn overlay_skewt_labels(buf: &mut Buffer, area: Rect, snd: &Sounding, ctrl: Soun
     let (aw, ah) = (f32::from(area.width), f32::from(area.height));
     let sbox = (aw * 0.055, ah * 0.08, aw * 0.505, ah * 0.82);
     let p_top = pres_top(ctrl);
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        aw * 0.055,
-        ah * 0.04,
-        "SKEW-T / LOG-P (T AMBER | Td MINT | 0C TEAL)",
+        [aw * 0.055, ah * 0.04, aw * 0.56],
+        &[
+            "SKEW-T / LOG-P (T AMBER | Td MINT | 0C TEAL)",
+            "SKEW-T / LOG-P",
+            "SKEW-T",
+        ],
         bold(TEAL),
     );
-    put_lbl(buf, area, aw * 0.578, ah * 0.04, "BARBS", fg(MUTED));
+    if aw >= 66. {
+        put_lbl(buf, area, aw * 0.578, ah * 0.04, "BARBS", fg(MUTED));
+    }
     for &p in &[1000.0, 850.0, 700.0, 500.0, 300.0, 200.0, 100.0, 50.0] {
         if p >= p_top {
             let y = log_p_y(p, p_top, sbox);
@@ -1318,12 +1313,15 @@ fn overlay_skewt_labels(buf: &mut Buffer, area: Rect, snd: &Sounding, ctrl: Soun
         }
     }
     let max_ms = snd.jet_max().map_or(35.0, |(_, s, _)| s.max(25.0)) * 1.15;
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        aw * 0.67,
-        ah * 0.04,
-        &format!("WIND HODOGRAPH (MAX {max_ms:.0} m/s)"),
+        [aw * 0.67, ah * 0.04, aw * 0.99],
+        &[
+            &format!("WIND HODOGRAPH (MAX {max_ms:.0} m/s)"),
+            "WIND HODOGRAPH",
+            "WIND (m/s)",
+        ],
         bold(MINT),
     );
     put_lbl(buf, area, aw * 0.808, ah * 0.12, "N", fg(TEAL));
@@ -1340,20 +1338,21 @@ fn overlay_spiral_labels(
     idx: usize,
     ctrl: SoundingCtrl,
 ) {
-    let caps = kitty::runtime_caps();
-    let (cw, ch) = (f32::from(caps.cell_w.max(1)), f32::from(caps.cell_h.max(1)));
+    let (cw, ch) = holo::grid::cell_size(area);
     let stage = spiral_stage(
         st,
         ctrl,
         f32::from(area.width) * cw,
         f32::from(area.height) * ch,
     );
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        2.0,
-        1.0,
-        "3D ATMOSPHERIC WIND SHEAR SPIRAL | DRAG TO ORBIT",
+        [2.0, 1.0, f32::from(area.width) - 1.],
+        &[
+            "3D ATMOSPHERIC WIND SHEAR SPIRAL | DRAG TO ORBIT",
+            "3D WIND SHEAR SPIRAL",
+        ],
         bold(TEAL),
     );
     let top = stage.pt((0.0, 0.88, 0.0)).0;
@@ -1398,21 +1397,27 @@ fn overlay_thermo_labels(buf: &mut Buffer, area: Rect, snd: &Sounding, ctrl: Sou
     let (aw, ah) = (f32::from(area.width), f32::from(area.height));
     let lbox = (aw * 0.055, ah * 0.09, aw * 0.46, ah * 0.80);
     let p_top = pres_top(ctrl);
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        aw * 0.055,
-        ah * 0.045,
-        "TEMPERATURE (AMBER) & DEWPOINT (MINT) C",
+        [aw * 0.055, ah * 0.045, aw * 0.52],
+        &[
+            "TEMPERATURE (AMBER) & DEWPOINT (MINT) C",
+            "TEMP / DEWPOINT C",
+            "T / Td (C)",
+        ],
         bold(AMBER),
     );
     let max_ms = snd.jet_max().map_or(40.0, |(_, s, _)| s.max(25.0)) * 1.15;
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        aw * 0.555,
-        ah * 0.045,
-        &format!("JET STREAM WIND SPEED (0..{max_ms:.0} m/s)"),
+        [aw * 0.555, ah * 0.045, f32::from(area.width) - 1.],
+        &[
+            &format!("JET STREAM WIND SPEED (0..{max_ms:.0} m/s)"),
+            &format!("WIND 0-{max_ms:.0} m/s"),
+            "WIND (m/s)",
+        ],
         bold(TEAL),
     );
     for &p in &[1000.0, 850.0, 700.0, 500.0, 300.0, 200.0, 100.0] {

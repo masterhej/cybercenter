@@ -163,15 +163,10 @@ fn render_waveform(buf: &mut Buffer, r: Rect, state: &SceneState) {
         } else if let Some(audio) = state.audio {
             &audio.lanes[i]
         } else {
-            continue;
+            demo = Lane::default();
+            &demo
         };
-        draw_lane(
-            buf,
-            Rect::new(r.x, y, r.width, height),
-            i,
-            lane,
-            state.ascii,
-        );
+        draw_lane(buf, Rect::new(r.x, y, r.width, height), i, lane, state);
     }
 }
 
@@ -179,43 +174,117 @@ fn render_spectrum(buf: &mut Buffer, r: Rect, state: &SceneState) {
     if r.height < 2 {
         return;
     }
-    let sig = state.signals.map(|s| &s.audio);
-    let fallback = AudioSignals::default();
-    let audio = sig.unwrap_or(&fallback);
-    let header = row(r, 0);
-    theme::fill(buf, header, BAR);
-    write(buf, header, " FFT SPECTRUM  512-PT / 8 kHz", bold(TEAL));
-    if r.width >= 44 {
-        if let Some(badge) = crate::scope_fx::live_audio_badge(state, state.ascii) {
-            theme::right(buf, header, badge, bold(CORAL));
-        } else {
-            let beat = if audio.beat_env > 0.45 {
-                if state.ascii { "* BEAT " } else { "● BEAT " }
+    // The Library and the first frame can precede the first signal-bus
+    // update. Only demo mode may derive a spectrum from a simulated lane.
+    let fallback;
+    let audio = match state.signals.map(|s| &s.audio) {
+        Some(sig) if sig.active || !state.demo => sig,
+        _ => {
+            fallback = if state.demo {
+                crate::dsp::analyze(
+                    &mut Default::default(),
+                    &Lane::demo(0, state.tick).samples,
+                    true,
+                    33,
+                )
             } else {
-                "  LOCK "
+                AudioSignals::default()
             };
-            let style = if audio.beat_env > 0.45 {
-                bold(MINT)
-            } else {
-                fg(MUTED)
-            };
-            theme::right(buf, header, beat, style);
+            &fallback
         }
+    };
+    spectrum_header(buf, row(r, 0), audio, state.ascii);
+    let footer = r.height >= 3;
+    let chart = Rect::new(r.x, r.y + 1, r.width, r.height - 1 - u16::from(footer));
+    spectrum_plot(buf, chart, audio, state);
+    if footer {
+        draw_spectrum_axis(buf, row(r, r.height - 1));
     }
-    let chart_h = r.height.saturating_sub(2);
-    let chart = Rect::new(r.x, r.y + 1, r.width, chart_h);
-    let sig = holo::sig_hash(&[
-        700,
-        state.tick,
-        audio.bass.to_bits() as u64,
-        audio.mid.to_bits() as u64,
-        audio.treble.to_bits() as u64,
-        holo::palette_hash(theme::pal()) as u64,
-    ]);
-    let gpu_drawn = kitty::render_panel(chart, sig, |pix| {
+}
+
+fn spectrum_header(buf: &mut Buffer, r: Rect, audio: &AudioSignals, ascii: bool) {
+    theme::fill(buf, r, BAR);
+    let (badge, ink) = if !audio.active {
+        ("NO AUDIO", bold(CORAL))
+    } else if audio.spectrum.iter().all(|&v| v <= 0.) {
+        ("SILENT", fg(MUTED))
+    } else if audio.beat_env > 0.45 {
+        (if ascii { "* BEAT" } else { "● BEAT" }, bold(MINT))
+    } else {
+        ("LOCK", fg(MUTED))
+    };
+    let mut left = theme::trailing(buf, r, badge, ink);
+    if left.width >= 56 && audio.active {
+        let reading = format!(
+            "B {:.0}%  M {:.0}%  T {:.0}%",
+            audio.bass * 100.,
+            audio.mid * 100.,
+            audio.treble * 100.
+        );
+        left = theme::trailing(buf, left, &reading, fg(TEAL));
+    }
+    let label = match left.width {
+        29.. => " FFT SPECTRUM  512-PT / 8 kHz",
+        13.. => " FFT SPECTRUM",
+        _ => " FFT",
+    };
+    write(buf, left, label, bold(TEAL));
+}
+
+fn spectrum_plot(buf: &mut Buffer, chart: Rect, audio: &AudioSignals, state: &SceneState) {
+    let mut key = holo::Signature::new();
+    key.push(700);
+    key.push(holo::palette_hash(theme::pal()).into());
+    for bin in audio.spectrum.iter().chain(&audio.peak_hold) {
+        key.push(bin.to_bits().into());
+    }
+    let silent = audio
+        .spectrum
+        .iter()
+        .chain(&audio.peak_hold)
+        .all(|&v| v <= 0.);
+    let plot = |pix: &mut fb::PixelFb| {
         fb::draw_bars_gpu(pix, &audio.spectrum, Some(&audio.peak_hold));
-    });
-    if gpu_drawn {
+        // Keep the empty instrument legible even before audio capture.
+        let p = theme::pal();
+        for i in 1..8 {
+            let col = pix.w * i / 8;
+            pix.vline_1px(
+                col,
+                color_rgb(p.secondary),
+                if silent { 0.38 } else { 0.15 },
+                4,
+            );
+            if silent {
+                for y in [pix.h / 4, pix.h / 2, pix.h * 3 / 4] {
+                    pix.fill_rect_over(
+                        col.saturating_sub(2),
+                        y,
+                        5,
+                        1,
+                        color_rgb(p.secondary),
+                        0.53,
+                    );
+                    pix.fill_rect_over(
+                        col,
+                        y.saturating_sub(2),
+                        1,
+                        5,
+                        color_rgb(p.secondary),
+                        0.53,
+                    );
+                }
+            }
+        }
+        pix.hline_1px(pix.h.saturating_sub(1), color_rgb(p.secondary), 0.66, 1);
+        for x in (0..pix.w).step_by((pix.w / 32).max(1)) {
+            let y = pix.h.saturating_sub((pix.h / 32).max(3));
+            pix.fill_rect_over(x, y, 1, pix.h - y, color_rgb(p.secondary), 0.9);
+        }
+    };
+    if silent {
+        holo::grid::present(buf, chart, key.finish(), plot);
+    } else if kitty::render_panel(chart, key.finish(), plot) {
         holo::register_rect(chart);
     } else {
         encode::draw_bars(
@@ -227,19 +296,32 @@ fn render_spectrum(buf: &mut Buffer, r: Rect, state: &SceneState) {
             state.reduced_color,
         );
     }
-    if r.height >= 3 {
-        draw_spectrum_axis(buf, row(r, r.height - 1), audio);
-    }
 }
 
-fn draw_spectrum_axis(buf: &mut Buffer, r: Rect, audio: &AudioSignals) {
-    let summary = format!(
-        "60Hz   500Hz   2kHz   8kHz    B:{:02.0}% M:{:02.0}% T:{:02.0}%",
-        audio.bass * 100.0,
-        audio.mid * 100.0,
-        audio.treble * 100.0
-    );
-    write(buf, r, &summary, fg(MUTED));
+fn draw_spectrum_axis(buf: &mut Buffer, r: Rect) {
+    let labels: &[(f32, &str)] = if r.width >= 32 {
+        &[
+            (0.125, "60Hz"),
+            (0.5, "500Hz"),
+            (0.75, "2kHz"),
+            (1., "8kHz"),
+        ]
+    } else if r.width >= 21 {
+        &[(0.125, "60Hz"), (0.5, "500Hz"), (1., "8kHz")]
+    } else {
+        &[(0.125, "60Hz"), (1., "8kHz")]
+    };
+    for &(fraction, text) in labels {
+        let center = (fraction * f32::from(r.width)) as u16;
+        let w = text.len() as u16;
+        let left = center.saturating_sub(w / 2).min(r.width.saturating_sub(w));
+        write(
+            buf,
+            Rect::new(r.x + left, r.y, w.min(r.width), 1),
+            text,
+            fg(MUTED),
+        );
+    }
 }
 
 fn render_lissajous(buf: &mut Buffer, r: Rect, state: &SceneState) {
@@ -648,17 +730,68 @@ fn db(v: f32) -> String {
         format!("{:.1}", 20. * v.log10())
     }
 }
-fn draw_lane(buf: &mut Buffer, r: Rect, i: usize, lane: &Lane, ascii: bool) {
+fn draw_lane(buf: &mut Buffer, r: Rect, i: usize, lane: &Lane, state: &SceneState) {
+    let ascii = state.ascii;
     if r.is_empty() {
         return;
     }
     let color = [TEAL, AMBER][i];
-    let label = ["MICROPHONE", "SPEAKERS"][i];
+    let brief = state.tiled && r.height <= 2 && r.width < 24;
+    let label = if brief {
+        ["MIC", "OUT"][i]
+    } else {
+        ["MICROPHONE", "SPEAKERS"][i]
+    };
+    let (rms, peak) = lane.meters();
+    let (gain, fits) = lane_header(buf, r, label, lane, peak, color);
+    if !matches!(lane.status, "LIVE" | "DEMO") {
+        if state.tiled {
+            return idle_lane(buf, r, label, lane, color, fits);
+        }
+        write(buf, row(r, 1), lane.status, fg(MUTED));
+        return;
+    }
+    let wave = Rect::new(
+        r.x,
+        r.y + 1,
+        r.width,
+        r.height.saturating_sub(if r.height == 2 { 1 } else { 2 }),
+    );
+    trace(buf, wave, lane, gain, color, ascii);
+    if r.height >= 3 {
+        meter(buf, row(r, r.height - 1), rms, peak, color, ascii);
+    }
+}
+fn idle_lane(buf: &mut Buffer, r: Rect, label: &str, lane: &Lane, color: Color, fits: bool) {
+    let extra = u16::from(!fits && r.height >= 3);
+    if extra > 0 {
+        write(buf, row(r, 1), lane.status, fg(MUTED));
+    } else if !fits {
+        let offset = (label.len() as u16 + 2).min(r.width);
+        let status = Rect::new(r.x + offset, r.y, r.width - offset, 1);
+        theme::fields(buf, status, lane.status, fg(TEXT));
+    }
+    let plot = Rect::new(
+        r.x,
+        r.y + 1 + extra,
+        r.width,
+        r.height.saturating_sub(1 + extra),
+    );
+    holo::grid::standby::audio(buf, plot, resolve_rgb(color));
+}
+fn lane_header(
+    buf: &mut Buffer,
+    r: Rect,
+    label: &str,
+    lane: &Lane,
+    peak: f32,
+    color: Color,
+) -> (f32, bool) {
     let header = row(r, 0);
     theme::fill(buf, header, BAR);
     write(buf, header, &format!(" {label}"), bold(color));
     let active = matches!(lane.status, "LIVE" | "DEMO");
-    let (rms, peak) = lane.meters();
+
     let gain = if peak > 0. {
         2.0_f32.powf((-peak.log2()).floor().clamp(0., 5.))
     } else {
@@ -674,18 +807,11 @@ fn draw_lane(buf: &mut Buffer, r: Rect, i: usize, lane: &Lane, ascii: bool) {
     } else {
         format!("{} ", lane.status)
     };
-    if r.width as usize > label.len() + status.len() + 2 {
+    let fits = r.width as usize > label.len() + status.len() + 2;
+    if fits {
         theme::right(buf, header, &status, fg(TEXT));
     }
-    if !active {
-        write(buf, row(r, 1), lane.status, fg(MUTED));
-        return;
-    }
-    let wave = Rect::new(r.x, r.y + 1, r.width, r.height.saturating_sub(2));
-    trace(buf, wave, lane, gain, color, ascii);
-    if r.height >= 3 {
-        meter(buf, row(r, r.height - 1), rms, peak, color, ascii);
-    }
+    (gain, fits)
 }
 fn trace(buf: &mut Buffer, r: Rect, lane: &Lane, gain: f32, color: Color, ascii: bool) {
     if r.is_empty() {
@@ -694,41 +820,39 @@ fn trace(buf: &mut Buffer, r: Rect, lane: &Lane, gain: f32, color: Color, ascii:
     let rgb = resolve_rgb(color);
     let sig = holo::sig_hash(&[
         702,
-        lane.samples[0].to_bits() as u64,
-        lane.samples[N / 3].to_bits() as u64,
-        lane.samples[2 * N / 3].to_bits() as u64,
-        lane.samples[N - 1].to_bits() as u64,
+        lane.samples.iter().fold(0u64, |hash, v| {
+            hash.rotate_left(5).wrapping_add(u64::from(v.to_bits()))
+        }),
         gain.to_bits() as u64,
         u64::from(u32::from_le_bytes([rgb[0], rgb[1], rgb[2], 0])),
         holo::palette_hash(theme::pal()) as u64,
     ]);
-    let gpu_drawn = kitty::render_panel(r, sig, |pix| {
-        let pal = theme::pal();
-        let grid = color_rgb(pal.grid);
-        let mid = (pix.h as f32 - 1.0) * 0.5;
-        pix.hline_1px(mid as usize, grid, 0.32, 3);
-        let w = (pix.w as f32 - 1.0).max(1.0);
-        for step in 1..6 {
-            pix.vline_1px((w * step as f32 / 6.0) as usize, grid, 0.18, 4);
-        }
-        let x_scale = (N - 1) as f32;
-        let xy = |i: usize| {
-            (
-                i as f32 * w / x_scale,
-                mid * (1.0 - (lane.samples[i] * gain).clamp(-1.0, 1.0)),
-            )
-        };
-        let mut prev = xy(0);
-        for i in 1..N {
-            let next = xy(i);
-            pix.line_aa(prev, next, rgb, 0.85, 2.2, 0.96, true);
-            prev = next;
-        }
-        pix.draw_hud_ticks(color_rgb(pal.edge));
-    });
-    if gpu_drawn {
-        holo::register_rect(r);
-        return;
+    if !ascii && !holo::reduced_color_flag() {
+        return holo::grid::present(buf, r, sig, |pix| {
+            let pal = theme::pal();
+            pix.fill_bg(color_rgb(pal.panel));
+            let grid = color_rgb(pal.grid);
+            let mid = (pix.h as f32 - 1.0) * 0.5;
+            pix.hline_1px(mid as usize, grid, 0.32, 3);
+            let w = (pix.w as f32 - 1.0).max(1.0);
+            for step in 1..6 {
+                pix.vline_1px((w * step as f32 / 6.0) as usize, grid, 0.18, 4);
+            }
+            let x_scale = (N - 1) as f32;
+            let xy = |i: usize| {
+                (
+                    i as f32 * w / x_scale,
+                    mid * (1.0 - (lane.samples[i] * gain).clamp(-1.0, 1.0)),
+                )
+            };
+            let mut prev = xy(0);
+            for i in 1..N {
+                let next = xy(i);
+                pix.line_aa(prev, next, rgb, 0.85, 2.2, 0.96, true);
+                prev = next;
+            }
+            pix.draw_hud_ticks(color_rgb(pal.edge));
+        });
     }
     braille::with_braille(r, buf, ascii, holo::reduced_color_flag(), |grid| {
         let mid = (grid.height() - 1.0) * 0.5;

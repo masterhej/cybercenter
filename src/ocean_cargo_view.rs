@@ -1,5 +1,5 @@
 use crate::{
-    holo::{self, fb::PixelFb, kitty},
+    holo,
     ocean_cargo_ctrl::{self as ctrl, CargoCtrl, Pick, SECTORS},
     ocean_cargo_gpu::{self as gpu, MAP, RULER},
     ocean_cargo_lanes as lanes,
@@ -13,23 +13,6 @@ use sgp4::chrono::{DateTime, Utc};
 const FILTERS: [&str; 3] = ["CARGO + TANKER", "CARGO ONLY", "TANKER ONLY"];
 pub(crate) const NOAA: &str = "https://coast.noaa.gov/accessais/";
 const HELP: &str = " A/D Sector  W/S Ship  V Class  F Clear Lock  +/- Replay Minute  T Play/Pause";
-
-// Reuse the same chart and projection for truecolor terminals without
-// Kitty support. The framebuffer stores two vertical samples per cell.
-thread_local! {
-    static FALLBACK: std::cell::RefCell<PixelFb> = std::cell::RefCell::new(PixelFb::default());
-}
-
-fn chart(buf: &mut Buffer, area: Rect, signature: u64, draw: impl Fn(&mut PixelFb)) {
-    if !kitty::render_panel_raw(area, signature, &draw) {
-        FALLBACK.with_borrow_mut(|fb| {
-            fb.resize_no_clear(usize::from(area.width), usize::from(area.height) * 2);
-            draw(fb);
-            fb.present_halfblock(buf, area);
-        });
-    }
-    holo::register_rect(area);
-}
 
 fn state(st: &SceneState) -> CargoCtrl {
     st.tracking.map(|s| s.ocean_cargo).unwrap_or_default()
@@ -368,7 +351,7 @@ fn render_lanes(buf: &mut Buffer, r: Rect, st: &SceneState, c: CargoCtrl) {
         fg(MUTED),
     );
     let readings = lane_readout(c);
-    if let Some(a) = area(r).filter(|_| !st.ascii && !st.reduced_color) {
+    if let Some(plot) = holo::grid::Plot::instrument(r, st, area(r)) {
         let p = theme::pal();
         let sig = holo::sig_hash(&[
             9961,
@@ -378,7 +361,19 @@ fn render_lanes(buf: &mut Buffer, r: Rect, st: &SceneState, c: CargoCtrl) {
             c.lane_cell.1 as u64,
             u64::from(holo::palette_hash(p)),
         ]);
-        chart(buf, a, sig, |f| lanes::draw(f, &p, c));
+        let a = plot.area;
+        holo::grid::present(buf, a, sig, |f| lanes::draw(f, &p, c));
+        if let Some(info) = plot.summary {
+            return holo::grid::readings(
+                buf,
+                info,
+                [
+                    &format!("{} / NOAA AIS", SECTORS[c.zone].name),
+                    &readings[0],
+                    &readings[1],
+                ],
+            );
+        }
         lane_labels(buf, a, c, &readings);
         write(buf, row(r, r.height - 1), LANES_HELP, fg(MUTED));
         return;
@@ -469,7 +464,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         );
     }
     write(buf, row(r, 1), &subtitle(c, s, st), fg(MUTED));
-    let Some(a) = area(r).filter(|_| !st.ascii && !st.reduced_color) else {
+    let Some(plot) = holo::grid::Plot::instrument(r, st, area(r)) else {
         compact(buf, r, c, &rows, s, st.clock);
         return;
     };
@@ -481,9 +476,43 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         u64::from(c.selected.unwrap_or(0)),
         s.map_or(0, |s| s.as_of as u64),
         rows.len() as u64,
+        if c.archive() {
+            c.minute(st.tick) as u64
+        } else {
+            0
+        },
         u64::from(holo::palette_hash(p)),
     ]);
-    chart(buf, a, signature, |f| gpu::draw(f, &p, c, &rows, st.tick));
+    let a = plot.area;
+    holo::grid::present(buf, a, signature, |f| gpu::draw(f, &p, c, &rows, st.tick));
+    if let Some(info) = plot.summary {
+        let focus = c.focus(&rows);
+        if let Some(v) = focus {
+            holo::grid::legend(
+                buf,
+                a,
+                [0.727, 0.08, 0.964, 0.77],
+                &[
+                    (label(v), &speed(v)),
+                    ("COURSE", &course(v)),
+                    ("MMSI", &v.mmsi.to_string()),
+                ],
+            );
+        }
+        let focus = focus.map_or_else(
+            || "NO RECENT REPORT".to_owned(),
+            |v| format!("{} / {}", speed(v), v.name),
+        );
+        return holo::grid::readings(
+            buf,
+            info,
+            [
+                &subtitle(c, s, st),
+                &format!("{} / {} SHIPS", FILTERS[c.filter], rows.len()),
+                &focus,
+            ],
+        );
+    }
     canvas_text(buf, a, c, s, &rows, st.clock);
     let help = if c.archive() && c.selected.is_none() {
         " A/D Sector  W/S Ship  V Class  F Annual Lanes  +/- Minute  T Play/Pause"
@@ -496,8 +525,8 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
 }
 
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
-    let a = area(r)?;
-    if st.ascii || st.reduced_color || !a.contains((x, y).into()) {
+    let a = holo::grid::bounds(r, st, area(r))?;
+    if !a.contains((x, y).into()) {
         return None;
     }
     let c = state(st);

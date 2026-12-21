@@ -535,9 +535,38 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
 }
 pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let c = Ctrl::read(st).resolved(st.tick);
-    let Some(a) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(buf, r, c);
     };
+    let a = plot.area;
+    let s = lake(st.camera);
+    display::present(buf, a, TAG, (c, s.key()), |f| {
+        draw(f, c, s, st.camera.moving())
+    });
+    if let Some(r) = plot.summary {
+        if let Some(w) = c.frame().gauges[c.station].wind {
+            let speed = |value: f32| {
+                if a.width < 40 {
+                    format!("{value:.0}m/s")
+                } else {
+                    format!("{value:.1}m/s")
+                }
+            };
+            display::legend(
+                buf,
+                a,
+                [0.769, 0.1, 0.954, 0.82],
+                &[
+                    ("WIND", &speed(w.speed)),
+                    ("GUST", &speed(w.gust)),
+                    ("FROM", &format!("{:03.0} deg", w.from)),
+                ],
+            );
+        } else {
+            display::tag(buf, a, [0.754, 0.40, 0.966], "NO OBS", MUTED);
+        }
+        return compact(buf, r, c);
+    }
     let lines = readouts(c);
     display::header(
         buf,
@@ -552,10 +581,6 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         ),
         &format!("{}   /   {}   /   {}", lines[1], lines[2], lines[3]),
     );
-    let s = lake(st.camera);
-    display::present(buf, a, TAG, (c, s.key()), |f| {
-        draw(f, c, s, st.camera.moving())
-    });
     labels(buf, a, c, s);
     let note = if c.wind {
         "ARROWS POINT DOWNWIND   /   LOGGED ANGLES ARE FROM TRUE NORTH   /   TRACE = GUST"

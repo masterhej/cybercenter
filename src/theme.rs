@@ -126,6 +126,97 @@ pub fn ellipsize(buf: &mut Buffer, area: Rect, text: &str, style: Style) {
         .set_style(style);
 }
 
+/// Show only complete fields in a compact HUD. Preserve a standalone
+/// identifier or measurement as one unit. Indicate truncation when even
+/// that first field will not fit.
+pub(crate) fn fields(buf: &mut Buffer, area: Rect, text: &str, style: Style) {
+    ellipsize(buf, area, complete_fields(text, area.width), style);
+}
+
+pub(crate) fn complete_fields(text: &str, columns: u16) -> &str {
+    let mut visible = text.trim_end();
+    let width = usize::from(columns);
+    while Span::raw(visible).width() > width {
+        if let Some(cut) = [" | ", " / ", " · "]
+            .into_iter()
+            .filter_map(|sep| visible.rfind(sep))
+            .max()
+        {
+            visible = visible[..cut].trim_end();
+        } else {
+            break;
+        }
+    }
+    visible
+}
+
+/// Both pointer hits and painting use this window of complete tabs. The
+/// selected mode stays on screen as the window advances.
+pub(crate) fn tab_positions<const N: usize>(
+    line: Rect,
+    labels: [&str; N],
+    active: usize,
+) -> [(Rect, u8); N] {
+    let mut tabs = [(Rect::default(), 0); N];
+    if line.is_empty() || active >= N {
+        return tabs;
+    }
+    let widths = labels.map(|s| Span::raw(s).width() as u16 + 2);
+    let mut start = active;
+    let mut used = widths[active] + 1;
+    while start > 0 && used + widths[start - 1] < line.width {
+        start -= 1;
+        used += widths[start] + 1;
+    }
+    let mut x = line.x + 1;
+    for i in start..N {
+        if widths[i] > line.right().saturating_sub(x) {
+            break;
+        }
+        tabs[i] = (Rect::new(x, line.y, widths[i], 1), i as u8);
+        x = x.saturating_add(widths[i] + 1);
+    }
+    tabs
+}
+
+pub(crate) fn paint_tabs<const N: usize>(
+    buf: &mut Buffer,
+    line: Rect,
+    labels: [&str; N],
+    active: usize,
+) -> u16 {
+    fill(buf, line, BAR);
+    let mut end = line.x;
+    for (area, id) in tab_positions(line, labels, active) {
+        if area.is_empty() {
+            continue;
+        }
+        let i = usize::from(id);
+        let style = if i == active {
+            selected()
+        } else {
+            fg(MUTED).bg(BAR)
+        };
+        write(buf, area, &format!(" {} ", labels[i]), style);
+        end = area.right().saturating_add(1);
+    }
+    end
+}
+
+/// Put the mode indicator on the right and return the space that remains
+/// for the reading. The two writers must never draw into each other.
+pub(crate) fn trailing(buf: &mut Buffer, area: Rect, text: &str, style: Style) -> Rect {
+    let w = Span::raw(text).width();
+    if w >= usize::from(area.width) {
+        return area;
+    }
+    right(buf, area, text, style);
+    Rect {
+        width: area.width.saturating_sub(w as u16 + 1),
+        ..area
+    }
+}
+
 pub fn right(buf: &mut Buffer, area: Rect, text: &str, style: Style) {
     let width = Span::raw(text).width();
     if width <= usize::from(area.width) {
@@ -188,6 +279,50 @@ pub fn dialog(frame: &mut Frame, area: Rect, size: (u16, u16), title: &str, tag:
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_tab_can_be_clicked_if_and_only_if_its_whole_label_is_visible() {
+        let names = [
+            "Mercator",
+            "Equirect",
+            "Ortho 3D",
+            "Azimuthal",
+            "Mollweide",
+            "Sinusoidal",
+        ];
+        for w in 24..85 {
+            let r = Rect::new(7, 4, w, 1);
+            for selected in 0..names.len() {
+                let mut buf = Buffer::empty(r);
+                paint_tabs(&mut buf, r, names, selected);
+                let tabs = tab_positions(r, names, selected);
+                assert!(!tabs[selected].0.is_empty());
+                for ((hit, _), name) in tabs.into_iter().zip(names) {
+                    if !hit.is_empty() {
+                        let label = hit.positions().map(|p| buf[p].symbol()).collect::<String>();
+                        assert_eq!(label.trim(), name);
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn compact_readouts_fit_whole_fields_beside_the_mode() {
+        let area = Rect::new(4, 3, 24, 1);
+        for sep in [" / ", " | ", " · "] {
+            let mut buf = Buffer::empty(area);
+            let reading = trailing(&mut buf, area, "ORBIT", bold(TEXT));
+            fields(
+                &mut buf,
+                reading,
+                &["RX 8", "TX 21", "SNR 12 dB"].join(sep),
+                fg(TEXT),
+            );
+            let text = buf.content.iter().map(|c| c.symbol()).collect::<String>();
+            assert_eq!(text, format!("RX 8{sep}TX 21       ORBIT"));
+        }
+    }
 
     #[test]
     fn ascii_label_path_matches_ratatui_cells_and_unicode_fallback() {

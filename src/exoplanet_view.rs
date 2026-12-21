@@ -2,11 +2,11 @@
 //! 2.5D tilted holographic orbital deck with Kopparapu habitable-zone annulus,
 //! interactive 3D 50-light-year Solar neighborhood map (real J2000 RA/Dec/dist),
 //! and equilibrium-temperature vs. radius planetary comparator.
+use crate::holo::grid::label as put_label;
 use crate::{
     holo::{
         self, color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, Box3D, OrthoCam25, StageBox25},
     },
     model::{Exoplanet, ExoplanetCatalog, ExoplanetSystem, Snapshot},
@@ -92,7 +92,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         ctrl.planet_idx % sys.planets.len()
     };
     draw_subbar(buf, r, sys, p_i, sys_i, cat.systems.len());
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, cat, sys_i, p_i, ctrl);
@@ -108,7 +108,7 @@ fn draw_header(
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " NASA EXOPLANETS / <= 15 pc", bold(TEAL));
+    theme::fields(buf, head, " NASA EXOPLANETS / <= 15 pc", bold(TEAL));
     if r.width >= 68 {
         let x0 = head.x + 29;
         write(
@@ -133,7 +133,7 @@ fn draw_header(
     let badge = header_badge(st.demo, snap, cat);
     if r.width >= 84 {
         right(buf, head, badge.0, bold(badge.1));
-    } else if r.height > 1 {
+    } else if r.height == 2 {
         write(buf, row(r, 1), badge.0, bold(badge.1));
     }
 }
@@ -176,8 +176,7 @@ fn draw_subbar(
         sys.distance_pc,
         sys.planets.len()
     );
-    write(buf, row(r, 1), &left, bold(MINT));
-    if r.width >= 84
+    let reading = if r.width >= 84
         && let Some(p) = sys.planets.get(p_i)
     {
         let au = p.au.map_or_else(|| "--".into(), |v| format!("{v:.3} AU"));
@@ -185,8 +184,11 @@ fn draw_subbar(
             .equilibrium_kelvin
             .map_or_else(|| "--".into(), |v| format!("{v:.0}K"));
         let info = format!(" SYS {}/{sys_len} / {} / {au} / {eqt} ", sys_i + 1, p.name);
-        right(buf, row(r, 1), &info, fg(thermal_ink(p.equilibrium_kelvin)));
-    }
+        theme::trailing(buf, row(r, 1), &info, fg(thermal_ink(p.equilibrium_kelvin)))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &left, bold(MINT));
 }
 
 fn draw_body(
@@ -199,7 +201,7 @@ fn draw_body(
     ctrl: ExoplanetCtrl,
 ) {
     let wide = r.width >= 100 && r.height >= 16;
-    let body_h = r.height.saturating_sub(3);
+    let body_h = holo::grid::chart_height(r, st);
     let canvas = Rect::new(
         r.x,
         r.y + 2,
@@ -211,7 +213,7 @@ fn draw_body(
         let rail = Rect::new(canvas.right(), canvas.y, RAIL_W, canvas.height);
         draw_dossier_rail(buf, rail, cat, sys_i, p_i, ctrl);
     }
-    let foot = row(r, r.height - 1);
+    let foot = row(r, body_h + 2);
     let hint = if r.width >= 88 {
         " A/D View / W/S System / F Planet / T Anim / Drag Tilt / +/- Zoom | SCHEMATIC ORBITS (NO EPHEMERIS)"
     } else {
@@ -506,13 +508,10 @@ fn render_canvas(
         u64::from(st.camera.zoom.to_bits()),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel(area, sig, |fb| {
+    if holo::grid::graphical(st) {
+        holo::grid::present(buf, area, sig, |fb| {
             draw_gpu_canvas(fb, &pal, st, cat, sys_i, p_i, ctrl, anim, pulse_tick);
-        })
-    {
-        holo::register_rect(area);
+        });
         overlay_exo_labels(buf, area, st, cat, sys_i, ctrl);
         return;
     }
@@ -598,10 +597,17 @@ fn overlay_exo_labels(
     match ctrl.view {
         ExoplanetView::OrbitalDeck => {
             if let Some((a, b)) = cat.systems[sys_i].habitable_zone_au() {
-                write(
+                holo::grid::band(
                     buf,
-                    Rect::new(area.x + 2, area.y + 1, area.width.saturating_sub(4), 1),
-                    &format!("KOPPARAPU HABITABLE ZONE: {a:.3} - {b:.3} AU (LOG-SCALED ORBITS)"),
+                    area,
+                    [2., 1., f32::from(area.width) - 2.],
+                    &[
+                        &format!(
+                            "KOPPARAPU HABITABLE ZONE  {a:.3} - {b:.3} AU (LOG-SCALED ORBITS)"
+                        ),
+                        &format!("HABITABLE ZONE  {a:.3} - {b:.3} AU"),
+                        &format!("HZ  {a:.3} - {b:.3} AU"),
+                    ],
                     fg(MINT),
                 );
             }
@@ -619,9 +625,7 @@ fn overlay_local_3d_labels(
     sys_i: usize,
     ctrl: ExoplanetCtrl,
 ) {
-    let caps = kitty::runtime_caps();
-    let cw = f32::from(caps.cell_w.max(1));
-    let ch = f32::from(caps.cell_h.max(1));
+    let (cw, ch) = holo::grid::cell_size(area);
     let stage = local_map_stage(
         st,
         ctrl,
@@ -711,12 +715,11 @@ fn overlay_compare_labels(buf: &mut Buffer, area: Rect) {
         let (x, y) = compare_xy(t, r, cbox);
         put_label(buf, area, x + 1.0, y, name, fg(col));
     }
-    put_label(
+    holo::grid::band(
         buf,
         area,
-        cbox.0 + 1.0,
-        cbox.1,
-        "20 Re (GAS GIANT)",
+        [cbox.0 + 1., cbox.1, cbox.0 + cbox.2 * 0.36 - 1.],
+        &["20 Re (GAS GIANT)", "20 Re"],
         fg(MUTED),
     );
     put_label(
@@ -727,30 +730,16 @@ fn overlay_compare_labels(buf: &mut Buffer, area: Rect) {
         "TEMPERATE 190-320K",
         fg(MINT),
     );
-    put_label(
+    holo::grid::band(
         buf,
         area,
-        cbox.0 + 1.0,
-        cbox.1 + cbox.3 - 1.0,
-        "HOT (1500 K)  --  EQUILIBRIUM TEMP  --  COLD (50 K)",
+        [cbox.0 + 1., cbox.1 + cbox.3 - 1., cbox.0 + cbox.2],
+        &[
+            "HOT (1500 K)  --  EQUILIBRIUM TEMP  --  COLD (50 K)",
+            "HOT 1500 K  --  COLD 50 K",
+        ],
         fg(TEAL),
     );
-}
-
-fn put_label(
-    buf: &mut Buffer,
-    area: Rect,
-    rx: f32,
-    ry: f32,
-    text: &str,
-    sty: ratatui::style::Style,
-) {
-    let x = area.x + (rx.round().max(1.0) as u16).min(area.width.saturating_sub(2));
-    let y = area.y + (ry.round().max(0.0) as u16).min(area.height.saturating_sub(1));
-    let max_w = area.right().saturating_sub(x);
-    if max_w >= 3 {
-        write(buf, Rect::new(x, y, max_w, 1), text, sty);
-    }
 }
 
 #[allow(clippy::too_many_arguments)]

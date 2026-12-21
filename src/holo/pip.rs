@@ -119,6 +119,20 @@ fn pick_non_repeating(prev: usize, seed: u64) -> usize {
     (prev + step) % n
 }
 
+/// Small wall insets show the object from the first frame. Full-size views
+/// keep their acquisition sequence. A wall preview must not reset its lock.
+pub(crate) fn acquire_for_view(
+    id: PipId,
+    key: u64,
+    state: &crate::scenes::SceneState,
+) -> (LoadEffect, f32) {
+    if state.tiled {
+        (LoadEffect::RadarWipe, 1.0)
+    } else {
+        acquire(id, key, state.tick, state.seed, state.demo)
+    }
+}
+
 /// Per-instance signal-lock transition tracker (non-repeating random effect per key change).
 pub fn acquire(id: PipId, key: u64, tick: u64, seed: u64, demo: bool) -> (LoadEffect, f32) {
     let entropy = session_entropy(demo);

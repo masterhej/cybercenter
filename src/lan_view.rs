@@ -15,7 +15,7 @@ use crate::{
     palette::Palette,
     providers::lan::{LanDevice, LanSnapshot},
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::{
@@ -88,18 +88,22 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     ext_ui::draw_header(
         buf,
         r,
-        " LAN REEF / L2 TOPOLOGY",
+        if ext_ui::companion(split_body(r).0, st, c.view % 3) {
+            " SUBNET 3D  /  NEIGHBOR RADAR"
+        } else {
+            " LAN REEF / L2 TOPOLOGY"
+        },
         PILLS,
         c.view % 3,
         badge,
         if unseen > 0 { CORAL } else { MINT },
     );
     draw_subbar(buf, r, &snap, sel, unseen, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -130,16 +134,18 @@ fn draw_subbar(
         unseen,
         cur
     );
-    write(
+    let reading = if r.width >= 96 {
+        let mode = if c.pinned { "LOCK" } else { "SCAN" };
+        theme::trailing(buf, row(r, 1), &format!(" PASSIVE ARP / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
         buf,
-        row(r, 1),
+        reading,
         &txt,
         bold(if unseen > 0 { CORAL } else { MINT }),
     );
-    if r.width >= 96 {
-        let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" PASSIVE ARP / {mode} "), fg(TEAL));
-    }
 }
 
 fn render_holo(
@@ -153,8 +159,10 @@ fn render_holo(
     let pal = theme::pal();
     let view = c.view % 3;
     let phase = stage25d::anim_phase(st.tick, 96);
+    let companion = ext_ui::companion(r, st, view);
     let sig = holo::sig_hash(&[
         439,
+        u64::from(companion),
         u64::from(view),
         sel as u64,
         c.zoom as u64,
@@ -163,23 +171,26 @@ fn render_holo(
         stage25d::anim_step(st.tick, 96),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         439,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
+            0 if companion => ext_ui::pair(
+                fb,
+                p,
+                |fb| draw_subnet_3d(fb, p, st, snap, sel, phase, c),
+                |fb| draw_neighbor_radar(fb, p, snap, sel, phase),
+            ),
             0 => draw_subnet_3d(fb, p, st, snap, sel, phase, c),
             1 => draw_neighbor_radar(fb, p, snap, sel, phase),
             _ => draw_oui_ledger(fb, p, snap, phase),
         },
-    ) {
-        overlay_labels(buf, r, snap, sel);
-    } else {
-        render_ascii(buf, r, snap, sel);
-    }
+    );
+    overlay_labels(buf, r, snap, sel);
 }
 
 fn device_color(d: &LanDevice, pal: Palette) -> [u8; 3] {
@@ -233,14 +244,12 @@ fn draw_subnet_3d(
     let yaw = 0.56 + st.camera.yaw_off;
     let pitch = (0.48 + st.camera.pitch_off).clamp(0.15, 1.25);
     let zoom = c.zoom_factor();
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         yaw,
         pitch,
         6.2,
         Box3D::new(-2.4 / zoom, 2.4 / zoom, -0.2, 1.7, -2.4 / zoom, 2.4 / zoom),
-        [24.0, 22.0, 24.0, 22.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     let text = color_rgb(pal.text);
     draw_hex_floor_3d(fb, &stage, color_rgb(pal.grid), color_rgb(pal.edge));
@@ -389,14 +398,12 @@ fn draw_oui_ledger(fb: &mut PixelFb, pal: Palette, snap: &LanSnapshot, _phase: f
     for d in &snap.devices {
         *counts.entry(d.vendor).or_insert(0) += 1;
     }
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         0.5,
         0.35,
         6.0,
-        Box3D::new(-2.0, 2.0, 0.0, 1.5, -1.0, 1.0),
-        [30.0, 26.0, 30.0, 26.0],
-        fb.w as f32,
-        fb.h as f32,
+        Box3D::new(-1.78, 1.78, 0., 1.35, -0.36, 0.36),
+        fb,
     );
     let total = counts.values().copied().max().unwrap_or(1) as f32;
     let n = counts.len().clamp(1, 8);
@@ -421,7 +428,7 @@ fn draw_oui_ledger(fb: &mut PixelFb, pal: Palette, snap: &LanSnapshot, _phase: f
 }
 
 fn overlay_labels(buf: &mut Buffer, r: Rect, snap: &LanSnapshot, sel: usize) {
-    if r.height < 6 || r.width < 32 {
+    if r.height < 6 {
         return;
     }
     if let Some(d) = snap.devices.get(sel) {
@@ -429,9 +436,9 @@ fn overlay_labels(buf: &mut Buffer, r: Rect, snap: &LanSnapshot, sel: usize) {
             " HOST {} | MAC {} | OUI {} | IF {} | {} ",
             d.ip, d.mac, d.vendor, d.iface, d.service
         );
-        write(
+        theme::fields(
             buf,
-            Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
+            ext_ui::caption(r),
             &s,
             bold(if d.newly_seen { CORAL } else { MINT }),
         );

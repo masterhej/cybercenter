@@ -5,7 +5,6 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, lerp_rgb, scale_rgb},
     },
     input::OrbitCamera,
@@ -15,7 +14,7 @@ use crate::{
     theme::{self, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect, style::Style};
-use std::{cell::RefCell, sync::OnceLock};
+use std::sync::OnceLock;
 
 pub(crate) const URL: &str =
     "https://spase-metadata.org/NASA/NumericalData/Wind/WAVES/RAD2/L2/PT16S";
@@ -770,10 +769,6 @@ fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
     );
 }
 
-thread_local! {
-    static FALLBACK_FB: RefCell<PixelFb> = RefCell::new(PixelFb::default());
-}
-
 fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
     let sig = holo::sig_hash(&[
         u64::from(TAG),
@@ -782,15 +777,7 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
         c.tune as u64,
         u64::from(holo::palette_hash(theme::pal())),
     ]);
-    if !kitty::render_panel_raw(a, sig, |f| draw(f, c, cam)) {
-        FALLBACK_FB.with_borrow_mut(|fb| {
-            fb.resize_no_clear(usize::from(a.width), usize::from(a.height) * 2);
-            draw(fb, c, cam);
-            fb.present_halfblock(buf, a);
-        });
-    }
-    holo::register_rect(a);
-    labels(buf, a, c);
+    holo::grid::present(buf, a, sig, |f| draw(f, c, cam));
 }
 
 fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
@@ -815,11 +802,36 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
     );
 }
 
+fn tile(buf: &mut Buffer, info: Rect, area: Rect, c: Ctrl, cam: OrbitCamera) {
+    let cap = c.cap();
+    let level = cap.cell(c.minute, c.tune).map_or_else(
+        || "NO SAMPLES".to_owned(),
+        |v| format!("{:.3e} V^2/Hz", v.psd),
+    );
+    holo::grid::readings(
+        buf,
+        info,
+        [
+            &format!("{}  {} UTC", cap.date, cap.utc(c.minute)),
+            &format!("{:.3} MHz  {level}", cap.mhz(c.tune)),
+            &catalog(cap),
+        ],
+    );
+    panel(buf, area, c, cam);
+    let sn = cap.cell(c.minute, c.tune).map_or_else(
+        || "GAP".to_owned(),
+        |s| format!("{:+.1}dB", c.db(s, c.tune)),
+    );
+    holo::grid::legend(buf, area, [0.738, 0.71, 0.965, 0.975], &[("DAY BG", &sn)]);
+}
 pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, st: &SceneState, ctrl: Ctrl) {
     if r.is_empty() {
         return;
     }
     let c = ctrl.resolved(st.tick);
+    if let Some((info, area)) = holo::grid::compact(r, st, canvas(r)) {
+        return tile(buf, info, area, c, st.camera);
+    }
     let cap = c.cap();
     let pal = theme::pal();
     theme::fill(buf, row(r, 0), pal.bar);
@@ -847,8 +859,9 @@ pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, st: &SceneState, ctrl: Ctrl) 
         fg(pal.muted),
     );
     write(buf, row(r, 2), &receipt(c), bold(pal.primary));
-    if let Some(a) = canvas(r).filter(|_| !st.ascii && !st.reduced_color) {
+    if let Some(a) = canvas(r).filter(|_| holo::grid::supports_plot(st)) {
         panel(buf, a, c, st.camera);
+        labels(buf, a, c);
     } else {
         compact(buf, r, c);
     }
@@ -879,8 +892,11 @@ fn pick_norm(p: Pt) -> Option<Pick> {
     }
     HISTORY.hit(p).map(|(x, _)| Pick::Minute(index(x, MINUTES)))
 }
+#[cfg(test)]
 pub(crate) fn pick_at(r: Rect, x: u16, y: u16, c: Ctrl, cam: OrbitCamera) -> Option<Pick> {
-    let a = canvas(r)?;
+    pick_plot(canvas(r)?, x, y, c, cam)
+}
+fn pick_plot(a: Rect, x: u16, y: u16, c: Ctrl, cam: OrbitCamera) -> Option<Pick> {
     if !a.contains((x, y).into()) {
         return None;
     }
@@ -907,7 +923,7 @@ pub fn pick_with_ctrl(rect: Rect, col: u16, row_y: u16, ctrl: Ctrl, tick: u64) -
 }
 
 pub fn pick(rect: Rect, col: u16, row_y: u16, state: &SceneState) -> Option<Pick> {
-    if state.ascii || state.reduced_color {
+    if !holo::grid::supports_plot(state) {
         return None;
     }
     let ctrl = state
@@ -915,12 +931,19 @@ pub fn pick(rect: Rect, col: u16, row_y: u16, state: &SceneState) -> Option<Pick
         .map(|t| t.solar_radio)
         .unwrap_or_default()
         .resolved(state.tick);
-    pick_at(rect, col, row_y, ctrl, state.camera)
+    pick_plot(
+        holo::grid::bounds(rect, state, canvas(rect))?,
+        col,
+        row_y,
+        ctrl,
+        state.camera,
+    )
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::holo::kitty;
 
     #[test]
     fn source_counts_channels_and_blackout_are_exact() {
@@ -1207,7 +1230,7 @@ mod tests {
                 let pixels: Vec<_> = buf
                     .content
                     .iter()
-                    .filter(|cell| cell.symbol() == "▀")
+                    .filter(|cell| crate::holo::grid::is_graphic_cell(cell))
                     .map(|cell| (cell.fg, cell.bg))
                     .collect();
                 assert!(pixels.iter().any(|(a, b)| a != b));

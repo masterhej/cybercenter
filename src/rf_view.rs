@@ -13,7 +13,7 @@ use crate::{
     palette::Palette,
     providers::rf_sdr::RfFoundrySnapshot,
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::TAU;
@@ -70,11 +70,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         MINT,
     );
     draw_subbar(buf, r, &snap, sel, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -101,11 +101,13 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &RfFoundrySnapshot, sel: usize, 
         " CF {:.3}MHz | {:.1} MSPS | FLOOR {:.1}dBm | {}",
         snap.center_mhz, snap.sample_rate_msps, snap.noise_floor_dbm, cur
     );
-    write(buf, row(r, 1), &txt, bold(MINT));
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &txt, bold(MINT));
 }
 
 fn render_holo(
@@ -129,11 +131,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 96),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         454,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -141,21 +143,13 @@ fn render_holo(
             1 => draw_iq_loupe(fb, p, snap, phase),
             _ => draw_waterfall_2d(fb, p, snap),
         },
-    ) {
-        if let Some(ca) = snap.carriers.get(sel) {
-            let s = format!(
-                " TUNED {:.3} MHz | {} ({}) | BW {:.1} kHz | SNR {:.1} dB ",
-                ca.freq_mhz, ca.label, ca.mod_kind, ca.bw_khz, ca.snr_db
-            );
-            write(
-                buf,
-                Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-                &s,
-                bold(AMBER),
-            );
-        }
-    } else {
-        render_ascii(buf, r, snap, sel);
+    );
+    if let Some(ca) = snap.carriers.get(sel) {
+        let s = format!(
+            " TUNED {:.3} MHz | {} ({}) | BW {:.1} kHz | SNR {:.1} dB ",
+            ca.freq_mhz, ca.label, ca.mod_kind, ca.bw_khz, ca.snr_db
+        );
+        theme::fields(buf, ext_ui::caption(r), &s, bold(AMBER));
     }
 }
 
@@ -170,14 +164,12 @@ fn draw_rf_mesa_3d(
     let yaw = 0.44 + st.camera.yaw_off;
     let pitch = (0.40 + st.camera.pitch_off).clamp(0.12, 1.15);
     let zoom = c.zoom_factor();
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         yaw,
         pitch,
         6.2,
         Box3D::new(-2.5 / zoom, 2.5 / zoom, 0.0, 1.55, -1.5, 1.5),
-        [24.0, 20.0, 24.0, 24.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     let rows = snap.waterfall.len().clamp(1, 8);
     let shift = (phase * rows as f32) as usize;

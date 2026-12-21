@@ -241,13 +241,30 @@ fn gauge(buf: &mut Buffer, r: Rect, ratio: Option<f64>, ink: Color, ascii: bool)
     }
 }
 
+fn render_grid_page(buf: &mut Buffer, r: Rect, h: &Host, state: &SceneState) -> bool {
+    if !state.tiled {
+        return false;
+    }
+    match state.telemetry_page {
+        Page::Gpu if h.gpus.is_empty() => pages::draw_empty_gpu(buf, r),
+        Page::Tasks if r.width < 68 || r.height < 12 => {
+            pages::tile_tasks(buf, r, h, state.telemetry_ctrl, state);
+        }
+        _ => return false,
+    }
+    true
+}
+
 pub(crate) fn render(buf: &mut Buffer, r: Rect, state: &SceneState, h: &Host) {
     if r.is_empty() {
         return;
     }
-    let r = theme::inset(r, u16::from(r.width >= 14), 0);
+    let r = theme::inset(r, u16::from(r.width >= 17), 0);
     let page = state.telemetry_page;
     let ctrl = state.telemetry_ctrl;
+    if render_grid_page(buf, r, h, state) {
+        return;
+    }
     if r.width < 42 && r.width >= 18 && r.height >= 18 {
         portrait(buf, r, h, page, ctrl, state);
         return;
@@ -360,29 +377,52 @@ fn memory_and_gpu_overview(
     if !h.gpus.is_empty() && r.height >= 16 {
         let gpu_h = 6u16;
         memory_panel(buf, rows(r, 0, r.height - gpu_h - 1), h, ctrl, s);
-        gpu_overview_card(buf, rows(r, r.height - gpu_h, gpu_h), h, s.ascii);
+        gpu_overview_card(
+            buf,
+            rows(r, r.height - gpu_h, gpu_h),
+            h,
+            ctrl.gpu_idx,
+            s.ascii,
+        );
     } else {
         memory_panel(buf, r, h, ctrl, s);
     }
 }
-fn gpu_overview_card(buf: &mut Buffer, r: Rect, h: &Host, ascii: bool) {
-    let Some(g) = h.gpus.first() else {
+fn gpu_overview_card(buf: &mut Buffer, r: Rect, h: &Host, selected: usize, ascii: bool) {
+    let index = selected % h.gpus.len().max(1);
+    let Some(g) = h.gpus.get(index) else {
         return;
     };
     let deg = if ascii { "C" } else { "°C" };
     let tag = g
         .temp_edge_c
         .map_or_else(|| g.card.clone(), |t| format!("{t:.0}{deg}"));
-    section(buf, r, &format!("GPU 0  {}", g.name), &tag, MINT);
-    let busy = g.busy_pct.unwrap_or(0.0);
+    section(buf, r, &format!("GPU {index}  {}", g.name), &tag, MINT);
+    if (4..=5).contains(&r.height) {
+        pair(buf, row(r, 1), "LOAD", &pct(g.busy_pct), MINT);
+        return graph(buf, rows(r, 2, r.height), h, Graph::GpuLoad(index), ascii);
+    }
+    gpu_summary(buf, r, g, ascii);
+    if r.height >= 6 {
+        graph(
+            buf,
+            rows(r, 4, r.height - 4),
+            h,
+            Graph::GpuLoad(index),
+            ascii,
+        );
+    }
+}
+fn gpu_summary(buf: &mut Buffer, r: Rect, g: &crate::metrics::GpuInfo, ascii: bool) {
+    let busy = g.busy_pct;
     let vp = g.vram_pct();
     if r.height >= 2 {
         let line = row(r, 1);
-        pair(buf, line, "LOAD", &format!("{busy:.0}%"), MINT);
+        pair(buf, line, "LOAD", &pct(busy), MINT);
         gauge(
             buf,
             cols(line, 6, line.width.saturating_sub(13)),
-            Some(busy / 100.0),
+            busy.map(|v| v / 100.0),
             MINT,
             ascii,
         );
@@ -409,10 +449,8 @@ fn gpu_overview_card(buf: &mut Buffer, r: Rect, h: &Host, ascii: bool) {
             AMBER,
         );
     }
-    if r.height >= 6 {
-        graph(buf, rows(r, 4, r.height - 4), h, Graph::GpuLoad(0), ascii);
-    }
 }
+
 fn cpu_panel(buf: &mut Buffer, r: Rect, h: &Host, ctrl: TelemetryCtrl, s: &SceneState) {
     if r.is_empty() {
         return;
@@ -728,10 +766,10 @@ fn cpu_page(buf: &mut Buffer, r: Rect, h: &Host, ctrl: TelemetryCtrl, s: &SceneS
     let lower = rows(r, top + u16::from(r.height >= 20), r.height);
     if lower.width >= 94 {
         let (tasks, info) = split(lower, 66);
-        pages::draw_interactive_tasks(buf, tasks, h, ctrl, "BUSIEST PROCESSES", s.ascii);
+        pages::draw_interactive_tasks(buf, tasks, h, ctrl, "BUSIEST PROCESSES", s);
         host_stats(buf, info, h, s.ascii);
     } else {
-        pages::draw_interactive_tasks(buf, lower, h, ctrl, "BUSIEST PROCESSES", s.ascii);
+        pages::draw_interactive_tasks(buf, lower, h, ctrl, "BUSIEST PROCESSES", s);
     }
 }
 fn host_stats(buf: &mut Buffer, r: Rect, h: &Host, ascii: bool) {
@@ -808,7 +846,7 @@ fn compact(buf: &mut Buffer, r: Rect, h: &Host, page: Page, ctrl: TelemetryCtrl,
             small_tasks(buf, rows(r, k, r.height), h);
         }
         Page::Cpu => cores_panel(buf, r, h, ctrl, s),
-        Page::Gpu => gpu_overview_card(buf, r, h, s.ascii),
+        Page::Gpu => gpu_overview_card(buf, r, h, ctrl.gpu_idx, s.ascii),
         Page::Memory => memory_panel(buf, r, h, ctrl, s),
         Page::Tasks => small_tasks(buf, r, h),
         Page::Io => {
@@ -910,7 +948,7 @@ fn portrait(buf: &mut Buffer, r: Rect, h: &Host, page: Page, ctrl: TelemetryCtrl
             small_tasks(buf, rows(body, n * 2, body.height), h);
         }
         Page::Memory => pages::memory_page(buf, body, h, ctrl, s),
-        Page::Gpu => gpu_overview_card(buf, body, h, s.ascii),
+        Page::Gpu => gpu_overview_card(buf, body, h, ctrl.gpu_idx, s.ascii),
         Page::Io => {
             let n = body.height / 2;
             pages::draw_upgraded_io_chart(buf, rows(body, 0, n), h, Graph::Network, ctrl, s.ascii);
@@ -969,18 +1007,27 @@ fn compact_io(buf: &mut Buffer, r: Rect, h: &Host, kind: Graph, ascii: bool) {
     );
 }
 
-pub(crate) fn legacy(buf: &mut Buffer, r: Rect, s: &crate::model::Snapshot, ascii: bool) {
+pub(crate) fn legacy(buf: &mut Buffer, r: Rect, s: &crate::model::Snapshot, state: &SceneState) {
     use crate::metrics::{
         CPU_PERCENT, DISK_READ_BPS, DISK_WRITE_BPS, MEMORY_PERCENT, NETWORK_RX_BPS, NETWORK_TX_BPS,
         PROCESS_COUNT,
     };
+    let tiled = state.tiled;
     if s.values.len() <= NETWORK_TX_BPS {
-        for (i, line) in s.lines.iter().take(r.height as usize).enumerate() {
+        let count = if tiled {
+            r.height.saturating_sub(2).max(1)
+        } else {
+            r.height
+        };
+        for (i, line) in s.lines.iter().take(count as usize).enumerate() {
             write(buf, row(r, i as u16), line, fg(TEXT));
         }
         return;
     }
     let v = &s.values;
+    if tiled && r.width >= 18 && r.height >= 4 {
+        return legacy_gauges(buf, r, v);
+    }
     section(buf, r, "CPU", &pct(Some(v[CPU_PERCENT])), MINT);
     if let Some(history) = s.histories.get("cpu") {
         let n = history.len().min(r.width as usize);
@@ -990,7 +1037,7 @@ pub(crate) fn legacy(buf: &mut Buffer, r: Rect, s: &crate::model::Snapshot, asci
                 cols(row(r, 1), r.width - n as u16 + i as u16, 1),
                 v / 100.,
                 MINT,
-                ascii,
+                state.ascii,
             );
         }
     }
@@ -1028,6 +1075,55 @@ pub(crate) fn legacy(buf: &mut Buffer, r: Rect, s: &crate::model::Snapshot, asci
             rate(Some(v[DISK_READ_BPS])),
             rate(Some(v[DISK_WRITE_BPS]))
         ),
+        TEXT,
+    );
+}
+
+// Replayed samples can predate the structured host report. Use only the
+// CPU and memory percentages available in that recording for these dials.
+fn legacy_gauges(buf: &mut Buffer, r: Rect, values: &[f64]) {
+    use crate::metrics::{
+        CPU_PERCENT, DISK_READ_BPS, DISK_WRITE_BPS, MEMORY_PERCENT, NETWORK_RX_BPS, NETWORK_TX_BPS,
+        PROCESS_COUNT,
+    };
+    let h = r.height.saturating_sub(3).max(4);
+    let (cpu, mem) = split(rows(r, 0, h), 50);
+    for (area, title, value, ink) in [
+        (cpu, "CPU", values[CPU_PERCENT], MINT),
+        (mem, "MEM", values[MEMORY_PERCENT], TEAL),
+    ] {
+        gpu_gfx::radial_gauge(
+            buf,
+            area,
+            title,
+            value / 100.,
+            &pct(Some(value)),
+            "",
+            ink,
+            false,
+        );
+    }
+    pair(
+        buf,
+        row(r, h),
+        "Processes",
+        &format!("{:.0}", values[PROCESS_COUNT]),
+        TEXT,
+    );
+    let rates =
+        |a: usize, b: usize| format!("{} / {}", rate(Some(values[a])), rate(Some(values[b])));
+    pair(
+        buf,
+        row(r, h + 1),
+        "Net RX/TX",
+        &rates(NETWORK_RX_BPS, NETWORK_TX_BPS),
+        TEXT,
+    );
+    pair(
+        buf,
+        row(r, h + 2),
+        "Disk R/W",
+        &rates(DISK_READ_BPS, DISK_WRITE_BPS),
         TEXT,
     );
 }

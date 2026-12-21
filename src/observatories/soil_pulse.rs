@@ -552,9 +552,21 @@ fn compact(b: &mut Buffer, r: Rect, c: Ctrl) {
 }
 pub(super) fn render(b: &mut Buffer, r: Rect, s: &SceneState) {
     let c = current(s);
-    let Some(a) = Ctrl::canvas(r, s) else {
+    let Some(plot) = Ctrl::canvas(r, s) else {
         return compact(b, r, c);
     };
+    let a = plot.area;
+    let p = Core::new(s.camera);
+    display::present(
+        b,
+        a,
+        TAG,
+        (c, p.0.sin_y.to_bits(), p.0.sin_p.to_bits()),
+        |f| native(f, p, c, s.camera.moving()),
+    );
+    if let Some(r) = plot.summary {
+        return compact(b, r, c);
+    }
     let sum = (0..T)
         .map(|i| rain(c.k, i))
         .sum::<Option<f32>>()
@@ -578,14 +590,6 @@ pub(super) fn render(b: &mut Buffer, r: Rect, s: &SceneState) {
             precipitation(c),
             stamp(c.k, PEAK[c.k])
         ),
-    );
-    let p = Core::new(s.camera);
-    display::present(
-        b,
-        a,
-        TAG,
-        (c, p.0.sin_y.to_bits(), p.0.sin_p.to_bits()),
-        |f| native(f, p, c, s.camera.moving()),
     );
     labels(b, a, p, c);
     display::footer(b, r, &comparison(c));

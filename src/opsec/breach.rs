@@ -1920,6 +1920,7 @@ mod tests {
         static EMPTY: std::sync::OnceLock<BTreeMap<String, crate::model::Snapshot>> =
             std::sync::OnceLock::new();
         SceneState {
+            tiled: false,
             tick,
             clock: 0,
             seed: 42,

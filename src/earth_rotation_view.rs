@@ -2,13 +2,13 @@
 //! machined 96-segment polar-motion gimbal (`X, Y` in milliarcseconds),
 //! interactive 3D space-time Chandler wobble helix, and synchronized
 //! `UT1-UTC` & Excess Length-of-Day (`LOD`) atomic-clock chambers.
+use crate::holo::grid::label as put_lbl;
 use crate::{
     holo::{
         self,
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, Box3D, StageBox25},
     },
     model::Snapshot,
@@ -110,7 +110,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let days = window_slice(raw, ctrl.window);
     let idx = ctrl.resolved_index(days, st.tick);
     draw_subbar(buf, r, days, idx, ctrl);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, days, idx, ctrl);
@@ -126,7 +126,7 @@ fn draw_header(
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " USNO/IERS / EARTH ROTATION", bold(TEAL));
+    theme::fields(buf, head, " USNO/IERS / EARTH ROTATION", bold(TEAL));
     if r.width >= 72 {
         let x0 = head.x + 29;
         write(
@@ -169,7 +169,7 @@ fn draw_status_badge(
     };
     if r.width >= 90 {
         right(buf, row(r, 0), badge, bold(col));
-    } else if r.height > 1 {
+    } else if r.height == 2 {
         write(buf, row(r, 1), badge, bold(col));
     }
 }
@@ -202,12 +202,14 @@ fn draw_subbar(
         format_mjd_date(d),
         d.mjd
     );
-    write(buf, row(r, 1), &left, bold(if pred { AMBER } else { MINT }));
-    if r.width >= 90 {
+    let reading = if r.width >= 90 {
         let tag = if pred { "PRED" } else { "IERS" };
         let info = format!(" {} / {tag} ", ctrl.window.label());
-        right(buf, row(r, 1), &info, fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &info, fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &left, bold(if pred { AMBER } else { MINT }));
 }
 
 fn draw_body(
@@ -219,7 +221,7 @@ fn draw_body(
     ctrl: EarthRotCtrl,
 ) {
     let wide = r.width >= 98 && r.height >= 16;
-    let body_h = r.height.saturating_sub(3);
+    let body_h = holo::grid::chart_height(r, st);
     let canvas = Rect::new(
         r.x,
         r.y + 2,
@@ -231,7 +233,7 @@ fn draw_body(
         let rail = Rect::new(canvas.right(), canvas.y, RAIL_W, canvas.height);
         draw_eop_rail(buf, rail, days, idx, ctrl);
     }
-    let foot = row(r, r.height - 1);
+    let foot = row(r, body_h + 2);
     let hint = if r.width >= 90 {
         " A/D View / W/S Day / F Window / T Tour-Lock / Drag 3D Helix / +/- Zoom | SOLID=IERS DASH=PRED"
     } else {
@@ -440,13 +442,10 @@ fn render_canvas(
         u64::from(st.camera.zoom.to_bits()),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel(area, sig, |fb| {
+    if holo::grid::graphical(st) {
+        holo::grid::present(buf, area, sig, |fb| {
             draw_gpu_canvas(fb, &pal, st, days, idx, ctrl, pulse_tick);
-        })
-    {
-        holo::register_rect(area);
+        });
         overlay_labels(buf, area, st, days, idx, ctrl);
         return;
     }
@@ -1077,15 +1076,6 @@ fn draw_spin_bench(
     draw_lod_cursor(fb, pal, days, idx, lod_box, pulse);
 }
 
-fn put_lbl(buf: &mut Buffer, area: Rect, rx: f32, ry: f32, text: &str, sty: ratatui::style::Style) {
-    let x = area.x + (rx.round().max(1.0) as u16).min(area.width.saturating_sub(2));
-    let y = area.y + (ry.round().max(0.0) as u16).min(area.height.saturating_sub(1));
-    let max_w = area.right().saturating_sub(x);
-    if max_w >= 3 {
-        write(buf, Rect::new(x, y, max_w, 1), text, sty);
-    }
-}
-
 fn overlay_labels(
     buf: &mut Buffer,
     area: Rect,
@@ -1107,12 +1097,15 @@ fn overlay_labels(
 fn overlay_gyro_labels(buf: &mut Buffer, area: Rect, days: &[EarthRotationDay]) {
     let (aw, ah) = (f32::from(area.width), f32::from(area.height));
     let (_, _, half) = polar_bounds(days);
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        2.0,
-        1.0,
-        &format!("CHANDLER POLAR WOBBLE (+/-{:.0} mas)", half * 1e3),
+        [2.0, 1.0, aw * 0.54],
+        &[
+            &format!("CHANDLER POLAR WOBBLE (+/-{:.0} mas)", half * 1e3),
+            &format!("WOBBLE +/-{:.0} mas", half * 1e3),
+            "POLAR WOBBLE",
+        ],
         bold(MINT),
     );
     // Cardinal orientation markers around the gimbal
@@ -1121,20 +1114,22 @@ fn overlay_gyro_labels(buf: &mut Buffer, area: Rect, days: &[EarthRotationDay]) 
     put_lbl(buf, area, aw * 0.015, ah * 0.50, "-X", fg(MUTED));
     put_lbl(buf, area, aw * 0.25, ah * 0.92, "-Y (90E)", fg(MUTED));
     // Right dual-chamber headers & ranges
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        aw * 0.555,
-        ah * 0.045,
-        "UT1 - UTC PHASE OFFSET (ms)",
+        [aw * 0.555, ah * 0.045, aw * 0.99],
+        &["UT1 - UTC PHASE OFFSET (ms)", "UT1 - UTC (ms)", "UT1-UTC"],
         bold(TEAL),
     );
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        aw * 0.555,
-        ah * 0.495,
-        "EXCESS LENGTH OF DAY (ms vs 86400s)",
+        [aw * 0.555, ah * 0.495, aw * 0.99],
+        &[
+            "EXCESS LENGTH OF DAY (ms vs 86400s)",
+            "EXCESS DAY (ms)",
+            "LOD (ms)",
+        ],
         bold(AMBER),
     );
     overlay_chamber_scales(buf, area, days, (0.555, 0.965), (0.09, 0.45), (0.54, 0.90));
@@ -1188,12 +1183,11 @@ fn overlay_chamber_scales(
         let f = pi as f32 / (days.len().max(2) - 1) as f32;
         let px = aw * (ux.0 + f * (ux.1 - ux.0));
         let mid_x = (px + aw * ux.1) * 0.5 - 10.0;
-        put_lbl(
+        holo::grid::band(
             buf,
             area,
-            mid_x.max(px + 1.2),
-            ah * lod_y.0 + 1.6,
-            "USNO PRED (UT1 ONLY)",
+            [mid_x.max(px + 1.2), ah * lod_y.0 + 1.6, aw * ux.1],
+            &["USNO PRED (UT1 ONLY)", "PRED UT1"],
             fg(AMBER),
         );
     }
@@ -1207,23 +1201,24 @@ fn overlay_helix_labels(
     idx: usize,
     ctrl: EarthRotCtrl,
 ) {
-    let caps = kitty::runtime_caps();
-    let (cw, ch) = (f32::from(caps.cell_w.max(1)), f32::from(caps.cell_h.max(1)));
+    let (cw, ch) = holo::grid::cell_size(area);
     let stage = helix_stage(
         st,
         ctrl,
         f32::from(area.width) * cw,
         f32::from(area.height) * ch,
     );
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        2.0,
-        1.0,
-        &format!(
-            "3D SPACE-TIME CHANDLER HELIX ({} DAYS) | DRAG TO ORBIT",
-            days.len()
-        ),
+        [2.0, 1.0, f32::from(area.width) - 1.],
+        &[
+            &format!(
+                "3D SPACE-TIME CHANDLER HELIX ({} DAYS) | DRAG TO ORBIT",
+                days.len()
+            ),
+            &format!("CHANDLER HELIX  {} DAYS", days.len()),
+        ],
         bold(TEAL),
     );
     let top = stage.pt((0.0, 0.88, 0.0)).0;
@@ -1281,20 +1276,25 @@ fn overlay_helix_labels(
 
 fn overlay_spin_labels(buf: &mut Buffer, area: Rect, days: &[EarthRotationDay], idx: usize) {
     let (aw, ah) = (f32::from(area.width), f32::from(area.height));
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        2.0,
-        1.0,
-        "UT1 - UTC ROTATIONAL PHASE DRIFT (ms)  |  SOLID=IERS  DASH=PRED",
+        [2.0, 1.0, f32::from(area.width) - 1.],
+        &[
+            "UT1 - UTC ROTATIONAL PHASE DRIFT (ms)  |  SOLID=IERS  DASH=PRED",
+            "UT1 - UTC (ms)  DASHED = PREDICTED",
+            "UT1 - UTC (ms)",
+        ],
         bold(TEAL),
     );
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        2.0,
-        ah * 0.50,
-        "EXCESS LENGTH OF DAY (LOD ms)  |  BELOW ZERO = FASTER EARTH SPIN",
+        [2.0, ah * 0.50, f32::from(area.width) - 1.],
+        &[
+            "EXCESS LENGTH OF DAY (LOD ms)  |  BELOW ZERO = FASTER EARTH SPIN",
+            "EXCESS DAY LENGTH (ms)",
+        ],
         bold(AMBER),
     );
     overlay_chamber_scales(buf, area, days, (0.04, 0.96), (0.09, 0.46), (0.54, 0.90));

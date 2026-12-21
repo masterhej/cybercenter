@@ -5,7 +5,6 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, lerp_rgb as mix},
     },
     input::OrbitCamera,
@@ -14,7 +13,7 @@ use crate::{
     theme::{self, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect, style::Style};
-use std::{cell::RefCell, sync::OnceLock};
+use std::sync::OnceLock;
 
 pub(crate) const URL: &str = "https://www.eia.gov/electricity/930-content/about.html";
 const TAG: u16 = 1006;
@@ -945,18 +944,7 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, camera: OrbitCamera) {
         cam_key(camera),
         u64::from(holo::palette_hash(theme::pal())),
     ]);
-    if !kitty::render_panel_raw(a, sig, |f| draw(f, c, camera)) {
-        thread_local! {
-            static SCRATCH: RefCell<PixelFb> = RefCell::new(PixelFb::default());
-        }
-        SCRATCH.with_borrow_mut(|f| {
-            f.resize_no_clear(usize::from(a.width), usize::from(a.height) * 2);
-            draw(f, c, camera);
-            f.present_halfblock(buf, a);
-        });
-    }
-    holo::register_rect(a);
-    labels(buf, a, c);
+    holo::grid::present(buf, a, sig, |f| draw(f, c, camera));
 }
 
 pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, state: &SceneState, ctrl: Ctrl) {
@@ -964,6 +952,44 @@ pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, state: &SceneState, ctrl: Ctr
         return;
     }
     let c = ctrl.resolved(state.tick);
+    if let Some((info, area)) = holo::grid::compact(r, state, canvas(r)) {
+        let reg = c.region();
+        let [event, reference] = c.pair(c.hour, c.fuel);
+        let reading = if c.delta {
+            format!("CHANGE {}", number(c.diff(c.hour, c.fuel), true))
+        } else {
+            format!("APR 08 {}", number(event, false))
+        };
+        holo::grid::readings(
+            buf,
+            info,
+            [
+                &format!(
+                    "HE {:02} {}  {} / {}",
+                    c.hour + 1,
+                    reg.time_zone,
+                    NAMES[c.fuel],
+                    reg.name
+                ),
+                &reading,
+                &format!("APR 01 {}", number(reference, false)),
+            ],
+        );
+        panel(buf, area, c, state.camera);
+        let report = c.day(0, c.hour);
+        let mw = |v: Option<i32>| v.map_or_else(|| "N/A".to_owned(), |v| v.to_string());
+        holo::grid::legend(
+            buf,
+            area,
+            [0.766, 0.16, 0.984, 0.95],
+            &[
+                ("LOAD MW", &mw(report.demand)),
+                ("NET MW", &mw(report.net)),
+                ("UTC", &report.utc()[11..16]),
+            ],
+        );
+        return;
+    }
     let reg = c.region();
     let p = theme::pal();
     theme::fill(buf, row(r, 0), p.bar);
@@ -986,9 +1012,10 @@ pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, state: &SceneState, ctrl: Ctr
         ),
         fg(p.text),
     );
-    if let Some(a) = canvas(r).filter(|_| !state.ascii && !state.reduced_color) {
+    if let Some(a) = canvas(r).filter(|_| holo::grid::supports_plot(state)) {
         write(buf, row(r, 2), &summary(c), bold(p.primary));
         panel(buf, a, c, state.camera);
+        labels(buf, a, c);
     } else {
         compact(buf, r, c);
     }
@@ -1019,6 +1046,7 @@ fn inside(face: [Pt; 4], (x, y): Pt) -> bool {
     (low >= 0. || high <= 0.) && (low != 0. || high != 0.)
 }
 
+#[cfg(test)]
 pub(crate) fn pick_with_camera(
     r: Rect,
     x: u16,
@@ -1026,7 +1054,9 @@ pub(crate) fn pick_with_camera(
     c: Ctrl,
     camera: OrbitCamera,
 ) -> Option<Pick> {
-    let a = canvas(r)?;
+    pick_plot(canvas(r)?, x, y, c, camera)
+}
+fn pick_plot(a: Rect, x: u16, y: u16, c: Ctrl, camera: OrbitCamera) -> Option<Pick> {
     if !a.contains((x, y).into()) {
         return None;
     }
@@ -1063,7 +1093,7 @@ pub fn pick_with_ctrl(rect: Rect, col: u16, row_y: u16, ctrl: Ctrl, tick: u64) -
     )
 }
 pub fn pick(rect: Rect, col: u16, row_y: u16, state: &SceneState) -> Option<Pick> {
-    if state.ascii || state.reduced_color {
+    if !holo::grid::supports_plot(state) {
         return None;
     }
     let ctrl = state
@@ -1071,11 +1101,18 @@ pub fn pick(rect: Rect, col: u16, row_y: u16, state: &SceneState) -> Option<Pick
         .map(|t| t.grid_eclipse)
         .unwrap_or_default()
         .resolved(state.tick);
-    pick_with_camera(rect, col, row_y, ctrl, state.camera)
+    pick_plot(
+        holo::grid::bounds(rect, state, canvas(rect))?,
+        col,
+        row_y,
+        ctrl,
+        state.camera,
+    )
 }
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::holo::kitty;
     use crate::{model::Snapshot, palette::ThemeId, tracking::Tracking};
     use std::collections::BTreeMap;
 
@@ -1201,7 +1238,8 @@ mod tests {
             a.x + (x * f32::from(a.width)) as u16,
             a.y + (y * f32::from(a.height)) as u16,
         );
-        assert_eq!(tx[well].symbol(), "▀");
+        assert!(holo::grid::is_graphic_cell(&tx[well]));
+        assert_ne!(tx[well].fg, tx[well].bg, "invisible solar delta");
         c.set(Pick::Region(1), 0);
         c.action(WidgetOp::View, 0);
         let (ca, text) = frame(c);
@@ -1292,7 +1330,7 @@ mod tests {
                 let colors: Vec<_> = buf
                     .content
                     .iter()
-                    .filter(|cell| cell.symbol() == "▀")
+                    .filter(|cell| crate::holo::grid::is_graphic_cell(cell))
                     .map(|cell| cell.fg)
                     .collect();
                 assert!(colors.windows(2).any(|pair| pair[0] != pair[1]));

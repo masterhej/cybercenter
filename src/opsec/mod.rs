@@ -348,7 +348,7 @@ fn apply_glitch_bands(fb: &mut PixelFb, snap: &BattleSnap, cols: &OpsecColors) {
 }
 
 /// Renders a pixel-based OPSEC view onto Kitty Graphics Protocol when available,
-/// or onto a zero-allocation cell-scaled `▀` half-block / ASCII framebuffer fallback.
+/// with a high-resolution cell pass in grids and a text mode fallback.
 pub fn present_pixel_view<F>(
     buf: &mut Buffer,
     body: Rect,
@@ -369,7 +369,7 @@ pub fn present_pixel_view<F>(
         body.width.min(LIMIT as u16),
         body.height.min(LIMIT as u16),
     );
-    if !state.ascii && !state.reduced_color {
+    if holo::grid::supports_plot(state) {
         let pal = theme::pal();
         let sig = sig_hash(&[
             701,
@@ -380,6 +380,13 @@ pub fn present_pixel_view<F>(
             u64::from(state.opsec_ctrl.intensity),
             u64::from(palette_hash(pal)),
         ]);
+        if state.tiled {
+            holo::grid::present(buf, area, sig, |fb| {
+                draw_fn(fb);
+                apply_emergency_fx(fb, snap, cols);
+            });
+            return;
+        }
         let gpu_drawn = kitty::render_panel(area, sig, |fb| {
             draw_fn(fb);
             apply_emergency_fx(fb, snap, cols);

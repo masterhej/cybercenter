@@ -47,7 +47,7 @@ pub(super) fn core_matrix(buf: &mut Buffer, r: Rect, h: &Host, style: u8, ascii:
         return;
     };
     match style % 3 {
-        1 => core_spark_grid(buf, r, h, &latest.cores, ascii),
+        1 => core_spark_grid(buf, r, h, &latest.cores),
         2 => core_hd_thermal(buf, r, h, &latest.cores, ascii),
         _ => core_blades(buf, r, h, &latest.cores, ascii),
     }
@@ -244,7 +244,7 @@ fn render_blades_fb(pix: &mut PixelFb, cores: &[CoreLoad], h: &Host) {
                 pix.w.saturating_sub(3),
                 y0,
                 y1,
-                core.id,
+                (core.id, core.id),
                 h,
                 top_col,
                 edge,
@@ -260,36 +260,48 @@ fn draw_core_mini_spark(
     x1: usize,
     y0: usize,
     y1: usize,
-    core_id: u32,
+    (first, last): (u32, u32),
     h: &Host,
     col: [u8; 3],
     edge: [u8; 3],
 ) {
-    if x1 <= x0 + 6 || y1 <= y0 + 2 || h.history.len() < 2 {
+    if x1 <= x0 + 2 || y1 <= y0 + 1 {
         return;
     }
-    pix.hline_1px(y1.saturating_sub(1), edge, 0.24, 3);
+    pix.fill_rect_over(x0, y1, x1 - x0, 1, edge, 0.9);
+    for x in [x0, usize::midpoint(x0, x1), x1] {
+        pix.fill_rect_over(x, y0, 1, y1 - y0, edge, 0.32);
+    }
     let n = h.history.len();
     let span_x = (x1 - x0) as f32;
     let span_y = (y1 - y0).max(2) as f32;
     let mut prev: Option<(f32, f32)> = None;
     for (i, s) in h.history.iter().enumerate() {
-        let fast_idx = core_id as usize;
-        let Some(v) = s
-            .cores
-            .get(fast_idx)
-            .filter(|c| c.id == core_id)
-            .or_else(|| s.cores.iter().find(|c| c.id == core_id))
-            .and_then(|c| c.busy)
-        else {
+        let value = if first == last {
+            s.cores
+                .get(first as usize)
+                .filter(|c| c.id == first)
+                .or_else(|| s.cores.iter().find(|c| c.id == first))
+                .and_then(|c| c.busy)
+        } else {
+            super::charts::group(&s.cores, first, last)
+        };
+        let Some(v) = value else {
             prev = None;
             continue;
         };
-        let px = x0 as f32 + (i as f32 / (n - 1) as f32) * span_x;
+        let px = if n == 1 {
+            x1 as f32
+        } else {
+            x0 as f32 + (i as f32 / (n - 1) as f32) * span_x
+        };
         let py = y1 as f32 - ((v.clamp(0.0, 100.0) / 100.0) as f32) * span_y;
         if let Some(a) = prev {
             pix.area_fill_grad(a, (px, py), y1 as f32, col, 0.26);
             pix.line_aa(a, (px, py), col, 0.72, 1.2, 0.90, true);
+        }
+        if i + 1 == n {
+            pix.dot_glow(px, py, col, 0.9, 2.5, 0.92, true);
         }
         prev = Some((px, py));
     }
@@ -327,91 +339,110 @@ fn draw_blade_text(buf: &mut Buffer, r: Rect, core: &CoreLoad, ascii: bool) {
 
 // ── Style 1: Per-Core Individual GPU Sparkline Tile Grid ─────────────────────
 
-fn core_spark_grid(buf: &mut Buffer, r: Rect, h: &Host, cores: &[CoreLoad], ascii: bool) {
-    let cols = grid_cols(cores.len(), r.width, 16);
-    let rows = cores.len().div_ceil(cols);
-    let cell_w = (r.width / cols as u16).max(8);
-    let cell_h = (r.height / rows.max(1) as u16).max(2);
-    if ascii || holo::reduced_color_flag() || cell_h < 2 {
-        core_blades(buf, r, h, cores, ascii);
-        return;
-    }
-    let pal = theme::pal();
-    let end = h.latest().map_or(0.0, |s| s.at);
-    let sig = sig_hash(&[
-        621,
-        cores.len() as u64,
-        end.to_bits(),
-        palette_hash(pal) as u64,
-    ]);
-    let gpu_drawn = kitty::render_panel(r, sig, |pix| {
-        render_spark_grid_fb(pix, h, cores, cols, rows);
-    });
-    if gpu_drawn {
-        holo::register_rect(r);
-        for (idx, core) in cores.iter().enumerate() {
-            let cx = idx % cols;
-            let cy = idx / cols;
-            let tx = r.x + cx as u16 * cell_w + 1;
-            let ty = r.y + cy as u16 * cell_h;
-            if ty >= r.bottom() || tx >= r.right() {
-                continue;
-            }
-            let busy = core.busy.unwrap_or(0.0);
-            let col = if busy >= 85.0 {
-                CORAL
-            } else if busy >= 60.0 {
-                AMBER
-            } else {
-                MINT
-            };
-            let txt = format!("C{:02} {:>2.0}%", core.id, busy);
-            write(
-                buf,
-                Rect::new(tx, ty, cell_w.saturating_sub(2), 1),
-                &txt,
-                bold(col),
-            );
-        }
-    } else {
-        core_blades(buf, r, h, cores, ascii);
-    }
+/// A sparkline gets its own row where possible. Short rows put the
+/// label alongside the trace. Group adjacent cores if even a single
+/// row per CPU will not fit, using the same average as the heat map.
+struct CoreTile {
+    ids: (u32, u32),
+    value: Option<f64>,
+    label: Rect,
+    plot: Rect,
 }
 
-fn render_spark_grid_fb(pix: &mut PixelFb, h: &Host, cores: &[CoreLoad], cols: usize, rows: usize) {
-    let pal = theme::pal();
-    let edge = color_rgb(pal.edge);
-    let grid = color_rgb(pal.grid);
-    let tile_w = (pix.w / cols.max(1)).max(16);
-    let tile_h = (pix.h / rows.max(1)).max(16);
-    for (idx, core) in cores.iter().enumerate() {
-        let x0 = (idx % cols) * tile_w + 3;
-        let x1 = ((idx % cols + 1) * tile_w).saturating_sub(3).min(pix.w);
-        let y0 = (idx / cols) * tile_h + 18;
-        let y1 = ((idx / cols + 1) * tile_h).saturating_sub(3).min(pix.h);
-        if x1 <= x0 + 6 || y1 <= y0 + 4 {
-            continue;
+fn spark_tiles(r: Rect, cores: &[CoreLoad]) -> Vec<CoreTile> {
+    let count = cores.len();
+    let cols = grid_cols(count, r.width, 16)
+        .max(count.div_ceil(usize::from(r.height)))
+        .min(usize::from(r.width / 13).max(1))
+        .min(count);
+    let rows = count.div_ceil(cols).min(usize::from(r.height));
+    let groups = count.min(cols * rows);
+    let edge = |i: usize, n: usize, span: u16| (usize::from(span) * i / n) as u16;
+    (0..groups)
+        .map(|i| {
+            let (x, y) = (i % cols, i / cols);
+            let x0 = edge(x, cols, r.width);
+            let y0 = edge(y, rows, r.height);
+            let w = edge(x + 1, cols, r.width) - x0;
+            let h = edge(y + 1, rows, r.height) - y0;
+            let first = cores[i * count / groups].id;
+            let last = cores[(i + 1) * count / groups - 1].id;
+            let label = Rect::new(
+                x0,
+                y0,
+                if h > 1 {
+                    w
+                } else {
+                    w.saturating_sub(6).min(10)
+                },
+                1,
+            );
+            let plot = if h > 1 {
+                Rect::new(x0, y0 + 1, w, h - 1)
+            } else {
+                Rect::new(x0 + label.width, y0, w - label.width, h)
+            };
+            CoreTile {
+                ids: (first, last),
+                value: super::charts::group(cores, first, last),
+                label,
+                plot,
+            }
+        })
+        .collect()
+}
+
+fn core_spark_grid(buf: &mut Buffer, r: Rect, h: &Host, cores: &[CoreLoad]) {
+    let tiles = spark_tiles(r, cores);
+    let mut sig = holo::Signature::new();
+    sig.push(621);
+    sig.push(palette_hash(theme::pal()).into());
+    sig.push(h.latest().map_or(0., |s| s.at).to_bits());
+    sig.push(h.history.len() as u64);
+    for tile in &tiles {
+        sig.push((u64::from(tile.ids.0) << 32) | u64::from(tile.ids.1));
+        sig.push(tile.value.map_or(u64::MAX, f64::to_bits));
+    }
+    holo::grid::present(buf, r, sig.finish(), |pix| {
+        let edge = color_rgb(theme::pal().edge);
+        for tile in &tiles {
+            let p = tile.plot;
+            let x = |i| usize::from(i) * pix.w / usize::from(r.width);
+            let y = |i| usize::from(i) * pix.h / usize::from(r.height);
+            draw_core_mini_spark(
+                pix,
+                x(p.x) + 2,
+                x(p.right()).saturating_sub(3),
+                y(p.y) + 1,
+                y(p.bottom()).saturating_sub(2),
+                tile.ids,
+                h,
+                tile.value.map_or(edge, load_rgb),
+                edge,
+            );
         }
-        let col = load_rgb(core.busy.unwrap_or(0.0));
-        pix.line_aa(
-            (x0 as f32, y1 as f32),
-            (x1 as f32, y1 as f32),
-            edge,
-            0.5,
-            0.0,
-            0.35,
-            false,
-        );
-        pix.line_aa(
-            (x0 as f32, y0 as f32),
-            (x0 as f32, y1 as f32),
-            grid,
-            0.5,
-            0.0,
-            0.25,
-            false,
-        );
-        draw_core_mini_spark(pix, x0, x1, y0, y1, core.id, h, col, edge);
+    });
+    for tile in tiles {
+        let (first, last) = tile.ids;
+        let id = if first == last {
+            format!("C{first:02}")
+        } else {
+            format!("{first:02}-{last:02}")
+        };
+        let pct = tile
+            .value
+            .map_or_else(|| "--".to_owned(), |v| format!("{v:.0}%"));
+        let mut label = tile.label;
+        label.x += r.x;
+        label.y += r.y;
+        let col = tile.value.map_or(MUTED, core_ink);
+        let full = format!("{id} {pct}");
+        let text = if full.len() < usize::from(label.width) {
+            &full
+        } else {
+            &id
+        };
+        theme::ellipsize(buf, label, text, bold(col));
     }
 }
 
@@ -751,4 +782,35 @@ fn render_radial_gauge_fb(pix: &mut PixelFb, ratio: f32, accent: [u8; 3]) {
         true,
     );
     pix.draw_hud_ticks(edge);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn spark_ranges_include_every_cpu_without_labels_covering_history() {
+        for count in [1, 4, 12, 31, 96, 256] {
+            let cores: Vec<_> = (0..count)
+                .map(|id| CoreLoad {
+                    id,
+                    busy: Some(id as f64),
+                    ..Default::default()
+                })
+                .collect();
+            for (w, h) in [(14, 2), (24, 3), (39, 6), (76, 18)] {
+                let r = Rect::new(0, 0, w, h);
+                let mut next = 0;
+                for tile in spark_tiles(r, &cores) {
+                    assert_eq!(tile.ids.0, next);
+                    next = tile.ids.1 + 1;
+                    assert_eq!(tile.value, Some(f64::from(tile.ids.0 + tile.ids.1) * 0.5));
+                    assert!(!tile.plot.is_empty() && !tile.plot.intersects(tile.label));
+                    assert_eq!(r.intersection(tile.plot), tile.plot);
+                    assert_eq!(r.intersection(tile.label), tile.label);
+                }
+                assert_eq!(next, count);
+            }
+        }
+    }
 }

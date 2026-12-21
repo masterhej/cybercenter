@@ -255,13 +255,7 @@ pub fn render(buf: &mut Buffer, rect: Rect, report: Option<&RadarReport>, state:
     let dock = focus
         .cyclone(report)
         .and_then(|_| pip::compute_right_dock(map, standalone));
-    let (effect, progress) = pip::acquire(
-        PipId::WeatherRadar,
-        focus.lock_key,
-        state.tick,
-        state.seed,
-        state.demo,
-    );
+    let (effect, progress) = pip::acquire_for_view(PipId::WeatherRadar, focus.lock_key, state);
     let globe_cam = global_sweep::compute_globe_cam(&focus, ctrl, state);
     let ctx = PaneCtx {
         map,
@@ -826,6 +820,7 @@ mod tests {
         reduced_color: bool,
     ) -> SceneState<'a> {
         SceneState {
+            tiled: false,
             tick,
             clock: 1_791_072_000,
             seed: 42,

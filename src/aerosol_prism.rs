@@ -5,7 +5,6 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, Box3D, OrthoCam25, lerp_rgb as mix},
     },
     input::OrbitCamera,
@@ -832,9 +831,10 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
     }
 }
 
-fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
+fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera, tile: bool) {
     let sig = holo::sig_hash(&[
         u64::from(TAG),
+        u64::from(tile),
         c.site as u64,
         c.index as u64,
         c.band as u64,
@@ -843,40 +843,16 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
         cam_key(cam),
         u64::from(holo::palette_hash(theme::pal())),
     ]);
-    if !kitty::render_panel_raw(a, sig, |f| draw(f, c, cam)) {
-        thread_local! {
-            static FALLBACK_FB: std::cell::RefCell<PixelFb> =
-                std::cell::RefCell::new(PixelFb::default());
+    holo::grid::present(buf, a, sig, |f| {
+        draw(f, c, cam);
+        if tile {
+            // The full instrument rules divide ten lines of measurements.
+            // In a tile they would strike through the three label/value pairs.
+            let ink = Inks::from_pal(theme::pal());
+            fill(f, RAIL, ink.panel, 1.);
+            line(f, RAIL.pt(0., 0.), RAIL.pt(0., 1.), ink.glass, 0.56);
         }
-        // Sample four pixels per half cell to keep glass edges legible.
-        FALLBACK_FB.with_borrow_mut(|f| {
-            f.resize_no_clear(usize::from(a.width) * 2, usize::from(a.height) * 4);
-            draw(f, c, cam);
-            let sample = |x: usize, y: usize| {
-                let sx = x * f.w / usize::from(a.width);
-                let sy = y * f.h / (2 * usize::from(a.height));
-                let start = (sy.min(f.h - 2) * f.w + sx.min(f.w - 2)) * 4;
-                Some(std::array::from_fn(|i| {
-                    let offsets = [0, 4, f.w * 4, f.w * 4 + 4];
-                    (offsets
-                        .iter()
-                        .map(|d| u16::from(f.rgba[start + d + i]))
-                        .sum::<u16>()
-                        / 4) as u8
-                }))
-            };
-            holo::braille::paint_half_blocks(
-                buf,
-                a,
-                sample,
-                color_rgb(theme::pal().night_bg),
-                false,
-                false,
-            );
-        });
-    }
-    holo::register_rect(a);
-    labels(buf, a, c);
+    });
 }
 
 // The control-only picker receives no SceneState. Retain the last rendered
@@ -890,11 +866,41 @@ pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, st: &SceneState, ctrl: Ctrl) 
         return;
     }
     let c = ctrl.resolved(st.tick);
+    if let Some((info, area)) = holo::grid::compact(r, st, canvas(r)) {
+        let site = &SITES[c.site];
+        let time = utc(c.gap.unwrap_or(samples(c.site)[c.index].second));
+        let mode = if c.ratio { "AOD/500" } else { "AOD" };
+        let value = reading(c.report().and_then(|s| s.value(c.band, c.ratio)));
+        let peer = reading(c.peer().1.value(c.band, c.ratio));
+        holo::grid::readings(
+            buf,
+            info,
+            [
+                &format!("{}  {time} UTC", site.tab),
+                &format!("{} NM  {mode} {value}", BANDS[c.band]),
+                &format!("REF {peer}  /  {}", site.day),
+            ],
+        );
+        panel(buf, area, c, st.camera, true);
+        let current = c.report();
+        holo::grid::legend(
+            buf,
+            area,
+            [0.708, 0.19, 0.974, 0.93],
+            &[
+                ("AOD 500", &reading(current.and_then(|s| s.aod[1]))),
+                ("440-870 AE", &reading(current.and_then(|s| s.alpha))),
+                ("REF SITE", SITES[c.peer().0].tab),
+            ],
+        );
+        return;
+    }
     header(buf, r, c);
-    let area = canvas(r).filter(|_| !st.ascii && !st.reduced_color);
+    let area = canvas(r).filter(|_| holo::grid::supports_plot(st));
     LAST_VIEW.set(Some((r, area.map(|_| st.camera))));
     if let Some(a) = area {
-        panel(buf, a, c, st.camera);
+        panel(buf, a, c, st.camera, false);
+        labels(buf, a, c);
     } else {
         compact(buf, r, c);
     }
@@ -947,8 +953,14 @@ fn pillar_pick(c: Ctrl, point: Pt, cam: OrbitCamera) -> Option<Pick> {
         .map(|(i, _)| Pick::Band(i))
 }
 
+#[cfg(test)]
 fn pick_at(r: Rect, x: u16, y: u16, c: Ctrl, cam: OrbitCamera) -> Option<Pick> {
-    let a = canvas(r).filter(|a| a.contains((x, y).into()))?;
+    pick_plot(canvas(r)?, x, y, c, cam)
+}
+fn pick_plot(a: Rect, x: u16, y: u16, c: Ctrl, cam: OrbitCamera) -> Option<Pick> {
+    if !a.contains((x, y).into()) {
+        return None;
+    }
     let point = (
         (f32::from(x - a.x) + 0.5) / f32::from(a.width),
         (f32::from(y - a.y) + 0.5) / f32::from(a.height),
@@ -964,7 +976,7 @@ pub fn pick_with_ctrl(r: Rect, col: u16, row_y: u16, ctrl: Ctrl, tick: u64) -> O
     pick_at(r, col, row_y, ctrl.resolved(tick), cam)
 }
 pub fn pick(r: Rect, col: u16, row_y: u16, st: &SceneState) -> Option<Pick> {
-    if st.ascii || st.reduced_color {
+    if !holo::grid::supports_plot(st) {
         return None;
     }
     let ctrl = st
@@ -972,12 +984,19 @@ pub fn pick(r: Rect, col: u16, row_y: u16, st: &SceneState) -> Option<Pick> {
         .map(|t| t.aerosol_prism)
         .unwrap_or_default()
         .resolved(st.tick);
-    pick_at(r, col, row_y, ctrl, st.camera)
+    pick_plot(
+        holo::grid::bounds(r, st, canvas(r))?,
+        col,
+        row_y,
+        ctrl,
+        st.camera,
+    )
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::holo::kitty;
     use crate::{palette::ThemeId, tracking::Tracking};
     use std::collections::{BTreeMap, HashSet};
     #[test]
@@ -1057,7 +1076,7 @@ mod tests {
                 let colors: Vec<_> = buf
                     .content
                     .iter()
-                    .filter(|c| c.symbol() == "▀")
+                    .filter(|cell| crate::holo::grid::is_graphic_cell(cell))
                     .map(|c| (c.fg, c.bg))
                     .collect();
                 assert!(colors.len() > 500);

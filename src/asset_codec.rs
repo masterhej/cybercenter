@@ -14,6 +14,26 @@ pub(crate) fn inflate_zlib_str(data: &[u8]) -> String {
     String::from_utf8(inflate_zlib(data)).expect("valid embedded UTF-8 asset")
 }
 
+/// Project the land rings from make_cascadia_gps_coast.py. Coordinates
+/// are signed longitude/latitude pairs in ten-thousandths of a degree.
+pub(crate) fn land_rings<T>(data: &[u8], project: impl Fn(f32, f32) -> T) -> Vec<Vec<T>> {
+    inflate_zlib_str(data)
+        .lines()
+        .filter(|s| !s.is_empty() && !s.starts_with('#'))
+        .map(|line| {
+            line.split_whitespace()
+                .map(|coord| {
+                    let (x, y) = coord.split_once(',').expect("coastline coordinate");
+                    project(
+                        x.parse::<f32>().expect("coastline longitude") / 10000.,
+                        y.parse::<f32>().expect("coastline latitude") / 10000.,
+                    )
+                })
+                .collect()
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

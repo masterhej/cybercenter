@@ -6,6 +6,7 @@ pub mod cache;
 pub mod encode;
 pub mod fb;
 pub mod geo;
+pub(crate) mod grid;
 pub mod hud;
 pub mod kitty;
 pub mod mesh3d;
@@ -199,12 +200,12 @@ impl Default for HoloContext {
 thread_local! {
     static HOLO: RefCell<HoloContext> = RefCell::new(HoloContext::default());
     static HOLO_RECTS: RefCell<Vec<Rect>> = RefCell::new(Vec::with_capacity(16));
-    static REDUCED_FLAG: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+    static DISPLAY_FLAGS: std::cell::Cell<(bool,bool)> = const { std::cell::Cell::new((false,false)) };
 }
 
 pub fn begin_frame(caps: kitty::GpuCaps, ascii: bool, reduced_color: bool, crt_scanlines: bool) {
     HOLO_RECTS.with(|r| r.borrow_mut().clear());
-    REDUCED_FLAG.with(|f| f.set(reduced_color));
+    DISPLAY_FLAGS.set((ascii, reduced_color));
     kitty::begin_frame(caps, ascii, reduced_color, crt_scanlines);
 }
 
@@ -236,7 +237,12 @@ impl Signature {
 }
 
 pub fn reduced_color_flag() -> bool {
-    REDUCED_FLAG.with(std::cell::Cell::get)
+    DISPLAY_FLAGS.get().1
+}
+
+fn frame_mode() -> PresentMode {
+    let (ascii, reduced_color) = DISPLAY_FLAGS.get();
+    PresentMode::from_flags(ascii, reduced_color)
 }
 
 pub fn register_rect(area: Rect) {

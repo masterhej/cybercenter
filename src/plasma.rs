@@ -268,7 +268,7 @@ pub fn render(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     }
     let seed = effective_seed(state);
     let time = state.tick as f32 * 0.032;
-    if state.ascii || state.reduced_color {
+    if !holo::grid::supports_plot(state) {
         render_ascii(buf, body, state.plasma_mode, seed, time, state);
         return;
     }
@@ -293,70 +293,34 @@ pub fn render(buf: &mut Buffer, rect: Rect, state: &SceneState) {
         holo::register_rect(area);
         return;
     }
+    if state.tiled {
+        return holo::grid::present(buf, area, sig, |fb| {
+            render_hd(fb, state.plasma_mode, pal, seed, time)
+        });
+    }
     render_halfblock(buf, area, state.plasma_mode, pal, seed, time);
 }
 
 pub fn tab_rects(area: Rect, active: PlasmaMode) -> [(Rect, u8); 8] {
-    let mut out = [(Rect::default(), 0u8); 8];
+    let out = [(Rect::default(), 0u8); 8];
     if area.height < 8 || area.width < 30 {
         return out;
     }
     let bar = row(area, 0);
-    let start = tab_window_start(bar.width, active.index() as usize);
-    let mut x = bar.x + 1;
-    let max_x = bar.right();
-    for (idx, slot) in out.iter_mut().enumerate().skip(start) {
-        let mode = PlasmaMode::ALL[idx];
-        let w = (mode.label().len() as u16 + 2).min(max_x.saturating_sub(x));
-        if w < 3 {
-            break;
-        }
-        *slot = (Rect::new(x, bar.y, w, 1), idx as u8);
-        x = x.saturating_add(w + 1);
-    }
-    out
-}
-
-fn tab_window_start(width: u16, active: usize) -> usize {
-    let total: u16 = PlasmaMode::ALL
-        .iter()
-        .map(|m| m.label().len() as u16 + 3)
-        .sum::<u16>()
-        + 1;
-    if width >= total {
-        return 0;
-    }
-    let mut start = active;
-    let mut used = PlasmaMode::ALL[active].label().len() as u16 + 3;
-    while start > 0 {
-        let prev = PlasmaMode::ALL[start - 1].label().len() as u16 + 3;
-        if used + prev + 2 > width {
-            break;
-        }
-        used += prev;
-        start -= 1;
-    }
-    start
+    theme::tab_positions(
+        bar,
+        PlasmaMode::ALL.map(PlasmaMode::label),
+        active.index() as usize,
+    )
 }
 
 fn draw_tabs(buf: &mut Buffer, r: Rect, active: PlasmaMode, ascii: bool) {
-    theme::fill(buf, r, BAR);
-    let mut x = r.x + 1;
-    let start = tab_window_start(r.width, active.index() as usize);
-    for mode in &PlasmaMode::ALL[start..] {
-        let text = format!(" {} ", mode.label());
-        let w = (text.len() as u16).min(r.right().saturating_sub(x));
-        if w < 3 {
-            break;
-        }
-        let style = if *mode == active {
-            theme::selected()
-        } else {
-            fg(MUTED).bg(BAR)
-        };
-        write(buf, Rect::new(x, r.y, w, 1), &text, style);
-        x = x.saturating_add(w + 1);
-    }
+    let x = theme::paint_tabs(
+        buf,
+        r,
+        PlasmaMode::ALL.map(PlasmaMode::label),
+        active.index() as usize,
+    );
     draw_tab_hint(buf, r, x, ascii);
 }
 
@@ -1669,6 +1633,7 @@ mod tests {
     fn test_state(mode: PlasmaMode, ascii: bool, reduced: bool) -> SceneState<'static> {
         static EMPTY: OnceLock<BTreeMap<String, crate::model::Snapshot>> = OnceLock::new();
         SceneState {
+            tiled: false,
             tick: 45,
             clock: 1_791_072_000,
             seed: 42,

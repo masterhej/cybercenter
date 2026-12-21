@@ -502,9 +502,29 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
 }
 pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let c = Ctrl::read(st).resolved(st.tick);
-    let Some(a) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(buf, r, c);
     };
+    let a = plot.area;
+    let view = Core::new(st.camera);
+    display::present(buf, a, TAG, (c, view.key), |f| {
+        draw(f, c, view, st.camera.moving())
+    });
+    if let Some(r) = plot.summary {
+        let sample = c.sample();
+        let age = |n: f64| format!("{:.2}", n / 1000.);
+        display::legend(
+            buf,
+            a,
+            [0.754, 0.088, 0.962, 0.82],
+            &[
+                ("ICE ka", &age(sample.ice)),
+                ("AIR ka", &sample.air.map_or_else(|| "N/A".into(), age)),
+                ("MODEL", "EDC3"),
+            ],
+        );
+        return compact(buf, r, c);
+    }
     let s = receipts(c);
     display::header(
         buf,
@@ -517,10 +537,6 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         &format!("{}   /   {}   /   {}", s[0], s[4], s[5]),
         &format!("{}   /   {}   /   {}", s[1], s[2], s[3]),
     );
-    let view = Core::new(st.camera);
-    display::present(buf, a, TAG, (c, view.key), |f| {
-        draw(f, c, view, st.camera.moving())
-    });
     labels(buf, a, c);
     display::footer(
         buf,

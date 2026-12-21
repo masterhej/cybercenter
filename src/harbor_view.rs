@@ -2,6 +2,8 @@
 //! 2.5D Admiralty Hydrodynamic Model Basin with physically exact 19.47° Kelvin wave
 //! V-wakes trailing every vessel, Isometric Quay Berth Clockwork Timeline, and VTS Rose.
 
+mod basin;
+
 use crate::{
     ext_ui::{self, ExtClick, ExtCtrl, fill_rect_f, render_holo_pane, split_body},
     focus::FocusEntity,
@@ -10,7 +12,7 @@ use crate::{
     palette::Palette,
     providers::harbor::{self, HarborSnapshot, HarborSource, VesselFix},
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect, style::Color};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -34,6 +36,19 @@ fn payload(snaps: &dyn SnapshotLookup) -> Option<HarborSnapshot> {
             ExtPayload::Harbor(v) => Some((**v).clone()),
             _ => None,
         })
+}
+
+pub(crate) fn origin(st: &SceneState) -> &'static str {
+    let Some(s) = st.snapshots.get("harbor") else {
+        return "WAIT";
+    };
+    let fresh = matches!(s.ext.as_deref(), Some(ExtPayload::Harbor(h)) if h.current(st.clock));
+    match (fresh, s.error.is_some()) {
+        (true, false) => "LIVE",
+        (true, true) => "CACHED",
+        (false, true) => "ERROR",
+        (false, false) => "WAIT",
+    }
 }
 
 pub(crate) fn snapshot_for(st: &SceneState) -> HarborSnapshot {
@@ -110,17 +125,22 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         badge,
         badge_ink,
     );
-    draw_subbar(buf, r, &snap, sel, c);
-    if r.height < 8 || r.width < 24 {
+    let graphical = holo::grid::graphical(st);
+    if graphical && let Some((title, _)) = feed_notice(&snap, usize::from(view), r.width) {
+        theme::fields(buf, row(r, 1), title, bold(AMBER));
+    } else {
+        draw_subbar(buf, r, &snap, sel, c);
+    }
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
-        render_ascii(buf, main_r, &snap, sel, usize::from(view));
-    } else {
+    if graphical {
         render_holo(buf, main_r, st, &snap, sel, c);
+    } else {
+        render_ascii(buf, main_r, &snap, sel, usize::from(view));
+        draw_feed_notice(buf, main_r, &snap, usize::from(view));
     }
-    draw_feed_notice(buf, main_r, &snap, usize::from(view));
     if let Some(rail) = rail_r {
         draw_rail(buf, rail, &snap, sel);
     }
@@ -138,33 +158,53 @@ fn destination_text(v: &VesselFix) -> &str {
     v.port_dest.as_deref().unwrap_or("UNKNOWN")
 }
 
-fn feed_notice(snap: &HarborSnapshot, view: usize) -> Option<(&'static str, &'static str)> {
+fn feed_notice(
+    snap: &HarborSnapshot,
+    view: usize,
+    width: u16,
+) -> Option<(&'static str, &'static str)> {
     if snap.source == HarborSource::Demo {
         return None;
     }
+    let fit = |full: &'static str, short: &'static str| {
+        if full.len() <= usize::from(width) {
+            full
+        } else {
+            short
+        }
+    };
     if view == 1 {
         return Some((
-            "LIVE QUAY VISITS UNAVAILABLE",
-            "Port calls are not connected. Quay examples are demo-only.",
+            fit("LIVE QUAY VISITS UNAVAILABLE", "NO QUAY DATA"),
+            fit(
+                "Port calls are not connected. Quay examples are demo-only.",
+                "DEMO ONLY",
+            ),
         ));
     }
     if snap.source == HarborSource::Unavailable {
         return Some((
-            "NO CURRENT AIS POSITIONS",
-            "Waiting for a fresh Fintraffic AIS report.",
+            fit("NO CURRENT AIS POSITIONS", "NO CURRENT AIS"),
+            fit(
+                "Waiting for a fresh Fintraffic AIS report.",
+                "FINTRAFFIC AIS",
+            ),
         ));
     }
     if snap.vessels.is_empty() {
         return Some((
-            "NO FRESH VESSELS IN VIEW",
-            "Fintraffic responded; no current reports inside this basin.",
+            fit("NO FRESH VESSELS IN VIEW", "NO FRESH VESSELS"),
+            fit(
+                "No current Fintraffic reports inside this basin.",
+                "FINTRAFFIC AIS",
+            ),
         ));
     }
     None
 }
 
 fn draw_feed_notice(buf: &mut Buffer, r: Rect, snap: &HarborSnapshot, view: usize) {
-    let Some((title, detail)) = feed_notice(snap, view) else {
+    let Some((title, detail)) = feed_notice(snap, view, r.width.saturating_sub(1)) else {
         return;
     };
     write(buf, row(r, 1), &format!(" {title}"), bold(AMBER));
@@ -189,21 +229,26 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &HarborSnapshot, sel: usize, c: 
         },
     );
     let mut txt = format!(" {} | VESSELS {}", snap.region_badge, snap.vessels.len());
+    if txt.len() > usize::from(r.width) {
+        txt = format!(" VESSELS {}", snap.vessels.len());
+    }
     let available = usize::from(r.width) - if r.width >= 96 { 24 } else { 0 };
     if txt.len() + cur.len() + 3 <= available {
         txt.push_str(" | ");
         txt.push_str(&cur);
     }
-    write(buf, row(r, 1), &txt, bold(MINT));
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(
+        theme::trailing(
             buf,
             row(r, 1),
             &format!(" 19.47° KELVIN / {mode} "),
             fg(TEAL),
-        );
-    }
+        )
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &txt, bold(MINT));
 }
 
 fn live_as_of(snap: &HarborSnapshot) -> Option<i64> {
@@ -246,45 +291,47 @@ fn render_holo(
     let view = c.view % 3;
     let phase = stage25d::anim_phase(st.tick, 108);
     let sig = holo_signature(snap, view, sel, st.tick, pal);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         451,
         sig,
-        pal,
         u64::from(view),
-        |_, _| {},
+        |fb, p| {
+            if view == 0 {
+                basin::Basin::new(fb).backdrop(fb, p);
+            }
+        },
         |fb, p| match view {
             0 => draw_admiralty_basin(fb, p, snap, sel, phase),
             1 => draw_quay_timeline(fb, p, snap, phase),
             _ => draw_vts_rose(fb, p, snap, sel, phase),
         },
-    ) {
-        if let Some(v) = snap.vessels.get(sel) {
-            let mut s = format!(
-                " MMSI {} | {} ({}) | {:.2}°N {:.2}°E | SOG {} | DEST {} ",
-                v.mmsi,
-                v.name,
-                v.class,
-                v.lat,
-                v.lon,
-                speed_text(v.sog_kt),
-                destination_text(v)
-            );
-            if s.len() + 4 > usize::from(r.width) {
-                s = format!(" {}  {}  {}", v.name, v.class, speed_text(v.sog_kt));
-            }
-            if s.len() + 4 > usize::from(r.width) {
-                s = format!(" {:.16}  {}", v.name, speed_text(v.sog_kt));
-            }
-            write(
-                buf,
-                Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-                &s,
-                bold(MINT),
-            );
+    );
+    // A native plot owns the entire chamber. Status text belongs outside it,
+    // just like vessel telemetry, and must not erase the cell fallback.
+    if let Some((_, detail)) = feed_notice(snap, usize::from(view), r.width) {
+        theme::fields(buf, ext_ui::caption(r), detail, fg(MUTED));
+        return;
+    }
+    if let Some(v) = snap.vessels.get(sel) {
+        let mut s = format!(
+            " MMSI {} | {} ({}) | {:.2}°N {:.2}°E | SOG {} | DEST {} ",
+            v.mmsi,
+            v.name,
+            v.class,
+            v.lat,
+            v.lon,
+            speed_text(v.sog_kt),
+            destination_text(v)
+        );
+        if s.len() + 4 > usize::from(r.width) {
+            s = format!(" {}  {}  {}", v.name, v.class, speed_text(v.sog_kt));
         }
-    } else {
-        render_ascii(buf, r, snap, sel, usize::from(view));
+        if s.len() + 4 > usize::from(r.width) {
+            s = format!(" {:.16}  {}", v.name, speed_text(v.sog_kt));
+        }
+        theme::fields(buf, ext_ui::caption(r), &s, bold(MINT));
     }
 }
 
@@ -314,49 +361,26 @@ fn draw_admiralty_basin(
     sel: usize,
     phase: f32,
 ) {
-    let grid = color_rgb(pal.grid);
     let text = color_rgb(pal.text);
-    // Bathymetric graticule lines for Gulf of Finland (21..27°E, 59.6..60.6°N).
-    for k in 1..6 {
-        let x = fb.w as f32 * k as f32 / 6.0;
-        let y = fb.h as f32 * k as f32 / 6.0;
-        fb.line_aa(
-            (x, 20.0),
-            (x, fb.h as f32 - 20.0),
-            grid,
-            0.55,
-            0.0,
-            0.34,
-            false,
-        );
-        fb.line_aa(
-            (20.0, y),
-            (fb.w as f32 - 20.0, y),
-            grid,
-            0.55,
-            0.0,
-            0.34,
-            false,
-        );
+    let chart = basin::Basin::new(fb);
+    if chart.width < fb.w {
+        ext_ui::subpanel(fb, chart.width, fb.w - chart.width, |rose| {
+            draw_vts_rose(rose, pal, snap, sel, phase);
+        });
     }
-    let pad = 54.0;
-    let w = (fb.w as f32 - pad * 2.0).max(60.0);
-    let h = (fb.h as f32 - pad * 2.0).max(60.0);
     for (i, v) in snap.vessels.iter().take(16).enumerate() {
-        let nx = ((v.lon - 21.0) / 6.2).clamp(0.05, 0.95);
-        let ny = 1.0 - ((v.lat - 59.6) / 0.95).clamp(0.05, 0.95);
-        let px = pad + nx * w;
-        let py = pad + ny * h;
+        let (px, py) = chart.project(v.lon, v.lat);
+        let scale = chart.symbol_scale((px, py));
         let col = vessel_rgb(v, pal);
         let focused = i == sel;
         if let Some((sog, cog)) = vessel_motion(v, snap) {
             let hdg = (cog - 90.0).to_radians();
-            let wake_len = (24.0 + sog * 4.5).min(150.0);
+            let wake_len = (24.0 + sog * 3.25).min(106.0) * scale;
             draw_kelvin_wake(fb, (px, py), hdg, wake_len, col, phase + i as f32 * 0.12);
             // Forward bow velocity vector.
             let bow = (
-                px + hdg.cos() * (14.0 + sog * 1.1),
-                py + hdg.sin() * (14.0 + sog * 1.1),
+                px + hdg.cos() * (14.0 + sog * 1.1).min(58.) * scale,
+                py + hdg.sin() * (14.0 + sog * 1.1).min(58.) * scale,
             );
             fb.line_aa(
                 (px, py),
@@ -381,7 +405,7 @@ fn draw_admiralty_basin(
             fb.ring_aa(
                 px,
                 py,
-                14.0 + (phase * TAU).sin().abs() * 5.0,
+                (17.0 + (phase * TAU).sin().abs() * 5.0) * scale.max(0.55),
                 text,
                 1.3,
                 3.0,
@@ -432,11 +456,8 @@ fn draw_quay_timeline(fb: &mut PixelFb, pal: Palette, snap: &HarborSnapshot, pha
     let edge = color_rgb(pal.edge);
     let text = color_rgb(pal.text);
     let n = snap.visits.len().clamp(1, 8);
-    let rh = ((fb.h as f32 - 80.0) / n as f32).clamp(32.0, 96.0);
-    let x0 = 42.0;
-    let bw = (fb.w as f32 - 84.0).max(60.0);
+    let rows = ext_ui::BarRows::new(fb, n);
     for (i, q) in snap.visits.iter().take(n).enumerate() {
-        let y = 36.0 + i as f32 * rh;
         let frac = (q.progress_pct / 100.0).clamp(0.08, 1.0);
         let col = if q.status == "APPROACH" || q.status == "DEPARTING" {
             warn
@@ -445,17 +466,25 @@ fn draw_quay_timeline(fb: &mut PixelFb, pal: Palette, snap: &HarborSnapshot, pha
         };
         fill_rect_f(
             fb,
-            x0,
-            y + 6.0,
-            bw,
-            rh * 0.52,
+            rows.left,
+            rows.y(i),
+            rows.width,
+            rows.height,
             stage25d::scale_rgb(edge, 0.35),
             0.48,
         );
-        fill_rect_f(fb, x0, y + 6.0, bw * frac, rh * 0.52, col, 0.72);
+        fill_rect_f(
+            fb,
+            rows.left,
+            rows.y(i),
+            rows.width * frac,
+            rows.height,
+            col,
+            0.72,
+        );
         fb.dot_glow(
-            x0 + bw * frac,
-            y + 6.0 + rh * 0.26,
+            rows.left + rows.width * frac,
+            rows.center(i),
             text,
             3.2,
             9.0 + (phase * TAU).sin().abs() * 3.0,

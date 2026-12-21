@@ -10,7 +10,7 @@ use crate::{
     input::OrbitCamera,
     keymap::WidgetOp,
     scenes::SceneState,
-    theme::{self, MINT, MUTED, bold, fg},
+    theme::{self, AMBER, MINT, MUTED, TEAL, bold, fg},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::sync::OnceLock;
@@ -608,9 +608,31 @@ fn compact(b: &mut Buffer, r: Rect, c: Ctrl) {
 
 pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
     let c = current(st);
-    let Some(area) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(b, r, c);
     };
+    let area = plot.area;
+    let cam = st.camera;
+    let pose = Plate::new(0, cam).0;
+    display::present(
+        b,
+        area,
+        TAG,
+        (c, pose.sin_y.to_bits(), pose.sin_p.to_bits()),
+        |f| native(f, c, cam),
+    );
+    if let Some(r) = plot.summary {
+        let day = archive().daily[c.day];
+        let l = if day.interpolated[0] {
+            "2014 / INTERP"
+        } else {
+            "2014"
+        };
+        let r_label = if c.diff { "CHANGE / pp" } else { "2024" };
+        display::tag(b, area, [0.06, 0.096, 0.446], l, TEAL);
+        display::tag(b, area, [0.56, 0.096, 0.946], r_label, AMBER);
+        return compact(b, r, c);
+    }
     let a = archive();
     let d = a.daily[c.day];
     display::header(
@@ -633,15 +655,6 @@ pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
             d.report[1] - d.report[0]
         ),
         &receipt(c),
-    );
-    let cam = st.camera;
-    let pose = Plate::new(0, cam).0;
-    display::present(
-        b,
-        area,
-        TAG,
-        (c, pose.sin_y.to_bits(), pose.sin_p.to_bits()),
-        |f| native(f, c, cam),
     );
     labels(b, area, c);
     display::footer(

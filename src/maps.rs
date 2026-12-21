@@ -586,8 +586,12 @@ fn map_layout(r: Rect, top_rows: u16, orbital_view: bool) -> (Rect, u16, bool, b
     } else {
         r.width >= 74 && r.height >= 15
     };
-    let hint = r.width >= 38 && r.height >= 10;
-    let bottom = if side { 0 } else { 2 };
+    let hint = r.width >= if orbital_view { 38 } else { 48 } && r.height >= 10;
+    let bottom = if side {
+        0
+    } else {
+        2.min(r.height.saturating_sub(top_rows + 2))
+    };
     let body = Rect::new(
         r.x,
         r.y + top_rows,
@@ -613,6 +617,32 @@ fn detail_width(side: bool, abridged: bool, orbital_view: bool, body: Rect) -> u
     } else {
         0
     }
+}
+
+/// A list is still a list on the wall. Use the free columns for the
+/// selected target and keep row hits and map picks disjoint.
+pub(crate) fn list_layout(area: Rect, state: &SceneState) -> Option<(Rect, Rect)> {
+    if !state.tiled || area.width < 16 || area.height < 3 {
+        return None;
+    }
+    let split = (area.width / 2).clamp(20, 48).min(area.width - 7);
+    let list = Rect::new(area.x, area.y + 1, split, area.height - 1);
+    let map = Rect::new(
+        list.right() + 1,
+        list.y,
+        area.width - split - 1,
+        list.height,
+    );
+    Some((list, map))
+}
+
+pub(crate) fn list_map(buf: &mut Buffer, map: Rect, kind: Kind, state: &SceneState, s: &Snapshot) {
+    let track = state.tracking.cloned().unwrap_or_default();
+    let (i, locked) = track.selection(s, state.tick);
+    let orbital = kind == Kind::Satellites;
+    let mercator = !orbital && state.air_projection == crate::map_proj::AirProjection::Mercator;
+    let (cam, slew) = camera(&s.points, i, state.tick, &track, locked, mercator);
+    draw_map_plot(buf, map, orbital, state, &s.points, i, cam, slew);
 }
 
 pub(crate) fn render(buf: &mut Buffer, r: Rect, kind: Kind, state: &SceneState, s: &Snapshot) {
@@ -656,7 +686,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, kind: Kind, state: &SceneState, 
             r.x,
             body.bottom(),
             r.width,
-            2.min(r.height.saturating_sub(top_rows)),
+            r.bottom().saturating_sub(body.bottom() + u16::from(hint)),
         );
         compact(buf, comp_r, p, kind);
     }
@@ -752,6 +782,8 @@ fn draw_map_plot(
         if gpu_drawn {
             holo::register_rect(map);
             if slew >= 0.98
+                && map.width >= 24
+                && map.height >= 6
                 && let Some(anchor) =
                     compute_anchor_only(map, orbital_view, state.air_projection, points, i, camera)
             {
@@ -928,6 +960,34 @@ fn air_proj_overlays(
     Some(anchor)
 }
 
+// Project and hit-test on the actual raster. In particular, an unusual
+// Kitty font need not have the same aspect as a 2 by 4 Braille cell.
+fn map_dims(map: Rect) -> (f64, f64) {
+    if kitty::is_active() && kitty::runtime_caps().enabled() {
+        let (w, h) = holo::grid::pixels(map);
+        (w as f64, h as f64)
+    } else {
+        (f64::from(map.width) * 2., f64::from(map.height) * 4.)
+    }
+}
+
+fn map_cell(map: Rect, dims: (f64, f64), (px, py): (f64, f64)) -> Option<(f64, f64)> {
+    if !(0.0..dims.0).contains(&px) || !(0.0..dims.1).contains(&py) {
+        return None;
+    }
+    Some((
+        f64::from(map.x) + px * f64::from(map.width) / dims.0,
+        f64::from(map.y) + py * f64::from(map.height) / dims.1,
+    ))
+}
+
+fn pick_distance(map: Rect, dims: (f64, f64), p: (f64, f64), click: (u16, u16)) -> f64 {
+    let Some((x, y)) = map_cell(map, dims, p) else {
+        return f64::INFINITY;
+    };
+    (x - f64::from(click.0) - 0.5).hypot(y - f64::from(click.1) - 0.5)
+}
+
 fn compute_anchor_only(
     map: Rect,
     orbital_view: bool,
@@ -936,8 +996,7 @@ fn compute_anchor_only(
     i: usize,
     camera: Camera,
 ) -> Option<Position> {
-    let w = f64::from(map.width) * 2.0;
-    let h = f64::from(map.height) * 4.0;
+    let (w, h) = map_dims(map);
     let xy = if orbital_view {
         let mut globe = Globe::new_dims(w, h, camera);
         if let Some(o) = &points[i].orbit {
@@ -958,14 +1017,8 @@ fn compute_anchor_only(
             crate::map_proj::AirProj::new(w, h, camera.lat, camera.lon, camera.zoom, air_proj);
         proj.project(points[i].lat, points[i].lon)?
     };
-    let (rx, ry) = (xy.0.round(), xy.1.round());
-    if !(0.0..w).contains(&rx) || !(0.0..h).contains(&ry) {
-        return None;
-    }
-    Some(Position::new(
-        map.x + (rx as u16) / 2,
-        map.y + (ry as u16) / 4,
-    ))
+    let (x, y) = map_cell(map, (w, h), xy)?;
+    Some(Position::new(x as u16, y as u16))
 }
 
 fn draw_map_hint(buf: &mut Buffer, r: Rect, orbital_view: bool, _ascii: bool) {
@@ -1003,7 +1056,7 @@ pub(crate) fn pick_point_at(
         return None;
     }
     let track = state.tracking.cloned().unwrap_or_default();
-    if track.table || track.radar {
+    if track.radar {
         return None;
     }
     let (i, locked) = track.selection(s, state.tick);
@@ -1011,18 +1064,20 @@ pub(crate) fn pick_point_at(
     let use_mercator_slew =
         !orbital_view && state.air_projection == crate::map_proj::AirProjection::Mercator;
     let (cam, _) = camera(&s.points, i, state.tick, &track, locked, use_mercator_slew);
-    let show_proj_tabs = !orbital_view && r.width >= 34 && r.height >= 10;
-    let top_rows = 1 + u16::from(show_proj_tabs);
-    let (body, side_w, _, _) = map_layout(r, top_rows, orbital_view);
-    let map = Rect {
-        width: body.width.saturating_sub(side_w),
-        ..body
+    let map = if track.table {
+        list_layout(r, state)?.1
+    } else {
+        let show_proj_tabs = !orbital_view && r.width >= 34 && r.height >= 10;
+        let (body, side_w, _, _) = map_layout(r, 1 + u16::from(show_proj_tabs), orbital_view);
+        Rect {
+            width: body.width.saturating_sub(side_w),
+            ..body
+        }
     };
-    if col < map.x || col >= map.right() || row_y < map.y || row_y >= map.bottom() {
+    if !map.contains((col, row_y).into()) {
         return None;
     }
-    let w = f64::from(map.width) * 2.0;
-    let h = f64::from(map.height) * 4.0;
+    let (w, h) = map_dims(map);
     if orbital_view {
         pick_orbital_point((col, row_y), map, (w, h), &s.points, i, cam)
     } else {
@@ -1060,8 +1115,7 @@ fn pick_orbital_point(
         let Some((px, py)) = globe.project(pos) else {
             continue;
         };
-        let d = (f64::from(map.x) + px / 2.0 - f64::from(click.0))
-            .hypot(f64::from(map.y) + py / 4.0 - f64::from(click.1));
+        let d = pick_distance(map, dims, (px, py), click);
         if d <= 4.5 && best.is_none_or(|(_, bd)| d < bd) {
             best = Some((idx, d));
         }
@@ -1083,8 +1137,7 @@ fn pick_air_point(
         let Some((px, py)) = proj.project(p.lat, p.lon) else {
             continue;
         };
-        let d = (f64::from(map.x) + px / 2.0 - f64::from(click.0))
-            .hypot(f64::from(map.y) + py / 4.0 - f64::from(click.1));
+        let d = pick_distance(map, dims, (px, py), click);
         if d <= 4.5 && best.is_none_or(|(_, bd)| d < bd) {
             best = Some((idx, d));
         }
@@ -1407,21 +1460,38 @@ fn stamp_threat_labels_gpu(
     origins: &[((f64, f64), String)],
 ) {
     let pal = theme::pal();
-    for (xy, code) in origins {
-        if let Some((cx, cy)) = plot_to_cell(r, *xy)
-            && r.width >= 50
-            && cx + 3 < r.right()
-        {
-            write(buf, Rect::new(cx + 1, cy, 3, 1), code, fg(pal.muted));
-        }
-    }
+    // Label the focus first. Nearby country codes on a small map share
+    // a row surprisingly often and must leave the focus label intact.
     if let Some((hx, hy)) = plot_to_cell(r, host_xy)
         && r.width >= 44
-        && hx + 3 < r.right()
     {
         let tag = format!("HOST {}", host_name.chars().take(18).collect::<String>());
-        let w = (tag.len() as u16).min(r.right().saturating_sub(hx + 3));
-        write(buf, Rect::new(hx + 3, hy, w, 1), &tag, bold(pal.primary));
+        holo::grid::band(
+            buf,
+            r,
+            [
+                f32::from(hx - r.x) + 3.,
+                f32::from(hy - r.y),
+                f32::from(r.width),
+            ],
+            &[&tag, "HOST"],
+            bold(pal.primary),
+        );
+    }
+    if r.width < 50 {
+        return;
+    }
+    for (xy, code) in origins {
+        if let Some((cx, cy)) = plot_to_cell(r, *xy) {
+            holo::grid::label(
+                buf,
+                r,
+                f32::from(cx - r.x) + 1.,
+                f32::from(cy - r.y),
+                code,
+                fg(pal.muted),
+            );
+        }
     }
 }
 
@@ -1523,12 +1593,12 @@ fn compact(buf: &mut Buffer, r: Rect, p: &Point, kind: Kind) {
     );
     theme::right(buf, row(r, 0), &value, fg(TEXT));
     let second = if let Some(o) = &p.orbit {
-        format!(
-            "#{}   {:.1} min   {:.1}° inc",
-            o.norad,
-            o.period_min,
-            o.normal[2].clamp(-1., 1.).acos().to_degrees()
-        )
+        let inc = o.normal[2].clamp(-1., 1.).acos().to_degrees();
+        if r.width < 35 {
+            format!("#{}  {:.1}m  {:.1}° inc", o.norad, o.period_min, inc)
+        } else {
+            format!("#{}   {:.1} min   {:.1}° inc", o.norad, o.period_min, inc)
+        }
     } else {
         let coord = format!("{:+.2}°   {:+.2}°", p.lat, p.lon);
         if let Some(a) = &p.aircraft

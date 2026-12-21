@@ -24,7 +24,7 @@ const MIN_SPACER_GAP: u16 = 2;
 
 /// Returns the number of rows (`0..=2`) consumed by the top bar for `area`.
 pub fn height(area: Rect, state: &ViewState) -> u16 {
-    if area.width < 20 || area.height < 8 {
+    if !crate::layout::has_chrome(area) {
         return 0;
     }
     height_for_config(area, &state.config.top_bar, state.config.ticker)

@@ -182,9 +182,15 @@ impl LayoutPlan {
     }
 }
 
+/// The top bar, two footer rows and pane frame must leave at least four
+/// instrument rows. Adding chrome earlier makes plots disappear on resize.
+pub(crate) fn has_chrome(area: Rect) -> bool {
+    area.width >= 20 && area.height >= 9
+}
+
 /// Pure desk body geometry given full terminal `area` and top-bar `header_height`.
 pub fn body_rect(area: Rect, header_height: u16) -> Rect {
-    if area.width < 20 || area.height < 8 {
+    if !has_chrome(area) {
         return area;
     }
     let pad = u16::from(area.width >= 64);
@@ -480,19 +486,38 @@ pub fn solve(
     solve_anchored(mode, body, &enabled, sel, sel, pins, capacity)
 }
 
-fn command_grid_anchored(plan: &mut LayoutPlan, body: Rect, page: &[usize], selected: usize) {
-    let (max_cols, max_rows) = grid_shape(body);
-    let rows = (page.len() as u32).div_ceil(max_cols).clamp(1, max_rows);
-    for (r, row) in page
-        .chunks(max_cols as usize)
-        .take(rows as usize)
-        .enumerate()
-    {
-        let cols = row.len() as u32;
+/// Keep the same page and reading order at every aspect ratio. The
+/// terminal cell is about twice as high as it is wide. Allow for the
+/// outer border and two rows of text around a roughly 16:9 plot.
+/// Score the most stretched tile, including a short final row.
+fn grid_rows(body: Rect, count: u32) -> u32 {
+    let fit = |rows: u32| {
+        let cols = count.div_ceil(rows);
+        let w = (u32::from(body.width) + 1) / cols;
+        let h = (u32::from(body.height) + 1) / rows;
+        if w < 29 || h < 8 {
+            return u32::MAX;
+        }
+        let wide = (u32::from(body.width) + 1) / (count / rows);
+        let target = (h - 5) * 32;
+        let min = (w - 3) * 9;
+        let max = (wide - 3) * 9;
+        (min.abs_diff(target) * 100 / min.min(target))
+            .max(max.abs_diff(target) * 100 / max.min(target))
+    };
+    (1..=count).min_by_key(|&rows| fit(rows)).unwrap_or(1)
+}
+
+fn command_grid_anchored(plan: &mut LayoutPlan, body: Rect, mut page: &[usize], selected: usize) {
+    let rows = grid_rows(body, page.len() as u32);
+    for r in 0..rows {
+        let cols = (page.len() as u32).div_ceil(rows - r);
+        let (row, rest) = page.split_at(cols as usize);
         for (c, &index) in row.iter().enumerate() {
-            let rect = grid_cell(body, c as u32, r as u32, cols, rows);
+            let rect = grid_cell(body, c as u32, r, cols, rows);
             add_pane_raw(plan, index, rect, index == selected);
         }
+        page = rest;
     }
 }
 
@@ -916,19 +941,27 @@ mod tests {
         let plan = solve_anchored(
             DeskLayout::CommandGrid,
             area,
-            &[0, 1, 2, 3],
+            &[0, 1, 2, 3, 4],
             0,
             0,
             [None; 5],
             16,
         );
         let fourth = plan.panes_slice()[3].unwrap().rect;
-        assert_eq!(fourth.width, area.width);
+        let fifth = plan.panes_slice()[4].unwrap().rect;
         assert_eq!(fourth.x, area.x);
+        assert_eq!(fourth.right() + 1, fifth.x);
+        assert_eq!(fifth.right(), area.right());
         assert_eq!(fourth.bottom(), area.bottom());
+        assert_eq!(fifth.bottom(), area.bottom());
+        assert!(fourth.width > plan.panes_slice()[0].unwrap().rect.width);
         assert_eq!(
-            neighbor(&plan, DeskZone::Pane(1), Dir::Down, None),
+            neighbor(&plan, DeskZone::Pane(0), Dir::Down, None),
             Some(DeskZone::Pane(3))
+        );
+        assert_eq!(
+            neighbor(&plan, DeskZone::Pane(2), Dir::Down, None),
+            Some(DeskZone::Pane(4))
         );
     }
 
@@ -941,6 +974,35 @@ mod tests {
         let one = solve(DeskLayout::ControlDesk, outer, 2, 3, 12, 1);
         assert!(one.rail.is_none());
         assert_eq!(one.panes_slice()[0].unwrap().rect, outer);
+    }
+
+    #[test]
+    fn grid_fits_the_stage_and_balances_short_pages() {
+        let mode = DeskLayout::CommandGrid;
+        for (w, h, count, expected_rows) in [
+            (160, 47, 6, 2),
+            (160, 47, 4, 2),
+            (198, 18, 4, 1),
+            (104, 68, 6, 3),
+            (132, 31, 4, 2),
+            (80, 21, 4, 2),
+        ] {
+            let plan = solve(mode, Rect::new(1, 1, w, h), 0, 1, count, 12);
+            let tiles: Vec<_> = plan.panes_slice().iter().flatten().collect();
+            assert_eq!(tiles.len(), count);
+            assert!(tiles.iter().map(|p| p.index).eq(0..count));
+            let mut heights: Vec<_> = tiles.iter().map(|p| p.rect.y).collect();
+            heights.dedup();
+            assert_eq!(heights.len(), expected_rows, "{w}x{h}");
+            for a in &tiles {
+                assert!(a.rect.width >= 28 && a.rect.height >= 7);
+                for b in &tiles {
+                    if a.index != b.index {
+                        assert!(!a.rect.intersects(b.rect));
+                    }
+                }
+            }
+        }
     }
 
     #[test]

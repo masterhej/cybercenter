@@ -7,13 +7,13 @@ use crate::{
     holo::{
         self, color_rgb,
         fb::PixelFb,
-        stage25d::{self, Box3D, StageBox25},
+        stage25d::{self, StageBox25},
     },
     model::ExtPayload,
     palette::Palette,
     providers::kev::{KevEntry, PatchGravitySnapshot},
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::TAU;
@@ -74,11 +74,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         },
     );
     draw_subbar(buf, r, &snap, sel, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -100,11 +100,13 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &PatchGravitySnapshot, sel: usiz
         " CATALOG {} | RANSOMWARE {} | {}",
         snap.catalog_total, snap.ransomware_count, cur
     );
-    write(buf, row(r, 1), &txt, bold(CORAL));
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &txt, bold(CORAL));
 }
 
 fn render_holo(
@@ -128,11 +130,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 120),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         443,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -140,32 +142,29 @@ fn render_holo(
             1 => draw_munitions_rack(fb, p, snap, sel, phase),
             _ => draw_epss_matrix(fb, p, snap, sel, phase),
         },
-    ) {
-        if let Some(k) = snap.items.get(sel) {
-            let rw = if k.ransomware {
-                "RANSOMWARE KNOWN"
-            } else {
-                "ACTIVE EXPLOIT"
-            };
-            let s = format!(
-                " {} | {} {} | EPSS {:.1}% (P{:.1}) | DUE {} | {} ",
-                k.cve,
-                k.vendor,
-                k.product,
-                k.epss * 100.0,
-                k.percentile * 100.0,
-                k.due_date,
-                rw
-            );
-            write(
-                buf,
-                Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-                &s,
-                bold(if k.ransomware { CORAL } else { AMBER }),
-            );
-        }
-    } else {
-        render_ascii(buf, r, snap, sel);
+    );
+    if let Some(k) = snap.items.get(sel) {
+        let rw = if k.ransomware {
+            "RANSOMWARE KNOWN"
+        } else {
+            "ACTIVE EXPLOIT"
+        };
+        let s = format!(
+            " {} | {} {} | EPSS {:.1}% (P{:.1}) | DUE {} | {} ",
+            k.cve,
+            k.vendor,
+            k.product,
+            k.epss * 100.0,
+            k.percentile * 100.0,
+            k.due_date,
+            rw
+        );
+        theme::fields(
+            buf,
+            ext_ui::caption(r),
+            &s,
+            bold(if k.ransomware { CORAL } else { AMBER }),
+        );
     }
 }
 
@@ -212,22 +211,12 @@ fn draw_gravity_well(
     let yaw = 0.45 + st.camera.yaw_off;
     let pitch = (0.28 + st.camera.pitch_off).clamp(0.08, 1.15);
     let zoom = c.zoom_factor();
-    let stage = StageBox25::fit(
-        yaw,
-        pitch,
-        6.2,
-        Box3D::new(
-            -2.3 / zoom,
-            2.3 / zoom,
-            -2.05,
-            1.45,
-            -2.3 / zoom,
-            2.3 / zoom,
-        ),
-        [24.0, 18.0, 24.0, 22.0],
-        fb.w as f32,
-        fb.h as f32,
-    );
+    let outline = (0..10).flat_map(|k| {
+        let t = k as f32 / 9.;
+        let y = 1.35 - 3.35 * (1. - t).powf(1.65);
+        stage25d::ring_points((0.34 + 2.02 * t) / zoom, y)
+    });
+    let stage = StageBox25::framed(yaw, pitch, 6.2, outline, fb);
     let primary = color_rgb(pal.primary);
     let warn = color_rgb(pal.warn);
     let alert = color_rgb(pal.alert);

@@ -3,7 +3,6 @@ use crate::{
     holo::{
         self, braille, cache, color_rgb,
         fb::{self, PixelFb},
-        kitty,
         stage25d::{self as stage, Box3D, StageBox25},
     },
     model::{DeclaredStatus as Status, ServiceId, ServiceReading, Snapshot},
@@ -20,8 +19,7 @@ const STALE_LIMIT: u64 = 60 * 60;
 // Shared feed chrome and Kitty admission. All text inside registered areas uses palette ink.
 pub(super) mod lanes {
     use crate::{
-        holo::{self, fb::PixelFb, kitty, pip},
-        scenes::SceneState,
+        holo::pip,
         theme::{self, EDGE, fg},
     };
     use ratatui::{
@@ -52,22 +50,6 @@ pub(super) mod lanes {
                 area.height,
             ),
         )
-    }
-
-    pub fn panel(
-        area: Rect,
-        scene: &SceneState,
-        sig: u64,
-        draw: impl FnOnce(&mut PixelFb),
-    ) -> bool {
-        if scene.ascii || scene.reduced_color || area.width < 4 || area.height < 3 {
-            return false;
-        }
-        if !kitty::render_panel_raw(area, sig, draw) {
-            return false;
-        }
-        holo::register_rect(area);
-        true
     }
 
     pub fn overlay(buf: &mut Buffer, area: Rect, text: &str, hue: Color, gpu: bool) {
@@ -300,6 +282,10 @@ pub(crate) fn render(buf: &mut Buffer, area: Rect, scene: &SceneState) {
     };
     summary(buf, top, title.len(), &lanes, focus);
     if area.width < 40 || area.height < 12 {
+        if let Some(plot) = holo::grid::below(area, scene, 2) {
+            compact(buf, row(area, 1), focus, scene.demo);
+            return citadel(buf, plot, &lanes, scene);
+        }
         for (i, lane) in lanes.iter().enumerate() {
             compact(buf, row(area, i as u16 + 1), lane, scene.demo);
         }
@@ -693,12 +679,11 @@ fn citadel(buf: &mut Buffer, area: Rect, lanes: &[Lane], scene: &SceneState) {
         params,
         phase.to_bits().into(),
     ]);
-    let gpu = lanes::panel(area, scene, sig, |pix| {
+    let gpu = holo::grid::panel(buf, area, scene, sig, |pix| {
         draw_citadel(pix, lanes, narrow, params, phase)
     });
     let (w, h) = if gpu {
-        let caps = kitty::runtime_caps();
-        fb::fit_fb_size(area.width, area.height, caps.cell_w, caps.cell_h)
+        holo::grid::pixels(area)
     } else {
         (usize::from(area.width) * 2, usize::from(area.height) * 4)
     };
@@ -712,7 +697,9 @@ fn citadel(buf: &mut Buffer, area: Rect, lanes: &[Lane], scene: &SceneState) {
         f32::from(area.width) / w as f32,
         f32::from(area.height) / h as f32,
     );
-    captions(buf, area, lanes, &stage, scale, gpu);
+    if !scene.tiled || area.height >= 8 {
+        captions(buf, area, lanes, &stage, scale, gpu);
+    }
 }
 
 fn captions(
@@ -1135,6 +1122,7 @@ pub(crate) fn demo(snap: &mut Snapshot, widget: &crate::config::Widget) {
 #[cfg(test)]
 pub(super) fn test_scene(snapshots: &dyn crate::model::SnapshotLookup) -> SceneState<'_> {
     SceneState {
+        tiled: false,
         tick: 15,
         clock: 1_791_072_000,
         seed: 42,

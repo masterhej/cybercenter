@@ -454,9 +454,33 @@ fn probe_values(c: Ctrl, bin: usize) -> String {
 pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let c = Ctrl::read(st);
     let bin = c.selected(st.tick);
-    let Some(a) = Ctrl::canvas(r, st) else {
+    let Some(plot) = Ctrl::canvas(r, st) else {
         return compact(buf, r, c, bin);
     };
+    let a = plot.area;
+    let d = dial(st.camera).fitted(a);
+    display::present(buf, a, TAG, (c, bin, d.key()), |f| {
+        draw(f, c, bin, d, st.camera.moving())
+    });
+    if let Some(r) = plot.summary {
+        display::tag(
+            buf,
+            a,
+            [0.703, 0.629, 0.96],
+            &format!("ATS {}", c.sensor),
+            AMBER,
+        );
+        if a.height >= 9 {
+            display::tag(
+                buf,
+                a,
+                [0.7, 0.785, 0.964],
+                &format!("SOL {}", SOLS[c.sol]),
+                TEAL,
+            );
+        }
+        return compact(buf, r, c, bin);
+    }
     display::header(
         buf,
         r,
@@ -471,10 +495,6 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         ),
         &probe_values(c, bin),
     );
-    let d = dial(st.camera);
-    display::present(buf, a, TAG, (c, bin, d.key()), |f| {
-        draw(f, c, bin, d, st.camera.moving())
-    });
     labels(buf, a, c, bin);
     display::footer(
         buf,
@@ -568,7 +588,7 @@ fn pick_normalized(d: Dial, p: Point) -> Option<Pick> {
         .map(|u| Pick::Time((u * BINS as f32) as usize))
 }
 pub(super) fn pick(hit: display::Hit, st: &SceneState) -> Option<Pick> {
-    pick_normalized(dial(st.camera), hit.point)
+    pick_normalized(dial(st.camera).fitted(hit.area), hit.point)
 }
 
 #[cfg(test)]

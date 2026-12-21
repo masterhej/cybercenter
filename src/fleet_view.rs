@@ -16,7 +16,7 @@ use crate::{
     palette::Palette,
     providers::fleet::{FleetBlade, FleetSnapshot},
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::TAU;
@@ -66,18 +66,22 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     ext_ui::draw_header(
         buf,
         r,
-        " FLEET RACK / 42U CHASSIS",
+        if ext_ui::companion(split_body(r).0, st, c.view % 3) {
+            " 42U RACK  /  THERMAL GRID"
+        } else {
+            " FLEET RACK / 42U CHASSIS"
+        },
         PILLS,
         c.view % 3,
         badge,
         if snap.fault_count > 0 { CORAL } else { MINT },
     );
     draw_subbar(buf, r, &snap, sel, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -107,16 +111,18 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &FleetSnapshot, sel: usize, c: E
         snap.fault_count,
         cur
     );
-    write(
+    let reading = if r.width >= 96 {
+        let mode = if c.pinned { "LOCK" } else { "SCAN" };
+        theme::trailing(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
         buf,
-        row(r, 1),
+        reading,
         &txt,
         bold(if snap.fault_count > 0 { CORAL } else { MINT }),
     );
-    if r.width >= 96 {
-        let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL));
-    }
 }
 
 fn render_holo(
@@ -130,8 +136,10 @@ fn render_holo(
     let pal = theme::pal();
     let view = c.view % 3;
     let phase = stage25d::anim_phase(st.tick, 96);
+    let companion = ext_ui::companion(r, st, view);
     let sig = holo::sig_hash(&[
         456,
+        u64::from(companion),
         u64::from(view),
         sel as u64,
         c.zoom as u64,
@@ -140,41 +148,36 @@ fn render_holo(
         stage25d::anim_step(st.tick, 96),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         456,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
+            0 if companion => ext_ui::pair(
+                fb,
+                p,
+                |fb| draw_rack_42u_3d(fb, p, st, snap, sel, phase, c),
+                |fb| draw_thermal_grid(fb, p, snap, sel),
+            ),
             0 => draw_rack_42u_3d(fb, p, st, snap, sel, phase, c),
             1 => draw_thermal_grid(fb, p, snap, sel),
             _ => draw_fabric_bus(fb, p, snap, sel, phase),
         },
-    ) {
-        if let Some(b) = snap.blades.get(sel) {
-            let s = format!(
-                " U{:02} ({}U) {} [{}] {} | CPU {:.1}% MEM {:.1}% TEMP {:.1}°C NET {:.1}Gbps ",
-                b.unit_u,
-                b.height_u,
-                b.host,
-                b.os,
-                b.role,
-                b.cpu_pct,
-                b.mem_pct,
-                b.temp_c,
-                b.net_gbps
-            );
-            write(
-                buf,
-                Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-                &s,
-                bold(if b.fault { CORAL } else { MINT }),
-            );
-        }
-    } else {
-        render_ascii(buf, r, snap, sel);
+    );
+    if let Some(b) = snap.blades.get(sel) {
+        let s = format!(
+            " U{:02} ({}U) {} [{}] {} | CPU {:.1}% MEM {:.1}% TEMP {:.1}°C NET {:.1}Gbps ",
+            b.unit_u, b.height_u, b.host, b.os, b.role, b.cpu_pct, b.mem_pct, b.temp_c, b.net_gbps
+        );
+        theme::fields(
+            buf,
+            ext_ui::caption(r),
+            &s,
+            bold(if b.fault { CORAL } else { MINT }),
+        );
     }
 }
 
@@ -198,7 +201,7 @@ fn draw_rack_42u_3d(
     let yaw = 0.54 + st.camera.yaw_off;
     let pitch = (0.22 + st.camera.pitch_off).clamp(-0.35, 0.95);
     let zoom = c.zoom_factor();
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         yaw,
         pitch,
         6.8,
@@ -210,9 +213,7 @@ fn draw_rack_42u_3d(
             -1.25 / zoom,
             1.25 / zoom,
         ),
-        [28.0, 18.0, 28.0, 24.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     let edge = color_rgb(pal.edge);
     let text = color_rgb(pal.text);
@@ -272,7 +273,7 @@ fn draw_rack_42u_3d(
 
 fn draw_thermal_grid(fb: &mut PixelFb, pal: Palette, snap: &FleetSnapshot, sel: usize) {
     let text = color_rgb(pal.text);
-    let pad = 34.0;
+    let pad = (fb.w.min(fb.h) as f32 * 0.07).min(34.0);
     let cols = 4usize;
     let rows = snap.blades.len().div_ceil(cols).clamp(1, 4);
     let cw = (fb.w as f32 - pad * 2.0) / cols as f32;
@@ -280,11 +281,12 @@ fn draw_thermal_grid(fb: &mut PixelFb, pal: Palette, snap: &FleetSnapshot, sel: 
     for (i, b) in snap.blades.iter().take(16).enumerate() {
         let gx = i % cols;
         let gy = i / cols;
-        let x0 = pad + gx as f32 * cw + 6.0;
-        let y0 = pad + gy as f32 * rh + 6.0;
+        let gutter = (cw.min(rh) * 0.08).min(6.0);
+        let x0 = pad + gx as f32 * cw + gutter;
+        let y0 = pad + gy as f32 * rh + gutter;
         let col = blade_rgb(b, pal);
-        let bw = (cw - 12.0).max(20.0);
-        let bh = (rh - 12.0).max(20.0);
+        let bw = cw - 2.0 * gutter;
+        let bh = rh - 2.0 * gutter;
         fill_rect_f(fb, x0, y0, bw, bh, stage25d::scale_rgb(col, 0.32), 0.65);
         fill_rect_f(
             fb,

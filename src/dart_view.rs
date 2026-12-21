@@ -2,13 +2,14 @@
 //! live Pacific/Cascadia bottom-pressure buoys (`46404`, `46407`, `46411`) with
 //! M2/K1 harmonic tidal detrending + authentic March 11, 2011 Tohoku M9.1 benchmark,
 //! Pacific bathymetry wavefront map, interactive 3D abyssal column, and arrival-lag bench.
+use crate::holo::grid::format_utc;
+use crate::holo::grid::label as put_lbl;
 use crate::{
     holo::{
         self,
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, Box3D, StageBox25},
     },
     model::Snapshot,
@@ -42,13 +43,6 @@ pub(crate) fn resolved_array(snap: Option<&Snapshot>, ctrl: DartCtrl) -> Option<
         return Some(dart_reference_tohoku());
     }
     snap.and_then(|s| s.dart.clone())
-}
-
-fn format_utc(ts: u64, fmt: &str) -> String {
-    i64::try_from(ts)
-        .ok()
-        .and_then(|t| sgp4::chrono::DateTime::from_timestamp(t, 0))
-        .map_or_else(|| "--".into(), |t| t.format(fmt).to_string())
 }
 
 fn pill_style(active: bool) -> ratatui::style::Style {
@@ -116,7 +110,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     }
     let cursor_utc = ctrl.resolved_utc(&times, st.tick);
     draw_subbar(buf, r, &arr, cursor_utc, ctrl);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, &arr, &times, cursor_utc, ctrl);
@@ -132,7 +126,7 @@ fn draw_header(
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " NOAA DART / TSUNAMI ARRAY", bold(TEAL));
+    theme::fields(buf, head, " NOAA DART / TSUNAMI ARRAY", bold(TEAL));
     if r.width >= 76 {
         let x0 = head.x + 28;
         write(
@@ -178,7 +172,7 @@ fn draw_status_badge(
     };
     if r.width >= 96 {
         right(buf, row(r, 0), badge, bold(col));
-    } else if r.height > 1 {
+    } else if r.height == 2 {
         write(buf, row(r, 1), badge, bold(col));
     }
 }
@@ -204,13 +198,7 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, arr: &DartArray, cursor_utc: u64, ctrl
         format_utc(cursor_utc, "%Y-%m-%d %H:%MZ")
     );
     let max_res = arr.max_abs_residual();
-    write(
-        buf,
-        row(r, 1),
-        &left,
-        bold(if max_res >= 0.20 { CORAL } else { MINT }),
-    );
-    if r.width >= 92 {
+    let reading = if r.width >= 92 {
         let lock = if ctrl.tour_disabled || ctrl.pinned_utc.is_some() {
             "LOCK"
         } else {
@@ -219,8 +207,16 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, arr: &DartArray, cursor_utc: u64, ctrl
         let fid = arr.buoys[ctrl.buoy_focus % 3]
             .as_ref()
             .map_or("--", |b| b.id.as_str());
-        right(buf, row(r, 1), &format!(" BPR {fid} / {lock} "), fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &format!(" BPR {fid} / {lock} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
+        buf,
+        reading,
+        &left,
+        bold(if max_res >= 0.20 { CORAL } else { MINT }),
+    );
 }
 
 fn draw_body(
@@ -233,7 +229,7 @@ fn draw_body(
     ctrl: DartCtrl,
 ) {
     let wide = r.width >= 100 && r.height >= 16;
-    let body_h = r.height.saturating_sub(3);
+    let body_h = holo::grid::chart_height(r, st);
     let canvas = Rect::new(
         r.x,
         r.y + 2,
@@ -245,7 +241,7 @@ fn draw_body(
         let rail = Rect::new(canvas.right(), canvas.y, RAIL_W, canvas.height);
         draw_buoy_rail(buf, rail, st.ascii, arr, cursor_utc, ctrl);
     }
-    let foot = row(r, r.height - 1);
+    let foot = row(r, body_h + 2);
     let hint = if r.width >= 90 {
         " A/D View / W/S Time / F Tohoku-Raw / T Tour-Lock / Drag 3D Orbit / +/- Zoom | NOAA DART"
     } else {
@@ -472,13 +468,10 @@ fn render_canvas(
         u64::from(st.camera.zoom.to_bits()),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel(area, sig, |fb| {
+    if holo::grid::graphical(st) {
+        holo::grid::present(buf, area, sig, |fb| {
             draw_gpu_canvas(fb, &pal, st, arr, times, cursor_utc, ctrl, pulse_tick);
-        })
-    {
-        holo::register_rect(area);
+        });
         overlay_labels(buf, area, st, arr, times, cursor_utc, ctrl);
         return;
     }
@@ -1159,15 +1152,6 @@ fn draw_spectra_static(
     );
 }
 
-fn put_lbl(buf: &mut Buffer, area: Rect, rx: f32, ry: f32, text: &str, sty: ratatui::style::Style) {
-    let x = area.x + (rx.round().max(1.0) as u16).min(area.width.saturating_sub(2));
-    let y = area.y + (ry.round().max(0.0) as u16).min(area.height.saturating_sub(1));
-    let max_w = area.right().saturating_sub(x);
-    if max_w >= 3 {
-        write(buf, Rect::new(x, y, max_w, 1), text, sty);
-    }
-}
-
 #[allow(clippy::too_many_arguments)]
 fn overlay_labels(
     buf: &mut Buffer,
@@ -1201,7 +1185,20 @@ fn overlay_wave_labels(
     } else {
         "NE PACIFIC / CASCADIA BASIN"
     };
-    put_lbl(buf, area, aw * 0.03, ah * 0.04, map_lbl, bold(TEAL));
+    holo::grid::band(
+        buf,
+        area,
+        [aw * 0.03, ah * 0.04, aw * 0.42],
+        &[
+            map_lbl,
+            if arr.epicenter.is_some() {
+                "TOHOKU BASIN"
+            } else {
+                "CASCADIA"
+            },
+        ],
+        bold(TEAL),
+    );
     let bounds = basin_bounds(arr);
     let mbox = (aw * 0.025, ah * 0.08, aw * 0.39, ah * 0.82);
     if let Some((elat, elon)) = arr.epicenter {
@@ -1223,30 +1220,19 @@ fn overlay_wave_labels(
         put_lbl(buf, area, bx + 1.2, by - 0.5, &b.id, bold(buoy_ink(i)));
         let scale = buoy_scale(arr, ctrl);
         let ly = ah * (0.048 + i as f32 * 0.30);
-        put_lbl(
+        holo::grid::band(
             buf,
             area,
-            aw * 0.445,
-            ly,
-            &format!("DART {} {} (+/-{scale:.2}m)", b.id, b.name),
+            [aw * 0.445, ly, aw * 0.99],
+            &[
+                &format!("DART {} {} (+/-{scale:.2}m)", b.id, b.name),
+                &format!("{} +/-{scale:.2} m", b.id),
+                &b.id,
+            ],
             bold(buoy_ink(i)),
         );
     }
-    overlay_utc_ticks(buf, area, times, 0.44, 0.97, ah * 0.93);
-}
-
-fn overlay_utc_ticks(buf: &mut Buffer, area: Rect, times: &[u64], u0: f32, u1: f32, y_row: f32) {
-    let (Some(&t0), Some(&t1)) = (times.first(), times.last()) else {
-        return;
-    };
-    let span = t1.saturating_sub(t0);
-    for k in 0..=3 {
-        let f = k as f32 / 3.0;
-        let ts = t0 + ((span as f64) * f64::from(f)).round() as u64;
-        let lbl = format_utc(ts, "%H:%MZ");
-        let x = f32::from(area.width) * (u0 + f * (u1 - u0)) - if k == 3 { 6.0 } else { 0.0 };
-        put_lbl(buf, area, x, y_row, &lbl, fg(MUTED));
-    }
+    holo::grid::time_axis(buf, area, times, [0.44, 0.97, ah * 0.93], 4, "%H:%MZ");
 }
 
 fn overlay_bathy_labels(
@@ -1256,20 +1242,21 @@ fn overlay_bathy_labels(
     arr: &DartArray,
     ctrl: DartCtrl,
 ) {
-    let caps = kitty::runtime_caps();
-    let (cw, ch) = (f32::from(caps.cell_w.max(1)), f32::from(caps.cell_h.max(1)));
+    let (cw, ch) = holo::grid::cell_size(area);
     let stage = bathy_stage(
         st,
         ctrl,
         f32::from(area.width) * cw,
         f32::from(area.height) * ch,
     );
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        2.0,
-        1.0,
-        "3D ABYSSAL BPR MOORING & TSUNAMI WAVEFRONT | DRAG TO ORBIT",
+        [2.0, 1.0, f32::from(area.width) - 1.],
+        &[
+            "3D ABYSSAL BPR MOORING & TSUNAMI WAVEFRONT | DRAG TO ORBIT",
+            "3D BUOY MOORING & WAVEFRONT",
+        ],
         bold(TEAL),
     );
     for (i, slot) in arr.buoys.iter().enumerate() {
@@ -1308,25 +1295,29 @@ fn overlay_spectra_labels(
 ) {
     let (aw, ah) = (f32::from(area.width), f32::from(area.height));
     let scale = (arr.max_abs_residual() * 1.12).max(0.06);
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        aw * 0.05,
-        ah * 0.045,
-        &format!("MULTI-BUOY TSUNAMI ARRIVAL LAG COMPARISON (+/-{scale:.2}m)"),
+        [aw * 0.05, ah * 0.045, f32::from(area.width) - 1.],
+        &[
+            &format!("MULTI-BUOY TSUNAMI ARRIVAL LAG COMPARISON (+/-{scale:.2}m)"),
+            &format!("ARRIVAL LAG  +/-{scale:.2}m"),
+        ],
         bold(TEAL),
     );
     let focus = ctrl.buoy_focus % 3;
     if let Some(b) = arr.buoys[focus].as_ref() {
-        put_lbl(
+        holo::grid::band(
             buf,
             area,
-            aw * 0.05,
-            ah * 0.51,
-            &format!(
-                "DART {} {} — OBSERVED COLUMN vs HARMONIC TIDE FIT",
-                b.id, b.name
-            ),
+            [aw * 0.05, ah * 0.51, f32::from(area.width) - 1.],
+            &[
+                &format!(
+                    "DART {} {} — OBSERVED COLUMN vs HARMONIC TIDE FIT",
+                    b.id, b.name
+                ),
+                &format!("{}  COLUMN vs TIDE FIT", b.id),
+            ],
             bold(buoy_ink(focus)),
         );
         if let Some(r) = sample_at(b, cursor_utc).and_then(|s| s.residual_m)
@@ -1344,7 +1335,7 @@ fn overlay_spectra_labels(
             put_lbl(buf, area, tx, ah * 0.13, &tag, bold(buoy_ink(focus)));
         }
     }
-    overlay_utc_ticks(buf, area, times, 0.05, 0.965, ah * 0.925);
+    holo::grid::time_axis(buf, area, times, [0.05, 0.965, ah * 0.925], 4, "%H:%MZ");
 }
 
 fn render_text_fallback(

@@ -1786,18 +1786,13 @@ pub fn draw_bars_gpu(fb: &mut PixelFb, levels: &[f32], peaks: Option<&[f32]>) {
     let max_y = fb.h.saturating_sub(1) as f32;
     let max_py = fb.h.saturating_sub(2) as f32;
     for (b, slot) in bars[..count].iter_mut().enumerate() {
-        let bin = (b * levels.len() / count).min(levels.len() - 1);
+        let (mag, pk) = super::encode::bar_values(levels, peaks, b, count);
         let x0 = (b as f32 * slot_w + gap * 0.5).floor() as usize;
         let x1 = (((b + 1) as f32 * slot_w - gap * 0.5).ceil() as usize)
             .max(x0 + 1)
             .min(fb.w);
-        let mag = levels[bin].clamp(0.0, 1.0);
         let top_y = ((1.0 - mag) * max_y).round() as usize;
         min_top = min_top.min(top_y);
-        let pk = peaks
-            .and_then(|p| p.get(bin).copied())
-            .unwrap_or(0.0)
-            .clamp(0.0, 1.0);
         let py = if pk > 0.02 {
             ((1.0 - pk) * max_py).round() as usize
         } else {
@@ -1806,6 +1801,17 @@ pub fn draw_bars_gpu(fb: &mut PixelFb, levels: &[f32], peaks: Option<&[f32]>) {
         *slot = (x0, x1, top_y, py);
     }
     paint_bars_rows(fb, &bars[..count], min_top, &colors);
+    // A measured zero still has a baseline. Do not paint nonzero bars.
+    if min_top == fb.h - 1 {
+        fb.hline_1px(min_top, colors[0], 0.65, 1);
+        for frac in [0.25f32, 0.5, 0.75] {
+            let y = (fb.h as f32 * frac) as usize;
+            fb.hline_1px(y, colors[0], 0.3, 3);
+            let tick = (fb.w / 36).max(1);
+            fb.fill_rect_over(0, y, tick, 1, colors[0], 0.7);
+            fb.fill_rect_over(fb.w - tick, y, tick, 1, colors[0], 0.7);
+        }
+    }
 }
 
 fn paint_bars_rows(

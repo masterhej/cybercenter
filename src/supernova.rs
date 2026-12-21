@@ -5,7 +5,6 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, Box3D, StageBox25, lerp_rgb as mix},
     },
     input::OrbitCamera,
@@ -18,7 +17,7 @@ use ratatui::{
     layout::Rect,
     style::{Color, Style},
 };
-use std::{cell::RefCell, sync::OnceLock};
+use std::sync::OnceLock;
 
 pub(crate) const URL: &str = "https://github.com/ZwickyTransientFacility/ztfcosmodr/tree/f2412d817703b87e9503e94ce125212826305b75/dr1";
 const TAG: u16 = 1014;
@@ -715,7 +714,7 @@ fn state(st: &SceneState) -> Ctrl {
         .resolved(st.tick)
 }
 fn canvas(r: Rect, st: &SceneState) -> Option<Rect> {
-    (r.width >= 88 && r.height >= 25 && !st.ascii && !st.reduced_color)
+    (r.width >= 88 && r.height >= 25 && holo::grid::supports_plot(st))
         .then(|| Rect::new(r.x, r.y + 3, r.width, r.height - 4))
 }
 fn label(buf: &mut Buffer, a: Rect, (u, v): Pt, s: &str, style: Style) {
@@ -878,9 +877,6 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
         }
     }
 }
-thread_local! {
-    static FALLBACK_FB: RefCell<PixelFb> = RefCell::new(PixelFb::default());
-}
 fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
     let pal = theme::pal();
     let sig = holo::sig_hash(&[
@@ -893,21 +889,50 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
         color_key(color_rgb(pal.reticle)),
         color_key(color_rgb(pal.muted)),
     ]);
-    if !kitty::render_panel_raw(a, sig, |f| draw(f, c, cam)) {
-        FALLBACK_FB.with_borrow_mut(|f| {
-            f.resize_no_clear(usize::from(a.width), usize::from(a.height) * 2);
-            draw(f, c, cam);
-            f.present_halfblock(buf, a);
-        });
-    }
-    holo::register_rect(a);
-    labels(buf, a, c);
+    holo::grid::present(buf, a, sig, |f| draw(f, c, cam));
 }
 pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     if r.is_empty() {
         return;
     }
     let c = state(st);
+    if let Some((info, area)) = holo::grid::compact(r, st, canvas(r, st)) {
+        compact(buf, info, c);
+        panel(buf, area, c, st.camera);
+        let pal = theme::pal();
+        for offset in 0..BANDS.len() {
+            let i = (c.filter + offset) % BANDS.len();
+            let label = BANDS[i];
+            let p = band_chip(i);
+            holo::grid::tag(
+                buf,
+                area,
+                [p.0, p.pt(0., 0.5).1, p.2],
+                label,
+                if i == c.filter {
+                    pal.primary
+                } else {
+                    pal.muted
+                },
+            );
+        }
+        if let Some(p) = c.point() {
+            // Keep both rows of a reading clear of the filter buttons
+            // even if both positions round to the same terminal row.
+            let h = f32::from(area.height.max(1));
+            let after_chips = ((band_chip(0).pt(0., 0.5).1 * h).floor() + 1.) / h;
+            holo::grid::legend(
+                buf,
+                area,
+                [0.736, after_chips.max(0.48), 0.981, 0.956],
+                &[
+                    ("S/N", &format!("{:+.2}", p.value(true))),
+                    ("FLAG", &p.flags.to_string()),
+                ],
+            );
+        }
+        return;
+    }
     let Some(a) = canvas(r, st) else {
         compact(buf, r, c);
         return;
@@ -928,6 +953,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         fg(pal.muted),
     );
     panel(buf, a, c, st.camera);
+    labels(buf, a, c);
     write(
         buf,
         row(r, r.height - 1),
@@ -967,7 +993,7 @@ fn pick_norm(pt: Pt, a: Rect, c: Ctrl, cam: OrbitCamera) -> Option<Pick> {
         .map(|(i, _)| Pick::Exposure(i))
 }
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
-    let a = canvas(r, st)?;
+    let a = holo::grid::bounds(r, st, canvas(r, st))?;
     if !a.contains((x, y).into()) {
         return None;
     }
@@ -981,6 +1007,7 @@ pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::holo::kitty;
     use crate::{palette::ThemeId, tracking::Tracking};
     use std::collections::{BTreeMap, HashSet};
 
@@ -1156,7 +1183,7 @@ mod tests {
                 let colors: Vec<_> = buf
                     .content
                     .iter()
-                    .filter(|c| c.symbol() == "▀")
+                    .filter(|cell| crate::holo::grid::is_graphic_cell(cell))
                     .map(|c| (c.fg, c.bg))
                     .collect();
                 assert!(colors.len() > 500);

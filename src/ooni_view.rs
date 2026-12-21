@@ -14,7 +14,7 @@ use crate::{
     palette::Palette,
     providers::ooni::OoniSnapshot,
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -75,11 +75,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         },
     );
     draw_subbar(buf, r, &snap, sel, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -106,11 +106,13 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &OoniSnapshot, sel: usize, c: Ex
         " PROBES {} | CONFIRMED REGIONS {} | {}",
         snap.total_measurements, snap.confirmed_regions, cur
     );
-    write(buf, row(r, 1), &txt, bold(CORAL));
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL));
-    }
+        theme::trailing(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &txt, bold(CORAL));
 }
 
 fn render_holo(
@@ -134,11 +136,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 96),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         447,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -146,25 +148,22 @@ fn render_holo(
             1 => draw_test_matrix(fb, p, snap, sel),
             _ => draw_signal_arcs(fb, p, snap, sel),
         },
-    ) {
-        if let Some(x) = snap.cores.get(sel) {
-            let s = format!(
-                " {} [{}] | OK {:.1}% | ANOMALY {:.1}% | CONFIRMED BLOCK {:.1}% ({} probes) ",
-                x.country, x.cc, x.ok_pct, x.anomaly_pct, x.confirmed_pct, x.measurements
-            );
-            write(
-                buf,
-                Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-                &s,
-                bold(if x.confirmed_pct >= 10.0 {
-                    CORAL
-                } else {
-                    AMBER
-                }),
-            );
-        }
-    } else {
-        render_ascii(buf, r, snap, sel);
+    );
+    if let Some(x) = snap.cores.get(sel) {
+        let s = format!(
+            " {} [{}] | OK {:.1}% | ANOMALY {:.1}% | CONFIRMED BLOCK {:.1}% ({} probes) ",
+            x.country, x.cc, x.ok_pct, x.anomaly_pct, x.confirmed_pct, x.measurements
+        );
+        theme::fields(
+            buf,
+            ext_ui::caption(r),
+            &s,
+            bold(if x.confirmed_pct >= 10.0 {
+                CORAL
+            } else {
+                AMBER
+            }),
+        );
     }
 }
 
@@ -180,14 +179,12 @@ fn draw_fault_cores_3d(
     let yaw = 0.48 + st.camera.yaw_off;
     let pitch = (0.34 + st.camera.pitch_off).clamp(0.10, 1.15);
     let zoom = c.zoom_factor();
-    let stage = StageBox25::fit(
+    let stage = StageBox25::chamber(
         yaw,
         pitch,
         6.4,
         Box3D::new(-2.8 / zoom, 2.8 / zoom, 0.0, 2.0, -1.0, 1.0),
-        [24.0, 22.0, 24.0, 26.0],
-        fb.w as f32,
-        fb.h as f32,
+        fb,
     );
     let primary = color_rgb(pal.primary);
     let warn = color_rgb(pal.warn);

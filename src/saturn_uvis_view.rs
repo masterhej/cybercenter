@@ -10,7 +10,6 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, OrthoCam25},
     },
     palette::Palette,
@@ -82,7 +81,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let sample = saturn_uvis_data::archive()[idx];
     draw_header(buf, r, c);
     draw_subbar(buf, r, sample, c);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, idx, sample, c);
@@ -91,7 +90,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
 fn draw_header(buf: &mut Buffer, r: Rect, c: SaturnUvisCtrl) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " CASSINI UVIS / SATURN RINGS", bold(TEAL));
+    theme::fields(buf, head, " CASSINI UVIS / SATURN RINGS", bold(TEAL));
     if r.width >= 82 {
         let x0 = head.x + 30;
         write(
@@ -139,9 +138,19 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, s: Sample, c: SaturnUvisCtrl) {
         tau,
         sun_km
     );
-    write(
+    let reading = if r.width >= 96 {
+        let lock = if c.tour_disabled || c.pinned_idx.is_some() {
+            "LOCK"
+        } else {
+            "SCAN"
+        };
+        theme::trailing(buf, row(r, 1), &format!(" B=7.36deg / {lock} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
         buf,
-        row(r, 1),
+        reading,
         &line,
         bold(if s.tau_e5 >= DETECTABLE_TAU_MAX {
             CORAL
@@ -149,14 +158,6 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, s: Sample, c: SaturnUvisCtrl) {
             MINT
         }),
     );
-    if r.width >= 96 {
-        let lock = if c.tour_disabled || c.pinned_idx.is_some() {
-            "LOCK"
-        } else {
-            "SCAN"
-        };
-        right(buf, row(r, 1), &format!(" B=7.36deg / {lock} "), fg(TEAL));
-    }
 }
 
 fn draw_body(
@@ -175,7 +176,7 @@ fn draw_body(
         body.width
     };
     let main_r = Rect::new(body.x, body.y, main_w, body.height);
-    if st.ascii || st.reduced_color {
+    if !holo::grid::graphical(st) {
         render_ascii(buf, main_r, idx, sample);
     } else {
         render_visual(buf, main_r, st, idx, sample, c);
@@ -208,12 +209,10 @@ fn render_visual(
         stage25d::anim_step(st.tick, 60),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if kitty::render_panel(area, sig, |fb| draw_scene_fb(fb, st, sample, c, pal)) {
-        holo::register_rect(area);
+    holo::grid::present(buf, area, sig, |fb| draw_scene_fb(fb, st, sample, c, pal));
+    if !st.tiled || (area.width >= 64 && area.height >= 14) {
         overlay_labels(buf, area, sample, c);
-        return;
     }
-    render_ascii(buf, area, idx, sample);
 }
 
 fn draw_scene_fb(

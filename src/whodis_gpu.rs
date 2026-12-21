@@ -94,20 +94,12 @@ pub(crate) fn curved_conduit(
 // ============================================================================
 
 fn draw_citadel_3d(fb: &mut PixelFb, ink: WhodisInk, d: &WhodisDossier, args: RenderArgs) {
-    let w = fb.w as f32;
-    let h = fb.h as f32;
     let yaw = 0.42 + args.yaw + args.phase * TAU * 0.25;
     let pitch = (0.36 + args.pitch).clamp(0.12, 1.05);
-    let bounds = Box3D::new(-1.32, 1.32, -0.64, 0.78, -1.32, 1.32);
-    let stage = StageBox25::fit(
-        yaw,
-        pitch,
-        3.15 / args.zoom.clamp(0.72, 1.75),
-        bounds,
-        [w * 0.03, h * 0.05, w * 0.03, h * 0.05],
-        w,
-        h,
-    );
+    let outline = stage25d::ring_points(1.23, -0.62)
+        .chain(stage25d::ring_points(1.16, 0.28))
+        .chain(stage25d::ring_points(0.64, 0.68));
+    let stage = StageBox25::framed(yaw, pitch, 3.15 / args.zoom.clamp(0.72, 1.75), outline, fb);
     draw_citadel_floor(fb, &stage, ink, d, args.phase);
     draw_citadel_rings(fb, &stage, ink);
     draw_citadel_core(fb, &stage, ink, d, args.phase);

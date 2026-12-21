@@ -13,7 +13,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, report: &ThreatReport, state: &S
         return;
     }
     summary_strip(buf, r, report, state.observer);
-    let gap = if r.height >= 13 { 3 } else { 2 };
+    let gap = if !state.tiled && r.height >= 13 { 3 } else { 2 };
     let area = Rect::new(r.x, r.y + gap, r.width, r.height.saturating_sub(gap));
     if area.is_empty() {
         return;
@@ -113,6 +113,9 @@ fn fullscreen_layout(buf: &mut Buffer, area: Rect, report: &ThreatReport, state:
 }
 
 fn compact_layout(buf: &mut Buffer, area: Rect, report: &ThreatReport, state: &SceneState) {
+    if tile_map(buf, area, report, state) {
+        return;
+    }
     let geo = report
         .indicators
         .as_ref()
@@ -166,6 +169,40 @@ fn compact_layout(buf: &mut Buffer, area: Rect, report: &ThreatReport, state: &S
             );
         }
     }
+}
+
+fn tile_map(buf: &mut Buffer, area: Rect, report: &ThreatReport, state: &SceneState) -> bool {
+    if state.tiled
+        && area.height >= 2
+        && let Some(ind) = report
+            .indicators
+            .as_ref()
+            .filter(|s| !s.countries.is_empty())
+    {
+        let map_h = area.height.min((area.width / 4).max(4));
+        let map = Rect {
+            height: map_h,
+            ..area
+        };
+        crate::maps::threat_attack_map(buf, map, ind, state.observer, state.tick, state.ascii);
+        let rank = Rect::new(area.x, map.bottom(), area.width, area.height - map_h);
+        if rank.height >= 2 {
+            leaderboard(buf, rank, report.sources.as_deref(), state.ascii);
+        } else if !rank.is_empty() {
+            write(
+                buf,
+                rank,
+                &format!(
+                    "{} COUNTRIES / {} VECTORS",
+                    ind.countries.len(),
+                    ind.families.len()
+                ),
+                fg(TEAL),
+            );
+        }
+        return true;
+    }
+    false
 }
 
 fn attack_theater(buf: &mut Buffer, r: Rect, s: &Indicators, state: &SceneState) {

@@ -2,6 +2,7 @@
 //! interactive drag-orbit 3D Fresnel Earth globe with moving lunar umbra/annularity corridor,
 //! optical Solar Corona / Diamond-Ring / Annular Ring-of-Fire simulator,
 //! high-zoom regional ground track, and totality/width/geometry bench.
+use crate::holo::grid::label as put_lbl;
 use crate::{
     eclipse_data::{self, Eclipse},
     holo::{
@@ -9,7 +10,7 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty, stage25d,
+        stage25d,
     },
     maps::{Globe, globe_coast_rings, globe_graticule_rings},
     orbit::{Vec3, add, scale},
@@ -57,7 +58,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let idx = ctrl.resolved_step(timed.len(), st.tick);
     draw_header(buf, r, st, ec, ctrl);
     draw_subbar(buf, r, ec, idx, ctrl);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, &cat, ec, idx, ctrl);
@@ -66,7 +67,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
 fn draw_header(buf: &mut Buffer, r: Rect, st: &SceneState, ec: &Eclipse, ctrl: EclipseCtrl) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    write(buf, head, " NASA GSFC / SOLAR ECLIPSE", bold(TEAL));
+    theme::fields(buf, head, " NASA GSFC / SOLAR ECLIPSE", bold(TEAL));
     if r.width >= 76 {
         let x0 = head.x + 28;
         write(
@@ -101,7 +102,7 @@ fn draw_header(buf: &mut Buffer, r: Rect, st: &SceneState, ec: &Eclipse, ctrl: E
     };
     if r.width >= 96 {
         right(buf, head, &badge, bold(col));
-    } else if r.height > 1 {
+    } else if r.height == 2 {
         write(buf, row(r, 1), &badge, bold(col));
     }
 }
@@ -123,25 +124,27 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, ec: &Eclipse, idx: usize, ctrl: Eclips
         s.width_km,
         s.ratio
     );
-    write(
-        buf,
-        row(r, 1),
-        &left,
-        bold(if ec.annular { AMBER } else { MINT }),
-    );
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let lock = if ctrl.tour_disabled || ctrl.pinned_step.is_some() {
             "LOCK"
         } else {
             "SWEEP"
         };
-        right(
+        theme::trailing(
             buf,
             row(r, 1),
             &format!(" {}/{} / {lock} ", idx + 1, timed.len()),
             fg(TEAL),
-        );
-    }
+        )
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
+        buf,
+        reading,
+        &left,
+        bold(if ec.annular { AMBER } else { MINT }),
+    );
 }
 
 fn draw_body(
@@ -154,7 +157,7 @@ fn draw_body(
     ctrl: EclipseCtrl,
 ) {
     let wide = r.width >= 100 && r.height >= 16;
-    let body_h = r.height.saturating_sub(3);
+    let body_h = holo::grid::chart_height(r, st);
     let canvas = Rect::new(
         r.x,
         r.y + 2,
@@ -166,7 +169,7 @@ fn draw_body(
         let rail = Rect::new(canvas.right(), canvas.y, RAIL_W, canvas.height);
         draw_eclipse_rail(buf, rail, st.demo, cat, ec, idx, ctrl);
     }
-    let foot = row(r, r.height - 1);
+    let foot = row(r, body_h + 2);
     let hint = if r.width >= 92 {
         " A/D View / W/S UT Step / F Eclipse / T Tour-Lock / Drag 3D Globe / +/- Zoom | NASA GSFC"
     } else {
@@ -365,13 +368,10 @@ fn render_canvas(
         u64::from(st.camera.zoom.to_bits()),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel(area, sig, |fb| {
+    if holo::grid::graphical(st) {
+        holo::grid::present(buf, area, sig, |fb| {
             draw_gpu_canvas(fb, &pal, st, ec, idx, ctrl, pulse_tick);
-        })
-    {
-        holo::register_rect(area);
+        });
         overlay_labels(buf, area, st, ec, idx, ctrl);
         return;
     }
@@ -1067,15 +1067,6 @@ fn draw_alt_width_static(
     }
 }
 
-fn put_lbl(buf: &mut Buffer, area: Rect, rx: f32, ry: f32, text: &str, sty: ratatui::style::Style) {
-    let x = area.x + (rx.round().max(1.0) as u16).min(area.width.saturating_sub(2));
-    let y = area.y + (ry.round().max(0.0) as u16).min(area.height.saturating_sub(1));
-    let max_w = area.right().saturating_sub(x);
-    if max_w >= 3 {
-        write(buf, Rect::new(x, y, max_w, 1), text, sty);
-    }
-}
-
 fn overlay_labels(
     buf: &mut Buffer,
     area: Rect,
@@ -1091,40 +1082,50 @@ fn overlay_labels(
     let s = ec.timed_samples()[idx];
     match ctrl.view {
         EclipseView::UmbraGlobe3D => {
-            put_lbl(
+            holo::grid::band(
                 buf,
                 area,
-                2.0,
-                1.0,
-                &format!("{} — 3D UMBRA GLOBE | DRAG TO ORBIT", ec.title),
+                [2.0, 1.0, aw * 0.61],
+                &[
+                    &format!("{} — 3D UMBRA GLOBE | DRAG TO ORBIT", ec.title),
+                    &ec.title,
+                    "UMBRA GLOBE",
+                ],
                 bold(TEAL),
             );
-            put_lbl(
+            holo::grid::band(
                 buf,
                 area,
-                aw * 0.64,
-                ah * 0.06,
-                if ec.annular {
-                    "ANNULAR RING OPTICS"
-                } else {
-                    "SOLAR CORONA & DIAMOND RING"
-                },
+                [aw * 0.64, ah * 0.06, aw * 0.99],
+                &[
+                    if ec.annular {
+                        "ANNULAR RING OPTICS"
+                    } else {
+                        "SOLAR CORONA & DIAMOND RING"
+                    },
+                    if ec.annular {
+                        "ANNULAR RING"
+                    } else {
+                        "SOLAR CORONA"
+                    },
+                ],
                 bold(if ec.annular { AMBER } else { MINT }),
             );
-            put_lbl(
+            holo::grid::band(
                 buf,
                 area,
-                aw * 0.64,
-                ah * 0.468,
-                &format!("MOON/SUN RATIO {:.3}", s.ratio),
+                [aw * 0.64, ah * 0.468, aw * 0.99],
+                &[
+                    &format!("MOON/SUN RATIO {:.3}", s.ratio),
+                    &format!("RATIO {:.3}", s.ratio),
+                ],
                 fg(TEAL),
             );
-            put_lbl(
+            holo::grid::band(
                 buf,
                 area,
-                aw * 0.625,
-                ah * 0.515,
-                "CENTRAL DURATION PROFILE",
+                [aw * 0.625, ah * 0.515, aw * 0.99],
+                &["CENTRAL DURATION PROFILE", "DURATION"],
                 bold(AMBER),
             );
         }
@@ -1159,12 +1160,15 @@ fn corridor_cities(code: &str) -> &'static [(&'static str, f64, f64)] {
 
 fn overlay_corridor_labels(buf: &mut Buffer, area: Rect, ec: &Eclipse, idx: usize) {
     let (aw, ah) = (f32::from(area.width), f32::from(area.height));
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        aw * 0.04,
-        ah * 0.04,
-        &format!("{} — GROUND TRACK ({})", ec.title, ec.region),
+        [aw * 0.04, ah * 0.04, f32::from(area.width) - 1.],
+        &[
+            &format!("{} — GROUND TRACK ({})", ec.title, ec.region),
+            &format!("{} / GROUND TRACK", ec.title),
+            "GROUND TRACK",
+        ],
         bold(TEAL),
     );
     let bounds = corridor_bounds(ec);
@@ -1194,12 +1198,14 @@ fn overlay_optics_labels(buf: &mut Buffer, area: Rect, ec: &Eclipse, idx: usize)
         &format!("CENTRAL DURATION (MAX {})", Eclipse::format_dur(max_d)),
         bold(MINT),
     );
-    put_lbl(
+    holo::grid::band(
         buf,
         area,
-        aw * 0.05,
-        ah * 0.505,
-        &format!("SOLAR ALTITUDE (TEAL 0..90deg) & SHADOW WIDTH (AMBER 0..{max_w:.0}km)"),
+        [aw * 0.05, ah * 0.505, f32::from(area.width) - 1.],
+        &[
+            &format!("SOLAR ALTITUDE (TEAL 0..90deg) & SHADOW WIDTH (AMBER 0..{max_w:.0}km)"),
+            "SOLAR ALTITUDE / SHADOW WIDTH",
+        ],
         bold(AMBER),
     );
     let s = timed[idx];

@@ -22,6 +22,14 @@ Use `tools/make_ocean_cargo_coasts.py` with the published `ne_10m_land.zip`
 and the destination `coasts.txt` (PyShp and Shapely required). Geometries are
 clipped and simplified for display; these are not nautical charts.
 
+Harbor Basin uses a wider crop of the same [Natural Earth land polygons](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/).
+It covers the western edge of the Fintraffic basin and leaves room around the vessel markers.
+Recreate the offline backdrop with PyShp, Shapely and the pinned v5.1.1 archive.
+
+```sh
+python tools/make_cascadia_gps_coast.py --harbor ne_10m_land.zip src/providers/fixtures/ocean_ais/harbor-coast.txt
+```
+
 ## Annual transit layer
 
 `ocean-lanes.bin` is a reduced **all-vessel** historical observation product,

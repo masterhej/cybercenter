@@ -14,7 +14,7 @@ use crate::{
     palette::Palette,
     providers::ct_logs::CtFrontierSnapshot,
     scenes::SceneState,
-    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{FRAC_PI_2, TAU};
@@ -90,11 +90,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         if snap.homoglyph_hits > 0 { CORAL } else { MINT },
     );
     draw_subbar(buf, r, &snap, sel, c);
-    if r.height < 8 || r.width < 24 {
+    if !crate::holo::grid::fits(r, st) {
         return;
     }
     let (main_r, rail_r) = split_body(r);
-    if st.ascii || st.reduced_color {
+    if !crate::holo::grid::graphical(st) {
         render_ascii(buf, main_r, &snap, sel);
     } else {
         render_holo(buf, main_r, st, &snap, sel, c);
@@ -119,16 +119,18 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &CtFrontierSnapshot, sel: usize,
         snap.homoglyph_hits,
         cur
     );
-    write(
+    let reading = if r.width >= 96 {
+        let mode = if c.pinned { "LOCK" } else { "SCAN" };
+        theme::trailing(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL))
+    } else {
+        row(r, 1)
+    };
+    theme::fields(
         buf,
-        row(r, 1),
+        reading,
         &txt,
         bold(if snap.homoglyph_hits > 0 { AMBER } else { MINT }),
     );
-    if r.width >= 96 {
-        let mode = if c.pinned { "LOCK" } else { "SCAN" };
-        right(buf, row(r, 1), &format!(" DRAG 3D / {mode} "), fg(TEAL));
-    }
 }
 
 fn render_holo(
@@ -152,11 +154,11 @@ fn render_holo(
         stage25d::anim_step(st.tick, 108),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if render_holo_pane(
-        r,
+    render_holo_pane(
+        buf,
+        ext_ui::chamber(r),
         445,
         sig,
-        pal,
         u64::from(view),
         |_, _| {},
         |fb, p| match view {
@@ -164,26 +166,23 @@ fn render_holo(
             1 => draw_issuance_press(fb, p, snap, phase),
             _ => draw_homoglyph_chamber(fb, p, snap, sel),
         },
-    ) {
-        if let Some(ct) = snap.certs.get(sel) {
-            let tag = if ct.watch_hit {
-                "HOMOGLYPH ALERT!"
-            } else {
-                "VERIFIED LEAF"
-            };
-            let s = format!(
-                " {} | ISSUER {} | SANs {} | LOG {} | {} ",
-                ct.domain, ct.issuer, ct.san_count, ct.log_name, tag
-            );
-            write(
-                buf,
-                Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
-                &s,
-                bold(if ct.watch_hit { CORAL } else { MINT }),
-            );
-        }
-    } else {
-        render_ascii(buf, r, snap, sel);
+    );
+    if let Some(ct) = snap.certs.get(sel) {
+        let tag = if ct.watch_hit {
+            "HOMOGLYPH ALERT!"
+        } else {
+            "VERIFIED LEAF"
+        };
+        let s = format!(
+            " {} | ISSUER {} | SANs {} | LOG {} | {} ",
+            ct.domain, ct.issuer, ct.san_count, ct.log_name, tag
+        );
+        theme::fields(
+            buf,
+            ext_ui::caption(r),
+            &s,
+            bold(if ct.watch_hit { CORAL } else { MINT }),
+        );
     }
 }
 
@@ -199,15 +198,10 @@ fn draw_merkle_pyramid(
     let yaw = 0.55 + st.camera.yaw_off + phase * 0.25;
     let pitch = (0.36 + st.camera.pitch_off).clamp(0.10, 1.15);
     let zoom = c.zoom_factor();
-    let stage = StageBox25::fit(
-        yaw,
-        pitch,
-        6.2,
-        Box3D::new(-2.1 / zoom, 2.1 / zoom, 0.0, 2.5, -2.1 / zoom, 2.1 / zoom),
-        [26.0, 22.0, 26.0, 26.0],
-        fb.w as f32,
-        fb.h as f32,
-    );
+    let outline = [(1.85 / zoom, 0.0), (0.30 / zoom, 1.95)]
+        .into_iter()
+        .flat_map(|(r, y)| Box3D::new(-r, r, y, y + 0.24, -r, r).corners());
+    let stage = StageBox25::framed(yaw, pitch, 6.2, outline, fb);
     let primary = color_rgb(pal.primary);
     let secondary = color_rgb(pal.secondary);
     let warn = color_rgb(pal.warn);
@@ -312,9 +306,8 @@ fn draw_homoglyph_chamber(fb: &mut PixelFb, pal: Palette, snap: &CtFrontierSnaps
     let alert = color_rgb(pal.alert);
     let warn = color_rgb(pal.warn);
     let n = snap.certs.len().clamp(1, 10);
-    let rh = ((fb.h as f32 - 70.0) / n as f32).clamp(24.0, 80.0);
+    let rows = ext_ui::BarRows::new(fb, n);
     for (i, ct) in snap.certs.iter().take(n).enumerate() {
-        let y = 32.0 + i as f32 * rh;
         let risk = if ct.watch_hit {
             0.92
         } else if ct.san_count >= 8 {
@@ -329,17 +322,17 @@ fn draw_homoglyph_chamber(fb: &mut PixelFb, pal: Palette, snap: &CtFrontierSnaps
         } else {
             primary
         };
-        let bw = (fb.w as f32 - 80.0) * risk;
+        let bw = rows.width * risk;
         fill_rect_f(
             fb,
-            36.0,
-            y + 6.0,
+            rows.left,
+            rows.y(i),
             bw,
-            rh * 0.56,
+            rows.height,
             col,
             if i == sel { 0.88 } else { 0.48 },
         );
-        fb.dot_glow(36.0 + bw, y + 6.0 + rh * 0.28, col, 3.0, 9.0, 0.92, true);
+        fb.dot_glow(rows.left + bw, rows.center(i), col, 3.0, 9.0, 0.92, true);
     }
 }
 

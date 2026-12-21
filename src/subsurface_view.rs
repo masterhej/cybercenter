@@ -10,7 +10,6 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty,
         stage25d::{self, OrthoCam25},
     },
     palette::Palette,
@@ -52,7 +51,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let c = ctrl(st);
     draw_header(buf, r, c);
     draw_subbar(buf, r, st.tick, c);
-    if r.height < 8 || r.width < 24 {
+    if !holo::grid::fits(r, st) {
         return;
     }
     draw_body(buf, r, st, c);
@@ -65,7 +64,7 @@ fn draw_header(buf: &mut Buffer, r: Rect, c: SubsurfaceCtrl) {
         SubsurfaceMode::MarsRimfax => " MARS 2020 / RIMFAX SUBSURFACE",
         SubsurfaceMode::ApolloHfe => " APOLLO HFE / LUNAR BOREHOLE",
     };
-    write(buf, head, title, bold(TEAL));
+    theme::fields(buf, head, title, bold(TEAL));
     if r.width >= 82 {
         let x0 = head.x + 32;
         write(
@@ -119,20 +118,22 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, tick: u64, c: SubsurfaceCtrl) {
             )
         }
     };
-    write(buf, row(r, 1), &line, bold(MINT));
-    if r.width >= 96 {
+    let reading = if r.width >= 96 {
         let lock = if c.tour_disabled || c.pinned_step.is_some() {
             "LOCK"
         } else {
             "SCAN"
         };
-        right(
+        theme::trailing(
             buf,
             row(r, 1),
             &format!(" [F] SWAP WORLD / {lock} "),
             fg(TEAL),
-        );
-    }
+        )
+    } else {
+        row(r, 1)
+    };
+    theme::fields(buf, reading, &line, bold(MINT));
 }
 
 fn draw_body(buf: &mut Buffer, r: Rect, st: &SceneState, c: SubsurfaceCtrl) {
@@ -144,7 +145,7 @@ fn draw_body(buf: &mut Buffer, r: Rect, st: &SceneState, c: SubsurfaceCtrl) {
         body.width
     };
     let main_r = Rect::new(body.x, body.y, main_w, body.height);
-    if st.ascii || st.reduced_color {
+    if !holo::grid::graphical(st) {
         render_ascii(buf, main_r, st.tick, c);
     } else {
         render_visual(buf, main_r, st, c);
@@ -176,12 +177,10 @@ fn render_visual(buf: &mut Buffer, area: Rect, st: &SceneState, c: SubsurfaceCtr
         stage25d::anim_step(st.tick, 60),
         u64::from(holo::palette_hash(pal)),
     ]);
-    if kitty::render_panel(area, sig, |fb| draw_scene_fb(fb, st, step, c, pal)) {
-        holo::register_rect(area);
+    holo::grid::present(buf, area, sig, |fb| draw_scene_fb(fb, st, step, c, pal));
+    if !st.tiled || (area.width >= 64 && area.height >= 14) {
         overlay_labels(buf, area, c);
-        return;
     }
-    render_ascii(buf, area, st.tick, c);
 }
 
 fn draw_scene_fb(fb: &mut PixelFb, st: &SceneState, step: usize, c: SubsurfaceCtrl, pal: Palette) {
