@@ -2,12 +2,13 @@
 
 <h1>C Y B E R C E N T E R</h1>
 
-<p><strong>A native HiDPI Linux, macOS &amp; Windows terminal control wall.</strong><br>
-116 channels across 10 topics and 42 collections powered by the SIMD/multi-threaded <strong>HOLOCORE v3</strong> Kitty GPU + Braille pixel engine — combining beyond-<code>btop</code> 6-page hardware telemetry, live multi-city weather &amp; Doppler storm radar, live commercial AIS shipping radar, real-time PipeWire/PulseAudio/Core Audio/WASAPI DSP, local operator &amp; SRE diagnostics, keyless planetary/space/earth/cyber/RF feeds, <strong>BLACK BOX Chrono-DVR</strong> time-travel scrubbing, <strong>SYNAPSE LENS</strong> cross-channel brushing, and volumetric GPU visualizers in one zero-dependency native Rust binary.<br>
+<p><strong>A native HiDPI terminal control wall for Linux, macOS and Windows.</strong><br>
+Keep CPU and GPU usage, your forecast and storm radar on one screen. Open any panel full screen, or switch to flight paths, satellite orbits and the rings of Saturn.<br>
+Choose from <strong>116 channels</strong> across 10 topics and 42 collections. One Rust binary includes the HOLOCORE v3 engine with Kitty graphics and a Braille fallback.<br>
 By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com"><strong>CYBERFRACTURE.COM</strong></a>.</p>
 
 <p>
-  <a href="https://github.com/masterhej/cybercenter/releases/download/v1.14.0/cybercenter-showcase.mp4"><img src="https://img.shields.io/badge/Showcase_Video-Watch_62s_1080p_Demo-00e5a0?style=for-the-badge&amp;logo=vlcmediaplayer&amp;logoColor=0b1114" alt="Watch 62s 1080p Showcase Video"></a>
+  <a href="https://github.com/masterhej/cybercenter/releases/download/v1.15.0/cybercenter-showcase.mp4"><img src="https://img.shields.io/badge/Showcase-Download_1080p_MP4-00e5a0?style=for-the-badge&amp;logo=vlcmediaplayer&amp;logoColor=0b1114" alt="Download the Cybercenter v1.15.0 showcase in 1080p"></a>
   <a href="https://github.com/masterhej/cybercenter/releases/latest"><img src="https://img.shields.io/github/v/release/masterhej/cybercenter?style=for-the-badge&amp;color=38bdf8&amp;label=Release" alt="Latest Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-8b5cf6?style=for-the-badge" alt="License AGPL-3.0-or-later"></a>
 </p>
@@ -22,29 +23,17 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
   <a href="https://cyberfracture.com"><img src="https://img.shields.io/badge/CYBERFRACTURE.COM-111827?style=flat" alt="CYBERFRACTURE.COM"></a>
 </p>
 
-<a href="docs/shot-control-wall.png">
-  <img src="docs/shot-control-wall.png" width="100%" alt="Home with the topic directory and six channels including Global Tracking and Weather Radar">
-</a>
-
-<p><a href="#find-a-channel"><strong>Find a channel</strong></a> &nbsp;·&nbsp; <a href="docs/channel-index.md">Browse all 116 channels</a> &nbsp;·&nbsp; <a href="docs/places.md">Browse places</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
-
-<details>
-<summary>Watch the v1.12.0 showcase with the earlier dashboard</summary>
-
-<a href="docs/cybercenter-showcase.mp4">
-  <img src="docs/cybercenter-showcase.gif" width="100%" alt="Cybercenter v1.12.0 animated showcase — 24-Channel Control Wall, System Telemetry (CPU, Cores, RAM, GPU, Net & Disk I/O), Live Multi-City Weather & 7-Day Forecast, Doppler Weather Radar, GPU Radial Gauges, Orbital Objects 3D SGP4, Saturn Rings 3D, and Volumetric Plasma">
+<a href="https://github.com/masterhej/cybercenter/releases/download/v1.15.0/cybercenter-showcase.mp4">
+  <img src="docs/cybercenter-showcase.gif" width="100%" alt="Cybercenter v1.15.0 demo with a six-panel dashboard, CPU and GPU telemetry, a seven-day forecast, storm radar, Mars terrain, satellite tracking, Saturn’s rings and the audio analyzer">
 </a>
 
 <p>
-  <sub>
-    <strong><a href="docs/cybercenter-showcase.mp4">▶ Open full 62-second 1080p @ 30 FPS showcase video (with audio — in-repo MP4)</a></strong>
-    &nbsp;·&nbsp;
-    <a href="https://github.com/masterhej/cybercenter/releases/download/v1.14.0/cybercenter-showcase.mp4"><strong>Direct HD MP4 Download (Release)</strong></a>
-    &nbsp;·&nbsp;
-    Music: <em>Kuiperwave (Kuiper Conflict)</em> — CYBER FRACTURE
-  </sub>
+  <strong><a href="https://github.com/masterhej/cybercenter/releases/download/v1.15.0/cybercenter-showcase.mp4">Download the full v1.15.0 showcase with sound</a></strong>
+  &nbsp;·&nbsp; 62 seconds &nbsp;·&nbsp; 1080p at 30 fps &nbsp;·&nbsp; MP4, 35 MB<br>
+  <sub>Recorded in demo mode at normal speed &nbsp;·&nbsp; <em>Kuiperwave (Kuiper Conflict)</em> by CYBER FRACTURE &nbsp;·&nbsp; <a href="docs/cybercenter-showcase.mp4">Repository copy</a></sub>
 </p>
-</details>
+
+<p><a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp; <a href="docs/shot-control-wall.png">Home screenshot</a> &nbsp;·&nbsp; <a href="#find-a-channel">Find a channel</a> &nbsp;·&nbsp; <a href="docs/channel-index.md">All 116 channels</a> &nbsp;·&nbsp; <a href="docs/places.md">Browse places</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
 
 </div>
 
