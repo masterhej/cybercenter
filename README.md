@@ -52,7 +52,7 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
 
 ## Quick Start
 
-After installing, run `cybercenter --demo` to explore the Library offline. Press `/`, type `ship` and press Enter to try Shipping. Use `--ascii` on minimal terminals, `Z` for controls and `Q` `Q` to quit.
+Run `cybercenter --version` to check the installed release. Use `cybercenter --demo` to explore the Library offline. Press `/`, type `ship` and press Enter to try Shipping. Use `--ascii` on minimal terminals, `Z` for controls and `Q` `Q` to quit.
 
 > [!IMPORTANT]
 > Upgrading from an unversioned, v1 or v2 installed config? The first normal launch saves a backup as `config.toml.bak` and **replaces all old dashboards, per-widget settings and channel enablement** with the new defaults. Global preferences carry over. Version 3 configs keep their desks. To try the Library separately, pass `--config config.example.toml`. Saved edits go to the selected file. See [how upgrades work](docs/channel-library.md#configuration-and-upgrades).
@@ -71,18 +71,18 @@ curl -fsSL https://raw.githubusercontent.com/masterhej/cybercenter/main/install.
 irm https://raw.githubusercontent.com/masterhej/cybercenter/main/install.ps1 | iex
 ```
 
-- **Windows portable ZIP (no install):** extract [cybercenter-x86_64-pc-windows-msvc.zip](https://github.com/masterhej/cybercenter/releases/download/v1.13.0/cybercenter-x86_64-pc-windows-msvc.zip) and run `.\cybercenter.exe --demo`.
+- **Windows portable ZIP (no install):** extract [cybercenter-x86_64-pc-windows-msvc.zip](https://github.com/masterhej/cybercenter/releases/download/v1.14.0/cybercenter-x86_64-pc-windows-msvc.zip) and run `.\cybercenter.exe --demo`.
 - **Native Linux Distro Packages (`x86_64` & `aarch64` — swap `x86_64`/`amd64` for `aarch64`/`arm64` on ARM64):**
 
 ```bash
 # Arch Linux (.pkg.tar.zst)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.13.0/cybercenter-1.13.0-1-x86_64.pkg.tar.zst && sudo pacman -U cybercenter-1.13.0-1-x86_64.pkg.tar.zst
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.14.0/cybercenter-1.14.0-1-x86_64.pkg.tar.zst && sudo pacman -U cybercenter-1.14.0-1-x86_64.pkg.tar.zst
 
 # Debian / Ubuntu (.deb)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.13.0/cybercenter_1.13.0_amd64.deb && sudo apt install ./cybercenter_1.13.0_amd64.deb
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.14.0/cybercenter_1.14.0_amd64.deb && sudo apt install ./cybercenter_1.14.0_amd64.deb
 
 # Alpine Linux (.apk — compatible with apk 2.x and 3.x)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.13.0/cybercenter-1.13.0-r0-x86_64.apk && sudo apk add --allow-untrusted ./cybercenter-1.13.0-r0-x86_64.apk
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.14.0/cybercenter-1.14.0-r0-x86_64.apk && sudo apk add --allow-untrusted ./cybercenter-1.14.0-r0-x86_64.apk
 ```
 
 ### Build from Source (Rust 1.99+, Linux, macOS & Windows)

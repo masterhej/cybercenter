@@ -303,6 +303,7 @@ pub struct Options {
     pub theme: Option<ThemeId>,
     pub layout: Option<DeskLayout>,
     pub help: bool,
+    pub version: bool,
     pub emit_host_json: bool,
 }
 impl Default for Options {
@@ -317,6 +318,7 @@ impl Default for Options {
             theme: None,
             layout: None,
             help: false,
+            version: false,
             emit_host_json: false,
         }
     }
@@ -349,6 +351,7 @@ impl Options {
             "--theme" | "--layout" => self.display_arg(arg, args)?,
             "--emit-host-json" => self.emit_host_json = true,
             "--help" | "-h" => self.help = true,
+            "--version" | "-V" => self.version = true,
             _ => return Err(format!("unknown option: {arg}")),
         }
         Ok(())

@@ -42,7 +42,7 @@ fn request(
 ) -> Result<ureq::http::Response<ureq::Body>, ureq::Error> {
     agent
         .get(url)
-        .header("User-Agent", "cybercenter-whodis/1.13")
+        .header("User-Agent", "cybercenter-whodis/1.14")
         .config()
         .timeout_global(Some(Duration::from_secs(6)))
         .build()

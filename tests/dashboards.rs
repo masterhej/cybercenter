@@ -4,6 +4,23 @@ use cybercenter::scenes::Kind;
 fn path() -> std::path::PathBuf {
     std::env::temp_dir().join(format!("cybercenter-config-{}.toml", new_id()))
 }
+
+#[test]
+fn installed_version_needs_no_terminal_or_config() {
+    for flag in ["--version", "-V"] {
+        let result = std::process::Command::new(env!("CARGO_BIN_EXE_cybercenter"))
+            .args(["--config", ".", flag])
+            .output()
+            .unwrap();
+        assert!(result.status.success());
+        assert!(result.stderr.is_empty());
+        assert_eq!(
+            result.stdout,
+            concat!("cybercenter ", env!("CARGO_PKG_VERSION"), "\n").as_bytes()
+        );
+    }
+}
+
 #[test]
 fn legacy_migration_is_delayed_until_successful_save() {
     let path = path();

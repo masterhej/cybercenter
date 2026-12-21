@@ -18,6 +18,10 @@ fn main() -> std::process::ExitCode {
 }
 fn start() -> Result<(), String> {
     let options = Options::parse(std::env::args().skip(1))?;
+    if options.version {
+        println!("cybercenter {}", env!("CARGO_PKG_VERSION"));
+        return Ok(());
+    }
     if options.emit_host_json {
         println!("{}", cybercenter::providers::fleet::emit_local_host_json());
         return Ok(());
@@ -32,6 +36,7 @@ fn start() -> Result<(), String> {
             "CYBERCENTER — Linux, macOS & Windows terminal control wall
 
 Usage: cybercenter [--demo | --live] [--config PATH] [--fps 1..60] [--seed N] [--ascii] [--theme NAME] [--layout NAME]
+       cybercenter --version | -V
 
 /              Channel library   Type to search   Left/Right switch tabs   Enter open
 \\              Toggle directory   H Home   * Favorite channel   Backspace previous wall
