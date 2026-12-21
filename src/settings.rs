@@ -144,7 +144,7 @@ enum Activation {
 }
 
 const SECTIONS: &[(Section, &str)] = &[
-    (Section::Home, "Home"),
+    (Section::Home, "Settings index"),
     (Section::Slots, "Visible Widgets"),
     (Section::Channels, "Channels"),
     (Section::Display, "Display"),
@@ -173,6 +173,9 @@ pub struct Settings {
     visible_slots: Vec<usize>,
     dashboard: usize,
     section: usize,
+    channel_query: String,
+    filtering: bool,
+    channel_return: Option<usize>,
     field: usize,
     pane: SettingsPane,
     chooser: Option<KindChooser>,
@@ -221,6 +224,9 @@ impl Settings {
             visible_slots,
             dashboard,
             section,
+            channel_query: String::new(),
+            filtering: false,
+            channel_return: None,
             field: 0,
             pane,
             chooser: None,
@@ -283,9 +289,65 @@ impl Settings {
         if self.editing.is_some() {
             return self.edit_key(key);
         }
+        if self.filtering {
+            self.filter_key(key);
+            return SettingsAction::None;
+        }
         self.navigation_key(key)
     }
+
+    pub fn show_channels(&mut self, kind: Option<Kind>) {
+        self.channel_return = None;
+        self.filtering = false;
+        self.section = section_index(Section::Channels);
+        self.pane = SettingsPane::Fields;
+        self.channel_query.clear();
+        self.field = kind
+            .and_then(|kind| {
+                self.rows()
+                    .iter()
+                    .position(|r| r.field == Field::Channel(kind))
+            })
+            .unwrap_or(0);
+    }
+
+    fn filter_key(&mut self, key: KeyEvent) {
+        match key.code {
+            KeyCode::Esc => {
+                self.channel_query.clear();
+                self.filtering = false;
+            }
+            KeyCode::Enter => {
+                self.filtering = false;
+                return;
+            }
+            KeyCode::Up => {
+                self.field = self.field.saturating_sub(1);
+                return;
+            }
+            KeyCode::Down => {
+                self.field = (self.field + 1).min(self.rows().len().saturating_sub(1));
+                return;
+            }
+            KeyCode::Backspace => {
+                self.channel_query.pop();
+            }
+            KeyCode::Char(c) if !c.is_control() && self.channel_query.chars().count() < 80 => {
+                self.channel_query.push(c)
+            }
+            _ => return,
+        }
+        self.field = 0;
+    }
+
     pub fn paste(&mut self, text: &str) {
+        if self.filtering {
+            let remaining = 80usize.saturating_sub(self.channel_query.chars().count());
+            self.channel_query
+                .extend(text.chars().filter(|c| !c.is_control()).take(remaining));
+            self.field = 0;
+            return;
+        }
         if let Some(chooser) = &mut self.chooser {
             let rem = 80usize.saturating_sub(chooser.query.chars().count());
             chooser
@@ -337,7 +399,7 @@ impl Settings {
         let Some(chooser) = &mut self.chooser else {
             return;
         };
-        let items = crate::ui::picker_items(&chooser.query);
+        let items = self.config.matching_channels(&chooser.query);
         let max_idx = items.len().saturating_sub(1);
         match key.code {
             KeyCode::Esc => self.chooser = None,
@@ -366,11 +428,9 @@ impl Settings {
         }
     }
     fn open_chooser(&mut self, slot: usize) {
-        let current = self.config.dashboards[self.dashboard]
-            .widgets
-            .get(slot)
-            .map(|w| w.kind);
-        let items = crate::ui::picker_items("");
+        let desk = &self.config.dashboards[self.dashboard];
+        let current = desk.slots().get(slot).map(|&i| desk.widgets[i].kind);
+        let items = self.config.matching_channels("");
         let cursor = current
             .and_then(|kind| items.iter().position(|k| *k == kind))
             .unwrap_or(0);
@@ -380,7 +440,31 @@ impl Settings {
             cursor,
         });
     }
+    fn place_on_home(&mut self, slot: usize, kind: Kind) {
+        let desk = &mut self.config.dashboards[self.dashboard];
+        if slot < desk.home.len() {
+            desk.replace_home(slot, kind);
+        } else if desk.home.contains(&kind) {
+            self.error = "Already on Home. Pick another channel.".into();
+            return;
+        } else if desk.home.len() < crate::config::HOME_KINDS.len() {
+            desk.home.push(kind);
+        } else {
+            return;
+        }
+        self.config.set_channel_disabled(kind, false);
+        self.visible_slots.clear();
+        self.dirty = true;
+        self.error.clear();
+        self.info_note = format!("Home slot {} now shows {}", slot + 1, kind.title());
+        self.clamp_position();
+    }
+
     fn replace_slot_kind(&mut self, slot: usize, kind: Kind) {
+        if self.config.dashboards[self.dashboard].is_catalog() {
+            self.place_on_home(slot, kind);
+            return;
+        }
         let count = self.config.dashboards[self.dashboard].widgets.len();
         if slot > count || (slot == count && count == crate::config::MAX_DASHBOARD_WIDGETS) {
             return;
@@ -546,7 +630,53 @@ impl Settings {
             }
         }
     }
+    fn channel_actions(&mut self, key: KeyEvent) -> bool {
+        if key.code == KeyCode::Char('/') {
+            self.show_channels(None);
+            self.filtering = true;
+            return true;
+        }
+        if self.section() == Section::Channels
+            && self.pane == SettingsPane::Fields
+            && matches!(key.code, KeyCode::Char('g' | 'G'))
+        {
+            self.open_channel_details();
+            return true;
+        }
+        if let Some(field) = self.channel_return
+            && matches!(
+                key.code,
+                KeyCode::Esc | KeyCode::Left | KeyCode::Char('a' | 'A')
+            )
+        {
+            self.channel_return = None;
+            self.section = section_index(Section::Channels);
+            self.field = field;
+            self.error.clear();
+            return true;
+        }
+        false
+    }
+
+    fn open_channel_details(&mut self) {
+        let Some(Field::Channel(kind)) = self.rows().get(self.field).map(|r| r.field) else {
+            return;
+        };
+        let desk = &self.config.dashboards[self.dashboard];
+        if let Some(index) = desk.index_of(kind) {
+            self.channel_return = Some(self.field);
+            self.section = SECTIONS.len() + index;
+            self.field = 0;
+            self.error.clear();
+        } else {
+            self.error = "This channel has no slot on this desk".into();
+        }
+    }
+
     fn navigation_key(&mut self, key: KeyEvent) -> SettingsAction {
+        if self.channel_actions(key) {
+            return SettingsAction::None;
+        }
         if self.dashboard_navigation_key(key.code) {
             self.clamp_position();
             return SettingsAction::None;
@@ -570,7 +700,7 @@ impl Settings {
             KeyCode::Enter | KeyCode::Char('e' | 'E' | ' ') => self.enter_fields(),
             KeyCode::Char('r' | 'R') => {
                 if let Section::Widget(slot) = self.section() {
-                    self.open_chooser(slot);
+                    self.replace_detail(slot);
                 }
             }
             _ => match keymap::nav_dir(key) {
@@ -649,17 +779,23 @@ impl Settings {
                     self.open_chooser(*slot);
                 }
             }
-            Section::Widget(slot) => self.open_chooser(slot),
+            Section::Widget(slot) => self.replace_detail(slot),
             _ => {}
         }
     }
+    fn replace_detail(&mut self, index: usize) {
+        if self.config.dashboards[self.dashboard].is_catalog() {
+            self.info_note = "Change Home from Home slots. Edit any channel here.".into();
+        } else {
+            self.open_chooser(index);
+        }
+    }
     fn prompt_delete_widget_slot(&mut self) {
-        if self.section() != Section::Slots
-            || self.field >= self.config.dashboards[self.dashboard].widgets.len()
-        {
+        let count = self.config.dashboards[self.dashboard].slots().len();
+        if self.section() != Section::Slots || self.field >= count {
             return;
         }
-        if self.config.dashboards[self.dashboard].widgets.len() == 1 {
+        if count == 1 {
             self.error = "A dashboard must keep at least one widget".into();
             return;
         }
@@ -668,29 +804,36 @@ impl Settings {
     }
 
     fn delete_widget_slot(&mut self, slot: usize) {
-        let widgets = &mut self.config.dashboards[self.dashboard].widgets;
-        if widgets.len() <= 1 || slot >= widgets.len() {
+        let desk = &mut self.config.dashboards[self.dashboard];
+        let count = desk.slots().len();
+        if count <= 1 || slot >= count {
             return;
         }
-        let removed = widgets.remove(slot);
+        let removed = if desk.is_catalog() {
+            desk.home.remove(slot).title().to_owned()
+        } else {
+            desk.widgets.remove(slot).label().to_owned()
+        };
         self.visible_slots.clear();
-        self.field = self.field.min(widgets.len().saturating_sub(1));
+        self.field = self.field.min(count - 2);
         self.dirty = true;
         self.error.clear();
-        self.info_note = format!("Removed {} (save to apply)", removed.label());
+        self.info_note = format!("Removed {removed} (save to apply)");
         self.clamp_position();
     }
 
     fn move_slot(&mut self, delta: isize) {
-        let widgets = &mut self.config.dashboards[self.dashboard].widgets;
-        if widgets.len() <= 1 || self.field >= widgets.len() {
-            return;
-        }
+        let desk = &mut self.config.dashboards[self.dashboard];
+        let count = desk.slots().len();
         let target = self.field as isize + delta;
-        if target < 0 || target as usize >= widgets.len() {
+        if self.field >= count || target < 0 || target as usize >= count {
             return;
         }
-        widgets.swap(self.field, target as usize);
+        if desk.is_catalog() {
+            desk.home.swap(self.field, target as usize);
+        } else {
+            desk.widgets.swap(self.field, target as usize);
+        }
         self.field = target as usize;
         self.dirty = true;
         self.info_note.clear();
@@ -707,8 +850,10 @@ impl Settings {
         true
     }
     fn change_section(&mut self, direction: isize) {
-        let max_section = SECTIONS.len() - 1 + self.config.dashboards[self.dashboard].widgets.len();
-        self.section = if direction < 0 {
+        let max_section = SECTIONS.len() - 1;
+        self.section = if self.section > max_section {
+            section_index(Section::Channels)
+        } else if direction < 0 {
             self.section.saturating_sub(1)
         } else {
             (self.section + 1).min(max_section)
@@ -855,8 +1000,9 @@ impl Settings {
             .unwrap_or(&self.config.dashboards[0]);
         if disable
             && !active
-                .widgets
+                .slots()
                 .iter()
+                .map(|&i| &active.widgets[i])
                 .any(|w| w.kind != kind && !self.config.is_channel_disabled(w.kind))
         {
             self.error = "Keep at least one channel enabled on the active dashboard".into();
@@ -911,7 +1057,7 @@ impl Settings {
             }
             Field::Slot(slot) => self.open_chooser(slot),
             Field::AddSlot => {
-                self.open_chooser(self.config.dashboards[self.dashboard].widgets.len())
+                self.open_chooser(self.config.dashboards[self.dashboard].slots().len())
             }
             Field::WidgetKind => {
                 if let Section::Widget(slot) = self.section() {
@@ -1171,18 +1317,18 @@ impl Settings {
         self.widget_mut().accent = COLORS[next].into();
     }
     fn add_dashboard(&mut self) {
-        if self.config.dashboards.len() >= 99 {
-            self.error = "At most 99 dashboards".into();
+        if self.config.saved_desk_count() >= crate::config::MAX_SAVED_DESKS {
+            self.error = "At most 99 saved desks".into();
             return;
         }
-        let mut dashboard = Dashboard::new(&self.config);
+        let mut dashboard = Dashboard::catalog(&self.config).duplicate();
         dashboard.name = format!("Dashboard {}", self.config.dashboards.len() + 1);
         self.config.dashboards.push(dashboard);
         self.dashboard = self.config.dashboards.len() - 1;
     }
     fn duplicate_dashboard(&mut self) {
-        if self.config.dashboards.len() >= 99 {
-            self.error = "At most 99 dashboards".into();
+        if self.config.saved_desk_count() >= crate::config::MAX_SAVED_DESKS {
+            self.error = "At most 99 saved desks".into();
             return;
         }
         self.config.dashboards.insert(
@@ -1199,6 +1345,10 @@ impl Settings {
         }
     }
     fn delete_dashboard(&mut self) {
+        if self.config.dashboards[self.dashboard].is_catalog() {
+            self.error = "Home owns the channel library. Edit its slots instead.".into();
+            return;
+        }
         if self.config.dashboards.len() <= 1 {
             self.error = "At least one dashboard is required".into();
             return;
@@ -1409,7 +1559,7 @@ impl Settings {
     }
     fn primary_rows(&self, section: Section, add: &mut impl FnMut(Field, &str, String)) {
         match section {
-            Section::Home => Self::home_rows(add),
+            Section::Home => self.home_rows(add),
             Section::Slots => self.slot_rows(add),
             Section::Channels => self.channel_rows(add),
             Section::Feeds => self.feed_rows(add),
@@ -1427,16 +1577,24 @@ impl Settings {
             _ => {}
         }
     }
-    fn home_rows(add: &mut impl FnMut(Field, &str, String)) {
-        for (i, (_, title)) in SECTIONS.iter().enumerate().skip(1) {
+    fn home_rows(&self, add: &mut impl FnMut(Field, &str, String)) {
+        for (i, title) in self
+            .section_titles()
+            .iter()
+            .take(SECTIONS.len())
+            .enumerate()
+            .skip(1)
+        {
             add(Field::GoToSection(i), title, "Open →".into());
         }
     }
     fn slot_rows(&self, add: &mut impl FnMut(Field, &str, String)) {
-        let widgets = &self.config.dashboards[self.dashboard].widgets;
+        let desk = &self.config.dashboards[self.dashboard];
+        let slots = desk.slots();
         let visible = self.effective_visible_slots();
         let mut enabled_no = 0usize;
-        for (i, w) in widgets.iter().enumerate() {
+        for (slot, &i) in slots.iter().enumerate() {
+            let w = &desk.widgets[i];
             let disabled = self.config.is_channel_disabled(w.kind);
             if !disabled {
                 enabled_no += 1;
@@ -1448,9 +1606,14 @@ impl Settings {
                 enabled_no,
                 self.config.ascii,
             );
-            add(Field::Slot(i), &label, value);
+            add(Field::Slot(slot), &label, value);
         }
-        if widgets.len() < crate::config::MAX_DASHBOARD_WIDGETS {
+        let max = if desk.is_catalog() {
+            crate::config::HOME_KINDS.len()
+        } else {
+            crate::config::MAX_DASHBOARD_WIDGETS
+        };
+        if slots.len() < max {
             add(Field::AddSlot, "Add widget", "Open picker".into());
         }
     }
@@ -1464,22 +1627,26 @@ impl Settings {
             crate::layout::DeskLayout::DualScope => 2,
             crate::layout::DeskLayout::ControlDesk | crate::layout::DeskLayout::CommandGrid => 6,
         };
-        d.widgets
-            .iter()
-            .enumerate()
-            .filter(|(_, w)| !self.config.is_channel_disabled(w.kind))
-            .map(|(i, _)| i)
+        d.slots()
+            .into_iter()
+            .filter(|&i| !self.config.is_channel_disabled(d.widgets[i].kind))
             .take(count)
             .collect()
     }
     fn channel_rows(&self, add: &mut impl FnMut(Field, &str, String)) {
-        for &kind in crate::scenes::PANELS {
+        for kind in self.config.matching_channels(&self.channel_query) {
             let flag = if self.config.is_channel_disabled(kind) {
                 "[OFF]"
             } else {
                 "[ON]"
             };
-            add(Field::Channel(kind), kind.title(), flag.into());
+            let label = self.config.channel_label(kind);
+            let detail = if label != kind.title() {
+                format!("{flag}  {}", kind.title())
+            } else {
+                flag.into()
+            };
+            add(Field::Channel(kind), label, detail);
         }
     }
     fn feed_rows(&self, add: &mut impl FnMut(Field, &str, String)) {
@@ -1646,7 +1813,11 @@ impl Settings {
     }
     fn dashboard_rows(&self, add: &mut impl FnMut(Field, &str, String)) {
         let dashboard = &self.config.dashboards[self.dashboard];
-        add(Field::DashboardName, "Name", dashboard.name.clone());
+        if dashboard.is_catalog() {
+            add(Field::Info, "Name", "Home".into());
+        } else {
+            add(Field::DashboardName, "Name", dashboard.name.clone());
+        }
         for (field, label) in [
             (Field::Add, "Add dashboard"),
             (Field::Duplicate, "Duplicate dashboard"),
@@ -1654,16 +1825,22 @@ impl Settings {
             (Field::MoveDown, "Move down"),
             (Field::Delete, "Delete dashboard"),
         ] {
-            add(field, label, String::new());
+            if field != Field::Delete || !dashboard.is_catalog() {
+                add(field, label, String::new());
+            }
         }
     }
     fn widget_rows(&self, add: &mut impl FnMut(Field, &str, String)) {
         let w = self.widget();
-        add(
-            Field::WidgetKind,
-            "Widget type",
-            format!("{}  ▸ Replace", w.kind.title()),
-        );
+        if self.config.dashboards[self.dashboard].is_catalog() {
+            add(Field::Info, "Channel", w.kind.title().into());
+        } else {
+            add(
+                Field::WidgetKind,
+                "Widget type",
+                format!("{}  ▸ Replace", w.kind.title()),
+            );
+        }
         add(Field::Title, "Custom title", w.title.clone());
         add(Field::Accent, "Accent color", w.accent.clone());
         add(Field::Animation, "Animation", yes(w.animation));
@@ -1914,7 +2091,7 @@ impl Settings {
         self.draw_form(
             frame,
             theme::inset(form, 1, 0),
-            &titles[self.section],
+            &titles[self.section.min(SECTIONS.len())],
             mode,
             ai_usage,
         );
@@ -1945,7 +2122,7 @@ impl Settings {
             .iter()
             .map(|t| ListItem::new(format!(" {t}")))
             .collect();
-        let mut state = ListState::default().with_selected(Some(self.section));
+        let mut state = ListState::default().with_selected(Some(self.section.min(SECTIONS.len())));
         let hl = if rail_focus {
             theme::selected()
         } else {
@@ -1976,6 +2153,12 @@ impl Settings {
         );
     }
     fn footer_hints(&self) -> (&'static str, &'static str) {
+        if self.filtering {
+            return (
+                " Type to filter channels   ↑/↓ Select",
+                " Enter Keep filter   Esc Clear search",
+            );
+        }
         if self.chooser.is_some() {
             return (
                 " ↑/↓ Select widget   Type to filter   Enter Apply",
@@ -1991,10 +2174,14 @@ impl Settings {
         if self.pane == SettingsPane::Sections {
             return (
                 " ↑/↓ or W/S Section   →/D/Enter Open fields   [/] Dashboard",
-                " Tab Commands   Ctrl+S Save   Esc/G Close",
+                " / Find channel   Tab Commands   Ctrl+S Save   Esc/G Close",
             );
         }
         match self.section() {
+            Section::Channels => (
+                " / Filter   ↑/↓ Select   Space Toggle   G Channel settings",
+                " ←/Esc Sections   Ctrl+S Save   Tab Commands",
+            ),
             Section::Slots => (
                 " ↑/↓ Slot   Enter Add/Replace   Del Remove   Shift+↑/↓ Reorder",
                 " ←/A/Esc Sections   [/] Dashboard   Ctrl+S Save   Tab Commands",
@@ -2005,7 +2192,7 @@ impl Settings {
             ),
             _ => (
                 " ↑/↓ or W/S Field   Enter/E/Space Activate   ←/A/Esc Sections",
-                " [/] Dashboard   Ctrl+S Save   Tab Commands",
+                " / Find channel   [/] Dashboard   Ctrl+S Save   Tab Commands",
             ),
         }
     }
@@ -2014,16 +2201,11 @@ impl Settings {
             .iter()
             .map(|(_, title)| title.to_string())
             .collect();
-        if let Some(dashboard) = self.config.dashboards.get(self.dashboard) {
-            let mut number = 0;
-            for w in &dashboard.widgets {
-                if self.config.is_channel_disabled(w.kind) {
-                    labels.push(format!("-- {}", w.kind.title()));
-                } else {
-                    number += 1;
-                    labels.push(format!("{number:>2} {}", w.kind.title()));
-                }
-            }
+        if self.config.dashboards[self.dashboard].is_catalog() {
+            labels[section_index(Section::Slots)] = "Home slots".into();
+        }
+        if let Section::Widget(_) = self.section() {
+            labels.push(self.widget().kind.title().into());
         }
         labels
     }
@@ -2043,17 +2225,36 @@ impl Settings {
             bold(MINT),
         );
         let second = row(area, 1);
-        write(
-            frame.buffer_mut(),
-            second,
-            &format!(
+        let subtitle = if let Section::Widget(i) = self.section()
+            && dashboard.is_catalog()
+        {
+            let kind = dashboard.widgets[i].kind;
+            let path = kind
+                .collections()
+                .iter()
+                .map(|g| g.label())
+                .collect::<Vec<_>>()
+                .join(" + ");
+            format!("Shared channel  /  {path}")
+        } else {
+            format!(
                 "{:02}/{:02}  {}",
                 self.dashboard + 1,
                 self.config.dashboards.len(),
                 dashboard.name
-            ),
-            fg(MUTED),
-        );
+            )
+        };
+        theme::ellipsize(frame.buffer_mut(), second, &subtitle, fg(MUTED));
+        if self.section() == Section::Channels {
+            let caret = if self.filtering { "_" } else { "" };
+            let filter = format!(
+                " / {}{caret}   {} results ",
+                self.channel_query,
+                self.rows().len()
+            );
+            frame.buffer_mut().set_style(second, fg(TEXT).bg(BAR));
+            write(frame.buffer_mut(), second, &filter, fg(MINT).bg(BAR));
+        }
         let preview_rows = self.draw_top_bar_preview(frame, area, mode, ai_usage);
         let rows = self.rows();
         let error = self.form_error();
@@ -2199,7 +2400,7 @@ impl Settings {
             return;
         }
         let tag = format!("SLOT {:02}", chooser.slot + 1);
-        let title = if chooser.slot == self.config.dashboards[self.dashboard].widgets.len() {
+        let title = if chooser.slot == self.config.dashboards[self.dashboard].slots().len() {
             "ADD WIDGET"
         } else {
             "REPLACE WIDGET"
@@ -2212,7 +2413,7 @@ impl Settings {
         let search_row = row(inner, 0);
         theme::fill(frame.buffer_mut(), search_row, BAR);
         let prompt = if chooser.query.is_empty() {
-            " / Type to filter widgets..."
+            " / Find a channel by name, topic or keyword"
         } else {
             " / "
         };
@@ -2226,7 +2427,7 @@ impl Settings {
                 fg(TEXT),
             );
         }
-        let items = crate::ui::picker_items(&chooser.query);
+        let items = self.config.matching_channels(&chooser.query);
         let list_h = inner.height.saturating_sub(3) as usize;
         let cursor = chooser.cursor.min(items.len().saturating_sub(1));
         let start = (cursor + 1).saturating_sub(list_h.max(1));
@@ -2238,13 +2439,17 @@ impl Settings {
             frame.buffer_mut().set_style(line, style);
             let mark = if active { "▸" } else { " " };
             let badge = self.chooser_badge(*kind);
-            let text = format!("{mark} {:<20} {badge}{}", kind.title(), kind.description());
+            let text = format!(
+                "{mark} {:<20} {badge}{}",
+                self.config.channel_label(*kind),
+                kind.description()
+            );
             theme::ellipsize(frame.buffer_mut(), line, &text, style);
         }
         write(
             frame.buffer_mut(),
             row(inner, inner.height.saturating_sub(1)),
-            "↑/↓ Select   Enter Replace   Esc Cancel",
+            "↑/↓ Select   Enter Apply   Esc Cancel",
             fg(TEAL),
         );
     }
@@ -2252,10 +2457,10 @@ impl Settings {
         if self.config.is_channel_disabled(kind) {
             return "[OFF] ".into();
         }
-        self.config.dashboards[self.dashboard]
-            .widgets
+        let desk = &self.config.dashboards[self.dashboard];
+        desk.slots()
             .iter()
-            .position(|w| w.kind == kind)
+            .position(|&i| desk.widgets[i].kind == kind)
             .map_or_else(String::new, |slot| format!("[#{:02}] ", slot + 1))
     }
     fn draw_prompt(&self, frame: &mut Frame<'_>, prompt: Prompt) {
@@ -2533,7 +2738,7 @@ mod tests {
 
     fn settings(widget: Option<usize>) -> Settings {
         let mut config = Config::default();
-        config.ensure_dashboards();
+        config.dashboards.push(Dashboard::new(&config));
         Settings::new(&config, &SavedCredentials::default(), 0, widget)
     }
     fn key(code: KeyCode) -> KeyEvent {
@@ -2987,6 +3192,7 @@ mod tests {
         );
         settings.set_text(Field::Cities, &raw_four).unwrap();
         settings.add_dashboard();
+        settings.replace_slot_kind(1, Kind::Weather);
         assert_eq!(settings.config.dashboards[1].name, "Dashboard 2");
 
         let second_lines = render_lines(&settings);
@@ -3321,7 +3527,7 @@ mod tests {
     #[test]
     fn visible_widgets_section_lists_markers_replaces_and_reorders_slots() {
         let mut config = Config::default();
-        config.ensure_dashboards();
+        config.dashboards.push(Dashboard::new(&config));
         config.set_channel_disabled(Kind::Plasma, true);
         let mut s = Settings::new_with_visible(
             &config,
@@ -3369,7 +3575,7 @@ mod tests {
     #[test]
     fn add_and_remove_slots_stays_staged_and_preserves_survivors() {
         let mut config = Config::default();
-        config.ensure_dashboards();
+        config.dashboards.push(Dashboard::new(&config));
         config.dashboards[0].widgets.truncate(1);
         let survivor = config.dashboards[0].widgets[0].id.clone();
         let mut s =

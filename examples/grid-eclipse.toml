@@ -1,5 +1,5 @@
 # Eclipse Grid Replay: cybercenter --demo --config examples/grid-eclipse.toml
-version = 2
+version = 3
 theme = "arctic_radar"
 fps = 30
 ticker = false

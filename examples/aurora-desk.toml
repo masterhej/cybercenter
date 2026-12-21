@@ -1,6 +1,6 @@
 # Auroral Observatory & Space Weather Desk; pass this path with --config.
 # Run with --demo for an offline geomagnetic storm preview, or --live for NOAA SWPC feeds.
-version = 2
+version = 3
 theme = "phosphor_mint"
 fps = 30
 ticker = false

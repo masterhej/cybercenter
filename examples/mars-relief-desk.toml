@@ -1,5 +1,5 @@
 # Preview NASA MGS MOLA 16-ppd Mars 3D Relief: cybercenter --demo --config examples/mars-relief-desk.toml
-version = 2
+version = 3
 theme = "amber_crt"
 fps = 30
 ticker = false

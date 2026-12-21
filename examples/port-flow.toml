@@ -1,0 +1,28 @@
+# Port Container Flow: cybercenter --demo --config examples/port-flow.toml
+version = 3
+theme = "phosphor_mint"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "port-flow"
+name = "Port Container Flow"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "port-flow-deck"
+kind = "port_flow"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

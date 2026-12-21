@@ -3,7 +3,7 @@
 <h1>C Y B E R C E N T E R</h1>
 
 <p><strong>A native HiDPI Linux, macOS &amp; Windows terminal control wall.</strong><br>
-90+ live &amp; procedural channels powered by the SIMD/multi-threaded <strong>HOLOCORE v3</strong> Kitty GPU + Braille pixel engine — combining beyond-<code>btop</code> 6-page hardware telemetry, live multi-city weather &amp; Doppler storm radar, live commercial AIS shipping radar, real-time PipeWire/PulseAudio/Core Audio/WASAPI DSP, local operator &amp; SRE diagnostics, keyless planetary/space/earth/cyber/RF feeds, <strong>BLACK BOX Chrono-DVR</strong> time-travel scrubbing, <strong>SYNAPSE LENS</strong> cross-channel brushing, and volumetric GPU visualizers in one zero-dependency native Rust binary.<br>
+112 channels across 10 topics and 39 collections powered by the SIMD/multi-threaded <strong>HOLOCORE v3</strong> Kitty GPU + Braille pixel engine — combining beyond-<code>btop</code> 6-page hardware telemetry, live multi-city weather &amp; Doppler storm radar, live commercial AIS shipping radar, real-time PipeWire/PulseAudio/Core Audio/WASAPI DSP, local operator &amp; SRE diagnostics, keyless planetary/space/earth/cyber/RF feeds, <strong>BLACK BOX Chrono-DVR</strong> time-travel scrubbing, <strong>SYNAPSE LENS</strong> cross-channel brushing, and volumetric GPU visualizers in one zero-dependency native Rust binary.<br>
 By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com"><strong>CYBERFRACTURE.COM</strong></a>.</p>
 
 <p>
@@ -14,13 +14,22 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
 
 <p>
   <a href="https://github.com/masterhej/cybercenter/releases"><img src="https://img.shields.io/github/downloads/masterhej/cybercenter/total?label=Downloads&amp;color=2dd4bf" alt="Total Downloads"></a>
-  <img src="https://img.shields.io/badge/Channels-91_Built--In-10b981" alt="91 Built-In Channels">
+  <img src="https://img.shields.io/badge/Channels-112_Built--In-10b981" alt="112 Built-In Channels">
   <img src="https://img.shields.io/badge/Rust-1.99%2B-f97316?logo=rust&amp;logoColor=white" alt="Rust 1.99+">
   <img src="https://img.shields.io/badge/Linux-x86__64%20%7C%20aarch64-22c55e?logo=linux&amp;logoColor=white" alt="Linux x86_64 and aarch64">
   <img src="https://img.shields.io/badge/macOS-Apple_Silicon-64748b?logo=apple&amp;logoColor=white" alt="macOS Apple Silicon">
   <img src="https://img.shields.io/badge/Windows-x86__64-0ea5e9?logo=windows&amp;logoColor=white" alt="Windows x86_64">
   <a href="https://cyberfracture.com"><img src="https://img.shields.io/badge/CYBERFRACTURE.COM-111827?style=flat" alt="CYBERFRACTURE.COM"></a>
 </p>
+
+<a href="docs/shot-control-wall.png">
+  <img src="docs/shot-control-wall.png" width="100%" alt="Home with the topic directory and six channels including Global Tracking and Weather Radar">
+</a>
+
+<p><a href="#find-a-channel"><strong>Find a channel</strong></a> &nbsp;·&nbsp; <a href="docs/channel-index.md">Browse all 112 channels</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
+
+<details>
+<summary>Watch the v1.12.0 showcase with the earlier dashboard</summary>
 
 <a href="docs/cybercenter-showcase.mp4">
   <img src="docs/cybercenter-showcase.gif" width="100%" alt="Cybercenter v1.12.0 animated showcase — 24-Channel Control Wall, System Telemetry (CPU, Cores, RAM, GPU, Net & Disk I/O), Live Multi-City Weather & 7-Day Forecast, Doppler Weather Radar, GPU Radial Gauges, Orbital Objects 3D SGP4, Saturn Rings 3D, and Volumetric Plasma">
@@ -35,6 +44,7 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
     Music: <em>Kuiperwave (Kuiper Conflict)</em> — CYBER FRACTURE
   </sub>
 </p>
+</details>
 
 </div>
 
@@ -42,7 +52,10 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
 
 ## Quick Start
 
-Run `cybercenter --demo` for a 100% offline, deterministic showcase with zero network requests (or `cybercenter --demo --ascii` on minimal terminals). Press **`Z`** for controls and **`Q` `Q`** to quit.
+For the channel library, [build from source](#build-from-source-rust-199-linux-macos--windows) and run `target/release/cybercenter --demo`. Press `/`, type `ship` and press Enter to try Shipping. Demo runs offline. Use `--ascii` on minimal terminals, `Z` for controls and `Q` `Q` to quit.
+
+> [!IMPORTANT]
+> The first normal launch with an older installed config backs it up and resets the dashboard collection. See [how upgrades work](docs/channel-library.md#configuration-and-upgrades). To try the new interface with a separate preset, pass `--config config.example.toml`. Saved edits go to the selected file.
 
 ### One-Command Install (Linux, macOS & Windows)
 
@@ -137,11 +150,27 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 
 ---
 
-## High-Resolution Gallery (1920×1050 HOLOCORE v3 GPU)
+## Find a channel
 
-| 24-Channel Control Wall & Slim Top Bar | `SYSTEM TELEMETRY` — Beyond-`btop` Hardware Overview |
+Press `/`, type `ship` and press **Enter**. The wall switches to **Ocean Cargo Radar** and **Harbor Basin**. You can also open **Shipping** under **Ocean** or **Logistics**. Both paths use the same channels, so a vessel filter you set in Ocean stays in place when you arrive through Logistics.
+
+| Browse the library | Open the whole collection |
 | :---: | :---: |
-| [<img src="docs/shot-control-wall.png" alt="Cybercenter 24-Channel Control Wall with System Telemetry, Live Weather Forecast, Doppler Weather Radar, Orbital Objects, Audio DSP, and Market Tape">](docs/shot-control-wall.png) | [<img src="docs/shot-system-telemetry.png" alt="Cybercenter System Telemetry Overview showing CPU utilization, 12-core blade matrix, segmented memory, PSI stall time, GPU load/VRAM/power, thermals, and mirrored Network and Disk I/O streams">](docs/shot-system-telemetry.png) |
+| [![Channel Library showing the Shipping collection and its two channels](docs/shot-channel-library.png)](docs/shot-channel-library.png) | [![Ocean / Shipping with Ocean Cargo Radar and Harbor Basin](docs/shot-shipping.png)](docs/shot-shipping.png) |
+
+- **Browse** with `\` or click the menu in the top bar. Use the arrows to explore a topic. Choose **Overview** for a selection across its collections, **All in topic** for every channel, or a collection for a dedicated wall.
+- **Search** with `/`. Switch between **Explore**, **Channels A–Z** and **Favorites** with Left and Right. Try `ais`, `cpu`, `logistics shipping` or `ocean_cargo`. Press `*` on a channel to favorite it.
+- **Make it yours** with `R`. Replace a Home slot or save an independent copy of a collection. Press `H` for Home and `Backspace` for the previous wall.
+
+Try `ports` for **Panama Canal Replay** and **Port of LA Container Flow**, available under both Ocean and Logistics. Search `cern` for **Collision Spectrum** or `bird migration` for **Night Migration Radar**. The [archive viewer guide](docs/observatories.md) links the data, presets and controls for all 21 additions.
+
+See the [complete channel index](docs/channel-index.md) and the [Library guide](docs/channel-library.md) for navigation, upgrades and how to add channels.
+
+## High-Resolution Gallery (HOLOCORE v3 GPU)
+
+| Explore topics and preview channels in the Library | `SYSTEM TELEMETRY` — Beyond-`btop` Hardware Overview |
+| :---: | :---: |
+| [<img src="docs/shot-explore.png" alt="Browse topics and collections in the Channel Library with a Weather preview">](docs/shot-explore.png) | [<img src="docs/shot-system-telemetry.png" alt="Cybercenter System Telemetry Overview showing CPU utilization, 12-core blade matrix, segmented memory, PSI stall time, GPU load/VRAM/power, thermals, and mirrored Network and Disk I/O streams">](docs/shot-system-telemetry.png) |
 | **`WEATHER` — Live Multi-City Conditions & 7-Day Forecast** | **`WEATHER RADAR` — 2D Mercator Doppler & Hurricane PIP** |
 | [<img src="docs/shot-weather.png" alt="Cybercenter Weather showing multi-city live conditions, wind, humidity, pixel-art sky icons, and 7-day high/low temperature forecast graph">](docs/shot-weather.png) | [<img src="docs/shot-weather-radar.png" alt="Cybercenter Weather Radar 2D Mercator Doppler hurricane tracking with forecast cone, coastal landmarks, and Orbital Hurricane PIP">](docs/shot-weather-radar.png) |
 | **`ORBITAL OBJECTS` — Live SGP4 3D Earth & SAT RECON** | **`PLASMA` — Volumetric HDR GPU Shader Field** |
@@ -161,13 +190,22 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 | **Real-Time Audio DSP Deck** | Native PipeWire/PulseAudio (Linux), Core Audio (macOS), and WASAPI (Windows) capture driving a 7-mode analyzer (`Waveform`, `512-pt FFT`, `L×R XY Phase Goniometer`, `64-Band HDR Waterfall`, `360° Polar Radar`, `Dual VU+RTA`, `3D Wave Terrain`) plus cross-channel audio reactivity. |
 | **Two-Stage WASD Focus & Pluggable Top Bar** | Left-hand `WASD` + arrow navigation with clean `Mainframe → Widget → Fullscreen` engagement (`E`/`Enter`, `Esc`), click-to-lock target tracking across every touring channel, and a flush 1-row HOLOCORE Top Bar with an optional vendor-neutral local **Usage HUD** (off by default; bring your own JSON snapshot or local script). |
 | **BLACK BOX DVR · SYNAPSE LENS · Optical Post-FX** | `Ctrl+R` opens an in-memory 32 MiB byte-accounted **Chrono-DVR** ring to scrub/replay snapshots and export compressed `CCR1` cassettes; **SYNAPSE LENS** links clicked/selected IPs, ASNs, prefixes, PIDs, domains, and MMSIs across panes (`Shift+Y` OSC-52 copies safe read-only commands); opt-in **P31 CRT Phosphor Afterglow** (`Shift+P`) & **2.5× Optical Focus Loupe** (`Shift+L`). |
-| **One Native Binary, Zero Bloat** | Single stripped static Linux `musl`, native macOS ARM64 Mach-O, or native Windows x64 PE executable (~10–12 MiB including all 91 channels & embedded planetary/geophysical archives) — zero runtime dependencies, zero telemetry, private `0600`/user-ACL credential storage, and lean 1–24 widget custom dashboards. |
+| **One Native Binary, Zero Bloat** | Single stripped static Linux `musl`, native macOS ARM64 Mach-O, or native Windows x64 PE executable with all 112 channels and their embedded archives — zero runtime dependencies, zero telemetry, private `0600`/user-ACL credential storage, and custom desks with 1–128 slots. |
 
 ---
 
-## All 91 Built-In Channels
+## All 112 Built-In Channels
 
-The default Control Wall displays **24 live channels** (`01–24`) on a dynamically sized single-row rail that fills all available vertical rows before requiring `PgUp`/`PgDn`. Press **`R`** on any slot to replace it with any built-in channel, toggle channels on/off in **`~` → Configurations → Channels**, or build up to 99 custom multi-page dashboards (`F1`–`F12`, `[` / `]`).
+All 112 channels are available on first launch. Home starts with six. The [directory index](docs/channel-index.md) lists every topic, collection and shared path. The tables below describe the instruments by area of interest.
+
+### Interactive archive viewers *(21)*
+
+| Area | Channels |
+| --- | --- |
+| Transport and electricity | [Panama Canal Replay, Port of LA Container Flow, Passenger Rail Replay, Border Crossings, Texas Battery Clock](docs/observatories.md#transport-and-electricity) |
+| Water, terrain and ice | [Pacific Harbor Replay, Lake Erie Storm Replay, Lake Superior Ice, Tortugas Lidar Cutaway, Yosemite River Replay, Gravity Water Atlas, Soil Pulse](docs/observatories.md#water-terrain-and-ice) |
+| Climate, storms and migration | [El Niño Thermal Replay, Carbon Helix, Dome C Ice Core, Polar Ozone Soundings, Hunga Lightning Replay, Night Migration Radar](docs/observatories.md#climate-storms-and-migration) |
+| Mars and particle physics | [Mars Impact Replay, Jezero Weather, Collision Spectrum](docs/observatories.md#mars-and-particle-physics) |
 
 ### Earth, Ocean & Atmosphere Observatories *(27)*
 
@@ -265,12 +303,13 @@ The default Control Wall displays **24 live channels** (`01–24`) on a dynamica
 | **World Pulse** | Cross-channel signal bus aggregating audio peaks, host vitality, space weather, threats, markets, probes, and provider status with hysteresis alarm rules. |
 | **Process Tree · Event Stream · File Index · Transfers · Manual** | Live OS process hierarchy, local event stream, filesystem index, active host transfer meters, and built-in interactive keyboard reference. |
 
-### Holographic Visualizers & Classic Terminal Streams *(10)*
+### Holographic Visualizers & Classic Terminal Streams *(11)*
 
 | Channel | Key Features |
 | --- | --- |
 | **Starfield** | 6 volumetric HDR cosmic engines: `Deep Space`, `Spiral Galaxy`, ISS-orbit **`Meteor Shower`** (Milky Way + curved glowing Earth limb + city lights + bolide airbursts), `Nebula Cluster`, Doppler-beamed **`Pulsar Array`** (accretion torus, Einstein ring, synchrotron jets & 3D dipole cage), and curving logarithmic-depth **`Warp Tunnel`**. |
 | **Wireframe · Plasma · Matrix** | **12 3D/4D Wireframes** (`Trefoil`, `Torus`, `Möbius`, `Klein`, `Lorenz`, `Harmonic Sphere`, `4D Tesseract`, `Double Helix`, `Dyson Core`, `Kerr Black Hole`, `Hyperboloid`, `Hopf Fibration`, mouse-orbitable), **8 HD Plasma Shaders** (`Lava`, `TieDye`, `Vortex`, `Aurora`, `Chrome`, `Mandala`, `Caustics`, `Nebula`), and **6 Matrix Styles** (`Classic` Katakana, `Binary`, `Glitch`, `Reactor`, `BioCode`, `Ghost`). |
+| **Opsec Mainframe** | Six visual modes including a 3D maze, 4D pipes and a glitch terminal. |
 | **Code Rain · Hex Dump · Cipher Stream · Randomart · Banners · ASCII Art** | Procedural hacker-terminal classic streams, SSH randomart fingerprints, kinetic block banners, and animated ASCII spacecraft. |
 
 ---
@@ -281,7 +320,7 @@ The default Control Wall displays **24 live channels** (`01–24`) on a dynamica
 
 | Phosphor Themes (`C` / `--theme`) | Desk Layouts (`V` / `--layout`) |
 | --- | --- |
-| `phosphor_mint` — Classic emerald-cyan oscilloscope | `control_desk` — Asymmetric hero stage + condensed 24-channel rail |
+| `phosphor_mint` — Classic emerald-cyan oscilloscope | `control_desk` — Responsive stage with a docked directory or compact drawer |
 | `amber_crt` — Warm vintage amber vector phosphor | `command_grid` — Balanced anchored 6-up operations matrix |
 | `arctic_radar` — High-contrast ice-blue naval tactical | `dual_scope` — Anchored side-by-side dual instrument comparison |
 | `crimson_ops` — Night-vision tactical red alert | `cinema` — Edge-to-edge focused presentation stage |
@@ -294,11 +333,13 @@ The default Control Wall displays **24 live channels** (`01–24`) on a dynamica
 | Scope | Keys | Action |
 | --- | --- | --- |
 | **Two-Stage Focus** | `E` / `Enter` · `Esc` | Engage highlighted widget (`Mainframe → Widget → Fullscreen`; passive channels jump straight to Fullscreen) · `Esc` steps back one level |
-| **Mainframe Navigation** | `WASD` / `↑↓←→` · `Shift+Arrows` | Traverse visible panes & Channels rail spatially · Reorder widget slots |
+| **Mainframe Navigation** | `WASD` / `↑↓←→` · `Shift+Arrows` | Move between visible panes and the directory · Reorder slots on Home or a saved desk |
 | **Active Widget / Fullscreen** | `A`/`D` (`←`/`→`) · `W`/`S` (`↑`/`↓`) · `V` · `T` · `F` · `+`/`-` | Tabs/views/projections · Items/rows/time/targets (`WASD` orbits 3D Wireframe) · Alt view/mesh/sort · Lock/Tour toggle (`[TOUR]`/`[LOCK]`) · Search/ref-toggle/site · Zoom/window |
-| **Desk & Channels** | `R` · `G` · `V` · `T` · `Tab`/`Shift+Tab` · `PgUp`/`PgDn` · `1`–`0` | Replace widget (searchable 91-channel picker) · Widget config · Cycle layout · Toggle auto-rotate · Next/prev channel · Flip page · Jump to channel 1–10 |
+| **Find & return** | `/` · `\` · `*` · `H` · `Backspace` | Library · Toggle directory · Favorite the selected channel · Home · Previous wall |
+| **Pane navigation** | `1`–`6` · `Tab`/`Shift+Tab` · `PgUp`/`PgDn` | Focus a numbered pane · Next/previous channel · Turn the page |
+| **Desk & channels** | `R` · `G` · `V` · `T` | Replace a slot or save the wall as a desk · Channel settings · Cycle layout · Toggle rotation |
 | **DVR · Lens · Post-FX** | `Ctrl+R` · `,`/`.` · `Shift+P` · `Shift+L` · `Shift+Y` | Toggle BLACK BOX Chrono-DVR replay bar · Scrub DVR cursor · Toggle P31 CRT Phosphor Afterglow · Toggle 2.5× Optical Focus Loupe · OSC-52 copy focused Synapse Lens command |
-| **Commands & Config** | `~` / `` ` `` / `Ctrl+K` · `C` · `X` · `Z` / `?` · `Space` · `[`/`]` · `F1`–`F12` | Unified Commands & 2-Pane Configurations deck (`Tab` switches tabs; arrow/`WASD` traversal, `Add`/`Delete`/`Replace` slots, enable/disable channels, `Ctrl+S` save) · Cycle theme · Scrollable Source Inspector · Context Help · Pause · Switch dashboards |
+| **Commands & Config** | `~` / `` ` `` / `Ctrl+K` · `C` · `X` · `Z` / `?` · `Space` · `[`/`]` · `F1`–`F12` | Unified Commands & 2-Pane Configurations deck (`Tab` switches tabs, arrows or `WASD` navigate, `Add`/`Delete`/`Replace` slots, enable/disable channels, `Ctrl+S` save) · Cycle theme · Scrollable Source Inspector · Context Help · Pause · Switch dashboards |
 | **Safe Quit & Mouse** | `Q` `Q` *(1.5s)* · `Ctrl+Q` · Click / Double-Click / Scroll / Drag | Double-tap `Q` or instant `Ctrl+Q` · Click engages pane & hits tabs/targets/pills · Double-click fullscreens · Scroll zooms/steps · Drag orbits 3D cameras |
 
 ---
@@ -337,12 +378,17 @@ Cybercenter runs live with **zero API keys** and degrades gracefully if any upst
 
 ### Config, Credentials & Cache Paths
 
+> [!IMPORTANT]
+> **First launch after upgrading to config version 3** saves the original installed config as `config.toml.bak` (or a numbered sibling), then replaces the entire old dashboard collection and channel selection with Home and the full library. Theme, global feed defaults, rotation and top bar preferences carry over. Credentials stay in their separate file. Explicit `--config PATH` presets keep their layouts and are only written when you save a change.
+
 - **Linux / macOS:** `$XDG_CONFIG_HOME/cybercenter/{config.toml,credentials.toml}` (`0600` credentials) · `$XDG_CACHE_HOME/cybercenter/` — see [config.example.toml](config.example.toml).
 - **Windows:** `%APPDATA%\cybercenter\{config.toml,credentials.toml}` (user-private ACL + atomic replace) · `%LOCALAPPDATA%\cybercenter\`.
 
 ---
 
 ## Development & Verification
+
+When adding an instrument or a directory path, follow [Adding a channel](docs/channel-library.md#adding-a-channel) and regenerate the index with `cargo run --quiet --example catalog -- --write`.
 
 ```bash
 ./scripts/check.sh                                                # Format, Clippy (-D warnings), all tests, Lizard CCN <= 10
@@ -352,7 +398,7 @@ python3 scripts/pty_check.py target/release/cybercenter --strace  # PTY lifecycl
 powershell -ExecutionPolicy Bypass -File scripts/release-windows.ps1 # Native Windows x64 .exe + .zip release package
 ```
 
-See [docs/validation.md](docs/validation.md) for multi-OS verification results and [docs/hollywood-checklist.md](docs/hollywood-checklist.md) for attribution boundaries.
+See [docs/validation.md](docs/validation.md) for the v1.9.0 multi-OS verification results and [docs/hollywood-checklist.md](docs/hollywood-checklist.md) for attribution boundaries.
 
 ---
 

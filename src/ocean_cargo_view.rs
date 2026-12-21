@@ -1,5 +1,5 @@
 use crate::{
-    holo::{self, kitty},
+    holo::{self, fb::PixelFb, kitty},
     ocean_cargo_ctrl::{self as ctrl, CargoCtrl, Pick, SECTORS},
     ocean_cargo_gpu::{self as gpu, MAP, RULER},
     ocean_cargo_lanes as lanes,
@@ -13,6 +13,23 @@ use sgp4::chrono::{DateTime, Utc};
 const FILTERS: [&str; 3] = ["CARGO + TANKER", "CARGO ONLY", "TANKER ONLY"];
 pub(crate) const NOAA: &str = "https://coast.noaa.gov/accessais/";
 const HELP: &str = " A/D Sector  W/S Ship  V Class  F Clear Lock  +/- Replay Minute  T Play/Pause";
+
+// Reuse the same chart and projection for truecolor terminals without
+// Kitty support. The framebuffer stores two vertical samples per cell.
+thread_local! {
+    static FALLBACK: std::cell::RefCell<PixelFb> = std::cell::RefCell::new(PixelFb::default());
+}
+
+fn chart(buf: &mut Buffer, area: Rect, signature: u64, draw: impl Fn(&mut PixelFb)) {
+    if !kitty::render_panel_raw(area, signature, &draw) {
+        FALLBACK.with_borrow_mut(|fb| {
+            fb.resize_no_clear(usize::from(area.width), usize::from(area.height) * 2);
+            draw(fb);
+            fb.present_halfblock(buf, area);
+        });
+    }
+    holo::register_rect(area);
+}
 
 fn state(st: &SceneState) -> CargoCtrl {
     st.tracking.map(|s| s.ocean_cargo).unwrap_or_default()
@@ -197,10 +214,15 @@ fn compact(
         &format!(" {} UTC | NOT FOR NAVIGATION", fix_time(time)),
         fg(MUTED),
     );
+    if r.width >= 43 && r.height >= 12 {
+        contact_table(buf, r, c, rows);
+    }
     write(
         buf,
         row(r, 6),
-        if c.archive() && c.selected.is_none() {
+        if r.width < 50 {
+            " A/D Sector  W/S Ship  V Class"
+        } else if c.archive() && c.selected.is_none() {
             " A/D Sector  W/S Ship  F Annual Lanes  +/- Minute"
         } else if c.baltic() {
             " A/D Sector  W/S Ship  V Class  F Release"
@@ -209,6 +231,40 @@ fn compact(
         },
         fg(MUTED),
     );
+}
+
+fn contact_table(buf: &mut Buffer, r: Rect, c: CargoCtrl, rows: &[&Vessel]) {
+    let focused = c.focus(rows).map(|v| v.mmsi);
+    let cursor = rows
+        .iter()
+        .position(|v| Some(v.mmsi) == focused)
+        .unwrap_or(0);
+    let available = usize::from(r.height.saturating_sub(10));
+    let start = cursor
+        .saturating_sub(available / 2)
+        .min(rows.len().saturating_sub(available));
+    let header = if r.width >= 69 {
+        "   VESSEL             CLASS       SPEED  COURSE      MMSI  REPORT UTC"
+    } else {
+        "   VESSEL             CLASS       SPEED"
+    };
+    write(buf, row(r, 8), header, bold(TEAL));
+    for (pos, v) in rows.iter().skip(start).take(available).enumerate() {
+        let picked = Some(v.mmsi) == focused;
+        let mark = if picked { ">" } else { " " };
+        let name: String = v.name.chars().take(18).collect();
+        let mut text = format!(" {mark} {name:<18} {:<6} {:>10}", label(v), speed(v));
+        if r.width >= 69 {
+            text.push_str(&format!(
+                " {:>7} {:>9}  {}",
+                course(v),
+                v.mmsi,
+                fix_time(v.reported_at)
+            ));
+        }
+        let style = if picked { bold(MINT) } else { fg(MUTED) };
+        write(buf, row(r, pos as u16 + 9), &text, style);
+    }
 }
 
 fn canvas_text(
@@ -322,12 +378,10 @@ fn render_lanes(buf: &mut Buffer, r: Rect, st: &SceneState, c: CargoCtrl) {
             c.lane_cell.1 as u64,
             u64::from(holo::palette_hash(p)),
         ]);
-        if kitty::render_panel_raw(a, sig, |f| lanes::draw(f, &p, c)) {
-            holo::register_rect(a);
-            lane_labels(buf, a, c, &readings);
-            write(buf, row(r, r.height - 1), LANES_HELP, fg(MUTED));
-            return;
-        }
+        chart(buf, a, sig, |f| lanes::draw(f, &p, c));
+        lane_labels(buf, a, c, &readings);
+        write(buf, row(r, r.height - 1), LANES_HELP, fg(MUTED));
+        return;
     }
     write(buf, row(r, 3), " PEAK TRANSITS / SOURCE CELL", bold(TEAL));
     write(buf, row(r, 4), &readings[0], bold(MINT));
@@ -415,7 +469,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         );
     }
     write(buf, row(r, 1), &subtitle(c, s, st), fg(MUTED));
-    let Some(a) = area(r) else {
+    let Some(a) = area(r).filter(|_| !st.ascii && !st.reduced_color) else {
         compact(buf, r, c, &rows, s, st.clock);
         return;
     };
@@ -429,15 +483,8 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         rows.len() as u64,
         u64::from(holo::palette_hash(p)),
     ]);
-    if !st.ascii
-        && !st.reduced_color
-        && kitty::render_panel_raw(a, signature, |f| gpu::draw(f, &p, c, &rows, st.tick))
-    {
-        holo::register_rect(a);
-        canvas_text(buf, a, c, s, &rows, st.clock);
-    } else {
-        compact(buf, r, c, &rows, s, st.clock);
-    }
+    chart(buf, a, signature, |f| gpu::draw(f, &p, c, &rows, st.tick));
+    canvas_text(buf, a, c, s, &rows, st.clock);
     let help = if c.archive() && c.selected.is_none() {
         " A/D Sector  W/S Ship  V Class  F Annual Lanes  +/- Minute  T Play/Pause"
     } else if c.baltic() {
@@ -450,11 +497,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
 
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
     let a = area(r)?;
-    if st.ascii
-        || st.reduced_color
-        || !kitty::runtime_caps().enabled()
-        || !a.contains((x, y).into())
-    {
+    if st.ascii || st.reduced_color || !a.contains((x, y).into()) {
         return None;
     }
     let c = state(st);

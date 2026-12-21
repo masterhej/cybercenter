@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall         ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 AIR TRAFFIC ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT]…  ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] AIR TRAFFIC ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃ WORLD AIRSPACE   1/36                               [F] SEARCH [TOUR] 1.0x ┃
  ┃  Mercator   Equirect   Ortho 3D   Azimuth   Mollweide   Sinusoid           ┃
  ┃  ⠁      ⠁     ⠈      ⠁      ⠁     ⠈    FLIGHT TELEMETRY DOSSIER            ┃
@@ -20,7 +20,7 @@
  ┃⣄⣠⣀⣠⢄⣀⠁⠈⠉⠑⠒⠢⠤⠤⣄⣀⣀⣀⣀⣀⣀⣀⣠⠤⠤⠔⠒⠊⠉⠁⠁ ⠁ ⣀⢄⡀⢀⣀                                     ┃
  ┃W/S/Click Flight  +/- Zoom  F Search  A/D Proj  V List  T Lock/Tour         ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────
- ◆ AIR TRAFFIC  A/D Proj  W/S Flight  V Map/List  T Tour  F Search        ▸ RUN
+ 6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
+ ◆ FLIGHTS  A/D Proj  W/S Flight  V Map/List  T Tour  F Search  +/- Zoom  ▸ RUN
 
-Styled buffer FNV: 743c6fe6ece69c8b
+Styled buffer FNV: 637586186a4825ab

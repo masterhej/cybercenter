@@ -1,0 +1,28 @@
+# Polar Ozone Soundings: cybercenter --demo --config examples/polar-soundings.toml
+version = 3
+theme = "phosphor_mint"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "polar_soundings"
+name = "Polar Ozone Soundings"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "polar_soundings-deck"
+kind = "polar_soundings"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

@@ -1,0 +1,28 @@
+# Dome C Ice Core: cybercenter --demo --config examples/ice-core.toml
+version = 3
+theme = "phosphor_mint"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "ice-core"
+name = "Dome C Ice Core"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "ice-core-deck"
+kind = "ice_core"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

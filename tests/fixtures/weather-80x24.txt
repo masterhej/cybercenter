@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall         ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 WEATHER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT]…  ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] WEATHER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃ San Francisco                                                 [TOUR] 1 / 3 ┃
  ┃           ⣀⣀⢄  ⠇ ⣠                                                         ┃
  ┃         ⡖⠉  ⠙⣶⠉⠉⢲       18.0°C  Partly cloudy                              ┃
@@ -20,7 +20,7 @@
  ┃                                                                            ┃
  ┃W/S/Click City   T Lock/Tour                                                ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────
+ 6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
  ◆ WEATHER  W/S City  T Tour  E Back  R Replace  Esc Back                 ▸ RUN
 
-Styled buffer FNV: 319ffb084c28657f
+Styled buffer FNV: 136347d461d61bc7

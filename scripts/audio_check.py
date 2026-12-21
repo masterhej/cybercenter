@@ -86,10 +86,10 @@ def exercise(binary, root, stack):
 
     config = root / "desk.toml"
     widgets = []
-    for i in range(12):
-        kind = "scope" if i == 3 else "matrix"
+    # One instrument per page, independent of the terminal's pane capacity.
+    for i, kind in enumerate(["matrix", "scope"]):
         widgets.append(f'[[dashboards.widgets]]\nid="widget-{i}"\nkind="{kind}"\ntitle=""\naccent="green"\nanimation=true\nspeed=1.0\nsymbols=[]\ncities=[]\nsatellites=[]\n[ dashboards.widgets.refresh ]\n')
-    config.write_text('[rotation]\nenabled=false\nseconds=12\n[[dashboards]]\nid="desk"\nname="Audio fixture"\n' + ''.join(widgets))
+    config.write_text('version=3\n[rotation]\nenabled=false\nseconds=12\n[[dashboards]]\nid="desk"\nname="Audio fixture"\nlayout="cinema"\n' + ''.join(widgets))
     master, slave = pty.openpty()
     stack.callback(os.close, master)
     stack.callback(os.close, slave)
@@ -112,7 +112,13 @@ def exercise(binary, root, stack):
         return len(active) == 2 and {row["source"] for row in active} == expected
     eventually(lambda: b"CYBERCENTER" in drain(), "dashboard startup failed")
     assert not streams()
-    os.write(master, b"4")
+    os.write(master, b"/scope")
+    eventually(lambda: b"AUDIO ANALYZER" in drain(), "audio preview missing")
+    assert not streams(), "previewing a channel opened audio inputs"
+    os.write(master, b"\x1b")
+    eventually(lambda: b"MATRIX" in drain().split(b"AUDIO ANALYZER")[-1], "preview did not close")
+    page_down, page_up = b"\x1b[6~", b"\x1b[5~"
+    os.write(master, page_down)
     try:
         eventually(routed, "capture streams did not attach to the two virtual inputs")
     except RuntimeError:
@@ -127,11 +133,11 @@ def exercise(binary, root, stack):
         peaks = [float(p) for p in re.findall(rb'PK\s+(-?\d+\.\d+) dBFS', text)]
         return peaks if all(any(abs(p - v) < 0.3 for p in peaks) for v in [-6.0, -12.0]) else None
     eventually(levels, "independent reference levels missing from the scope")
-    os.write(master, b"5")
+    os.write(master, page_up)
     eventually(lambda: not streams(), "audio inputs stayed open after changing channel")
-    os.write(master, b"4")
+    os.write(master, page_down)
     eventually(routed, "audio did not reopen on both virtual inputs")
-    os.write(master, b"q")
+    os.write(master, b"qq")
     app.wait(timeout=4)
     assert app.returncode == 0
     eventually(lambda: not streams(), "audio inputs stayed open after exit")

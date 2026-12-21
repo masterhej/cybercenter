@@ -63,7 +63,26 @@ pub struct PaneSlot {
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
+pub enum Navigation {
+    Shortcut(crossterm::event::KeyCode),
+    Scope(crate::workspace::LibraryScope),
+    Directory,
+    Home,
+    Previous,
+    Library,
+    Star,
+    Close,
+    Result(usize),
+    Open,
+    Page(i8),
+    Settings,
+    Replace,
+    Engage,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
 pub enum HitTarget {
+    Navigate(Navigation),
     Pane(usize),
     RailSlot(usize),
     LayoutPill,
@@ -144,6 +163,7 @@ pub struct LayoutPlan {
     pub rail: Option<Rect>,
     pub panes: [Option<PaneSlot>; 6],
     pub pane_count: usize,
+    pub page_size: usize,
     pub page_start: usize,
     pub page_len: usize,
 }
@@ -176,101 +196,257 @@ pub fn body_rect(area: Rect, header_height: u16) -> Rect {
     )
 }
 
-/// Maximum number of enabled channels that fit vertically inside the ControlDesk CHANNELS rail.
-pub fn control_rail_page_size(body_height: u16, enabled_len: usize) -> usize {
-    let inner_h = usize::from(body_height.saturating_sub(2));
-    if inner_h == 0 {
-        return 1;
+/// The directory has its own scroll position. It never determines how many
+/// instruments are in a page.
+pub const DIRECTORY_WIDTH: u16 = 25;
+
+pub fn can_dock(mode: DeskLayout, body: Rect) -> bool {
+    mode == DeskLayout::ControlDesk && body.width >= DIRECTORY_WIDTH + 1 + 76 && body.height >= 15
+}
+
+#[derive(Clone, Copy)]
+pub struct Geometry {
+    mode: DeskLayout,
+    rail: Option<Rect>,
+    stage: Rect,
+    pub page_size: usize,
+    minimum: (u16, u16),
+}
+
+impl Geometry {
+    pub fn new(
+        mode: DeskLayout,
+        body: Rect,
+        capacity: usize,
+        hide_rail: bool,
+        compact: (u16, u16),
+    ) -> Self {
+        let mut stage = body;
+        let rail = if !hide_rail && capacity > 1 && can_dock(mode, body) {
+            stage.x += DIRECTORY_WIDTH + 1;
+            stage.width -= DIRECTORY_WIDTH + 1;
+            Some(Rect {
+                width: DIRECTORY_WIDTH,
+                ..body
+            })
+        } else {
+            None
+        };
+        let minimum = (compact.0 + 2, compact.1 + 2);
+        let page_size = if capacity <= 1 {
+            1
+        } else {
+            page_capacity(mode, stage, minimum)
+        };
+        Self {
+            mode,
+            stage,
+            rail,
+            page_size,
+            minimum,
+        }
     }
-    if enabled_len <= inner_h {
-        inner_h
-    } else {
-        inner_h.saturating_sub(1).max(1)
+
+    pub fn page<'a>(&self, enabled: &'a [usize], anchor: usize) -> (usize, &'a [usize]) {
+        let pos = enabled.iter().position(|&i| i == anchor).unwrap_or(0);
+        let start = (pos / self.page_size) * self.page_size;
+        (
+            start,
+            &enabled[start..(start + self.page_size).min(enabled.len())],
+        )
+    }
+
+    pub fn solve(
+        &self,
+        enabled: &[usize],
+        selected: usize,
+        hero: usize,
+        pins: [Option<usize>; 5],
+        graphics: Option<(u16, u16)>,
+    ) -> LayoutPlan {
+        let anchor = if self.mode == DeskLayout::ControlDesk {
+            hero
+        } else {
+            selected
+        };
+        let (page_start, page) = self.page(enabled, anchor);
+        let mut plan = LayoutPlan {
+            mode: self.mode,
+            rail: self.rail,
+            page_start,
+            page_size: self.page_size,
+            page_len: page.len(),
+            ..LayoutPlan::default()
+        };
+        if page.is_empty() {
+            return plan;
+        }
+        if page.len() == 1 {
+            add_pane_raw(&mut plan, page[0], self.stage, true);
+            return plan;
+        }
+        match self.mode {
+            DeskLayout::ControlDesk => {
+                let hero = if page.contains(&hero) { hero } else { page[0] };
+                let pins = sync_desk_pins(pins, page, hero);
+                self.control_desk(&mut plan, hero, pins, graphics);
+            }
+            DeskLayout::CommandGrid => command_grid_anchored(&mut plan, self.stage, page, selected),
+            DeskLayout::DualScope => dual_scope_anchored(&mut plan, self.stage, page, selected),
+            DeskLayout::Cinema => unreachable!("Cinema has one instrument per page"),
+        }
+        plan
+    }
+
+    fn control_desk(
+        &self,
+        plan: &mut LayoutPlan,
+        hero: usize,
+        pins: [Option<usize>; 5],
+        graphics: Option<(u16, u16)>,
+    ) {
+        let work = self.stage;
+        let count = plan.page_len;
+        if count == 2 && stack_pair(work, self.minimum) {
+            let gap = u16::from(work.height > self.minimum.1 * 2);
+            let (top, bottom) = split_vertical(work, (work.height - gap) / 2, gap);
+            add_pane_raw(plan, hero, top, true);
+            add_pane_raw(plan, pins[0].unwrap(), bottom, false);
+        } else if count == 4 && !wants_large_hero(work, graphics, self.minimum) {
+            for (i, index) in std::iter::once(hero)
+                .chain(pins.into_iter().flatten())
+                .enumerate()
+            {
+                add_pane_raw(
+                    plan,
+                    index,
+                    grid_cell(work, i as u32 % 2, i as u32 / 2, 2, 2),
+                    i == 0,
+                );
+            }
+        } else {
+            self.hero_and_companions(plan, hero, pins, graphics);
+        }
+    }
+
+    fn hero_and_companions(
+        &self,
+        plan: &mut LayoutPlan,
+        hero: usize,
+        pins: [Option<usize>; 5],
+        graphics: Option<(u16, u16)>,
+    ) {
+        let count = plan.page_len;
+        let side_count = if count >= 5 { 2 } else { count - 1 };
+        let (top, bottom) = if count >= 5 {
+            let preferred = graphics.map_or(0, |(_, h)| h + 2);
+            let height = ((u32::from(self.stage.height - 1) * 2).div_ceil(3) as u16)
+                .max(preferred)
+                .clamp(
+                    self.minimum.1 * 2 + 1,
+                    self.stage.height - self.minimum.1 - 1,
+                );
+            split_vertical(self.stage, height, 1)
+        } else {
+            (self.stage, Rect::default())
+        };
+        let side_w = ((u32::from(top.width) * 29 / 100) as u16).max(self.minimum.0);
+        let hero_w = (top.width - 1 - side_w)
+            .max(graphics.map_or(0, |(w, _)| w + 2))
+            .min(top.width - 1 - self.minimum.0);
+        let main = Rect {
+            width: hero_w,
+            ..top
+        };
+        let side = Rect {
+            x: main.right() + 1,
+            width: top.width - hero_w - 1,
+            ..top
+        };
+        add_pane_raw(plan, hero, main, true);
+        for (i, index) in pins.into_iter().flatten().enumerate() {
+            let rect = if i < side_count {
+                grid_cell(side, 0, i as u32, 1, side_count as u32)
+            } else {
+                grid_cell(bottom, (i - side_count) as u32, 0, (count - 3) as u32, 1)
+            };
+            add_pane_raw(plan, index, rect, false);
+        }
     }
 }
 
-/// Number of enabled channels belonging to a single page of `mode` inside `body`,
-/// given `capacity` and total `enabled_len`.
-pub fn page_size_for(mode: DeskLayout, body: Rect, capacity: usize, enabled_len: usize) -> usize {
+fn split_vertical(rect: Rect, height: u16, gap: u16) -> (Rect, Rect) {
+    let top = Rect { height, ..rect };
+    let bottom = Rect {
+        y: top.bottom() + gap,
+        height: rect.height - height - gap,
+        ..rect
+    };
+    (top, bottom)
+}
+
+fn stack_pair(work: Rect, minimum: (u16, u16)) -> bool {
+    work.width < 82 && work.height >= minimum.1 * 2
+}
+
+fn wants_large_hero(work: Rect, graphics: Option<(u16, u16)>, minimum: (u16, u16)) -> bool {
+    graphics.is_some_and(|(w, h)| {
+        work.width >= w + 3 + minimum.0
+            && work.height >= (h + 2).max(minimum.1 * 3 + 2)
+            && (work.width < 2 * w + 5 || work.height < 2 * h + 5)
+    })
+}
+
+fn page_capacity(mode: DeskLayout, stage: Rect, minimum: (u16, u16)) -> usize {
     match mode {
-        DeskLayout::ControlDesk => {
-            if capacity < 6 {
-                1
-            } else {
-                control_rail_page_size(body.height, enabled_len)
-            }
-        }
+        DeskLayout::ControlDesk => desk_capacity(stage, minimum),
         DeskLayout::CommandGrid => {
-            let (cols, rows) = grid_shape(body);
+            let (cols, rows) = grid_shape(stage);
             (cols * rows) as usize
         }
-        DeskLayout::DualScope => 2,
-        DeskLayout::Cinema => 1,
+        DeskLayout::DualScope if stage.width > 2 * minimum.0 => 2,
+        _ => 1,
     }
 }
 
-/// Number of enabled channels belonging to a single page of `mode` inside `body`.
+fn desk_capacity(stage: Rect, (w, h): (u16, u16)) -> usize {
+    match (stage.width, stage.height) {
+        (width, height) if width >= (w * 3 + 2).max(82) && height >= h * 3 + 2 => 6,
+        (width, height) if width >= 82 && height > h * 2 => 4,
+        (width, height) if width > w * 2 && height >= h => 2,
+        (width, height) if width >= w && height >= 2 * h => 2,
+        _ => 1,
+    }
+}
+
+pub fn page_size_for(mode: DeskLayout, body: Rect, capacity: usize, _enabled_len: usize) -> usize {
+    Geometry::new(mode, body, capacity, false, (24, 8)).page_size
+}
+
 pub fn page_size(mode: DeskLayout, body: Rect, capacity: usize) -> usize {
     page_size_for(mode, body, capacity, usize::MAX)
 }
 
-/// Picks default ControlDesk side pins from `page` excluding `hero`, preserving the classic
-/// Control Wall composition when present.
 pub fn default_desk_pins(page: &[usize], hero: usize) -> [Option<usize>; 5] {
-    let order: &[usize] = match page.len() {
-        16.. => &[11, 15, 0, 6, 4, 9],
-        14.. => &[9, 13, 0, 5, 3, 8],
-        13 => &[8, 12, 0, 5, 3, 9],
-        _ => &[8, 9, 0, 5, 3, 7],
-    };
-    let mut out = [None; 5];
-    let mut n = 0usize;
-    for &pos in order {
-        if let Some(&idx) = page.get(pos) {
-            push_unique_pin(&mut out, &mut n, idx, hero);
-        }
-    }
-    for &idx in page {
-        push_unique_pin(&mut out, &mut n, idx, hero);
-    }
-    out
+    sync_desk_pins([None; 5], page, hero)
 }
 
-fn push_unique_pin(out: &mut [Option<usize>; 5], n: &mut usize, idx: usize, hero: usize) {
-    if *n < out.len() && idx != hero && !out[..*n].contains(&Some(idx)) {
-        out[*n] = Some(idx);
-        *n += 1;
-    }
-}
-
-/// Sanitizes existing `pins` against `page` and `hero`, keeping valid pins in place and filling
-/// empty slots with remaining page channels in order.
+/// Keep valid pins, compacting holes when a short final page replaces a full page.
 pub fn sync_desk_pins(pins: [Option<usize>; 5], page: &[usize], hero: usize) -> [Option<usize>; 5] {
     let mut out = [None; 5];
-    for (slot, candidate) in pins.into_iter().enumerate() {
-        if let Some(idx) = candidate
-            && idx != hero
-            && page.contains(&idx)
-            && !out.contains(&Some(idx))
-        {
-            out[slot] = Some(idx);
-        }
-    }
-    let fallback = default_desk_pins(page, hero);
-    for slot_idx in 0..5 {
-        if out[slot_idx].is_none() {
-            let next = fallback
-                .into_iter()
-                .flatten()
-                .chain(page.iter().copied())
-                .find(|&idx| idx != hero && !out.contains(&Some(idx)));
-            out[slot_idx] = next;
+    let mut n = 0;
+    for idx in pins.into_iter().flatten().chain(page.iter().copied()) {
+        if idx != hero && page.contains(&idx) && !out.contains(&Some(idx)) {
+            out[n] = Some(idx);
+            n += 1;
+            if n == out.len() {
+                break;
+            }
         }
     }
     out
 }
 
-/// Solves anchored pane geometry over `enabled` widget indices.
 pub fn solve_anchored(
     mode: DeskLayout,
     body: Rect,
@@ -280,51 +456,8 @@ pub fn solve_anchored(
     desk_pins: [Option<usize>; 5],
     capacity: usize,
 ) -> LayoutPlan {
-    let mut plan = LayoutPlan {
-        mode,
-        ..LayoutPlan::default()
-    };
-    if enabled.is_empty() {
-        return plan;
-    }
-    if let [index] = enabled {
-        plan.page_len = 1;
-        add_pane_raw(&mut plan, *index, body, true);
-        return plan;
-    }
-    let n = page_size_for(mode, body, capacity, enabled.len());
-    let anchor = if mode == DeskLayout::ControlDesk {
-        desk_hero
-    } else {
-        selected
-    };
-    let pos = enabled.iter().position(|&i| i == anchor).unwrap_or(0);
-    let page_start = (pos / n) * n;
-    let page = &enabled[page_start..(page_start + n).min(enabled.len())];
-    plan.page_start = page_start;
-    plan.page_len = page.len();
-    match mode {
-        DeskLayout::ControlDesk => {
-            let hero = if page.contains(&desk_hero) {
-                desk_hero
-            } else {
-                page[0]
-            };
-            let pins = sync_desk_pins(desk_pins, page, hero);
-            control_desk_anchored(&mut plan, body, hero, pins, capacity);
-        }
-        DeskLayout::CommandGrid => command_grid_anchored(&mut plan, body, page, selected),
-        DeskLayout::DualScope => dual_scope_anchored(&mut plan, body, page, selected),
-        DeskLayout::Cinema => {
-            let idx = if enabled.contains(&selected) {
-                selected
-            } else {
-                enabled[0]
-            };
-            add_pane_raw(&mut plan, idx, body, true);
-        }
-    }
-    plan
+    Geometry::new(mode, body, capacity, false, (24, 8))
+        .solve(enabled, selected, desk_hero, desk_pins, None)
 }
 
 /// Legacy compatibility entry point for tests calling positional `solve(...)`.
@@ -345,119 +478,6 @@ pub fn solve(
     let page_len = page_size_for(mode, body, capacity, enabled.len());
     let pins = default_desk_pins(&enabled[..widget_count.min(page_len)], sel);
     solve_anchored(mode, body, &enabled, sel, sel, pins, capacity)
-}
-
-fn control_desk_anchored(
-    plan: &mut LayoutPlan,
-    body: Rect,
-    hero: usize,
-    pins: [Option<usize>; 5],
-    capacity: usize,
-) {
-    if capacity < 6 {
-        add_pane_raw(plan, hero, body, true);
-        return;
-    }
-    let rail_width = control_rail_width(body.width);
-    plan.rail = Some(Rect::new(body.x, body.y, rail_width, body.height));
-    let gap = u16::from(rail_width < body.width);
-    let work = Rect::new(
-        body.x.saturating_add(rail_width).saturating_add(gap),
-        body.y,
-        body.width.saturating_sub(rail_width).saturating_sub(gap),
-        body.height,
-    );
-    if capacity >= 12 && plan.page_len >= 6 {
-        control_twelve(plan, work, hero, pins);
-    } else if capacity >= 12 && plan.page_len > 1 {
-        control_sparse(plan, work, hero, pins);
-    } else {
-        add_pane_raw(plan, hero, clip(work, body), true);
-    }
-}
-
-fn control_sparse(plan: &mut LayoutPlan, work: Rect, hero: usize, pins: [Option<usize>; 5]) {
-    let count = pins.iter().flatten().count() as u32;
-    if count == 0 {
-        add_pane_raw(plan, hero, work, true);
-        return;
-    }
-    let gap = u16::from(work.width >= 8);
-    let main_width = work
-        .width
-        .saturating_sub(control_side_width(work.width))
-        .saturating_sub(gap);
-    add_pane_raw(
-        plan,
-        hero,
-        Rect {
-            width: main_width,
-            ..work
-        },
-        true,
-    );
-    let side_x = work.x.saturating_add(main_width).saturating_add(gap);
-    let side_width = work.right().saturating_sub(side_x);
-    let row_gap = u16::from(u32::from(work.height) >= count * 4);
-    for (row, item) in pins.into_iter().flatten().enumerate() {
-        let (y, height) = axis_slice(work.y, work.height, row as u32, count, row_gap);
-        add_pane_raw(plan, item, Rect::new(side_x, y, side_width, height), false);
-    }
-}
-
-fn control_rail_width(width: u16) -> u16 {
-    let desired = (width / 4 + 5).clamp(22, 27);
-    desired.min(width.saturating_sub(1))
-}
-
-fn control_twelve(plan: &mut LayoutPlan, work: Rect, hero: usize, pins: [Option<usize>; 5]) {
-    let lower = (work.height / 3)
-        .clamp(9, 15)
-        .min(work.height.saturating_sub(1));
-    let top_h = work.height.saturating_sub(lower).saturating_sub(1);
-    let side_w = control_side_width(work.width);
-    let main_w = work.width.saturating_sub(side_w).saturating_sub(1);
-    let main = Rect::new(work.x, work.y, main_w, top_h);
-    add_pane_raw(plan, hero, clip(main, work), true);
-    let side_x = work.x.saturating_add(main_w).saturating_add(1);
-    let split = top_h.div_ceil(2);
-    let upper = Rect::new(side_x, work.y, side_w, split);
-    let lower_side = Rect::new(
-        side_x,
-        work.y.saturating_add(split).saturating_add(1),
-        side_w,
-        top_h.saturating_sub(split).saturating_sub(1),
-    );
-    let bottom_y = work.y.saturating_add(top_h).saturating_add(1);
-    let slots = [
-        upper,
-        lower_side,
-        bottom_cell(work, bottom_y, lower, 0),
-        bottom_cell(work, bottom_y, lower, 1),
-        bottom_cell(work, bottom_y, lower, 2),
-    ];
-    for (pin, rect) in pins.into_iter().zip(slots) {
-        if let Some(index) = pin {
-            add_pane_raw(plan, index, clip(rect, work), false);
-        }
-    }
-}
-
-fn control_side_width(width: u16) -> u16 {
-    let desired = ((u32::from(width) * 3 / 10) as u16).clamp(26, 46);
-    desired.min(width.saturating_sub(1))
-}
-
-fn bottom_cell(work: Rect, y: u16, height: u16, col: u16) -> Rect {
-    let width = u32::from(work.width.saturating_sub(2));
-    let start = width * u32::from(col) / 3;
-    let end = width * u32::from(col + 1) / 3;
-    Rect::new(
-        work.x.saturating_add(start as u16).saturating_add(col),
-        y,
-        end.saturating_sub(start) as u16,
-        height,
-    )
 }
 
 fn command_grid_anchored(plan: &mut LayoutPlan, body: Rect, page: &[usize], selected: usize) {
@@ -682,22 +702,6 @@ fn contains(rect: Rect, col: u16, row: u16) -> bool {
         && u32::from(row) < u32::from(rect.y) + u32::from(rect.height)
 }
 
-fn clip(rect: Rect, bounds: Rect) -> Rect {
-    let x = rect.x.max(bounds.x);
-    let y = rect.y.max(bounds.y);
-    let right = rect_end(rect).min(rect_end(bounds));
-    let bottom = rect_bottom(rect).min(rect_bottom(bounds));
-    if right <= u32::from(x) || bottom <= u32::from(y) {
-        return Rect::new(bounds.x, bounds.y, 0, 0);
-    }
-    Rect::new(
-        x,
-        y,
-        (right - u32::from(x)) as u16,
-        (bottom - u32::from(y)) as u16,
-    )
-}
-
 fn rect_end(rect: Rect) -> u32 {
     u32::from(rect.x) + u32::from(rect.width)
 }
@@ -761,7 +765,7 @@ mod tests {
         let outer = Rect::new(0, 0, 160, 50);
         let plan = solve(DeskLayout::ControlDesk, outer, 4, 5, 12, 12);
         let rail = plan.rail.unwrap();
-        assert_eq!(rail.width, 27);
+        assert_eq!(rail.width, DIRECTORY_WIDTH);
         assert_eq!(plan.pane_count, 6);
         let panes: Vec<_> = plan.panes_slice().iter().flatten().collect();
         assert_eq!(panes[0].index, 4);
@@ -772,10 +776,10 @@ mod tests {
                 .skip(1)
                 .map(|pane| pane.index)
                 .collect::<Vec<_>>(),
-            vec![8, 9, 0, 5, 3]
+            vec![0, 1, 2, 3, 5]
         );
-        assert_eq!(panes[0].rect, Rect::new(28, 0, 92, 34));
-        assert_eq!(panes[1].rect, Rect::new(121, 0, 39, 17));
+        assert_eq!(panes[0].rect, Rect::new(26, 0, 95, 33));
+        assert_eq!(panes[1].rect, Rect::new(122, 0, 38, 16));
     }
 
     #[test]
@@ -886,7 +890,7 @@ mod tests {
     }
 
     #[test]
-    fn one_widget_uses_the_whole_body_and_no_redundant_rail() {
+    fn one_widget_fills_the_stage_alongside_the_directory() {
         let area = Rect::new(2, 3, 120, 35);
         for mode in [
             DeskLayout::ControlDesk,
@@ -895,12 +899,14 @@ mod tests {
             DeskLayout::Cinema,
         ] {
             let plan = solve_anchored(mode, area, &[7], 7, 7, [None; 5], 16);
-            assert!(plan.rail.is_none());
+            assert_eq!(plan.rail.is_some(), mode == DeskLayout::ControlDesk);
             assert_eq!(plan.page_len, 1);
             assert_eq!(plan.pane_count, 1);
             let pane = plan.panes_slice()[0].unwrap();
             assert_eq!(pane.index, 7);
-            assert_eq!(pane.rect, area);
+            assert_eq!(pane.rect.right(), area.right());
+            assert_eq!(pane.rect.height, area.height);
+            assert_eq!(pane.rect.x, plan.rail.map_or(area.x, |r| r.right() + 1));
         }
     }
 
@@ -927,11 +933,11 @@ mod tests {
     }
 
     #[test]
-    fn control_desk_uses_rail_for_six_and_focus_for_one() {
+    fn control_desk_folds_directory_when_space_is_limited() {
         let outer = Rect::new(0, 0, 100, 30);
         let six = solve(DeskLayout::ControlDesk, outer, 2, 3, 12, 6);
-        assert_eq!(six.rail.unwrap().width, 27);
-        assert_eq!(six.pane_count, 1);
+        assert!(six.rail.is_none());
+        assert_eq!(six.pane_count, 4);
         let one = solve(DeskLayout::ControlDesk, outer, 2, 3, 12, 1);
         assert!(one.rail.is_none());
         assert_eq!(one.panes_slice()[0].unwrap().rect, outer);
@@ -1010,42 +1016,51 @@ mod tests {
     }
 
     #[test]
-    fn control_rail_page_size_uses_full_vertical_height() {
-        assert_eq!(control_rail_page_size(0, 24), 1);
-        assert_eq!(control_rail_page_size(2, 24), 1);
-        assert_eq!(control_rail_page_size(37, 24), 35);
-        assert_eq!(control_rail_page_size(23, 24), 20);
-        assert_eq!(control_rail_page_size(21, 24), 18);
-        assert_eq!(control_rail_page_size(25, 24), 22);
-        assert_eq!(control_rail_page_size(26, 24), 24);
-
-        let enabled: Vec<usize> = (0..24).collect();
-        let small = body_rect(Rect::new(0, 0, 40, 12), 1);
-        assert_eq!(page_size_for(DeskLayout::ControlDesk, small, 1, 24), 1);
-
-        let desk = |w, h, hero, cap| {
-            let b = body_rect(Rect::new(0, 0, w, h), 1);
-            solve_anchored(
-                DeskLayout::ControlDesk,
-                b,
-                &enabled,
-                hero,
-                hero,
+    fn shipping_has_native_graphics_room_and_compact_vertical_pair() {
+        let shipping = |w, h, header| {
+            let b = body_rect(Rect::new(0, 0, w, h), header);
+            Geometry::new(DeskLayout::ControlDesk, b, 6, false, (24, 8)).solve(
+                &[63, 57],
+                63,
+                63,
                 [None; 5],
-                cap,
+                Some((91, 27)),
             )
         };
-        let p = desk(120, 40, 0, 6);
-        assert_eq!((p.page_start, p.page_len, p.pane_count), (0, 24, 1));
-        let p = desk(160, 26, 0, 6);
-        assert_eq!((p.page_start, p.page_len), (0, 20));
-        let p = desk(160, 26, 20, 6);
-        assert_eq!((p.page_start, p.page_len), (20, 4));
-        let p = desk(160, 28, 0, 24);
-        assert_eq!((p.page_start, p.page_len, p.pane_count), (0, 22, 6));
-        let p = desk(160, 28, 22, 24);
-        assert_eq!((p.page_start, p.page_len), (22, 2));
-        let p = desk(160, 29, 0, 24);
-        assert_eq!((p.page_start, p.page_len, p.pane_count), (0, 24, 6));
+        let wide = shipping(160, 50, 1);
+        assert_eq!(wide.rail.unwrap().width, 25);
+        assert_eq!(wide.panes[0].unwrap().rect, Rect::new(27, 1, 93, 47));
+        assert_eq!(wide.panes[1].unwrap().rect, Rect::new(121, 1, 38, 47));
+        for header in [1, 2] {
+            let small = shipping(80, 24, header);
+            assert!(small.rail.is_none());
+            assert_eq!(small.pane_count, 2);
+            for pane in small.panes_slice().iter().flatten() {
+                assert_eq!((pane.rect.width, pane.rect.height), (78, 10));
+            }
+        }
+    }
+
+    #[test]
+    fn control_pages_are_bounded_by_real_panes_and_never_overlap() {
+        for w in (0..230).step_by(3) {
+            for h in (0..70).step_by(2) {
+                let area = body(w, h);
+                for n in 1..=7 {
+                    let plan = solve(DeskLayout::ControlDesk, area, n - 1, 0, n, 12);
+                    assert_eq!(plan.pane_count, plan.page_len);
+                    assert!(plan.slot_for_widget(n - 1).is_some());
+                    for (i, pane) in plan.panes_slice().iter().flatten().enumerate() {
+                        assert_inside(area, pane.rect);
+                        for other in plan.panes[..i].iter().flatten() {
+                            assert!(!pane.rect.intersects(other.rect));
+                        }
+                        if let Some(rail) = plan.rail {
+                            assert!(!pane.rect.intersects(rail));
+                        }
+                    }
+                }
+            }
+        }
     }
 }

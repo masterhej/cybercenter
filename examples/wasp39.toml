@@ -1,5 +1,5 @@
 # WASP-39b Transmission Desk: cybercenter --demo --config examples/wasp39.toml
-version = 2
+version = 3
 theme = "arctic_radar"
 fps = 30
 ticker = false

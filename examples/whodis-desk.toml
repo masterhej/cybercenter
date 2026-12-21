@@ -1,5 +1,5 @@
 # Whodis Domain Intel Workstation: cybercenter --demo --config examples/whodis-desk.toml
-version = 2
+version = 3
 theme = "phosphor_mint"
 fps = 30
 ticker = false

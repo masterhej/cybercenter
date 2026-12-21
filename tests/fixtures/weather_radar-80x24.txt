@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall         ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 WEATHER RADAR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT]…  ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] WEATHER RADAR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃  2D RADAR   3D GLOBE                 ACTIVE: 6 · TRACKED: 6 · LIVE DOPPLER ┃
  ┃  Mercator   Equirect   Ortho 3D   Azimuth   Mollweide   Sinusoid           ┃
  ┃ 2D RADAR · HURRICANE VESPER · CAT 4 · 125KT · 944MB           [TOUR] 01/06 ┃
@@ -20,7 +20,7 @@
  ┃     ⠈   ⡇                  ⠠⠃    ⠁   ⢀⡐⠉⠁                                  ┃
  ┃ dBZ 15■ 25■ 35■ 45■ 55■ 65■            MERCATOR · T TOUR · V PROJ · A/D 3D ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────
+ 6 channels ─────────────────────────────────────────────── < PgUp  2/3  PgDn >
  ◆ WEATHER RADAR  A/D 2D/3D  W/S Storm  V Proj  T Tour  +/- Zoom  E Back  ▸ RUN
 
-Styled buffer FNV: 8bf2d98f2ad11704
+Styled buffer FNV: 357f070388cb0a33

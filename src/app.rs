@@ -1,3 +1,7 @@
+mod navigation;
+#[cfg(test)]
+mod workspace_tests;
+use crate::workspace::Wall;
 use crate::{
     config::{Config, Options},
     dsp::DspScratch,
@@ -70,6 +74,10 @@ fn needs_host(kind: Kind) -> bool {
 
 impl App {
     pub fn new(config: &Config, options: &Options) -> Self {
+        Self::with_size(config, options, 160, 50)
+    }
+    // Establish the real first page before configuring or polling feeds.
+    fn with_size(config: &Config, options: &Options, width: u16, height: u16) -> Self {
         let mut config = config.clone();
         config.ensure_dashboards();
         config.ascii |= options.ascii;
@@ -96,16 +104,17 @@ impl App {
         } else {
             FocusMode::Mainframe
         };
-        let screen_area = ratatui::layout::Rect::new(0, 0, 160, 50);
+        let screen_area = ratatui::layout::Rect::new(0, 0, width, height);
+        let initial = Wall::Desk.indices(&config, 0).first().copied().unwrap_or(0);
         let view = ViewState {
             tick: 0,
             seed: options.seed,
-            selected: 5,
-            secondary: 6,
+            selected: initial,
+            secondary: initial,
             nav: DeskNav {
                 focus: start_focus,
                 zone: DeskZone::Pane(0),
-                hero: Some(5),
+                hero: Some(initial),
                 pins: [None; 5],
                 last_move: None,
                 fullscreen_from: FocusMode::Mainframe,
@@ -118,7 +127,7 @@ impl App {
             mode: options.mode,
             config: config.clone(),
             dashboard: 0,
-            capacity: 16,
+            capacity: crate::ui::capacity(width, height),
             screen: Screen::Dashboard,
             telemetry_pages: Default::default(),
             telemetry_ctrls: Default::default(),
@@ -176,9 +185,16 @@ impl App {
             ai_poller: None,
             dirty: true,
         };
+        app.set_initial_directory();
         app.rebuild_ai_poller();
         app.configure_feeds();
         app
+    }
+    fn set_initial_directory(&mut self) {
+        if !self.view.config.dashboards[0].is_catalog() {
+            self.view.ops.workspace.directory.page = crate::workspace::DirectoryPage::Desks;
+            self.sync_directory_cursor();
+        }
     }
     fn feed_widgets(&self) -> Vec<crate::config::Widget> {
         self.view
@@ -552,6 +568,17 @@ impl App {
             .collect();
     }
 
+    fn rotation_active(&self) -> bool {
+        self.view.config.rotation.enabled
+            && self.view.ops.workspace.wall == Wall::Desk
+            && !self.view.directory_focused()
+            && self.view.config.dashboards.len() > 1
+            && !self.view.flight_search.active
+            && !self.view.ops.whodis_search.active
+            && matches!(self.view.screen, Screen::Dashboard)
+            && self.view.nav.focus == FocusMode::Mainframe
+    }
+
     fn advance_clocks(&mut self, delta: Duration) -> bool {
         let mut changed = false;
         self.sampled += delta;
@@ -564,12 +591,7 @@ impl App {
             self.elapsed += delta;
             self.view.tick = (self.elapsed.as_secs_f64() * 30.0) as u64;
         }
-        if self.view.config.rotation.enabled
-            && !self.view.flight_search.active
-            && !self.view.ops.whodis_search.active
-            && matches!(self.view.screen, Screen::Dashboard)
-            && self.view.nav.focus == FocusMode::Mainframe
-        {
+        if self.rotation_active() {
             self.rotation_elapsed += delta;
             if self.rotation_elapsed >= Duration::from_secs(self.view.config.rotation.seconds) {
                 self.select_dashboard_animated(
@@ -647,19 +669,7 @@ impl App {
         self.select_dashboard_animated(index, true);
     }
     fn select_dashboard_animated(&mut self, index: usize, animate: bool) {
-        if index >= self.view.config.dashboards.len() {
-            return;
-        }
-        let changed = self.view.dashboard != index;
-        self.view.dashboard = index;
-        self.rotation_elapsed = Duration::ZERO;
-        self.view.screen = Screen::Dashboard;
-        if changed {
-            self.configure_feeds();
-            if animate {
-                self.trigger_switch_fx();
-            }
-        }
+        self.open_desk(index, animate);
     }
     fn fx_enabled(&self) -> bool {
         self.view.config.fx_transitions && !self.view.reduced_color
@@ -686,7 +696,7 @@ impl App {
         } else {
             now()
         };
-        let enabled = self.view.enabled_widget_indices();
+        let enabled = self.view.visible_widget_indices();
         if enabled
             .iter()
             .any(|&i| self.view.widgets()[i].kind == Kind::Moon)
@@ -739,7 +749,12 @@ impl App {
             return false;
         }
         match self.view.screen {
-            Screen::Picker { .. } | Screen::Commands { .. } => {
+            Screen::SaveDesk { .. } => {
+                self.disarm_quit();
+                self.save_desk_key(key);
+                false
+            }
+            Screen::Picker { .. } | Screen::Commands { .. } | Screen::Library { .. } => {
                 self.disarm_quit();
                 self.search_key(key.code)
             }
@@ -819,10 +834,18 @@ impl App {
             return;
         }
         match &mut self.view.screen {
-            Screen::Picker { query, cursor } | Screen::Commands { query, cursor } => {
+            Screen::SaveDesk { name } => {
+                let remaining = 80_usize.saturating_sub(name.chars().count());
+                name.extend(text.chars().filter(|c| !c.is_control()).take(remaining));
+            }
+            Screen::Picker { query, cursor }
+            | Screen::Commands { query, cursor }
+            | Screen::Library { query, cursor } => {
                 let remaining = 80_usize.saturating_sub(query.chars().count());
                 query.extend(text.chars().filter(|c| !c.is_control()).take(remaining));
                 *cursor = 0;
+                self.view.notice.clear();
+                self.clear_targets();
             }
             Screen::Settings(settings) => settings.paste(text),
             _ => {}
@@ -830,10 +853,7 @@ impl App {
     }
     fn screen_tracks(&self) -> bool {
         matches!(self.view.screen, Screen::Dashboard | Screen::Fullscreen)
-            && !self
-                .view
-                .config
-                .is_channel_disabled(self.view.widget().kind)
+            && self.view.wall_indices().contains(&self.view.selected)
     }
     fn open_flight_search(&mut self) {
         if self.screen_tracks() && self.view.widget().kind == Kind::Flights {
@@ -849,7 +869,7 @@ impl App {
             return false;
         }
         let fullscreen = matches!(self.view.screen, Screen::Fullscreen);
-        let focus = if self.view.capacity <= 1 {
+        let focus = if self.view.capacity <= 1 && !self.view.directory_focused() {
             FocusMode::Widget
         } else {
             self.view.nav.focus
@@ -952,6 +972,11 @@ impl App {
             DeskIntent::InstantQuit => return true,
             DeskIntent::QuitTap => return self.arm_or_quit(),
             DeskIntent::OpenCommands => self.open_commands(),
+            DeskIntent::OpenLibrary => self.open_library(),
+            DeskIntent::ToggleDirectory => self.toggle_directory(),
+            DeskIntent::Favorite => self.favorite(),
+            DeskIntent::Home => self.open_wall(Wall::Desk, None),
+            DeskIntent::PreviousWall => self.previous_wall(),
             DeskIntent::OpenConfig => self.open_settings(true),
             DeskIntent::ReplaceWidget => self.open_picker(),
             DeskIntent::OpenInspector if self.screen_tracks() => {
@@ -977,8 +1002,19 @@ impl App {
         false
     }
     fn open_picker(&mut self) {
+        if self.view.ops.workspace.wall != Wall::Desk {
+            self.prompt_for_desk();
+            return;
+        }
+        if self.view.wall_indices().is_empty() {
+            self.open_visible_widgets_settings();
+            return;
+        }
         let current = self.view.widget().kind;
-        let cursor = crate::ui::picker_items("")
+        let cursor = self
+            .view
+            .config
+            .matching_channels("")
             .iter()
             .position(|&k| k == current)
             .unwrap_or(0);
@@ -1010,12 +1046,15 @@ impl App {
             self.fx.trigger_focus(self.screen_area, self.view.palette());
             return;
         }
+        if self.view.directory_focused() {
+            self.open_row();
+            return;
+        }
+        if self.view.wall_indices().is_empty() {
+            self.open_library();
+            return;
+        }
         if self.view.nav.focus == FocusMode::Mainframe {
-            if self.view.layout() == DeskLayout::ControlDesk && self.view.nav.zone == DeskZone::Rail
-            {
-                self.view.nav.zone = DeskZone::Pane(0);
-                self.view.selected = self.view.desk_hero();
-            }
             if self.view.widget().kind.is_interactive() {
                 self.view.nav.focus = FocusMode::Widget;
             } else {
@@ -1030,6 +1069,10 @@ impl App {
         self.fx.trigger_focus(self.screen_area, self.view.palette());
     }
     fn back(&mut self) {
+        if self.view.directory_focused() {
+            self.exit_directory();
+            return;
+        }
         if matches!(self.view.screen, Screen::Fullscreen) {
             self.view.screen = Screen::Dashboard;
             self.view.nav.focus = self.view.nav.fullscreen_from;
@@ -1069,14 +1112,11 @@ impl App {
         self.view.normalize_selection();
     }
     fn move_highlight(&mut self, dir: Dir) {
-        let plan = self.view.current_plan();
-        if self.view.layout() == DeskLayout::ControlDesk
-            && plan.rail.is_some()
-            && self.view.nav.zone == DeskZone::Rail
-        {
-            self.move_in_rail(dir, &plan);
+        if self.view.directory_focused() {
+            self.directory_move(dir);
             return;
         }
+        let plan = self.view.current_plan();
         let from = plan
             .slot_for_widget(self.view.selected)
             .map_or(self.view.nav.zone, DeskZone::Pane);
@@ -1086,51 +1126,24 @@ impl App {
         self.view.nav.last_move = Some((dir, from));
         self.view.nav.zone = next;
         match next {
-            DeskZone::Rail => self.view.selected = self.view.desk_hero(),
+            DeskZone::Rail => self.focus_directory(),
             DeskZone::Pane(slot) => {
                 if let Some(p) = plan.panes_slice().get(slot).and_then(|s| *s) {
                     self.view.selected = p.index;
+                    self.sync_directory_cursor();
                 }
             }
-        }
-    }
-    fn move_in_rail(&mut self, dir: Dir, plan: &crate::layout::LayoutPlan) {
-        match dir {
-            Dir::Up | Dir::Down => {
-                let enabled = self.view.enabled_widget_indices();
-                let end = (plan.page_start + plan.page_len).min(enabled.len());
-                let page = &enabled[plan.page_start..end];
-                if page.is_empty() {
-                    return;
-                }
-                let cur = page
-                    .iter()
-                    .position(|&i| i == self.view.desk_hero())
-                    .unwrap_or(0);
-                let step = if dir == Dir::Down { 1isize } else { -1 };
-                let next_pos = (cur as isize + step).rem_euclid(page.len() as isize) as usize;
-                self.set_desk_hero(page[next_pos]);
-                self.view.nav.last_move = None;
-            }
-            Dir::Right => {
-                if let Some(p) = plan.panes_slice().first().and_then(|s| *s) {
-                    self.view.nav.last_move = Some((Dir::Right, DeskZone::Rail));
-                    self.view.nav.zone = DeskZone::Pane(0);
-                    self.view.selected = p.index;
-                }
-            }
-            Dir::Left => {}
         }
     }
     fn reorder_slot(&mut self, dir: Dir) {
-        let plan = self.view.current_plan();
-        if self.view.layout() == DeskLayout::ControlDesk
-            && plan.rail.is_some()
-            && self.view.nav.zone == DeskZone::Rail
-        {
-            self.reorder_rail_slot(dir);
+        if self.view.directory_focused() {
             return;
         }
+        if self.view.ops.workspace.wall != Wall::Desk {
+            self.view.notice = "R  Save as a desk to rearrange this collection".into();
+            return;
+        }
+        let plan = self.view.current_plan();
         let from = plan
             .slot_for_widget(self.view.selected)
             .map_or(self.view.nav.zone, DeskZone::Pane);
@@ -1143,41 +1156,18 @@ impl App {
         };
         let a = self.view.selected;
         let b = other_pane.index;
-        if a == b {
+        if self.view.config.dashboards[self.view.dashboard].is_catalog() {
+            self.reorder_home(a, b);
             return;
         }
         let mut candidate = self.view.config.clone();
         candidate.dashboards[self.view.dashboard].widgets.swap(a, b);
         if self.save_candidate(candidate) {
-            self.swap_nav_refs(a, b);
+            // Custom desks exchange physical slots. Hero and pin positions
+            // must stay put so the selected instrument moves on screen.
             self.view.selected = b;
             self.view.nav.zone = DeskZone::Pane(other_slot);
             self.view.nav.last_move = None;
-            self.configure_feeds();
-        }
-    }
-    fn reorder_rail_slot(&mut self, dir: Dir) {
-        let delta = match dir {
-            Dir::Up => -1isize,
-            Dir::Down => 1isize,
-            _ => return,
-        };
-        let enabled = self.view.enabled_widget_indices();
-        let Some(pos) = enabled.iter().position(|&i| i == self.view.selected) else {
-            return;
-        };
-        let next_pos = pos as isize + delta;
-        if next_pos < 0 || next_pos as usize >= enabled.len() {
-            return;
-        }
-        let a = enabled[pos];
-        let b = enabled[next_pos as usize];
-        let mut candidate = self.view.config.clone();
-        candidate.dashboards[self.view.dashboard].widgets.swap(a, b);
-        if self.save_candidate(candidate) {
-            self.swap_nav_refs(a, b);
-            self.view.selected = b;
-            self.view.nav.hero = Some(b);
             self.configure_feeds();
         }
     }
@@ -1196,7 +1186,11 @@ impl App {
         }
     }
     fn step_channel(&mut self, direction: isize) {
-        let enabled = self.view.enabled_widget_indices();
+        if self.view.directory_focused() {
+            self.directory_step(direction);
+            return;
+        }
+        let enabled = self.view.wall_indices();
         if enabled.is_empty() {
             return;
         }
@@ -1208,25 +1202,19 @@ impl App {
         self.select_channel_preserving_depth(next);
     }
     fn jump_channel(&mut self, pos: usize) {
-        if let Some(&index) = self.view.enabled_widget_indices().get(pos) {
-            self.select_channel_preserving_depth(index);
+        if let Some(pane) = self.view.current_plan().panes.get(pos).copied().flatten() {
+            self.select_channel_preserving_depth(pane.index);
         }
     }
     fn select_channel_preserving_depth(&mut self, next: usize) {
         self.view.nav.last_move = None;
-        if self.view.layout() == DeskLayout::ControlDesk {
-            self.set_desk_hero(next);
-            if self.view.nav.zone != DeskZone::Rail {
-                self.view.nav.zone = DeskZone::Pane(0);
-            }
-        } else {
-            self.view.selected = next;
-            self.view.nav.hero = Some(next);
-            let plan = self.view.current_plan();
-            if let Some(slot) = plan.slot_for_widget(next) {
-                self.view.nav.zone = DeskZone::Pane(slot);
-            }
+        if self.view.directory_focused() {
+            self.exit_directory();
         }
+        self.view.selected = next;
+        self.view.normalize_selection();
+        self.sync_directory_cursor();
+        self.clear_targets();
         if self.view.nav.focus == FocusMode::Widget
             && !matches!(self.view.screen, Screen::Fullscreen)
             && !self.view.widget().kind.is_interactive()
@@ -1235,23 +1223,12 @@ impl App {
         }
     }
     fn page(&mut self, direction: isize) {
-        let enabled = self.view.enabled_widget_indices();
+        let enabled = self.view.wall_indices();
         if enabled.is_empty() {
             return;
         }
-        let body = self.view.effective_body();
-        let size = crate::layout::page_size_for(
-            self.view.layout(),
-            body,
-            self.view.capacity,
-            enabled.len(),
-        )
-        .max(1);
-        let anchor = if self.view.layout() == DeskLayout::ControlDesk {
-            self.view.desk_hero()
-        } else {
-            self.view.selected
-        };
+        let size = self.view.current_plan().page_size;
+        let anchor = self.view.selected;
         let pos = enabled.iter().position(|&i| i == anchor).unwrap_or(0);
         let pages = enabled.len().div_ceil(size);
         if pages <= 1 {
@@ -1294,10 +1271,13 @@ impl App {
             .trigger_theme(self.screen_area, self.view.palette(), seed);
     }
     fn cycle_layout(&mut self) {
-        let next = self.view.config.dashboards[self.view.dashboard]
-            .layout
-            .next();
-        self.view.config.dashboards[self.view.dashboard].layout = next;
+        let next = self.view.layout().next();
+        if self.view.ops.workspace.wall == Wall::Desk {
+            self.view.config.dashboards[self.view.dashboard].layout = next;
+            self.persist();
+        } else {
+            self.view.ops.workspace.layout = Some(next);
+        }
         self.view.nav.hero = Some(self.view.selected);
         self.view.nav.zone = DeskZone::Pane(0);
         self.view.nav.last_move = None;
@@ -1307,7 +1287,7 @@ impl App {
             FocusMode::Mainframe
         };
         self.view.normalize_selection();
-        self.persist();
+        self.clear_targets();
         self.trigger_switch_fx();
     }
     pub fn mouse_event(&mut self, event: MouseEvent) {
@@ -1316,10 +1296,11 @@ impl App {
             self.view.ops.loupe_cell = Some((event.column, event.row));
             self.dirty = true;
         }
-        if self.view.flight_search.active
-            || self.view.ops.whodis_search.active
-            || !self.screen_tracks()
-        {
+        if self.view.flight_search.active || self.view.ops.whodis_search.active {
+            return;
+        }
+        if !matches!(self.view.screen, Screen::Dashboard | Screen::Fullscreen) {
+            self.overlay_mouse(event);
             return;
         }
         let now_ms = self.started.elapsed().as_millis() as u64;
@@ -1346,6 +1327,7 @@ impl App {
         match action {
             MouseAction::FocusPane(index) => self.click_pane(index, col, row),
             MouseAction::FocusRail(index) => self.click_rail(index),
+            MouseAction::Navigate(target) => self.navigate(target),
             MouseAction::ToggleFullscreen(index) => {
                 if !self.repeat_archive_pick(index, col, row) {
                     self.double_click_pane(index);
@@ -1430,7 +1412,9 @@ impl App {
                     .trigger_strike(self.view.tick);
                 self.fx.trigger_pulse(self.screen_area, false);
             }
-            MouseAction::ScrollChannel(delta) => self.step_channel(if delta > 0 { -1 } else { 1 }),
+            MouseAction::ScrollChannel(delta) => {
+                self.directory_step(if delta > 0 { -1 } else { 1 })
+            }
             MouseAction::ScrollPane { index, delta } => self.scroll_pane(index, delta),
             MouseAction::DragPane { index, dx, dy } => self.drag_pane(index, dx, dy),
             MouseAction::None | MouseAction::EndDrag => {}
@@ -1450,39 +1434,40 @@ impl App {
         }
     }
     fn click_rail(&mut self, index: usize) {
-        if !self.view.enabled_widget_indices().contains(&index) {
+        if index >= self.view.directory_rows().len() {
             return;
         }
-        self.set_desk_hero(index);
-        self.view.nav.zone = DeskZone::Rail;
-        self.view.nav.focus = FocusMode::Mainframe;
-        self.view.nav.last_move = None;
+        self.view.ops.workspace.directory.cursor = index;
+        self.focus_directory();
+        self.open_row();
     }
     fn repeat_archive_pick(&mut self, index: usize, col: u16, row: u16) -> bool {
         let kind = self.view.widget().kind;
-        let is_archive = matches!(
-            kind,
-            Kind::PolarIce
-                | Kind::OceanCargo
-                | Kind::CanyonRelief
-                | Kind::TransitLab
-                | Kind::Ridgecrest
-                | Kind::Whodis
-                | Kind::SolarRadio
-                | Kind::AerosolPrism
-                | Kind::GridEclipse
-                | Kind::WaveSpectrum
-                | Kind::KilaueaPressure
-                | Kind::CascadiaGps
-                | Kind::SierraSnow
-                | Kind::Wasp39
-                | Kind::Supernova
-        ) || (kind == Kind::OceanDrifters
-            && self
-                .view
-                .tracking
-                .get(&self.view.widget().id)
-                .is_some_and(|t| t.drifter.spurs.is_some()));
+        let is_archive = crate::observatories::get(kind).is_some()
+            || matches!(
+                kind,
+                Kind::PolarIce
+                    | Kind::OceanCargo
+                    | Kind::CanyonRelief
+                    | Kind::TransitLab
+                    | Kind::Ridgecrest
+                    | Kind::Whodis
+                    | Kind::SolarRadio
+                    | Kind::AerosolPrism
+                    | Kind::GridEclipse
+                    | Kind::WaveSpectrum
+                    | Kind::KilaueaPressure
+                    | Kind::CascadiaGps
+                    | Kind::SierraSnow
+                    | Kind::Wasp39
+                    | Kind::Supernova
+            )
+            || (kind == Kind::OceanDrifters
+                && self
+                    .view
+                    .tracking
+                    .get(&self.view.widget().id)
+                    .is_some_and(|t| t.drifter.spurs.is_some()));
         index == self.view.selected
             && self.view.is_widget_active()
             && is_archive
@@ -1502,7 +1487,7 @@ impl App {
         }
     }
     fn focus_pane(&mut self, index: usize) {
-        if !self.view.enabled_widget_indices().contains(&index) {
+        if !self.view.wall_indices().contains(&index) {
             return;
         }
         if index != self.view.selected {
@@ -1517,6 +1502,7 @@ impl App {
             self.view.nav.zone = DeskZone::Pane(0);
         }
         self.view.nav.last_move = None;
+        self.sync_directory_cursor();
     }
     fn scroll_pane(&mut self, index: usize, delta: i8) {
         if index != self.view.selected || !self.view.is_widget_active() {
@@ -1660,7 +1646,15 @@ impl App {
                         .get(&w.id)
                         .is_none_or(|t| t.radio.view == crate::tracking::RadioView::Globe3D)
             }
-            _ => false,
+            _ => crate::observatories::get(w.kind).is_some_and(|instrument| {
+                let ctrl = self
+                    .view
+                    .tracking
+                    .get(&w.id)
+                    .map(|t| t.observatory)
+                    .unwrap_or_default();
+                (instrument.orbit)(ctrl)
+            }),
         }
     }
     fn is_rd2_3d(&self, kind: Kind, id: &str) -> bool {
@@ -1680,25 +1674,29 @@ impl App {
         self.view.notice = self.view.config.save(&self.path).err().unwrap_or_default();
     }
     fn return_screen(&mut self) {
-        self.view.screen = if self.return_fullscreen {
+        self.view.ops.workspace.overlay_bindings = None;
+        let empty = self.view.wall_indices().is_empty();
+        self.view.screen = if self.return_fullscreen && !empty {
             Screen::Fullscreen
         } else {
             Screen::Dashboard
         };
-        self.view.nav.focus = self.return_focus;
+        self.view.nav.focus = if empty {
+            FocusMode::Mainframe
+        } else {
+            self.return_focus
+        };
+        self.sync_active_feeds();
+        self.clear_targets();
     }
     fn open_overlay(&mut self, screen: Screen) {
-        match self.view.screen {
-            Screen::Dashboard => {
-                self.return_fullscreen = false;
-                self.return_focus = self.view.nav.focus;
-            }
-            Screen::Fullscreen => {
-                self.return_fullscreen = true;
-                self.return_focus = self.view.nav.focus;
-            }
-            _ => {}
+        if matches!(self.view.screen, Screen::Dashboard | Screen::Fullscreen) {
+            self.return_fullscreen = matches!(self.view.screen, Screen::Fullscreen);
+            self.return_focus = self.view.nav.focus;
+            self.view.ops.workspace.overlay_bindings = Some(self.view.visible_widget_indices());
+            self.view.notice.clear();
         }
+        self.clear_targets();
         self.view.screen = screen;
     }
     fn open_commands(&mut self) {
@@ -1708,6 +1706,10 @@ impl App {
         });
     }
     fn search_key(&mut self, code: KeyCode) -> bool {
+        self.clear_targets();
+        if matches!(self.view.screen, Screen::Library { .. }) && self.library_key(code) {
+            return false;
+        }
         if matches!(self.view.screen, Screen::Commands { .. })
             && matches!(code, KeyCode::Tab | KeyCode::BackTab)
         {
@@ -1717,19 +1719,35 @@ impl App {
         self.search_input(code)
     }
     fn search_input(&mut self, code: KeyCode) -> bool {
+        let page = if matches!(self.view.screen, Screen::Library { .. }) {
+            crate::ui::library_page_size(self.screen_area)
+        } else {
+            10
+        };
         let count = match &self.view.screen {
+            Screen::Library { query, .. } => self
+                .view
+                .ops
+                .workspace
+                .library
+                .items(&self.view.config, query)
+                .len(),
             Screen::Commands { query, .. } => crate::commands::items(&self.view, query).len(),
-            Screen::Picker { query, .. } => crate::ui::picker_items(query).len(),
+            Screen::Picker { query, .. } => self.view.config.matching_channels(query).len(),
             _ => return false,
         };
         let (query, cursor) = match &mut self.view.screen {
-            Screen::Commands { query, cursor } | Screen::Picker { query, cursor } => {
-                (query, cursor)
-            }
+            Screen::Commands { query, cursor }
+            | Screen::Picker { query, cursor }
+            | Screen::Library { query, cursor } => (query, cursor),
             _ => return false,
         };
         match code {
             KeyCode::Esc => self.return_screen(),
+            KeyCode::Home => *cursor = 0,
+            KeyCode::End => *cursor = count.saturating_sub(1),
+            KeyCode::PageUp => *cursor = cursor.saturating_sub(page),
+            KeyCode::PageDown => *cursor = (*cursor + page).min(count.saturating_sub(1)),
             KeyCode::Up | KeyCode::BackTab => *cursor = cursor.saturating_sub(1),
             KeyCode::Down | KeyCode::Tab => *cursor = (*cursor + 1).min(count.saturating_sub(1)),
             KeyCode::Enter => return self.accept_search(),
@@ -1747,8 +1765,14 @@ impl App {
     }
     fn accept_search(&mut self) -> bool {
         match &self.view.screen {
+            Screen::Library { query, .. } => {
+                if let Some(item) = self.library_current() {
+                    self.open_match(item, &query.clone());
+                }
+                false
+            }
             Screen::Picker { query, cursor } => {
-                if let Some(kind) = crate::ui::picker_items(query).get(*cursor) {
+                if let Some(kind) = self.view.config.matching_channels(query).get(*cursor) {
                     self.replace(*kind);
                 }
                 false
@@ -1756,7 +1780,12 @@ impl App {
             Screen::Commands { query, cursor } => {
                 if let Some(command) = crate::commands::items(&self.view, query).get(*cursor) {
                     let target = command.target;
+                    let query = query.clone();
                     self.return_screen();
+                    if let crate::commands::Target::Catalog(item) = target {
+                        self.open_match(item, &query);
+                        return false;
+                    }
                     self.run_command(target)
                 } else {
                     false
@@ -1778,6 +1807,7 @@ impl App {
                 }
             }
             Target::Channel(index) => self.select_channel_preserving_depth(index),
+            Target::Catalog(item) => self.open_match(item, ""),
             Target::ToggleAscii => {
                 self.view.ascii = !self.view.ascii;
                 self.view.config.ascii = self.view.ascii;
@@ -1828,6 +1858,10 @@ impl App {
         self.save_candidate(candidate);
     }
     fn replace(&mut self, kind: crate::scenes::Kind) {
+        if self.view.config.dashboards[self.view.dashboard].is_catalog() {
+            self.replace_home_channel(kind);
+            return;
+        }
         let mut candidate = self.view.config.clone();
         candidate.set_channel_disabled(kind, false);
         let widget = &mut candidate.dashboards[self.view.dashboard].widgets[self.view.selected];
@@ -1851,7 +1885,26 @@ impl App {
         self.view.notice.clear();
         true
     }
+    fn open_channel_settings(&mut self, kind: Option<Kind>) {
+        self.open_settings(false);
+        if let Screen::Settings(settings) = &mut self.view.screen {
+            settings.show_channels(kind);
+        }
+    }
     fn open_settings(&mut self, widget: bool) {
+        if widget && self.view.wall_indices().is_empty() {
+            let first = match self.view.ops.workspace.wall {
+                Wall::Collection(_, group) => Some(group.lead()),
+                Wall::Favorites => self.view.config.favorites.first().copied(),
+                Wall::Desk => self.view.config.dashboards[self.view.dashboard]
+                    .slots()
+                    .first()
+                    .map(|&i| self.view.widgets()[i].kind),
+                Wall::Topic(t) | Wall::Overview(t) => t.members().first().copied(),
+                Wall::All => None,
+            };
+            return self.open_channel_settings(first);
+        }
         let visible = self.view.visible_widget_indices();
         let mut settings = crate::settings::Settings::new_with_visible(
             &self.view.config,
@@ -1902,6 +1955,35 @@ impl App {
         }
         success
     }
+    fn remap_selection(&mut self, next: &crate::config::Dashboard) {
+        let previous = &self.view.config.dashboards[self.view.dashboard];
+        if !previous
+            .widgets
+            .iter()
+            .map(|w| &w.id)
+            .eq(next.widgets.iter().map(|w| &w.id))
+        {
+            let remap = |index: usize| {
+                let id = &previous.widgets.get(index)?.id;
+                next.widgets.iter().position(|w| &w.id == id)
+            };
+            self.view.selected = remap(self.view.selected)
+                .unwrap_or_else(|| self.view.selected.min(next.widgets.len().saturating_sub(1)));
+            self.view.secondary = remap(self.view.secondary).unwrap_or(self.view.selected);
+            // A reorder keeps slot positions. An insertion or removal
+            // shifts indices, so follow surviving widgets by ID.
+            if previous.widgets.len() != next.widgets.len() {
+                self.view.nav.hero = self.view.nav.hero.and_then(remap);
+                self.view.nav.pins = self.view.nav.pins.map(|p| p.and_then(remap));
+            }
+            self.view.nav.last_move = None;
+        }
+        if self.view.ops.workspace.wall == Wall::Desk && previous.home != next.home {
+            self.view.nav.hero = next.home.first().and_then(|&k| next.index_of(k));
+            self.view.nav.pins = [None; 5];
+            self.view.nav.last_move = None;
+        }
+    }
     fn commit_settings(
         &mut self,
         config: Config,
@@ -1917,26 +1999,20 @@ impl App {
             .position(|d| d.id == previous.id)
             .unwrap_or(0);
         let next = &config.dashboards[dashboard];
-        if previous.id == next.id
-            && !previous
-                .widgets
-                .iter()
-                .map(|w| &w.id)
-                .eq(next.widgets.iter().map(|w| &w.id))
-        {
-            let remap = |index: usize| {
-                let id = &previous.widgets.get(index)?.id;
-                next.widgets.iter().position(|w| &w.id == id)
+        self.view.ops.workspace.overlay_bindings = None;
+        if previous.id == next.id {
+            self.remap_selection(next);
+        } else {
+            self.view.ops.workspace.wall = Wall::Desk;
+            self.view.ops.workspace.layout = None;
+            self.view.ops.workspace.directory = Default::default();
+            self.view.nav = DeskNav {
+                screen_area: self.screen_area,
+                ..Default::default()
             };
-            self.view.selected = remap(self.view.selected)
-                .unwrap_or_else(|| self.view.selected.min(next.widgets.len().saturating_sub(1)));
-            self.view.secondary = remap(self.view.secondary).unwrap_or(self.view.selected);
-            self.view.nav.hero = self.view.nav.hero.and_then(remap);
-            self.view.nav.pins = self.view.nav.pins.map(|p| p.and_then(remap));
-            if let DeskZone::Pane(index) = self.view.nav.zone {
-                self.view.nav.zone = DeskZone::Pane(remap(index).unwrap_or(self.view.selected));
-            }
-            self.view.nav.last_move = None;
+            self.view.selected = next.slots().first().copied().unwrap_or(0);
+            self.return_fullscreen = false;
+            self.return_focus = FocusMode::Mainframe;
         }
         self.view.dashboard = dashboard;
         self.view.paused = !config.animation;
@@ -1952,6 +2028,7 @@ impl App {
             self.rebuild_ai_poller();
         }
         self.configure_feeds();
+        self.sync_directory_cursor();
         Ok(())
     }
     fn persist_settings_bundle(
@@ -2257,13 +2334,12 @@ pub fn run(config: &Config, options: &Options) -> io::Result<()> {
     let mut terminal = Terminal::new(CrosstermBackend::new(TerminalOutput::new(Arc::clone(
         &done,
     ))))?;
-    let mut app = App::new(config, options);
     let size = terminal.size()?;
+    let mut app = App::with_size(config, options, size.width, size.height);
     crate::holo::kitty::set_runtime_caps(crate::holo::kitty::GpuCaps::detect(
         size.width,
         size.height,
     ));
-    app.resize(size.width, size.height);
     match event_loop(&mut terminal, &mut app, &done) {
         Err(err) if is_terminal_disconnect(&err) || !stdin_connected() => Ok(()),
         result => result,
@@ -2398,9 +2474,21 @@ fn flush_pending(app: &mut App, drag: &mut Option<MouseEvent>, resize: &mut Opti
 #[cfg(test)]
 mod tests {
     use super::*;
+    // Tests that replace arbitrary physical slots use an explicit saved desk.
+    // Home and its catalog references are exercised separately.
     fn app() -> App {
+        let mut config = Config::default();
+        config
+            .dashboards
+            .push(crate::config::Dashboard::new(&config));
+        let mut app = test_app(&config);
+        app.set_desk_hero(5);
+        app
+    }
+
+    pub(super) fn test_app(config: &Config) -> App {
         App::new(
-            &Config::default(),
+            config,
             &Options {
                 mode: Mode::Demo,
                 config: Some(
@@ -2491,7 +2579,7 @@ mod tests {
     fn global_threats_hotkeys_and_tabs_work() {
         use crate::global_threats::GlobalThreatView;
         let mut a = app();
-        a.control(KeyCode::Char('0'));
+        a.select_channel_preserving_depth(9);
         assert_eq!(a.view.widget().kind, crate::scenes::Kind::GlobalThreats);
         a.control(KeyCode::Enter);
         assert_eq!(a.view.nav.focus, crate::keymap::FocusMode::Widget);
@@ -2528,7 +2616,7 @@ mod tests {
         a.control(KeyCode::BackTab);
         assert_eq!(a.view.selected, 5);
         a.control(KeyCode::PageDown);
-        assert_eq!(a.view.selected, 23);
+        assert_eq!(a.view.selected, 7);
         a.control(KeyCode::PageUp);
         assert_eq!(a.view.selected, 5);
         a.control(KeyCode::Enter);
@@ -2537,11 +2625,12 @@ mod tests {
         a.control(KeyCode::Enter);
         assert!(matches!(a.view.screen, Screen::Fullscreen));
         a.control(KeyCode::Char('0'));
-        assert_eq!(a.view.selected, 9);
-        a.control(KeyCode::Char('2'));
-        assert_eq!(a.view.selected, 1);
+        assert_eq!(a.view.selected, 5, "zero is not a global jump");
+        let first = a.view.current_plan().panes[0].unwrap().index;
+        a.control(KeyCode::Char('1'));
+        assert_eq!(a.view.selected, first);
         a.resize(160, 50);
-        assert_eq!(a.view.selected, 1);
+        assert_eq!(a.view.selected, first);
         a.control(KeyCode::Esc);
         assert!(matches!(a.view.screen, Screen::Dashboard));
         assert_eq!(a.view.nav.focus, crate::keymap::FocusMode::Widget);
@@ -2558,10 +2647,11 @@ mod tests {
             "R Replace",
             "G Config",
             "V Layout",
-            "T Rotate",
-            "Tab Ch",
+            "/ Library",
+            "\\ Directory",
+            "* Favorite",
+            "H Home",
             "C Theme",
-            "X Src",
             "~ Cmds",
             "Z Help",
             "QQ Quit",
@@ -2612,17 +2702,12 @@ mod tests {
         let mut a = app();
         a.resize(80, 24);
         a.view.selected = 7;
-        for code in [
-            KeyCode::Char('~'),
-            KeyCode::Tab,
-            KeyCode::Down,
-            KeyCode::Right,
-            KeyCode::Down,
-            KeyCode::Down,
-            KeyCode::Char(' '),
-        ] {
+        for code in [KeyCode::Char('~'), KeyCode::Tab, KeyCode::Char('/')] {
             press(&mut a, code);
         }
+        a.paste("air traffic");
+        press(&mut a, KeyCode::Enter);
+        press(&mut a, KeyCode::Char(' '));
         a.key(KeyEvent::new(
             KeyCode::Char('s'),
             event::KeyModifiers::CONTROL,
@@ -2631,8 +2716,12 @@ mod tests {
         press(&mut a, KeyCode::Esc);
         assert!(a.view.config.is_channel_disabled(Kind::Flights));
         assert!(a.feed_widgets().iter().all(|w| w.kind != Kind::Flights));
-        assert!(crate::commands::items(&a.view, "air traffic").is_empty());
-        assert_eq!(a.view.selected, 8);
+        assert_eq!(
+            crate::commands::items(&a.view, "air traffic")[0].hint,
+            "Off"
+        );
+        assert_ne!(a.view.widget().kind, Kind::Flights);
+        a.select_channel_preserving_depth(8);
         press(&mut a, KeyCode::BackTab);
         assert_eq!(a.view.selected, 6);
         for code in [
@@ -2662,7 +2751,9 @@ mod tests {
         use event::MouseButton::Left;
         let mut a = app();
         a.view.mode = Mode::Live;
-        press(&mut a, KeyCode::Char('8'));
+        a.resize(80, 24);
+        a.select_channel_preserving_depth(7);
+        press(&mut a, KeyCode::Enter);
         press(&mut a, KeyCode::Enter);
         a.snapshots.insert(
             format!("{}:flights", a.view.widget().id),
@@ -2703,7 +2794,7 @@ mod tests {
         use crate::model::{Aircraft, Point};
         let mut a = app();
         a.view.mode = Mode::Live;
-        press(&mut a, KeyCode::Char('8'));
+        a.select_channel_preserving_depth(7);
         press(&mut a, KeyCode::Enter);
         let id = a.view.widget().id.clone();
         let feed = format!("{id}:flights");
@@ -2788,7 +2879,7 @@ mod tests {
         assert_eq!((ctrl.cursor, ctrl.locked, ctrl.zoom_step), (1, true, 1));
         press(&mut a, KeyCode::Char('t'));
         assert!(!a.view.seismic_ctrls[&id].locked);
-        press(&mut a, KeyCode::Char('3'));
+        a.select_channel_preserving_depth(2);
         let id = a.view.widget().id.clone();
         a.snapshots.insert(
             format!("{id}:radar"),
@@ -3181,7 +3272,7 @@ mod tests {
     #[test]
     fn satellite_v_key_cycles_map_pass_radar_and_list() {
         let mut a = app();
-        a.control(KeyCode::Char('7'));
+        a.select_channel_preserving_depth(6);
         a.control(KeyCode::Enter);
         let id = a.view.widget().id.clone();
         a.control(KeyCode::Char('v'));
@@ -3373,7 +3464,7 @@ mod tests {
         assert_eq!(a.view.widget().id, keep);
         assert_eq!(a.view.secondary, 0);
         assert_eq!(a.view.nav.hero, Some(1));
-        assert_eq!(a.view.nav.zone, DeskZone::Pane(1));
+        assert_eq!(a.view.nav.zone, DeskZone::Pane(0)); // The surviving hero occupies pane one.
         assert_eq!(a.view.matrix_salts[&keep], 9);
         assert!(!a.view.matrix_salts.contains_key(&removed));
         assert_eq!(
@@ -3549,51 +3640,55 @@ mod tests {
     }
 
     #[test]
-    fn control_desk_rail_navigation_and_local_pin_swap() {
-        let mut a = app();
+    fn directory_browsing_keeps_the_wall_stable_until_enter() {
+        use crate::{
+            catalog::{Collection, Topic},
+            workspace::{DirectoryPage, Row},
+        };
+        let mut a = test_app(&Config::default());
         a.resize(160, 50);
-        a.view.config.dashboards[0].layout = crate::layout::DeskLayout::ControlDesk;
-        let initial_hero = a.view.current_plan().panes[0].unwrap().index;
-        a.view.nav.hero = Some(initial_hero);
-        a.view.selected = initial_hero;
-        let initial_pins = crate::layout::sync_desk_pins(
-            a.view.nav.pins,
-            &a.view.enabled_widget_indices(),
-            initial_hero,
-        );
-        a.view.nav.pins = initial_pins;
-
-        // Left from Hero enters the Channels Rail without disturbing Hero/pins.
+        let plan = a.view.current_plan();
+        let hero = a.view.selected;
+        assert_eq!(a.view.widget().kind, Kind::Globe);
         press(&mut a, KeyCode::Left);
-        assert_eq!(a.view.nav.zone, crate::layout::DeskZone::Rail);
-        assert_eq!(a.view.nav.hero, Some(initial_hero));
-        assert_eq!(a.view.nav.pins, initial_pins);
-
-        // Moving Up in Rail onto pinned channel 4 swaps only that single pin slot locally.
-        press(&mut a, KeyCode::Char('w'));
-        assert_eq!(a.view.nav.hero, Some(4));
-        let unchanged = a
-            .view
-            .nav
-            .pins
-            .iter()
-            .zip(initial_pins.iter())
-            .filter(|(a, b)| a == b)
-            .count();
-        assert_eq!(
-            unchanged, 4,
-            "local pin swap must leave the other 4 pins untouched"
-        );
-
-        // Moving onto unpinned channel 2 changes Hero without touching any of the 5 pins.
-        let pins_before_unpinned = a.view.nav.pins;
-        a.set_desk_hero(2);
-        assert_eq!(a.view.nav.hero, Some(2));
-        assert_eq!(a.view.nav.pins, pins_before_unpinned);
+        assert!(a.view.directory_focused());
+        for _ in 0..6 {
+            press(&mut a, KeyCode::Down);
+        }
+        assert_eq!(a.current_row(), Some(Row::Topic(Topic::Ocean)));
         press(&mut a, KeyCode::Enter);
-        assert!(matches!(a.view.nav.zone, crate::layout::DeskZone::Pane(_)));
-        assert_eq!(a.view.nav.focus, crate::keymap::FocusMode::Widget);
-        let _ = std::fs::remove_file(a.path);
+        assert_eq!(
+            a.view.ops.workspace.directory.page,
+            DirectoryPage::Topic(Topic::Ocean)
+        );
+        assert_eq!(a.current_row(), Some(Row::Overview(Topic::Ocean)));
+        for _ in 0..2 {
+            press(&mut a, KeyCode::Down);
+        }
+        assert_eq!(
+            a.current_row(),
+            Some(Row::Group(Topic::Ocean, Collection::Shipping))
+        );
+        assert_eq!(a.view.current_plan(), plan);
+        assert_eq!(a.view.selected, hero);
+        press(&mut a, KeyCode::Enter);
+        assert_eq!(
+            a.view.ops.workspace.wall,
+            Wall::Collection(Topic::Ocean, Collection::Shipping)
+        );
+        assert_eq!(a.view.visible_widget_indices().len(), 2);
+        assert_eq!(a.view.widget().kind, Kind::OceanCargo);
+        press(&mut a, KeyCode::Left);
+        press(&mut a, KeyCode::Down);
+        assert_eq!(a.view.widget().kind, Kind::OceanCargo);
+        press(&mut a, KeyCode::Enter);
+        assert_eq!(a.view.widget().kind, Kind::HarborClockwork);
+        assert_eq!(a.view.desk_hero(), a.view.selected);
+        press(&mut a, KeyCode::Esc);
+        assert_eq!(a.view.widget().kind, Kind::HarborClockwork);
+        press(&mut a, KeyCode::Backspace);
+        assert_eq!(a.view.current_plan(), plan);
+        assert_eq!(a.view.selected, hero);
     }
 
     #[test]
@@ -3733,55 +3828,23 @@ mod tests {
     }
 
     #[test]
-    fn control_desk_paging_matches_rail_height_across_viewports() {
+    fn control_desk_pages_step_by_visible_pane_count() {
         let mut a = app();
-        a.view.config.dashboards[0].widgets.truncate(24);
-        a.resize(120, 40);
-        a.set_desk_hero(0);
-        let custom_pins = [Some(2), Some(3), Some(4), Some(5), Some(6)];
-        a.view.nav.pins = custom_pins;
-        a.control(KeyCode::PageDown);
-        assert_eq!(a.view.selected, 0);
-        assert_eq!(
-            a.view.nav.pins, custom_pins,
-            "single-page PgDn must preserve custom side pins"
-        );
-
-        a.resize(160, 26);
-        a.set_desk_hero(0);
-        a.control(KeyCode::PageDown);
-        assert_eq!(a.view.selected, 20);
-        a.control(KeyCode::PageUp);
-        assert_eq!(a.view.selected, 0);
-
-        a.resize(100, 24);
-        a.set_desk_hero(0);
-        a.control(KeyCode::PageDown);
-        assert_eq!(a.view.selected, 18);
-
-        a.resize(160, 28);
-        a.set_desk_hero(0);
-        a.control(KeyCode::PageDown);
-        assert_eq!(a.view.selected, 22);
-
-        a.resize(160, 29);
-        a.set_desk_hero(0);
-        a.control(KeyCode::PageDown);
-        assert_eq!(a.view.selected, 0);
-
-        // Full default 78-channel desk fills tall terminals (160x50 -> 44 rows/page).
-        let mut full = app();
-        assert_eq!(
-            full.view.widgets().len(),
-            crate::config::Dashboard::default_kinds().len()
-        );
-        full.resize(160, 50);
-        full.set_desk_hero(0);
-        full.control(KeyCode::PageDown);
-        assert_eq!(full.view.selected, 44);
-        full.control(KeyCode::PageUp);
-        assert_eq!(full.view.selected, 0);
-        let _ = std::fs::remove_file(a.path);
-        let _ = std::fs::remove_file(full.path);
+        for (width, height, expected) in [
+            (120, 40, 6),
+            (160, 26, 4),
+            (80, 24, 2),
+            (40, 12, 1),
+            (160, 50, 6),
+        ] {
+            a.resize(width, height);
+            a.set_desk_hero(0);
+            let size = a.view.current_plan().page_size;
+            assert_eq!(size, expected);
+            a.control(KeyCode::PageDown);
+            assert_eq!(a.view.selected, expected);
+            a.control(KeyCode::PageUp);
+            assert_eq!(a.view.selected, 0);
+        }
     }
 }

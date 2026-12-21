@@ -1,5 +1,5 @@
 # Preview NASA GSFC Solar Eclipse Shadow Desk: cybercenter --demo --config examples/eclipse-desk.toml
-version = 2
+version = 3
 theme = "arctic_radar"
 fps = 30
 ticker = false

@@ -140,11 +140,13 @@ pub(crate) fn plot_back(f: &mut PixelFb, p: &Palette, s: Sector, zone: usize) {
         f.ring_aa(cx, cy, rad * frac, sec, 0.65, 1.8, 0.20, false);
     }
     line(f, (lx, by), (rx, by), sec, 0.72);
-    line(f, (lx, by + 4.), (rx, by + 4.), edge, 0.53);
+    if f.h >= 240 {
+        line(f, (lx, by + 4.), (rx, by + 4.), edge, 0.53);
+        stage25d::draw_chamber_frame(f, edge, color_rgb(p.primary));
+    }
     for y in [0.209, 0.39, 0.49] {
         line(f, xy(f, (0.728, y)), xy(f, (0.962, y)), edge, 0.72);
     }
-    stage25d::draw_chamber_frame(f, edge, color_rgb(p.primary));
 }
 
 fn marker(f: &mut PixelFb, p: &Palette, s: Sector, v: &Vessel, locked: bool) {
@@ -154,6 +156,15 @@ fn marker(f: &mut PixelFb, p: &Palette, s: Sector, v: &Vessel, locked: bool) {
     } else {
         p.warn
     });
+    // At cell resolution the native 35-pixel reticle would cover most
+    // of the sea. Keep adjacent contacts distinct at small pixel sizes.
+    if f.w < 400 {
+        f.dot_glow(at.0, at.1, ink, 0.75, 1.7, 1.0, true);
+        if locked {
+            f.ring_aa(at.0, at.1, 2.6, color_rgb(p.reticle), 0.6, 0.9, 0.95, false);
+        }
+        return;
+    }
     if locked {
         let ret = color_rgb(p.reticle);
         f.ring_aa(at.0, at.1, 11.5, ret, 0.9, 3.0, 0.95, false);
@@ -199,8 +210,9 @@ fn trail(f: &mut PixelFb, p: &Palette, s: Sector, v: &Vessel) {
         }
         let fade = 0.28 + 0.70 * ((idx + 1) as f32 / n);
         let (aa, bb) = (xy(f, project(*a, s)), xy(f, project(*b, s)));
-        f.line_aa(aa, bb, ink, 1.45, 4.2, fade, false);
-        f.dot_glow(bb.0, bb.1, ink, 1.1, 3.0, fade * 0.65, true);
+        let scale = (f.w as f32 / 400.).clamp(0.33, 1.);
+        f.line_aa(aa, bb, ink, 1.45 * scale, 4.2 * scale, fade, false);
+        f.dot_glow(bb.0, bb.1, ink, 1.1 * scale, 3.0 * scale, fade * 0.65, true);
     }
 }
 
@@ -212,10 +224,19 @@ fn ruler(f: &mut PixelFb, p: &Palette, minute: usize) {
     for j in 0..=20 {
         let x = l + (r - l) * j as f32 / 20.;
         let (xx, yy) = xy(f, (x, mid));
-        let d = if j % 5 == 0 { 9. } else { 4. };
+        let scale = (f.h as f32 / 320.).min(1.);
+        let d = if j % 5 == 0 { 9. } else { 4. } * scale;
         line(f, (xx, yy - d), (xx, yy + d), ink, 0.82);
         if j == minute {
-            f.dot_glow(xx, yy, color_rgb(p.reticle), 3.8, 12., 0.99, true);
+            f.dot_glow(
+                xx,
+                yy,
+                color_rgb(p.reticle),
+                3.8 * scale,
+                12. * scale,
+                0.99,
+                true,
+            );
         }
     }
 }
@@ -247,16 +268,17 @@ fn close_trail(f: &mut PixelFb, p: &Palette, v: &Vessel) {
         line(f, (l + (r - l) * u, t), (l + (r - l) * u, b), edge, 0.55);
     }
     let ink = color_rgb(p.reticle);
+    let scale = (f.h as f32 / 320.).min(1.);
     for w in v.trail.windows(2) {
         if let [Some(a), Some(b)] = w {
             let aa = project(*a);
             let bb = project(*b);
             if (a.lat - b.lat).abs() + (a.lon - b.lon).abs() <= 1. {
-                f.line_aa(aa, bb, ink, 1.0, 3.2, 0.95, false);
+                f.line_aa(aa, bb, ink, scale, 3.2 * scale, 0.95, false);
             }
         }
     }
-    f.dot_glow(mid.0, mid.1, ink, 2.8, 8., 0.95, true);
+    f.dot_glow(mid.0, mid.1, ink, 2.8 * scale, 8. * scale, 0.95, true);
 }
 
 pub(crate) fn draw(f: &mut PixelFb, p: &Palette, c: CargoCtrl, rows: &[&Vessel], tick: u64) {

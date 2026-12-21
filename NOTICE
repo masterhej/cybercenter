@@ -136,3 +136,65 @@ with a built-in pure-Rust RDAP / RFC 1035 DNS / HTTPS / RFC 9116 security.txt fa
   (Wakeford et al., AJ 155, 29, doi:10.3847/1538-3881/aa9e4e; figure repo MIT notice).
 - Zwicky Transient Facility Type Ia Supernova DR1 photometry (Dhawan et al. 2022,
   MNRAS 510, 2228, doi:10.1093/mnras/stab3093).
+
+Additional embedded historical data and adaptations
+
+The channel guide in docs/observatories.md links the data notes in
+src/providers/fixtures for each extract. The notes identify source versions,
+selection windows, processing and applicable credits. The CC BY 4.0 terms
+are at https://creativecommons.org/licenses/by/4.0/.
+
+- Panama Canal Authority, Gatun Lake history and monthly operations
+  summaries, January–August 2024, with NOAA NCEI ETOPO reference relief.
+- Port of Los Angeles, historical TEU statistics by calendar month, 2019–2025.
+  Four categories of monthly throughput and their year-over-year changes.
+- Fintraffic / Digitraffic railway traffic, CC BY 4.0
+  (https://www.digitraffic.fi/en/railway-traffic/). Selected IC 945 GPS
+  observations at ten-second intervals, stop times and station metadata.
+- U.S. Department of Transportation BTS / U.S. Customs and Border Protection,
+  Border Crossing/Entry Data, dataset keg4-3bc2.
+- NOAA NOS CO-OPS, Lake Erie storm observations and Hawaiian gauge residuals
+  from the NOAA NCEI July 2025 Kamchatka archive. ETOPO 2022, source
+  elevation, doi:10.25921/fd45-gt74.
+- NOAA National Geodetic Survey, 2015 Dry Tortugas topobathymetric lidar
+  (InPort 48173), classified point samples and Garden Key cell summaries.
+- NOAA GLERL, Daily Great Lakes Ice Concentration, 1973 Onward, Version 1
+  (NSIDC, doi:10.7265/krkb-f591), U.S. National Ice Center charts and
+  GLERL lakewide statistics.
+- NOAA NCEI ERSSTv6 provided by NOAA Physical Sciences Laboratory, Boulder,
+  Colorado, https://psl.noaa.gov/data/gridded/data.noaa.ersst.v6.html.
+- NOAA Global Monitoring Laboratory, Lan et al., surface flask CO2
+  (doi:10.15138/wkgj-f215, CC0) and South Pole ozonesondes (CC0,
+  Johnson et al., doi:10.5194/acp-23-3133-2023). NASA GSFC Ozone Watch
+  daily Antarctic ozone-hole area at the selected UTC launch dates.
+- EPICA Dome C via NOAA WDS Paleoclimatology. Jouzel et al. isotope
+  and temperature series, doi:10.25921/8t7e-z147. Parrenin et al. and
+  Loulergue et al. EDC3 modeled ice and air ages, doi:10.25921/stvw-0679.
+- Eva Boergens, Henryk Dobslaw and Robert Dill, GFZ Data Services,
+  GFZ GravIS terrestrial water storage (doi:10.5880/GFZ.GRAVIS_06_L3_TWS
+  and doi:10.5880/COST-G.GRAVIS_02_L3_TWS, CC BY 4.0). Three basin subsets,
+  converted dates, rounded series and triangulated regional outlines.
+- NOAA NCEI U.S. Climate Reference Network Hourly02 soil and rain records.
+  USGS 3DEP elevations and daily Merced discharge at 11264500 and 11266500.
+- Van Eaton et al., Lightning and volcanic plume data from the climactic
+  eruption of Hunga Volcano, Tonga, in January 2022, doi:10.5281/zenodo.7379584,
+  CC BY 4.0. Adapted to five-minute detection grids with selected plume
+  retrievals and outlines, over Natural Earth reference geometry.
+- Nilsson, Dokter et al., nocturnal migration profiles, ecog-04003 via
+  Aloft (CC0, doi:10.5281/zenodo.1172801, doi:10.1111/ecog.04003). We
+  acknowledge EUMETNET/OPERA for European weather radar data provided
+  through its research collaboration with ENRAM.
+- NASA/JPL-Caltech/University of Arizona, MRO HiRISE DTM ESP_073578_2155.
+  InSight Mars SEIS Data Service (2019), SEIS raw data, InSight Mission,
+  doi:10.18715/SEIS.INSIGHT.XB_2016. The SEED SEIS data are credited to
+  NASA and CNES, UKSA, SSO, DLR, JPL, IPGP-CNRS, ETHZ, IC, MPS-MPG and
+  JPL flight operations, SISMOC, MSDS, IRIS-DMC and PDS. Access through
+  EarthScope Consortium's NSF NGF archive (NSF award 2435260).
+- NASA Mars 2020 Perseverance MEDA instrument team, NASA PDS Atmospheres
+  Node, derived pressure and calibrated local air temperatures.
+- U.S. Energy Information Administration, EIA-930 Hourly Electric Grid
+  Monitor, ERCOT battery, solar generation and demand for two weeks in 2025.
+- Thomas McCauley (2014), Dimuon event information derived from the
+  Run2010B public Mu dataset, CMS, CERN Open Data record 700,
+  doi:10.7483/OPENDATA.CMS.CB8H.MFFA, CC0-1.0. Binned educational spectra
+  and selected pair records.

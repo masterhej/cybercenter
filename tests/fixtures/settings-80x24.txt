@@ -1,8 +1,8 @@
 ┌ [Tab] COMMANDS | CONFIGURATIONS ─────────────────────────────────────────────┐
-│ SECTIONS             1 MARKET TAPE                                           │
-│ Home                01/02  Control wall                                      │
-│ Visible Widgets                                                              │
-│ Channels            ▸ Widget type         MARKET TAPE  ▸ Replace             │
+│ SECTIONS            MARKET TAPE                                              │
+│ Settings index      Shared channel  /  Markets                               │
+│ Home slots                                                                   │
+│ Channels            ▸ Channel             MARKET TAPE                        │
 │ Display               Custom title                                           │
 │ Feeds & Refresh       Accent color        cyan                               │
 │ Dashboards            Animation           On                                 │
@@ -10,17 +10,17 @@
 │ Finnhub               Symbols (CSV)       AAPL, MSFT, NVDA, GOOGL, AMZN, ME… │
 │ OpenSky               Refresh seconds     30                                 │
 │ Top Bar               Finnhub provider →                                     │
-│  1 MARKET TAPE                                                               │
-│  2 WEATHER                                                                   │
-│  3 WEATHER RADAR                                                             │
-│  4 SOLAR ACTIVITY                                                            │
-│  5 AUDIO ANALYZER                                                            │
-│  6 WIREFRAME                                                                 │
-│  7 ORBITAL OBJECTS                                                           │
-│  8 AIR TRAFFIC                                                               │
-│  9 NETWORK THREATS                                                           │
+│ MARKET TAPE                                                                  │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
 │ ↑/↓ or W/S Field   Enter/E/Space Activate   ←/A/Esc Sections                 │
-│ [/] Dashboard   Ctrl+S Save   Tab Commands                                   │
+│ / Find channel   [/] Dashboard   Ctrl+S Save   Tab Commands                  │
 └──────────────────────────────────────────────────────────────────────────────┘
 
-Styled buffer FNV: e2a66a0a87c691a2
+Styled buffer FNV: dc92c3c68cd119fd

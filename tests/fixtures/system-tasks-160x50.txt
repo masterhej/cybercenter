@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall ┃ » [INFO · THREAT] NetAPI feed: 33,849 compromised IPs across 14 regions               ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 SYSTEM TELEMETRY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT] NetAPI feed: 33,849 compromised IPs across 14 regions                             ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] SYSTEM TELEMETRY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃  Overview   Cores   Memory   GPU   Net & I/O   Tasks                                                                                        A/D Page · V/T ┃
  ┃ phosphor-07   Linux 6.12.0-demo                                                                                CPU 54°C    Policy 0  4.06 GHz    Up 5d 08h ┃
  ┃ PROCESS CONTROL                                                                                                 SORT CPU DESC   V Sort  T Flip  ↑/↓ Select ┃
@@ -46,7 +46,7 @@
  ┃  CPU 127.8%   RSS 2.1 GiB (6.53% of host)   Host procs 186 (4 runnable, 1 blocked)                                                                         ┃
  ┃  Interrupts 9.7k/s   Context switches 3.3k/s                                                                                                               ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  ◆ SYSTEM TELEMETRY  A/D Page  W/S Row  V Sort/GPU/Scale  T Flip/Reset  +/- Window  E Back  R Replace  Esc Back    ▸ RUN  /  MINT · FULL  /  30 FPS  /  ROTATE
 
-Styled buffer FNV: 969d3addb0bf64c2
+Styled buffer FNV: 56af6f143c941caa

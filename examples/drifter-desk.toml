@@ -1,7 +1,7 @@
 # Preview (2012 N. Atlantic Eddy): cybercenter --demo --config examples/drifter-desk.toml
 # In the 2012 archive, engage the panel and press V for satellite comparison.
 # Live NOAA AOML Iridium SBD global ocean drifters: cybercenter --live --config examples/drifter-desk.toml
-version = 2
+version = 3
 theme = "arctic_radar"
 fps = 30
 ticker = false

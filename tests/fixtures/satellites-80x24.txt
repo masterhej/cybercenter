@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall         ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 ORBITAL OBJECTS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT]…  ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] ORBITAL OBJECTS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃ ORBITAL VIEW   1/23                                            [TOUR] 1.0x ┃
  ┃                    ⢀                                      RECON       SYNC ┃
  ┃                ⢀ ⢀⣀⣤⣖⡲⠒⠒⠒⠁⣦⠄⣀⣀⡀                          ··*+:+░*▒▒░:▒·:+:·┃
@@ -20,7 +20,7 @@
  ┃#90000   92.8 min   51.6° inc                                               ┃
  ┃W/S/Click Target   +/- Zoom   V Radar/List   T Lock/Tour                    ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────
+ 6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
  ◆ ORBITAL OBJECTS  W/S Object  V Map/Radar/List  T Tour  +/- Zoom        ▸ RUN
 
-Styled buffer FNV: 721547f80e77496d
+Styled buffer FNV: 2723e19f189a656b

@@ -114,20 +114,21 @@ fn layer(f: &mut PixelFb, p: &Palette, c: CargoCtrl) {
 fn compare_bars(f: &mut PixelFb, p: &Palette, c: CargoCtrl) {
     let start = (f.w as f32 * 0.734) as usize;
     let full = (f.w as f32 * 0.216) as usize;
+    let thickness = (f.h / 64).clamp(1, 5);
     let largest = (0..YEARS.len())
         .filter_map(|year| count(c.zone, year, c.lane_cell))
         .max()
         .unwrap_or(1) as f32;
     for (year, y) in [0.284, 0.356].into_iter().enumerate() {
         let y = (f.h as f32 * y) as usize;
-        f.fill_rect_over(start, y, full, 5, color_rgb(p.edge), 0.60);
+        f.fill_rect_over(start, y, full, thickness, color_rgb(p.edge), 0.60);
         if let Some(n) = count(c.zone, year, c.lane_cell) {
             let (ink, _) = heat(p, n);
             f.fill_rect_over(
                 start,
                 y,
                 (full as f32 * n as f32 / largest) as usize,
-                5,
+                thickness,
                 ink,
                 0.99,
             );
@@ -142,7 +143,7 @@ fn legend(f: &mut PixelFb, p: &Palette) {
     for i in 0..length {
         let n = 10_f32.powf(5. * i as f32 / length as f32) as u32;
         let (ink, alpha) = heat(p, n);
-        for y in top..top + 7 {
+        for y in top..top + (f.h / 64).clamp(1, 7) {
             f.blend_span_u8(y, start + i, start + i + 1, ink, alpha);
         }
     }
@@ -216,8 +217,9 @@ pub(crate) fn draw(f: &mut PixelFb, p: &Palette, c: CargoCtrl) {
     let x = f.w as f32 * (l + (r - l) * (a as f32 + 0.5) / WIDTH as f32);
     let y = f.h as f32 * (t + (b - t) * (b0 as f32 + 0.5) / HEIGHT as f32);
     let ink = color_rgb(p.reticle);
-    f.ring_aa(x, y, 9., ink, 0.9, 2.8, 0.94, false);
-    f.dot_glow(x, y, ink, 1.8, 5., 0.96, true);
+    let scale = (f.h as f32 / 320.).clamp(0.32, 1.);
+    f.ring_aa(x, y, 9. * scale, ink, 0.9, 2.8 * scale, 0.94, false);
+    f.dot_glow(x, y, ink, 1.8 * scale, 5. * scale, 0.96, true);
     compare_bars(f, p, c);
     transect(f, p, c);
 }

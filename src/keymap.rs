@@ -885,6 +885,9 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
 
 /// Returns the declarative key metadata for `kind`.
 pub fn widget_keys(kind: Kind) -> WidgetKeys {
+    if let Some(instrument) = crate::observatories::get(kind) {
+        return instrument.keys;
+    }
     WIDGET_KEY_TABLE
         .iter()
         .find(|(k, _)| *k == kind)
@@ -893,7 +896,7 @@ pub fn widget_keys(kind: Kind) -> WidgetKeys {
 
 /// Returns `true` when `kind` supports internal controls in Active Widget mode.
 pub fn is_interactive(kind: Kind) -> bool {
-    WIDGET_KEY_TABLE.iter().any(|(k, _)| *k == kind)
+    crate::observatories::get(kind).is_some() || WIDGET_KEY_TABLE.iter().any(|(k, _)| *k == kind)
 }
 
 /// Parses cardinal navigation from arrow keys or WASD (case-insensitive, Ctrl-free).
@@ -948,6 +951,11 @@ pub enum DeskIntent {
     InstantQuit,
     QuitTap,
     OpenCommands,
+    OpenLibrary,
+    ToggleDirectory,
+    PreviousWall,
+    Home,
+    Favorite,
     OpenConfig,
     ReplaceWidget,
     OpenInspector,
@@ -996,6 +1004,11 @@ fn resolve_global_key(code: KeyCode) -> Option<DeskIntent> {
     let intent = match code {
         KeyCode::Char('q' | 'Q') => DeskIntent::QuitTap,
         KeyCode::Char('~' | '`') => DeskIntent::OpenCommands,
+        KeyCode::Char('/') => DeskIntent::OpenLibrary,
+        KeyCode::Char('\\') => DeskIntent::ToggleDirectory,
+        KeyCode::Backspace => DeskIntent::PreviousWall,
+        KeyCode::Char('h' | 'H') => DeskIntent::Home,
+        KeyCode::Char('*') => DeskIntent::Favorite,
         KeyCode::Char('g' | 'G') => DeskIntent::OpenConfig,
         KeyCode::Char('r' | 'R') => DeskIntent::ReplaceWidget,
         KeyCode::Char('x' | 'X') => DeskIntent::OpenInspector,
@@ -1011,10 +1024,7 @@ fn resolve_global_key(code: KeyCode) -> Option<DeskIntent> {
         KeyCode::Enter | KeyCode::Char('e' | 'E') => DeskIntent::Engage,
         KeyCode::Esc => DeskIntent::Back,
         KeyCode::F(n) if (1..=12).contains(&n) => DeskIntent::SelectDashboard(usize::from(n - 1)),
-        KeyCode::Char(c) if c.is_ascii_digit() => {
-            let pos = (c.to_digit(10).unwrap_or(0) as usize + 9) % 10;
-            DeskIntent::JumpChannel(pos)
-        }
+        KeyCode::Char(c @ '1'..='6') => DeskIntent::JumpChannel(c as usize - '1' as usize),
         _ => return None,
     };
     Some(intent)

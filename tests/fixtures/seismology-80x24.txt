@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall         ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 SEISMOLOGY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT]…  ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] SEISMOLOGY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃  ALL   QUAKES   VOLCANO   SUBSEA   PLATES                    TSUNAMI ALERT ┃
  ┃ SEISMOLOGY · ALL · Alaska Peninsula          [TOUR] · 56.1N 158.4W · 1.00x ┃
  ┃                                                                            ┃
@@ -20,7 +20,7 @@
  ┃                        ⠻⠉⠋⠒⠒⠒⠊⠉⠁                                           ┃
  ┃                                                                            ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────
+ 6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
  ◆ SEISMOLOGY  A/D Category  W/S Event  T Tour  +/- Zoom  E Back          ▸ RUN
 
-Styled buffer FNV: 6a5f1416476bf186
+Styled buffer FNV: c484afcd3b067b78

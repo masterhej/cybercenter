@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall         ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 WORLD PULSE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT]…  ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] WORLD PULSE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃  WORLD PULSE   3 events   DRIVE 00%                                · IDLE  ┃
  ┃ BAS ············  MID ············  TRB ············  VIT ▰▰▰▰▰·······     ┃
  ┃                                                                            ┃
@@ -20,7 +20,7 @@
  ┃                                                                            ┃
  ┃                                                                            ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────
+ 6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
  ◆ WORLD PULSE  E Back  R Replace  Esc Back               ▸ RUN  /  MINT · FULL
 
-Styled buffer FNV: 31b7842cfd396964
+Styled buffer FNV: 4d9ec78069c40472

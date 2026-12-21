@@ -1,2 +1,8 @@
 src/providers/fixtures/polar_ice/*.pice binary
 src/providers/fixtures/polar_ice/*.csv text eol=lf
+
+src/providers/fixtures/*/*.z binary
+src/providers/fixtures/*/*.bin binary
+src/providers/fixtures/*/*.i16le binary
+src/providers/fixtures/*/*.i32le binary
+src/providers/fixtures/*/*.csv text eol=lf

@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall ┃ » [INFO · THREAT] NetAPI feed: 33,849 compromised IPs across 14 regions               ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 GLOBAL THREATS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT] NetAPI feed: 33,849 compromised IPs across 14 regions                             ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] GLOBAL THREATS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃  All   World Grid   Geo-Relief   IP Stream  [TOUR]                                                                          33,849 IPS · 14 CC · 8 VECTORS ┃
  ┃ WORLD THREAT GRID · US                                                       │ GEO-RELIEF · US  4759 IPS                          UNITED STATES  ROT 01/14 ┃
  ┃                                                                              │⠇    ⢰⠁    ⡸  ⢀⠇⠉⡏⠉⠉⠒⠒⢒⠗⠒⠤⠤⠤⢴⠥⣀⣀⣀⣀⣸     ⡎    ⢀⠇    ⢰⠁  ⠉⠉                    ┃
@@ -46,7 +46,7 @@
  ┃  C  CN 192.0.2.102     AS45116  ms17-010-exploit      9S  DROP                         │                                                                   ┃
  ┃  B  CN 192.0.2.131     AS45129  vpn-bruteforce        3S  FLAG                         │                                                                   ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  ◆ GLOBAL THREATS  A/D Section  W/S Country  T Tour  F Inspect IP  E Back  R Replace  Esc Back                     ▸ RUN  /  MINT · FULL  /  30 FPS  /  ROTATE
 
-Styled buffer FNV: 2a9e38444e91d862
+Styled buffer FNV: 7b294cd9274618da

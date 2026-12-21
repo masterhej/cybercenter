@@ -58,15 +58,49 @@ fn view() -> ViewState {
 fn fixture(width: u16, height: u16, kind: &str) -> String {
     let mut state = view();
     state.capacity = cybercenter::ui::capacity(width, height);
+    state.nav.screen_area = ratatui::layout::Rect::new(0, 0, width, height);
+    if matches!(
+        kind,
+        "dashboard"
+            | "library"
+            | "commands"
+            | "settings"
+            | "picker"
+            | "shipping"
+            | "directory"
+            | "explore"
+            | "save-desk"
+    ) {
+        state.selected = state.config.dashboards[0].slots()[0];
+        if kind == "directory" {
+            state.nav.zone = cybercenter::layout::DeskZone::Rail;
+            state.ops.workspace.directory.page =
+                cybercenter::workspace::DirectoryPage::Topic(cybercenter::catalog::Topic::Ocean);
+            state.ops.workspace.directory.cursor = 3;
+        }
+        if matches!(kind, "shipping" | "save-desk") {
+            use cybercenter::{
+                catalog::{Collection, Topic},
+                workspace::{DirectoryPage, Wall},
+            };
+            state.ops.workspace.wall = Wall::Collection(Topic::Ocean, Collection::Shipping);
+            state.ops.workspace.directory.page = DirectoryPage::Members;
+            state.ops.workspace.directory.cursor = 1;
+            state.selected = state.wall_indices()[0];
+        }
+        state.nav.hero = Some(state.selected);
+    }
     if let Some(panel) = cybercenter::scenes::PANELS
         .iter()
         .find(|panel| panel.config_key() == kind)
     {
-        state.config.dashboards[0].widgets[4].kind = *panel;
+        state.selected = state.config.dashboards[0].index_of(*panel).unwrap();
         state.screen = Screen::Fullscreen;
     }
     if let Some(view) = kind.strip_prefix("system-") {
-        state.config.dashboards[0].widgets[4].kind = cybercenter::scenes::Kind::System;
+        state.selected = state.config.dashboards[0]
+            .index_of(cybercenter::scenes::Kind::System)
+            .unwrap();
         let id = state.widget().id.clone();
         let page = match view {
             "cpu" => cybercenter::telemetry::Page::Cpu,
@@ -79,6 +113,17 @@ fn fixture(width: u16, height: u16, kind: &str) -> String {
         state.screen = Screen::Fullscreen;
     }
     state.screen = match kind {
+        "save-desk" => Screen::SaveDesk {
+            name: "Shipping desk".into(),
+        },
+        "explore" => Screen::Library {
+            query: String::new(),
+            cursor: 0,
+        },
+        "library" => Screen::Library {
+            query: "ship".into(),
+            cursor: 0,
+        },
         "commands" => Screen::Commands {
             query: "channel".into(),
             cursor: 3,
@@ -175,7 +220,7 @@ fn disabled_channels_leave_the_desk_but_remain_in_the_library() {
     assert!(!text.contains("OPSEC MAINFRAME"));
     assert!(!text.contains("MARKET TAPE"));
     for hit in hits {
-        if let HitTarget::Pane(i) | HitTarget::RailSlot(i) = hit {
+        if let HitTarget::Pane(i) = hit {
             assert!(state.enabled_widget_indices().contains(&i));
         }
     }
@@ -190,15 +235,15 @@ fn disabled_channels_leave_the_desk_but_remain_in_the_library() {
 
 #[test]
 fn channel_tabs_and_flight_search_belong_to_the_focused_pane() {
-    use cybercenter::layout::HitTarget;
+    use cybercenter::{layout::HitTarget, scenes::Kind};
     let mut state = view();
     state.screen = Screen::Fullscreen;
-    for (index, target) in [
-        (2, HitTarget::RadarTab(1)),
-        (10, HitTarget::SeismicTab(3)),
-        (7, HitTarget::FlightSearch),
+    for (kind, target) in [
+        (Kind::WeatherRadar, HitTarget::RadarTab(1)),
+        (Kind::Seismology, HitTarget::SeismicTab(3)),
+        (Kind::Flights, HitTarget::FlightSearch),
     ] {
-        state.selected = index;
+        state.selected = state.config.dashboards[0].index_of(kind).unwrap();
         let (_, hits) = rendered(&state);
         assert!(hits.contains(&target));
         assert!(!hits.contains(&HitTarget::OpsecStrike));
@@ -209,6 +254,53 @@ fn channel_tabs_and_flight_search_belong_to_the_focused_pane() {
     assert!(text.contains("FLIGHT SEARCH"));
     assert!(text.contains("1 / 36 TRACKS"));
     assert!(text.contains("CCA201"));
+}
+
+#[test]
+fn every_channel_has_a_searchable_preview_at_both_terminal_sizes() {
+    use cybercenter::{
+        catalog::PANELS,
+        layout::{HitMap, HitTarget, Navigation},
+        ui::draw_with_fx,
+    };
+    let mut state = view();
+    let mut hits = HitMap::default();
+    let empty = BTreeMap::new();
+    for (width, height) in [(80, 24), (160, 50)] {
+        let mut term = Terminal::new(TestBackend::new(width, height)).unwrap();
+        state.capacity = cybercenter::ui::capacity(width, height);
+        state.nav.screen_area = ratatui::layout::Rect::new(0, 0, width, height);
+        for &kind in PANELS {
+            state.screen = Screen::Library {
+                query: kind.config_key().into(),
+                cursor: 0,
+            };
+            term.draw(|f| draw_with_fx(f, &state, &empty, &mut hits, None))
+                .unwrap();
+            let text: String = term
+                .backend()
+                .buffer()
+                .content
+                .iter()
+                .map(|c| c.symbol())
+                .collect();
+            let context = format!("{width}x{height} {kind:?}");
+            assert!(
+                text.contains(kind.title()),
+                "{context} missing channel title"
+            );
+            assert!(text.contains("PREVIEW"), "{context} missing preview");
+            let mut star = false;
+            for region in hits.regions.iter().flatten() {
+                assert!(
+                    matches!(region.target, HitTarget::Navigate(_)),
+                    "{context} leaked a wall target"
+                );
+                star |= region.target == HitTarget::Navigate(Navigation::Star);
+            }
+            assert!(star, "{context} cannot favorite channel");
+        }
+    }
 }
 
 #[test]
@@ -238,7 +330,46 @@ fn command_tabs_share_a_header_and_render_channels() {
         settings.key(KeyEvent::new(KeyCode::Down, KeyModifiers::NONE));
     }
     let (scrolled, _) = rendered(&state);
-    assert!(scrolled.contains("RELEASE RADAR"));
+    assert!(scrolled.contains(cybercenter::catalog::alphabetical().last().unwrap().title()));
+}
+
+#[test]
+fn cargo_uses_the_chart_or_a_complete_roster_without_native_graphics() {
+    use cybercenter::{holo::kitty, scenes::Kind};
+    kitty::set_runtime_caps(kitty::GpuCaps::default());
+    let mut state = view();
+    state.selected = state.config.dashboards[0]
+        .index_of(Kind::OceanCargo)
+        .unwrap();
+    state.screen = Screen::Fullscreen;
+    let (chart, _) = rendered(&state);
+    for label in [
+        "OBSERVED AIS / REGIONAL",
+        "AIS ROSTER",
+        "▀",
+        "FRIGG W",
+        "Not for navigation.",
+    ] {
+        assert!(chart.contains(label), "missing {label}");
+    }
+    for (ascii, reduced) in [(true, false), (false, true)] {
+        state.ascii = ascii;
+        state.reduced_color = reduced;
+        let (list, _) = rendered(&state);
+        assert!(list.contains("VESSEL"));
+        assert!(list.contains("REPORT UTC"));
+        assert!(list.contains("FRIGG W"));
+        assert!(!list.contains('▀'));
+        assert!(!ascii || list.is_ascii());
+    }
+    state.mode = Mode::Live;
+    let (empty, _) = rendered(&state);
+    assert!(empty.contains("NO LIVE REPORT"));
+    assert!(!empty.contains("FRIGG W"));
+    state.reduced_color = false;
+    let (chart, _) = rendered(&state);
+    assert!(chart.contains("LIVE SOURCE UNAVAILABLE"));
+    assert!(!chart.contains("FRIGG W"));
 }
 
 #[test]
@@ -246,6 +377,14 @@ fn deterministic_screen_fixtures() {
     for (width, height) in [(80, 24), (160, 50)] {
         for kind in [
             "dashboard",
+            "directory",
+            "explore",
+            "library",
+            "collision",
+            "migration_radar",
+            "port_flow",
+            "shipping",
+            "save-desk",
             "picker",
             "commands",
             "settings",
@@ -298,6 +437,11 @@ fn all_screens_tolerate_tiny_terminals() {
     ] {
         for kind in [
             "dashboard",
+            "directory",
+            "explore",
+            "library",
+            "shipping",
+            "save-desk",
             "picker",
             "commands",
             "scope",
@@ -387,7 +531,7 @@ fn fullscreen_dedicated_pages_render_at_wide_and_ultrawide() {
     let dash = fixture(160, 50, "dashboard");
     assert!(dash.contains("OHLC"));
     assert!(dash.contains("AUDIO ANALYZER"));
-    assert!(dash.contains("RECON"));
+    assert!(dash.contains("GLOBAL TRACKING"));
     let scope = fixture(160, 50, "scope");
     assert!(scope.contains("Waterfall"));
     assert!(scope.contains("Radial"));
@@ -583,27 +727,22 @@ fn control_wall_kitty_shm_keeps_all_widgets_intact() {
     use cybercenter::holo::kitty::{
         GpuCaps, GpuMode, cleanup_on_exit, flush_pending, set_runtime_caps,
     };
-    use cybercenter::layout::DeskLayout;
+    use cybercenter::{layout::DeskLayout, scenes::Kind};
     set_runtime_caps(GpuCaps {
         mode: GpuMode::KittyShm,
         cell_w: 10,
         cell_h: 20,
     });
     let cases = [
-        (160, 50, DeskLayout::ControlDesk, 3, 6, 4),
-        (160, 50, DeskLayout::ControlDesk, 5, 8, 5),
-        (160, 50, DeskLayout::CommandGrid, 3, 7, 3),
-        (240, 65, DeskLayout::CommandGrid, 5, 10, 5),
+        (160, 50, DeskLayout::ControlDesk, Kind::Solar, 6, 4),
+        (160, 50, DeskLayout::ControlDesk, Kind::Globe, 8, 5),
+        (160, 50, DeskLayout::CommandGrid, Kind::Solar, 7, 3),
+        (240, 65, DeskLayout::CommandGrid, Kind::Globe, 10, 5),
     ];
     for (w, h, layout, sel, min_cold, min_warm) in cases {
         let mut state = view();
-        // Keep host telemetry in the sixth grid cell when cycling from Wireframe.
-        if layout == DeskLayout::CommandGrid {
-            state
-                .config
-                .set_channel_disabled(cybercenter::scenes::Kind::Seismology, true);
-        }
-        state.selected = sel;
+        state.selected = state.config.dashboards[0].index_of(sel).unwrap();
+        state.nav.screen_area = ratatui::layout::Rect::new(0, 0, w, h);
         state.config.dashboards[0].layout = layout;
         state.capacity = cybercenter::ui::capacity(w, h);
         let mut term = Terminal::new(TestBackend::new(w, h)).unwrap();
@@ -614,7 +753,7 @@ fn control_wall_kitty_shm_keeps_all_widgets_intact() {
             let mut wire = Vec::new();
             flush_pending(&mut wire).unwrap();
             let min_slots = if frame_i == 0 { min_cold } else { min_warm };
-            let label = format!("{w}x{h} {layout:?} sel={sel} frame={frame_i}");
+            let label = format!("{w}x{h} {layout:?} sel={sel:?} frame={frame_i}");
             verify_shm_frame(&String::from_utf8(wire).unwrap(), min_slots, &label);
         }
         let mut sink = Vec::new();
@@ -701,7 +840,7 @@ fn slim_holocore_top_bar_mounts_flush_and_settings_exposes_top_bar() {
     let desk_wide = fixture(160, 50, "dashboard");
     let wide_lines: Vec<&str> = desk_wide.lines().collect();
     assert!(
-        wide_lines[0].starts_with("▌CYBERCENTER"),
+        wide_lines[0].starts_with("▌≡ CYBERCENTER"),
         "expected flush-left brand without triangle on row 0: {}",
         wide_lines[0]
     );
@@ -735,7 +874,7 @@ fn slim_holocore_top_bar_mounts_flush_and_settings_exposes_top_bar() {
     let desk_narrow = fixture(80, 24, "dashboard");
     let narrow_lines: Vec<&str> = desk_narrow.lines().collect();
     assert!(
-        narrow_lines[0].starts_with("▌CYBER") && narrow_lines[0].contains("Control wall"),
+        narrow_lines[0].starts_with("▌≡ CYBER") && narrow_lines[0].contains("Home"),
         "expected flush top bar on row 0 at 80x24: {}",
         narrow_lines[0]
     );
@@ -890,7 +1029,7 @@ fn widget_search_matches_terms_in_feed_descriptions() {
     use cybercenter::scenes::Kind;
     assert_eq!(
         cybercenter::ui::picker_items("USGS river"),
-        vec![Kind::RiverGauge]
+        vec![Kind::RiverGauge, Kind::Merced]
     );
     assert_eq!(
         cybercenter::ui::picker_items("US AQI"),
@@ -1050,8 +1189,11 @@ fn a_failed_first_fetch_is_not_presented_as_loading() {
     let mut state = view();
     state.mode = Mode::Live;
     state.screen = Screen::Dashboard;
-    let widget = &mut state.config.dashboards[0].widgets[4];
-    widget.kind = Kind::WaveWatch;
+    state.config.dashboards[0].home[0] = Kind::WaveWatch;
+    state.selected = state.config.dashboards[0]
+        .index_of(Kind::WaveWatch)
+        .unwrap();
+    let widget = &mut state.config.dashboards[0].widgets[state.selected];
     let key = format!("{}:wave", widget.id);
     let (waiting, _) = rendered(&state);
     assert!(waiting.contains("[WAIT]"));

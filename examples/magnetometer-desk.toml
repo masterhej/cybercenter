@@ -1,6 +1,6 @@
 # Preview: cybercenter --demo --config examples/magnetometer-desk.toml
 # Live USGS Geomagnetism: cybercenter --live --config examples/magnetometer-desk.toml
-version = 2
+version = 3
 theme = "phosphor_mint"
 fps = 30
 ticker = false

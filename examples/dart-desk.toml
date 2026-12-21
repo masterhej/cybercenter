@@ -1,6 +1,6 @@
 # Preview (2011 Tohoku M9.1): cybercenter --demo --config examples/dart-desk.toml
 # Live NOAA NDBC Pacific DART array: cybercenter --live --config examples/dart-desk.toml
-version = 2
+version = 3
 theme = "phosphor_mint"
 fps = 30
 ticker = false

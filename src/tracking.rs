@@ -1583,6 +1583,7 @@ pub struct Tracking {
     pub(crate) sierra_snow: crate::sierra_snow::Ctrl,
     pub(crate) wasp39: crate::wasp39::Ctrl,
     pub(crate) supernova: crate::supernova::Ctrl,
+    pub(crate) observatory: crate::observatories::Control,
     pub whodis: crate::whodis_ctrl::WhodisCtrl,
     pub ext: crate::ext_ui::ExtCtrl,
 }

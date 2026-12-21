@@ -1,6 +1,6 @@
 # Optional offline-previewable R&D wall; pass this path with --config.
 # A wider terminal shows the whole grid. Use [ / ] to change desks.
-version = 2
+version = 3
 theme = "phosphor_mint"
 fps = 24
 ticker = false

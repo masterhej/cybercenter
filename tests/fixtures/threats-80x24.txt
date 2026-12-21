@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall         ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 NETWORK THREATS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT]…  ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] NETWORK THREATS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃SOURCES                  REPORTS                  ACTIVE IPS                ┃
  ┃6                        333                      33,849                    ┃
  ┃                                                                            ┃
@@ -20,7 +20,7 @@
  ┃              ⠁ ⠉ ⠁⠁⠁⠁⢸▲⠁ ⠁ ⠉⠈⠉ ⠁⠁⠁⠈⠁⠈⠉⠙⠃ ⠑               IN   1692 TRA     ┃
  ┃              ⠁ ⣠⠤⠤⠤⠤⠤⢤⣶⣀⣀⡠⠤⠤⠔⠴⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⣤⠁               RU   1497 TRA     ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────
+ 6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
  ◆ NETWORK THREATS  E Back  R Replace  Esc Back           ▸ RUN  /  MINT · FULL
 
-Styled buffer FNV: b41a3c7b30ad7709
+Styled buffer FNV: 07675696798b2ebd

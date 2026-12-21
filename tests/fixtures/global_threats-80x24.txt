@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall         ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 GLOBAL THREATS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT]…  ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] GLOBAL THREATS ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃  All   World Grid   Geo-Relief   IP Stream  [TOUR]                         ┃
  ┃ WORLD THREAT GRID · US                                                     ┃
  ┃                                                          US       DECRYPT  ┃
@@ -20,7 +20,7 @@
  ┃  B  US 198.51.100.213  AS14152  rdp-bruteforce        4S  FLAG             ┃
  ┃  B  UA 203.0.113.27    AS15895  ssh-bruteforce        2S  FLAG             ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────
+ 6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
  ◆ GLOBAL THREATS  A/D Section  W/S Country  T Tour  F Inspect IP         ▸ RUN
 
-Styled buffer FNV: a113784aaf77cdf4
+Styled buffer FNV: 58545572ea393d42

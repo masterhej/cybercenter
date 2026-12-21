@@ -1,0 +1,28 @@
+# Jezero Weather Archive: cybercenter --demo --config examples/mars-weather.toml
+version = 3
+theme = "phosphor_mint"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "mars-weather"
+name = "Jezero Weather Archive"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "meda-deck"
+kind = "mars_weather"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

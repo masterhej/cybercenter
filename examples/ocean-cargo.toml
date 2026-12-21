@@ -1,5 +1,5 @@
 # Ocean Cargo regional AIS: cybercenter --demo --config examples/ocean-cargo.toml
-version = 2
+version = 3
 theme = "arctic_radar"
 fps = 30
 ticker = false

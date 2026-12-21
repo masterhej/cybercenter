@@ -29,7 +29,26 @@ fn start() -> Result<(), String> {
             "$XDG_CONFIG_HOME/cybercenter/config.toml (default ~/.config)"
         };
         print!(
-            "CYBERCENTER — Linux, macOS & Windows terminal control wall\n\nUsage: cybercenter [--demo | --live] [--config PATH] [--fps 1..60] [--seed N] [--ascii] [--theme NAME] [--layout NAME]\n\nWASD / Arrows  Move highlight (Mainframe) or operate engaged widget (A/D tabs, W/S items/rows)\nE / Enter      Engage highlighted widget -> Fullscreen   |   Esc  Drop out one level\nShift+Arrows   Reorder highlighted widget slot (Mainframe, Config Visible Widgets & Top Bar)\nR replace widget   G config   V layout / widget alt-view   T rotate / tour   F widget action   +/- zoom\nC theme   X source inspector   Z shortcuts   Space pause   ~ / ` / Ctrl+K commands & config\nTab / Shift+Tab channel   PgUp / PgDn page   1–0 channel   [ / ] or F1–F12 dashboard   QQ / Ctrl+Q quit\n\nThemes: phosphor_mint, amber_crt, arctic_radar, crimson_ops, ultraviolet\nLayouts: control_desk, command_grid, dual_scope, cinema\nConfig: {config_hint}\nCredentials: Configurations → Finnhub / OpenSky, or CYBERCENTER_FINNHUB_TOKEN / CYBERCENTER_OPENSKY_CLIENT_ID / CYBERCENTER_OPENSKY_CLIENT_SECRET\n"
+            "CYBERCENTER — Linux, macOS & Windows terminal control wall
+
+Usage: cybercenter [--demo | --live] [--config PATH] [--fps 1..60] [--seed N] [--ascii] [--theme NAME] [--layout NAME]
+
+/              Channel library   Type to search   Left/Right switch tabs   Enter open
+\\              Toggle directory   H Home   * Favorite channel   Backspace previous wall
+WASD / Arrows  Move highlight, browse directory or operate engaged widget
+E / Enter      Open selection or engage widget   E again fullscreen   Esc back one level
+1–6            Select visible pane   Tab / Shift+Tab channel   PgUp / PgDn page
+R              Replace a slot on Home or a saved desk, or save a collection as a desk
+Shift+Arrows   Reorder Home or saved desk slots   G settings   / filter channels in settings
+V layout or widget view   T rotate or tour   F widget action   +/- zoom   Space pause
+C theme   X source inspector   Z shortcuts   ~ / ` / Ctrl+K commands and config
+[ / ] or F1–F12 dashboard   QQ / Ctrl+Q quit
+
+Themes: phosphor_mint, amber_crt, arctic_radar, crimson_ops, ultraviolet
+Layouts: control_desk, command_grid, dual_scope, cinema
+Config: {config_hint}
+Credentials: Configurations → Finnhub / OpenSky, or CYBERCENTER_FINNHUB_TOKEN / CYBERCENTER_OPENSKY_CLIENT_ID / CYBERCENTER_OPENSKY_CLIENT_SECRET
+"
         );
         return Ok(());
     }

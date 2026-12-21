@@ -1,0 +1,28 @@
+# Texas Battery Clock: cybercenter --demo --config examples/battery-clock.toml
+version = 3
+theme = "phosphor_mint"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "battery_clock"
+name = "Texas Battery Clock"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "battery_clock-deck"
+kind = "battery_clock"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

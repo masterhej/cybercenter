@@ -30,7 +30,7 @@ fn legacy_migration_is_delayed_until_successful_save() {
     assert!(
         std::fs::read_to_string(&path)
             .unwrap()
-            .contains("version = 2")
+            .contains("version = 3")
     );
     std::fs::remove_file(path).unwrap();
 }
@@ -84,7 +84,7 @@ fn dashboard_limits_and_unique_ids_are_validated() {
 fn replacement_keeps_neighbor_assignments_after_roundtrip() {
     let path = path();
     let mut config = Config::default();
-    config.ensure_dashboards();
+    config.dashboards.push(Dashboard::new(&config));
     let ids: Vec<_> = config.dashboards[0]
         .widgets
         .iter()
@@ -136,9 +136,12 @@ fn legacy_enabled_list_only_seeds_allowed_types() {
 }
 
 #[test]
-fn new_dashboard_has_ascii_variety_and_keeps_globe_optional() {
-    let dashboard = Dashboard::new(&Config::default());
-    assert!(!dashboard.widgets.iter().any(|w| w.kind == Kind::Globe));
+fn catalog_includes_the_complete_library_and_home_opens_with_global_tracking() {
+    let dashboard = Dashboard::catalog(&Config::default());
+    assert_eq!(dashboard.home, cybercenter::config::HOME_KINDS);
+    assert_eq!(dashboard.home[0], Kind::Globe);
+    assert_eq!(dashboard.widgets.len(), cybercenter::catalog::PANELS.len());
+    assert!(dashboard.widgets.iter().any(|w| w.kind == Kind::Globe));
     for kind in [
         Kind::Threats,
         Kind::GlobalThreats,
@@ -162,7 +165,7 @@ fn new_dashboard_has_ascii_variety_and_keeps_globe_optional() {
 fn saved_globe_assignment_is_preserved() {
     let path = path();
     let mut config = Config::default();
-    config.ensure_dashboards();
+    config.dashboards.push(Dashboard::new(&config));
     config.dashboards[0].widgets[4].kind = Kind::Globe;
     config.save(&path).unwrap();
     let restored = Config::load(Some(&path)).unwrap();
@@ -231,7 +234,7 @@ fn research_wall_example_keeps_two_explicit_desks_and_unique_widgets() {
 fn explicit_one_widget_desk_round_trips_without_appending_default_feeds() {
     let path = path();
     let mut config = Config::default();
-    config.ensure_dashboards();
+    config.dashboards.push(Dashboard::new(&config));
     config.dashboards[0].widgets.truncate(1);
     let id = config.dashboards[0].widgets[0].id.clone();
     config.dashboards[0].widgets[0].kind = Kind::ReleaseRadar;
@@ -244,4 +247,29 @@ fn explicit_one_widget_desk_round_trips_without_appending_default_feeds() {
     restored.dashboards[0].widgets.clear();
     assert!(restored.validate().is_err());
     std::fs::remove_file(path).unwrap();
+}
+
+#[test]
+fn every_shipped_preset_keeps_its_explicit_desks() {
+    let mut presets = 0;
+    for entry in std::fs::read_dir("examples").unwrap() {
+        let file = entry.unwrap().path();
+        if file.extension().and_then(|ext| ext.to_str()) != Some("toml") {
+            continue;
+        }
+        let raw = std::fs::read_to_string(&file).unwrap();
+        let expected: Config = toml::from_str(&raw).unwrap();
+        assert_eq!(expected.version, cybercenter::config::CONFIG_VERSION);
+        let loaded =
+            Config::load(Some(&file)).unwrap_or_else(|e| panic!("{}: {e}", file.display()));
+        assert_eq!(
+            serde_json::to_value(loaded.dashboards).unwrap(),
+            serde_json::to_value(expected.dashboards).unwrap(),
+            "{}",
+            file.display()
+        );
+        assert_eq!(std::fs::read_to_string(&file).unwrap(), raw);
+        presets += 1;
+    }
+    assert!(presets > 0);
 }

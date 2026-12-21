@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall ┃ » [INFO · THREAT] NetAPI feed: 33,849 compromised IPs across 14 regions               ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 AIR TRAFFIC ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT] NetAPI feed: 33,849 compromised IPs across 14 regions                             ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] AIR TRAFFIC ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃ WORLD AIRSPACE   1/36                                                                                                               [F] SEARCH [TOUR] 1.0x ┃
  ┃  Mercator   Equirect   Ortho 3D   Azimuth   Mollweide   Sinusoid                                                                                  A/D Proj ┃
  ┃      ⠈                    ⠁                   ⠁                   ⠈                    ⠁                   ⠁           FLIGHT TELEMETRY DOSSIER            ┃
@@ -46,7 +46,7 @@
  ┃⠉⠉⠒⠋⠉⠒⠒⠊⠉⠓⠉⠉⠓⠒⠒⠢⢄⣀⣀        ⠁             ⠉⠉⠉⠉⠒⠒⠒⠒⠒⠢⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠤⠒⠒⠒⠒⠒⠉⠉⠉⠉                 ⠁          ⢀ ⢀⣀⡤⠔⠋⠉⠑⠢⠤⠤⢄ ⢀⢀⠤⠒⠚⠒                                     ┃
  ┃W/S/Click Flight  +/- Zoom  F Search  A/D Proj  V List  T Lock/Tour                                                                                         ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  ◆ AIR TRAFFIC  A/D Proj  W/S Flight  V Map/List  T Tour  F Search  +/- Zoom  E Back  R Replace  Esc Back          ▸ RUN  /  MINT · FULL  /  30 FPS  /  ROTATE
 
-Styled buffer FNV: ef590a88c7bf58b9
+Styled buffer FNV: 3336def3ba02dcad

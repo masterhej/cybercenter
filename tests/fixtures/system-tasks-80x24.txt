@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall         ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 SYSTEM TELEMETRY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT]…  ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] SYSTEM TELEMETRY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃  Overview   Cores   Memory   GPU   Net & I/O   Tasks        A/D Page · V/T ┃
  ┃ phosphor-07   Linux 6.12.0-demo                                  Up 5d 08h ┃
  ┃ PROCESS CONTROL                 SORT CPU DESC   V Sort  T Flip  ↑/↓ Select ┃
@@ -20,7 +20,7 @@
  ┃  CPU 127.8%   RSS 2.1 GiB (6.53% of host)   Host procs 186 (4 runnable, 1… ┃
  ┃  Interrupts 9.7k/s   Context switches 3.3k/s                               ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────
- ◆ SYSTEM TELEMETRY  A/D Page  W/S Row  V Sort/GPU/Scale  T Flip/Reset    ▸ RUN
+ 6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
+ ◆ SYSTEM  A/D Page  W/S Row  V Sort/GPU/Scale  T Flip/Reset  +/- Window  ▸ RUN
 
-Styled buffer FNV: 4bdbb72901ebe7ab
+Styled buffer FNV: 6d5263d6c1457643

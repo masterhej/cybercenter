@@ -1,5 +1,5 @@
 # Harbor Basin: cybercenter --live --config examples/harbor-basin.toml
-version = 2
+version = 3
 theme = "arctic_radar"
 fps = 30
 ticker = false

@@ -1,6 +1,6 @@
 # Preview (2021 PNW Heat Dome): cybercenter --demo --config examples/sounding-desk.toml
 # Live global 00Z/12Z IEM RAOB radiosondes: cybercenter --live --config examples/sounding-desk.toml
-version = 2
+version = 3
 theme = "phosphor_mint"
 fps = 30
 ticker = false

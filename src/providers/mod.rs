@@ -398,6 +398,13 @@ impl FeedManager {
         self.active_instances = Some(ids.into_iter().collect());
     }
 
+    #[cfg(test)]
+    pub(crate) fn active_instances(&self) -> &HashSet<String> {
+        self.active_instances
+            .as_ref()
+            .expect("visible instances set")
+    }
+
     fn is_binding_active(&self, binding: &Binding) -> bool {
         self.active_instances
             .as_ref()

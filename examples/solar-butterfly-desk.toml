@@ -1,5 +1,5 @@
 # Preview (NASA Marshall 1874-2016 CR 275-2181): cybercenter --demo --config examples/solar-butterfly-desk.toml
-version = 2
+version = 3
 theme = "amber_crt"
 fps = 30
 ticker = false

@@ -1,6 +1,6 @@
 # Preview: cybercenter --demo --config examples/fireball-desk.toml
 # Live NASA/JPL CNEOS: cybercenter --live --config examples/fireball-desk.toml
-version = 2
+version = 3
 theme = "phosphor_mint"
 fps = 30
 ticker = false

@@ -48,11 +48,63 @@ const INPUTS: &[&str] = &[
     "assets/plates.txt",
 ];
 
+// Keep the relative path of each new archive. Independent providers
+// often choose the same name for their exports (e.g. reported.csv).
+const OBSERVATIONS: &[&str] = &[
+    "battery_clock/reported.csv",
+    "border_replay/monthly.csv",
+    "carbon_helix/months.bin",
+    "collision/bins.csv",
+    "enso_replay/1997.bin",
+    "enso_replay/2015.bin",
+    "enso_replay/2023.bin",
+    "enso_replay/climatology.bin",
+    "erie/observations.csv",
+    "erie/shore.csv",
+    "erie/stations.csv",
+    "gatun_replay/levels.bin",
+    "gatun_replay/transits.csv",
+    "gravis/amazonas.csv",
+    "gravis/amazonas.mesh",
+    "gravis/mississippi.csv",
+    "gravis/mississippi.mesh",
+    "gravis/murray.csv",
+    "gravis/murray.mesh",
+    "hunga_lightning/counts.csv",
+    "hunga_lightning/land.csv",
+    "hunga_lightning/outlines.csv",
+    "ice_core/samples.csv",
+    "mars_impact/crater-3m.i16le",
+    "mars_impact/elyse-counts-1s.i16le",
+    "meda/meda-lmst.csv",
+    "merced/merced-3dep-120x60.i16le",
+    "merced/merced-daily-2022-2023.csv",
+    "pacific_harbor/baseline.i32le",
+    "pacific_harbor/hawaii-etopo.i16le",
+    "pacific_harbor/hawaii-residual.i16le",
+    "polar_soundings/areas.csv",
+    "polar_soundings/du.bin",
+    "polar_soundings/launches.csv",
+    "port_flow/portla-flow.csv",
+    "rail_replay/fixes.csv",
+    "rail_replay/stations.csv",
+    "rail_replay/stops.csv",
+    "soil_pulse/observations.bin",
+    "superior_ice/published.csv",
+];
+
 fn main() -> io::Result<()> {
     let out_dir = PathBuf::from(env::var_os("OUT_DIR").expect("Cargo OUT_DIR"));
     for input in INPUTS {
         println!("cargo:rerun-if-changed={input}");
         compress_zlib(input, &out_dir)?;
+    }
+    for relative in OBSERVATIONS {
+        let input = format!("src/providers/fixtures/{relative}");
+        let dest = out_dir.join(Path::new(relative).parent().expect("archive directory"));
+        println!("cargo:rerun-if-changed={input}");
+        fs::create_dir_all(&dest)?;
+        compress_zlib(&input, &dest)?;
     }
     Ok(())
 }

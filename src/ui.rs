@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, HashMap, VecDeque};
 use crate::{
     config::Widget,
     model::{Mode, Point, Snapshot, SnapshotLookup, now},
-    scenes::{self, Kind, PANELS, SceneState},
+    scenes::{self, Kind, SceneState},
     theme,
 };
 use ratatui::{
@@ -14,6 +14,9 @@ use ratatui::{
 
 mod desk;
 mod dialogs;
+mod directory;
+mod library;
+pub(crate) use library::page_size as library_page_size;
 pub(crate) mod top_bar;
 type Sources = BTreeMap<String, Snapshot>;
 
@@ -101,6 +104,8 @@ pub enum Screen {
     Dashboard,
     Fullscreen,
     Picker { query: String, cursor: usize },
+    Library { query: String, cursor: usize },
+    SaveDesk { name: String },
     Commands { query: String, cursor: usize },
     Settings(Box<crate::settings::Settings>),
     Inspector { scroll: usize },
@@ -203,6 +208,7 @@ pub struct DeskNav {
 
 #[derive(Clone, Debug, Default)]
 pub struct ViewOpsState {
+    pub workspace: crate::workspace::Workspace,
     pub dvr_mode: crate::dvr::DvrMode,
     pub dvr_range: Option<(u64, u64)>,
     pub dvr_frames: usize,
@@ -272,38 +278,67 @@ impl ViewState {
             .collect()
     }
 
+    pub fn wall_indices(&self) -> Vec<usize> {
+        self.ops
+            .workspace
+            .wall
+            .indices(&self.config, self.dashboard)
+    }
+
+    pub fn wall_label(&self) -> String {
+        self.ops
+            .workspace
+            .wall
+            .label(&self.config.dashboards[self.dashboard].name)
+    }
+
+    pub(crate) fn directory_rows(&self) -> Vec<crate::workspace::Row> {
+        let members = self.wall_indices();
+        let kind = members.contains(&self.selected).then(|| self.widget().kind);
+        self.ops
+            .workspace
+            .directory
+            .rows(&self.config, self.ops.workspace.wall, &members, kind)
+    }
+
+    pub(crate) fn directory_focused(&self) -> bool {
+        self.nav.zone == crate::layout::DeskZone::Rail
+            && self.nav.focus == crate::keymap::FocusMode::Mainframe
+    }
+
+    pub(crate) fn drawer_open(&self) -> bool {
+        self.directory_focused()
+            && matches!(self.screen, Screen::Dashboard)
+            && (self.capacity <= 1
+                || !crate::layout::can_dock(self.layout(), self.effective_body()))
+    }
+
     pub(crate) fn channel_number(&self, index: usize) -> usize {
-        self.widgets()
-            .iter()
-            .take(index)
-            .filter(|w| !self.config.is_channel_disabled(w.kind))
-            .count()
-            + 1
+        self.current_plan()
+            .slot_for_widget(index)
+            .map_or(0, |n| n + 1)
     }
 
     pub(crate) fn normalize_selection(&mut self) {
-        let enabled = self.enabled_widget_indices();
+        let enabled = self.wall_indices();
         if !enabled.contains(&self.selected) {
-            self.selected = enabled
-                .iter()
-                .copied()
-                .find(|&i| i > self.selected)
-                .or_else(|| enabled.first().copied())
-                .unwrap_or(0);
+            self.selected = enabled.first().copied().unwrap_or(0);
         }
         if !enabled.contains(&self.secondary) {
             self.secondary = self.selected;
         }
-        if self.nav.hero.is_some_and(|h| !enabled.contains(&h)) {
-            self.nav.hero = Some(self.selected);
+        let geometry = self.geometry(self.effective_body(), self.capacity, &enabled);
+        let (_, page) = geometry.page(&enabled, self.selected);
+        if !page.contains(&self.desk_hero()) {
+            self.nav.hero = page.first().copied();
         }
-        let hero = self.desk_hero();
-        let page = self.desk_page_slice(&enabled, hero);
-        self.nav.pins = crate::layout::sync_desk_pins(self.nav.pins, &page, hero);
-        if self.layout() != crate::layout::DeskLayout::ControlDesk
-            && self.nav.zone == crate::layout::DeskZone::Rail
-        {
-            self.nav.zone = crate::layout::DeskZone::Pane(0);
+        self.nav.pins = crate::layout::sync_desk_pins(self.nav.pins, page, self.desk_hero());
+        if !self.directory_focused() {
+            let slot = self
+                .current_plan()
+                .slot_for_widget(self.selected)
+                .unwrap_or(0);
+            self.nav.zone = crate::layout::DeskZone::Pane(slot);
         }
     }
 
@@ -328,29 +363,22 @@ impl ViewState {
         crate::layout::body_rect(area, header)
     }
 
-    fn desk_page_slice(&self, enabled: &[usize], hero: usize) -> Vec<usize> {
-        if enabled.is_empty() {
-            return Vec::new();
-        }
-        let n = crate::layout::page_size_for(
-            crate::layout::DeskLayout::ControlDesk,
-            self.effective_body(),
-            self.capacity,
-            enabled.len(),
-        );
-        let pos = enabled.iter().position(|&i| i == hero).unwrap_or(0);
-        let start = (pos / n) * n;
-        enabled[start..(start + n).min(enabled.len())].to_vec()
-    }
-
     pub(crate) fn current_plan(&self) -> crate::layout::LayoutPlan {
-        let enabled = self.enabled_widget_indices();
+        let enabled = self.wall_indices();
         self.layout_plan(self.effective_body(), self.capacity, &enabled)
     }
 
     pub(crate) fn visible_widget_indices(&self) -> Vec<usize> {
+        if let Some(indices) = &self.ops.workspace.overlay_bindings {
+            return indices.clone();
+        }
         if matches!(self.screen, Screen::Fullscreen) {
-            return vec![self.selected];
+            return self
+                .wall_indices()
+                .contains(&self.selected)
+                .then_some(self.selected)
+                .into_iter()
+                .collect();
         }
         self.current_plan()
             .panes_slice()
@@ -392,14 +420,31 @@ impl ViewState {
         capacity: usize,
         enabled: &[usize],
     ) -> crate::layout::LayoutPlan {
-        crate::layout::solve_anchored(
-            self.layout(),
-            area,
+        let hero = self.desk_hero();
+        let graphics = self
+            .widgets()
+            .get(hero)
+            .and_then(|w| w.kind.info().size.graphics);
+        self.geometry(area, capacity, enabled).solve(
             enabled,
             self.selected,
-            self.desk_hero(),
+            hero,
             self.nav.pins,
+            graphics,
+        )
+    }
+
+    fn geometry(&self, area: Rect, capacity: usize, enabled: &[usize]) -> crate::layout::Geometry {
+        let minimum = enabled.iter().fold((18, 6), |(w, h), &i| {
+            let (mw, mh) = self.widgets()[i].kind.info().size.compact;
+            (w.max(mw), h.max(mh))
+        });
+        crate::layout::Geometry::new(
+            self.layout(),
+            area,
             capacity,
+            self.ops.workspace.directory.hidden,
+            minimum,
         )
     }
 
@@ -407,7 +452,10 @@ impl ViewState {
         &self.widgets()[self.selected]
     }
     pub fn layout(&self) -> crate::layout::DeskLayout {
-        self.config.dashboards[self.dashboard].layout
+        self.ops
+            .workspace
+            .layout
+            .unwrap_or(self.config.dashboards[self.dashboard].layout)
     }
     pub fn palette(&self) -> crate::palette::Palette {
         self.config.theme.palette()
@@ -603,7 +651,15 @@ impl ViewState {
             other if crate::ext_registry::is_ext_kind(other) => {
                 self.track_ext(raw, op);
             }
-            _ => {}
+            _ => self.track_observatory(kind, op),
+        }
+    }
+
+    fn track_observatory(&mut self, kind: Kind, op: crate::keymap::WidgetOp) {
+        if let Some(instrument) = crate::observatories::get(kind) {
+            let tick = widget_tick(self, self.widget());
+            let track = self.tracking.entry(self.widget().id.clone()).or_default();
+            (instrument.action)(&mut track.observatory, op, tick);
         }
     }
 
@@ -1253,6 +1309,7 @@ enum RdArchivePick {
     Spurs(crate::spurs_compare::Pick),
     Rd2(Rd2Pick),
     Rd34(Rd34Pick),
+    Observatory(crate::observatories::Control),
 }
 
 enum Rd2Pick {
@@ -1455,6 +1512,7 @@ fn apply_rd_pick(track: &mut crate::tracking::Tracking, pick: RdArchivePick, tic
         }
         RdArchivePick::Rd2(p) => apply_rd2_pick(track, p, tick),
         RdArchivePick::Rd34(p) => apply_rd34_pick(track, p, tick),
+        RdArchivePick::Observatory(control) => track.observatory = control,
     }
     true
 }
@@ -1767,7 +1825,11 @@ fn find_map_pick(
             crate::ext_registry::pick_click(other, inner, col, row_y)
                 .map_or(MapPick::None, MapPick::Ext)
         }
-        _ => MapPick::None,
+        kind => crate::observatories::get(kind)
+            .and_then(|instrument| (instrument.pick)(inner, col, row_y, &sc))
+            .map_or(MapPick::None, |c| {
+                MapPick::RdArchive(RdArchivePick::Observatory(c))
+            }),
     }
 }
 
@@ -1932,7 +1994,7 @@ fn find_rd34_pick(kind: Kind, inner: Rect, col: u16, row_y: u16, sc: &SceneState
 }
 
 pub fn panel_count(state: &ViewState) -> usize {
-    state.enabled_widget_indices().len()
+    state.wall_indices().len()
 }
 pub fn capacity(width: u16, height: u16) -> usize {
     if width < 64 || height < 18 {
@@ -1943,30 +2005,13 @@ pub fn capacity(width: u16, height: u16) -> usize {
         6
     }
 }
-pub fn picker_items(query: &str) -> Vec<Kind> {
-    let terms: Vec<_> = query.split_whitespace().map(str::to_lowercase).collect();
-    let descriptions = query.trim().chars().nth(1).is_some();
-    PANELS
-        .iter()
-        .copied()
-        .filter(|kind| {
-            terms.iter().all(|term| {
-                contains_folded(kind.title(), term)
-                    || contains_folded(kind.config_key(), term)
-                    || (descriptions && contains_folded(kind.description(), term))
-            })
-        })
-        .collect()
-}
+pub use crate::catalog::search_channels as picker_items;
 
-fn contains_folded(text: &str, lowercase_term: &str) -> bool {
-    if lowercase_term.is_ascii() {
-        text.as_bytes()
-            .windows(lowercase_term.len())
-            .any(|part| part.eq_ignore_ascii_case(lowercase_term.as_bytes()))
-    } else {
-        text.to_lowercase().contains(lowercase_term)
-    }
+// Keep each row under the pointer when the first click changes selection.
+// Recentering on every highlight makes double-clicks open the wrong channel.
+fn result_page_start(cursor: usize, rows: usize) -> usize {
+    let rows = rows.max(1);
+    cursor / rows * rows
 }
 
 pub fn draw(frame: &mut Frame, state: &ViewState, snapshots: &Sources) {
@@ -2008,6 +2053,7 @@ pub fn draw_with_fx(
                     match &state.screen {
                         Screen::Settings(settings) => {
                             desk::draw_into(frame, state, snapshots, hits);
+                            hits.clear();
                             remap_skip(frame.buffer_mut(), area, pal);
                             settings.draw_with_state(frame, state.mode, &state.ai_usage);
                             let rect = theme::dialog_rect(area, crate::commands::MENU_SIZE);
@@ -2017,18 +2063,30 @@ pub fn draw_with_fx(
                                 settings.preview_palette(),
                             );
                         }
+                        Screen::Library { query, cursor } => {
+                            library::draw(frame, state, snapshots, query, *cursor, hits);
+                            remap_skip(frame.buffer_mut(), area, pal);
+                        }
+                        Screen::SaveDesk { name } => {
+                            desk::draw_into(frame, state, snapshots, hits);
+                            hits.clear();
+                            library::save_as(frame, state, name, hits);
+                            remap_skip(frame.buffer_mut(), area, pal);
+                        }
                         Screen::Picker { query, cursor } => {
-                            dialogs::picker(frame, state, snapshots, query, *cursor);
+                            dialogs::picker(frame, state, snapshots, query, *cursor, hits);
                             remap_skip(frame.buffer_mut(), area, pal);
                         }
                         Screen::Commands { query, cursor } => {
                             desk::draw_into(frame, state, snapshots, hits);
                             remap_skip(frame.buffer_mut(), area, pal);
-                            let rect = dialogs::commands(frame, state, query, *cursor);
+                            hits.clear();
+                            let rect = dialogs::commands(frame, state, query, *cursor, hits);
                             crate::palette::remap_buffer(frame.buffer_mut(), rect, pal);
                         }
                         Screen::Inspector { scroll } => {
                             desk::draw_into(frame, state, snapshots, hits);
+                            hits.clear();
                             remap_skip(frame.buffer_mut(), area, pal);
                             let data = instance_snapshots(state, state.selected, snapshots);
                             let rect = dialogs::inspector(frame, state, &data, *scroll);
@@ -2036,6 +2094,7 @@ pub fn draw_with_fx(
                         }
                         Screen::Help => {
                             desk::draw_into(frame, state, snapshots, hits);
+                            hits.clear();
                             remap_skip(frame.buffer_mut(), area, pal);
                             let rect = dialogs::help(frame, state);
                             crate::palette::remap_buffer(frame.buffer_mut(), rect, pal);
@@ -2071,12 +2130,19 @@ pub fn draw_with_fx(
     });
 }
 
+// The Library and picker own the whole frame and only draw their own
+// preview. Partial dialogs and drawers must suppress the underlying wall.
 fn should_suppress_kitty(state: &ViewState) -> bool {
     state.flight_search.active
         || state.ops.whodis_search.active
+        || state.drawer_open()
         || matches!(
             state.screen,
-            Screen::Settings(_) | Screen::Commands { .. } | Screen::Inspector { .. } | Screen::Help
+            Screen::Settings(_)
+                | Screen::Commands { .. }
+                | Screen::Inspector { .. }
+                | Screen::Help
+                | Screen::SaveDesk { .. }
         )
 }
 
@@ -2978,6 +3044,13 @@ fn source_lines(kind: Kind, snapshots: &dyn SnapshotLookup, clock: u64) -> Vec<S
         lines.extend(crate::whodis_view::inspector_lines(&d));
         return lines;
     }
+    if let Some(instrument) = crate::observatories::get(kind) {
+        return instrument
+            .sources
+            .iter()
+            .map(|line| (*line).into())
+            .collect();
+    }
     if let Some(lines) = rd_option_a_source_lines(kind) {
         return lines;
     }
@@ -3258,7 +3331,9 @@ mod tests {
 
     fn state() -> ViewState {
         let mut config = crate::config::Config::default();
-        config.ensure_dashboards();
+        config
+            .dashboards
+            .push(crate::config::Dashboard::new(&config));
         ViewState {
             tick: 30,
             seed: 1,
@@ -3338,7 +3413,7 @@ mod tests {
         let hum = source_lines(Kind::GridHum, &empty, 1000);
         assert!(hum.iter().any(|l| l.contains("Goertzel")));
         assert_eq!(desk::origin(Kind::GridHum, &empty, Mode::Live), "AUDIO");
-        assert_eq!(desk::origin(Kind::GridHum, &empty, Mode::Demo), "SIM");
+        assert_eq!(desk::origin(Kind::GridHum, &empty, Mode::Demo), "DEMO");
     }
 
     #[test]
@@ -3481,8 +3556,11 @@ mod tests {
     #[test]
     fn sound_inputs_follow_visible_panes() {
         let mut view = state();
+        assert!(view.scope_visible());
+        view.selected = 0;
         assert!(!view.scope_visible());
         view.capacity = 16;
+        view.selected = 5;
         assert!(view.scope_visible());
         view.screen = Screen::Fullscreen;
         assert!(!view.scope_visible());
@@ -3511,7 +3589,9 @@ mod tests {
         view.selected = 4;
         view.config.dashboards[0].widgets[4].kind = Kind::Weather;
         assert_eq!(view.widget().kind, Kind::Weather);
-        assert!(text(&screen(160, 50, &view)).contains("5 WEATHER"));
+        view.nav.hero = Some(0);
+        view.nav.screen_area = Rect::new(0, 0, 160, 50);
+        assert!(text(&screen(160, 50, &view)).contains("[5] WEATHER"));
         assert_eq!(
             panel_count(&view),
             crate::config::Dashboard::default_kinds().len()
@@ -3871,7 +3951,7 @@ mod tests {
         view.selected = 11;
         view.config.dashboards[0].widgets[11].title = "COPY".into();
         for (width, height) in [(80, 24), (160, 50), (40, 12)] {
-            assert!(text(&screen(width, height, &view)).contains("12 COPY"));
+            assert!(text(&screen(width, height, &view)).contains("[1] COPY"));
         }
     }
     #[test]

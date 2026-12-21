@@ -1,0 +1,28 @@
+# Carbon Helix: cybercenter --demo --config examples/carbon-helix.toml
+version = 3
+theme = "phosphor_mint"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "carbon_helix"
+name = "Carbon Helix"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "carbon_helix-deck"
+kind = "carbon_helix"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

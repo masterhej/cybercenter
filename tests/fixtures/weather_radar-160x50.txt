@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall ┃ » [INFO · THREAT] NetAPI feed: 33,849 compromised IPs across 14 regions               ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 WEATHER RADAR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT] NetAPI feed: 33,849 compromised IPs across 14 regions                             ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] WEATHER RADAR ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃  2D RADAR   3D GLOBE                                                                                                 ACTIVE: 6 · TRACKED: 6 · LIVE DOPPLER ┃
  ┃  Mercator   Equirect   Ortho 3D   Azimuth   Mollweide   Sinusoid                                                                                  A/D Proj ┃
  ┃ 2D RADAR · HURRICANE VESPER · CAT 4 · 125KT · 944MB                            ▸VESPER C4   SOLIS C3   KUROSHIO C5   YANI C2   BERTRAND C1    [TOUR] 01/06 ┃
@@ -46,7 +46,7 @@
  ┃            ⠁       ⢸                                          ⢸           ⠈         ⢀⠜⠁                                                                    ┃
  ┃ dBZ 15■ 25■ 35■ 45■ 55■ 65■                                                           MERCATOR · NH CCW · 1.0x · W/S/CLICK LOCK · T TOUR · V PROJ · A/D 3D ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ 6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  ◆ WEATHER RADAR  A/D 2D/3D  W/S Storm  V Proj  T Tour  +/- Zoom  E Back  R Replace  Esc Back                      ▸ RUN  /  MINT · FULL  /  30 FPS  /  ROTATE
 
-Styled buffer FNV: 36815939f970ef1e
+Styled buffer FNV: e100b094bf8d1a52

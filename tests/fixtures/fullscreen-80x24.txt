@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall         ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 AUDIO ANALYZER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT]…  ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] AUDIO ANALYZER ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃  Wave   FFT   XY Phase   Waterfall   Radial   VU/RTA   3D Wave             ┃
  ┃  MICROPHONE                                            DEMO  PK -3.5 dBFS  ┃
  ┃             ⠈           ⠈            ⠁           ⠁           ⠈             ┃
@@ -20,7 +20,7 @@
  ┃             ⠈           ⠈            ⠁           ⠁           ⠈             ┃
  ┃ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰····|·····  RMS -10.3 dBFS ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────
+ 6 channels ─────────────────────────────────────────────── < PgUp  3/3  PgDn >
  ◆ AUDIO ANALYZER  A/D Mode  E Back  R Replace  Esc Back  ▸ RUN  /  MINT · FULL
 
-Styled buffer FNV: e643ca0c2dba8830
+Styled buffer FNV: 16ff87e46c3ad4a4

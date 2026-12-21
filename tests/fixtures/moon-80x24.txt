@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall         ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 LUNAR PHASE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT]…  ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] LUNAR PHASE ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃  LUNAR OBSERVATORY  /  SYNODIC PHASE                    71.0% ILLUMINATED  ┃
  ┃                                                                            ┃
  ┃                                         PHASE       WAXING GIBBOUS         ┃
@@ -20,7 +20,7 @@
  ┃               ▀▀▀▀▀▀▀▀▀▀                ⣀⣀⣀⡤⠤⠖⠒⠉⠉⢕⢸⠅⠅⢐⢐⢐⢐⢐⢐⢐⢐⠅⠅⢐⠁⠈⠉⠒⠲⠤⢤⣀⣀⣀ ┃
  ┃                                         NEW     1Q     FULL    3Q      NEW ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────
+ 6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
  ◆ LUNAR PHASE  E Back  R Replace  Esc Back               ▸ RUN  /  MINT · FULL
 
-Styled buffer FNV: a0dd11733fa7483b
+Styled buffer FNV: e781795d40844487

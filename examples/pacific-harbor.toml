@@ -1,0 +1,28 @@
+# Pacific Harbor Replay: cybercenter --demo --config examples/pacific-harbor.toml
+version = 3
+theme = "phosphor_mint"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "pacific_harbor"
+name = "Pacific Harbor Replay"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "pacific_harbor-deck"
+kind = "pacific_harbor"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

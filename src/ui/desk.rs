@@ -2,34 +2,38 @@ use super::*;
 use crate::{
     holo::hud::PaneFocus,
     keymap::FocusMode,
-    layout::{DeskZone, HitMap, HitTarget, LayoutPlan},
+    layout::{DeskZone, HitMap, HitTarget, Navigation},
     theme::{AMBER, BAR, BASE, EDGE, MINT, MUTED, TEAL, TEXT, bold, fg, right, row, write},
 };
 use ratatui::text::Span;
 
+fn display_indices(state: &ViewState) -> Vec<usize> {
+    if matches!(state.screen, Screen::Fullscreen)
+        && !state.config.is_channel_disabled(state.widget().kind)
+    {
+        vec![state.selected]
+    } else {
+        state.wall_indices()
+    }
+}
+
 pub(super) fn draw_into(frame: &mut Frame, state: &ViewState, raw: &Sources, hits: &mut HitMap) {
     let area = frame.area();
-    let enabled = state.enabled_widget_indices();
-    if enabled.is_empty() {
-        write(
-            frame.buffer_mut(),
-            area,
-            "No enabled channels. G Config   R Replace",
-            fg(AMBER),
-        );
-        return;
-    }
+    let enabled = display_indices(state);
     let selected = if enabled.contains(&state.selected) {
         state.selected
     } else {
-        enabled[0]
+        enabled.first().copied().unwrap_or(0)
     };
     if area.width < 20 || area.height < 8 {
+        if enabled.is_empty() {
+            return;
+        }
         pane(
             frame,
             area,
             state,
-            selected,
+            (1, selected),
             PaneFocus::Active,
             &instance_snapshots(state, selected, raw),
             hits,
@@ -39,7 +43,10 @@ pub(super) fn draw_into(frame: &mut Frame, state: &ViewState, raw: &Sources, hit
     let header_height = top_bar::render(frame, area, state, hits);
     let body = crate::layout::body_rect(area, header_height);
     let count = capacity(area.width, area.height);
-    if count == 1 || matches!(state.screen, Screen::Fullscreen) {
+    if (count == 1 || matches!(state.screen, Screen::Fullscreen))
+        && !enabled.is_empty()
+        && !state.drawer_open()
+    {
         let pfocus = if state.is_widget_active() {
             PaneFocus::Active
         } else {
@@ -49,7 +56,7 @@ pub(super) fn draw_into(frame: &mut Frame, state: &ViewState, raw: &Sources, hit
             frame,
             body,
             state,
-            selected,
+            (state.channel_number(selected).max(1), selected),
             pfocus,
             &instance_snapshots(state, selected, raw),
             hits,
@@ -70,19 +77,67 @@ fn wall(
 ) {
     let count = capacity(frame.area().width, frame.area().height);
     let plan = state.layout_plan(area, count, enabled);
+    if state.drawer_open() {
+        directory::drawer(frame, area, state, &plan, hits);
+        return;
+    }
     if let Some(rail) = plan.rail {
-        let end = (plan.page_start + plan.page_len).min(enabled.len());
-        let indices = &enabled[plan.page_start..end];
-        directory(frame, rail, state, &plan, indices, hits);
+        directory::draw(frame, rail, state, &plan, hits);
+    }
+    if plan.pane_count == 0 {
+        let mut inner = area;
+        if let Some(rail) = plan.rail {
+            inner.x = rail.right() + 1;
+            inner.width = area.right().saturating_sub(inner.x);
+        }
+        empty_wall(frame, inner, state, hits);
     }
     let rail_focused = plan.rail.is_some()
         && state.nav.focus == FocusMode::Mainframe
         && state.nav.zone == DeskZone::Rail;
-    for slot in plan.panes_slice().iter().flatten() {
+    for (position, slot) in plan.panes_slice().iter().flatten().enumerate() {
         let data = instance_snapshots(state, slot.index, raw);
         let pfocus = pane_focus(state, slot.index, rail_focused);
-        pane(frame, slot.rect, state, slot.index, pfocus, &data, hits);
+        pane(
+            frame,
+            slot.rect,
+            state,
+            (position + 1, slot.index),
+            pfocus,
+            &data,
+            hits,
+        );
     }
+}
+
+fn empty_wall(frame: &mut Frame, area: Rect, state: &ViewState, hits: &mut HitMap) {
+    let empty_favorites = state.ops.workspace.wall == crate::workspace::Wall::Favorites
+        && state.config.favorites.is_empty();
+    let (title, help) = if empty_favorites {
+        (
+            "NO FAVORITES YET",
+            "Press * on an instrument to add it here.",
+        )
+    } else {
+        (
+            "NO ENABLED CHANNELS",
+            "Use G to enable channels or H to return Home.",
+        )
+    };
+    let content = theme::inset(area, 2, 0);
+    let y = content.height.saturating_sub(4) / 2;
+    write(frame.buffer_mut(), row(content, y), title, bold(MINT));
+    write(frame.buffer_mut(), row(content, y + 1), help, fg(TEXT));
+    write(
+        frame.buffer_mut(),
+        row(content, y + 3),
+        " / Open library ",
+        bold(BASE).bg(TEAL),
+    );
+    hits.push(
+        row(content, y + 3),
+        HitTarget::Navigate(Navigation::Library),
+    );
 }
 
 fn pane_focus(state: &ViewState, index: usize, rail_focused: bool) -> PaneFocus {
@@ -96,113 +151,6 @@ fn pane_focus(state: &ViewState, index: usize, rail_focused: bool) -> PaneFocus 
     }
 }
 
-fn directory(
-    frame: &mut Frame,
-    rect: Rect,
-    state: &ViewState,
-    plan: &LayoutPlan,
-    indices: &[usize],
-    hits: &mut HitMap,
-) {
-    let start = plan.page_start;
-    let tag = format!("{:02}–{:02}", start + 1, start + indices.len());
-    let rail_focus = if state.nav.focus == FocusMode::Mainframe && state.nav.zone == DeskZone::Rail
-    {
-        PaneFocus::Highlighted
-    } else {
-        PaneFocus::Idle
-    };
-    let accent = if rail_focus == PaneFocus::Highlighted {
-        MINT
-    } else {
-        MUTED
-    };
-    let inner = crate::holo::hud::plate(
-        frame,
-        rect,
-        "CHANNELS",
-        &tag,
-        accent,
-        rail_focus,
-        state.ascii,
-    );
-    if inner.is_empty() {
-        return;
-    }
-    let total = panel_count(state);
-    let cap = capacity(frame.area().width, frame.area().height);
-    let size = crate::layout::page_size_for(plan.mode, rect, cap, total);
-    let pages = total.div_ceil(size);
-    let show_pager = pages > 1 && inner.height > 1;
-    let rows = usize::from(inner.height.saturating_sub(u16::from(show_pager)));
-    let scroll = rail_scroll(indices, state.selected, rows);
-    for (n, &i) in indices.iter().skip(scroll).take(rows).enumerate() {
-        let line = row(inner, n as u16);
-        hits.push(line, HitTarget::RailSlot(i));
-        directory_entry(frame, line, state, plan, i);
-    }
-    if show_pager {
-        let status = format!(" PgUp/Dn  {}/{}", start / size + 1, pages);
-        write(
-            frame.buffer_mut(),
-            row(inner, inner.height - 1),
-            &status,
-            fg(MUTED),
-        );
-    }
-}
-
-fn rail_scroll(indices: &[usize], selected: usize, rows: usize) -> usize {
-    if indices.len() <= rows || rows == 0 {
-        return 0;
-    }
-    let pos = indices.iter().position(|&i| i == selected).unwrap_or(0);
-    pos.saturating_sub(rows / 2)
-        .min(indices.len().saturating_sub(rows))
-}
-
-fn directory_entry(frame: &mut Frame, r: Rect, state: &ViewState, plan: &LayoutPlan, i: usize) {
-    let w = &state.widgets()[i];
-    let active = i == state.selected;
-    let buf = frame.buffer_mut();
-    let style = if active { theme::selected() } else { fg(TEXT) };
-    buf.set_style(r, style);
-    let marker = if active { "▸" } else { " " };
-    let index = format!("{marker}{:02} ", state.channel_number(i));
-    let badge = rail_slot_badge(plan, i, state.ascii);
-    let text_rect = Rect {
-        width: r.width.saturating_sub(2),
-        ..r
-    };
-    theme::ellipsize(buf, text_rect, &format!("{index}{}", w.label()), style);
-    if !active {
-        write(buf, text_rect, &index, fg(TEAL));
-    }
-    if r.width >= 10 {
-        let bstyle = if active {
-            style
-        } else if badge == "·" || badge == "." {
-            fg(MUTED)
-        } else {
-            fg(TEAL)
-        };
-        right(buf, r, badge, bstyle);
-    }
-}
-
-fn rail_slot_badge(plan: &LayoutPlan, widget_index: usize, ascii: bool) -> &'static str {
-    match plan.slot_for_widget(widget_index) {
-        Some(0) => "H",
-        Some(1) => "1",
-        Some(2) => "2",
-        Some(3) => "3",
-        Some(4) => "4",
-        Some(5) => "5",
-        _ if ascii => ".",
-        _ => "·",
-    }
-}
-
 pub(super) fn origin(kind: Kind, data: &dyn SnapshotLookup, mode: Mode) -> &'static str {
     if let Some(label) = fixed_origin(kind, mode) {
         return label;
@@ -210,40 +158,46 @@ pub(super) fn origin(kind: Kind, data: &dyn SnapshotLookup, mode: Mode) -> &'sta
     let Some(key) = kind.source_key() else {
         return "SYNTH";
     };
+    source_origin(kind, key, data)
+}
+
+fn source_origin(kind: Kind, key: &str, data: &dyn SnapshotLookup) -> &'static str {
     data.get(key)
         .map(|s| snapshot_origin(kind, s))
         .unwrap_or("WAIT")
 }
 
+// A single cargo instrument can switch both provider and playback mode
+// without changing its widget ID.
+fn widget_origin(state: &ViewState, widget: &Widget, data: &dyn SnapshotLookup) -> &'static str {
+    if widget.kind != Kind::OceanCargo || state.mode == Mode::Demo {
+        return origin(widget.kind, data, state.mode);
+    }
+    let ctrl = state
+        .tracking
+        .get(&widget.id)
+        .map(|t| t.ocean_cargo)
+        .unwrap_or_default();
+    if ctrl.archive() {
+        return "ARCHIVE";
+    }
+    source_origin(widget.kind, ctrl.provider(), data)
+}
+
 fn fixed_origin(kind: Kind, mode: Mode) -> Option<&'static str> {
+    use crate::catalog::Source;
+    match kind.info().source {
+        Source::Archive => return Some("ARCHIVE"),
+        Source::Visual => return Some("VISUAL"),
+        Source::Reference => return Some("GUIDE"),
+        _ if mode == Mode::Demo => return Some("DEMO"),
+        _ => {}
+    }
     match kind {
         Kind::PulseLog => Some("BUS"),
-        Kind::MarsRelief
-        | Kind::EclipseShadow
-        | Kind::SolarButterfly
-        | Kind::SaturnOccultation
-        | Kind::SubsurfaceLab
-        | Kind::EhtArray
-        | Kind::PolarIce
-        | Kind::CanyonRelief
-        | Kind::TransitLab
-        | Kind::Ridgecrest
-        | Kind::SolarRadio
-        | Kind::AerosolPrism
-        | Kind::GridEclipse
-        | Kind::WaveSpectrum
-        | Kind::KilaueaPressure
-        | Kind::CascadiaGps
-        | Kind::SierraSnow
-        | Kind::Wasp39
-        | Kind::Supernova => Some("ARCHIVE"),
-        Kind::OceanCargo => Some("AIS / REPLAY"),
-        Kind::Whodis if mode == Mode::Demo => Some("DEMO"),
-        Kind::Whodis => Some("WHODIS"),
-        Kind::Scope | Kind::GridHum if mode == Mode::Demo => Some("SIM"),
         Kind::Scope | Kind::GridHum => Some("AUDIO"),
+        Kind::Logs | Kind::Trees | Kind::Files | Kind::Transfers => Some("LOCAL"),
         Kind::Globe => Some("COMPOSITE"),
-        Kind::Opsec => Some("OPSEC"),
         _ => None,
     }
 }
@@ -266,7 +220,7 @@ fn snapshot_origin(kind: Kind, s: &Snapshot) -> &'static str {
         Kind::System => "HOST",
         Kind::Moon => "CALC",
         Kind::Probe => "PROBE",
-        _ => "FEED",
+        _ => "LIVE",
     }
 }
 
@@ -274,7 +228,7 @@ fn pane(
     frame: &mut Frame,
     r: Rect,
     state: &ViewState,
-    index: usize,
+    (n, index): (usize, usize),
     pfocus: PaneFocus,
     data: &dyn SnapshotLookup,
     hits: &mut HitMap,
@@ -282,7 +236,17 @@ fn pane(
     hits.push(r, HitTarget::Pane(index));
     let widget = &state.widgets()[index];
     let scene = scene(state, widget, data);
-    let title = format!("{:02} {}", state.channel_number(index), widget.label());
+    let favorite = if state.config.favorites.contains(&widget.kind) {
+        "* "
+    } else {
+        ""
+    };
+    let label = if widget.title.is_empty() && widget.label().len() + 21 > usize::from(r.width) {
+        widget.kind.short()
+    } else {
+        widget.label()
+    };
+    let title = format!("[{n}] {favorite}{label}");
     let accent = if pfocus != PaneFocus::Idle {
         scene.accent
     } else {
@@ -292,7 +256,7 @@ fn pane(
         frame,
         r,
         &title,
-        origin(widget.kind, data, state.mode),
+        widget_origin(state, widget, data),
         accent,
         pfocus,
         state.ascii,
@@ -557,6 +521,8 @@ fn footer(frame: &mut Frame, area: Rect, state: &ViewState, hits: &mut HitMap) {
             &format!(" {}  [Shift+Y] Copy  [Esc] Clear ", ctx.badge()),
             fg(MINT).bg(BASE),
         );
+    } else {
+        wall_status(buf, top, state, hits);
     }
     theme::fill(buf, line, BAR);
     if state.nav.quit_armed {
@@ -568,15 +534,12 @@ fn footer(frame: &mut Frame, area: Rect, state: &ViewState, hits: &mut HitMap) {
         );
         return;
     }
-    let active = state.is_widget_active();
+    let active =
+        state.is_widget_active() && !state.directory_focused() && !state.wall_indices().is_empty();
     let fullscreen = matches!(state.screen, Screen::Fullscreen);
     let entries = footer_entries(state, active, fullscreen);
     let prefix = if active {
-        format!(
-            " {} {} ",
-            if state.ascii { "*" } else { "◆" },
-            state.widget().label()
-        )
+        widget_prefix(state, area.width, &entries)
     } else {
         String::new()
     };
@@ -641,15 +604,41 @@ fn footer_entries(
     active: bool,
     fullscreen: bool,
 ) -> Vec<(&'static str, &'static str)> {
+    let edit = if state.ops.workspace.wall == crate::workspace::Wall::Desk {
+        "Replace"
+    } else {
+        "Save desk"
+    };
     if active {
-        return crate::keymap::footer_from_keys(
-            crate::keymap::active_widget_keys(state),
-            fullscreen,
-        );
+        let mut entries =
+            crate::keymap::footer_from_keys(crate::keymap::active_widget_keys(state), fullscreen);
+        if let Some(entry) = entries.iter_mut().find(|(k, _)| *k == "R") {
+            entry.1 = edit;
+        }
+        return entries;
     }
-    let engage = if state.nav.zone == DeskZone::Rail {
-        "Hero"
-    } else if state.widget().kind.is_interactive() {
+    if state.directory_focused() {
+        return vec![
+            ("W/S", "Browse"),
+            ("E", "Open"),
+            ("A", "Up"),
+            ("Esc", "Wall"),
+            ("/", "Library"),
+            ("H", "Home"),
+            ("\\", "Directory"),
+            ("Z", "Help"),
+        ];
+    }
+    if state.wall_indices().is_empty() {
+        return vec![
+            ("/", "Library"),
+            ("G", "Channels"),
+            ("H", "Home"),
+            ("\\", "Directory"),
+            ("Z", "Help"),
+        ];
+    }
+    let engage = if state.widget().kind.is_interactive() {
         "Engage"
     } else {
         "Full"
@@ -657,17 +646,103 @@ fn footer_entries(
     vec![
         ("WASD", "Move"),
         ("E", engage),
-        ("R", "Replace"),
+        ("/", "Library"),
+        ("\\", "Directory"),
+        ("*", "Favorite"),
+        ("H", "Home"),
+        ("R", edit),
         ("G", "Config"),
         ("V", "Layout"),
-        ("T", "Rotate"),
-        ("Tab", "Ch"),
         ("C", "Theme"),
-        ("X", "Src"),
         ("~", "Cmds"),
         ("Z", "Help"),
         ("QQ", "Quit"),
     ]
+}
+
+fn wall_status(buf: &mut ratatui::buffer::Buffer, top: Rect, state: &ViewState, hits: &mut HitMap) {
+    let plan = state.current_plan();
+    let total = state.wall_indices().len();
+    let pages = total.div_ceil(plan.page_size);
+    let page = plan.page_start / plan.page_size + 1;
+    let prefix = if state.ops.workspace.history.is_empty() {
+        ""
+    } else {
+        " Backspace Back "
+    };
+    let width = prefix.len() as u16;
+    if !prefix.is_empty() {
+        let back = Rect {
+            width: width.min(top.width),
+            ..top
+        };
+        write(buf, back, prefix, bold(TEAL).bg(BASE));
+        hits.push(back, HitTarget::Navigate(Navigation::Previous));
+    }
+    let pager = if pages > 1 {
+        format!(" < PgUp  {page}/{pages}  PgDn > ")
+    } else {
+        String::new()
+    };
+    let lead = if state.directory_focused() {
+        " BROWSE ".to_string()
+    } else if total == 1 {
+        " 1 channel ".into()
+    } else {
+        format!(" {total} channels ")
+    };
+    let summary = if state.config.top_bar.style == crate::config::TopBarStyle::Off {
+        format!(" {} /{lead}", state.wall_label())
+    } else {
+        lead
+    };
+    let content = Rect {
+        x: top.x + width,
+        width: top.width.saturating_sub(width + pager.len() as u16),
+        ..top
+    };
+    write(buf, content, &summary, fg(MUTED).bg(BASE));
+    if !pager.is_empty() && top.width > width + pager.len() as u16 {
+        right(buf, top, &pager, fg(TEAL).bg(BASE));
+        let x = top.right() - pager.len() as u16;
+        hits.push(
+            Rect { x, width: 8, ..top },
+            HitTarget::Navigate(Navigation::Page(-1)),
+        );
+        hits.push(
+            Rect {
+                x: top.right() - 8,
+                width: 8,
+                ..top
+            },
+            HitTarget::Navigate(Navigation::Page(1)),
+        );
+    }
+}
+
+// The pane already shows its complete title. On a narrow terminal retain
+// the controls first, then use the compact title if there is room for it.
+fn widget_prefix(state: &ViewState, width: u16, entries: &[(&str, &str)]) -> String {
+    let end = entries
+        .iter()
+        .position(|&(k, _)| k == "E")
+        .unwrap_or(entries.len());
+    let motion = if width < 45 {
+        0
+    } else if state.paused {
+        10
+    } else {
+        7
+    };
+    let remaining = width.saturating_sub(entries_width(&entries[..end]) + motion);
+    let badge = if state.ascii { "*" } else { "◆" };
+    let widget = state.widget();
+    for title in [widget.label(), widget.kind.short()] {
+        if Span::raw(title).width() + 4 <= usize::from(remaining) {
+            return format!(" {badge} {title} ");
+        }
+    }
+    String::new()
 }
 
 fn entries_width(entries: &[(&str, &str)]) -> u16 {
@@ -704,17 +779,43 @@ fn footer_keys(
         let r = Rect::new(x, line.y, text.len() as u16, 1);
         write(buf, r, &text, fg(TEXT));
         write(buf, r, &format!(" {key}"), bold(MINT));
-        if let Some(target) = footer_hit(key) {
+        if let Some(target) = footer_hit(key, label) {
             hits.push(r, target);
+        } else if matches!(key, "A/D" | "W/S" | "+/-") {
+            register_key_pair(hits, r, key);
         }
         x += r.width;
     }
 }
 
-fn footer_hit(key: &str) -> Option<HitTarget> {
+// Click either character of a directional key pair. Leave the slash
+// and the label inert, so a label click never guesses a direction.
+fn register_key_pair(hits: &mut HitMap, area: Rect, key: &str) {
+    for (i, c) in key.chars().enumerate().step_by(2) {
+        let target = Navigation::Shortcut(crossterm::event::KeyCode::Char(c.to_ascii_lowercase()));
+        hits.push(
+            Rect::new(area.x + 1 + i as u16, area.y, 1, 1),
+            HitTarget::Navigate(target),
+        );
+    }
+}
+
+fn footer_hit(key: &str, label: &str) -> Option<HitTarget> {
+    use crossterm::event::KeyCode;
     match key {
         "C" => Some(HitTarget::ThemePill),
-        "V" => Some(HitTarget::LayoutPill),
+        "V" if label == "Layout" => Some(HitTarget::LayoutPill),
+        "V" | "T" | "F" | "Z" | "~" | "A" => Some(HitTarget::Navigate(Navigation::Shortcut(
+            KeyCode::Char(key.chars().next()?.to_ascii_lowercase()),
+        ))),
+        "Esc" => Some(HitTarget::Navigate(Navigation::Shortcut(KeyCode::Esc))),
+        "/" => Some(HitTarget::Navigate(Navigation::Library)),
+        "\\" => Some(HitTarget::Navigate(Navigation::Directory)),
+        "H" => Some(HitTarget::Navigate(Navigation::Home)),
+        "*" => Some(HitTarget::Navigate(Navigation::Star)),
+        "E" => Some(HitTarget::Navigate(Navigation::Engage)),
+        "R" => Some(HitTarget::Navigate(Navigation::Replace)),
+        "G" => Some(HitTarget::Navigate(Navigation::Settings)),
         _ => None,
     }
 }
@@ -759,7 +860,9 @@ mod tests {
 
     fn control_desk_state(widget_count: usize, selected: usize) -> ViewState {
         let mut config = crate::config::Config::default();
-        config.ensure_dashboards();
+        config
+            .dashboards
+            .push(crate::config::Dashboard::new(&config));
         let template = config.clone();
         let widgets = &mut config.dashboards[0].widgets;
         widgets.truncate(widget_count);
@@ -828,24 +931,38 @@ mod tests {
     }
 
     #[test]
-    fn condensed_rail_lists_all_24_channels_without_footer_or_padding() {
-        let state = control_desk_state(24, 16);
-        let mut terminal = Terminal::new(TestBackend::new(160, 50)).unwrap();
-        terminal
-            .draw(|frame| draw(frame, &state, &Sources::new()))
-            .unwrap();
-        let text: String = terminal
-            .backend()
-            .buffer()
-            .content
-            .iter()
-            .map(|c| c.symbol())
-            .collect();
-        assert!(text.contains("01–24"));
-        assert!(text.contains("17 COASTAL SIGNAL"));
-        assert!(text.contains("24 RELEASE RADAR"));
-        assert!(!text.contains("24 channels"));
-        assert!(!text.contains("16 channels"));
+    fn shipping_status_tracks_the_selected_sector() {
+        let mut state = control_desk_state(2, 0);
+        state.mode = Mode::Live;
+        let widget = Widget::new(Kind::OceanCargo, &state.config);
+        let data = Sources::from([(
+            "baltic_ais".into(),
+            Snapshot {
+                error: Some("offline".into()),
+                ..Default::default()
+            },
+        )]);
+        assert_eq!(widget_origin(&state, &widget, &data), "WAIT");
+        state
+            .tracking
+            .entry(widget.id.clone())
+            .or_default()
+            .ocean_cargo
+            .zone = 5;
+        assert_eq!(widget_origin(&state, &widget, &data), "ERROR");
+        state.tracking.get_mut(&widget.id).unwrap().ocean_cargo.zone = 3;
+        assert_eq!(widget_origin(&state, &widget, &data), "ARCHIVE");
+    }
+
+    #[test]
+    fn directory_groups_channels_without_exposing_all_widget_slots() {
+        let text = render_desk_text(160, 50, 16);
+        assert!(text.contains("DIRECTORY"));
+        assert!(text.contains("Ocean"));
+        assert!(text.contains("Logistics"));
+        assert!(text.contains("COASTAL SIGNAL"));
+        assert!(!text.contains("24 RELEASE RADAR"));
+        assert!(text.contains("24 channels"));
     }
 
     #[test]
@@ -859,7 +976,8 @@ mod tests {
     }
 
     fn render_desk_text_n(count: usize, width: u16, height: u16, selected: usize) -> String {
-        let state = control_desk_state(count, selected);
+        let mut state = control_desk_state(count, selected);
+        state.nav.screen_area = Rect::new(0, 0, width, height);
         let mut terminal = Terminal::new(TestBackend::new(width, height)).unwrap();
         terminal
             .draw(|frame| draw(frame, &state, &Sources::new()))
@@ -878,64 +996,17 @@ mod tests {
     }
 
     #[test]
-    fn control_rail_paging_fits_available_height_across_viewports() {
-        let tall_narrow = render_desk_text(120, 40, 0);
-        assert!(tall_narrow.contains("01–24"));
-        assert!(tall_narrow.contains("24 RELEASE RADAR"));
-        assert!(!tall_narrow.contains("PgUp/Dn"));
-
-        let wide_short_p1 = render_desk_text(160, 26, 0);
-        assert!(wide_short_p1.contains("01–20"));
-        assert!(wide_short_p1.contains("PgUp/Dn  1/2"));
-        assert!(!wide_short_p1.contains("24 RELEASE RADAR"));
-        let wide_short_p2 = render_desk_text(160, 26, 20);
-        assert!(wide_short_p2.contains("21–24"));
-        assert!(wide_short_p2.contains("PgUp/Dn  2/2"));
-        assert!(wide_short_p2.contains("24 RELEASE RADAR"));
-
-        let medium_short = render_desk_text(100, 24, 0);
-        assert!(medium_short.contains("01–18"));
-        assert!(medium_short.contains("PgUp/Dn  1/2"));
-
-        let edge_28_p1 = render_desk_text(160, 28, 0);
-        assert!(edge_28_p1.contains("01–22"));
-        assert!(edge_28_p1.contains("PgUp/Dn  1/2"));
-        assert!(!edge_28_p1.contains("24 RELEASE RADAR"));
-        let edge_28_p2 = render_desk_text(160, 28, 22);
-        assert!(edge_28_p2.contains("23–24"));
-        assert!(edge_28_p2.contains("PgUp/Dn  2/2"));
-        assert!(edge_28_p2.contains("24 RELEASE RADAR"));
-
-        let exact_29 = render_desk_text(160, 29, 0);
-        assert!(exact_29.contains("01–24"));
-        assert!(exact_29.contains("24 RELEASE RADAR"));
-        assert!(!exact_29.contains("PgUp/Dn"));
-
-        // 2-row AI Usage Top Bar reduces body.height by 1 row (28 -> body 24, inner 22 -> 21 + pager).
-        let mut state_2row = control_desk_state(24, 0);
-        state_2row.config.top_bar.ai_usage = true;
-        let mut terminal = Terminal::new(TestBackend::new(160, 28)).unwrap();
-        terminal
-            .draw(|frame| draw(frame, &state_2row, &Sources::new()))
-            .unwrap();
-        let text_2row: String = terminal
-            .backend()
-            .buffer()
-            .content
-            .iter()
-            .map(|c| c.symbol())
-            .collect();
-        assert!(text_2row.contains("01–21"));
-        assert!(text_2row.contains("PgUp/Dn  1/2"));
-
-        // Default 78-channel desk fills the entire 160x50 rail (44 rows + pager, Whodis at #25).
-        let full_count = crate::config::Dashboard::default_kinds().len();
-        let full_p1 = render_desk_text_n(full_count, 160, 50, 0);
-        assert!(full_p1.contains("01–44"));
-        assert!(full_p1.contains("25 WHODIS DOMAIN"));
-        assert!(full_p1.contains("PgUp/Dn  1/2"));
-        let full_p2 = render_desk_text_n(full_count, 160, 50, 44);
-        assert!(full_p2.contains(&format!("45–{full_count:02}")));
-        assert!(full_p2.contains("PgUp/Dn  2/2"));
+    fn page_counter_reports_real_pane_pages_even_when_drawer_is_closed() {
+        for (w, h, selected, page, docked) in [
+            (120, 40, 0, "1/4", true),
+            (160, 26, 20, "6/6", true),
+            (80, 24, 0, "1/12", false),
+            (160, 28, 22, "6/6", true),
+        ] {
+            let text = render_desk_text(w, h, selected);
+            assert!(text.contains(page), "{w}x{h}: expected {page}");
+            assert_eq!(text.contains("DIRECTORY"), docked);
+            assert!(text.contains("PgDn"));
+        }
     }
 }

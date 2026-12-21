@@ -1,4 +1,5 @@
 use cybercenter::{
+    catalog::{Collection, PANELS, Source, Topic},
     config::Config,
     holo::kitty::{GpuCaps, GpuMode, cleanup_on_exit, flush_pending, set_runtime_caps},
     layout::DeskLayout,
@@ -13,6 +14,7 @@ use cybercenter::{
     seismology::SeismicView,
     starfield::StarfieldMode,
     ui::{Screen, ViewState, draw},
+    workspace::Wall,
 };
 use ratatui::{Terminal, backend::TestBackend};
 use std::{collections::BTreeMap, time::Instant};
@@ -199,8 +201,10 @@ fn make_state(kind: Option<Kind>, theme: ThemeId, layout: DeskLayout) -> ViewSta
     signals.seed_demo_pulses(1_791_072_001);
     signals.space.kp = 4.5;
     signals.host.vitality = 0.42;
-    let screen = if let Some(k) = kind {
-        config.dashboards[0].widgets[4].kind = k;
+    let selected = config.dashboards[0]
+        .index_of(kind.unwrap_or(Kind::Globe))
+        .unwrap();
+    let screen = if kind.is_some() {
         Screen::Fullscreen
     } else {
         Screen::Dashboard
@@ -208,8 +212,8 @@ fn make_state(kind: Option<Kind>, theme: ThemeId, layout: DeskLayout) -> ViewSta
     ViewState {
         tick: 30,
         seed: 42,
-        selected: 4,
-        secondary: 5,
+        selected,
+        secondary: selected,
         nav: Default::default(),
         paused: false,
         ascii: false,
@@ -261,6 +265,8 @@ fn peak_rss_kib() -> Option<u64> {
 }
 
 fn bench_state(name: &str, mut state: ViewState, cfg: &BenchConfig, frames: u64) -> Sample {
+    state.nav.screen_area = ratatui::layout::Rect::new(0, 0, cfg.width, cfg.height);
+    state.capacity = cybercenter::ui::capacity(cfg.width, cfg.height);
     let mut term = Terminal::new(TestBackend::new(cfg.width, cfg.height)).unwrap();
     let sources = if matches!(
         name,
@@ -290,9 +296,23 @@ fn bench_state(name: &str, mut state: ViewState, cfg: &BenchConfig, frames: u64)
     } else {
         BTreeMap::new()
     };
+    let drag = std::env::var("BENCH_DRAG")
+        .is_ok_and(|v| v == "1")
+        .then(|| state.widget().id.clone());
+    let advance = |state: &mut ViewState| {
+        state.tick += 1;
+        if let Some(id) = &drag {
+            let dx = if state.tick % 24 < 12 { 1 } else { -1 };
+            state
+                .orbit_cameras
+                .entry(id.clone())
+                .or_default()
+                .drag(dx, 0);
+        }
+    };
     let mut warmup_sink = BenchSink::new(cfg.mode == GpuMode::KittyShm);
     for _ in 0..5 {
-        state.tick += 1;
+        advance(&mut state);
         term.draw(|f| draw(f, &state, &sources)).unwrap();
         if cfg.flush {
             let _ = flush_pending(&mut warmup_sink);
@@ -306,7 +326,7 @@ fn bench_state(name: &str, mut state: ViewState, cfg: &BenchConfig, frames: u64)
     let start = Instant::now();
     for _ in 0..frames {
         let frame_start = Instant::now();
-        state.tick += 1;
+        advance(&mut state);
         term.draw(|f| {
             let t0 = Instant::now();
             draw(f, &state, &sources);
@@ -374,6 +394,28 @@ fn build_cases(theme: ThemeId) -> Vec<(String, ViewState)> {
         "command_grid",
         make_state(None, theme, DeskLayout::CommandGrid),
     );
+    for (name, wall) in [
+        (
+            "shipping",
+            Wall::Collection(Topic::Ocean, Collection::Shipping),
+        ),
+        ("overview", Wall::Overview(Topic::Space)),
+        ("all-channels", Wall::All),
+    ] {
+        let mut state = make_state(None, theme, DeskLayout::ControlDesk);
+        state.ops.workspace.wall = wall;
+        state.ops.workspace.directory.page = cybercenter::workspace::DirectoryPage::Members;
+        state.selected = state.wall_indices()[0];
+        add(&mut out, name, state);
+    }
+    for (name, query) in [("library", ""), ("library-search", "ship")] {
+        let mut state = make_state(None, theme, DeskLayout::ControlDesk);
+        state.screen = Screen::Library {
+            query: query.into(),
+            cursor: 0,
+        };
+        add(&mut out, name, state);
+    }
     for (name, kind) in [
         ("wireframe", Kind::Wireframe),
         ("globe", Kind::Globe),
@@ -442,8 +484,21 @@ fn build_cases(theme: ThemeId) -> Vec<(String, ViewState)> {
             make_state(Some(kind), theme, DeskLayout::ControlDesk),
         );
     }
+    // Newly declared archive channels automatically get an individual
+    // fullscreen case. Preserve the names of existing benchmark scenes.
+    for &kind in PANELS {
+        if kind.info().source == Source::Archive
+            && !out.iter().any(|(_, s)| s.widget().kind == kind)
+        {
+            add(
+                &mut out,
+                &format!("archive-{}", kind.config_key()),
+                make_state(Some(kind), theme, DeskLayout::ControlDesk),
+            );
+        }
+    }
     let mut lorenz = make_state(Some(Kind::Wireframe), theme, DeskLayout::ControlDesk);
-    lorenz.config.dashboards[0].widgets[4].mesh = Mesh::Lorenz;
+    lorenz.config.dashboards[0].widgets[lorenz.selected].mesh = Mesh::Lorenz;
     add(&mut out, "wireframe-lorenz", lorenz);
 
     let mut radar2d = make_state(Some(Kind::WeatherRadar), theme, DeskLayout::ControlDesk);

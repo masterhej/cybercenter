@@ -1,0 +1,28 @@
+# Gatun Water & Traffic Replay: cybercenter --demo --config examples/gatun-replay.toml
+version = 3
+theme = "phosphor_mint"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "gatun_replay"
+name = "Gatun Water & Traffic Replay"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "gatun_replay-deck"
+kind = "gatun_replay"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

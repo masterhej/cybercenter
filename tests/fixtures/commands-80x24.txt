@@ -1,26 +1,26 @@
-┌ [Tab] COMMANDS | CONFIGURATIONS ───────────────────────────────── 82 matches ┐
+┌ [Tab] COMMANDS | CONFIGURATIONS ────────────────────────────────── 7 matches ┐
 │                                                                              │
 │  ~ channel▏                                                                  │
 │                                                                              │
+│   Channel library                                                         /  │
+│   Favorite channel                                                        *  │
 │   Add all missing channels to desk                                           │
-│   Inspect channel source                                                  X  │
+│ ▸ Inspect channel source                                                  X  │
 │   Next channel page                                                    PgDn  │
-│ ▸ Previous channel page                                                PgUp  │
-│   Channel 01  MARKET TAPE                                              Jump  │
-│   Channel 02  WEATHER                                                  Jump  │
-│   Channel 03  WEATHER RADAR                                            Jump  │
-│   Channel 04  SOLAR ACTIVITY                                           Jump  │
-│   Channel 05  AUDIO ANALYZER                                           Jump  │
-│   Channel 06  WIREFRAME                                                Jump  │
-│   Channel 07  ORBITAL OBJECTS                                          Jump  │
-│   Channel 08  AIR TRAFFIC                                              Jump  │
-│   Channel 09  NETWORK THREATS                                          Jump  │
-│   Channel 10  GLOBAL THREATS                                           Jump  │
-│   Channel 11  SEISMOLOGY                                               Jump  │
-│   Channel 12  SYSTEM TELEMETRY                                         Jump  │
-│   Channel 13  MATRIX                                                   Jump  │
+│   Previous channel page                                                PgUp  │
+│   SOLAR RADIO REPLAY                                                Channel  │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
+│                                                                              │
 │                                                                              │
 │ ↑↓ Select   Enter Run   Tab Configurations   Esc Close                       │
 └──────────────────────────────────────────────────────────────────────────────┘
 
-Styled buffer FNV: 9cc6a0aeb4c3231c
+Styled buffer FNV: c41145fb62bcad32

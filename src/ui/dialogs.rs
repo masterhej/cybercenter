@@ -1,8 +1,15 @@
 use super::*;
+use crate::layout::{HitMap, HitTarget, Navigation};
 use crate::theme::{AMBER, BAR, MINT, MUTED, TEAL, TEXT, bold, fg, inset, right, row, write};
 use ratatui::text::Line;
 
-pub(super) fn commands(frame: &mut Frame, state: &ViewState, query: &str, cursor: usize) -> Rect {
+pub(super) fn commands(
+    frame: &mut Frame,
+    state: &ViewState,
+    query: &str,
+    cursor: usize,
+    hits: &mut HitMap,
+) -> Rect {
     let items = crate::commands::items(state, query);
     let outer = theme::dialog_rect(frame.area(), crate::commands::MENU_SIZE);
     let inner = crate::commands::menu(frame, false, &format!("{} matches", items.len()));
@@ -14,6 +21,7 @@ pub(super) fn commands(frame: &mut Frame, state: &ViewState, query: &str, cursor
         .map(|c| (c.label.as_str(), c.hint))
         .collect::<Vec<_>>();
     results(frame, list, &entries, cursor);
+    register_results(hits, list, entries.len(), cursor);
     hint(
         frame,
         inner,
@@ -28,23 +36,39 @@ pub(super) fn picker(
     raw: &Sources,
     query: &str,
     cursor: usize,
+    hits: &mut HitMap,
 ) {
     let area = frame.area();
-    let slot = format!("CHANNEL {:02}", state.channel_number(state.selected));
-    let inner = theme::dialog(frame, area, (112, 34), "WIDGET LIBRARY", &slot);
+    let plan = state.current_plan();
+    let slot = format!(
+        "CHANNEL {:02}",
+        plan.slot_for_widget(state.selected).unwrap_or(0) + 1
+    );
+    let title = if state.config.dashboards[state.dashboard].is_catalog() {
+        "REPLACE ON HOME"
+    } else {
+        "REPLACE ON DESK"
+    };
+    let inner = theme::dialog(frame, area, (112, 34), title, &slot);
     let inner = inset(inner, 1, 0);
-    search_input(frame, inner, "/", query, "Search widgets");
-    let items = picker_items(query);
+    search_input(
+        frame,
+        inner,
+        "/",
+        query,
+        "Find a channel by name, topic or keyword",
+    );
+    let items = state.config.matching_channels(query);
     let list = list_area(inner);
     let split = if list.width >= 62 {
         (list.width / 3).clamp(21, 31)
     } else {
         list.width
     };
-    let labels: Vec<(&'static str, String)> = items
+    let labels: Vec<(&str, String)> = items
         .iter()
-        .map(|k| (*k, picker_badge(state, *k)))
-        .map(|(k, b)| (k.title(), b))
+        .map(|k| (*k, picker_badge(state, &plan, *k)))
+        .map(|(k, b)| (state.config.channel_label(k), b))
         .collect();
     let entries: Vec<(&str, &str)> = labels
         .iter()
@@ -59,6 +83,15 @@ pub(super) fn picker(
         &entries,
         cursor,
     );
+    register_results(
+        hits,
+        Rect {
+            width: split,
+            ..list
+        },
+        entries.len(),
+        cursor,
+    );
     if split < list.width
         && let Some(&kind) = items.get(cursor)
     {
@@ -68,10 +101,11 @@ pub(super) fn picker(
             list.width - split - 1,
             list.height,
         );
-        preview_widget(frame, preview, state, raw, kind);
+        preview_widget(frame, preview, state, raw, kind, false);
     }
     if state.notice.is_empty() {
-        hint(frame, inner, "↑↓ Select   Enter Replace   Esc Back");
+        let verb = picker_action(state, items.get(cursor).copied());
+        hint(frame, inner, &format!("↑↓ Select   {verb}   Esc Back"));
     } else {
         write(
             frame.buffer_mut(),
@@ -82,18 +116,33 @@ pub(super) fn picker(
     }
 }
 
-fn picker_badge(state: &ViewState, kind: Kind) -> String {
+fn picker_action(state: &ViewState, selected: Option<Kind>) -> &'static str {
+    let Some(kind) = selected else {
+        return "No results";
+    };
+    if state.config.is_channel_disabled(kind) {
+        "Enter Enable and place"
+    } else if kind == state.widget().kind {
+        "Enter Keep channel"
+    } else if state.config.dashboards[state.dashboard]
+        .home
+        .contains(&kind)
+    {
+        "Enter Swap Home slots"
+    } else {
+        "Enter Replace"
+    }
+}
+
+fn picker_badge(state: &ViewState, plan: &crate::layout::LayoutPlan, kind: Kind) -> String {
     if state.config.is_channel_disabled(kind) {
         return "[OFF]".into();
     }
-    state
-        .widgets()
+    plan.panes_slice()
         .iter()
-        .enumerate()
-        .find(|(_, w)| w.kind == kind)
-        .map_or_else(String::new, |(i, _)| {
-            format!("[{:02}]", state.channel_number(i))
-        })
+        .flatten()
+        .position(|pane| state.widgets()[pane.index].kind == kind)
+        .map_or_else(String::new, |i| format!("[{}]", i + 1))
 }
 
 pub(super) fn flights(
@@ -196,57 +245,126 @@ pub(super) fn whodis(
     );
 }
 
-fn preview_widget(frame: &mut Frame, r: Rect, state: &ViewState, raw: &Sources, kind: Kind) {
+fn register_results(hits: &mut HitMap, list: Rect, count: usize, cursor: usize) {
+    let offset = result_page_start(cursor, list.height as usize);
+    for (i, index) in (offset..count).take(list.height as usize).enumerate() {
+        hits.push(
+            row(list, i as u16),
+            HitTarget::Navigate(Navigation::Result(index)),
+        );
+    }
+}
+
+pub(super) fn preview_widget(
+    frame: &mut Frame,
+    r: Rect,
+    state: &ViewState,
+    raw: &Sources,
+    kind: Kind,
+    library: bool,
+) {
     if state.config.is_channel_disabled(kind) {
         let inner = theme::plate(frame, r, "PREVIEW", "[OFF]", AMBER);
         write(
             frame.buffer_mut(),
             inner,
-            "Enter to enable and place this widget",
+            if library {
+                "Enter to open channel settings"
+            } else {
+                "Enter to enable and place this widget"
+            },
             fg(TEAL),
         );
         return;
     }
-    let mut widget = state
-        .widgets()
+    let desk = state
+        .config
+        .catalog_index()
+        .filter(|_| library)
+        .unwrap_or(state.dashboard);
+    let widget = state.config.dashboards[desk]
+        .widgets
         .iter()
         .find(|w| w.kind == kind)
-        .unwrap_or(state.widget())
-        .clone();
-    widget.kind = kind;
+        .cloned()
+        .unwrap_or_else(|| Widget::new(kind, &state.config));
     let mut data = widget_snapshots(state, &widget, raw);
-    let mut demo = false;
-    if state.mode != Mode::Demo
-        && let Some(key) = kind.source_key()
-        && !data.get(key).is_some_and(Snapshot::has_observations)
-    {
-        let sample = instance_demo(key, &widget, state.seed, widget_tick(state, &widget));
-        if sample.has_observations() {
-            data.insert(key.into(), sample);
-            demo = true;
-        }
-    }
-    let loaded_origin = desk::origin(kind, &data, state.mode);
-    let demo = demo || loaded_origin == "SIM";
-    let origin = if demo { "DEMO PREVIEW" } else { loaded_origin };
+    let (origin, demo) = preview_origin(state, &widget, &mut data);
     let area = theme::plate(frame, r, "PREVIEW", origin, TEAL);
     if area.height < 2 {
         return;
     }
-    let info = inset(area, 1, 0);
-    write(frame.buffer_mut(), info, kind.description(), fg(MUTED));
-    let body = Rect::new(
-        area.x,
-        area.y + 2,
-        area.width,
-        area.height.saturating_sub(2),
-    );
+    let body = if library {
+        area
+    } else {
+        write(
+            frame.buffer_mut(),
+            inset(area, 1, 0),
+            kind.description(),
+            fg(MUTED),
+        );
+        Rect::new(
+            area.x,
+            area.y + 2,
+            area.width,
+            area.height.saturating_sub(2),
+        )
+    };
     let mut scene = scene(state, &widget, &data);
     if demo {
         scene.clock = demo_clock(state.tick);
         scene.demo = true;
     }
     scenes::render(frame.buffer_mut(), body, kind, &scene);
+}
+
+fn preview_data(state: &ViewState, widget: &Widget, data: &mut Sources) -> bool {
+    let mut demo = false;
+    for key in widget_source_keys(widget.kind, state.mode)
+        .into_iter()
+        .flatten()
+    {
+        if let Some(s) = data.get(key).filter(|s| s.has_observations()) {
+            demo |= s.source.starts_with("LOCAL DISPLAY DATA") || state.mode == Mode::Demo;
+        } else {
+            let sample = instance_demo(key, widget, state.seed, widget_tick(state, widget));
+            if sample.has_observations() {
+                data.insert(key.into(), sample);
+                demo = true;
+            }
+        }
+    }
+    demo
+}
+
+fn preview_origin(state: &ViewState, widget: &Widget, data: &mut Sources) -> (&'static str, bool) {
+    if widget.kind == Kind::OceanCargo {
+        // Cargo renders its own archive sample. An unrelated sector's
+        // snapshot cannot make the current one a cached preview.
+        let c = state
+            .tracking
+            .get(&widget.id)
+            .map(|t| t.ocean_cargo)
+            .unwrap_or_default();
+        if c.archive() {
+            return ("ARCHIVE", false);
+        }
+        if state.mode == Mode::Demo
+            || !data
+                .get(c.provider())
+                .is_some_and(Snapshot::has_observations)
+        {
+            return ("DEMO PREVIEW", true);
+        }
+        return ("CACHED", false);
+    }
+    if preview_data(state, widget, data) {
+        return ("DEMO PREVIEW", true);
+    }
+    if data.values().any(Snapshot::has_observations) {
+        return ("CACHED", false);
+    }
+    (desk::origin(widget.kind, data, state.mode), false)
 }
 
 fn search_input(frame: &mut Frame, inner: Rect, prefix: &str, query: &str, placeholder: &str) {
@@ -288,7 +406,7 @@ fn results(frame: &mut Frame, r: Rect, items: &[(&str, &str)], cursor: usize) {
         return;
     }
     let n = r.height as usize;
-    let start = (cursor + 1).saturating_sub(n);
+    let start = result_page_start(cursor, n);
     let buf = frame.buffer_mut();
     for (index, (title, key)) in items.iter().enumerate().skip(start).take(n) {
         let line = row(r, (index - start) as u16);
@@ -345,7 +463,7 @@ fn wrap_inspector_lines(lines: Vec<String>, width: u16) -> Vec<String> {
         .collect()
 }
 
-fn wrap_inspector_line(line: String, width: usize) -> Vec<String> {
+pub(super) fn wrap_inspector_line(line: String, width: usize) -> Vec<String> {
     use ratatui::{style::Style, text::Span};
     if Span::raw(line.as_str()).width() <= width {
         return vec![line];
@@ -494,15 +612,20 @@ pub(super) fn help(frame: &mut Frame, state: &ViewState) -> Rect {
     let move_rows: &[(&str, &str)] = &[
         ("WASD / ↑↓←→", "Move highlight / widget"),
         ("E / Enter", "Engage / Fullscreen"),
-        ("Esc", "Step back one level"),
+        ("Esc", "Exit mode or overlay"),
+        ("Backspace", "Previous wall"),
+        ("H", "Home"),
+        ("\\", "Toggle directory"),
+        ("/", "Search library"),
+        ("*", "Toggle favorite"),
         ("Shift+Arrows", "Reorder widget slot"),
         ("Tab / S-Tab", "Next / prev channel"),
         ("PgUp / PgDn", "Prev / next page"),
-        ("1–9, 0", "Jump to channel 1–10"),
+        ("1–6", "Focus numbered pane"),
         ("Mouse", "Click · 2x Full · Drag"),
     ];
     let desk_rows: &[(&str, &str)] = &[
-        ("R", "Replace widget"),
+        ("R", "Replace or save as desk"),
         ("G", "Config (this widget)"),
         ("V", "Cycle layout (Mainframe)"),
         ("T", "Auto-rotate (Mainframe)"),

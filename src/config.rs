@@ -1,3 +1,4 @@
+use crate::catalog::{Kind, PANELS};
 use crate::{layout::DeskLayout, model::Mode, palette::ThemeId, probe::ProbeSpec};
 use serde::{Deserialize, Serialize};
 use std::{
@@ -5,7 +6,18 @@ use std::{
     path::{Path, PathBuf},
 };
 
+pub const CONFIG_VERSION: u32 = 3;
+pub const HOME_KINDS: &[Kind] = &[
+    Kind::Globe,
+    Kind::System,
+    Kind::WeatherRadar,
+    Kind::Solar,
+    Kind::Stocks,
+    Kind::Scope,
+];
+
 pub const MAX_DASHBOARD_WIDGETS: usize = 128;
+pub const MAX_SAVED_DESKS: usize = 99;
 pub(crate) const COASTAL_DEFAULT_STATION: &str = "9414290";
 pub(crate) const RELEASE_MAX_REPOS: usize = 12;
 pub(crate) const RELEASE_DEFAULT_REPOS: [&str; 4] = [
@@ -147,6 +159,8 @@ fn default_true() -> bool {
 pub struct Config {
     pub version: u32,
     pub dashboards: Vec<Dashboard>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub favorites: Vec<Kind>,
     pub rotation: Rotation,
     pub fps: u64,
     pub ascii: bool,
@@ -229,7 +243,8 @@ impl Default for Refresh {
 impl Default for Config {
     fn default() -> Self {
         Self {
-            version: 2,
+            version: CONFIG_VERSION,
+            favorites: Vec::new(),
             dashboards: vec![],
             rotation: Rotation::default(),
             fps: 30,
@@ -446,11 +461,44 @@ impl Config {
             }
             Err(e) => return Err(format!("{}: {e}", selected.display())),
         };
-        let mut config: Self = toml::from_str(&content).map_err(|e| e.to_string())?;
+        Self::load_content(selected, &content, path.is_none())
+    }
+
+    fn legacy_version(table: &toml::Table) -> Result<bool, String> {
+        // An absent version predates the dashboard format. Reject a future or
+        // malformed version before considering any filesystem changes.
+        Ok(match table.get("version") {
+            None | Some(toml::Value::Integer(1 | 2)) => true,
+            Some(toml::Value::Integer(n)) if *n == i64::from(CONFIG_VERSION) => false,
+            _ => return Err("unsupported configuration version".into()),
+        })
+    }
+    fn load_content(path: &Path, content: &str, installed: bool) -> Result<Self, String> {
+        let mut table: toml::Table = toml::from_str(content).map_err(|e| e.to_string())?;
+        let legacy = Self::legacy_version(&table)?;
+        let reset = legacy && installed;
+        if reset {
+            for key in ["dashboards", "enabled", "disabled_channels", "favorites"] {
+                table.remove(key);
+            }
+        }
+        let mut config: Self = table
+            .try_into()
+            .map_err(|e: toml::de::Error| e.to_string())?;
+        config.version = CONFIG_VERSION;
         config.ensure_dashboards();
         config.validate()?;
+        if reset {
+            config.install_with_backup(path, content)?;
+        }
         Ok(config)
     }
+
+    fn install_with_backup(&self, path: &Path, content: &str) -> Result<(), String> {
+        backup_config(path, content.as_bytes())?;
+        self.save(path)
+    }
+
     pub fn validate(&self) -> Result<(), String> {
         self.validate_dashboards()?;
         self.validate_collection_sizes()?;
@@ -990,6 +1038,10 @@ pub struct Dashboard {
     pub name: String,
     #[serde(default)]
     pub layout: DeskLayout,
+    /// On the standard dashboard, widgets form the full catalog and Home
+    /// stores references. On a saved desk the widgets themselves are slots.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub home: Vec<Kind>,
     pub widgets: Vec<Widget>,
 }
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -1097,94 +1149,87 @@ impl Widget {
     }
 }
 impl Dashboard {
-    pub fn default_kinds() -> &'static [crate::scenes::Kind] {
-        use crate::scenes::Kind::*;
-        const KINDS: &[crate::scenes::Kind] = &[
-            Stocks,
-            Weather,
-            WeatherRadar,
-            Solar,
-            Scope,
-            Wireframe,
-            Satellites,
-            Flights,
-            Threats,
-            GlobalThreats,
-            Seismology,
-            System,
-            Matrix,
-            Starfield,
-            Plasma,
-            Opsec,
-            Coastal,
-            GridPulse,
-            WaveWatch,
-            RiverGauge,
-            YieldCurve,
-            AirQuality,
-            StatusDeck,
-            ReleaseRadar,
-            Whodis,
-            AuroralOval,
-            EarthContactSheet,
-            RadioAbsorption,
-            FireballArchive,
-            ExoplanetAtlas,
-            FlybyDesk,
-            Magnetometer,
-            EarthRotation,
-            DartTsunami,
-            SoundingDesk,
-            MarsRelief,
-            EclipseShadow,
-            OceanDrifters,
-            SolarButterfly,
-            SaturnOccultation,
-            SubsurfaceLab,
-            SocketMatrix,
-            PathPrism,
-            PodForge,
-            LanReef,
-            TraceLab,
-            LogRadar,
-            BgpStorm,
-            PatchGravity,
-            TorMesh,
-            CtFrontier,
-            MempoolQuarry,
-            OoniPressure,
-            ClockOrrery,
-            FleetRack,
-            EhtArray,
-            CosmicImpact,
-            HarborClockwork,
-            GridHum,
-            GammaLab,
-            RfFoundry,
-            DsnNow,
-            PolarIce,
-            OceanCargo,
-            CanyonRelief,
-            TransitLab,
-            Ridgecrest,
-            SolarRadio,
-            AerosolPrism,
-            GridEclipse,
-            WaveSpectrum,
-            KilaueaPressure,
-            CascadiaGps,
-            SierraSnow,
-            Wasp39,
-            Supernova,
-            PulseLog,
-            Moon,
-        ];
-        KINDS
+    pub fn default_kinds() -> &'static [Kind] {
+        PANELS
     }
+
+    pub fn catalog(config: &Config) -> Self {
+        let mut desk = Self {
+            id: "catalog".into(),
+            name: "Home".into(),
+            layout: DeskLayout::default(),
+            home: HOME_KINDS.to_vec(),
+            widgets: Vec::with_capacity(PANELS.len()),
+        };
+        desk.complete_catalog(config);
+        desk
+    }
+
+    fn complete_catalog(&mut self, defaults: &Config) {
+        let mut seen: std::collections::HashSet<_> = self.widgets.iter().map(|w| w.kind).collect();
+        for &kind in PANELS {
+            if seen.insert(kind) {
+                let mut widget = Widget::new(kind, defaults);
+                widget.id = format!("ch-{}", kind.config_key());
+                self.widgets.push(widget);
+            }
+        }
+        self.widgets.sort_by_key(|w| w.kind as usize);
+    }
+
+    pub fn is_catalog(&self) -> bool {
+        !self.home.is_empty()
+    }
+
+    pub fn index_of(&self, kind: Kind) -> Option<usize> {
+        let index = kind as usize;
+        if self.is_catalog() && self.widgets.get(index).is_some_and(|w| w.kind == kind) {
+            return Some(index);
+        }
+        self.widgets.iter().position(|w| w.kind == kind)
+    }
+
+    pub fn slots(&self) -> Vec<usize> {
+        if self.is_catalog() {
+            self.home.iter().filter_map(|&k| self.index_of(k)).collect()
+        } else {
+            (0..self.widgets.len()).collect()
+        }
+    }
+
+    /// Swap if the incoming instrument is already on Home. Neither operation
+    /// mutates the underlying channel or its controller identity.
+    pub fn replace_home(&mut self, slot: usize, kind: Kind) {
+        if let Some(other) = self.home.iter().position(|&k| k == kind) {
+            self.home.swap(slot, other);
+        } else {
+            self.home[slot] = kind;
+        }
+    }
+
+    pub fn from_slots(&self, name: String, slots: &[usize]) -> Self {
+        let widgets = slots
+            .iter()
+            .map(|&i| {
+                let mut widget = self.widgets[i].clone();
+                widget.id = new_id();
+                widget
+            })
+            .collect();
+        Self {
+            id: new_id(),
+            name,
+            layout: self.layout,
+            home: Vec::new(),
+            widgets,
+        }
+    }
+
     pub fn new(config: &Config) -> Self {
         Self {
             id: new_id(),
             name: "Control wall".into(),
+            home: Vec::new(),
             layout: DeskLayout::default(),
             widgets: legacy_kinds(Self::default_kinds(), &config.enabled)
                 .into_iter()
@@ -1207,29 +1252,49 @@ impl Dashboard {
         added
     }
     pub fn duplicate(&self) -> Self {
-        let mut copy = self.clone();
-        copy.id = new_id();
-        copy.name = format!("{} copy", copy.name.chars().take(75).collect::<String>());
-        for widget in &mut copy.widgets {
-            widget.id = new_id();
-        }
-        copy
+        let name = format!("{} copy", self.name.chars().take(75).collect::<String>());
+        self.from_slots(name, &self.slots())
     }
 }
 impl Config {
+    pub fn saved_desk_count(&self) -> usize {
+        self.dashboards.iter().filter(|d| !d.is_catalog()).count()
+    }
+
+    pub fn catalog_index(&self) -> Option<usize> {
+        self.dashboards.iter().position(Dashboard::is_catalog)
+    }
+
     pub fn ensure_dashboards(&mut self) {
-        // Seed only configurations without an explicit dashboard collection.
-        // Existing desks deliberately choose which live feeds they may run.
         if self.dashboards.is_empty() {
-            self.dashboards.push(Dashboard::new(self));
+            self.dashboards.push(if self.enabled.is_empty() {
+                Dashboard::catalog(self)
+            } else {
+                Dashboard::new(self)
+            });
+        } else if let Some(index) = self.catalog_index()
+            && self.dashboards[index].widgets.len() < PANELS.len()
+        {
+            // A later release can add kinds without overwriting any widget
+            // settings. Explicit user desks are never expanded.
+            let mut desk = self.dashboards.remove(index);
+            desk.complete_catalog(self);
+            self.dashboards.insert(index, desk);
         }
     }
+
     fn validate_dashboards(&self) -> Result<(), String> {
-        if self.version != 2 {
+        if self.version != CONFIG_VERSION {
             return Err("unsupported configuration version".into());
         }
-        if self.dashboards.len() > 99 {
-            return Err("at most 99 dashboards".into());
+        if self.dashboards.iter().filter(|d| d.is_catalog()).count() > 1 {
+            return Err("only one Home dashboard is allowed".into());
+        }
+        if !distinct(&self.favorites) {
+            return Err("favorite channels must be unique".into());
+        }
+        if self.saved_desk_count() > MAX_SAVED_DESKS {
+            return Err(format!("at most {MAX_SAVED_DESKS} saved desks"));
         }
         if !(1..=60).contains(&self.fps) {
             return Err("FPS must be 1–60".into());
@@ -1252,13 +1317,30 @@ impl Config {
         atomic_write(path, text.as_bytes(), false)
     }
 }
+fn distinct(kinds: &[Kind]) -> bool {
+    kinds.iter().collect::<std::collections::HashSet<_>>().len() == kinds.len()
+}
+
 impl Dashboard {
+    fn validate_catalog(&self) -> Result<(), String> {
+        if self.home.len() > HOME_KINDS.len() || !distinct(&self.home) {
+            return Err("Home requires 1–6 distinct channels".into());
+        }
+        let kinds: Vec<_> = self.widgets.iter().map(|w| w.kind).collect();
+        if kinds.len() != PANELS.len() || !distinct(&kinds) {
+            return Err("Home requires exactly one instance of each catalog channel".into());
+        }
+        Ok(())
+    }
+
     fn validate(&self, ids: &mut std::collections::HashSet<String>) -> Result<(), String> {
         valid_id(&self.id, ids)?;
         if self.name.trim().is_empty() || !valid_label(&self.name) {
             return Err("dashboard name must contain 1–80 characters".into());
         }
-        if !(1..=MAX_DASHBOARD_WIDGETS).contains(&self.widgets.len()) {
+        if self.is_catalog() {
+            self.validate_catalog()?;
+        } else if !(1..=MAX_DASHBOARD_WIDGETS).contains(&self.widgets.len()) {
             return Err("each dashboard requires 1–128 positions".into());
         }
         for widget in &self.widgets {
@@ -1311,6 +1393,32 @@ impl Widget {
         Ok(())
     }
 }
+fn backup_config(path: &Path, bytes: &[u8]) -> Result<(), String> {
+    #[cfg(unix)]
+    let parent = parent_directory(path);
+    for number in 0u32.. {
+        let mut name = path.as_os_str().to_owned();
+        name.push(".bak");
+        if number > 0 {
+            name.push(format!(".{number}"));
+        }
+        let backup = PathBuf::from(name);
+        // create_new prevents both clobbering old backups and following links.
+        match write_temp_file(&backup, bytes, true) {
+            Ok(()) => {
+                #[cfg(unix)]
+                fs::File::open(parent)
+                    .and_then(|f| f.sync_all())
+                    .map_err(|e| e.to_string())?;
+                return Ok(());
+            }
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => continue,
+            Err(e) => return Err(format!("unable to back up {}: {e}", path.display())),
+        }
+    }
+    Err("no available backup name".into())
+}
+
 pub fn atomic_write(path: &Path, bytes: &[u8], private: bool) -> Result<(), String> {
     let parent = parent_directory(path);
     fs::create_dir_all(parent).map_err(|e| e.to_string())?;
@@ -1565,5 +1673,102 @@ mod pypi_release_target_tests {
         ] {
             assert!(!valid_release_target(invalid), "{invalid}");
         }
+    }
+}
+
+#[cfg(test)]
+mod library_upgrade_tests {
+    use super::*;
+
+    #[test]
+    fn installed_legacy_file_is_backed_up_verbatim_once_and_prefs_survive() {
+        for header in ["", "version = 2\n"] {
+            let dir = env::temp_dir().join(new_id());
+            fs::create_dir(&dir).unwrap();
+            let path = dir.join("config.toml");
+            let raw = format!(
+                "{header}# retained in backup\nfps = 22\nascii = true\nsymbols = ['AMD']\nenabled = ['weather']\ndisabled_channels = ['globe']\n[rotation]\nseconds = 45\nenabled = false\n[[dashboards]]\nname = 'Obsolete'\nwidgets = []\n"
+            );
+            fs::write(&path, &raw).unwrap();
+            let backup = dir.join("config.toml.bak");
+            fs::write(&backup, "old").unwrap();
+            let config = Config::load_content(&path, &raw, true).unwrap();
+            assert_eq!(config.version, CONFIG_VERSION);
+            assert_eq!(config.fps, 22);
+            assert!(config.ascii && !config.rotation.enabled);
+            assert_eq!(config.rotation.seconds, 45);
+            assert!(config.enabled.is_empty() && config.disabled_channels.is_empty());
+            assert_eq!(config.dashboards.len(), 1);
+            assert_eq!(config.dashboards[0].home, HOME_KINDS);
+            assert_eq!(config.dashboards[0].widgets[0].symbols, ["AMD"]);
+            assert_eq!(fs::read_to_string(backup).unwrap(), "old");
+            assert_eq!(
+                fs::read_to_string(dir.join("config.toml.bak.1")).unwrap(),
+                raw
+            );
+            let upgraded = fs::read_to_string(&path).unwrap();
+            Config::load_content(&path, &upgraded, true).unwrap();
+            assert!(!dir.join("config.toml.bak.2").exists());
+            assert_eq!(fs::read_to_string(path).unwrap(), upgraded);
+            fs::remove_dir_all(dir).unwrap();
+        }
+    }
+
+    #[test]
+    fn invalid_settings_and_unknown_versions_never_touch_the_file() {
+        let dir = env::temp_dir().join(new_id());
+        fs::create_dir(&dir).unwrap();
+        let path = dir.join("config.toml");
+        for raw in [
+            "version = 4",
+            "version = 'bad'",
+            "fps = 0",
+            "version = 2\nnot_a_setting = true",
+        ] {
+            fs::write(&path, raw).unwrap();
+            assert!(Config::load_content(&path, raw, true).is_err());
+            assert!(!dir.join("config.toml.bak").exists());
+            assert_eq!(fs::read_to_string(&path).unwrap(), raw);
+        }
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn backup_creation_failure_leaves_original_in_place() {
+        let dir = env::temp_dir().join(new_id());
+        fs::create_dir(&dir).unwrap();
+        let path = dir.join("c".repeat(254));
+        let raw = "version = 2";
+        fs::write(&path, raw).unwrap();
+        assert!(
+            Config::load_content(&path, raw, true)
+                .unwrap_err()
+                .contains("back up")
+        );
+        assert_eq!(fs::read_to_string(path).unwrap(), raw);
+        fs::remove_dir_all(dir).unwrap();
+    }
+
+    #[test]
+    fn new_channels_fill_in_without_changing_custom_desks_or_home() {
+        let mut config = Config::default();
+        config.ensure_dashboards();
+        let home = &mut config.dashboards[0];
+        home.replace_home(0, Kind::System);
+        assert_eq!(home.home[1], Kind::Globe);
+        home.replace_home(1, Kind::OceanCargo);
+        let copy = home.duplicate();
+        let removed = home.widgets.pop().unwrap();
+        home.widgets[0].title = "Edited".into();
+        config.dashboards.push(copy);
+        config.ensure_dashboards();
+        config.validate().unwrap();
+        let full = &config.dashboards[0];
+        assert_eq!(full.widgets.last().unwrap().id, removed.id);
+        assert_eq!(full.widgets[0].title, "Edited");
+        assert_eq!(full.home[1], Kind::OceanCargo);
+        assert_eq!(config.dashboards[1].widgets.len(), 6);
+        assert_eq!(config.dashboards[1].widgets[1].kind, Kind::OceanCargo);
     }
 }

@@ -1,5 +1,5 @@
-▌CYBERCENTER ┃ 01/02 ▸ Control wall         ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
- ┏ ◆ 05 SYSTEM TELEMETRY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
+▌≡ CYBERCENTER ┃ Home ┃ » [INFO · THREAT]…  ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
+ ┏ ◆ [1] SYSTEM TELEMETRY ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ [ESC] ┓
  ┃  Overview   Cores   Memory   GPU   Net & I/O   Tasks        A/D Page · V/T ┃
  ┃ phosphor-07   Linux 6.12.0-demo                                  Up 5d 08h ┃
  ┃ GPU 1/2  AMD Radeon RX 6600 XT  [amdgpu 0000:03:00.0]                      ┃
@@ -20,7 +20,7 @@
  ┃ 0   ⡁ ⢐⢕⢐⢕⢕⠅⢐⢐⢐⠅⠅⢐⡀⠅⢕⢕⡀ ⡀⠅⠅⠁⢐ ⠅⢐⡀⠅⢕ ⠅⢕⡈  0   ⡁⠅⢕⢐⡀⠅⠅⢕⢐⢐⢐⢐⢐⢐⢐⠅⠅⢐⢐⠅⠅⠅⢕⢐⢐⢐⢐⢐⢐ ┃
  ┃ −60s                                now  −60s                          now ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
-────────────────────────────────────────────────────────────────────────────────
- ◆ SYSTEM TELEMETRY  A/D Page  W/S Row  V Sort/GPU/Scale  T Flip/Reset    ▸ RUN
+ 6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
+ ◆ SYSTEM  A/D Page  W/S Row  V Sort/GPU/Scale  T Flip/Reset  +/- Window  ▸ RUN
 
-Styled buffer FNV: 254f58d910e81e78
+Styled buffer FNV: 2bd1b817482feae6

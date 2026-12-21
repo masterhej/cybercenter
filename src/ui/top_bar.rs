@@ -2,7 +2,7 @@
 use crate::{
     ai_usage::{AiFeedStatus, AiLane, AiQuota, AiSubPool, AiUsageSnapshot, AiUsageState, fmt_age},
     config::{TopBarConfig, TopBarModule, TopBarStyle},
-    layout::{HitMap, HitTarget},
+    layout::{HitMap, HitTarget, Navigation},
     model::Mode,
     palette::ThemeId,
     theme::{self, AMBER, BAR, BASE, CORAL, EDGE, GRID, MINT, MUTED, TEAL, TEXT, bold, fg},
@@ -104,7 +104,8 @@ pub fn render_preview(frame: &mut Frame, area: Rect, pctx: &PreviewContext<'_>) 
         ticker_line: "[INFO · THREAT] NetAPI feed: 33,849 compromised IPs across 14 regions",
         dashboard_idx: pctx.dashboard,
         dashboard_total: pctx.config.dashboards.len().max(1),
-        dashboard_name: dash.map_or("Control wall", |d| d.name.as_str()),
+        dashboard_name: dash.map_or("Home", |d| d.name.as_str()).to_string(),
+        library: dash.is_some_and(|d| d.is_catalog()),
         theme_short: pctx.config.theme.short(),
         layout_short: dash.map_or(crate::layout::DeskLayout::ControlDesk.short(), |d| {
             d.layout.short()
@@ -138,7 +139,8 @@ struct BarContext<'a> {
     ticker_line: &'a str,
     dashboard_idx: usize,
     dashboard_total: usize,
-    dashboard_name: &'a str,
+    dashboard_name: String,
+    library: bool,
     theme_short: &'static str,
     layout_short: &'static str,
     mode: Mode,
@@ -163,7 +165,8 @@ impl<'a> BarContext<'a> {
             ticker_line: state.signals.ticker_line.as_str(),
             dashboard_idx: state.dashboard,
             dashboard_total: state.config.dashboards.len().max(1),
-            dashboard_name: dash.map_or("Control wall", |d| d.name.as_str()),
+            dashboard_name: state.wall_label(),
+            library: dash.is_some_and(|d| d.is_catalog()),
             theme_short: state.config.theme.short(),
             layout_short: state.layout().short(),
             mode: state.mode,
@@ -763,36 +766,51 @@ fn render_module(
     }
 }
 
-fn mod_brand(_ctx: &BarContext<'_>, lod: Lod, bg: Color) -> RenderedModule {
+fn mod_brand(ctx: &BarContext<'_>, lod: Lod, bg: Color) -> RenderedModule {
     let mut m = RenderedModule::default();
-    match lod {
-        Lod::Full => {
-            m.push("CYBER", bold(MINT).bg(bg));
-            m.push("CENTER", bold(TEXT).bg(bg));
-        }
-        Lod::Compact => m.push("CYBER", bold(MINT).bg(bg)),
-        Lod::Micro => m.push("CC", bold(MINT).bg(bg)),
-        Lod::Hidden => {}
+    if lod == Lod::Hidden {
+        return m;
+    }
+    let menu = HitTarget::Navigate(Navigation::Directory);
+    let glyph = if ctx.ascii { "[=] " } else { "≡ " };
+    m.push_hit(glyph, bold(TEAL).bg(bg), menu);
+    if lod != Lod::Micro {
+        m.push_hit("CYBER", bold(MINT).bg(bg), menu);
+    }
+    if lod == Lod::Full {
+        m.push_hit("CENTER", bold(TEXT).bg(bg), menu);
     }
     m
 }
 
 fn mod_dashboard(ctx: &BarContext<'_>, lod: Lod, bg: Color) -> RenderedModule {
     let mut m = RenderedModule::default();
+    if lod == Lod::Hidden {
+        return m;
+    }
     let idx = format!("{:02}/{:02}", ctx.dashboard_idx + 1, ctx.dashboard_total);
     let arrow = if ctx.ascii { " > " } else { " ▸ " };
-    match lod {
-        Lod::Full | Lod::Compact => {
-            let max_w = if lod == Lod::Full { 24 } else { 12 };
-            let clean = maybe_ascii(ctx.dashboard_name, ctx.ascii);
-            let name = truncate_cells(&clean, max_w, ctx.ascii);
-            m.push(idx, fg(MUTED).bg(bg));
-            m.push(arrow, bold(MINT).bg(bg));
-            m.push(name, bold(TEXT).bg(bg));
-        }
-        Lod::Micro => m.push(idx, fg(TEXT).bg(bg)),
-        Lod::Hidden => {}
+    if !ctx.library && lod == Lod::Full {
+        m.push(idx, fg(MUTED).bg(bg));
+        m.push(arrow, bold(MINT).bg(bg));
     }
+    let name = if lod == Lod::Full {
+        ctx.dashboard_name.as_str()
+    } else {
+        ctx.dashboard_name.rsplit(" / ").next().unwrap_or_default()
+    };
+    let max_w = match lod {
+        Lod::Full => 43,
+        Lod::Compact => 18,
+        _ => 10,
+    };
+    let clean = maybe_ascii(name, ctx.ascii);
+    let display = truncate_cells(&clean, max_w, ctx.ascii);
+    m.push_hit(
+        display,
+        bold(TEXT).bg(bg),
+        HitTarget::Navigate(Navigation::Library),
+    );
     m
 }
 
@@ -2249,7 +2267,7 @@ mod tests {
         let buf0 = term0.backend().buffer();
         let r0_def = row_text(buf0, 0);
         assert!(
-            r0_def.starts_with("▌CYBERCENTER"),
+            r0_def.starts_with("▌≡ CYBERCENTER"),
             "brand not flush left: {r0_def}"
         );
         assert!(
@@ -2276,7 +2294,7 @@ mod tests {
         term.draw(|f| draw_with_fx(f, &state, &BTreeMap::new(), &mut hits, None))
             .unwrap();
         let buf = term.backend().buffer();
-        assert!(row_text(buf, 0).starts_with("▌CYBERCENTER"));
+        assert!(row_text(buf, 0).starts_with("▌≡ CYBERCENTER"));
         assert!(row_text(buf, 1).contains("Pri"));
         assert!(!row_text(buf, 1).contains('✓'));
         // Body tactical panel mounts flush at row 2 (zero gap row!).

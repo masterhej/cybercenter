@@ -1,4 +1,4 @@
-//! The command line indexes actions and the active dashboard's own channels.
+//! Actions, saved-desk instances and the same ranked catalog as the Library.
 use crate::{
     keymap::{self, WidgetOp},
     ui::ViewState,
@@ -10,6 +10,7 @@ pub(crate) enum Target {
     Key(KeyCode),
     Widget(WidgetOp),
     Channel(usize),
+    Catalog(crate::catalog::Match),
     ToggleAscii,
     ToggleReducedColor,
     ToggleCrt,
@@ -74,10 +75,23 @@ pub(crate) fn items(state: &ViewState, query: &str) -> Vec<Command> {
     };
     let commands = [
         ("Configurations", "G", Key(Char('g'))),
+        ("Channel library", "/", Key(Char('/'))),
+        ("Home", "H", Key(Char('h'))),
+        ("Toggle directory", "\\", Key(Char('\\'))),
+        ("Favorite channel", "*", Key(Char('*'))),
+        ("Previous wall", "Backspace", Key(KeyCode::Backspace)),
         ("Visible widgets & slots", "", OpenVisibleWidgets),
         ("Add all missing channels to desk", "", AddAllChannels),
         ("Engage / toggle fullscreen", "E", Key(Enter)),
-        ("Replace widget", "R", Key(Char('r'))),
+        (
+            if state.ops.workspace.wall == crate::workspace::Wall::Desk {
+                "Replace widget"
+            } else {
+                "Save as desk and replace"
+            },
+            "R",
+            Key(Char('r')),
+        ),
         ("Cycle desk layout", "V", Key(Char('v'))),
         ("Cycle phosphor theme", "C", Key(Char('c'))),
         ("Toggle dashboard rotation", "T", Key(Char('t'))),
@@ -113,22 +127,35 @@ pub(crate) fn items(state: &ViewState, query: &str) -> Vec<Command> {
             target,
         })
         .collect();
-    let enabled = state.enabled_widget_indices();
+    let enabled = state.wall_indices();
     if enabled.contains(&state.selected) {
         add_widget_commands(keymap::active_widget_keys(state), &mut list);
     }
-    list.extend(enabled.into_iter().enumerate().map(|(number, i)| Command {
-        label: format!("Channel {:02}  {}", number + 1, state.widgets()[i].label()),
-        hint: "Jump",
-        target: Target::Channel(i),
-    }));
-    list.retain(|item| {
-        let alias = match item.target {
-            Target::Channel(i) => state.widgets()[i].kind.config_key(),
-            _ => item.hint,
+    if !state.config.dashboards[state.dashboard].is_catalog() {
+        list.extend(enabled.into_iter().enumerate().map(|(number, i)| Command {
+            label: format!("Slot {:02}  {}", number + 1, state.widgets()[i].label()),
+            hint: "Jump",
+            target: Target::Channel(i),
+        }));
+    }
+    list.retain(|item| matches(&format!("{} {}", item.label, item.hint), query));
+    list.extend(state.config.catalog_search(query).into_iter().map(|item| {
+        use crate::catalog::Match;
+        let hint = match item {
+            Match::Topic(_) => "Overview",
+            Match::Collection(_) | Match::Path(..) => "Collection",
+            Match::Channel(k) if state.config.is_channel_disabled(k) => "Off",
+            Match::Channel(_) => "Channel",
         };
-        matches(&format!("{} {alias}", item.label), query)
-    });
+        Command {
+            label: match item {
+                Match::Channel(k) => state.config.channel_label(k).to_owned(),
+                _ => item.title().to_owned(),
+            },
+            hint,
+            target: Target::Catalog(item),
+        }
+    }));
     list
 }
 
@@ -287,8 +314,11 @@ mod tests {
         assert_eq!(list[0].label, "Configurations");
         let opsec = items(&state(), "opsec");
         assert_eq!(opsec.len(), 1);
-        assert!(matches!(opsec[0].target, Target::Channel(_)));
-        for legacy in ['o', 'i', 'p', 'y', 'm', ':', 'l', 'u', 'b', 'h', 'j', 'k'] {
+        assert!(matches!(
+            opsec[0].target,
+            Target::Catalog(crate::catalog::Match::Channel(crate::catalog::Kind::Opsec))
+        ));
+        for legacy in ['o', 'i', 'p', 'y', 'm', ':', 'l', 'u', 'b', 'j', 'k'] {
             assert!(
                 list.iter()
                     .all(|command| command.target != Target::Key(KeyCode::Char(legacy))),
@@ -299,7 +329,9 @@ mod tests {
 
     #[test]
     fn commands_widget_model_shortcut_comes_from_keymap_table() {
-        let list = items(&state(), "cycle model");
+        let mut s = state();
+        s.config.dashboards[0].home[0] = crate::catalog::Kind::Wireframe;
+        let list = items(&s, "cycle model");
         assert_eq!(list.len(), 1);
         assert_eq!(list[0].hint, "V");
         assert_eq!(list[0].target, Target::Widget(WidgetOp::View));

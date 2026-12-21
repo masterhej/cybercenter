@@ -1,6 +1,6 @@
 # Preview: cybercenter --demo --config examples/exoplanet-desk.toml
 # Live NASA Exoplanet Archive: cybercenter --live --config examples/exoplanet-desk.toml
-version = 2
+version = 3
 theme = "phosphor_mint"
 fps = 30
 ticker = false

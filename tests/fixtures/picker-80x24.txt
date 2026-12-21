@@ -1,26 +1,26 @@
-┌ WIDGET LIBRARY ────────────────────────────────────────────────── CHANNEL 05 ┐
+┌ REPLACE ON HOME ───────────────────────────────────────────────── CHANNEL 01 ┐
 │                                                                              │
 │  / s▏                                                                        │
 │                                                                              │
-│   ORBITAL OBJECTS   [07]  ┌ PREVIEW ───────────────────────── DEMO PREVIEW ┐ │
-│   AIR TRAFFIC       [08]  │ Source reports and NetAPI vectors              │ │
-│ ▸ NETWORK THREATS   [09]  │                                                │ │
-│   GLOBAL THREATS    [10]  │SOURCES         REPORTS         ACTIVE IPS      │ │
-│   SEISMOLOGY        [11]  │6               333             33,849          │ │
-│   MARKET TAPE       [01]  │                                                │ │
-│   SOLAR ACTIVITY    [04]  │SANS ISC  /  REPORT VOLUME                      │ │
-│   LUNAR PHASE       [78]  │01  192.0.2.10        ━━━━━━━━━━━━━━━━━━━━━━ 142│ │
-│   SYSTEM TELEMETRY  [12]  │02  198.51.100.8      ━━━━━━━━━━━━━━········· 87│ │
-│   EVENT STREAM            │03  203.0.113.7       ━━━━━━━━━·············· 53│ │
-│   CIPHER STREAM           │04  192.0.2.21        ━━━━··················· 24│ │
-│   BANNERS                 │05  203.0.113.19      ━━━···················· 18│ │
-│   PROCESS TREE            │NETAPI  /  ATTACK VECTORS                       │ │
-│   MANUAL                  │33,849 IPs   14 countries                       │ │
-│   FILE INDEX              │ms17-010-exploit     ━━━━·················· 6284│ │
-│   TRANSFERS               │vpn-bruteforce       ━━━━·················· 6128│ │
-│   ASCII ART               └────────────────────────────────────────────────┘ │
+│   MARKET TAPE             ┌ PREVIEW ───────────────────────────────── DEMO ┐ │
+│   SOLAR ACTIVITY          │ Audio deck: wave, FFT, XY, waterfall, radial,  │ │
+│ ▸ AUDIO ANALYZER          │                                                │ │
+│   ORBITAL OBJECTS         │  Wave   FFT   XY Phase   Waterfall   Radial    │ │
+│   SEISMOLOGY              │  MICROPHONE                DEMO  PK -3.5 dBFS  │ │
+│   SYSTEM TELEMETRY   [2]  │ ⣀      ⠈⢀⡀     ⠁⢀⡀     ⠁      ⠈  ⣀    ⠁  ⣀     │ │
+│   STARFIELD               │ ⠘⠲⡠⡄   ⢰⠋⢱⣤⣀   ⢀⡎⠑⢆⣤   ⠁⡎⠉⣦⢄  ⠈⡀⡴⠋⠦⣀⡄ ⠁ ⣰⠋⢲⢠⡄  │ │
+│   STATUS DECK             │ ⠁ ⠁⠑⡄⡖⠋⠊⠁ ⠁⠈⣇⣰⠛⠋⠁ ⠁⠈⢦⢰⠑⠙⠁ ⠁⠈⢱⢠⠜⠛⠁ ⠁ ⢱⣀⡞⠛⠁ ⠁⠁⠑⡆ │ │
+│   RADIOSONDE              │     ⠈  ⠈    ⠈  ⠁     ⠁ ⠁     ⠁⠈      ⠈⠁      ⠘ │ │
+│   SOLAR ECLIPSE           │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰··|··  RMS -9.8 dBFS │ │
+│   SOLAR BUTTERFLY         │  SPEAKERS                  DEMO  PK -4.8 dBFS  │ │
+│   SATURN RINGS            │  ⢀⡀    ⠈       ⠁⣀      ⠁      ⢀⡀      ⠁      ⣀ │ │
+│   SUBSURFACE LAB          │ ⠱⠎⢣⠞⡄⣤ ⠈    ⣰⣄⠏⠶⠙⣴⢳⢀⡄  ⠁  ⢀⣤⣰⠱⠜⢣⠎⡆⣠   ⠁  ⢠⣄⠎⠷⠋ │ │
+│   SOCKET MATRIX           │ ⠁ ⠁ ⠈⠉⠦⠳⣰⢲⡼⠳⠇ ⠁⠁⠁ ⠈⠁⠹⡜⢆⡔⣄⠏⠞ ⠁ ⠉ ⠁⠈⠉⠧⠻⣠⢲⡸⠱⠇⠈ ⠁  │ │
+│   SEAFLOOR CANYON ATLAS   │        ⠈⠁      ⠁      ⠈⠁      ⠈      ⠁⠁        │ │
+│   SOLAR RADIO REPLAY      │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰··|··  RMS -10.3 dBFS │ │
+│   SIERRA SNOWPACK REPLA   └────────────────────────────────────────────────┘ │
 │                                                                              │
-│ ↑↓ Select   Enter Replace   Esc Back                                         │
+│ ↑↓ Select   Enter Swap Home slots   Esc Back                                 │
 └──────────────────────────────────────────────────────────────────────────────┘
 
-Styled buffer FNV: 8b9ae9c761688651
+Styled buffer FNV: 1cb3d496418a3c1e

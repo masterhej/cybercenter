@@ -1,12 +1,11 @@
-# Cybercenter configuration version 2. An empty dashboard collection is
-# initialized in memory with the default 78 built-in channels (up to 128 positions
-# per dashboard) and written as stable dashboard/widget IDs on the first successful save. A wireframe
-# widget accepts mesh = "trefoil", "torus", "mobius", "klein", "lorenz",
+# Cybercenter version 3. Empty dashboards start with Home and the full library.
+# Home references up to six channels. Each custom desk can have up to 128 slots.
+# A wireframe widget accepts mesh = "trefoil", "torus", "mobius", "klein", "lorenz",
 # "harmonic_sphere", "tesseract", "double_helix", "dyson_core", "black_hole",
 # "hyperboloid", or "hopf_fibration".
 # Themes: "phosphor_mint", "amber_crt", "arctic_radar", "crimson_ops", "ultraviolet"
 # Dashboard layouts: "control_desk", "command_grid", "dual_scope", "cinema"
-version = 2
+version = 3
 dashboards = []
 fps = 30
 ascii = false
@@ -18,6 +17,8 @@ fx_transitions = true
 audio_reactive = true
 ticker = true
 disabled_channels = []
+# Ordered channel keys shared across the Library and all desks.
+favorites = []
 
 # These values seed a new dashboard and preserve values from legacy configs.
 # Once dashboards are saved, feed lists and refresh values belong to each

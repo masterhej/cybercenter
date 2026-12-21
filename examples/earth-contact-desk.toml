@@ -1,5 +1,5 @@
 # Preview: cybercenter --demo --config examples/earth-contact-desk.toml
-version = 2
+version = 3
 theme = "phosphor_mint"
 fps = 30
 ticker = false

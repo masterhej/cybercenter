@@ -8,487 +8,9 @@ use ratatui::{
 
 use crate::model::Snapshot;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Kind {
-    Globe,
-    Satellites,
-    Flights,
-    Threats,
-    GlobalThreats,
-    Stocks,
-    Weather,
-    Solar,
-    Moon,
-    System,
-    Matrix,
-    Code,
-    Hex,
-    Logs,
-    Passwords,
-    Randomart,
-    Banners,
-    Trees,
-    Manuals,
-    Files,
-    Transfers,
-    Ascii,
-    Starfield,
-    Wireframe,
-    Plasma,
-    Scope,
-    PulseLog,
-    Probe,
-    Opsec,
-    Seismology,
-    WeatherRadar,
-    Coastal,
-    GridPulse,
-    RiverGauge,
-    AirQuality,
-    StatusDeck,
-    WaveWatch,
-    YieldCurve,
-    ReleaseRadar,
-    AuroralOval,
-    EarthContactSheet,
-    RadioAbsorption,
-    FireballArchive,
-    ExoplanetAtlas,
-    FlybyDesk,
-    Magnetometer,
-    EarthRotation,
-    DartTsunami,
-    SoundingDesk,
-    MarsRelief,
-    EclipseShadow,
-    OceanDrifters,
-    SolarButterfly,
-    SaturnOccultation,
-    SubsurfaceLab,
-    SocketMatrix,
-    PathPrism,
-    PodForge,
-    LanReef,
-    TraceLab,
-    LogRadar,
-    BgpStorm,
-    PatchGravity,
-    TorMesh,
-    CtFrontier,
-    MempoolQuarry,
-    OoniPressure,
-    ClockOrrery,
-    EhtArray,
-    CosmicImpact,
-    HarborClockwork,
-    GridHum,
-    GammaLab,
-    RfFoundry,
-    DsnNow,
-    FleetRack,
-    PolarIce,
-    OceanCargo,
-    CanyonRelief,
-    TransitLab,
-    Ridgecrest,
-    Whodis,
-    SolarRadio,
-    AerosolPrism,
-    GridEclipse,
-    WaveSpectrum,
-    KilaueaPressure,
-    CascadiaGps,
-    SierraSnow,
-    Wasp39,
-    Supernova,
-}
-
-pub const PANELS: &[Kind] = &[
-    Kind::Globe,
-    Kind::Satellites,
-    Kind::Flights,
-    Kind::Threats,
-    Kind::GlobalThreats,
-    Kind::Seismology,
-    Kind::Stocks,
-    Kind::Weather,
-    Kind::WeatherRadar,
-    Kind::Solar,
-    Kind::AuroralOval,
-    Kind::Moon,
-    Kind::System,
-    Kind::Matrix,
-    Kind::Code,
-    Kind::Hex,
-    Kind::Logs,
-    Kind::Passwords,
-    Kind::Randomart,
-    Kind::Banners,
-    Kind::Trees,
-    Kind::Manuals,
-    Kind::Files,
-    Kind::Transfers,
-    Kind::Ascii,
-    Kind::Starfield,
-    Kind::Wireframe,
-    Kind::Plasma,
-    Kind::Scope,
-    Kind::PulseLog,
-    Kind::Probe,
-    Kind::Opsec,
-    Kind::Coastal,
-    Kind::GridPulse,
-    Kind::RiverGauge,
-    Kind::AirQuality,
-    Kind::StatusDeck,
-    Kind::WaveWatch,
-    Kind::YieldCurve,
-    Kind::ReleaseRadar,
-    Kind::RadioAbsorption,
-    Kind::EarthContactSheet,
-    Kind::FireballArchive,
-    Kind::ExoplanetAtlas,
-    Kind::FlybyDesk,
-    Kind::Magnetometer,
-    Kind::EarthRotation,
-    Kind::DartTsunami,
-    Kind::SoundingDesk,
-    Kind::MarsRelief,
-    Kind::EclipseShadow,
-    Kind::OceanDrifters,
-    Kind::SolarButterfly,
-    Kind::SaturnOccultation,
-    Kind::SubsurfaceLab,
-    Kind::SocketMatrix,
-    Kind::PathPrism,
-    Kind::PodForge,
-    Kind::LanReef,
-    Kind::TraceLab,
-    Kind::LogRadar,
-    Kind::BgpStorm,
-    Kind::PatchGravity,
-    Kind::TorMesh,
-    Kind::CtFrontier,
-    Kind::MempoolQuarry,
-    Kind::OoniPressure,
-    Kind::ClockOrrery,
-    Kind::EhtArray,
-    Kind::CosmicImpact,
-    Kind::HarborClockwork,
-    Kind::GridHum,
-    Kind::GammaLab,
-    Kind::RfFoundry,
-    Kind::DsnNow,
-    Kind::FleetRack,
-    Kind::PolarIce,
-    Kind::OceanCargo,
-    Kind::CanyonRelief,
-    Kind::TransitLab,
-    Kind::Ridgecrest,
-    Kind::Whodis,
-    Kind::SolarRadio,
-    Kind::AerosolPrism,
-    Kind::GridEclipse,
-    Kind::WaveSpectrum,
-    Kind::KilaueaPressure,
-    Kind::CascadiaGps,
-    Kind::SierraSnow,
-    Kind::Wasp39,
-    Kind::Supernova,
-];
+pub use crate::catalog::{Kind, PANELS};
 
 impl Kind {
-    pub fn config_key(self) -> &'static str {
-        const KEYS: &[&str] = &[
-            "globe",
-            "satellites",
-            "flights",
-            "threats",
-            "global_threats",
-            "stocks",
-            "weather",
-            "solar",
-            "moon",
-            "system",
-            "matrix",
-            "code",
-            "hex",
-            "logs",
-            "passwords",
-            "randomart",
-            "banners",
-            "trees",
-            "manuals",
-            "files",
-            "transfers",
-            "ascii",
-            "starfield",
-            "wireframe",
-            "plasma",
-            "scope",
-            "pulse_log",
-            "probe",
-            "opsec",
-            "seismology",
-            "weather_radar",
-            "coastal",
-            "grid_pulse",
-            "river_gauge",
-            "air_quality",
-            "status_deck",
-            "wave_watch",
-            "yield_curve",
-            "release_radar",
-            "auroral_oval",
-            "earth_contact_sheet",
-            "radio_absorption",
-            "fireball_archive",
-            "exoplanet_atlas",
-            "flyby_desk",
-            "magnetometer",
-            "earth_rotation",
-            "dart_tsunami",
-            "sounding_desk",
-            "mars_relief",
-            "eclipse_shadow",
-            "ocean_drifters",
-            "solar_butterfly",
-            "saturn_occultation",
-            "subsurface_lab",
-            "socket_matrix",
-            "path_prism",
-            "pod_forge",
-            "lan_reef",
-            "trace_lab",
-            "log_radar",
-            "bgp_storm",
-            "patch_gravity",
-            "tor_mesh",
-            "ct_frontier",
-            "mempool_quarry",
-            "ooni_pressure",
-            "clock_orrery",
-            "eht_array",
-            "cosmic_impact",
-            "harbor_clockwork",
-            "grid_hum",
-            "gamma_lab",
-            "rf_foundry",
-            "dsn_now",
-            "fleet_rack",
-            "polar_ice",
-            "ocean_cargo",
-            "canyon_relief",
-            "transit_lab",
-            "ridgecrest",
-            "whodis",
-            "solar_radio",
-            "aerosol_prism",
-            "grid_eclipse",
-            "wave_spectrum",
-            "kilauea_pressure",
-            "cascadia_gps",
-            "sierra_snow",
-            "wasp39",
-            "supernova",
-        ];
-        KEYS[self as usize]
-    }
-    pub fn title(self) -> &'static str {
-        const TITLES: &[&str] = &[
-            "GLOBAL TRACKING",
-            "ORBITAL OBJECTS",
-            "AIR TRAFFIC",
-            "NETWORK THREATS",
-            "GLOBAL THREATS",
-            "MARKET TAPE",
-            "WEATHER",
-            "SOLAR ACTIVITY",
-            "LUNAR PHASE",
-            "SYSTEM TELEMETRY",
-            "MATRIX",
-            "CODE RAIN",
-            "HEX DUMP",
-            "EVENT STREAM",
-            "CIPHER STREAM",
-            "RANDOMART",
-            "BANNERS",
-            "PROCESS TREE",
-            "MANUAL",
-            "FILE INDEX",
-            "TRANSFERS",
-            "ASCII ART",
-            "STARFIELD",
-            "WIREFRAME",
-            "PLASMA",
-            "AUDIO ANALYZER",
-            "WORLD PULSE",
-            "CUSTOM PROBE",
-            "OPSEC MAINFRAME",
-            "SEISMOLOGY",
-            "WEATHER RADAR",
-            "COASTAL SIGNAL",
-            "GRID PULSE",
-            "RIVER GAUGE",
-            "AIR QUALITY",
-            "STATUS DECK",
-            "WAVE WATCH",
-            "YIELD CURVE",
-            "RELEASE RADAR",
-            "AURORAL OVAL",
-            "EARTH L1 EPIC",
-            "HF ABSORPTION",
-            "CNEOS BOLIDES",
-            "EXOPLANET ATLAS",
-            "ASTEROID FLYBY",
-            "MAGNETOMETERS",
-            "EARTH ROTATION",
-            "DART TSUNAMI",
-            "RADIOSONDE",
-            "MARS MOLA 3D",
-            "SOLAR ECLIPSE",
-            "OCEAN DRIFTERS",
-            "SOLAR BUTTERFLY",
-            "SATURN RINGS",
-            "SUBSURFACE LAB",
-            "SOCKET MATRIX",
-            "PATH PRISM",
-            "POD FORGE",
-            "LAN REEF",
-            "TRACE LAB",
-            "LOG RADAR",
-            "BGP STORM",
-            "PATCH GRAVITY",
-            "TOR MESH",
-            "CT FRONTIER",
-            "MEMPOOL QUARRY",
-            "OONI PRESSURE",
-            "CLOCK ORRERY",
-            "EHT VLBI ARRAY",
-            "COSMIC IMPACT",
-            "HARBOR BASIN",
-            "GRID HUM ENF",
-            "GAMMA LAB",
-            "RF FOUNDRY",
-            "NASA DSN NOW",
-            "FLEET 42U RACK",
-            "POLAR ICE",
-            "OCEAN CARGO RADAR",
-            "SEAFLOOR CANYON ATLAS",
-            "KEPLER TRANSIT LAB",
-            "RIDGECREST RUPTURE REPLAY",
-            "WHODIS DOMAIN INTEL",
-            "SOLAR RADIO REPLAY",
-            "AEROSOL PRISM",
-            "ECLIPSE GRID REPLAY",
-            "WAVE SPECTRUM REPLAY",
-            "KILAUEA PRESSURE REPLAY",
-            "CASCADIA GPS REPLAY",
-            "SIERRA SNOWPACK REPLAY",
-            "WASP-39B TRANSMISSION",
-            "SUPERNOVA COLOR REPLAY",
-        ];
-        TITLES[self as usize]
-    }
-
-    pub fn description(self) -> &'static str {
-        const DESCRIPTIONS: &[&str] = &[
-            "Orbital, air and network overlays",
-            "Earth and orbital paths",
-            "World airspace and flight details",
-            "Source reports and NetAPI vectors",
-            "World threat grid, country map, IP stream",
-            "Quotes and price history",
-            "Conditions and seven-day outlook",
-            "Solar disc and space weather",
-            "Phase and illumination",
-            "CPU, memory, processes and I/O",
-            "Falling glyphs",
-            "Source listing",
-            "Hexadecimal byte stream",
-            "Generated event log",
-            "Character stream",
-            "Fingerprint pattern",
-            "Block lettering",
-            "Process hierarchy",
-            "Keyboard reference",
-            "File listing",
-            "Transfer meters",
-            "Animated spacecraft",
-            "Depth projection",
-            "Parametric mesh",
-            "Interference field",
-            "Audio deck: wave, FFT, XY, waterfall, radial, VU, 3D",
-            "Cross-feed alerts and signal bus",
-            "Declarative HTTP/JSON metric",
-            "Mainframe breach: 3D maze, 4D pipes, glitch term, 0-day, onion",
-            "Earthquakes, active & subsea volcanoes, tectonic plate shifts",
-            "Live Doppler weather radar and tropical cyclone PIP tracker",
-            "NOAA tide gauge and predicted water levels",
-            "Great Britain generation mix and carbon-intensity forecast",
-            "USGS river flow and water level over the past day",
-            "Modeled air pollution: US AQI and particles",
-            "Official GitHub, Cloudflare, and npm service status",
-            "NOAA buoy wave height, dominant period, and direction",
-            "U.S. Treasury daily par yields by maturity",
-            "Public GitHub stable releases, npm latest tags and recent PyPI uploads",
-            "NOAA OVATION aurora forecast: North & South polar maps + meridian profile",
-            "NASA DSCOVR EPIC full-disk sunlit Earth photography, contact sheet & timelapse",
-            "NOAA SWPC D-RAP global HF radio absorption 3D globe, 2D terminator map & band rail",
-            "NASA/JPL CNEOS bolide archive: 3D airburst globe, UTC timeline & atmospheric profile",
-            "NASA Exoplanet Archive nearby systems (<=15 pc): 2.5D HZ orbits, 3D star map & comparator",
-            "NASA/JPL CAD close approaches: 3D Earth-Moon NEO corridor, TDB range & hazard matrix",
-            "USGS 1-minute ground magnetometers (CMO/BOU/TUC): coils, 3D hodogram & GIC dB/dt",
-            "USNO/IERS Bulletin A polar wobble gimbal, 3D Chandler helix, UT1-UTC & day length",
-            "NOAA NDBC/NCEI DART deep-ocean tsunami buoys, 3D abyssal risers & Tohoku 2011 ref",
-            "Global 00Z/12Z upper-air radiosonde Skew-T/Log-P, wind hodograph & 3D wind spiral",
-            "NASA MGS MOLA 16-ppd Mars 3D terrain relief (Olympus Mons & Hebes Chasma) + transects",
-            "NASA/GSFC 3D solar eclipse umbra globe, corona/ring optics & 2027/2024 ground tracks",
-            "NOAA AOML Global Drifter Program live Iridium buoys, 3D ocean globe & eddy current roses",
-            "NASA Marshall 140-year sunspot butterfly spectrogram, 3D solar magnetic dynamo & cycle lab",
-            "Cassini UVIS 3D Saturn ring system optical depth, EUV occultation laser & gap optics",
-            "Perseverance RIMFAX Jezero 3D GPR trench & Apollo 15/17 lunar borehole thermal lab",
-            "2.5D MDF socket patch-bay with NetAPI threat join, PID FD spine & radial port matrix",
-            "Drag-orbit 3D path-jitter optical tunnel, split-horizon DNS prism & TLS/RDAP chamber",
-            "Concentric hex-cell container honeycomb, Linux cgroup v2 PSI scope & port topology",
-            "Drag-orbit 3D hexagonal ARP/NDP subnet floor, OUI vendor ledger & new-MAC sonar",
-            "OTLP critical-path span engine, interactive latency wind tunnel & kernel lockbreaker",
-            "Split-horizon 4-lane log burst spectrogram, EWMA+MAD Z-score radar & redacted stream",
-            "RIPEstat BGP/RPKI & IODA v2: 16x16 /8 Hilbert churn matrix & Jacquard AS-path loom",
-            "CISA KEV + FIRST EPSS: 3D stepped exploitation gravity well & munitions cartridge rack",
-            "Tor Project Onionoo: 3D Guard/Middle/Exit torus, circuit chords & Nakamoto ASN gauge",
-            "Certificate Transparency RFC 6962: 3D binary Merkle pyramid, CA press & xn-- watch",
-            "Mempool.space: 3D isometric hydraulic fee-strata block press & confirmation quarry",
-            "OONI Explorer: 3D geological censorship fault-plane core samples & test matrix",
-            "RFC 5905 UDP/123 SNTP chronometer escapement dial, Allan stability & 13-root hex",
-            "Event Horizon Telescope 2017 M87* (u,v) aperture, live PSF synthesis & 3D baselines",
-            "NMDB neutron monitors & 3D Pierre Auger 25ns Cherenkov air-shower tank cascade",
-            "Fintraffic Baltic/Finland AIS Admiralty basin with 19.47° Kelvin wakes & quay berth",
-            "Zero-network pure-Rust Goertzel 50/60 Hz ENF phasor synchroscope & deviation spiral",
-            "BfS ODL / EURDEP ambient gamma 3D NaI(Tl) scintillation crystal & autoradiograph",
-            "SDR rtl_tcp / wideband I/Q 3D resonant-cavity RF mesa, I/Q constellation & waterfall",
-            "NASA JPL Deep Space Network 3D parabolic Cassegrain dish gantries & -170dBm rack",
-            "Agentless 42U datacenter 3D chassis elevation, NDJSON fleet forge & ToR fabric",
-            "NOAA/NSIDC paired polar ice concentration, seasonal extent and historical comparison",
-            "Live Kystverket Norway & Fintraffic Gulf of Finland commercial AIS + US coastal lanes",
-            "NOAA ETOPO 2022 3D seafloor canyon relief & linked Monterey/Hudson transects",
-            "NASA Kepler Q2 photometry, per-passage waterfall and phase-folded transit light curves",
-            "USGS 2019 Ridgecrest 3D subsurface finite-fault slip replay & first-week aftershock catalog",
-            "Whodis v2 domain investigation: 3D attribution citadel, 6-axis diagnostics radar, DNS/stack & pivot graph",
-            "NASA Wind/WAVES RAD2 3D volumetric RF spectrogram terrain, spectrum & channel history",
-            "NASA AERONET 3D dispersive optical crystal prism, 5-band AOD pillars & UTC observations",
-            "EIA 2024 solar eclipse 3D generation-mix prism bank, signed storage wells & hourly curves",
-            "NOAA NDBC 46026 3D ocean spectral energy ridge waterfall, frequency slice & swell partitions",
-            "2018 Kilauea 3D acoustic infrasound relief (FIS8/HLE7), spectrum slice & 10s RMS",
-            "1999 Cascadia slow-slip 3D geodetic displacement table, coastline & E/N/U daily traces",
-            "USGS 3DEP 3D Sierra Nevada cutaway terrain with paired WY22/WY23 SNOTEL snow towers",
-            "JWST NIRISS & Hubble WFC3 3D WASP-39b native transmission rails, error crosses & magnifier",
-            "ZTF Type Ia DR1 3D signed g/r/i supernova photometry chamber, negative baselines & S/N",
-        ];
-        DESCRIPTIONS[self as usize]
-    }
-
     pub fn source_key(self) -> Option<&'static str> {
         match self {
             Self::OceanCargo => Some("ocean_ais"),
@@ -686,9 +208,6 @@ pub fn render(buf: &mut Buffer, rect: Rect, kind: Kind, state: &SceneState) {
         Kind::SierraSnow => crate::sierra_snow::render(buf, rect, state),
         Kind::Wasp39 => crate::wasp39::render(buf, rect, state),
         Kind::Supernova => crate::supernova::render(buf, rect, state),
-        other if crate::ext_registry::is_ext_kind(other) => {
-            crate::ext_registry::render(buf, rect, other, state)
-        }
         Kind::SocketMatrix
         | Kind::PathPrism
         | Kind::PodForge
@@ -710,6 +229,10 @@ pub fn render(buf: &mut Buffer, rect: Rect, kind: Kind, state: &SceneState) {
         | Kind::RfFoundry
         | Kind::DsnNow
         | Kind::FleetRack => crate::ext_registry::render(buf, rect, kind, state),
+        other => {
+            let instrument = crate::observatories::get(other).expect("registered channel renderer");
+            (instrument.render)(buf, rect, state);
+        }
     }
 }
 
@@ -837,6 +360,17 @@ fn observed_feed<'a>(
     Some((snapshot, usize::from(snapshot.error.is_some())))
 }
 
+// Compact panes and their mouse hit tests must choose the same presentation.
+fn show_track_map(rect: Rect, kind: Kind, snapshot: &Snapshot, table: bool) -> bool {
+    !table
+        && (rect.height >= 11
+            || snapshot.points.first().is_some_and(|p| match kind {
+                Kind::Satellites => p.orbit.is_some(),
+                Kind::Flights => p.aircraft.is_some(),
+                _ => false,
+            }))
+}
+
 fn satellite_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     let Some((snapshot, top)) = observed_feed(buf, rect, state, "satellites") else {
         return;
@@ -854,9 +388,7 @@ fn satellite_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
         crate::pass_radar::render(buf, area, &snapshot.points, idx, obs, state.ascii);
         return;
     }
-    if !track.table
-        && (rect.height >= 11 || snapshot.points.first().is_some_and(|p| p.orbit.is_some()))
-    {
+    if show_track_map(rect, Kind::Satellites, snapshot, track.table) {
         let area = Rect::new(
             rect.x,
             rect.y + top as u16,
@@ -969,13 +501,7 @@ fn flight_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
         crate::pass_radar::render(buf, area, &snapshot.points, idx, obs, state.ascii);
         return;
     }
-    if !track.table
-        && (rect.height >= 11
-            || snapshot
-                .points
-                .first()
-                .is_some_and(|p| p.aircraft.is_some()))
-    {
+    if show_track_map(rect, Kind::Flights, snapshot, track.table) {
         let area = Rect::new(
             rect.x,
             rect.y + top as u16,
@@ -1027,14 +553,17 @@ fn flight_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     list_hint(buf, rect, state, track.table);
 }
 
+fn list_tour_pill(rect: Rect, top: usize) -> Option<Rect> {
+    (rect.width >= 26 && rect.height as usize > top)
+        .then(|| Rect::new(rect.right().saturating_sub(7), rect.y + top as u16, 6, 1))
+}
+
 fn draw_list_tour_pill(buf: &mut Buffer, rect: Rect, top: usize, locked: bool, state: &SceneState) {
     use crate::theme::{AMBER, BAR, BASE, TEAL, bold, write};
     use ratatui::style::Modifier;
-    if rect.width < 26 || rect.height as usize <= top {
+    let Some(pill) = list_tour_pill(rect, top) else {
         return;
-    }
-    let y = rect.y + top as u16;
-    let pill = Rect::new(rect.right().saturating_sub(7), y, 6, 1);
+    };
     let tag = if locked { "[LOCK]" } else { "[TOUR]" };
     let style = if state.reduced_color {
         if locked {
@@ -1074,7 +603,7 @@ pub(crate) fn tracked_list_hits(
     if track.radar {
         return (None, Vec::new());
     }
-    if !track.table {
+    if show_track_map(rect, kind, snapshot, track.table) {
         let map = Rect::new(
             rect.x,
             rect.y + top as u16,
@@ -1084,8 +613,7 @@ pub(crate) fn tracked_list_hits(
         let pill = crate::maps::tour_pill_rect(map);
         return ((!pill.is_empty()).then_some(pill), Vec::new());
     }
-    let tour = (rect.width >= 26 && rect.height as usize > top)
-        .then(|| Rect::new(rect.right().saturating_sub(7), rect.y + top as u16, 6, 1));
+    let tour = list_tour_pill(rect, top);
     let pad = if kind == Kind::Satellites { 3 } else { 2 };
     let rows = (rect.height as usize).saturating_sub(top + pad);
     let offset = track.index(snapshot, state.tick);

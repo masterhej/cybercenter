@@ -14,6 +14,7 @@ pub enum MouseAction {
     None,
     FocusPane(usize),
     FocusRail(usize),
+    Navigate(crate::layout::Navigation),
     ToggleFullscreen(usize),
     CycleLayout,
     CycleTheme,
@@ -126,6 +127,7 @@ impl MouseState {
 fn click_action(target: HitTarget) -> MouseAction {
     match target {
         HitTarget::Pane(index) => MouseAction::FocusPane(index),
+        HitTarget::Navigate(target) => MouseAction::Navigate(target),
         HitTarget::RailSlot(index) => MouseAction::FocusRail(index),
         HitTarget::LayoutPill => MouseAction::CycleLayout,
         HitTarget::ThemePill => MouseAction::CycleTheme,
@@ -149,7 +151,10 @@ fn click_action(target: HitTarget) -> MouseAction {
 
 fn double_click_action(target: HitTarget) -> MouseAction {
     match target {
-        HitTarget::Pane(index) | HitTarget::RailSlot(index) => MouseAction::ToggleFullscreen(index),
+        HitTarget::Pane(index) => MouseAction::ToggleFullscreen(index),
+        HitTarget::Navigate(crate::layout::Navigation::Result(_)) => {
+            MouseAction::Navigate(crate::layout::Navigation::Open)
+        }
         _ => click_action(target),
     }
 }

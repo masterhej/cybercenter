@@ -188,12 +188,12 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &HarborSnapshot, sel: usize, c: 
             )
         },
     );
-    let txt = format!(
-        " {} | VESSELS {} | {}",
-        snap.region_badge,
-        snap.vessels.len(),
-        cur
-    );
+    let mut txt = format!(" {} | VESSELS {}", snap.region_badge, snap.vessels.len());
+    let available = usize::from(r.width) - if r.width >= 96 { 24 } else { 0 };
+    if txt.len() + cur.len() + 3 <= available {
+        txt.push_str(" | ");
+        txt.push_str(&cur);
+    }
     write(buf, row(r, 1), &txt, bold(MINT));
     if r.width >= 96 {
         let mode = if c.pinned { "LOCK" } else { "SCAN" };
@@ -260,7 +260,7 @@ fn render_holo(
         },
     ) {
         if let Some(v) = snap.vessels.get(sel) {
-            let s = format!(
+            let mut s = format!(
                 " MMSI {} | {} ({}) | {:.2}°N {:.2}°E | SOG {} | DEST {} ",
                 v.mmsi,
                 v.name,
@@ -270,6 +270,12 @@ fn render_holo(
                 speed_text(v.sog_kt),
                 destination_text(v)
             );
+            if s.len() + 4 > usize::from(r.width) {
+                s = format!(" {}  {}  {}", v.name, v.class, speed_text(v.sog_kt));
+            }
+            if s.len() + 4 > usize::from(r.width) {
+                s = format!(" {:.16}  {}", v.name, speed_text(v.sog_kt));
+            }
             write(
                 buf,
                 Rect::new(r.x + 2, r.y + r.height - 2, r.width.saturating_sub(4), 1),
@@ -564,32 +570,39 @@ fn render_ascii_visits(buf: &mut Buffer, r: Rect, snap: &HarborSnapshot) {
 }
 
 fn render_ascii(buf: &mut Buffer, r: Rect, snap: &HarborSnapshot, sel: usize, view: usize) {
-    write(
-        buf,
-        row(r, 0),
-        " HARBOR CLOCKWORK (ASCII) BALTIC / FINLAND AIS",
-        bold(TEAL),
-    );
     if view == 1 {
+        write(buf, row(r, 0), " VESSEL           PORT  BERTH", bold(TEAL));
         render_ascii_visits(buf, r, snap);
         return;
     }
-    for (i, v) in snap
-        .vessels
-        .iter()
-        .take(usize::from(r.height.saturating_sub(2)))
-        .enumerate()
-    {
-        let s = format!(
-            "{} {:<16} {:<9} {:>5} COG {:>4} -> {}",
-            if i == sel { ">" } else { " " },
-            v.name,
-            v.class,
-            speed_text(v.sog_kt),
-            course_text(v.cog_deg),
-            destination_text(v)
-        );
-        write(buf, row(r, i as u16 + 1), &s, fg(MINT));
+    let title = match r.width {
+        ..=34 => "  VESSEL          SPEED",
+        35..=54 => "  VESSEL           CLASS      SPEED",
+        _ => "  VESSEL           CLASS      SPEED     COG  DEST",
+    };
+    write(buf, row(r, 0), title, bold(TEAL));
+    let rows = usize::from(r.height.saturating_sub(1));
+    let start = sel
+        .saturating_sub(rows / 2)
+        .min(snap.vessels.len().saturating_sub(rows));
+    for (i, v) in snap.vessels.iter().skip(start).take(rows).enumerate() {
+        let selected = start + i == sel;
+        let mark = if selected { ">" } else { " " };
+        let speed = speed_text(v.sog_kt);
+        let mut s = if r.width < 35 {
+            format!("{mark} {:<14.14} {speed:>6}", v.name)
+        } else {
+            format!("{mark} {:<16.16} {:<9.9} {speed:>6}", v.name, v.class)
+        };
+        if r.width >= 55 {
+            s.push_str(&format!(
+                " COG {:>4}  {}",
+                course_text(v.cog_deg),
+                destination_text(v)
+            ));
+        }
+        let ink = if selected { bold(MINT) } else { fg(MUTED) };
+        write(buf, row(r, i as u16 + 1), &s, ink);
     }
 }
 

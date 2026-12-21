@@ -1,0 +1,8 @@
+url,raw_sha256
+https://rata.digitraffic.fi/api/v1/metadata/stations,e8ce1ed5d66e61759f13ec3c8e621c8fbd71ad849ff6bcb04c7bc389cb00936d
+https://rata.digitraffic.fi/api/v1/trains/2026-12-17/945,5b79b81ad60da478f7aaee508d7453396bd698128621d6e0d7f6dad59a370eb5
+https://rata.digitraffic.fi/api/v1/train-locations/2026-12-17/945,b0ecc2d2e7ce52d75b83915f044c719b6d58bf996d0fe6fe866bec6e3b2227a7
+https://rata.digitraffic.fi/api/v1/trains/2026-12-18/945,9dc825ef491b2b7e09e62ec7e779d54dd44cffb7d175a510185ed6fb0ee69a3a
+https://rata.digitraffic.fi/api/v1/train-locations/2026-12-18/945,9d820a2c1d17d30d1195ef27b448f85ac641e6ed9a172ce8501741fa04c4a6b8
+https://rata.digitraffic.fi/api/v1/trains/2026-12-19/945,4f7c709698f0510e03d48fb50290fbaaa758f6cbb227145fe1bd60214c1efa47
+https://rata.digitraffic.fi/api/v1/train-locations/2026-12-19/945,d89a0bd543923a7c1506e369cbfd9c6c57d308ba614d3c1bd2e96b76e91dc580

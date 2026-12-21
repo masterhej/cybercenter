@@ -18,6 +18,8 @@ if [ "$lizard_version" != "1.17.31" ]; then
 fi
 
 cargo fmt --all -- --check
+# Module declarations expanded by the channel catalog are invisible to cargo fmt.
+rustfmt --edition 2024 --check src/observatories/*.rs
 cargo clippy --all-targets -- -D warnings
 cargo test --all-targets
 "$lizard_bin" -l rust -C 10 -i 0 -w src tests
