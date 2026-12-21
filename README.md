@@ -7,7 +7,7 @@
 By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com"><strong>CYBERFRACTURE.COM</strong></a>.</p>
 
 <p>
-  <a href="https://github.com/masterhej/cybercenter/releases/latest/download/cybercenter-showcase.mp4"><img src="https://img.shields.io/badge/Showcase_Video-Watch_62s_1080p_Demo-00e5a0?style=for-the-badge&amp;logo=vlcmediaplayer&amp;logoColor=0b1114" alt="Watch 62s 1080p Showcase Video"></a>
+  <a href="https://github.com/masterhej/cybercenter/releases/download/v1.14.0/cybercenter-showcase.mp4"><img src="https://img.shields.io/badge/Showcase_Video-Watch_62s_1080p_Demo-00e5a0?style=for-the-badge&amp;logo=vlcmediaplayer&amp;logoColor=0b1114" alt="Watch 62s 1080p Showcase Video"></a>
   <a href="https://github.com/masterhej/cybercenter/releases/latest"><img src="https://img.shields.io/github/v/release/masterhej/cybercenter?style=for-the-badge&amp;color=38bdf8&amp;label=Release" alt="Latest Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-AGPL--3.0-8b5cf6?style=for-the-badge" alt="License AGPL-3.0-or-later"></a>
 </p>
@@ -39,7 +39,7 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
   <sub>
     <strong><a href="docs/cybercenter-showcase.mp4">▶ Open full 62-second 1080p @ 30 FPS showcase video (with audio — in-repo MP4)</a></strong>
     &nbsp;·&nbsp;
-    <a href="https://github.com/masterhej/cybercenter/releases/latest/download/cybercenter-showcase.mp4"><strong>Direct HD MP4 Download (Release)</strong></a>
+    <a href="https://github.com/masterhej/cybercenter/releases/download/v1.14.0/cybercenter-showcase.mp4"><strong>Direct HD MP4 Download (Release)</strong></a>
     &nbsp;·&nbsp;
     Music: <em>Kuiperwave (Kuiper Conflict)</em> — CYBER FRACTURE
   </sub>
@@ -54,7 +54,7 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
 
 Run `cybercenter --version` to check the installed release. Start `cybercenter --demo` to explore offline. Press `/` and type `ship` to open Shipping. Use `--ascii` on minimal terminals, `Z` for controls and `Q` `Q` to quit.
 
-The v1.14.0 downloads predate [Places](#find-a-place). To try it from this checkout, run `cargo run --locked -- --demo`, press `p` and type `Lake Erie`.
+Press `p` to open [Places](#find-a-place). Search for `Lake Erie`, press `F2` to explore nearby instruments and use `F3` to collect them on a new desk.
 
 > [!IMPORTANT]
 > Upgrading from an unversioned, v1 or v2 installed config? The first normal launch saves a backup as `config.toml.bak` and **replaces all old dashboards, per-widget settings and channel enablement** with the new defaults. Global preferences carry over. Version 3 configs keep their desks. To try the Library separately, pass `--config config.example.toml`. Saved edits go to the selected file. See [how upgrades work](docs/channel-library.md#configuration-and-upgrades).
@@ -73,18 +73,18 @@ curl -fsSL https://raw.githubusercontent.com/masterhej/cybercenter/main/install.
 irm https://raw.githubusercontent.com/masterhej/cybercenter/main/install.ps1 | iex
 ```
 
-- **Windows portable ZIP (no install):** extract [cybercenter-x86_64-pc-windows-msvc.zip](https://github.com/masterhej/cybercenter/releases/download/v1.14.0/cybercenter-x86_64-pc-windows-msvc.zip) and run `.\cybercenter.exe --demo`.
+- **Windows portable ZIP (no install):** extract [cybercenter-x86_64-pc-windows-msvc.zip](https://github.com/masterhej/cybercenter/releases/download/v1.15.0/cybercenter-x86_64-pc-windows-msvc.zip) and run `.\cybercenter.exe --demo`.
 - **Native Linux Distro Packages (`x86_64` & `aarch64` — swap `x86_64`/`amd64` for `aarch64`/`arm64` on ARM64):**
 
 ```bash
 # Arch Linux (.pkg.tar.zst)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.14.0/cybercenter-1.14.0-1-x86_64.pkg.tar.zst && sudo pacman -U cybercenter-1.14.0-1-x86_64.pkg.tar.zst
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.15.0/cybercenter-1.15.0-1-x86_64.pkg.tar.zst && sudo pacman -U cybercenter-1.15.0-1-x86_64.pkg.tar.zst
 
 # Debian / Ubuntu (.deb)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.14.0/cybercenter_1.14.0_amd64.deb && sudo apt install ./cybercenter_1.14.0_amd64.deb
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.15.0/cybercenter_1.15.0_amd64.deb && sudo apt install ./cybercenter_1.15.0_amd64.deb
 
 # Alpine Linux (.apk — compatible with apk 2.x and 3.x)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.14.0/cybercenter-1.14.0-r0-x86_64.apk && sudo apk add --allow-untrusted ./cybercenter-1.14.0-r0-x86_64.apk
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.15.0/cybercenter-1.15.0-r0-x86_64.apk && sudo apk add --allow-untrusted ./cybercenter-1.15.0-r0-x86_64.apk
 ```
 
 ### Build from Source (Rust 1.99+, Linux, macOS & Windows)

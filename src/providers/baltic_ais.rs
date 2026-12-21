@@ -250,7 +250,7 @@ pub(super) fn read(agent: &ureq::Agent, url: &str) -> Option<Arc<Vec<u8>>> {
 fn download(agent: &ureq::Agent, url: &str) -> Option<Vec<u8>> {
     agent
         .get(url)
-        .header("Digitraffic-User", "Cybercenter/1.14")
+        .header("Digitraffic-User", "Cybercenter/1.15")
         .config()
         .timeout_global(Some(Duration::from_secs(18)))
         .build()
