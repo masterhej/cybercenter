@@ -2,4 +2,5 @@
 /dist
 /.venv
 *.tmp
+__pycache__/
 

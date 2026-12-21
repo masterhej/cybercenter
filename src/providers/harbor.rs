@@ -1,7 +1,7 @@
-//! HARBOR CLOCKWORK — Verified keyless Fintraffic Digitraffic Marine AIS v1,
-//! explicitly badged `BALTIC / FINLAND AIS` (zero AISStream.io dependency!).
-//! Live vessel positions are never mixed with the demonstration quay schedule.
+//! Regional AIS from Fintraffic Digitraffic and Kystverket. The example
+//! quay timeline belongs solely to the original Finland demonstration.
 
+use super::ocean_ais::regions::{BASINS, Feed};
 use super::{baltic_ais as ais, ocean_ais};
 use std::{
     collections::BTreeMap,
@@ -15,6 +15,7 @@ const DEST_LIFE: i64 = 24 * 60 * 60;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub enum HarborSource {
     Demo,
+    Archive { as_of: i64 },
     Live { as_of: i64 },
     Unavailable,
 }
@@ -43,6 +44,7 @@ pub struct QuayVisit {
 #[derive(Clone, Debug)]
 pub struct HarborSnapshot {
     pub source: HarborSource,
+    pub place: usize,
     pub region_badge: &'static str,
     pub vessels: Vec<VesselFix>,
     pub visits: Vec<QuayVisit>,
@@ -50,9 +52,14 @@ pub struct HarborSnapshot {
 
 impl HarborSnapshot {
     pub fn unavailable() -> Self {
+        Self::unavailable_at(0)
+    }
+
+    pub(crate) fn unavailable_at(place: usize) -> Self {
         Self {
             source: HarborSource::Unavailable,
-            region_badge: "BALTIC / FINLAND AIS",
+            place,
+            region_badge: badge(place),
             vessels: Vec::new(),
             visits: Vec::new(),
         }
@@ -62,7 +69,7 @@ impl HarborSnapshot {
         let now = i64::try_from(now).unwrap_or(i64::MAX);
         match self.source {
             HarborSource::Live { as_of } => ais::is_fresh(now, as_of),
-            HarborSource::Demo | HarborSource::Unavailable => false,
+            HarborSource::Demo | HarborSource::Archive { .. } | HarborSource::Unavailable => false,
         }
     }
 }
@@ -132,13 +139,43 @@ fn fetch_metadata(agent: &ureq::Agent) -> Option<BTreeMap<u32, ais::Metadata>> {
     ais::raw_metadata(&bytes)
 }
 
-pub fn fetch_live(agent: &ureq::Agent) -> HarborSnapshot {
-    let now = super::now() as i64;
-    let Some(bytes) = ais::read(agent, ais::POSITIONS) else {
-        return HarborSnapshot::unavailable();
-    };
-    let table = cached_metadata(agent, now);
-    assemble(&bytes, &table, now)
+pub fn source_at(place: usize) -> &'static str {
+    match BASINS.get(place).map(|a| a.feed) {
+        Some(Feed::Kystverket) => ocean_ais::SOURCE,
+        Some(Feed::Fintraffic) => ais::SOURCE,
+        _ => "AIS UNAVAILABLE",
+    }
+}
+
+fn badge(place: usize) -> &'static str {
+    if place == 0 {
+        "BALTIC / FINLAND AIS"
+    } else {
+        BASINS.get(place).map_or("UNKNOWN BASIN", |a| a.place.name)
+    }
+}
+
+pub fn fetch_live_at(agent: &ureq::Agent, place: usize) -> HarborSnapshot {
+    match BASINS.get(place).map(|a| a.feed) {
+        Some(Feed::Kystverket) => ocean_ais::packet(agent).and_then(|bytes| {
+            let (as_of, reports) = ocean_ais::harbor_reports(&bytes, Some(super::now() as i64))?;
+            Some(norway(&reports, place, HarborSource::Live { as_of }))
+        }),
+        Some(Feed::Fintraffic) => ais::read(agent, ais::POSITIONS).and_then(|bytes| {
+            let table = cached_metadata(agent, super::now() as i64);
+            let now = super::now() as i64;
+            let (as_of, reports) = ais::positions(&bytes, now)?;
+            Some(finland(
+                &reports,
+                &table,
+                place,
+                HarborSource::Live { as_of },
+                now,
+            ))
+        }),
+        _ => None,
+    }
+    .unwrap_or_else(|| HarborSnapshot::unavailable_at(place))
 }
 
 fn vessel_class(code: Option<u8>) -> &'static str {
@@ -198,36 +235,109 @@ fn vessel_fix(p: ais::Position, table: &BTreeMap<u32, ais::Metadata>, now: i64) 
     }
 }
 
-fn inside_basin(p: &ais::Position) -> bool {
-    (59.6..=60.55).contains(&p.latest.lat) && (21.0..=27.2).contains(&p.latest.lon)
+fn finland(
+    reports: &[ais::Position],
+    table: &BTreeMap<u32, ais::Metadata>,
+    place: usize,
+    source: HarborSource,
+    now: i64,
+) -> HarborSnapshot {
+    let rows = reports.iter().filter_map(|&p| {
+        if !BASINS[place].contains(p.latest) {
+            return None;
+        }
+        let kind = table.get(&p.mmsi).and_then(|m| m.ship_type);
+        // Preserve the original all-class Finnish overview. Local charts
+        // require an identified passenger, cargo or tanker report.
+        if place != 0 && !matches!(kind, Some(60..=89)) {
+            return None;
+        }
+        Some((p.reported_at, vessel_fix(p, table, now)))
+    });
+    roster(rows, place, source)
 }
 
-fn assemble(bytes: &[u8], table: &BTreeMap<u32, ais::Metadata>, now: i64) -> HarborSnapshot {
-    let Some((as_of, reports)) = ais::positions(bytes, now) else {
-        return HarborSnapshot::unavailable();
-    };
-    let mut dedup = BTreeMap::<u32, ais::Position>::new();
-    for report in reports.into_iter().filter(inside_basin) {
+fn norway(
+    reports: &[ocean_ais::HarborReport],
+    place: usize,
+    source: HarborSource,
+) -> HarborSnapshot {
+    let rows = reports
+        .iter()
+        .filter(|(p, _, _)| BASINS[place].contains(p.latest))
+        .map(|(p, name, kind)| {
+            (
+                p.reported_at,
+                VesselFix {
+                    mmsi: p.mmsi,
+                    name: name.clone(),
+                    class: vessel_class(Some(*kind)),
+                    lat: p.latest.lat,
+                    lon: p.latest.lon,
+                    sog_kt: p.speed_kt,
+                    cog_deg: p.course_deg,
+                    port_dest: None,
+                },
+            )
+        });
+    roster(rows, place, source)
+}
+
+fn roster(
+    rows: impl Iterator<Item = (i64, VesselFix)>,
+    place: usize,
+    source: HarborSource,
+) -> HarborSnapshot {
+    let mut dedup = BTreeMap::<u32, (i64, VesselFix)>::new();
+    for (reported, vessel) in rows {
         if dedup
-            .get(&report.mmsi)
-            .is_none_or(|old| report.reported_at > old.reported_at)
+            .get(&vessel.mmsi)
+            .is_none_or(|(time, _)| reported > *time)
         {
-            dedup.insert(report.mmsi, report);
+            dedup.insert(vessel.mmsi, (reported, vessel));
         }
     }
     let mut latest: Vec<_> = dedup.into_values().collect();
-    latest.sort_by_key(|p| std::cmp::Reverse(p.reported_at));
+    latest.sort_by_key(|(time, _)| std::cmp::Reverse(*time));
     latest.truncate(16);
-    latest.sort_by_key(|p| p.mmsi);
+    latest.sort_by_key(|(_, v)| v.mmsi);
     HarborSnapshot {
-        source: HarborSource::Live { as_of },
-        region_badge: "BALTIC / FINLAND AIS",
-        vessels: latest
-            .into_iter()
-            .map(|p| vessel_fix(p, table, now))
-            .collect(),
+        source,
+        place,
+        region_badge: badge(place),
+        vessels: latest.into_iter().map(|(_, v)| v).collect(),
         visits: Vec::new(),
     }
+}
+
+const NORWAY: &[u8] = include_bytes!(concat!(
+    env!("OUT_DIR"),
+    "/ocean_ais/harbor-capture.json.zlib"
+));
+
+pub fn demo_harbor_at(place: usize) -> HarborSnapshot {
+    static CAPTURES: OnceLock<Vec<HarborSnapshot>> = OnceLock::new();
+    let basins = CAPTURES.get_or_init(|| {
+        let raw = crate::asset_codec::inflate_zlib(NORWAY);
+        let (stamp, reports) =
+            ocean_ais::harbor_reports(&raw, None).expect("pinned Kystverket basin");
+        let (as_of, rows, table) = ais::harbor_capture();
+        BASINS
+            .iter()
+            .enumerate()
+            .map(|(i, area)| match area.feed {
+                Feed::Fintraffic => {
+                    finland(&rows, &table, i, HarborSource::Archive { as_of }, as_of)
+                }
+                Feed::Kystverket => norway(&reports, i, HarborSource::Archive { as_of: stamp }),
+                Feed::Noaa(_) => unreachable!("no NOAA harbor provider"),
+            })
+            .collect()
+    });
+    basins
+        .get(place)
+        .cloned()
+        .unwrap_or_else(|| HarborSnapshot::unavailable_at(place))
 }
 
 pub fn demo_harbor() -> HarborSnapshot {
@@ -394,6 +504,7 @@ pub fn demo_harbor() -> HarborSnapshot {
     ];
     HarborSnapshot {
         source: HarborSource::Demo,
+        place: 0,
         region_badge: "BALTIC / FINLAND AIS",
         vessels,
         visits,
@@ -406,6 +517,13 @@ mod tests {
     use std::cell::Cell;
 
     const NOW: i64 = 1_736_899_200;
+
+    fn assemble(bytes: &[u8], table: &BTreeMap<u32, ais::Metadata>, now: i64) -> HarborSnapshot {
+        let Some((as_of, reports)) = ais::positions(bytes, now) else {
+            return HarborSnapshot::unavailable();
+        };
+        finland(&reports, table, 0, HarborSource::Live { as_of }, now)
+    }
 
     fn metadata_table() -> BTreeMap<u32, ais::Metadata> {
         ais::raw_metadata(
@@ -489,6 +607,49 @@ mod tests {
             assemble(stale.as_bytes(), &empty, NOW).source,
             HarborSource::Unavailable
         );
+    }
+
+    #[test]
+    fn each_local_basin_has_its_own_observed_sample() {
+        for (place, area) in BASINS.iter().enumerate() {
+            let capture = demo_harbor_at(place);
+            assert!(matches!(capture.source, HarborSource::Archive { .. }));
+            assert!(!capture.current(NOW as u64));
+            assert!(capture.visits.is_empty());
+            assert_eq!(capture.place, place);
+            assert!(
+                (1..=16).contains(&capture.vessels.len()),
+                "{}",
+                area.place.id
+            );
+            for fix in capture.vessels {
+                assert!(area.contains(ocean_ais::Fix {
+                    lat: fix.lat,
+                    lon: fix.lon
+                }));
+                if place != 0 {
+                    assert!(matches!(fix.class, "PASSENGER" | "CARGO" | "TANKER"));
+                }
+            }
+        }
+        assert_eq!(demo_harbor_at(usize::MAX).source, HarborSource::Unavailable);
+    }
+
+    #[test]
+    fn norway_cannot_turn_old_or_out_of_basin_data_into_live_fixes() {
+        let bytes = crate::asset_codec::inflate_zlib(NORWAY);
+        let place = BASINS.iter().position(|a| a.place.id == "bergen").unwrap();
+        let capture = demo_harbor_at(place);
+        let HarborSource::Archive { as_of } = capture.source else {
+            panic!("missing Norway capture");
+        };
+        assert!(ocean_ais::harbor_reports(&bytes, Some(as_of + 900)).is_none());
+        let (stamp, reports) = ocean_ais::harbor_reports(&bytes, Some(as_of)).unwrap();
+        let live = norway(&reports, place, HarborSource::Live { as_of: stamp });
+        assert!(live.current(as_of as u64));
+        assert_eq!(live.vessels.len(), capture.vessels.len());
+        assert!(live.visits.is_empty());
+        assert!(live.vessels.iter().all(|v| v.port_dest.is_none()));
     }
 
     #[test]

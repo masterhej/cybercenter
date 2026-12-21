@@ -1,6 +1,6 @@
 # Channel Library
 
-[Full directory and configuration keys](channel-index.md) · [Archive viewer guide](observatories.md) · [Main controls](../README.md#unified-wasd-controls--two-stage-focus)
+[Places](places.md) · [Full directory and configuration keys](channel-index.md) · [Archive viewer guide](observatories.md) · [Main controls](../README.md#unified-wasd-controls--two-stage-focus)
 
 ## Try Shipping
 
@@ -33,13 +33,26 @@ The numbers `1`–`6` refer to panes on screen. `Tab` and `Shift+Tab` step throu
 
 [![The Explore tab lists topics, collections and a channel preview](shot-explore.png)](shot-explore.png)
 
-Press `/` and start typing. Left and Right switch tabs while keeping the query. Up and Down select a result. Enter opens it, and Esc cancels. You can also click a result to preview and double-click to open.
+Press `/` and start typing. Left and Right switch tabs while keeping the query. Up and Down select a result. Enter opens it, and Esc cancels. You can also click a result to preview and double-click to open. Press `Tab` to carry the current search into Places.
 
 - **Explore** lists collections under each parent. Typing searches across topics, collections, channel names, custom titles on Home, configuration keys, descriptions and aliases. A shared collection appears once in the results. Add a parent name to choose the path.
 - **Channels A–Z** lists individual instruments. Opening one focuses it in a related collection.
 - **Favorites** follows the order in which you starred channels. Press `*` again to remove one. You can also open Favorites as a wall from the directory.
 
 Previewing uses existing data or a labeled sample. It does not start a live subscription for a result. Channels marked **OFF** stay searchable. Open one to go to Channels, press Space to enable it, then `Ctrl+S` to save.
+
+## Find a place
+
+[![Nearby locations on Lake Erie](shot-places.png)](shot-places.png)
+
+Press `p`. On an instrument with several locations you start within that instrument. Elsewhere you see all places. `Tab` switches scope. Search `Rhine`, `Lake Erie`, `Singapore` or a station code. Add `live` or `archive` to specify what to show. The preview stays offline. Press `X` after opening a place to see the source.
+
+- Press `F2` on a mapped result to search around that point. Press it again to restore your original query and selection. Click a pin to focus it. Click again to step through results at the same spot.
+- Press `Enter` on a single result to save it to the selected widget. Switching instruments opens the Library instance and preserves the starting desk.
+- Press `F3` on several results, even across different searches. `Ctrl+U` clears the search while keeping your selections. `Enter` opens a review where you can inspect each place, remove one with `Delete`, or change the desk name. Press `Enter` again to save an independent Command Grid. `Esc` returns to the selection screen.
+- Try the six [Water Atlas desks](../examples/water-atlas.toml), compare six sites in [Reef Atlas](../examples/reef-atlas.toml) or open all five [ethanol districts](../examples/ethanol-districts.toml) alongside the national series. The [source guide](location-sources.md) explains dates, projection, units, quality flags and coverage.
+
+To see how the same instrument works across collections, find **Coral Thermal Memory** under *Ocean → Reefs & ocean heat* or *Weather & Climate → Climate records*. **Ethanol Flow and Stock** appears under *Logistics → Freight & supply* and *Energy & Markets → Production & GDP*. A change to a Library instrument follows it through both paths. A panel saved in a separate desk keeps its own region.
 
 ## Personalize the wall
 
@@ -66,6 +79,18 @@ disabled_channels = ["matrix"]
 
 A preset passed via `--config` keeps its original desks. If it has no Home, opening a library wall adds Home in memory. Browsing alone leaves the file unchanged. The next saved change writes the current version of the preset.
 
+## Adding a location
+
+When a new site uses the same measurements, time controls and chart as an existing instrument, add a place to it. The station picker, Library, previews, maps, configuration and exports share the [place registry](../src/places.rs).
+
+1. **Check the observations.** Identify the source, usage terms, units, time zone, vertical reference and quality flags. Test both gaps and a known reading. If you cannot label a value reliably, omit it. Keep a traceable extract, update its source notes and credit the provider in [NOTICE](../NOTICE).
+2. **Give it a lasting ID.** Add `Place::new(id, name, region, detail, url)` to the instrument’s list. Keep the first entry as the existing default. Use `.aliases("…")` for alternate names, native spellings, nearby cities or station IDs. Add `.coords(latitude, longitude)` only for a documented station or representative point. Unmapped records remain searchable.
+3. **Connect the data.** Archive modules declare `PLACES` in the channel row and implement `Ctrl::locate(index)`. Keep the current selection when a user moves through that location’s observations. For a new live source, register its list in `places::list`. Include the location in the feed signature if it changes the request. An area selected from a single shared response can reuse that feed. Preserve missing fields and give offline samples their own dates.
+4. **Test two copies.** Save two places from the same instrument to one desk, reopen it and verify both the display and the source behind each. Use a narrow grid, a large plot and text mode. Confirm that opening the picker alone starts no requests.
+5. **Refresh the directories.** Run `cargo run --quiet --example catalog -- --write`, `cargo test --lib render_every_registered_place -- --ignored` and `./scripts/check.sh`. Review both generated indexes. `--places-json` supplies a machine-readable inventory. [Update the source index](location-sources.md#updating-the-directory) from that export.
+
+Use the configuration field shown in [Places](places.md). Most instruments use `place`. Tides, rivers and waves retain `coastal_station`, `river_station` and `wave_station` so existing station settings continue to work. Names may change. A saved location is identified by its channel key and place ID.
+
 ## Adding a channel
 
 The directory is defined in [src/catalog.rs](../src/catalog.rs). The app derives topic contents, breadcrumbs, overviews, aliases, search results, available channels and the index from that registry.
@@ -76,21 +101,21 @@ The [R&D review](rd-review.md) shows how a batch of 44 prototypes was checked fo
 2. **Register the instrument once.** Choose a unique, permanent configuration key. Add its display title, compact title, collection list, source capability, minimum usable size, search aliases and short description. Put the preferred collection first. Keep existing keys stable when moving or renaming items.
 3. **Connect its behavior.** Implement the renderer and any required source mapping, controller and keyboard hints. Declare the size needed for full annotations. Keep the plot or character effect visible in a [small grid tile](grid-graphics.md) and show missing data explicitly. Test the actual provider and controls separately from catalog membership.
 4. **Keep groups readable.** The current checks expect two to six collections per topic and two to six instruments per collection. Split a crowded group by use case. Give every collection a member as its lead. Overviews skip repeats.
-5. **Verify and document.** Add a search or routing test for new aliases and alternate paths. Test the small and wide layouts. Run `cargo run --quiet --example catalog -- --write` to refresh the index, then `./scripts/check.sh`. Review visual fixture changes when the catalog counts or order change.
+5. **Verify and document.** Add a search or routing test for new aliases and alternate paths. Test the small and wide layouts. Run `cargo run --quiet --example catalog -- --write` to refresh both indexes, then `./scripts/check.sh`. Review visual fixture changes when the catalog counts or order change.
 
 Existing Home configurations acquire missing catalog entries on load. Previously saved widget settings, Home choices and personal desk membership remain intact.
 
 ### Adding an offline archive viewer
 
-[Panama Canal Replay](../src/observatories/gatun_replay.rs) is a working example. One row in [the catalog](../src/catalog.rs) gives it a controller, renderer, controls, click targets and an entry under both parents of **Ports & canals**.
+[Canals & Locks Replay](../src/observatories/gatun_replay.rs) is a working example. One row in [the catalog](../src/catalog.rs) gives it a controller, renderer, controls, click targets and an entry under both parents of **Ports & canals**.
 
 ```rust
-GatunReplay(gatun_replay) => "gatun_replay", "PANAMA CANAL REPLAY", "GATUN",
-    [Ports], Archive, graphic(92, 26), "gatun lake elevation panama canal water transits shipping ship beam drought locks traffic",
-    "Panama Canal Authority daily Gatun levels and completed monthly transits by beam, Jan-Aug 2024";
+GatunReplay(gatun_replay, PLACES) => "gatun_replay", "CANALS & LOCKS REPLAY", "CANALS",
+    [Ports], Archive, graphic(92, 26), "gatun lake elevation panama canal water transits shipping ship beam drought locks traffic welland saint lawrence seaway montreal illinois ohio mississippi arkansas grain barge lock brittany bretagne france boats",
+    "Water levels and monthly vessel counts or grain tonnage in Panama, North America and Brittany";
 ```
 
-In this entry, `GatunReplay` is the Rust variant, `gatun_replay` in parentheses names the module, and the quoted key persists in settings. Keep the key even if you change the title or move the instrument. To share a viewer across unrelated collections, use a list such as `[WaterIce, Tides]`. To share an entire collection, give it multiple parent topics. Neither operation creates a second widget.
+In this entry, `GatunReplay` is the Rust variant, `gatun_replay` in parentheses names the module, the optional `PLACES` names its location list, and the quoted key persists in settings. Keep the key even if you change the title or move the instrument. To share a viewer across unrelated collections, use a list such as `[WaterIce, Tides]`. To share an entire collection, give it multiple parent topics. Neither operation creates a second widget.
 
 1. **Record the source.** In `src/providers/fixtures/<name>/` include a short README, source terms, a reproducible export and the smallest useful data slice. Preserve missing values, units and timestamps. Credit the original data and any transformations in [NOTICE](../NOTICE).
 2. **Pack the data.** List raw inputs in `OBSERVATIONS` in [build.rs](../build.rs), relative to the fixture root. The output retains the directory name so two providers can both ship `stations.csv`. Use `archive_text!`, `archive_labels!` or `archive_bytes!` to load them once on demand. Include already compressed `.z` files directly.

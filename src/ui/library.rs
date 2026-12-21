@@ -20,18 +20,74 @@ pub(super) fn draw(
     let area = frame.area();
     let scope = state.ops.workspace.library;
     let results = scope.items(&state.config, query);
-    let cursor = cursor.min(results.len().saturating_sub(1));
-    let item = results.get(cursor).copied();
     header(frame.buffer_mut(), area, query, hits);
     if area.height >= 14 {
         tabs(frame.buffer_mut(), row(area, 3), scope, query, hits);
     }
     let (list, detail) = regions(area);
+    if results.is_empty()
+        && let Some(places) = scope.place_fallback(query)
+    {
+        let cursor = cursor.min(places.len() - 1);
+        super::place_browser::panel(
+            frame,
+            state,
+            hits,
+            (list, detail),
+            &places,
+            cursor,
+            (None, query),
+        );
+        let label = if state.config.is_channel_disabled(places[cursor].kind) {
+            " Enter Channel settings "
+        } else {
+            " Enter Use place "
+        };
+        let line = row(area, area.height.saturating_sub(1));
+        theme::fill(frame.buffer_mut(), line, BAR);
+        buttons_row(
+            frame.buffer_mut(),
+            line,
+            &[
+                (label, Navigation::Open),
+                (" Tab Places ", Navigation::Places),
+                (" Esc Close ", Navigation::Close),
+            ],
+            hits,
+        );
+        return;
+    }
+    let cursor = cursor.min(results.len().saturating_sub(1));
+    let item = results.get(cursor).copied();
     draw_results(frame, list, state, &results, cursor, hits);
     if let Some(item) = item {
         details(frame, detail, state, raw, item, query);
     }
+    place_matches(frame.buffer_mut(), area, query, hits);
     footer(frame.buffer_mut(), area, state, item, hits);
+}
+
+fn place_matches(buf: &mut Buffer, area: Rect, query: &str, hits: &mut HitMap) {
+    if area.height < 10 || query.trim().is_empty() {
+        return;
+    }
+    let choices = crate::places::results(None, query);
+    if let Some(first) = choices.first() {
+        let noun = if choices.len() == 1 {
+            "place"
+        } else {
+            "places"
+        };
+        let text = format!(
+            " Tab   {} {noun}    /    {}   {} ",
+            choices.len(),
+            first.place().name,
+            first.kind.short()
+        );
+        let line = row(area, area.height - 2);
+        write(buf, line, &text, bold(MINT));
+        hits.push(line, HitTarget::Navigate(Navigation::Places));
+    }
 }
 
 fn tabs(buf: &mut Buffer, line: Rect, current: LibraryScope, query: &str, hits: &mut HitMap) {
@@ -402,7 +458,14 @@ fn details(
     }
 }
 
-fn text_block(frame: &mut Frame, area: Rect, y: u16, s: &str, color: Color, max: u16) -> u16 {
+pub(super) fn text_block(
+    frame: &mut Frame,
+    area: Rect,
+    y: u16,
+    s: &str,
+    color: Color,
+    max: u16,
+) -> u16 {
     let lines = dialogs::wrap_inspector_line(s.to_owned(), area.width as usize);
     let height = (lines.len() as u16)
         .min(max)
@@ -448,14 +511,20 @@ fn footer(buf: &mut Buffer, area: Rect, state: &ViewState, item: Option<Match>, 
             buttons.push((star, Navigation::Star));
         }
     }
+    buttons.push((" Tab Places ", Navigation::Places));
     buttons.push((" Esc Close ", Navigation::Close));
     buttons_row(buf, line, &buttons, hits);
-    if area.width >= 84 {
+    if area.width >= 96 {
         right(buf, line, " Up/Down Select   PgUp/Dn Scroll ", fg(MUTED));
     }
 }
 
-fn buttons_row(buf: &mut Buffer, line: Rect, buttons: &[(&str, Navigation)], hits: &mut HitMap) {
+pub(super) fn buttons_row(
+    buf: &mut Buffer,
+    line: Rect,
+    buttons: &[(&str, Navigation)],
+    hits: &mut HitMap,
+) {
     let mut x = line.x;
     for &(label, target) in buttons {
         let width = (label.len() as u16).min(line.right().saturating_sub(x));

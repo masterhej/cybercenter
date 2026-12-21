@@ -285,3 +285,191 @@ fn typed_samples_keep_their_sim_label_and_instrument_when_space_is_tight() {
     kitty::cleanup_on_exit(&mut std::io::sink());
     kitty::set_runtime_caps(GpuCaps::default());
 }
+
+fn place_plot(st: &ViewState, widget: &Widget, bounds: Rect) {
+    let raw = Sources::new();
+    let data = ready_demo_sources(st, widget, &raw);
+    let mut sc = scene(st, widget, &data);
+    sc.tiled = true;
+    let kind = widget.kind;
+    let id = crate::places::saved_id(widget);
+    holo::begin_frame(NATIVE, false, false, false);
+    kitty::set_viewport(bounds);
+    kitty::begin_instrument(kind, &widget.id);
+    let mut buf = ratatui::buffer::Buffer::empty(bounds);
+    scenes::render(&mut buf, bounds, kind, &sc);
+    let areas = holo::skip_rects(|rs| rs.to_vec());
+    assert!(!areas.is_empty(), "missing {kind:?} {id:?} at {bounds:?}");
+    // Some plots deliberately place text legends on the image. Require a
+    // visible reading above it and actual image output within the tile.
+    for r in &areas {
+        assert_eq!(r.intersection(bounds), *r, "{kind:?} {id:?}");
+    }
+    assert!(
+        bounds
+            .positions()
+            .any(|p| !areas.iter().any(|r| r.contains(p))
+                && buf[p].symbol().contains(char::is_alphanumeric)),
+        "no reading outside plot for {kind:?} {id:?}"
+    );
+    let mut image = Vec::new();
+    kitty::flush_pending(&mut image).unwrap();
+    assert!(
+        image.windows(7).any(|s| s == b"\x1b_Ga=T,"),
+        "no image transmitted for {kind:?} {id:?}"
+    );
+}
+
+#[test]
+fn every_place_channel_keeps_a_native_grid_preview_after_browsing() {
+    let mut st = tests::state();
+    for &kind in crate::catalog::PANELS {
+        let n = crate::places::list(kind).len();
+        if n == 0 {
+            continue;
+        }
+        let mut widget = Widget::new(kind, &st.config);
+        for index in [n - 1, 0] {
+            let selected = crate::places::Choice { kind, index };
+            selected.apply(&mut widget);
+            st.tracking.insert(widget.id.clone(), selected.tracking());
+            place_plot(&st, &widget, Rect::new(0, 0, 36, 10));
+        }
+    }
+    kitty::cleanup_on_exit(&mut std::io::sink());
+}
+
+#[test]
+#[ignore = "Render every geographic choice with compact graphics and tiny text"]
+fn render_every_registered_place() {
+    let mut st = tests::state();
+    let mut n = 0;
+    for &kind in crate::catalog::PANELS {
+        let mut widget = Widget::new(kind, &st.config);
+        for index in 0..crate::places::list(kind).len() {
+            let selected = crate::places::Choice { kind, index };
+            selected.apply(&mut widget);
+            st.tracking.insert(widget.id.clone(), selected.tracking());
+            place_plot(&st, &widget, Rect::new(0, 0, 42, 11));
+            let raw = Sources::new();
+            let data = ready_demo_sources(&st, &widget, &raw);
+            let mut sc = scene(&st, &widget, &data);
+            sc.tiled = true;
+            sc.ascii = true;
+            holo::begin_frame(GpuCaps::default(), true, false, false);
+            let r = Rect::new(0, 0, 22, 5);
+            let mut buf = ratatui::buffer::Buffer::empty(r);
+            scenes::render(&mut buf, r, kind, &sc);
+            finish_cells(&mut buf, r, true, false, st.palette());
+            let text: String = buf.content.iter().map(|c| c.symbol()).collect();
+            assert!(
+                text.is_ascii() && text.contains(char::is_alphanumeric),
+                "{kind:?} {}: {text:?}",
+                selected.place().id
+            );
+            n += 1;
+        }
+    }
+    kitty::cleanup_on_exit(&mut std::io::sink());
+    eprintln!("Verified {n} geographic choices");
+}
+
+#[test]
+fn station_previews_stay_distinct_and_no_custom_gauge_borrows_a_recording() {
+    for kind in [
+        Kind::Coastal,
+        Kind::RiverGauge,
+        Kind::WaveWatch,
+        Kind::DartTsunami,
+        Kind::SoundingDesk,
+        Kind::OceanDrifters,
+        Kind::Magnetometer,
+        Kind::HarborClockwork,
+        Kind::GridPulse,
+    ] {
+        let mut widget = Widget::new(kind, &Default::default());
+        let key = kind.source_key().unwrap();
+        let mut sample = |index| {
+            crate::places::Choice { kind, index }.apply(&mut widget);
+            let snap = instance_demo_shared(key, &widget, 42, 7);
+            assert!(
+                snap.error.is_none() && snap.has_observations(),
+                "{kind:?} {index}"
+            );
+            snap
+        };
+        let a = sample(0);
+        let b = sample(1);
+        assert!(!std::sync::Arc::ptr_eq(&a, &b));
+        assert!(std::sync::Arc::ptr_eq(&a, &sample(0)));
+        match kind {
+            Kind::Coastal => widget.coastal_station = Some("0000000".into()),
+            Kind::RiverGauge => widget.river_station = Some("00000000".into()),
+            Kind::WaveWatch => widget.wave_station = Some("00000".into()),
+            _ => continue,
+        }
+        let unknown = instance_demo_shared(key, &widget, 42, 7);
+        assert!(
+            unknown.error.is_some() && !unknown.has_observations(),
+            "{kind:?}"
+        );
+    }
+}
+
+#[test]
+fn regional_forecasts_keep_their_identity_and_source_in_the_same_frame() {
+    let kind = Kind::GridPulse;
+    let mut state = wall(&[kind, Kind::RiverGauge]);
+    let index = state.selected;
+    let widget = &mut state.config.dashboards[0].widgets[index];
+    let mut forecasts = Vec::new();
+    for region in [13, 18, 19, 17, 0] {
+        let choice = crate::places::Choice {
+            kind,
+            index: region,
+        };
+        choice.apply(widget);
+        let snap = instance_demo_shared("grid", widget, 8, 0);
+        let report = snap.grid.as_ref().unwrap();
+        assert_eq!(report.region_id, (region > 0).then_some(region as u8));
+        assert!(!report.periods.is_empty());
+        forecasts.push(snap);
+    }
+    let choice = crate::places::Choice { kind, index: 19 };
+    choice.apply(widget);
+    state.tracking.insert(widget.id.clone(), choice.tracking());
+    let raw = Sources::new();
+    let data = instance_snapshots(&state, index, &raw);
+    let source = widget_source_lines(&state, &data).join(" ");
+    assert!(source.contains("Energinet"), "{source}");
+    assert!(!source.contains("carbonintensity.org.uk"), "{source}");
+    assert_eq!(data.get("grid").unwrap().source, forecasts[2].source);
+}
+
+#[test]
+fn a_live_location_never_borrows_the_demo_while_waiting() {
+    let mut view = tests::state();
+    view.mode = Mode::Default;
+    let empty = Sources::new();
+    for &kind in crate::catalog::PANELS {
+        let Some(index) = crate::places::list(kind).len().checked_sub(1) else {
+            continue;
+        };
+        let mut widget = Widget::new(kind, &view.config);
+        for index in [0, index] {
+            let choice = crate::places::Choice { kind, index };
+            if choice.source() != crate::catalog::Source::Feed {
+                continue;
+            }
+            choice.apply(&mut widget);
+            let ready = ready_default_sources(&view, &widget, &empty);
+            for key in widget_source_keys(kind, view.mode).into_iter().flatten() {
+                assert!(ready.get(key).is_none(), "{kind:?} / {key}");
+            }
+            assert!(
+                widget_snapshots(&view, &widget, &empty).is_empty(),
+                "{kind:?}"
+            );
+        }
+    }
+}

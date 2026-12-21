@@ -10,7 +10,7 @@ use crate::{
     },
     ocean_cargo_ctrl::{CargoCtrl, SECTORS, Sector},
     palette::Palette,
-    providers::ocean_ais::{Class, Fix, Vessel},
+    providers::ocean_ais::{Class, Fix, Vessel, regions::chart},
 };
 type Point = (f32, f32);
 type Rgb = [u8; 3];
@@ -43,24 +43,16 @@ fn blend(a: Rgb, b: Rgb, t: f32) -> Rgb {
 }
 
 fn coast_rings(f: &PixelFb, s: Sector, zone: usize) -> Vec<Vec<Point>> {
-    let src = coasts();
-    src.split("#\n")
-        .nth(zone + 1)
-        .unwrap_or("")
-        .lines()
-        .map(|line| {
-            line.split_whitespace()
-                .filter_map(|pair| {
-                    let (x, y) = pair.split_once(',')?;
-                    let p = Fix {
-                        lon: x.parse::<f32>().ok()? / 10000.,
-                        lat: y.parse::<f32>().ok()? / 10000.,
-                    };
-                    Some(xy(f, project(p, s)))
-                })
-                .collect()
-        })
-        .collect()
+    chart(coasts(), zone, false, |fix| xy(f, project(fix, s)))
+}
+
+fn rivers(f: &mut PixelFb, p: &Palette, s: Sector, zone: usize) {
+    let water = color_rgb(p.secondary);
+    for path in chart(coasts(), zone, true, |fix| xy(f, project(fix, s))) {
+        for pair in path.windows(2) {
+            f.line_aa(pair[0], pair[1], water, 1.15, 1.6, 0.7, false);
+        }
+    }
 }
 
 fn coast_fill(f: &mut PixelFb, p: &Palette, s: Sector, zone: usize) {
@@ -117,6 +109,7 @@ pub(crate) fn plot_back(f: &mut PixelFb, p: &Palette, s: Sector, zone: usize) {
         0.10,
     );
     coast_fill(f, p, s, zone);
+    rivers(f, p, s, zone);
     for j in 0..=8 {
         let v = j as f32 / 8.;
         line(

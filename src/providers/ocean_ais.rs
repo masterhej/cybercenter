@@ -6,7 +6,13 @@ use serde::{
     de::{DeserializeOwned, IgnoredAny, MapAccess, SeqAccess, Visitor},
 };
 use sgp4::chrono::{DateTime, NaiveDateTime};
-use std::{collections::BTreeMap, time::Duration};
+use std::{
+    collections::BTreeMap,
+    sync::{Arc, Mutex, OnceLock},
+    time::{Duration, Instant},
+};
+
+pub(crate) mod regions;
 
 pub const URL: &str = "https://kystdatahuset.kystverket.no/ws/api/ais/realtime/geojson";
 pub const SOURCE: &str = "KYSTVERKET / NORWEGIAN AIS NETWORK";
@@ -215,35 +221,104 @@ pub(super) fn class(n: u8) -> Option<Class> {
     }
 }
 
-fn normalized(p: Properties, coordinates: &[Coordinate], clock: i64) -> Option<Vessel> {
-    let class = class(p.ship_type?)?;
-    if !(100_000_000..=999_999_999).contains(&p.mmsi) {
+impl Feature {
+    fn position(&self, clock: i64) -> Option<super::baltic_ais::Position> {
+        let p = &self.properties;
+        if self.geometry.kind != "LineString" || !(100_000_000..=999_999_999).contains(&p.mmsi) {
+            return None;
+        }
+        let reported_at = utc(p.date_time_utc.as_deref()?)?;
+        if !(-60..=MAX_REPORT_AGE).contains(&clock.saturating_sub(reported_at)) {
+            return None;
+        }
+        Some(super::baltic_ais::Position {
+            mmsi: p.mmsi,
+            reported_at,
+            latest: self.geometry.coordinates.last()?.0?,
+            speed_kt: p.speed.filter(|x| (0. ..102.3).contains(x)),
+            course_deg: p.cog.filter(|x| (0. ..360.).contains(x)),
+            heading_deg: p.true_heading.filter(|x| (0. ..360.).contains(x)),
+        })
+    }
+
+    fn normalized(&self, clock: i64) -> Option<Vessel> {
+        let p = &self.properties;
+        let class = class(p.ship_type?)?;
+        let pos = self.position(clock)?;
+        let coordinates = &self.geometry.coordinates;
+        let trail = coordinates[coordinates.len().saturating_sub(160)..]
+            .iter()
+            .map(|coord| coord.0)
+            .collect();
+        Some(Vessel {
+            name: vessel_name(p.ship_name.as_deref(), p.mmsi),
+            mmsi: pos.mmsi,
+            class,
+            reported_at: pos.reported_at,
+            latest: pos.latest,
+            trail,
+            speed_kt: pos.speed_kt,
+            course_deg: pos.course_deg,
+            heading_deg: pos.heading_deg,
+            length_m: p
+                .length
+                .filter(|x| (1. ..=500.).contains(x))
+                .map(|x| x.round() as u16),
+        })
+    }
+}
+
+// Sharing one chart feed among several basins must not multiply network
+// requests. A failed poll is also shared. A cached packet is still checked
+// against its original report times on every use.
+pub(super) struct DownloadCache(Mutex<Option<Download>>);
+struct Download {
+    attempted: Instant,
+    bytes: Option<Arc<Vec<u8>>>,
+}
+
+impl DownloadCache {
+    pub(super) const fn new() -> Self {
+        Self(Mutex::new(None))
+    }
+
+    pub(super) fn read(&self, load: impl FnOnce() -> Option<Vec<u8>>) -> Option<Arc<Vec<u8>>> {
+        let mut last = self.0.lock().ok()?;
+        if let Some(packet) = last.as_ref()
+            && packet.attempted.elapsed() < Duration::from_secs(40)
+        {
+            return packet.bytes.clone();
+        }
+        let attempted = Instant::now();
+        let bytes = load().map(Arc::new);
+        *last = Some(Download {
+            attempted,
+            bytes: bytes.clone(),
+        });
+        bytes
+    }
+}
+
+pub(super) type HarborReport = (super::baltic_ais::Position, String, u8);
+
+pub(super) fn harbor_reports(bytes: &[u8], now: Option<i64>) -> Option<(i64, Vec<HarborReport>)> {
+    let packet = collection::<Feature>(bytes)?;
+    if packet.kind != "FeatureCollection" {
         return None;
     }
-    let reported_at = utc(p.date_time_utc.as_deref()?)?;
-    if !(-60..=MAX_REPORT_AGE).contains(&clock.saturating_sub(reported_at)) {
-        return None;
-    }
-    let latest = coordinates.last()?.0?;
-    let trail = coordinates[coordinates.len().saturating_sub(160)..]
-        .iter()
-        .map(|coord| coord.0)
+    let clock = now.or_else(|| utc(packet.updated.as_deref()?))?;
+    let rows: Vec<_> = packet
+        .features
+        .into_iter()
+        .filter_map(|f| {
+            let ship_type = f.properties.ship_type.filter(|n| (60..90).contains(n))?;
+            let position = f.position(clock)?;
+            let name = vessel_name(f.properties.ship_name.as_deref(), position.mmsi);
+            Some((position, name, ship_type))
+        })
         .collect();
-    Some(Vessel {
-        name: vessel_name(p.ship_name.as_deref(), p.mmsi),
-        mmsi: p.mmsi,
-        class,
-        reported_at,
-        latest,
-        trail,
-        speed_kt: p.speed.filter(|x| (0. ..102.3).contains(x)),
-        course_deg: p.cog.filter(|x| (0. ..360.).contains(x)),
-        heading_deg: p.true_heading.filter(|x| (0. ..360.).contains(x)),
-        length_m: p
-            .length
-            .filter(|x| (1. ..=500.).contains(x))
-            .map(|x| x.round() as u16),
-    })
+    let as_of = rows.iter().map(|(p, _, _)| p.reported_at).max()?;
+    Some((as_of, rows))
 }
 
 pub fn parse(bytes: &[u8], as_of: i64, archive: bool) -> Option<OceanSnapshot> {
@@ -251,12 +326,7 @@ pub fn parse(bytes: &[u8], as_of: i64, archive: bool) -> Option<OceanSnapshot> {
     if c.kind != "FeatureCollection" {
         return None;
     }
-    let rows = c.features.into_iter().filter_map(|f| {
-        if f.geometry.kind != "LineString" {
-            return None;
-        }
-        normalized(f.properties, &f.geometry.coordinates, as_of)
-    });
+    let rows = c.features.iter().filter_map(|f| f.normalized(as_of));
     let mut by_id = BTreeMap::<u32, Vessel>::new();
     for v in rows {
         if by_id
@@ -274,10 +344,20 @@ pub fn parse(bytes: &[u8], as_of: i64, archive: bool) -> Option<OceanSnapshot> {
 }
 
 pub fn fetch(agent: &ureq::Agent, as_of: i64) -> Option<OceanSnapshot> {
-    fetch_from(agent, URL, as_of)
+    let bytes = packet(agent)?;
+    let mut snapshot = parse(&bytes, as_of, false)?;
+    // This receiver has no collection timestamp. For cached packets keep
+    // the latest actual observation time, never a later retrieval clock.
+    snapshot.as_of = snapshot.vessels.iter().map(|v| v.reported_at).max()?;
+    Some(snapshot)
 }
 
-fn fetch_from(agent: &ureq::Agent, url: &str, as_of: i64) -> Option<OceanSnapshot> {
+pub(super) fn packet(agent: &ureq::Agent) -> Option<Arc<Vec<u8>>> {
+    static PACKET: DownloadCache = DownloadCache::new();
+    PACKET.read(|| download(agent, URL))
+}
+
+fn download(agent: &ureq::Agent, url: &str) -> Option<Vec<u8>> {
     let mut response = agent
         .get(url)
         .config()
@@ -285,13 +365,12 @@ fn fetch_from(agent: &ureq::Agent, url: &str, as_of: i64) -> Option<OceanSnapsho
         .build()
         .call()
         .ok()?;
-    let data = response
+    response
         .body_mut()
         .with_config()
         .limit(BODY_LIMIT)
         .read_to_vec()
-        .ok()?;
-    parse(&data, as_of, false)
+        .ok()
 }
 
 const KYSTVERKET_ZLIB: &[u8] =
@@ -339,11 +418,23 @@ mod tests {
             .timeout_global(Some(Duration::from_secs(2)))
             .build()
             .into();
-        let result = fetch_from(&agent, &url, DEMO_AS_OF).unwrap();
+        let data = download(&agent, &url).unwrap();
+        let result = parse(&data, DEMO_AS_OF, false).unwrap();
         assert!(!result.archive);
         assert_eq!(result.vessels.len(), demo().vessels.len());
         drop(agent);
         worker.join().unwrap();
+    }
+
+    #[test]
+    fn multiple_widgets_share_a_single_poll_even_when_the_source_fails() {
+        let cache = DownloadCache::new();
+        let a = cache.read(|| Some(vec![1])).unwrap();
+        let b = cache.read(|| panic!("second request")).unwrap();
+        assert!(Arc::ptr_eq(&a, &b));
+        let failed = DownloadCache::new();
+        assert!(failed.read(|| None).is_none());
+        assert!(failed.read(|| panic!("retry too soon")).is_none());
     }
 
     #[test]
@@ -398,6 +489,7 @@ mod tests {
     }
 }
 
+pub const NOAA: &str = "https://coast.noaa.gov/accessais/";
 pub const NOAA_START: i64 = 1_736_899_200;
 pub const REPLAY_MINUTES: usize = 21;
 
@@ -458,34 +550,70 @@ fn us_vessel(r: &UsRecord, end: i64) -> Option<Vessel> {
     })
 }
 
+const NOAA_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("OUT_DIR"),
+    "/ocean_ais/noaa-20250115.json.zlib"
+));
+
+#[derive(Default)]
+struct Replay {
+    rows: Vec<UsRecord>,
+    frames: [OnceLock<OceanSnapshot>; REPLAY_MINUTES],
+}
+
 pub fn noaa(region: usize, minute: usize) -> &'static OceanSnapshot {
-    static DATA: std::sync::OnceLock<[[OceanSnapshot; REPLAY_MINUTES]; 2]> =
-        std::sync::OnceLock::new();
-    let d = DATA.get_or_init(|| {
-        let rows: Vec<UsRecord> =
-            serde_json::from_str(include_str!("fixtures/ocean_ais/noaa-20250115.json"))
-                .expect("pinned NOAA slice");
-        std::array::from_fn(|region| {
-            std::array::from_fn(|minute| {
-                let as_of = NOAA_START + minute as i64 * 60;
-                OceanSnapshot {
-                    as_of,
-                    archive: true,
-                    vessels: rows
-                        .iter()
-                        .filter(|r| r.region == region)
-                        .filter_map(|r| us_vessel(r, as_of))
-                        .collect(),
-                }
-            })
-        })
+    static DATA: OnceLock<BTreeMap<usize, Replay>> = OnceLock::new();
+    static EMPTY: OnceLock<Replay> = OnceLock::new();
+    let data = DATA.get_or_init(|| {
+        let raw = crate::asset_codec::inflate_zlib(NOAA_ZLIB);
+        let rows: Vec<UsRecord> = serde_json::from_slice(&raw).expect("pinned NOAA slice");
+        let mut recordings = BTreeMap::<usize, Replay>::new();
+        for row in rows {
+            recordings.entry(row.region).or_default().rows.push(row);
+        }
+        recordings
     });
-    &d[region.min(1)][minute.min(REPLAY_MINUTES - 1)]
+    let replay = data
+        .get(&region)
+        .unwrap_or_else(|| EMPTY.get_or_init(Replay::default));
+    let minute = minute.min(REPLAY_MINUTES - 1);
+    replay.frames[minute].get_or_init(|| {
+        let as_of = NOAA_START + minute as i64 * 60;
+        OceanSnapshot {
+            as_of,
+            archive: true,
+            vessels: replay
+                .rows
+                .iter()
+                .filter_map(|r| us_vessel(r, as_of))
+                .collect(),
+        }
+    })
 }
 
 #[cfg(test)]
 mod replay_tests {
     use super::*;
+    #[test]
+    fn every_noaa_replay_contains_its_own_reports_at_the_correct_time() {
+        for area in regions::SECTORS {
+            let regions::Feed::Noaa(region) = area.feed else {
+                continue;
+            };
+            assert!(noaa(region, 20).vessels.len() >= 3, "{}", area.place.id);
+            for minute in 0..REPLAY_MINUTES {
+                let snap = noaa(region, minute);
+                assert_eq!(snap.as_of, NOAA_START + minute as i64 * 60);
+                for v in &snap.vessels {
+                    assert!((0..=180).contains(&(snap.as_of - v.reported_at)));
+                    assert!(v.trail.iter().flatten().all(|p| area.contains(*p)));
+                    assert_eq!(v.trail.last(), Some(&Some(v.latest)));
+                }
+            }
+        }
+        assert!(noaa(usize::MAX, 20).vessels.is_empty());
+    }
+
     #[test]
     fn archive_uses_only_fixes_already_observed_and_has_both_regions() {
         assert_eq!(utc("2025-01-15T00:00:00Z"), Some(NOAA_START));

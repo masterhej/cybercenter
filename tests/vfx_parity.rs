@@ -983,6 +983,8 @@ fn rd_observatories_unified_holocore_slots_themes_and_examples() {
         "examples/sierra-snow.toml",
         "examples/wasp39.toml",
         "examples/supernova.toml",
+        "examples/swot-water.toml",
+        "examples/water-atlas.toml",
     ] {
         let pb = std::path::PathBuf::from(path);
         let cfg = Config::load(Some(&pb)).unwrap_or_else(|e| panic!("{path}: {e}"));
@@ -1084,3 +1086,38 @@ fn rd2_holocore_observatories_keep_single_canvas_and_exact_compact_receipts() {
 
 #[path = "vfx_parity/grid.rs"]
 mod grid;
+
+#[test]
+fn reconstructed_rd6_desks_use_one_quiet_canvas_and_preserve_compact_units() {
+    for (kind, needles) in [
+        (Kind::CoralThermalMemory, ["29.8300", "3.2929", "12.5871"]),
+        (Kind::EthanolFlowStock, ["991", "24,270", "BBL"]),
+        (Kind::RealGdpExpenditure, ["+2.4%", "-0.5%", "-4.61"]),
+    ] {
+        let mut state = build_state(
+            Some(kind),
+            ThemeId::PhosphorMint,
+            DeskLayout::ControlDesk,
+            0,
+        );
+        let a = render_gpu_direct(&state, 160, 46);
+        state.tick = 97;
+        let b = render_gpu_direct(&state, 160, 46);
+        assert_eq!(a.len(), 1, "{kind:?}");
+        assert_eq!(b.len(), 1, "{kind:?}");
+        assert!(a[0].rgb == b[0].rgb, "{kind:?} changed while locked");
+        state.ascii = true;
+        let mut term = Terminal::new(TestBackend::new(68, 15)).unwrap();
+        term.draw(|f| draw(f, &state, &BTreeMap::new())).unwrap();
+        let text: String = term
+            .backend()
+            .buffer()
+            .content
+            .iter()
+            .map(|c| c.symbol())
+            .collect();
+        for needle in needles {
+            assert!(text.contains(needle), "{kind:?}: {needle}: {text}");
+        }
+    }
+}

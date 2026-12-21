@@ -39,6 +39,8 @@ Usage: cybercenter [--demo | --live] [--config PATH] [--fps 1..60] [--seed N] [-
        cybercenter --version | -V
 
 /              Channel library   Type to search   Left/Right switch tabs   Enter open
+p              Places   Tab switch scope   F2 nearby   F3 mark for a desk   Enter review
+               Search by place, topic or station ID   Ctrl+U clear   Esc back
 \\              Toggle directory   H Home   * Favorite channel   Backspace previous wall
 WASD / Arrows  Move highlight, browse directory or operate engaged widget
 E / Enter      Open selection or engage widget   E again fullscreen   Esc back one level

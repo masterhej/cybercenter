@@ -47,6 +47,6 @@
  │                       │ │0  ▇████▅▄▃▃▃▃▃▅▇███▇▆▄▃▃▃▃▃▄▆████▇▄▃▃▃▃▃│ │   77.23 ⣇▄▄▌▟⠆▀▙⣦▐▄▄▄▌⠇▙▄⣴▄⠸⠸▄▄▌▄▖▙▟▐▝⣸ │ │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰·|··  RMS -10.3 dBFS │
  └───────────────────────┘ └─────────────────────────────────────────┘ └─────────────────────────────────────────┘ └──────────────────────────────────────────┘
  6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- WASD Move  E Full  / Library  \ Directory  * Favorite  H Home  R Replace  G Config  V Layout  C Theme  ~ Cmds  Z Help  QQ Quit           ▸ RUN  /  MINT · DESK
+ WASD Move  E Full  / Library  p Places  \ Directory  * Favorite  H Home  R Replace  G Config  V Layout  C Theme  ~ Cmds  Z Help  QQ Quit                 ▸ RUN
 
-Styled buffer FNV: 4653605b55a872b8
+Styled buffer FNV: 01128c7735b00135

@@ -14,7 +14,31 @@ cybercenter --demo --config examples/grid-graphics.toml
 | --- | --- |
 | [![The original six channels with text and dot plots](shot-grid-v1.13.0.png)](shot-grid-v1.13.0.png) | [![The same six channels with radar, detector tracks, port flows, battery demand, canyon relief and an ice core](shot-grid.png)](shot-grid.png) |
 
-## Results
+## Comparing locations
+
+Use `p` to choose a site or `F3` inside Places to mark several, then press `Enter` to review them. The [Water Atlas preset](../examples/water-atlas.toml) includes six gauges on one desk and six ports on another. Repeated instruments use location names in their tile headings. Each plot keeps its own observation times and scale.
+
+[![A six-panel Lake Erie comparison desk](shot-erie-desk.png)](shot-erie-desk.png)
+
+Run `cargo test --locked --lib render_every_registered_place -- --ignored --nocapture` to render the complete [directory](places.md). This check opens each site offline, verifies its compact image placement and exercises its 22×5 ASCII fallback. The regular suite also switches from the last site back to the first in each instrument.
+
+## Current Places and archive checks
+
+At 80×24 and 132×34 the 116-channel catalog has 104 instruments with graphics and 12 character effects. The default, waiting and error states also produced images for all 104 instruments at 132×34. The charts retain the underlying units in text mode.
+
+The Linux terminal check paged through all 116 channels in Kitty and Ghostty. Each showed all 108 expected image placements at 80×24 and all 115 at 132×34. Some instruments use more than one image. Both also showed content in all 116 panes at 132×34 with native graphics disabled. The separate Places check rendered all 3,699 selections in compact graphics and small text layouts. The historical comparison below uses earlier release catalogs.
+
+| Channel | Plot area at 80×24 | Plot area at 132×34 | Reading the tile |
+| --- | ---: | ---: | --- |
+| `swot_water` | 62% | 77% | Select the same satellite pass on the map and the height trace. Locations span lakes and river reaches. |
+| `ocean_drifters` | 75% | 85% | Each speed curve has its own label space. The map uses the locator's detailed coastlines and wraps the date line. |
+| `coral_thermal_memory` | 62% | 77% | The left calendar shows 2023, the right shows 2024. The cursor connects the two calendars to the annual curves. |
+| `ethanol_flow_stock` | 62% | 77% | Two separate axes distinguish daily production and ending stocks. The two gauges show fractions of the peaks for the selected place. |
+| `real_gdp_expenditure` | 62% | 77% | Signed bars extend from zero in percentage points. Quarter columns below show the annualized growth rate in percent. |
+
+[![Six regional comparisons of the two years of reef observations](shot-reef-atlas.png)](../examples/reef-atlas.toml)
+
+## Grid audit for v1.14.0
 
 The comparison uses the 112 channels in the v1.13.0 catalog. Each run selected successive channels in catalog order with the default controls, Phosphor Mint, seed 42 and 10×20 pixel cells. The tests capture the dashboard at tick 72. The numbers below count distinct channels that sent a native image. Twelve character effects draw directly in the cell buffer.
 
@@ -54,7 +78,7 @@ cargo test --locked --lib holo::kitty::tests
 
 For a manual check, use `cybercenter --demo` and `CYBERCENTER_GPU=off cybercenter --demo`. Switch pages, resize, open Help and close it again. A static image should reappear after an overlay or a resize. A healthy terminal should receive no further image traffic while that image is unchanged.
 
-## Per-channel review
+## Per-channel review for v1.14.0
 
 The two size columns give the **share of interior cells covered by native image placements** before and after the change. A 0% entry can still have text or a character chart. A lower percentage can leave room for readings, labels or controls. The visual check in the last column matters more than maximizing that percentage. **Text** marks a deliberate character effect.
 

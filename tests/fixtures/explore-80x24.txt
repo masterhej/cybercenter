@@ -1,26 +1,26 @@
- CHANNEL LIBRARY   112 instruments  /  39 collections                 Esc Close
+ CHANNEL LIBRARY   116 instruments  /  42 collections                 Esc Close
   / Search channels, topics, collections or keywords
 
   Explore   Channels A-Z   Favorites  Left / Right   Filter
 
-┌ RESULTS ─────────── 1 / 51 ┐  WEATHER & CLIMATE
-│ + Weather & Climate     18 │  18 channels   /   4 on overview
-│    Forecast & storms     5 │  WEATHER / AIR QUALITY / RIVER GAUGE / CARBON
-│    Air quality           2 │  HELIX
+┌ RESULTS ─────────── 1 / 54 ┐  WEATHER & CLIMATE
+│ + Weather & Climate     20 │  20 channels   /   4 on overview
+│    Forecast & storms     6 │  WEATHER / AIR QUALITY / RIVER GAUGES & LAKES /
+│    Air quality           2 │  CARBON HELIX
 │    Water & ice           6 │  Lead channel   /   WEATHER
-│    Climate records       5 │ ┌ PREVIEW ──────────────────────── DEMO PREVIEW ┐
-│ + Ocean                 17 │ │ San Francisco                    [TOUR] 1 / 3 │
+│    Climate records       6 │ ┌ PREVIEW ──────────────────────── DEMO PREVIEW ┐
+│ + Ocean                 18 │ │ San Francisco                    [TOUR] 1 / 3 │
 │    Shipping              2 │ │⡏⠉▀▀▘▗▟▀▀▗⢀⡀⡀▀▀▀⠉⢹ 18.0°C  Partly cloudy       │
 │    Ports & canals        2 │ │▀▀▀▀▐▘⢀▄▟▟▄▄⡥▌▀▀▀▀ Feels 17°  RH 62%           │
 │    Tides & waves         5 │ │▀▀▀▀▌⠠▀▀▀▀▀▀⠝▘▀▀▀▀ Wind 4.2 m/s                │
 │    Currents & ice        4 │ │▀▀▀▀▐⠻⠤⠤⠤⠤⠤⠟▗▌▀▀▀▀                             │
-│    Seafloor & hazards    5 │ │⣇⣀▀▀▀▝▜▄▄▄▄▛▘▀▀▀⣀⣸                             │
-│ + Earth & Physics       20 │ │  SUN    MON     TUE     WED     THU     FRI   │
-│    Geohazards            6 │ │▀▀⢀▄▄⣆▀▐▀▀⢤▄▄▖▀▐▀▀⣀▄▖▀▀▐▀▀▄⠂⠄▀▀▌▀▀⡔⠂▖▀▀▌▀⢀⢒⡂▖▀▀│
-│    Earth observation     5 │ │▀▀⠐⠒⠒⠁▀▐▀▀▝⠻⠋▘▀▐▀▀⠒⠒⠚▀▀▐▀⠰▜⠾⠇▀▀▌▀⠰⡶▚⠆▀▀▌▀▀⠾⠇⠇▀▀│
-│    Terrain & water       5 │ │ 21/14  24/16   20/13   18/12   22/15   23/16  │
+│    Reefs & ocean heat    2 │ │⣇⣀▀▀▀▝▜▄▄▄▄▛▘▀▀▀⣀⣸                             │
+│    Seafloor & hazards    5 │ │  SUN    MON     TUE     WED     THU     FRI   │
+│ + Earth & Physics       21 │ │▀▀⢀▄▄⣆▀▐▀▀⢤▄▄▖▀▐▀▀⣀▄▖▀▀▐▀▀▄⠂⠄▀▀▌▀▀⡔⠂▖▀▀▌▀⢀⢒⡂▖▀▀│
+│    Geohazards            6 │ │▀▀⠐⠒⠒⠁▀▐▀▀▝⠻⠋▘▀▐▀▀⠒⠒⠚▀▀▐▀⠰▜⠾⠇▀▀▌▀⠰⡶▚⠆▀▀▌▀▀⠾⠇⠇▀▀│
+│    Earth observation     6 │ │ 21/14  24/16   20/13   18/12   22/15   23/16  │
 └────────────────────────────┘ └───────────────────────────────────────────────┘
 
- Enter Open overview   Esc Close
+ Enter Open overview   Tab Places   Esc Close
 
-Styled buffer FNV: 486bf2244e0971a5
+Styled buffer FNV: 5a5b7892064f4d81

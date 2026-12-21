@@ -158,6 +158,16 @@ impl Stage {
         s
     }
 
+    /// Apply equal pixel scale on both axes without moving the world box centre.
+    pub fn fitted(mut self, area: Rect, (x, h, z): (f32, f32, f32)) -> Self {
+        let centre = self.at(x, h, z);
+        self.scale = fitted_scale(area, self.scale);
+        let moved = self.at(x, h, z);
+        self.origin.0 += centre.0 - moved.0;
+        self.origin.1 += centre.1 - moved.1;
+        self
+    }
+
     pub fn key(self) -> u64 {
         u64::from(self.cam.sin_y.to_bits()) << 32 | u64::from(self.cam.sin_p.to_bits())
     }
@@ -228,11 +238,7 @@ impl Dial {
     pub fn fitted(mut self, area: Rect) -> Self {
         // Preserve the centre of the world box, including the bars above
         // the clock face. The tilt of the camera determines foreshortening.
-        let centre = self.stage.at(0., 0.16, 0.);
-        self.stage.scale = fitted_scale(area, self.stage.scale);
-        let moved = self.stage.at(0., 0.16, 0.);
-        self.stage.origin.0 += centre.0 - moved.0;
-        self.stage.origin.1 += centre.1 - moved.1;
+        self.stage = self.stage.fitted(area, (0., 0.16, 0.));
         self
     }
     pub fn key(self) -> u64 {

@@ -245,9 +245,21 @@ pub struct RadarReport {
     pub radar_source: String,
 }
 
+/// Vertical reference for readings and predictions at one tide station.
+/// Existing snapshots predate support for local chart datums and use MLLW.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub enum CoastalDatum {
+    #[default]
+    Mllw,
+    Chart,
+    Lat,
+}
+
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct CoastalReport {
     pub station: String,
+    #[serde(default)]
+    pub datum: CoastalDatum,
     pub start: u64,
     pub end: u64,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -265,6 +277,9 @@ pub struct CoastalSample {
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct GridReport {
+    /// Grid Pulse place index. National GB generation reports leave this unset.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub region_id: Option<u8>,
     pub periods: Vec<GridPeriod>,
     pub mix: Option<GridMix>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

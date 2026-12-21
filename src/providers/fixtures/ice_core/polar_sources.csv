@@ -1,0 +1,6 @@
+file,url,raw_sha256
+gt4nat-noaa.txt,https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/vostok/gt4nat-noaa.txt,8dc3bbac466419a240ccb17ed715c3857c379745d24c5b3309fbce54fcc82f83
+deutnat-noaa.txt,https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/vostok/deutnat-noaa.txt,02f1d072409599577bb666e44989bfef6f43041324da26b272574dcf29742e40
+aicc2012taldice-noaa.txt,https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/aicc2012taldice-noaa.txt,66ecee7f2badca7684695b9ff75f1d600a06af8c9ebaa3673793c415616c77cc
+aicc2012edml-noaa.txt,https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/aicc2012edml-noaa.txt,217479225066676edd5b755c35cb59cdbac3efb0dcb59af856e585696e57454b
+aicc2012ngrip-noaa.txt,https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/aicc2012ngrip-noaa.txt,72ce125cfa764ce9b06756451b2876fbfdf8193a82c471cf2f364af9f4833384

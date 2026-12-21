@@ -1,0 +1,29 @@
+# Run cybercenter --demo --config examples/swot-water.toml
+version = 3
+theme = "phosphor_mint"
+fps = 24
+ticker = false
+audio_reactive = false
+fx_transitions = true
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "swot-water"
+name = "SWOT Water Levels"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "swot-water-1"
+kind = "swot_water"
+place = "victoria"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

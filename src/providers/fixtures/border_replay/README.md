@@ -1,17 +1,25 @@
 # BTS Border Crossing/Entry archive
 
-[Official BTS dataset keg4-3bc2](https://data.bts.gov/Research-and-Statistics/Border-Crossing-Entry-Data/keg4-3bc2), measured by CBP, downloaded 2026-12-20 UTC. Historical inbound counts, not unique vehicles/people, freight value, live waits, or outbound counts. Ports can cover multiple physical crossing points; exact port codes are retained. The nine displayed ports are a selection, not border-wide totals. April 2020 is shown against the same month in 2019 and 2025, not as a causal estimate.
+[US Bureau of Transportation Statistics dataset keg4-3bc2](https://data.bts.gov/Research-and-Statistics/Border-Crossing-Entry-Data/keg4-3bc2), measured by US Customs and Border Protection. The [dataset metadata](https://data.bts.gov/api/views/keg4-3bc2) identifies the license as Public Domain.
 
-The original snapshot has 5,126 unique rows with SHA-256 `5d3ce6f9920adde2532aab21b7b2e0082e101d384d42a285eb550421eccd10a0`. BTS periodically revises its public dataset, so a later download could legitimately differ. The recorded request was:
+The extract covers all 115 port codes returned for trucks, personal vehicle passengers and pedestrians in 2019, 2020 and 2025. These are historical inbound crossing counts. One person or truck may cross repeatedly. A port may represent several facilities. The [BTS FAQ](https://www.bts.gov/browse-statistical-products-and-data/statistical-products/border-crossingentry-data-faq) explains aggregation and reporting limits. No outbound counts, values of freight, waiting times or causal effects are inferred.
+
+The default nine-port view retains the same counts as the previous extract. Each port also appears once in 17 regional groups of four to nine. These groups help navigation and have no official significance. For code 3315 the state field is empty in the source and remains empty in the CSV. The grouping uses the [Chief Mountain crossing between Alberta and Montana](https://www.canada.ca/en/border-services-agency/news/2026/09/chief-mountain-port-of-entry-in-alberta-closes-for-the-season.html).
+
+The world locator marks each regional group at the BTS latitude and longitude of its initially selected port, the first code in its group. For each of the 17 ports, all rows in the [BTS source export](https://data.bts.gov/Research-and-Statistics/Border-Crossing-Entry-Data/keg4-3bc2) agreed on one coordinate pair. These are port-level reference points. BTS may combine several crossing facilities under a single code. The original nine-gateway comparison spans both borders and has no pin.
+
+## Reproduction
+
+Downloaded 2026-12-21 UTC. The export contained 9,340 distinct port/measure/month rows. The generator checks its SHA-256 before reshaping it into one row per port, measure and year. BTS can revise past releases. Check any difference before updating the digest.
 
 ```sh
 curl -fsSL --get 'https://data.bts.gov/resource/keg4-3bc2.csv' \
   --data-urlencode '$limit=50000' \
-  --data-urlencode "\$where=date between '2019-01-01T00:00:00' and '2025-12-31T23:59:59' and port_code in ('3801','3802','0901','3004','2304','2402','2506','2604','2504')" \
+  --data-urlencode "\$where=date_extract_y(date) in (2019,2020,2025) and measure in ('Trucks','Personal Vehicle Passengers','Pedestrians')" \
   --data-urlencode '$order=port_code,date,measure' -o bts.csv
-python tools/make_border_fixture.py bts.csv src/providers/fixtures/border_replay
+python3 tools/make_border_fixture.py bts.csv src/providers/fixtures/border_replay
 ```
 
-The three measures are separate and are not summed. A missing record stays blank, unlike a reported zero. Each year is a fixed 12-month calendar view.
+The three measures remain separate. Missing records stay blank and result in unavailable annual sums. The comparison ratios require a positive 2019 baseline.
 
-Three calendar-year sums were separately cross-checked against the [BTS 2025 annual release](https://www.bts.gov/newsroom/border-crossing-data-annual-release-2025): Laredo 2,945,388 inbound trucks; Otay Mesa 990,111 inbound trucks; and Buffalo Niagara Falls 205,882 pedestrian crossings. The release's personal-vehicle totals are vehicle crossings, not the personal-vehicle passenger measure shown here.
+Three calendar-year sums were cross-checked against the [BTS 2025 annual release](https://www.bts.gov/newsroom/border-crossing-data-annual-release-2025). Laredo reported 2,945,388 inbound trucks, Otay Mesa 990,111 inbound trucks and Buffalo Niagara Falls 205,882 pedestrian crossings. The personal-vehicle totals in the release represent vehicles, while the view tracks their passengers.

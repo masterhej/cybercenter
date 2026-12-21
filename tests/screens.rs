@@ -68,6 +68,7 @@ fn fixture(width: u16, height: u16, kind: &str) -> String {
             | "picker"
             | "shipping"
             | "directory"
+            | "places"
             | "explore"
             | "save-desk"
     ) {
@@ -115,6 +116,14 @@ fn fixture(width: u16, height: u16, kind: &str) -> String {
     state.screen = match kind {
         "save-desk" => Screen::SaveDesk {
             name: "Shipping desk".into(),
+        },
+        "places" => Screen::Places {
+            channel: None,
+            query: "Lake Erie".into(),
+            cursor: 2,
+            library: None,
+            near: None,
+            draft: Default::default(),
         },
         "explore" => Screen::Library {
             query: String::new(),
@@ -378,6 +387,7 @@ fn deterministic_screen_fixtures() {
         for kind in [
             "dashboard",
             "directory",
+            "places",
             "explore",
             "library",
             "collision",
@@ -438,6 +448,7 @@ fn all_screens_tolerate_tiny_terminals() {
         for kind in [
             "dashboard",
             "directory",
+            "places",
             "explore",
             "library",
             "shipping",

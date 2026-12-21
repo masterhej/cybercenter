@@ -1,4 +1,4 @@
-//! USGS observations, a relative-flow schematic and synchronized hydrographs.
+//! River and lake observations, a relative-flow schematic and synchronized hydrographs.
 use crate::{
     coastal_view::plot,
     config::RIVER_DEFAULT_STATION,
@@ -10,6 +10,7 @@ use crate::{
         pip, stage25d as stage,
     },
     model::{RiverReport, RiverSample, Snapshot},
+    providers::river,
     scenes::SceneState,
     theme::{self, BAR, GRID, MUTED, TEXT, bold, fg, right, row, write},
 };
@@ -19,6 +20,12 @@ use std::{cell::RefCell, sync::Arc};
 type Point = (f32, f32);
 const CHANNELS: [Channel; 2] = [Channel::Flow, Channel::Height];
 
+fn waiting(ctx: &SceneState) -> String {
+    let gauge = river::PLACES.get(crate::places::index(ctx));
+    let agency = gauge.map_or("USGS", |p| river::agency(p.id));
+    format!("Waiting for {agency} gauge")
+}
+
 pub(crate) fn render(buf: &mut Buffer, area: Rect, ctx: &SceneState) {
     let source = ctx.snapshots.get("river");
     let Some(report) = source
@@ -27,8 +34,13 @@ pub(crate) fn render(buf: &mut Buffer, area: Rect, ctx: &SceneState) {
     else {
         let note = source
             .and_then(|s| s.error.as_deref())
-            .unwrap_or("Waiting for USGS gauge");
-        write(buf, row(area, 0), &plot::source(note, ctx.ascii), fg(MUTED));
+            .map_or_else(|| waiting(ctx), str::to_owned);
+        write(
+            buf,
+            row(area, 0),
+            &plot::source(&note, ctx.ascii),
+            fg(MUTED),
+        );
         return;
     };
     let failed = source.is_some_and(|s| s.error.is_some());
@@ -71,6 +83,22 @@ enum Channel {
     Height,
 }
 
+fn metric(r: &RiverReport) -> bool {
+    river::agency(river::station_id(r)) != "USGS"
+}
+
+fn precision(r: &RiverReport) -> usize {
+    if metric(r) { 3 } else { 2 }
+}
+
+fn charts_for(r: &RiverReport) -> &'static [Channel] {
+    match (r.flow.is_empty(), r.height.is_empty()) {
+        (true, false) => &CHANNELS[1..],
+        (false, true) => &CHANNELS[..1],
+        _ => &CHANNELS,
+    }
+}
+
 impl Channel {
     fn series(self, r: &RiverReport) -> &[RiverSample] {
         match self {
@@ -78,30 +106,56 @@ impl Channel {
             Self::Height => &r.height,
         }
     }
-    fn label(self) -> (&'static str, Color) {
-        let pal = theme::pal();
+    fn ink(self) -> Color {
         match self {
-            Self::Flow => ("STREAMFLOW (cfs)", pal.primary),
-            Self::Height => ("GAUGE HEIGHT (ft)", pal.secondary),
+            Self::Flow => theme::pal().primary,
+            Self::Height => theme::pal().secondary,
         }
     }
-    fn key(self) -> &'static str {
+    fn label(self, r: &RiverReport) -> &'static str {
         match self {
+            Self::Flow if river::ten_minute_flow(r) => "10 MIN MEAN (m3/s)",
+            Self::Flow if river::mean_flow(&r.site) => "15 MIN MEAN (m3/s)",
+            Self::Flow if river::rated_flow(&r.site) => "RATED FLOW (m3/s)",
+            Self::Flow if metric(r) => "STREAMFLOW (m3/s)",
+            Self::Flow => "STREAMFLOW (cfs)",
+            Self::Height if river::elevation(r) => "ELEV NAVD 88 (ft)",
+            Self::Height if river::swiss(r) => "10 MIN MEAN (m ASL)",
+            Self::Height if river::nap(r) => "10 MIN MEAN (m NAP)",
+            Self::Height if metric(r) => "WATER LEVEL (m)",
+            Self::Height => "GAUGE HEIGHT (ft)",
+        }
+    }
+    fn key(self, r: &RiverReport) -> &'static str {
+        match self {
+            Self::Flow if river::ten_minute_flow(r) => "10M FLOW",
+            Self::Flow if river::mean_flow(&r.site) => "15M FLOW",
+            Self::Flow if river::rated_flow(&r.site) => "RATED FLOW",
             Self::Flow => "FLOW",
+            Self::Height if river::elevation(r) => "NAVD 88",
+            Self::Height if river::swiss(r) || river::nap(r) => "10M ELEV",
+            Self::Height if metric(r) => "LEVEL",
             Self::Height => "HEIGHT",
         }
     }
-    fn unit(self) -> &'static str {
-        match self {
-            Self::Flow => "cfs",
-            Self::Height => "ft",
+    fn unit(self, r: &RiverReport) -> &'static str {
+        match (self, metric(r)) {
+            (Self::Height, true) if river::swiss(r) => "m ASL",
+            (Self::Height, true) if river::nap(r) => "m NAP",
+            (Self::Flow, true) => "m3/s",
+            (Self::Height, true) => "m",
+            (Self::Flow, false) => "cfs",
+            (Self::Height, false) => "ft",
         }
     }
+    fn reading(self, r: &RiverReport, sample: &RiverSample) -> String {
+        format!("{:.*} {}", precision(r), sample.value, self.unit(r))
+    }
     fn current(self, r: &RiverReport) -> String {
-        let key = self.key();
+        let key = self.key(r);
         self.series(r).last().map_or_else(
             || format!("{key} unavailable"),
-            |s| format!("{key} {:.2} {}", s.value, self.unit()),
+            |s| format!("{key} {}", self.reading(r, s)),
         )
     }
     fn signature(self, r: &RiverReport) -> u64 {
@@ -116,9 +170,24 @@ impl Channel {
     }
 }
 
+// Keep the schematic comparable across agencies. Signed discharge can
+// reverse at tidal and backwater stations. The dots do not depict velocity.
+fn flow_speed(r: &RiverReport) -> f32 {
+    let Some(s) = r.flow.last().filter(|s| s.value != 0.0) else {
+        return 0.0;
+    };
+    let cfs = if metric(r) {
+        s.value / 0.3048_f64.powi(3)
+    } else {
+        s.value
+    };
+    cfs.abs().log10().max(0.1).copysign(cfs) as f32
+}
+
 fn signature(r: &RiverReport) -> u64 {
     holo::sig_hash(&[
         814,
+        u64::from(metric(r)),
         r.start,
         r.end,
         Channel::Flow.signature(r),
@@ -173,14 +242,25 @@ fn clock(s: &RiverSample) -> String {
     format!("{:02}:{:02}Z", s.time / 3600 % 24, s.time / 60 % 60)
 }
 
+fn archived(ctx: &SceneState) -> bool {
+    ctx.snapshots
+        .get("river")
+        .is_some_and(|snap| snap.source.starts_with("ARCHIVE "))
+}
+
 fn quality(s: &RiverSample, ctx: &SceneState, failed: bool) -> &'static str {
     if failed {
-        "stale"
-    } else if ctx.demo {
-        "simulated"
-    } else if ctx.clock.saturating_sub(s.time) > 5400 {
-        "stale"
-    } else if s.provisional {
+        return "stale";
+    }
+    if !archived(ctx) {
+        if ctx.demo {
+            return "simulated";
+        }
+        if ctx.clock.saturating_sub(s.time) > 5400 {
+            return "stale";
+        }
+    }
+    if s.provisional {
         "provisional"
     } else {
         "approved"
@@ -213,13 +293,47 @@ fn header_status(
     }
 }
 
-fn header(buf: &mut Buffer, r: Rect, ctx: &SceneState, report: &RiverReport, failed: bool) {
-    let name = if report.site.strip_prefix("USGS-") == Some(RIVER_DEFAULT_STATION) {
-        "POTOMAC / LITTLE FALLS"
-    } else {
-        &report.site
+fn gauge_title(ctx: &SceneState, report: &RiverReport, width: u16) -> String {
+    let id = river::station_id(report);
+    let Some(place) = river::place(id) else {
+        return report.site.clone();
     };
-    let title = format!("{name} / {}", if ctx.demo { "DEMO" } else { "USGS" });
+    let mut name = place.name.to_uppercase();
+    if ctx.ascii && !name.is_ascii() {
+        use unicode_normalization::UnicodeNormalization;
+        name = name.nfd().filter(char::is_ascii).collect();
+    }
+    let caption = if archived(ctx) {
+        let day = sgp4::chrono::DateTime::from_timestamp(report.start as i64, 0)
+            .map_or_else(String::new, |d| d.format("%Y-%m-%d").to_string());
+        if name.len() + 21 <= usize::from(width) {
+            format!("ARCHIVE {day} / {name}")
+        } else {
+            format!("ARCHIVE / {name}")
+        }
+    } else if ctx.demo {
+        return format!("{name} / DEMO");
+    } else {
+        name
+    };
+    let agency = river::agency(id);
+    let reference = if metric(report) {
+        format!("{agency} {id}")
+    } else {
+        report.site.clone()
+    };
+    let full = format!("{caption} / {} / {reference}", place.region);
+    if full.len() + 6 <= usize::from(width) {
+        full
+    } else if caption.len() + agency.len() + 8 <= usize::from(width) {
+        format!("{caption} / {agency}")
+    } else {
+        caption
+    }
+}
+
+fn header(buf: &mut Buffer, r: Rect, ctx: &SceneState, report: &RiverReport, failed: bool) {
+    let title = gauge_title(ctx, report, r.width);
     let room = usize::from(r.width).saturating_sub(title.chars().count() + 1);
     let status = header_status(ctx, report, failed, room);
     let status_width = status.chars().count();
@@ -248,19 +362,27 @@ fn header(buf: &mut Buffer, r: Rect, ctx: &SceneState, report: &RiverReport, fai
 fn indicators(buf: &mut Buffer, r: Rect, ctx: &SceneState, report: &RiverReport, failed: bool) {
     for (i, c) in CHANNELS.into_iter().enumerate() {
         let line = row(r, i as u16);
-        let (_, ink) = c.label();
+        let ink = c.ink();
         let data = c.series(report);
-        write(buf, line, &c.current(report), bold(ink));
+        let current = c.current(report);
+        write(buf, line, &current, bold(ink));
         if let Some(s) = data.last()
             && r.width >= 40
         {
-            let label = format!("{} / {}", clock(s), quality(s, ctx, failed));
+            let stamp = clock(s);
+            let label = format!("{stamp} / {}", quality(s, ctx, failed));
+            let label = if label.len() + current.len() < usize::from(line.width) {
+                label
+            } else {
+                stamp
+            };
             right(buf, line, &label, fg(MUTED));
         }
         if let Some(stats) = Stats::of(data) {
-            let name = if i == 0 { "FLOW" } else { "STAGE" };
+            let name = c.key(report);
+            let digits = precision(report);
             let label = format!(
-                "24H {name}  MIN {:.2}  AVG {:.2}  PEAK {:.2}",
+                "24H {name}  MIN {:.digits$}  AVG {:.digits$}  PEAK {:.digits$}",
                 stats.min, stats.avg, stats.peak
             );
             write(buf, row(r, i as u16 + 2), &label, fg(TEXT));
@@ -298,7 +420,11 @@ fn tile_reading(r: &RiverReport, width: u16) -> String {
         (None, _) => height,
         (_, None) => flow,
         (Some(f), Some(h)) if flow.len() + 3 + height.len() > usize::from(width) => {
-            format!("{:.2} cfs / {:.2} ft", f.value, h.value)
+            format!(
+                "{} / {}",
+                Channel::Flow.reading(r, f),
+                Channel::Height.reading(r, h)
+            )
         }
         _ => format!("{flow} / {height}"),
     }
@@ -306,18 +432,19 @@ fn tile_reading(r: &RiverReport, width: u16) -> String {
 
 fn tile(buf: &mut Buffer, r: Rect, ctx: &SceneState, report: &RiverReport, sig: u64) {
     let line = row(r, 1);
-    write(
-        buf,
-        line,
-        &Channel::Flow.current(report),
-        bold(theme::pal().primary),
-    );
-    right(
-        buf,
-        line,
-        &Channel::Height.current(report),
-        bold(theme::pal().secondary),
-    );
+    let flow = Channel::Flow.current(report);
+    let height = Channel::Height.current(report);
+    if flow.len() + height.len() < usize::from(line.width) {
+        write(buf, line, &flow, bold(theme::pal().primary));
+        right(buf, line, &height, bold(theme::pal().secondary));
+    } else {
+        theme::fields(
+            buf,
+            line,
+            &tile_reading(report, line.width),
+            bold(theme::pal().primary),
+        );
+    }
     let h = (r.height - 2) * 53 / 100;
     let upper = Rect::new(r.x, r.y + 2, r.width, h);
     hero(buf, upper, ctx, report, sig, upper.height >= 16);
@@ -342,7 +469,7 @@ fn recent(buf: &mut Buffer, r: Rect, report: &RiverReport) {
         let width = r.width / 2;
         let col = Rect::new(r.x + i as u16 * width, r.y, width, r.height);
         let series = channel.series(report);
-        let (label, ink) = channel.label();
+        let (label, ink) = (channel.label(report), channel.ink());
         write(buf, row(col, 1), label, fg(ink));
         for (j, s) in series
             .iter()
@@ -351,7 +478,7 @@ fn recent(buf: &mut Buffer, r: Rect, report: &RiverReport) {
             .enumerate()
         {
             let flag = if s.provisional { "P" } else { " " };
-            let text = format!("{} {:>10.2} {flag}", clock(s), s.value);
+            let text = format!("{} {:>10.*} {flag}", clock(s), precision(report), s.value);
             write(buf, row(col, j as u16 + 2), &text, fg(TEXT));
         }
         if r.height >= 3 {
@@ -368,14 +495,19 @@ fn recent(buf: &mut Buffer, r: Rect, report: &RiverReport) {
 }
 
 fn gap_limit(series: &[RiverSample]) -> u64 {
-    series
+    // Event-triggered reports can be much closer together than the regular
+    // observations. Use the upper quartile to estimate the usual cadence.
+    let mut gaps: Vec<_> = series
         .windows(2)
         .map(|pair| pair[1].time.saturating_sub(pair[0].time))
         .filter(|&gap| gap > 0)
-        .min()
-        .unwrap_or(900)
-        .saturating_mul(3)
-        .clamp(900, 7200)
+        .collect();
+    if gaps.is_empty() {
+        return 2700;
+    }
+    let index = (gaps.len() - 1) * 3 / 4;
+    let cadence = *gaps.select_nth_unstable(index).1;
+    cadence.saturating_mul(3).clamp(900, 7200)
 }
 
 fn readings(series: &[RiverSample]) -> impl Iterator<Item = (u64, f64)> + '_ {
@@ -388,14 +520,11 @@ fn charts(buf: &mut Buffer, r: Rect, ctx: &SceneState, report: &RiverReport, sig
     if !holo::grid::panel(buf, panel, ctx, sig, |p| dual(p, report)) {
         text_charts(buf, panel, ctx, report);
     }
-    for (i, c) in CHANNELS.into_iter().enumerate() {
-        let half = panel.height / 2;
-        let labels = Rect::new(
-            r.x,
-            r.y + i as u16 * half,
-            gutter,
-            half + if i == 1 { panel.height % 2 } else { 0 },
-        );
+    let channels = charts_for(report);
+    for (i, &c) in channels.iter().enumerate() {
+        let top = panel.height * i as u16 / channels.len() as u16;
+        let bottom = panel.height * (i + 1) as u16 / channels.len() as u16;
+        let labels = Rect::new(r.x, r.y + top, gutter, bottom - top);
         chart_scale(buf, labels, c, report);
     }
     let axis = row(r, r.height - 1);
@@ -415,14 +544,19 @@ fn charts(buf: &mut Buffer, r: Rect, ctx: &SceneState, report: &RiverReport, sig
 }
 
 fn chart_scale(buf: &mut Buffer, r: Rect, c: Channel, report: &RiverReport) {
-    let (label, ink) = c.label();
+    let (label, ink) = (c.label(report), c.ink());
     write(buf, row(r, 0), label, bold(ink));
     let Some(stats) = Stats::of(c.series(report)) else {
         write(buf, row(r, 1), "unavailable", fg(MUTED));
         return;
     };
     let mut tick = |y, name: &str, v: f64, color| {
-        write(buf, row(r, y), &format!("{name:<4} {v:.2}"), fg(color));
+        write(
+            buf,
+            row(r, y),
+            &format!("{name:<4} {v:.*}", precision(report)),
+            fg(color),
+        );
     };
     tick(1, "PEAK", stats.peak, TEXT);
     if r.height >= 3 {
@@ -439,13 +573,14 @@ fn chart_scale(buf: &mut Buffer, r: Rect, c: Channel, report: &RiverReport) {
 }
 
 fn text_charts(buf: &mut Buffer, panel: Rect, ctx: &SceneState, report: &RiverReport) {
-    for (i, c) in CHANNELS.into_iter().enumerate() {
+    let channels = charts_for(report);
+    for (i, &c) in channels.iter().enumerate() {
         let data = c.series(report);
         let Some(stats) = Stats::of(data) else {
             continue;
         };
-        let top = panel.y + panel.height * i as u16 / 2;
-        let bottom = panel.y + panel.height * (i as u16 + 1) / 2;
+        let top = panel.y + panel.height * i as u16 / channels.len() as u16;
+        let bottom = panel.y + panel.height * (i as u16 + 1) / channels.len() as u16;
         let area = Rect::new(panel.x, top, panel.width, bottom - top);
         with_braille(area, buf, ctx.ascii, ctx.reduced_color, |g| {
             for tick in 1..4 {
@@ -454,7 +589,7 @@ fn text_charts(buf: &mut Buffer, panel: Rect, ctx: &SceneState, report: &RiverRe
             g.grid_hline(0.0, GRID, 3);
             stats
                 .axes(report)
-                .braille(g, readings(data), gap_limit(data), c.label().1);
+                .braille(g, readings(data), gap_limit(data), c.ink());
         });
     }
 }
@@ -462,10 +597,11 @@ fn text_charts(buf: &mut Buffer, panel: Rect, ctx: &SceneState, report: &RiverRe
 // Reuse the shared gap-aware chart renderer, compositing both panes in one Kitty slot.
 fn dual(pix: &mut PixelFb, r: &RiverReport) {
     thread_local! {static PANE:RefCell<PixelFb>=RefCell::new(PixelFb::default());}
+    let channels = charts_for(r);
     PANE.with_borrow_mut(|pane| {
-        for (i, c) in CHANNELS.into_iter().enumerate() {
-            let top = pix.h * i / 2;
-            let bottom = pix.h * (i + 1) / 2;
+        for (i, &c) in channels.iter().enumerate() {
+            let top = pix.h * i / channels.len();
+            let bottom = pix.h * (i + 1) / channels.len();
             pane.resize_no_clear(pix.w, bottom - top);
             let data = c.series(r);
             if let Some(stats) = Stats::of(data) {
@@ -476,7 +612,9 @@ fn dual(pix: &mut PixelFb, r: &RiverReport) {
             pix.blit_fb(0, top, pane);
         }
     });
-    pix.hline_1px(pix.h / 2, color_rgb(theme::pal().edge), 0.95, 1);
+    if channels.len() > 1 {
+        pix.hline_1px(pix.h / 2, color_rgb(theme::pal().edge), 0.95, 1);
+    }
 }
 
 fn hydrograph(
@@ -492,7 +630,7 @@ fn hydrograph(
         pix,
         readings(series),
         gap_limit(series),
-        color_rgb(channel.label().1),
+        color_rgb(channel.ink()),
         false,
     );
 }
@@ -517,11 +655,7 @@ impl<'a> Flume<'a> {
             stage: Stats::of(&r.height),
             flow: Stats::of(&r.flow),
             rating,
-            speed: r
-                .flow
-                .last()
-                .filter(|s| s.value > 0.0)
-                .map_or(0.0, |s| s.value.log10().max(0.1) as f32),
+            speed: flow_speed(r),
         }
     }
     fn fraction(&self) -> Option<f32> {
@@ -535,7 +669,7 @@ impl<'a> Flume<'a> {
         if self.rating { 0.62 } else { 1.0 }
     }
     fn phase(&self, tick: u64) -> f32 {
-        if self.speed > 0.0 {
+        if self.speed != 0.0 {
             stage::anim_phase(tick, PERIOD)
         } else {
             0.0
@@ -568,7 +702,7 @@ impl<'a> Flume<'a> {
         self.streams(&view, phase, |a, b, tip, shear| {
             let ink = stage::lerp_rgb(secondary, primary, shear);
             pix.line_aa(a, b, ink, 0.52, 1.9, 0.33 + 0.37 * shear, true);
-            if self.speed > 0.0 {
+            if self.speed != 0.0 {
                 pix.dot_glow(tip.0, tip.1, ink, 1.1, 5.0, 0.9, true);
                 pix.pixel_blip(tip.0, tip.1, ink, color_rgb(pal.text), 2);
             }
@@ -584,7 +718,12 @@ impl<'a> Flume<'a> {
             // Whole traversals per phase prevent a position jump at wrap.
             let turns = (self.speed * 10.0 * shear).round();
             let offset = (pip::mix64(i + 1) & 65535) as f32 / 65536.0;
-            line(p(0.0), p(1.0), p((offset + turns * phase).fract()), shear);
+            line(
+                p(0.0),
+                p(1.0),
+                p((offset + turns * phase).rem_euclid(1.0)),
+                shear,
+            );
         }
     }
 
@@ -627,47 +766,72 @@ impl<'a> Flume<'a> {
         pip::put_pal_text(
             buf,
             row(r, 0),
-            "SCHEMATIC CHANNEL / RELATIVE FLOW",
+            if self.flow.is_none() {
+                "SCHEMATIC / RELATIVE LEVEL"
+            } else {
+                "SCHEMATIC CHANNEL / RELATIVE FLOW"
+            },
             pal.text,
             true,
             ascii,
         );
         self.staff_labels(buf, Rect { height: top, ..r }, ascii);
         if self.rating {
-            let title = match (self.flow, self.stage) {
-                (Some(_), Some(_)) if pairs(self.report).next().is_some() => {
-                    "24H RATING / STAGE ft x FLOW cfs"
-                }
-                (Some(_), Some(_)) => "NO PAIRS WITHIN 300s",
-                (Some(_), None) => "24H FLOW DISTRIBUTION / cfs",
-                _ => "24H STAGE DISTRIBUTION / ft",
-            };
-            pip::put_pal_text(buf, row(r, top), title, pal.secondary, true, ascii);
+            let title = self.plot_title();
+            pip::put_pal_text(buf, row(r, top), &title, pal.secondary, true, ascii);
+        }
+    }
+
+    fn plot_title(&self) -> String {
+        let flow = Channel::Flow.unit(self.report);
+        let height = Channel::Height.unit(self.report);
+        match (self.flow, self.stage) {
+            (Some(_), Some(_)) if pairs(self.report).next().is_some() => {
+                let label = if river::swiss(self.report) || river::nap(self.report) {
+                    "ELEV"
+                } else {
+                    "STAGE"
+                };
+                format!("24H RATING / {label} {height} x FLOW {flow}")
+            }
+            (Some(_), Some(_)) => "NO PAIRS WITHIN 300s".into(),
+            (Some(_), None) => format!("24H FLOW DISTRIBUTION / {flow}"),
+            _ if river::elevation(self.report) => "24H ELEVATION / NAVD 88 ft".into(),
+            _ if river::swiss(self.report) || river::nap(self.report) => {
+                format!("24H ELEVATION / {height}")
+            }
+            _ => format!("24H STAGE DISTRIBUTION / {height}"),
         }
     }
 
     fn staff_labels(&self, buf: &mut Buffer, r: Rect, ascii: bool) {
         let top = r.height;
         let pal = theme::pal();
-        let width = (r.width / 4).max(13);
+        let width = (r.width / 4).max(16).min(r.width);
         let staff = Rect::new(r.right() - width, r.y, width, top);
         let label = |buf: &mut Buffer, y, text: &str| {
             pip::put_pal_right(buf, row(staff, y), text, pal.text, true, ascii)
         };
+        let digits = precision(self.report);
         if let (Some(stats), Some(s)) = (self.stage, self.report.height.last()) {
             if stats.peak > stats.min && top >= 7 {
-                label(buf, top / 6, &format!("PEAK {:.2}", stats.peak));
-                label(buf, top * 5 / 6, &format!("24H MIN {:.2}", stats.min));
+                label(buf, top / 6, &format!("PEAK {:.digits$}", stats.peak));
+                label(buf, top * 5 / 6, &format!("24H MIN {:.digits$}", stats.min));
                 if top >= 10 {
                     let avg = (f32::from(top) * (0.855 - 0.68 * stats.fraction(stats.avg))) as u16;
                     label(
                         buf,
                         avg.clamp(top / 6 + 1, top * 5 / 6 - 1),
-                        &format!("AVG {:.2}", stats.avg),
+                        &format!("AVG {:.digits$}", stats.avg),
                     );
                 }
             }
-            label(buf, top - 1, &format!("NOW {:.2} ft", s.value));
+
+            label(
+                buf,
+                top - 1,
+                &format!("LAST {}", Channel::Height.reading(self.report, s)),
+            );
         } else {
             label(buf, top - 1, "NO STAGE");
         }
@@ -930,7 +1094,7 @@ impl Flume<'_> {
             }
             self.streams(&v, phase, |a, b, p, _| {
                 g.line(pt(a), pt(b), pal.secondary, 3);
-                if self.speed > 0.0 {
+                if self.speed != 0.0 {
                     g.dot(p.0.into(), p.1.into(), pal.primary, 4);
                 }
             });
@@ -1139,16 +1303,17 @@ mod tests {
     }
 
     #[test]
-    fn small_positive_flows_move_but_zero_stays_still() {
+    fn signed_flows_move_but_zero_stays_still() {
         let mut snap = sample();
         let r = Arc::make_mut(snap.river.as_mut().unwrap());
         let frame = |r: &RiverReport, tick| {
             let f = Flume::new(r, false);
             pixels(|p| f.draw(p, signature(r), f.phase(tick)))
         };
-        for value in [0.0, 0.01, 1.0] {
+        for value in [-27.0, -0.01, 0.0, 0.01, 1.0] {
             r.flow.last_mut().unwrap().value = value;
-            assert_eq!(frame(r, 0) != frame(r, PERIOD / 4), value > 0.0);
+            assert_eq!(frame(r, 0) != frame(r, PERIOD / 4), value != 0.0);
+            assert_eq!(flow_speed(r).is_sign_negative(), value.is_sign_negative());
         }
     }
 
@@ -1160,8 +1325,8 @@ mod tests {
         for id in crate::palette::ThemeId::ALL {
             theme::with_palette(id.palette(), || {
                 assert!(keys.insert(signature(r)));
-                assert_eq!(Channel::Flow.label().1, id.palette().primary);
-                assert_eq!(Channel::Height.label().1, id.palette().secondary);
+                assert_eq!(Channel::Flow.ink(), id.palette().primary);
+                assert_eq!(Channel::Height.ink(), id.palette().secondary);
                 pixels(|p| Flume::new(r, true).draw(p, signature(r), 0.0));
                 pixels(|p| dual(p, r));
             });
@@ -1230,5 +1395,181 @@ mod tests {
     #[test]
     fn river_ascii_tiny_and_gpu() {
         check_modes("river", sample(), render, 2, "PEAK");
+    }
+    #[test]
+    fn extra_telemetry_does_not_break_hourly_agency_reports() {
+        let snap = river::archive("AU-113006A").unwrap();
+        let report = snap.river.as_ref().unwrap();
+        assert!(gap_limit(&report.flow) >= 3600);
+        for height in [10, 14] {
+            let text = screen(snap.clone(), 40, height, false);
+            assert!(text.contains("RATED FLOW 53.144 m3/s"), "{text}");
+            assert!(text.contains("LEVEL 1.883 m"), "{text}");
+        }
+    }
+
+    #[test]
+    fn archived_gauges_show_units_and_capture_day() {
+        for (id, title, unit, source) in [
+            ("CA-08MF005", "FRASER / HOPE", "WATER LEVEL (m)", "ECCC"),
+            (
+                "FR-F700000103",
+                "SEINE / PARIS",
+                "STREAMFLOW (m3/s)",
+                "Hub'Eau",
+            ),
+            ("DE-25700100", "RHINE / KAUB", "STREAMFLOW (m3/s)", "WSV"),
+            ("UK-2200TH", "THAMES / READING", "15 MIN MEAN (m3/s)", "EA"),
+            (
+                "NZ-FERNHILL",
+                "NGARURORO / FERNHILL",
+                "RATED FLOW (m3/s)",
+                "HBRC",
+            ),
+            (
+                "CZ-200100",
+                "VLTAVA / PRAHA CHUCHLE",
+                "STREAMFLOW (m3/s)",
+                "CHMI",
+            ),
+            (
+                "AU-143001C",
+                "BRISBANE / SAVAGES CROSSING",
+                "RATED FLOW (m3/s)",
+                "WMIP",
+            ),
+            ("09379900", "LAKE POWELL", "ELEV NAVD 88 (ft)", "USGS"),
+        ] {
+            let snap = river::archive(id).unwrap();
+            check_modes("river", snap.clone(), render, 2, unit);
+            for gpu in [true, false] {
+                let text = screen(snap.clone(), 160, 50, gpu);
+                for expected in [title, unit, source, "ARCHIVE 2026-12-20", "provisional"] {
+                    assert!(text.contains(expected), "{id} missing {expected}");
+                }
+                assert!(!text.contains("stale") && !text.contains("simulated"));
+                if id == "09379900" {
+                    assert!(text.contains("FLOW unavailable"));
+                    assert!(text.contains("24H ELEVATION / NAVD 88 ft"));
+                } else {
+                    assert!(!text.contains("cfs") && !text.contains(" ft"));
+                    assert!(text.contains("24H RATING / STAGE m x FLOW m3/s"));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn dutch_gauges_distinguish_rated_flow_ten_minute_means_and_nap() {
+        let snap = river::archive("NL-lobith_bovenrijn_tolkamer").unwrap();
+        check_modes("river", snap.clone(), render, 2, "10 MIN MEAN (m NAP)");
+        let text = screen(snap, 160, 50, false);
+        for label in [
+            "RATED FLOW (m3/s)",
+            "24H RATING / ELEV m NAP x FLOW m3/s",
+            "BOVENRIJN / LOBITH",
+            "RWS",
+        ] {
+            assert!(text.contains(label), "{text}");
+        }
+        let maas = screen(
+            river::archive("NL-maastricht_sintpieter").unwrap(),
+            160,
+            50,
+            false,
+        );
+        assert!(maas.contains("10 MIN MEAN (m3/s)"));
+        let lake = screen(
+            river::archive("NL-lemmer_ijsselmeer").unwrap(),
+            160,
+            50,
+            false,
+        );
+        assert!(lake.contains("24H ELEVATION / m NAP"));
+    }
+
+    #[test]
+    fn foen_displays_mean_intervals_and_sea_level_reference() {
+        let snap = river::archive("CH-2135").unwrap();
+        check_modes("river", snap.clone(), render, 2, "10 MIN MEAN (m ASL)");
+        let text = screen(snap, 160, 50, false);
+        for label in [
+            "10 MIN MEAN (m3/s)",
+            "24H RATING / ELEV m ASL x FLOW m3/s",
+            "AARE / BERN",
+            "FOEN",
+        ] {
+            assert!(text.contains(label), "{text}");
+        }
+        let lake = screen(river::archive("CH-2028").unwrap(), 160, 50, false);
+        assert!(lake.contains("LAC LEMAN / GENEVE"));
+        assert!(lake.contains("24H ELEVATION / m ASL"));
+        assert!(!lake.contains("NAVD 88"));
+    }
+
+    #[test]
+    fn single_channel_archives_show_only_the_observed_metric() {
+        for (id, source, title, unit, plot) in [
+            (
+                "SE-17",
+                "SMHI",
+                "RAKTFORS",
+                "STREAMFLOW (m3/s)",
+                "24H FLOW DISTRIBUTION / m3/s",
+            ),
+            (
+                "IE-22071",
+                "OPW",
+                "LOUGH LEANE",
+                "WATER LEVEL (m)",
+                "24H STAGE DISTRIBUTION / m",
+            ),
+        ] {
+            let snap = river::archive(id).unwrap();
+            check_modes("river", snap.clone(), render, 2, unit);
+            let text = screen(snap, 160, 50, false);
+            for expected in ["ARCHIVE 2026-12-20", source, title, unit, plot] {
+                assert!(text.contains(expected), "{id} missing {expected}");
+            }
+            assert!(!text.contains("24H RATING"));
+        }
+    }
+
+    #[test]
+    fn grid_archive_keeps_a_measurement_and_live_waits_for_the_selected_agency() {
+        let mut tracking = crate::tracking::Tracking::default();
+        tracking.place = river::PLACES.iter().position(|p| p.id == "DE-906").unwrap();
+        for (snap, expected) in [
+            (Snapshot::default(), "Waiting for WSV gauge"),
+            (
+                river::archive("DE-906").unwrap(),
+                "ARCHIVE / LAKE CONSTANCE",
+            ),
+        ] {
+            let data = BTreeMap::from([("river".into(), snap)]);
+            let mut state = test_scene(&data);
+            state.tracking = Some(&tracking);
+            state.tiled = true;
+            state.demo = true;
+            let area = Rect::new(3, 4, 38, 10);
+            for ascii in [false, true] {
+                state.ascii = ascii;
+                let caps = kitty::GpuCaps {
+                    mode: kitty::GpuMode::KittyDirect,
+                    cell_w: 4,
+                    cell_h: 8,
+                };
+                holo::begin_frame(caps, false, false, false);
+                let mut buf = Buffer::empty(area);
+                render(&mut buf, area, &state);
+                let text: String = buf.content.iter().map(|c| c.symbol()).collect();
+                assert!(text.contains(expected), "{text}");
+                if expected.starts_with("ARCHIVE") {
+                    assert!(text.contains("LEVEL ") && text.contains(" m"));
+                    assert!(!text.contains("DEMO"));
+                }
+                holo::begin_frame(Default::default(), false, false, false);
+            }
+        }
     }
 }

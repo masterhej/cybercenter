@@ -72,7 +72,7 @@ impl App {
 
     /// A self-contained --config preset may consist entirely of custom desks.
     /// Browsing it is read-only. Materialize the library only on first open.
-    fn catalog_index(&mut self) -> usize {
+    pub(super) fn catalog_index(&mut self) -> usize {
         if let Some(index) = self.view.config.catalog_index() {
             return index;
         }
@@ -306,6 +306,7 @@ impl App {
         self.view.notice.clear();
         let current = self.view.ops.workspace.library;
         match code {
+            KeyCode::Tab | KeyCode::BackTab => self.open_places(),
             KeyCode::Left => self.library_scope(current.step(-1)),
             KeyCode::Right => self.library_scope(current.step(1)),
             KeyCode::Char('*') => self.favorite(),
@@ -526,7 +527,10 @@ impl App {
     pub(super) fn overlay_mouse(&mut self, event: MouseEvent) {
         let search = matches!(
             self.view.screen,
-            Screen::Library { .. } | Screen::Picker { .. } | Screen::Commands { .. }
+            Screen::Library { .. }
+                | Screen::Places { .. }
+                | Screen::Picker { .. }
+                | Screen::Commands { .. }
         );
         if !search && !matches!(self.view.screen, Screen::SaveDesk { .. }) {
             return;
@@ -542,19 +546,34 @@ impl App {
             _ => {
                 let now = self.started.elapsed().as_millis() as u64;
                 if let MouseAction::Navigate(target) = self.mouse.handle(event, &self.hits, now) {
-                    self.navigate(target);
+                    self.navigate(target, event.column, event.row);
                 }
             }
         }
     }
 
-    pub(super) fn navigate(&mut self, target: crate::layout::Navigation) {
+    pub(super) fn navigate(&mut self, target: crate::layout::Navigation, col: u16, row: u16) {
         use crate::layout::Navigation::*;
         match target {
             Shortcut(code) => {
                 self.handle_desk_key(KeyEvent::new(code, event::KeyModifiers::NONE));
             }
             Scope(scope) => self.library_scope(scope),
+            Places => self.open_places(),
+            Nearby => self.toggle_nearby(),
+            MarkPlace => self.mark_place(),
+            RemovePlace => self.remove_place(),
+            ClearQuery => self.clear_place_text(),
+            PlaceScope(all) => self.place_scope(all),
+            PlaceFilter(label) => self.filter_places(label),
+            PlaceMap(area) => {
+                if let Some(i) =
+                    crate::ui::place_browser::map_pick(&self.view.screen, area, col, row)
+                {
+                    self.navigate(Result(i), col, row);
+                }
+            }
+            Close if matches!(self.view.screen, Screen::Places { .. }) => self.close_places(),
             Directory => self.toggle_directory(),
             Home => self.open_wall(Wall::Desk, None),
             Previous => self.previous_wall(),
@@ -572,7 +591,12 @@ impl App {
             }
             Close => self.return_screen(),
             Result(i) => match &mut self.view.screen {
+                Screen::Places { draft, .. } if draft.name.is_some() => {
+                    draft.cursor = i.min(draft.marks.len().saturating_sub(1));
+                    self.clear_targets();
+                }
                 Screen::Library { cursor, .. }
+                | Screen::Places { cursor, .. }
                 | Screen::Picker { cursor, .. }
                 | Screen::Commands { cursor, .. } => {
                     *cursor = i;

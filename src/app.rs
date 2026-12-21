@@ -1,4 +1,8 @@
 mod navigation;
+mod place_browser;
+mod place_desk;
+#[cfg(test)]
+mod place_tests;
 #[cfg(test)]
 mod workspace_tests;
 use crate::workspace::Wall;
@@ -208,10 +212,24 @@ impl App {
         let visible = self.view.visible_widget_indices();
         let widgets = self.view.widgets();
         self.feeds
-            .set_active_instances(visible.into_iter().map(|i| widgets[i].id.clone()));
+            .set_active_instances(visible.iter().map(|&i| widgets[i].id.clone()));
+        for i in visible {
+            let w = &widgets[i];
+            if w.kind == Kind::OceanCargo {
+                let ctrl = self
+                    .view
+                    .tracking
+                    .get(&w.id)
+                    .map(|t| t.ocean_cargo)
+                    .unwrap_or_default();
+                self.feeds
+                    .select_provider(&w.id, (!ctrl.archive()).then(|| ctrl.provider()));
+            }
+        }
     }
 
     fn configure_feeds(&mut self) {
+        crate::places::restore(&mut self.view);
         self.view.normalize_selection();
         self.hits.clear();
         self.mouse.reset();
@@ -754,6 +772,10 @@ impl App {
                 self.save_desk_key(key);
                 false
             }
+            Screen::Places { .. } => {
+                self.disarm_quit();
+                self.handle_place_key(key)
+            }
             Screen::Picker { .. } | Screen::Commands { .. } | Screen::Library { .. } => {
                 self.disarm_quit();
                 self.search_key(key.code)
@@ -834,12 +856,20 @@ impl App {
             return;
         }
         match &mut self.view.screen {
-            Screen::SaveDesk { name } => {
+            Screen::SaveDesk { name }
+            | Screen::Places {
+                draft:
+                    crate::places::Draft {
+                        name: Some(name), ..
+                    },
+                ..
+            } => {
                 let remaining = 80_usize.saturating_sub(name.chars().count());
                 name.extend(text.chars().filter(|c| !c.is_control()).take(remaining));
             }
             Screen::Picker { query, cursor }
             | Screen::Commands { query, cursor }
+            | Screen::Places { query, cursor, .. }
             | Screen::Library { query, cursor } => {
                 let remaining = 80_usize.saturating_sub(query.chars().count());
                 query.extend(text.chars().filter(|c| !c.is_control()).take(remaining));
@@ -973,6 +1003,7 @@ impl App {
             DeskIntent::QuitTap => return self.arm_or_quit(),
             DeskIntent::OpenCommands => self.open_commands(),
             DeskIntent::OpenLibrary => self.open_library(),
+            DeskIntent::OpenPlaces => self.open_places(),
             DeskIntent::ToggleDirectory => self.toggle_directory(),
             DeskIntent::Favorite => self.favorite(),
             DeskIntent::Home => self.open_wall(Wall::Desk, None),
@@ -1327,7 +1358,7 @@ impl App {
         match action {
             MouseAction::FocusPane(index) => self.click_pane(index, col, row),
             MouseAction::FocusRail(index) => self.click_rail(index),
-            MouseAction::Navigate(target) => self.navigate(target),
+            MouseAction::Navigate(target) => self.navigate(target, col, row),
             MouseAction::ToggleFullscreen(index) => {
                 if !self.repeat_archive_pick(index, col, row) {
                     self.double_click_pane(index);
@@ -1707,7 +1738,12 @@ impl App {
     }
     fn search_key(&mut self, code: KeyCode) -> bool {
         self.clear_targets();
-        if matches!(self.view.screen, Screen::Library { .. }) && self.library_key(code) {
+        if self.review_place_key(code) {
+            return false;
+        }
+        if self.place_key(code)
+            || (matches!(self.view.screen, Screen::Library { .. }) && self.library_key(code))
+        {
             return false;
         }
         if matches!(self.view.screen, Screen::Commands { .. })
@@ -1721,6 +1757,14 @@ impl App {
     fn search_input(&mut self, code: KeyCode) -> bool {
         let page = if matches!(self.view.screen, Screen::Library { .. }) {
             crate::ui::library_page_size(self.screen_area)
+        } else if let Screen::Places {
+            channel,
+            query,
+            near,
+            ..
+        } = &self.view.screen
+        {
+            crate::ui::place_browser::page_size(self.screen_area, *channel, query, near.as_deref())
         } else {
             10
         };
@@ -1730,8 +1774,13 @@ impl App {
                 .ops
                 .workspace
                 .library
-                .items(&self.view.config, query)
-                .len(),
+                .result_count(&self.view.config, query),
+            Screen::Places {
+                channel,
+                query,
+                near,
+                ..
+            } => crate::places::ordered(*channel, query, near.as_deref()).len(),
             Screen::Commands { query, .. } => crate::commands::items(&self.view, query).len(),
             Screen::Picker { query, .. } => self.view.config.matching_channels(query).len(),
             _ => return false,
@@ -1739,6 +1788,7 @@ impl App {
         let (query, cursor) = match &mut self.view.screen {
             Screen::Commands { query, cursor }
             | Screen::Picker { query, cursor }
+            | Screen::Places { query, cursor, .. }
             | Screen::Library { query, cursor } => (query, cursor),
             _ => return false,
         };
@@ -1765,9 +1815,23 @@ impl App {
     }
     fn accept_search(&mut self) -> bool {
         match &self.view.screen {
+            Screen::Places { .. } => {
+                self.accept_place();
+                false
+            }
             Screen::Library { query, .. } => {
                 if let Some(item) = self.library_current() {
                     self.open_match(item, &query.clone());
+                } else if self
+                    .view
+                    .ops
+                    .workspace
+                    .library
+                    .place_fallback(query)
+                    .is_some()
+                {
+                    self.open_places();
+                    self.accept_place();
                 }
                 false
             }
@@ -1867,7 +1931,10 @@ impl App {
         let widget = &mut candidate.dashboards[self.view.dashboard].widgets[self.view.selected];
         let old_id = widget.id.clone();
         let changed = widget.kind != kind;
-        widget.kind = kind;
+        if changed {
+            widget.place = None;
+            widget.kind = kind;
+        }
         if self.save_candidate(candidate) {
             if changed {
                 self.view.clear_widget_state(&old_id);
@@ -2020,6 +2087,7 @@ impl App {
         self.view.reduced_color = config.reduced_color;
         self.view.config = config;
         for wid in &changed_ids {
+            self.dvr.forget_widget(wid);
             self.view.clear_widget_state(wid);
         }
         self.credentials = credentials;
@@ -2081,12 +2149,12 @@ fn ai_usage_config_changed(
 fn changed_widget_ids(old: &Config, new: &Config) -> Vec<String> {
     let mut next_kinds = BTreeMap::new();
     for w in new.dashboards.iter().flat_map(|d| &d.widgets) {
-        next_kinds.insert(w.id.as_str(), w.kind);
+        next_kinds.insert(w.id.as_str(), (w.kind, crate::places::saved_id(w)));
     }
     old.dashboards
         .iter()
         .flat_map(|d| &d.widgets)
-        .filter(|w| next_kinds.get(w.id.as_str()) != Some(&w.kind))
+        .filter(|w| next_kinds.get(w.id.as_str()) != Some(&(w.kind, crate::places::saved_id(w))))
         .map(|w| w.id.clone())
         .collect()
 }

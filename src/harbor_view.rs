@@ -1,8 +1,11 @@
-//! HOLOCORE v3 HARBOR CLOCKWORK (BALTIC / FINLAND FINTRAFFIC DIGITRAFFIC AIS):
+//! HARBOR BASIN — Fintraffic and Kystverket regional AIS.
 //! 2.5D Admiralty Hydrodynamic Model Basin with physically exact 19.47° Kelvin wave
 //! V-wakes trailing every vessel, Isometric Quay Berth Clockwork Timeline, and VTS Rose.
 
 mod basin;
+
+use crate::providers::ocean_ais::regions::{self, BASINS};
+pub(crate) const PLACES: &[crate::places::Place] = &regions::places::<{ BASINS.len() }>(BASINS);
 
 use crate::{
     ext_ui::{self, ExtClick, ExtCtrl, fill_rect_f, render_holo_pane, split_body},
@@ -42,7 +45,7 @@ pub(crate) fn origin(st: &SceneState) -> &'static str {
     let Some(s) = st.snapshots.get("harbor") else {
         return "WAIT";
     };
-    let fresh = matches!(s.ext.as_deref(), Some(ExtPayload::Harbor(h)) if h.current(st.clock));
+    let fresh = matches!(s.ext.as_deref(), Some(ExtPayload::Harbor(h)) if h.place == crate::places::index(st) && h.current(st.clock));
     match (fresh, s.error.is_some()) {
         (true, false) => "LIVE",
         (true, true) => "CACHED",
@@ -52,16 +55,18 @@ pub(crate) fn origin(st: &SceneState) -> &'static str {
 }
 
 pub(crate) fn snapshot_for(st: &SceneState) -> HarborSnapshot {
-    let snap = payload(st.snapshots);
+    let place = crate::places::index(st);
+    let snap = payload(st.snapshots).filter(|s| s.place == place);
     if st.demo {
         return match snap {
-            Some(s) if s.source == HarborSource::Demo => s,
-            _ => harbor::demo_harbor(),
+            Some(s) if matches!(s.source, HarborSource::Demo | HarborSource::Archive { .. }) => s,
+            _ if place == 0 => harbor::demo_harbor(),
+            _ => harbor::demo_harbor_at(place),
         };
     }
     match snap {
         Some(s) if s.current(st.clock) => s,
-        _ => HarborSnapshot::unavailable(),
+        _ => HarborSnapshot::unavailable_at(place),
     }
 }
 
@@ -80,7 +85,7 @@ pub(crate) fn item_count(snaps: &dyn SnapshotLookup) -> usize {
 pub(crate) fn focus_for(snaps: &dyn SnapshotLookup, c: ExtCtrl, tick: u64) -> Option<FocusEntity> {
     let snap = payload(snaps)?;
     match snap.source {
-        HarborSource::Demo => {}
+        HarborSource::Demo | HarborSource::Archive { .. } => {}
         HarborSource::Live { .. } if snap.current(crate::model::now()) => {}
         _ => return None,
     }
@@ -102,11 +107,21 @@ pub(crate) fn pick_click(r: Rect, col: u16, row_y: u16) -> Option<ExtClick> {
     )
 }
 
-fn header_badge(source: HarborSource) -> (&'static str, Color) {
-    match source {
+fn header_badge(snap: &HarborSnapshot, st: &SceneState) -> (&'static str, Color) {
+    match snap.source {
         HarborSource::Demo => (" [DEMO] BALTIC / FINLAND AIS ", MINT),
-        HarborSource::Live { .. } => (" [LIVE] BALTIC / FINLAND AIS ", MINT),
-        HarborSource::Unavailable => (" [NO LIVE AIS] BALTIC / FINLAND ", AMBER),
+        HarborSource::Archive { .. } => (" [ARCHIVE] AIS SAMPLE ", AMBER),
+        HarborSource::Live { .. } if origin(st) == "CACHED" => (" [CACHED] AIS ", AMBER),
+        HarborSource::Live { .. } => (" [LIVE] REGIONAL AIS ", MINT),
+        HarborSource::Unavailable => (" [NO LIVE AIS] ", AMBER),
+    }
+}
+
+fn receiver(snap: &HarborSnapshot) -> &'static str {
+    if BASINS[snap.place].feed == regions::Feed::Kystverket {
+        "KYSTVERKET"
+    } else {
+        "FINTRAFFIC"
     }
 }
 
@@ -115,7 +130,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let snap = snapshot_for(st);
     let sel = c.resolved_item(snap.vessels.len(), st.tick, 90);
     let view = c.view % 3;
-    let (badge, badge_ink) = header_badge(snap.source);
+    if snap.place >= BASINS.len() {
+        write(buf, row(r, 0), " UNKNOWN AIS BASIN", bold(AMBER));
+        return;
+    }
+    let (badge, badge_ink) = header_badge(&snap, st);
     ext_ui::draw_header(
         buf,
         r,
@@ -127,9 +146,15 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     );
     let graphical = holo::grid::graphical(st);
     if graphical && let Some((title, _)) = feed_notice(&snap, usize::from(view), r.width) {
-        theme::fields(buf, row(r, 1), title, bold(AMBER));
+        let full = format!(" {} | {title}", snap.region_badge.to_uppercase());
+        let message = if full.len() <= usize::from(r.width) {
+            full
+        } else {
+            title.to_owned()
+        };
+        theme::fields(buf, row(r, 1), &message, bold(AMBER));
     } else {
-        draw_subbar(buf, r, &snap, sel, c);
+        draw_subbar(buf, r, &snap, sel, c, origin(st));
     }
     if !crate::holo::grid::fits(r, st) {
         return;
@@ -173,6 +198,15 @@ fn feed_notice(
             short
         }
     };
+    if view == 1 && matches!(snap.source, HarborSource::Archive { .. }) {
+        return Some((
+            fit("QUAY VISITS NOT RECORDED", "NO QUAY DATA"),
+            fit(
+                "This AIS archive contains vessel positions only.",
+                "POSITIONS ONLY",
+            ),
+        ));
+    }
     if view == 1 {
         return Some((
             fit("LIVE QUAY VISITS UNAVAILABLE", "NO QUAY DATA"),
@@ -185,18 +219,15 @@ fn feed_notice(
     if snap.source == HarborSource::Unavailable {
         return Some((
             fit("NO CURRENT AIS POSITIONS", "NO CURRENT AIS"),
-            fit(
-                "Waiting for a fresh Fintraffic AIS report.",
-                "FINTRAFFIC AIS",
-            ),
+            fit("Waiting for a fresh regional AIS report.", "AWAITING AIS"),
         ));
     }
     if snap.vessels.is_empty() {
         return Some((
             fit("NO FRESH VESSELS IN VIEW", "NO FRESH VESSELS"),
             fit(
-                "No current Fintraffic reports inside this basin.",
-                "FINTRAFFIC AIS",
+                "No qualifying AIS reports inside this basin.",
+                "NO AIS FIXES",
             ),
         ));
     }
@@ -211,29 +242,71 @@ fn draw_feed_notice(buf: &mut Buffer, r: Rect, snap: &HarborSnapshot, view: usiz
     write(buf, row(r, 2), &format!(" {detail}"), fg(MUTED));
 }
 
-fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &HarborSnapshot, sel: usize, c: ExtCtrl) {
+fn subbar_title(snap: &HarborSnapshot, width: u16, live_status: &str) -> String {
+    let date = match snap.source {
+        HarborSource::Archive { as_of } => sgp4::chrono::DateTime::from_timestamp(as_of, 0)
+            .map_or_else(
+                || "ARCHIVE".into(),
+                |dt| format!("ARCHIVE {}", dt.format("%F")),
+            ),
+        HarborSource::Demo => "DEMO".to_owned(),
+        HarborSource::Unavailable => "NO AIS".to_owned(),
+        HarborSource::Live { .. } => live_status.to_owned(),
+    };
+    let name = snap.region_badge.to_uppercase();
+    let mut label = format!(" {name} | {date}");
+    let count = format!(" | {} SHIPS", snap.vessels.len());
+    let source = format!(" | {}", receiver(snap));
+    let limit = usize::from(width);
+    if label.len() > limit {
+        let tag = if date.starts_with("ARCHIVE ") {
+            "ARCHIVE"
+        } else {
+            &date
+        };
+        return format!(" {tag} {name}");
+    }
+    if label.len() + count.len() <= limit {
+        label.push_str(&count);
+    }
+    if snap.source != HarborSource::Demo && label.len() + source.len() <= limit {
+        label.push_str(&source);
+    }
+    label
+}
+
+fn vessel_summary(v: &VesselFix) -> String {
+    let mut text = format!(
+        "{} [{}] {} COG {}",
+        v.name,
+        v.class,
+        speed_text(v.sog_kt),
+        course_text(v.cog_deg)
+    );
+    if let Some(dest) = &v.port_dest {
+        text.push_str(" -> ");
+        text.push_str(dest);
+    }
+    text
+}
+
+fn draw_subbar(
+    buf: &mut Buffer,
+    r: Rect,
+    snap: &HarborSnapshot,
+    sel: usize,
+    c: ExtCtrl,
+    status: &str,
+) {
     if r.height < 3 {
         return;
     }
-    let cur = snap.vessels.get(sel).map_or_else(
-        || "-".into(),
-        |v| {
-            format!(
-                "{} [{}] {} COG {} -> {}",
-                v.name,
-                v.class,
-                speed_text(v.sog_kt),
-                course_text(v.cog_deg),
-                destination_text(v)
-            )
-        },
-    );
-    let mut txt = format!(" {} | VESSELS {}", snap.region_badge, snap.vessels.len());
-    if txt.len() > usize::from(r.width) {
-        txt = format!(" VESSELS {}", snap.vessels.len());
-    }
-    let available = usize::from(r.width) - if r.width >= 96 { 24 } else { 0 };
-    if txt.len() + cur.len() + 3 <= available {
+    let cur = snap.vessels.get(sel).map(vessel_summary);
+    let available = if r.width >= 96 { r.width - 24 } else { r.width };
+    let mut txt = subbar_title(snap, available, status);
+    if let Some(cur) = cur
+        && txt.len() + cur.len() + 3 <= usize::from(available)
+    {
         txt.push_str(" | ");
         txt.push_str(&cur);
     }
@@ -251,9 +324,9 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snap: &HarborSnapshot, sel: usize, c: 
     theme::fields(buf, reading, &txt, bold(MINT));
 }
 
-fn live_as_of(snap: &HarborSnapshot) -> Option<i64> {
+fn source_time(snap: &HarborSnapshot) -> Option<i64> {
     match snap.source {
-        HarborSource::Live { as_of } => Some(as_of),
+        HarborSource::Live { as_of } | HarborSource::Archive { as_of } => Some(as_of),
         HarborSource::Demo | HarborSource::Unavailable => None,
     }
 }
@@ -263,6 +336,7 @@ fn source_key(source: HarborSource) -> u64 {
         HarborSource::Demo => 0,
         HarborSource::Unavailable => 1,
         HarborSource::Live { .. } => 2,
+        HarborSource::Archive { .. } => 3,
     }
 }
 
@@ -272,8 +346,9 @@ fn holo_signature(snap: &HarborSnapshot, view: u8, sel: usize, tick: u64, pal: P
         u64::from(view),
         sel as u64,
         source_key(snap.source),
+        snap.place as u64,
         snap.vessels.len() as u64,
-        live_as_of(snap).unwrap_or(0) as u64,
+        source_time(snap).unwrap_or(0) as u64,
         stage25d::anim_step(tick, 108),
         u64::from(holo::palette_hash(pal)),
     ])
@@ -296,10 +371,10 @@ fn render_holo(
         ext_ui::chamber(r),
         451,
         sig,
-        u64::from(view),
+        (snap.place as u64) << 8 | u64::from(view),
         |fb, p| {
             if view == 0 {
-                basin::Basin::new(fb).backdrop(fb, p);
+                basin::Basin::new(fb, snap.place).backdrop(fb, p);
             }
         },
         |fb, p| match view {
@@ -344,14 +419,10 @@ fn vessel_rgb(v: &VesselFix, pal: Palette) -> [u8; 3] {
     }
 }
 
-fn vessel_motion(v: &VesselFix, snap: &HarborSnapshot) -> Option<(f32, f32)> {
+fn vessel_motion(v: &VesselFix) -> Option<(f32, f32)> {
     let sog = v.sog_kt?;
     let cog = v.cog_deg?;
-    if matches!(snap.source, HarborSource::Live { .. }) && sog <= 0.0 {
-        None
-    } else {
-        Some((sog, cog))
-    }
+    if sog <= 0.0 { None } else { Some((sog, cog)) }
 }
 
 fn draw_admiralty_basin(
@@ -362,7 +433,7 @@ fn draw_admiralty_basin(
     phase: f32,
 ) {
     let text = color_rgb(pal.text);
-    let chart = basin::Basin::new(fb);
+    let chart = basin::Basin::new(fb, snap.place);
     if chart.width < fb.w {
         ext_ui::subpanel(fb, chart.width, fb.w - chart.width, |rose| {
             draw_vts_rose(rose, pal, snap, sel, phase);
@@ -373,7 +444,7 @@ fn draw_admiralty_basin(
         let scale = chart.symbol_scale((px, py));
         let col = vessel_rgb(v, pal);
         let focused = i == sel;
-        if let Some((sog, cog)) = vessel_motion(v, snap) {
+        if let Some((sog, cog)) = vessel_motion(v) {
             let hdg = (cog - 90.0).to_radians();
             let wake_len = (24.0 + sog * 3.25).min(106.0) * scale;
             draw_kelvin_wake(fb, (px, py), hdg, wake_len, col, phase + i as f32 * 0.12);
@@ -504,7 +575,7 @@ fn draw_vts_rose(fb: &mut PixelFb, pal: Palette, snap: &HarborSnapshot, sel: usi
     }
     stage25d::draw_sweep_wedge(fb, (cx, cy), rad, rad, phase * TAU, 0.60, primary, 0.34);
     for (i, v) in snap.vessels.iter().take(16).enumerate() {
-        let Some((sog, cog)) = vessel_motion(v, snap) else {
+        let Some((sog, cog)) = vessel_motion(v) else {
             continue;
         };
         let a = -FRAC_PI_2 + cog.to_radians();
@@ -538,18 +609,37 @@ fn utc_time(time: i64) -> String {
         .map_or_else(|| "--:--:--".into(), |t| t.format("%H:%M:%S").to_string())
 }
 
+fn roster_detail(v: &VesselFix, destinations: bool) -> String {
+    if destinations {
+        destination_text(v).to_owned()
+    } else {
+        v.mmsi.to_string()
+    }
+}
+
 fn draw_rail(buf: &mut Buffer, r: Rect, snap: &HarborSnapshot, sel: usize) {
     theme::fill(buf, r, theme::PANEL);
-    write(buf, row(r, 0), " BALTIC / FINLAND AIS", bold(TEAL));
+    write(
+        buf,
+        row(r, 0),
+        &format!(" {}", snap.region_badge.to_uppercase()),
+        bold(TEAL),
+    );
     write(buf, row(r, 1), " [W/S] Vessel  [A/D] View", fg(MUTED));
-    if let Some(as_of) = live_as_of(snap) {
+    let destinations = snap.vessels.iter().any(|v| v.port_dest.is_some());
+    if let Some(as_of) = source_time(snap) {
         write(
             buf,
             row(r, 2),
-            &format!(" AIS {} UTC", utc_time(as_of)),
+            &format!(" {} {} UTC", receiver(snap), utc_time(as_of)),
             bold(TEAL),
         );
-        write(buf, row(r, 3), " DEST REPORTED VIA AIS", fg(MUTED));
+        let message = if destinations {
+            " DEST REPORTED VIA AIS"
+        } else {
+            " CLASS      COG  MMSI"
+        };
+        write(buf, row(r, 3), message, fg(MUTED));
     }
     let mut y = RAIL_ITEM_Y0;
     for (i, v) in snap.vessels.iter().take(RAIL_CAPACITY).enumerate() {
@@ -563,7 +653,7 @@ fn draw_rail(buf: &mut Buffer, r: Rect, snap: &HarborSnapshot, sel: usize) {
             "  {:<9} {:>4} {}",
             v.class,
             course_text(v.cog_deg),
-            destination_text(v)
+            roster_detail(v, destinations)
         );
         let sty = if v.class == "TANKER" {
             bold(CORAL)
@@ -604,10 +694,12 @@ fn render_ascii(buf: &mut Buffer, r: Rect, snap: &HarborSnapshot, sel: usize, vi
         render_ascii_visits(buf, r, snap);
         return;
     }
+    let destinations = snap.vessels.iter().any(|v| v.port_dest.is_some());
     let title = match r.width {
         ..=34 => "  VESSEL          SPEED",
         35..=54 => "  VESSEL           CLASS      SPEED",
-        _ => "  VESSEL           CLASS      SPEED     COG  DEST",
+        _ if destinations => "  VESSEL           CLASS      SPEED     COG  DEST",
+        _ => "  VESSEL           CLASS      SPEED     COG  MMSI",
     };
     write(buf, row(r, 0), title, bold(TEAL));
     let rows = usize::from(r.height.saturating_sub(1));
@@ -627,7 +719,7 @@ fn render_ascii(buf: &mut Buffer, r: Rect, snap: &HarborSnapshot, sel: usize, vi
             s.push_str(&format!(
                 " COG {:>4}  {}",
                 course_text(v.cog_deg),
-                destination_text(v)
+                roster_detail(v, destinations)
             ));
         }
         let ink = if selected { bold(MINT) } else { fg(MUTED) };
@@ -646,6 +738,7 @@ mod tests {
     fn live_snapshot(as_of: i64) -> HarborSnapshot {
         HarborSnapshot {
             source: HarborSource::Live { as_of },
+            place: 0,
             region_badge: "BALTIC / FINLAND AIS",
             vessels: vec![VesselFix {
                 mmsi: 230_000_001,
@@ -722,6 +815,34 @@ mod tests {
             holo_signature(&empty_demo, 0, 0, 0, pal),
             holo_signature(&unavailable, 0, 0, 0, pal)
         );
+    }
+
+    #[test]
+    fn selected_basin_owns_the_chart_legend_and_offline_state() {
+        let place = PLACES.iter().position(|p| p.id == "bergen").unwrap();
+        let mut tracking = Tracking::default();
+        tracking.place = place;
+        let wrong = snapshots_with(live_snapshot(CLOCK as i64));
+        let mut st = SceneState::demo_for_test(&wrong, &tracking);
+        let archive = snapshot_for(&st);
+        assert_eq!(archive.place, place);
+        let title = subbar_title(&archive, 70, "WAIT");
+        assert!(title.contains("BERGEN | ARCHIVE 2026-12-21"), "{title}");
+        assert!(title.contains("KYSTVERKET"));
+        assert_eq!(
+            feed_notice(&archive, 1, 80).unwrap().0,
+            "QUAY VISITS NOT RECORDED"
+        );
+        st.demo = false;
+        st.clock = CLOCK;
+        assert_eq!(origin(&st), "WAIT");
+        assert_eq!(snapshot_for(&st).source, HarborSource::Unavailable);
+        let text = render_live_text(&wrong, &tracking, CLOCK, 72, 12);
+        assert!(
+            text.contains("BERGEN") && !text.contains("LIVE FERRY"),
+            "{text}"
+        );
+        assert!(!text.contains("FINTRAFFIC"), "{text}");
     }
 
     #[test]

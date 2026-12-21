@@ -1,5 +1,9 @@
 # Cybercenter version 3. Empty dashboards start with Home and the full library.
 # Home references up to six channels. Each custom desk can have up to 128 slots.
+# Press p to choose a location. Inside Places, F3 marks sites for a new desk.
+# For example, a swot_water widget can set place = "titicaca". River gauges,
+# coastal gauges and buoys use river_station, coastal_station and wave_station.
+# See docs/places.md for the IDs and examples/water-atlas.toml for a full desk.
 # A wireframe widget accepts mesh = "trefoil", "torus", "mobius", "klein", "lorenz",
 # "harmonic_sphere", "tesseract", "double_helix", "dyson_core", "black_hole",
 # "hyperboloid", or "hopf_fibration".

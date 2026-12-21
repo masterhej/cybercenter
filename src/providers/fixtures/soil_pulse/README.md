@@ -26,14 +26,45 @@ hour ending 00:00. At those two readings, 5 cm moisture reads 9.4% and
 and 478/480 valid temperature cells. No gap is interpolated, including
 in the selected-depth trace.
 
-Save the two official files as durham.txt and tucson.txt. Run
-`python export.py INPUT_DIRECTORY observations.bin`. Readings are signed
-little-endian i16; each hour stores tenths of a millimetre precipitation,
-five thousandths-of-fraction moisture values, and five tenths-of-degree
-temperatures. -32768 encodes missing. The exact official input hashes:
+## Regional comparisons
 
-```text
-45ac6581d43d693503881de9bf6a51b06a80f7310706758b19dca35143471697  raw/durham.txt
-8c333e6faf7594d2173ad62db4cc2767a5d2ec3b334c97df342102ed667a60a1  raw/tucson.txt
-4ace9cbbb3d63c98d8bbcf909e626d98ee4cc2ab8c1e4e59eece88eeec665872  raw/FORMAT.txt
+The [station list](pairs.csv) identifies all 60 station-year files by NOAA
+filename stem, WBAN and first UTC date. Each pair occupies two adjacent
+records. Selecting either station starts at its own highest hourly rain
+total within the 96-hour window. The station key switches to the comparison
+site. The dashed curve aligns observations by signed hours from each
+station's peak. Some windows share dates, others are months or years apart.
+Each window opens at 01:00 UTC on the listed date and closes at 00:00 UTC
+four days later.
+
+The 58 added examples are 2023 events chosen for visible changes in shallow
+moisture, coverage around the rain peak, and readings within the plot
+ranges. The resulting set covers 43 states and includes both dry and wet
+sites. This sampling cannot establish typical conditions or annual extremes.
+Of 5,760 hourly rows, all supply precipitation. Across 28,800 potential
+depth readings per field, 6,129 moisture and 5,293 temperature cells have
+no reading. The station coordinates in the picker are the NOAA Hourly02
+positions for the first hour shown.
+
+## Reproduce
+
+[NOAA's products page](https://www.ncei.noaa.gov/access/crn/products.html)
+requests citation of [Diamond et al. (2013)](https://doi.org/10.1175/BAMS-D-12-00170.1)
+for USCRN and [Bell et al. (2013)](https://doi.org/10.1175/JHM-D-12-0146.1)
+for soil observations. These extracts use public NOAA measurements.
+Retrieved December 21, 2026 UTC. [SHA-256 hashes](sources.sha256) identify
+the downloaded station files. Their source URL template is
+`https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/YEAR/CRNH0203-YEAR-STATION.txt`.
+
+Run from the repository root with Python 3.10+. The script downloads missing
+inputs into RAW_DIR. Omit `--download` to use previously downloaded files.
+
+```sh
+python src/providers/fixtures/soil_pulse/export.py RAW_DIR src/providers/fixtures/soil_pulse --download
 ```
+
+The export creates the station registry, source hashes and observations.bin.
+Each hour stores eleven signed little-endian i16 values. The first measures
+precipitation in tenths of a millimetre. Five moisture readings in thousandths
+of a volume fraction follow, then five temperatures in tenths of a degree.
+The depth order is 5, 10, 20, 50, 100 cm. The missing sentinel is −32768.

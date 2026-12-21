@@ -32,7 +32,23 @@ impl Ctrl {
 
 const URL: &str = "https://gravis.gfz.de/tws";
 const TAG: u16 = Ctrl::TAG;
-const TITLES: [&str; 3] = ["AMAZONAS", "MISSISSIPPI", "MURRAY"];
+// Generate the picker, compact card labels and zlib byte ranges from the
+// same records. Each stream can be inflated without opening any other basin.
+macro_rules! basins {
+    ($(($id:literal, $name:literal, $title:literal, $region:literal, $aliases:literal,
+        $source:literal, $lat:expr, $lon:expr, $range:expr),)+) => {
+        pub(crate) const PLACES: &[crate::places::Place] = &[
+            $(crate::places::Place::new(
+                $id, $name, $region, "Basin water storage / Apr 2002-Oct 2026",
+                concat!("https://gravis.gfz.de/chartdata/TWS/tws/rivbas/", $source),
+            ).coords($lat, $lon).aliases($aliases),)+
+        ];
+        const TITLES: [&str; PLACES.len()] = [$($title,)+];
+        static RANGES: [std::ops::Range<usize>; PLACES.len()] = [$($range,)+];
+    };
+}
+include!("../providers/fixtures/gravis/basins.in");
+
 const CARDS: [f32; 3] = [0.080, 0.373, 0.666];
 const CW: f32 = 0.251;
 type P = (f32, f32);
@@ -58,83 +74,66 @@ struct Basin {
     faces: Vec<[usize; 3]>,
 }
 
-fn archive() -> &'static [Basin; 3] {
-    static DATA: OnceLock<[Basin; 3]> = OnceLock::new();
-    DATA.get_or_init(|| {
-        let a = [
-            (
-                archive_labels!("gravis/amazonas.csv"),
-                &archive_text!("gravis/amazonas.mesh"),
-            ),
-            (
-                archive_labels!("gravis/mississippi.csv"),
-                &archive_text!("gravis/mississippi.mesh"),
-            ),
-            (
-                archive_labels!("gravis/murray.csv"),
-                &archive_text!("gravis/murray.mesh"),
-            ),
-        ]
-        .map(|(csv, mesh)| {
-            let epochs = csv
-                .lines()
-                .skip(1)
-                .map(|l| {
-                    let f: Vec<_> = l.split(',').collect();
-                    assert_eq!(f.len(), 6);
-                    let stat = std::array::from_fn(|i| {
-                        let k = 2 + i * 2;
-                        if f[k].is_empty() {
-                            assert!(f[k + 1].is_empty());
-                            return None;
-                        }
-                        let v = f[k].parse::<f32>().unwrap();
-                        let e = f[k + 1].parse::<f32>().unwrap();
-                        assert!(v.is_finite() && e.is_finite() && e > 0.);
-                        Some(Stat { v, e })
-                    });
-                    Epoch {
-                        date: f[0],
-                        day: f[1].parse().unwrap(),
-                        stat,
+fn archive(k: usize) -> &'static Basin {
+    const CALENDAR: &str = include_str!("../providers/fixtures/gravis/calendar.csv");
+    const BYTES: &[u8] = include_bytes!("../providers/fixtures/gravis/basins.z");
+    static DATA: [OnceLock<Basin>; PLACES.len()] = [const { OnceLock::new() }; PLACES.len()];
+    DATA[k].get_or_init(|| {
+        let raw = crate::asset_codec::inflate_zlib_str(&BYTES[RANGES[k].clone()]);
+        let (readings, shape) = raw.split_once("\n\n").unwrap();
+        let (points, triangles) = shape.split_once("\n\n").unwrap();
+        assert_eq!(CALENDAR.lines().count(), readings.lines().count());
+        let epochs = CALENDAR
+            .lines()
+            .zip(readings.lines())
+            .map(|(clock, row)| {
+                let (date, day) = clock.split_once(',').unwrap();
+                let mut fields = row.split(',');
+                let stat = std::array::from_fn(|_| {
+                    let v = fields.next().unwrap();
+                    let e = fields.next().unwrap();
+                    if v.is_empty() {
+                        assert!(e.is_empty());
+                        return None;
                     }
-                })
-                .collect::<Vec<_>>();
-            let mut vertices = Vec::new();
-            let mut faces = Vec::new();
-            for line in mesh.lines() {
-                let f: Vec<_> = line.split(',').collect();
-                match f[0] {
-                    "v" => vertices.push((f[1].parse().unwrap(), f[2].parse().unwrap())),
-                    "t" => faces.push([
-                        f[1].parse().unwrap(),
-                        f[2].parse().unwrap(),
-                        f[3].parse().unwrap(),
-                    ]),
-                    _ => unreachable!(),
+                    let v = v.parse::<f32>().unwrap();
+                    let e = e.parse::<f32>().unwrap();
+                    assert!(v.is_finite() && e.is_finite() && e > 0.);
+                    Some(Stat { v, e })
+                });
+                assert!(fields.next().is_none());
+                Epoch {
+                    date,
+                    day: day.parse().unwrap(),
+                    stat,
                 }
-            }
-            assert!(epochs.windows(2).all(|w| w[0].day < w[1].day));
-            assert!(faces.iter().flatten().all(|i| *i < vertices.len()));
-            Basin {
-                epochs,
-                vertices,
-                faces,
-            }
-        });
-        for b in &a[1..] {
-            assert!(
-                b.epochs
-                    .iter()
-                    .map(|p| p.day)
-                    .eq(a[0].epochs.iter().map(|p| p.day))
-            );
+            })
+            .collect::<Vec<_>>();
+        let vertices = points
+            .lines()
+            .map(|line| {
+                let (x, y) = line.split_once(',').unwrap();
+                (x.parse().unwrap(), y.parse().unwrap())
+            })
+            .collect::<Vec<_>>();
+        let faces = triangles
+            .lines()
+            .map(|line| {
+                let mut ids = line.split(',');
+                std::array::from_fn(|_| ids.next().unwrap().parse().unwrap())
+            })
+            .collect::<Vec<[_; 3]>>();
+        assert!(epochs.windows(2).all(|w| w[0].day < w[1].day));
+        assert!(faces.iter().flatten().all(|i| *i < vertices.len()));
+        Basin {
+            epochs,
+            vertices,
+            faces,
         }
-        a
     })
 }
 fn epochs() -> &'static [Epoch] {
-    &archive()[0].epochs
+    &archive(0).epochs
 }
 fn day(year: i32) -> i32 {
     let span = year - 2002;
@@ -154,7 +153,8 @@ pub(super) enum Pick {
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
 pub(crate) struct Ctrl {
-    basin: usize,
+    base: u8,
+    basin: u8,
     epoch: usize,
     delta: bool,
     full: bool,
@@ -163,6 +163,7 @@ pub(crate) struct Ctrl {
 impl Default for Ctrl {
     fn default() -> Self {
         Self {
+            base: 0,
             basin: 0,
             epoch: anchor(),
             delta: false,
@@ -172,6 +173,23 @@ impl Default for Ctrl {
     }
 }
 impl Ctrl {
+    pub(crate) fn locate(&mut self, index: usize) {
+        // The desk supplies the same configured place on every frame.
+        // Keep the current tab while that configured place is unchanged.
+        let base = if index < PLACES.len() { index as u8 } else { 0 };
+        if self.base != base {
+            self.base = base;
+            self.basin = base;
+        }
+    }
+    pub(crate) fn place(self) -> usize {
+        usize::from(self.basin)
+    }
+    fn card(self, slot: usize) -> usize {
+        // The last three Australian basins share a complete comparison page.
+        let first = (self.place() / CARDS.len() * CARDS.len()).min(PLACES.len() - CARDS.len());
+        first + slot
+    }
     fn start(self) -> usize {
         if self.full {
             0
@@ -193,22 +211,25 @@ impl Ctrl {
         self
     }
     fn report(self, k: usize) -> &'static Epoch {
-        &archive()[k].epochs[self.epoch]
+        &archive(k).epochs[self.epoch]
     }
     pub(super) fn set(&mut self, p: Pick, t: u64) {
         *self = self.resolved(t);
         self.tour = None;
         match p {
-            Pick::Basin(k) => self.basin = k,
+            Pick::Basin(k) => self.basin = k.min(PLACES.len() - 1) as u8,
             Pick::Epoch(i) => self.epoch = i.clamp(self.start(), epochs().len() - 1),
         }
     }
     pub(super) fn action(&mut self, op: WidgetOp, t: u64) {
         let c = self.resolved(t);
         match op {
-            WidgetOp::Tab(d) => {
-                self.set(Pick::Basin((c.basin as i8 + d).rem_euclid(3) as usize), t)
-            }
+            WidgetOp::Tab(d) => self.set(
+                Pick::Basin(
+                    (i32::from(c.basin) + i32::from(d)).rem_euclid(PLACES.len() as i32) as usize,
+                ),
+                t,
+            ),
             WidgetOp::Item(d) => self.set(Pick::Epoch(c.epoch.saturating_add_signed(d.into())), t),
             WidgetOp::Zoom(d) => {
                 let mut i = c.epoch;
@@ -217,7 +238,7 @@ impl Ctrl {
                     .filter(|&j| j != i && j >= c.start() && j < epochs().len())
                 {
                     i = next;
-                    if derived(&archive()[c.basin].epochs[i]).is_some() {
+                    if derived(&archive(c.place()).epochs[i]).is_some() {
                         self.set(Pick::Epoch(i), t);
                         break;
                     }
@@ -244,7 +265,7 @@ fn derived(e: &Epoch) -> Option<f32> {
     Some(e.stat[0]?.v - e.stat[1]?.v)
 }
 fn scale(delta: bool) -> f32 {
-    if delta { 6. } else { 40. }
+    if delta { 14. } else { 60. }
 }
 fn panel(f: &mut PixelFb, l: f32, t: f32, r: f32, b: f32, ink: Ink, a: f32) {
     let q = [(l + 0.015, t), (r, t), (r - 0.015, b), (l, b)];
@@ -295,8 +316,9 @@ fn contour(f: &mut PixelFb, pts: &[P], shift: f32, i: Ink, alpha: f32) {
         line(f, (x, y + shift), (u, v + shift), i, alpha);
     }
 }
-fn card(f: &mut PixelFb, k: usize, s: Stage) {
-    let l = CARDS[k];
+fn card(f: &mut PixelFb, c: Ctrl, slot: usize, s: Stage) {
+    let l = CARDS[slot];
+    let k = c.card(slot);
     let i = inks();
     panel(f, l, 0.053, l + CW, 0.365, i.grid, 0.77);
     quad(
@@ -323,7 +345,7 @@ fn card(f: &mut PixelFb, k: usize, s: Stage) {
         line(f, at(u, -0.5), at(u, 0.5), i.blue, 0.39);
         line(f, at(-0.5, u), at(0.5, u), i.blue, 0.25);
     }
-    let b = &archive()[k];
+    let b = archive(k);
     let p = plinth(b, s);
     solid(f, b, &p, 0., i.blue, 0.31);
     contour(f, &p, 0., i.blue, 0.49);
@@ -342,9 +364,10 @@ fn whiskers(f: &mut PixelFb, l: f32, e: &Epoch) {
         }
     }
 }
-fn relief(f: &mut PixelFb, c: Ctrl, k: usize, s: Stage) {
-    let l = CARDS[k];
-    if c.basin == k {
+fn relief(f: &mut PixelFb, c: Ctrl, slot: usize, s: Stage) {
+    let l = CARDS[slot];
+    let k = c.card(slot);
+    if c.place() == k {
         panel(f, l, 0.053, l + CW, 0.365, inks().cool, 0.14);
     }
     let report = c.report(k);
@@ -354,7 +377,7 @@ fn relief(f: &mut PixelFb, c: Ctrl, k: usize, s: Stage) {
     let Some(v) = mean(report, c.delta) else {
         return;
     };
-    let b = &archive()[k];
+    let b = archive(k);
     let pts = plinth(b, s);
     let z = s.at(0., 0.42 * v / scale(c.delta), 0.).1 - s.at(0., 0., 0.).1;
     let ink = if v >= 0. { inks().cool } else { inks().warm };
@@ -380,7 +403,7 @@ fn backdrop(f: &mut PixelFb, c: Ctrl, views: [Stage; 3]) {
     f.fill_bg(color_rgb(pal.night_bg));
     stage25d::draw_chamber_frame(f, color_rgb(pal.edge), color_rgb(pal.primary));
     for (k, s) in views.into_iter().enumerate() {
-        card(f, k, s);
+        card(f, c, k, s);
     }
     axes(f, c);
     history(f, c);
@@ -418,7 +441,7 @@ fn axes(f: &mut PixelFb, c: Ctrl) {
 }
 fn history(f: &mut PixelFb, c: Ctrl) {
     let (start, end) = c.range();
-    for e in archive()[c.basin]
+    for e in archive(c.place())
         .epochs
         .iter()
         .filter(|e| (start..end).contains(&e.day))
@@ -462,7 +485,7 @@ fn render_native(f: &mut PixelFb, c: Ctrl, views: [Stage; 3], moving: bool) {
     for (k, s) in views.into_iter().enumerate() {
         relief(f, c, k, s);
     }
-    let e = c.report(c.basin);
+    let e = c.report(c.place());
     let x = coords(c, e.day, 0.).0;
     quad(
         f,
@@ -497,7 +520,8 @@ fn state(st: &SceneState) -> Ctrl {
     Ctrl::read(st).resolved(st.tick)
 }
 fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
-    for (k, l) in CARDS.into_iter().enumerate() {
+    for (slot, l) in CARDS.into_iter().enumerate() {
+        let k = c.card(slot);
         let value = mean(c.report(k), c.delta);
         let n = value.map_or_else(|| "N/A".to_string(), |v| format!("{v:+.2}"));
         let text = format!("{}  {n}", TITLES[k]);
@@ -506,7 +530,11 @@ fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
             r,
             (l + 0.020, 0.087),
             &text,
-            if k == c.basin { bold(MINT) } else { fg(MUTED) },
+            if k == c.place() {
+                bold(MINT)
+            } else {
+                fg(MUTED)
+            },
         );
     }
     legend(buf, r, c);
@@ -572,7 +600,7 @@ fn axis_labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
     );
 }
 fn readout(c: Ctrl) -> String {
-    let e = c.report(c.basin);
+    let e = c.report(c.place());
     if c.delta {
         return derived(e).map_or_else(
             || " GFZ - COST-G  NO DATE MATCH".into(),
@@ -588,24 +616,33 @@ fn readout(c: Ctrl) -> String {
     format!(" GFZ {}  /  COST-G {}", part(0), part(1))
 }
 fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
-    let e = c.report(c.basin);
-    let other = |k: usize| {
-        mean(c.report(k), c.delta).map_or_else(|| "N/A".into(), |v| format!("{v:+.2} cm"))
+    let e = c.report(c.place());
+    let other = |slot: usize| {
+        let k = c.card(slot);
+        let value =
+            mean(c.report(k), c.delta).map_or_else(|| "N/A".into(), |v| format!("{v:+.2} cm"));
+        format!("{} {value}", TITLES[k])
     };
     let rows = display::readout(
         buf,
         r,
         &[
-            &format!("{} {}", TITLES[c.basin], e.date),
+            &format!(
+                "{} {}  {}/{}",
+                TITLES[c.place()],
+                e.date,
+                c.place() + 1,
+                PLACES.len()
+            ),
             readout(c).trim(),
-            &format!("AMAZONAS {}", other(0)),
-            &format!("MISSISSIPPI {}", other(1)),
-            &format!("MURRAY {}", other(2)),
+            &other(0),
+            &other(1),
+            &other(2),
             "cm EQUIVALENT WATER",
             "BASE 2002-04 TO 2020-03",
         ],
     );
-    let data = &archive()[c.basin].epochs[c.start()..];
+    let data = &archive(c.place()).epochs[c.start()..];
     let (lo, hi) = c.range();
     let name = if c.delta { "GFZ - COST-G" } else { "GFZ" };
     display::scatter(
@@ -636,15 +673,17 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         r,
         "GFZ GRAVIS   /   GRACE + GRACE-FO   /   TERRESTRIAL WATER STORAGE",
         &format!(
-            "{}   /   {}   /   {}   /   {}",
-            TITLES[c.basin],
-            c.report(c.basin).date,
+            "{}   /   {}   /   {}   /   {}   /   {}/{}",
+            PLACES[c.place()].name.to_ascii_uppercase(),
+            c.report(c.place()).date,
             if c.delta {
                 "PAIRED DIFFERENCE"
             } else {
                 "GFZ ANOMALY"
             },
-            display::mode(c.tour)
+            display::mode(c.tour),
+            c.place() + 1,
+            PLACES.len()
         ),
         readout(c).trim(),
     );
@@ -660,7 +699,7 @@ fn pick_norm((x, y): P, c: Ctrl) -> Option<Pick> {
         return CARDS
             .iter()
             .position(|l| (*l..*l + CW).contains(&x))
-            .map(Pick::Basin);
+            .map(|slot| Pick::Basin(c.card(slot)));
     }
     if !(XL..=XR).contains(&x) || !(YT..=0.901).contains(&y) {
         return None;
@@ -693,12 +732,49 @@ mod tests {
         assert_eq!(c.report(0).date, "2026-10-16");
         assert!(derived(c.report(0)).is_none());
         assert!(c.report(0).stat[1].is_none());
-        for b in archive() {
+        for index in 0..PLACES.len() {
+            let b = archive(index);
+            assert_eq!(b.vertices.len(), b.faces.len() + 2);
+            assert_eq!(b.epochs.iter().filter(|e| e.stat[0].is_some()).count(), 262);
+            assert_eq!(b.epochs.iter().filter(|e| e.stat[1].is_some()).count(), 261);
+            assert_eq!(b.epochs.iter().filter_map(derived).count(), 244);
             for e in &b.epochs {
                 for s in e.stat.iter().flatten() {
                     assert!(s.v.abs() + s.e <= scale(false));
                 }
                 assert!(derived(e).is_none_or(|v| v.abs() <= scale(true)));
+            }
+        }
+    }
+    #[test]
+    fn location_and_control_changes_keep_date_and_update_map_picks() {
+        let mut c = Ctrl::default();
+        let nile = PLACES.iter().position(|p| p.id == "nile").unwrap();
+        c.locate(nile);
+        assert_eq!(c.place(), nile);
+        assert!((derived(c.report(c.place())).unwrap() + 4.137096).abs() < 1e-4);
+        c.action(WidgetOp::Tab(1), 0);
+        c.locate(nile);
+        assert_eq!(PLACES[c.place()].id, "congo");
+        c.action(WidgetOp::Item(-1), 0);
+        let previous = c.report(c.place()).date;
+        c.locate(PLACES.len() - 1);
+        assert_eq!(PLACES[c.place()].id, "fitzroy");
+        assert_eq!(c.report(c.place()).date, previous);
+        c.action(WidgetOp::Tab(1), 0);
+        assert_eq!(c.place(), 0);
+        c.action(WidgetOp::Tab(-1), 0);
+        assert_eq!(c.place(), PLACES.len() - 1);
+        c.locate(usize::MAX);
+        assert_eq!(c.place(), 0);
+        assert_eq!(PLACES.len(), 100);
+        for index in 0..PLACES.len() {
+            c.locate(index);
+            let cards = [c.card(0), c.card(1), c.card(2)];
+            assert!(cards.contains(&index));
+            for (x, id) in CARDS.into_iter().zip(cards) {
+                assert!(id < PLACES.len());
+                assert_eq!(pick_norm((x + CW / 2., 0.2), c), Some(Pick::Basin(id)));
             }
         }
     }

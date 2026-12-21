@@ -1,0 +1,61 @@
+version = 3
+theme = "arctic_radar"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "coral_thermal_memory"
+name = "Coral Thermal Memory"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "coral_thermal_memory-deck"
+kind = "coral_thermal_memory"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards]]
+id = "ethanol_flow_stock"
+name = "Ethanol Flow Stock"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "ethanol_flow_stock-deck"
+kind = "ethanol_flow_stock"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards]]
+id = "real_gdp_expenditure"
+name = "Real GDP Expenditure"
+layout = "cinema"
+
+[[dashboards.widgets]]
+id = "real_gdp_expenditure-deck"
+kind = "real_gdp_expenditure"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

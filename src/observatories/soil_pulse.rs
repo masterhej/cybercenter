@@ -19,7 +19,7 @@ pub(super) const BANDS: (u16, u16) = (3, 1);
 pub(super) const KEYS: crate::keymap::WidgetKeys =
     super::keys("Station", "Hour", "Water/Temp", "Peak", Some("Depth"));
 pub(super) const SOURCES: &[&str] = &[
-    "NOAA USCRN / DURHAM 2018 & TUCSON 2021 / HOURLY02",
+    "NOAA USCRN / 30 STORM PAIRS / 2018, 2021 & 2023 / HOURLY02",
     URL,
     "Point sensors at measured depths. Source gaps stay blank. Time is the end of each UTC hour.",
 ];
@@ -35,11 +35,9 @@ const TAG: u16 = Ctrl::TAG;
 const T: usize = 96;
 const D: usize = 5;
 static RAW: std::sync::LazyLock<Vec<u8>> =
-    archive_bytes!("soil_pulse/observations.bin", 2 * T * 22);
+    archive_bytes!("soil_pulse/observations.bin", PLACES.len() * T * 22);
 const DEPTH: [usize; D] = [5, 10, 20, 50, 100];
-const SITE: [&str; 2] = ["DURHAM 11 W, NC", "TUCSON 11 W, AZ"];
-const DATES: [(&str, usize, usize); 2] = [("SEP", 14, 2018), ("JUL", 1, 2021)];
-const PEAK: [usize; 2] = [82, 46];
+include!("../providers/fixtures/soil_pulse/stations.rs");
 const XL: f32 = 0.558;
 const XR: f32 = 0.957;
 const RT: f32 = 0.139;
@@ -76,6 +74,7 @@ pub(super) enum Pick {
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
 pub(crate) struct Ctrl {
+    anchor: u8,
     k: usize,
     t: usize,
     z: usize,
@@ -85,6 +84,7 @@ pub(crate) struct Ctrl {
 impl Default for Ctrl {
     fn default() -> Self {
         Self {
+            anchor: 0,
             k: 0,
             t: PEAK[0],
             z: 0,
@@ -94,10 +94,31 @@ impl Default for Ctrl {
     }
 }
 impl Ctrl {
-    // The storms have different dates. Compare only actual observations
+    // Each place opens at its own peak. Switching to its paired station or
+    // scrubbing between hours leaves this anchor unchanged on subsequent reads.
+    pub(super) fn locate(&mut self, index: usize) {
+        let index = if index < PLACES.len() { index } else { 0 };
+        if usize::from(self.anchor) != index {
+            self.anchor = index as u8;
+            self.k = index;
+            self.t = PEAK[index];
+            self.tour = None;
+        }
+    }
+
+    pub(crate) fn place(self) -> usize {
+        self.k
+    }
+
+    fn partner(self) -> usize {
+        // Each adjacent pair occupies two consecutive rows in the archive.
+        self.k ^ 1
+    }
+
+    // The storms can have different dates. Compare only actual observations
     // at the same signed number of hours from each station's rainfall peak.
     fn peer(self) -> Option<Self> {
-        let k = 1 - self.k;
+        let k = self.partner();
         let t = (self.t + PEAK[k]).checked_sub(PEAK[self.k])?;
         (t < T).then_some(Self { k, t, ..self })
     }
@@ -115,7 +136,7 @@ impl Ctrl {
         *self = self.current(t);
         match p {
             Pick::Site(k) => {
-                self.k = k.min(1);
+                self.k = k.min(PLACES.len() - 1);
                 self.t = PEAK[self.k];
             }
             Pick::Slot(i, z) => {
@@ -130,7 +151,7 @@ impl Ctrl {
     pub(super) fn action(&mut self, op: WidgetOp, t: u64) {
         let c = self.current(t);
         match op {
-            WidgetOp::Tab(_) => self.set(Pick::Site(1 - c.k), t),
+            WidgetOp::Tab(_) => self.set(Pick::Site(c.partner()), t),
             WidgetOp::Item(d) => self.set(Pick::Time(c.t.saturating_add_signed(d.into())), t),
             WidgetOp::Zoom(d) => self.set(Pick::Depth(c.z.saturating_add_signed(d.into())), t),
             WidgetOp::Verb => self.set(Pick::Time(if c.t == PEAK[c.k] { 0 } else { PEAK[c.k] }), t),
@@ -504,7 +525,7 @@ fn comparison(c: Ctrl) -> String {
         .map_or_else(|| "OUTSIDE WINDOW".into(), |q| receipt(q, q.z));
     format!(
         "DASHES   /   {}   /   {:+} H FROM LOCAL RAIN PEAK   /   {v}",
-        SITE[1 - c.k],
+        SITE[c.partner()],
         c.offset()
     )
 }
@@ -518,7 +539,7 @@ fn compact(b: &mut Buffer, r: Rect, c: Ctrl) {
             &precipitation(c),
             &stamp(c.k, c.t),
             &format!("{:+} H FROM RAIN PEAK", c.offset()),
-            SITE[1 - c.k],
+            SITE[c.partner()],
             &c.peer()
                 .map_or_else(|| "OUTSIDE WINDOW".into(), |q| receipt(q, q.z)),
             "PAIRED BY PEAK HOUR",
@@ -645,6 +666,44 @@ mod tests {
             assert_eq!(rain(i, peak), max);
         }
     }
+    #[test]
+    fn each_place_anchors_a_peak_and_keeps_its_partner_after_reads() {
+        assert_eq!(PLACES.len(), 60);
+        assert_eq!(SITE.len(), PLACES.len());
+        assert_eq!(DATES.len(), PLACES.len());
+        assert_eq!(PEAK.len(), PLACES.len());
+        for (i, &peak) in PEAK.iter().enumerate() {
+            let mut c = Ctrl::default();
+            c.locate(i);
+            assert_eq!((c.k, c.t), (i, peak));
+            assert_eq!(c.peer().unwrap().peer(), Some(c));
+            assert!(value(i, peak, 0, false).is_some());
+            c.action(WidgetOp::Tab(1), 0);
+            c.action(WidgetOp::Item(1), 1);
+            c.locate(i);
+            assert_eq!((c.place(), c.t), (i ^ 1, PEAK[i ^ 1] + 1));
+            c.action(WidgetOp::Verb, 2);
+            assert_eq!(c.offset(), 0);
+        }
+    }
+    #[test]
+    fn nondefault_place_reads_real_storm_and_blanks_in_compact_mode() {
+        let snapshots = std::collections::BTreeMap::new();
+        let mut track = crate::tracking::Tracking::default();
+        track.place = 3;
+        let st = SceneState::demo_for_test(&snapshots, &track);
+        let c = current(&st);
+        assert_eq!(stamp(c.k, c.t), "NOV 02 2023 14:00 UTC");
+        assert_eq!(receipt(c, 0), "33.4 % VOL");
+        assert_eq!(receipt(c, 4), "NO READING");
+        assert_eq!(precipitation(c), "RAIN 25.1 mm");
+        let r = Rect::new(0, 0, 52, 18);
+        let mut b = Buffer::empty(r);
+        compact(&mut b, r, c);
+        let text: String = b.content.iter().map(|cell| cell.symbol()).collect();
+        assert!(text.contains("QUINAULT 4 NE") && text.contains("KENAI 29 ENE"));
+    }
+
     #[test]
     fn linked_depth_time_click_and_tour_lock() {
         let p = Core::new(OrbitCamera::default());

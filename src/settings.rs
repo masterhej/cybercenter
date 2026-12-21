@@ -486,7 +486,10 @@ impl Settings {
             self.config.set_channel_disabled(kind, false);
         }
         if let Some(widget) = self.config.dashboards[self.dashboard].widgets.get_mut(slot) {
-            widget.kind = kind;
+            if widget.kind != kind {
+                widget.place = None;
+                widget.kind = kind;
+            }
             self.dirty = true;
             self.error.clear();
             self.info_note = if was_off {
@@ -1974,7 +1977,7 @@ impl Settings {
             ),
             Kind::Coastal => add(
                 Field::CoastalStation,
-                "NOAA tide station ID",
+                "Tide station ID",
                 w.coastal_station
                     .as_deref()
                     .unwrap_or(crate::config::COASTAL_DEFAULT_STATION)
@@ -1982,7 +1985,7 @@ impl Settings {
             ),
             Kind::RiverGauge => add(
                 Field::RiverStation,
-                "USGS gauge station ID",
+                "Gauge ID (p for Places)",
                 w.river_station
                     .as_deref()
                     .unwrap_or(crate::config::RIVER_DEFAULT_STATION)
@@ -3045,7 +3048,7 @@ mod tests {
     }
 
     #[test]
-    fn coastal_widget_station_accepts_only_noaa_ids() {
+    fn coastal_widget_accepts_noaa_ids_and_known_international_stations() {
         let mut s = settings(Some(4));
         s.config.dashboards[0].widgets[4].kind = Kind::Coastal;
         assert!(
@@ -3056,6 +3059,11 @@ mod tests {
         s.set_text(Field::CoastalStation, "8518750").unwrap();
         assert!(s.set_text(Field::CoastalStation, "8518&50").is_err());
         assert_eq!(s.widget().coastal_station.as_deref(), Some("8518750"));
+        for id in ["NO-BGO", "AU-cairns"] {
+            s.set_text(Field::CoastalStation, id).unwrap();
+            assert_eq!(s.widget().coastal_station.as_deref(), Some(id));
+        }
+        assert!(s.set_text(Field::CoastalStation, "AU-unknown").is_err());
         s.set_text(Field::CoastalStation, "").unwrap();
         assert_eq!(s.widget().coastal_station, None);
     }

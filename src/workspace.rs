@@ -189,6 +189,18 @@ pub enum LibraryScope {
     Favorites,
 }
 
+fn prefer_place(matches: &[Match], config: &Config, query: &str) -> bool {
+    let q = query.trim();
+    if !crate::places::exact(q) {
+        return false;
+    }
+    !matches.iter().any(|item| {
+        item.title().eq_ignore_ascii_case(q)
+            || matches!(item, Match::Channel(k) if k.config_key().eq_ignore_ascii_case(q)
+                || config.channel_label(*k).eq_ignore_ascii_case(q))
+    })
+}
+
 impl LibraryScope {
     pub const ALL: [Self; 3] = [Self::Explore, Self::Channels, Self::Favorites];
 
@@ -196,10 +208,35 @@ impl LibraryScope {
         Self::ALL[(self as isize + delta).rem_euclid(Self::ALL.len() as isize) as usize]
     }
 
+    /// Explore can show locations. The dedicated channel and favorite
+    /// filters only return items in their stated scope.
+    pub(crate) fn place_fallback(
+        self,
+        query: &str,
+    ) -> Option<std::rc::Rc<[crate::places::Choice]>> {
+        if self != Self::Explore || query.trim().is_empty() {
+            return None;
+        }
+        let choices = crate::places::results(None, query);
+        (!choices.is_empty()).then_some(choices)
+    }
+
+    pub(crate) fn result_count(self, config: &Config, query: &str) -> usize {
+        let items = self.items(config, query);
+        if items.is_empty() {
+            self.place_fallback(query).map_or(0, |rows| rows.len())
+        } else {
+            items.len()
+        }
+    }
+
     pub fn items(self, config: &Config, query: &str) -> Vec<Match> {
         if !query.trim().is_empty() {
-            return config
-                .catalog_search(query)
+            let matches = config.catalog_search(query);
+            if self == Self::Explore && prefer_place(&matches, config, query) {
+                return Vec::new();
+            }
+            return matches
                 .into_iter()
                 .filter(|&item| self.accepts(item, config))
                 .collect();

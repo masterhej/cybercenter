@@ -1,0 +1,4 @@
+Source https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json
+WFS time 2026-12-21T10:31:23.795000+00:00
+SHA-256 GeoJSON cbef7ad8031dc856b8b21dbb92eff6d41ea93a9af8f25b6cd65104fc0780af45
+SHA-256 stations.z 0a5d2dfd380a3f8077fa644232082f7c436b6eef748b6b0d101e58ddb5d87d01

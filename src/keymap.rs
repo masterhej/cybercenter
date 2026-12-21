@@ -952,6 +952,7 @@ pub enum DeskIntent {
     QuitTap,
     OpenCommands,
     OpenLibrary,
+    OpenPlaces,
     ToggleDirectory,
     PreviousWall,
     Home,
@@ -1005,6 +1006,7 @@ fn resolve_global_key(code: KeyCode) -> Option<DeskIntent> {
         KeyCode::Char('q' | 'Q') => DeskIntent::QuitTap,
         KeyCode::Char('~' | '`') => DeskIntent::OpenCommands,
         KeyCode::Char('/') => DeskIntent::OpenLibrary,
+        KeyCode::Char('p') => DeskIntent::OpenPlaces,
         KeyCode::Char('\\') => DeskIntent::ToggleDirectory,
         KeyCode::Backspace => DeskIntent::PreviousWall,
         KeyCode::Char('h' | 'H') => DeskIntent::Home,
@@ -1112,7 +1114,7 @@ fn ocean_cargo_keys(state: &crate::ui::ViewState, mut spec: WidgetKeys) -> Widge
     else {
         return spec;
     };
-    if c.archive() {
+    if c.has_lanes() {
         spec.verb = Some(if c.lanes {
             "Replay"
         } else if c.selected.is_none() {

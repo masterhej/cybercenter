@@ -1,0 +1,26 @@
+ PLACES   Across all channels                                         Esc Back
+ > Lake Erie_                                                      Ctrl+U Clear
+  SWOT WATER   All places   Tab   Switch scope   Filter  Live   Archive   Water
+
+┌ ALL PLACES ─────────── 3 / 7 ┐  SWOT WATER LEVELS                     ARCHIVE
+│  Lake Erie          LAKE ICE │  Lake Erie
+│  Lake Erie        LAKE STORM │  US / Canada                             #erie
+│> Lake Erie        SWOT WATER │  183 heights / 2023-08 to 2026-11
+│  Lakes Huron / … CARGO RADAR │  soto.podaac.earthdatacloud.nasa.gov
+│  Niagara / Fort… RIVER GAUGE │
+│  St. Lawrence         GRAVIS │ ┌ PREVIEW ─────────────────────────── OFFLINE ┐
+│  Welland Canal        CANALS │ │+0.214 m vs median / Lake Erie               │
+│                              │ │2023-08-03 / PARTIAL                         │
+└──────────────────────────────┘ │WSE 174.106 m EGM2008 / U rounded 0.000 m    │
+┌ LOCATOR ─────────── 7 mapped ┐ │⠞⠁▄▄▙▄▄▄▙▄▄▄▙▄▗▖▙▄▀▀▘▀▀▀▘▀▀▀▘▀▀▀▘▀▀▀▘▀▀▀▘▀▀⠈⠳│
+│⢀⡀⣀⡀⢀⣀▄▄▄▄▄⠤⢤▄⠄▗▄▖⠤⣄⣀⣀▄⣄⣀⣀⣀⡀⢀⡀│ │▐▀▀▀▀▀▀▀▀▀▗⢀⣀▀▀⠁▀▀▀▀▀▗▗▄▄▖▄▄▄▄⢤⡤▄▄▄▄⢤⡤▄▄▄▄▗▖▀│
+│⠈▀⠟▀⠯⡍⠉▜▄▜▟▀⠉▀⣴▟▛▀⣋⡉⠉⠁▌▀⢁⣱⡖▛▀▘│ │⠉▀▀▀⢰⣲⢲▐⢨⣸⢀⣠⣴⡆▀▀▀▀▀▀▀⠨▟⣄⠭▌⢭▄▄⡀⠬▌⠭⢭⠭⠭▐⠭⠭⠭⠭⠭▐⠅⠉│
+│⠉⠁▄⠁⠉⠳▙▄▀⣅⠉⠁⠉⢰▀⠙▀▜▟▙⢤⣡⣅▄⠍▀⠁⠁⠉⠁│ │▐▀▀▀▝▗⣄⡤▛▜▄▛▀⠁▀▀▀▀▀▀▀⠠▐▜▄⠤⠤⠭⠽▙⡤⠤⢴▛▙▄⡤⠤⠤▛▜▄⠤⠄▀│
+│⢀▀▀▌▀▌▀⠈⢹⠉⠑⢦▖⠈⠓⢳⡀▗▛⠁⠈▘⠸▚▜⣦▄▄⡀⡀│ │⠉▀▀▀▀⠻▀▀▀⠉⠁⡰▞⠬▖▀▀▀▀▀▀⠨▐⠰▀▌⠭⠭⠭▝▀▌⠭⠭▝▚⣅⠭⠭⠭⠈▜⡆⠅⠉│
+│⠈▀▀▌▀▌▀▐▐⣇⡤▀▐▀▐⠈⠧⠞▀⠑▀▀▌⠸⠯⢭▐⠎⣩⡁│ │▐▀▀▀▀▝⠟▀⠓⠒⠋⠉⠉⠁⠁▀▀▀▀▀▀⠨⠸⠭⠭⠏⠭⠭⠭⠭⠒⠏⠭⠭⠭⠈▀⠯⠭⠭⠭⠭⠹⠅▀│
+│▐▄▄⡧⢀⣀⣀⣀⣸▜▌▄⢼⢀⣀⣀⣀⣀⣠⣄⣁⣠⣀▄▄▄⣀⣀⡁⡧│ │⠉▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⠉│
+│⠐⠚▀▀⠉⠉⠉⠉⠙▀▀▀▀⠉⠙▀▀⠟▀⠻⠈▀⠟▀⠟▀⠻▝⠓⠂│ │⢦⡀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▗⡶│
+└──────────────────────────────┘ └─────────────────────────────────────────────┘
+ Enter Use place   F3 Mark for desk   Tab Channel   F2 Nearby   Esc Back
+
+Styled buffer FNV: 322be695dfe26194

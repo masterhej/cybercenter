@@ -9,6 +9,7 @@ use crate::{
     },
     input::OrbitCamera,
     keymap::WidgetOp,
+    places::Place,
     scenes::SceneState,
     theme::{self, bold, fg, row, write},
 };
@@ -22,43 +23,268 @@ type Ink = [u8; 3];
 type Pt = (f32, f32);
 type World = (f32, f32, f32);
 const CSV: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/direct-sun.csv.zlib"));
-const BEGIN: u32 = 10 * 3600;
-const END: u32 = 24 * 3600;
+const HOURS: u32 = 14;
+const SPAN: u32 = HOURS * 3600;
+
+pub(crate) const PLACES: &[Place] = &[
+    Place::new(
+        "gsfc",
+        "Goddard Space Flight Center",
+        "Maryland, USA",
+        "Direct sun AOD / 2023-06-06 UTC",
+        URL,
+    )
+    .coords(38.992500, -76.839833)
+    .aliases("GSFC Greenbelt"),
+    Place::new(
+        "wallops",
+        "Wallops",
+        "Virginia, USA",
+        "Direct sun AOD / 2023-06-06 UTC",
+        URL,
+    )
+    .coords(37.932850, -75.471950)
+    .aliases("WAL"),
+    Place::new(
+        "cape-san-juan",
+        "Cape San Juan",
+        "Puerto Rico, USA",
+        "Direct sun AOD / 2020-06-22 UTC",
+        URL,
+    )
+    .coords(18.384500, -65.619900)
+    .aliases("CSJ"),
+    Place::new(
+        "ilorin",
+        "Ilorin",
+        "Kwara, Nigeria",
+        "Direct sun AOD / 2020-01-08 UTC",
+        URL,
+    )
+    .coords(8.484100, 4.674500)
+    .aliases("ILO"),
+    Place::new(
+        "kanpur",
+        "Kanpur",
+        "Uttar Pradesh, India",
+        "Direct sun AOD / 2022-11-05 UTC",
+        URL,
+    )
+    .coords(26.512778, 80.231639)
+    .aliases("KAN"),
+    Place::new(
+        "beijing",
+        "Beijing",
+        "China",
+        "Direct sun AOD / 2019-03-01–02 UTC",
+        URL,
+    )
+    .coords(39.976890, 116.381370)
+    .aliases("BEI"),
+    Place::new(
+        "alta-floresta",
+        "Alta Floresta",
+        "Mato Grosso, Brazil",
+        "Direct sun AOD / 2019-08-28 UTC",
+        URL,
+    )
+    .coords(-9.871339, -56.104453)
+    .aliases("ALT"),
+    Place::new(
+        "tamanrasset",
+        "Tamanrasset",
+        "Algeria",
+        "Direct sun AOD / 2020-06-16 UTC",
+        URL,
+    )
+    .coords(22.790000, 5.530000)
+    .aliases("TAM Tamanrasset_INM"),
+    Place::new(
+        "lille",
+        "Lille",
+        "Hauts-de-France, France",
+        "Direct sun AOD / 2022-03-22 UTC",
+        URL,
+    )
+    .coords(50.611667, 3.141667)
+    .aliases("LIL"),
+    Place::new(
+        "fowlers-gap",
+        "Fowlers Gap",
+        "New South Wales, Australia",
+        "Direct sun AOD / 2019-12-17–18 UTC",
+        URL,
+    )
+    .coords(-31.086300, 141.700820)
+    .aliases("FOW NSW"),
+];
 
 struct Site {
     key: &'static str,
     label: &'static str,
     tab: &'static str,
+    start_hour: u32,
     day: &'static str,
-    context: &'static str,
+    next_day: Option<&'static str>,
     reference: &'static str,
+    peer: usize,
+    ceiling: f32,
 }
-const SITES: [Site; 3] = [
+impl Site {
+    // Use elapsed seconds since the first UTC midnight so intervals can
+    // cross into the next date without sorting the next morning first.
+    fn second(&self, clock: &str) -> u32 {
+        let second = seconds(clock);
+        if second < self.start_hour * 3600 {
+            second + 86400
+        } else {
+            second
+        }
+    }
+    fn date(&self, second: u32) -> &'static str {
+        if second < 86400 {
+            self.day
+        } else {
+            self.next_day.unwrap()
+        }
+    }
+    fn xpos(&self, s: u32) -> f32 {
+        (s.saturating_sub(self.start_hour * 3600) as f32 / SPAN as f32).clamp(0., 1.)
+    }
+    fn tick(&self, h: u32) -> u32 {
+        let hour = self.start_hour + h;
+        if hour == 24 && self.next_day.is_none() {
+            hour
+        } else {
+            hour % 24
+        }
+    }
+}
+const SITES: [Site; PLACES.len()] = [
     Site {
         key: "GSFC",
         label: "GODDARD / MARYLAND",
         tab: "GSFC",
+        start_hour: 10,
         day: "2023-06-06",
-        context: "CANADIAN SMOKE EPISODE",
+        next_day: None,
         reference: "14:31:43",
+        peer: 2,
+        ceiling: 3.,
     },
     Site {
         key: "Wallops",
         label: "WALLOPS / VIRGINIA",
         tab: "WAL",
+        start_hour: 10,
         day: "2023-06-06",
-        context: "CANADIAN SMOKE EPISODE",
+        next_day: None,
         reference: "17:46:16",
+        peer: 2,
+        ceiling: 3.,
     },
     Site {
         key: "Cape_San_Juan",
         label: "CAPE SAN JUAN / PR",
         tab: "CSJ",
+        start_hour: 10,
         day: "2020-06-22",
-        context: "SAHARAN DUST EPISODE",
+        next_day: None,
         reference: "13:15:06",
+        peer: 0,
+        ceiling: 3.,
+    },
+    Site {
+        key: "Ilorin",
+        label: "ILORIN / NIGERIA",
+        tab: "ILO",
+        start_hour: 5,
+        day: "2020-01-08",
+        next_day: None,
+        reference: "09:26:11",
+        peer: 4,
+        ceiling: 3.,
+    },
+    Site {
+        key: "Kanpur",
+        label: "KANPUR / INDIA",
+        tab: "KAN",
+        start_hour: 0,
+        day: "2022-11-05",
+        next_day: None,
+        reference: "03:42:24",
+        peer: 3,
+        ceiling: 3.,
+    },
+    Site {
+        key: "Beijing",
+        label: "BEIJING / CHINA",
+        tab: "BEI",
+        start_hour: 22,
+        day: "2019-03-01",
+        next_day: Some("2019-03-02"),
+        reference: "01:00:24",
+        peer: 3,
+        ceiling: 3.,
+    },
+    Site {
+        key: "Alta_Floresta",
+        label: "ALTA FLORESTA / BR",
+        tab: "ALT",
+        start_hour: 9,
+        day: "2019-08-28",
+        next_day: None,
+        reference: "13:47:28",
+        peer: 7,
+        ceiling: 1.,
+    },
+    Site {
+        key: "Tamanrasset_INM",
+        label: "TAMANRASSET / DZ",
+        tab: "TAM",
+        start_hour: 4,
+        day: "2020-06-16",
+        next_day: None,
+        reference: "08:54:27",
+        peer: 6,
+        ceiling: 1.,
+    },
+    Site {
+        key: "Lille",
+        label: "LILLE / FRANCE",
+        tab: "LIL",
+        start_hour: 5,
+        day: "2022-03-22",
+        next_day: None,
+        reference: "07:07:17",
+        peer: 9,
+        ceiling: 1.,
+    },
+    Site {
+        key: "Fowlers_Gap",
+        label: "FOWLERS GAP / AU",
+        tab: "FOW",
+        start_hour: 20,
+        day: "2019-12-17",
+        next_day: Some("2019-12-18"),
+        reference: "00:48:36",
+        peer: 8,
+        ceiling: 1.,
     },
 ];
+
+fn context(i: usize) -> String {
+    match i {
+        0 | 1 => "CANADIAN SMOKE EPISODE".into(),
+        2 => "SAHARAN DUST EPISODE".into(),
+        _ => {
+            let (lat, lon) = PLACES[i].coordinates.unwrap();
+            let ns = if lat < 0. { "S" } else { "N" };
+            let ew = if lon < 0. { "W" } else { "E" };
+            format!("{:.2}{ns} / {:.2}{ew}", lat.abs(), lon.abs())
+        }
+    }
+}
 
 #[derive(Clone, Copy)]
 struct Sample {
@@ -85,7 +311,7 @@ fn seconds(s: &str) -> u32 {
         .fold(0, |t, n| t * 60 + n.parse::<u32>().unwrap())
 }
 fn samples(site: usize) -> &'static [Sample] {
-    static ARCHIVE: OnceLock<[Vec<Sample>; 3]> = OnceLock::new();
+    static ARCHIVE: OnceLock<[Vec<Sample>; SITES.len()]> = OnceLock::new();
     &ARCHIVE.get_or_init(|| {
         let mut data = std::array::from_fn(|_| Vec::new());
         let csv = crate::asset_codec::inflate_zlib_str(CSV);
@@ -96,7 +322,7 @@ fn samples(site: usize) -> &'static [Sample] {
             let i = SITES.iter().position(|s| s.key == c[0]).unwrap();
             let option = |j: usize| (!c[j].is_empty()).then(|| c[j].parse::<f32>().unwrap());
             data[i].push(Sample {
-                second: seconds(c[1]),
+                second: SITES[i].second(c[1]),
                 aod: std::array::from_fn(|j| option(j + 2)),
                 alpha: option(7),
             });
@@ -106,7 +332,7 @@ fn samples(site: usize) -> &'static [Sample] {
     })[site]
 }
 fn reference(site: usize) -> usize {
-    let second = seconds(SITES[site].reference);
+    let second = SITES[site].second(SITES[site].reference);
     samples(site)
         .iter()
         .position(|s| s.second == second)
@@ -142,6 +368,21 @@ impl Default for Ctrl {
     }
 }
 impl Ctrl {
+    pub(crate) fn place(self) -> usize {
+        self.site
+    }
+    pub(crate) fn locate(&mut self, index: usize) {
+        let index = if index < SITES.len() { index } else { 0 };
+        if self.site != index {
+            self.set(Pick::Site(index), 0);
+        }
+    }
+    fn second(self) -> u32 {
+        self.gap.unwrap_or(samples(self.site)[self.index].second)
+    }
+    fn date(self) -> &'static str {
+        SITES[self.site].date(self.second())
+    }
     pub(crate) fn is_3d(self) -> bool {
         true
     }
@@ -159,7 +400,7 @@ impl Ctrl {
         self.gap.is_none().then(|| samples(self.site)[self.index])
     }
     fn peer(self) -> (usize, Sample) {
-        let i = if self.site == 2 { 0 } else { 2 };
+        let i = SITES[self.site].peer;
         (i, samples(i)[reference(i)])
     }
     fn resolved(self, tick: u64) -> Self {
@@ -190,9 +431,12 @@ impl Ctrl {
     pub fn action(&mut self, op: WidgetOp, tick: u64) {
         let c = self.resolved(tick);
         match op {
-            WidgetOp::Tab(d) => {
-                self.set(Pick::Site((c.site as i8 + d).rem_euclid(3) as usize), tick)
-            }
+            WidgetOp::Tab(d) => self.set(
+                Pick::Site(
+                    (c.site as isize + isize::from(d)).rem_euclid(SITES.len() as isize) as usize,
+                ),
+                tick,
+            ),
             WidgetOp::Item(d) => self.set(Pick::Report(c.step(d)), tick),
             WidgetOp::Zoom(d) => self.set(Pick::Band(c.band.saturating_add_signed(d.into())), tick),
             WidgetOp::View => self.ratio = !self.ratio,
@@ -208,7 +452,11 @@ impl Ctrl {
         }
     }
     fn scale(self) -> f32 {
-        if self.ratio { 1.5 } else { 3. }
+        if self.ratio {
+            1.5
+        } else {
+            SITES[self.site].ceiling
+        }
     }
 }
 
@@ -231,7 +479,15 @@ impl Pane {
 const BANK: Pane = Pane(0.035, 0.076, 0.667, 0.551);
 const BANDS_ROW: Pane = Pane(0.220, 0.555, 0.670, 0.616);
 const TRACE: Pane = Pane(0.080, 0.714, 0.658, 0.898);
-const TABS: Pane = Pane(0.703, 0.048, 0.984, 0.140);
+const TABS: Pane = Pane(0.703, 0.005, 0.984, 0.153);
+const COLS: usize = 5;
+fn site_tab(i: usize) -> Pane {
+    let u = (i % COLS) as f32 / COLS as f32;
+    let v = (i / COLS) as f32 / 2.;
+    let (l, t) = TABS.pt(u, v);
+    let (r, b) = TABS.pt(u + 0.95 / COLS as f32, v + 0.47);
+    Pane(l, t, r, b)
+}
 const RAIL: Pane = Pane(0.698, 0.159, 0.986, 0.954);
 
 fn pixels(f: &PixelFb, p: Pt) -> Pt {
@@ -274,9 +530,6 @@ fn sub(p: Pane, x: f32, w: f32) -> Pane {
     let (c, d) = p.pt(x + w, 1.);
     Pane(a, b, c, d)
 }
-fn xpos(s: u32) -> f32 {
-    (s.saturating_sub(BEGIN) as f32 / (END - BEGIN) as f32).clamp(0., 1.)
-}
 fn nearest(site: usize, s: u32) -> (usize, u32) {
     let data = samples(site);
     let i = data.partition_point(|r| r.second < s);
@@ -287,7 +540,7 @@ fn nearest(site: usize, s: u32) -> (usize, u32) {
         .unwrap()
 }
 fn utc(s: u32) -> String {
-    format!("{:02}:{:02}:{:02}", s / 3600, s / 60 % 60, s % 60)
+    format!("{:02}:{:02}:{:02}", s / 3600 % 24, s / 60 % 60, s % 60)
 }
 
 #[derive(Clone, Copy)]
@@ -590,8 +843,8 @@ fn backdrop(f: &mut PixelFb, bench: &Bench, k: Inks) {
     bench.grid(f, k);
     bench.prism(f, k);
     fill(f, TRACE, k.panel, 1.);
-    for hour in (10..=24).step_by(2) {
-        let u = xpos(hour * 3600);
+    for hour in (0..=HOURS).step_by(2) {
+        let u = hour as f32 / HOURS as f32;
         line(f, TRACE.pt(u, 0.), TRACE.pt(u, 1.), k.grid, 0.28);
     }
     for v in [0., 0.5, 1.] {
@@ -602,11 +855,11 @@ fn backdrop(f: &mut PixelFb, bench: &Bench, k: Inks) {
 fn trace(f: &mut PixelFb, c: Ctrl, k: Inks) {
     let ink = k.bands[c.band];
     let y = |v: f32| 1. - v / c.scale();
-    let u = xpos(c.gap.unwrap_or(samples(c.site)[c.index].second));
+    let u = SITES[c.site].xpos(c.second());
     line(f, TRACE.pt(u, 0.), TRACE.pt(u, 1.), k.lock, 0.64);
     // Exactly one mark per observation. Empty fields get a tick, never a zero.
     for s in samples(c.site) {
-        let x = xpos(s.second);
+        let x = SITES[c.site].xpos(s.second);
         if let Some(v) = s.value(c.band, c.ratio) {
             let (px, py) = pixels(f, TRACE.pt(x, y(v)));
             f.pixel_blip(
@@ -650,10 +903,10 @@ fn draw(f: &mut PixelFb, c: Ctrl, cam: OrbitCamera) {
     }
     pillars(f, &bench, c, k);
     trace(f, c, k);
-    for i in 0..3 {
+    for i in 0..SITES.len() {
         fill(
             f,
-            sub(TABS, i as f32 / 3., 0.31),
+            site_tab(i),
             k.glass,
             if c.site == i { 0.31 } else { 0.10 },
         );
@@ -663,13 +916,13 @@ fn draw(f: &mut PixelFb, c: Ctrl, cam: OrbitCamera) {
 fn reading(value: Option<f32>) -> String {
     value.map_or_else(|| "NO REPORT".into(), |v| format!("{v:.3}"))
 }
-fn rail(buf: &mut Buffer, a: Rect, c: Ctrl) {
+fn tab_labels(buf: &mut Buffer, a: Rect, c: Ctrl) {
     let pal = theme::pal();
     for (i, s) in SITES.iter().enumerate() {
         label(
             buf,
             a,
-            TABS.pt((i as f32 + 0.2) / 3., 0.4),
+            site_tab(i).pt(0.15, 0.5),
             s.tab,
             if i == c.site {
                 bold(pal.primary)
@@ -678,11 +931,16 @@ fn rail(buf: &mut Buffer, a: Rect, c: Ctrl) {
             },
         );
     }
+}
+
+fn rail(buf: &mut Buffer, a: Rect, c: Ctrl) {
+    let pal = theme::pal();
+    tab_labels(buf, a, c);
     let (p, peer) = c.peer();
     let site = &SITES[p];
     let active = c.report();
     let lines = [
-        (0.185, SITES[c.site].context.to_owned(), bold(pal.primary)),
+        (0.185, context(c.site), bold(pal.primary)),
         (
             0.255,
             format!("AOD 500 {}", reading(active.and_then(|s| s.aod[1]))),
@@ -701,7 +959,7 @@ fn rail(buf: &mut Buffer, a: Rect, c: Ctrl) {
         (0.5, format!("FIXED REF / {}", site.tab), bold(pal.warn)),
         (
             0.57,
-            format!("{} {} UTC", site.day, peer.utc()),
+            format!("{} {} UTC", site.date(peer.second), peer.utc()),
             fg(pal.text),
         ),
         (
@@ -766,9 +1024,10 @@ fn labels(buf: &mut Buffer, a: Rect, c: Ctrl) {
         fg(p.muted),
     );
     label(buf, a, (0.025, TRACE.3), "0.0", fg(p.muted));
-    for h in (10..=24).step_by(2) {
-        let x = TRACE.pt(xpos(h * 3600), 1.).0;
-        label(buf, a, (x, 0.94), &format!("{h:02}"), fg(p.muted));
+    for h in (0..=HOURS).step_by(2) {
+        let x = TRACE.pt(h as f32 / HOURS as f32, 1.).0;
+        let hour = SITES[c.site].tick(h);
+        label(buf, a, (x, 0.94), &format!("{hour:02}"), fg(p.muted));
     }
     rail(buf, a, c);
 }
@@ -784,7 +1043,7 @@ fn header(buf: &mut Buffer, r: Rect, c: Ctrl) {
     );
     let site = &SITES[c.site];
     let name = if r.width >= 59 { site.label } else { site.tab };
-    let time = utc(c.gap.unwrap_or(samples(c.site)[c.index].second));
+    let time = utc(c.second());
     let lock = if c.gap.is_some() {
         "GAP"
     } else if c.tour.is_some() {
@@ -795,7 +1054,7 @@ fn header(buf: &mut Buffer, r: Rect, c: Ctrl) {
     write(
         buf,
         row(r, 1),
-        &format!(" {time} UTC / {} / {name} / {lock}", site.day),
+        &format!(" {time} UTC / {} / {name} / {lock}", c.date()),
         fg(p.text),
     );
     let mode = if c.ratio { "AOD/500" } else { "AOD" };
@@ -817,12 +1076,12 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
         format!(
             " REF {} {} {} UTC / AE {}",
             SITES[p].tab,
-            SITES[p].day,
+            SITES[p].date(peer.second),
             peer.utc(),
             reading(peer.alpha)
         ),
         " Column optical depth, not surface PM. Gaps not filled.".to_owned(),
-        format!(" {}", SITES[c.site].context),
+        format!(" {}", context(c.site)),
     ]
     .into_iter()
     .enumerate()
@@ -838,7 +1097,7 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera, tile: bool) {
         c.site as u64,
         c.index as u64,
         c.band as u64,
-        u64::from(c.gap.unwrap_or(0)),
+        u64::from(c.gap.unwrap_or(u32::MAX)),
         u64::from(c.ratio),
         cam_key(cam),
         u64::from(holo::palette_hash(theme::pal())),
@@ -861,6 +1120,40 @@ thread_local! {
     static LAST_VIEW: Cell<Option<(Rect,Option<OrbitCamera>)>> = const { Cell::new(None) };
 }
 
+fn tile_labels(buf: &mut Buffer, area: Rect, c: Ctrl) {
+    if area.height < 10 {
+        return;
+    }
+    let site = &SITES[c.site];
+    let pal = theme::pal();
+    if area.width >= 80 && area.height >= 14 {
+        tab_labels(buf, area, c);
+    }
+    let mode = if c.ratio { "AOD/500" } else { "AOD" };
+    holo::grid::tag(
+        buf,
+        area,
+        [BANK.0, 0.018, BANK.2],
+        &format!("DIRECT SUN / {mode} 0-{:.1}", c.scale()),
+        pal.secondary,
+    );
+    holo::grid::tag(
+        buf,
+        area,
+        [0.025, 0.95, 0.137],
+        &format!("{:02}", site.start_hour),
+        pal.muted,
+    );
+    holo::grid::tag(buf, area, [0.24, 0.95, 0.5], "UTC", pal.muted);
+    holo::grid::tag(
+        buf,
+        area,
+        [0.607, 0.95, 0.708],
+        &format!("{:02}", site.tick(HOURS)),
+        pal.muted,
+    );
+}
+
 pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, st: &SceneState, ctrl: Ctrl) {
     if r.is_empty() {
         return;
@@ -868,20 +1161,26 @@ pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, st: &SceneState, ctrl: Ctrl) 
     let c = ctrl.resolved(st.tick);
     if let Some((info, area)) = holo::grid::compact(r, st, canvas(r)) {
         let site = &SITES[c.site];
-        let time = utc(c.gap.unwrap_or(samples(c.site)[c.index].second));
+        let time = utc(c.second());
         let mode = if c.ratio { "AOD/500" } else { "AOD" };
         let value = reading(c.report().and_then(|s| s.value(c.band, c.ratio)));
-        let peer = reading(c.peer().1.value(c.band, c.ratio));
+        let (p, fixed) = c.peer();
+        let peer = reading(fixed.value(c.band, c.ratio));
         holo::grid::readings(
             buf,
             info,
             [
-                &format!("{}  {time} UTC", site.tab),
+                &format!("{}  {time} UTC / {}", site.tab, c.date()),
                 &format!("{} NM  {mode} {value}", BANDS[c.band]),
-                &format!("REF {peer}  /  {}", site.day),
+                &format!(
+                    "REF {peer} / {} {}",
+                    SITES[p].tab,
+                    SITES[p].date(fixed.second)
+                ),
             ],
         );
         panel(buf, area, c, st.camera, true);
+        tile_labels(buf, area, c);
         let current = c.report();
         holo::grid::legend(
             buf,
@@ -890,7 +1189,7 @@ pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, st: &SceneState, ctrl: Ctrl) 
             &[
                 ("AOD 500", &reading(current.and_then(|s| s.aod[1]))),
                 ("440-870 AE", &reading(current.and_then(|s| s.alpha))),
-                ("REF SITE", SITES[c.peer().0].tab),
+                ("REF SITE", SITES[p].tab),
             ],
         );
         return;
@@ -918,14 +1217,15 @@ pub fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     render_with_ctrl(buf, r, st, ctrl);
 }
 fn pick_normal(c: Ctrl, point: Pt) -> Option<Pick> {
-    if let Some((x, _)) = TABS.hit(point) {
-        return Some(Pick::Site((x * 3.) as usize));
+    if let Some((x, y)) = TABS.hit(point) {
+        let i = (y * 2.) as usize * COLS + (x * COLS as f32) as usize;
+        return Some(Pick::Site(i));
     }
     if let Some((x, _)) = BANDS_ROW.hit(point) {
         return Some(Pick::Band((x * 5.) as usize));
     }
     TRACE.hit(point).map(|(u, _)| {
-        let s = BEGIN + (u * (END - BEGIN) as f32).round() as u32;
+        let s = SITES[c.site].start_hour * 3600 + ((u * SPAN as f32).round() as u32).min(SPAN - 1);
         let (idx, dist) = nearest(c.site, s);
         if dist <= 360 {
             Pick::Report(idx)
@@ -1000,11 +1300,7 @@ mod tests {
     use crate::{palette::ThemeId, tracking::Tracking};
     use std::collections::{BTreeMap, HashSet};
     #[test]
-    fn three_archived_days_and_exact_reference_contrast() {
-        for (i, n) in [71, 105, 77].into_iter().enumerate() {
-            assert_eq!(samples(i).len(), n);
-            assert!(samples(i).windows(2).all(|p| p[0].second < p[1].second));
-        }
+    fn exact_reference_contrast() {
         let c = Ctrl::default();
         let a = c.report().unwrap();
         let (_, b) = c.peer();
@@ -1015,6 +1311,116 @@ mod tests {
         assert_eq!(a.alpha, Some(1.726318));
         assert_eq!(b.alpha, Some(0.080074));
         assert!(a.value(4, true).unwrap() < 0.26 && b.value(4, true).unwrap() > 0.90);
+    }
+    #[test]
+    fn every_session_uses_real_reports_and_its_own_window() {
+        for (i, n) in [71, 105, 77, 86, 105, 48, 42, 65, 80, 77]
+            .into_iter()
+            .enumerate()
+        {
+            let site = &SITES[i];
+            let data = samples(i);
+            assert_eq!(data.len(), n);
+            assert!(data.windows(2).all(|p| p[0].second < p[1].second));
+            let track = crate::places::Choice {
+                kind: crate::catalog::Kind::AerosolPrism,
+                index: i,
+            }
+            .tracking();
+            let c = track.aerosol_prism;
+            assert_eq!(c.place(), i);
+            let (p, fixed) = c.peer();
+            let selected = c.report().unwrap();
+            assert_ne!(i, p);
+            assert_eq!(selected.utc(), site.reference);
+            assert!((selected.aod[1].unwrap() - fixed.aod[1].unwrap()).abs() < 0.04);
+            assert_eq!(site.ceiling, SITES[p].ceiling);
+            for (j, sample) in data.iter().enumerate() {
+                let u = site.xpos(sample.second);
+                assert!(u > 0. && u < 1.);
+                assert_eq!(pick_normal(c, TRACE.pt(u, 0.5)), Some(Pick::Report(j)));
+                for k in 0..BANDS.len() {
+                    assert!(
+                        sample
+                            .value(k, false)
+                            .is_none_or(|v| (0.0..=site.ceiling).contains(&v))
+                    );
+                    assert!(
+                        sample
+                            .value(k, true)
+                            .is_none_or(|v| (0.0..=1.5).contains(&v))
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn crossing_midnight_advances_utc_date_and_preserves_reference_day() {
+        for (i, first, last, time) in [
+            (5, "2019-03-01", "2019-03-02", "23:55:50"),
+            (9, "2019-12-17", "2019-12-18", "20:12:35"),
+        ] {
+            let mut c = Ctrl::default();
+            c.locate(i);
+            assert_eq!(c.date(), last);
+            assert_eq!(SITES[i].tick(24 - SITES[i].start_hour), 0);
+            c.set(Pick::Report(0), 1);
+            assert_eq!(c.date(), first);
+            assert_eq!(utc(c.second()), time);
+            c.locate(i);
+            assert_eq!(c.index, 0);
+            let midnight = samples(i).partition_point(|s| s.second < 86400);
+            c.set(Pick::Report(midnight - 1), 2);
+            c.action(WidgetOp::Item(1), 3);
+            assert_eq!(c.date(), last);
+            assert!(c.report().unwrap().utc().starts_with("00:"));
+            c.action(WidgetOp::Item(-1), 4);
+            assert_eq!(c.date(), first);
+        }
+    }
+
+    #[test]
+    fn site_tabs_cycle_and_pick_in_the_smallest_full_view() {
+        let a = canvas(Rect::new(2, 1, 88, 25)).unwrap();
+        let mut c = Ctrl::default();
+        c.action(WidgetOp::Tab(-1), 0);
+        assert_eq!(c.place(), SITES.len() - 1);
+        let mut buf = Buffer::empty(a);
+        rail(&mut buf, a, c);
+        for (i, site) in SITES.iter().enumerate() {
+            c.action(WidgetOp::Tab(1), 0);
+            assert_eq!(c.place(), i);
+            let (u, v) = site_tab(i).pt(0.15, 0.5);
+            let x = a.x + (u * f32::from(a.width)) as u16;
+            let y = a.y + (v * f32::from(a.height)) as u16;
+            for (j, ch) in site.tab.chars().enumerate() {
+                let col = x + j as u16;
+                assert_eq!(buf[(col, y)].symbol(), ch.to_string());
+                assert_eq!(
+                    pick_plot(a, col, y, c, OrbitCamera::default()),
+                    Some(Pick::Site(i))
+                );
+            }
+        }
+        c.locate(usize::MAX);
+        assert_eq!(c.place(), 0);
+    }
+
+    #[test]
+    fn tile_dates_the_active_and_fixed_observations_independently() {
+        let map = BTreeMap::new();
+        let mut track = Tracking::default();
+        track.aerosol_prism.locate(8);
+        let mut st = SceneState::demo_for_test(&map, &track);
+        st.tiled = true;
+        let r = Rect::new(0, 0, 52, 16);
+        let mut buf = Buffer::empty(r);
+        holo::begin_frame(kitty::GpuCaps::default(), false, false, false);
+        render(&mut buf, r, &st);
+        let text = receipt(&buf);
+        assert!(text.contains("LIL  07:07:17 UTC / 2022-03-22"), "{text}");
+        assert!(text.contains("REF 0.388 / FOW 2019-12-18"), "{text}");
     }
     #[test]
     fn spectral_gaps_keep_available_bands_and_prevent_ratios() {
@@ -1034,7 +1440,7 @@ mod tests {
         assert_eq!(c.index, a.index);
         assert_eq!(c.resolved(900).index, a.index);
         let gap = pick_normal(c, TRACE.pt(0., 0.5)).unwrap();
-        assert_eq!(gap, Pick::Gap(BEGIN));
+        assert_eq!(gap, Pick::Gap(10 * 3600));
         c.set(gap, 100);
         assert!(c.report().is_none());
         c.action(WidgetOp::Item(1), 100);
@@ -1183,9 +1589,9 @@ mod tests {
                 );
             }
         }
-        let (x, y) = cell(TABS.pt(0.84, 0.5));
+        let (x, y) = cell(site_tab(2).pt(0.5, 0.5));
         assert_eq!(pick(r, x, y, &st), Some(Pick::Site(2)));
-        let (x, y) = cell(TRACE.pt(xpos(seconds("21:00:00")), 0.5));
+        let (x, y) = cell(TRACE.pt(SITES[0].xpos(seconds("21:00:00")), 0.5));
         assert!(matches!(pick(r, x, y, &st), Some(Pick::Gap(_))));
     }
     #[test]
@@ -1195,7 +1601,7 @@ mod tests {
         f.resize_clear(960, 420);
         trace(&mut f, c, Inks::from_pal(theme::pal()));
         let marked = |s| {
-            let x = (TRACE.pt(xpos(seconds(s)), 0.).0 * f.w as f32).round() as usize;
+            let x = (TRACE.pt(SITES[0].xpos(seconds(s)), 0.).0 * f.w as f32).round() as usize;
             f.rgba
                 .chunks_exact(f.w * 4)
                 .any(|row| row[4 * x..4 * x + 3] != [0; 3])
@@ -1208,7 +1614,7 @@ mod tests {
     #[test]
     fn controls_preserve_same_sample_ratios_and_reference() {
         let mut c = Ctrl::default();
-        c.action(WidgetOp::Tab(-1), 0);
+        c.locate(2);
         assert_eq!(c.site, 2);
         c.action(WidgetOp::Zoom(2), 0);
         c.action(WidgetOp::View, 0);
@@ -1223,7 +1629,7 @@ mod tests {
             Some(sample.aod[3].unwrap() / sample.aod[1].unwrap())
         );
         assert_eq!(
-            pick_normal(c, TRACE.pt(xpos(sample.second), 0.5)),
+            pick_normal(c, TRACE.pt(SITES[c.site].xpos(sample.second), 0.5)),
             Some(Pick::Report(c.index))
         );
     }

@@ -1,5 +1,5 @@
-//! Global upper-air radiosonde soundings via Iowa Environmental Mesonet RAOB (`00Z`/`12Z` live JSON)
-//! paired with authentic NOAA IGRA 2.2 Quillayute WA June 2021 Pacific NW Heat Dome flights.
+//! Iowa Environmental Mesonet upper-air station groups and paired measured flights.
+//! The original Quillayute benchmark uses NOAA IGRA 2.2 with its quality flags.
 use serde::{Deserialize, Serialize};
 use sgp4::chrono::{DateTime, Duration, Timelike, Utc};
 use std::sync::{Arc, OnceLock};
@@ -10,12 +10,110 @@ const BEFORE_IGRA_ZLIB: &[u8] =
     include_bytes!(concat!(env!("OUT_DIR"), "/2021-06-24T12.igra.zlib"));
 const HEAT_IGRA_ZLIB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/2021-06-28T12.igra.zlib"));
 
-pub const STATIONS: [(&str, &str, f64, f64); 4] = [
-    ("KUIL", "QUILLAYUTE WA", 47.95, -124.55),
-    ("KOAK", "OAKLAND CA", 37.73, -122.22),
-    ("KDNR", "DENVER CO", 39.77, -104.87),
-    ("KOKX", "UPTON NY", 40.87, -72.87),
-];
+type Station = (&'static str, &'static str);
+const IEM: &str = "https://mesonet.agron.iastate.edu/archive/raob/";
+
+// A group's first launch site is its geographic reference. The same entries
+// drive search, the bounded live request list, and the archived comparison.
+macro_rules! regions {
+    ($($id:literal, $name:literal, $region:literal, ($lat:expr, $lon:expr) =>
+        [$(($code:literal, $station:literal),)+],)+) => {
+        pub(crate) const PLACES: &[crate::places::Place] = &[
+            $(crate::places::Place::new(
+                $id, $name, $region, concat!($($code," ",)+"/ 00Z + 12Z"), IEM
+            ).coords($lat,$lon).aliases(concat!($($station, " ",)+)),)+
+        ];
+        const GROUPS: &[&[Station]] = &[$(&[$(($code, $station),)+],)+];
+    };
+}
+
+regions! {
+    "us-transect", "US transect", "Pacific to Atlantic", (47.95, -124.55) => [
+        ("KUIL", "QUILLAYUTE WA"),
+        ("KOAK", "OAKLAND CA"),
+        ("KDNR", "DENVER CO"),
+        ("KOKX", "UPTON NY"),
+    ],
+    "northwest", "Pacific Northwest", "Washington and Oregon, US", (47.95, -124.55) => [
+        ("KUIL", "QUILLAYUTE WA"),
+        ("KOTX", "SPOKANE WA"),
+        ("KSLE", "SALEM OR"),
+        ("KMFR", "MEDFORD OR"),
+    ],
+    "sierra", "California and Nevada", "Western US", (37.73, -122.22) => [
+        ("KOAK", "OAKLAND CA"),
+        ("KREV", "RENO NV"),
+        ("KLKN", "ELKO NV"),
+        ("KVEF", "LAS VEGAS NV"),
+    ],
+    "rockies", "Rocky Mountains", "ID, MT, WY and CO, US", (43.57, -116.2) => [
+        ("KBOI", "BOISE ID"),
+        ("KTFX", "GREAT FALLS MT"),
+        ("KRIW", "RIVERTON WY"),
+        ("KGJT", "GRAND JUNCTION CO"),
+    ],
+    "southwest", "Desert Southwest", "Arizona and New Mexico, US", (35.05, -106.6) => [
+        ("KABQ", "ALBUQUERQUE NM"),
+        ("KEPZ", "SANTA TERESA NM"),
+        ("KFGZ", "FLAGSTAFF AZ"),
+    ],
+    "plains", "Great Plains", "SD, KS and OK, US", (45.45, -98.4) => [
+        ("KABR", "ABERDEEN SD"),
+        ("KUNR", "RAPID CITY SD"),
+        ("KDDC", "DODGE CITY KS"),
+        ("KOUN", "NORMAN OK"),
+    ],
+    "texas", "Texas", "Southern US", (32.79, -96.7) => [
+        ("KFWD", "FORT WORTH TX"),
+        ("KDRT", "DEL RIO TX"),
+        ("KCRP", "CORPUS CHRISTI TX"),
+        ("KBRO", "BROWNSVILLE TX"),
+    ],
+    "great-lakes", "Great Lakes", "WI, MI and NY, US", (44.48, -88.1) => [
+        ("KGRB", "GREEN BAY WI"),
+        ("KAPX", "GAYLORD MI"),
+        ("KDTX", "WHITE LAKE MI"),
+        ("KBUF", "BUFFALO NY"),
+    ],
+    "midwest", "Upper Midwest", "MN, NE, IA and IL, US", (44.83, -93.55) => [
+        ("KMPX", "CHANHASSEN MN"),
+        ("KOAX", "VALLEY NE"),
+        ("KDVN", "DAVENPORT IA"),
+        ("KILX", "LINCOLN IL"),
+    ],
+    "mississippi", "Ozarks to the Gulf", "MO, AR and LA, US", (37.23, -93.3) => [
+        ("KSGF", "SPRINGFIELD MO"),
+        ("KLZK", "LITTLE ROCK AR"),
+        ("KLCH", "LAKE CHARLES LA"),
+        ("KLIX", "SLIDELL LA"),
+    ],
+    "florida", "Florida", "Southeastern US", (25.82, -80.2) => [
+        ("KMFL", "MIAMI FL"),
+        ("KJAX", "JACKSONVILLE FL"),
+        ("KTBW", "TAMPA BAY FL"),
+        ("KKEY", "KEY WEST FL"),
+    ],
+    "atlantic", "Atlantic Coast", "VA, NC and SC, US", (38.95, -77.4) => [
+        ("KIAD", "DULLES VA"),
+        ("KGSO", "GREENSBORO NC"),
+        ("KMHX", "MOREHEAD CITY NC"),
+        ("KCHS", "CHARLESTON SC"),
+    ],
+    "northeast", "Northeast", "New York and Maine, US", (40.8656, -72.8645) => [
+        ("KOKX", "UPTON NY"),
+        ("KALB", "ALBANY NY"),
+        ("KGYX", "GRAY ME"),
+        ("KCAR", "CARIBOU ME"),
+    ],
+    "alaska", "Southcentral Alaska", "Alaska, US", (61.17, -150.0) => [
+        ("PANC", "ANCHORAGE AK"),
+        ("PADQ", "KODIAK AK"),
+    ],
+    "caribbean", "Greater Antilles", "Puerto Rico and Dominican Republic", (18.43, -66.0) => [
+        ("TJSJ", "SAN JUAN PR"),
+        ("MDSD", "SANTO DOMINGO DR"),
+    ],
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Level {
@@ -67,17 +165,13 @@ pub struct Sounding {
 }
 
 impl Sounding {
+    /// Only a measured value at this pressure can populate the readout.
+    /// At mountain sites, standard pressures may lie below the surface.
     pub fn temp_at_hpa(&self, target: f64) -> Option<f64> {
         self.levels
             .iter()
-            .filter(|l| l.temp_c.is_some())
-            .min_by(|a, b| {
-                (a.pres_hpa - target)
-                    .abs()
-                    .total_cmp(&(b.pres_hpa - target).abs())
-            })
-            .filter(|l| (l.pres_hpa - target).abs() <= 20.0)
-            .and_then(|l| l.temp_c)
+            .filter(|l| l.pres_hpa == target)
+            .find_map(|l| l.temp_c)
     }
 
     pub fn freezing_level_m(&self) -> Option<f64> {
@@ -105,7 +199,7 @@ impl Sounding {
             .iter()
             .filter(|l| (70.0..=350.0).contains(&l.pres_hpa) && l.temp_c.is_some())
             .min_by(|a, b| a.temp_c.unwrap().total_cmp(&b.temp_c.unwrap()))
-            .map(|l| (l.pres_hpa, l.height_m.unwrap_or(0.0), l.temp_c.unwrap()))
+            .and_then(|l| Some((l.pres_hpa, l.height_m?, l.temp_c?)))
     }
 
     pub fn jet_max(&self) -> Option<(f64, f64, f64)> {
@@ -129,27 +223,40 @@ impl Sounding {
         })
     }
 
+    /// Measure 6 km from the lowest wind report, accounting for launch
+    /// elevation. Interpolate vector components only between observed winds.
     pub fn shear_0_6km_ms(&self) -> Option<f64> {
-        let low = self.levels.iter().find(|l| l.wind_uv().is_some())?;
-        let mid = self
+        let mut winds = self
             .levels
             .iter()
-            .filter(|l| l.wind_uv().is_some() && l.height_m.is_some())
-            .min_by(|a, b| {
-                (a.height_m.unwrap() - 6000.0)
-                    .abs()
-                    .total_cmp(&(b.height_m.unwrap() - 6000.0).abs())
-            })?;
-        let (u0, v0) = low.wind_uv()?;
-        let (u1, v1) = mid.wind_uv()?;
-        Some((u1 - u0).hypot(v1 - v0))
+            .filter_map(|l| Some((l.height_m?, l.wind_uv()?)));
+        let (base, (u0, v0)) = winds.next()?;
+        let target = base + 6000.0;
+        let mut lower = (base, (u0, v0));
+        for (h, (u, v)) in winds {
+            if h >= target {
+                let (z, (a, b)) = lower;
+                let t = (target - z) / (h - z);
+                return Some((a + t * (u - a) - u0).hypot(b + t * (v - b) - v0));
+            }
+            lower = (h, (u, v));
+        }
+        None
     }
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Catalog {
+    #[serde(default)]
+    pub place: usize,
     pub live: bool,
     pub soundings: Vec<Sounding>,
+}
+
+impl Catalog {
+    pub(crate) fn requested(&self) -> usize {
+        GROUPS.get(self.place).map_or(0, |group| group.len())
+    }
 }
 
 fn bad() -> super::FeedError {
@@ -178,9 +285,23 @@ struct RaobRow {
     sknt: Option<f64>,
 }
 
-pub(super) fn parse_raob(body: &str, name: &str) -> Result<Sounding, super::FeedError> {
+fn parse_raob(body: &str, code: &str, name: &str, ts: &str) -> Result<Sounding, super::FeedError> {
     let doc: RaobEnvelope = serde_json::from_str(body).map_err(|_| bad())?;
-    let prof = doc.profiles.into_iter().next().ok_or_else(bad)?;
+    let prof = doc
+        .profiles
+        .into_iter()
+        .find(|p| p.station == code)
+        .ok_or_else(bad)?;
+    let when = DateTime::parse_from_rfc3339(&prof.valid)
+        .map_err(|_| bad())?
+        .with_timezone(&Utc);
+    if when.format("%Y%m%d%H%M").to_string() != ts {
+        return Err(bad());
+    }
+    unpack(prof, name, true)
+}
+
+fn unpack(prof: RaobProfile, name: &str, live: bool) -> Result<Sounding, super::FeedError> {
     let mut levels: Vec<Level> = prof
         .profile
         .into_iter()
@@ -211,7 +332,7 @@ pub(super) fn parse_raob(body: &str, name: &str) -> Result<Sounding, super::Feed
         station: prof.station,
         name: name.into(),
         valid_utc: prof.valid,
-        live: true,
+        live,
         levels,
         compare_label: None,
         compare_levels: Vec::new(),
@@ -245,7 +366,7 @@ fn fetch_station(
     let mut last_err = bad();
     for ts in times {
         let url = format!("{RAOB_URL}?station={code}&ts={ts}");
-        match super::get(agent, &url, LIMIT).and_then(|(b, ..)| parse_raob(&b, name)) {
+        match super::get(agent, &url, LIMIT).and_then(|(b, ..)| parse_raob(&b, code, name, ts)) {
             Ok(s) => return Ok(s),
             Err(e) => last_err = e,
         }
@@ -253,13 +374,23 @@ fn fetch_station(
     Err(last_err)
 }
 
-pub(super) fn fetch(agent: &ureq::Agent) -> Result<Arc<Catalog>, super::FeedError> {
+pub(super) fn fetch_at(
+    agent: &ureq::Agent,
+    index: usize,
+) -> Result<Arc<Catalog>, super::FeedError> {
     let now = DateTime::from_timestamp(super::now() as i64, 0).ok_or_else(bad)?;
     let times = candidate_synoptic_times(now);
+    fetch_group(index, |code, name| fetch_station(agent, code, name, &times))
+}
+
+fn fetch_group(
+    index: usize,
+    mut fetch: impl FnMut(&str, &str) -> Result<Sounding, super::FeedError>,
+) -> Result<Arc<Catalog>, super::FeedError> {
     let mut soundings = Vec::new();
     let mut last_err = None;
-    for &(code, name, _, _) in &STATIONS {
-        match fetch_station(agent, code, name, &times) {
+    for &(code, name) in *GROUPS.get(index).ok_or_else(bad)? {
+        match fetch(code, name) {
             Ok(s) => soundings.push(s),
             Err(e) => last_err = Some(e),
         }
@@ -268,6 +399,7 @@ pub(super) fn fetch(agent: &ureq::Agent) -> Result<Arc<Catalog>, super::FeedErro
         return Err(last_err.unwrap_or_else(bad));
     }
     Ok(Arc::new(Catalog {
+        place: index,
         live: true,
         soundings,
     }))
@@ -324,6 +456,7 @@ fn build_heat_dome_ref() -> Arc<Catalog> {
     let heat = parse_igra(&heat_raw);
     drop(heat_raw);
     Arc::new(Catalog {
+        place: 0,
         live: false,
         soundings: vec![
             Sounding {
@@ -351,6 +484,52 @@ fn build_heat_dome_ref() -> Arc<Catalog> {
 pub fn reference_heat_dome() -> Arc<Catalog> {
     static REF: OnceLock<Arc<Catalog>> = OnceLock::new();
     Arc::clone(REF.get_or_init(build_heat_dome_ref))
+}
+
+fn regional_flights() -> Vec<Arc<Catalog>> {
+    let raw = crate::asset_codec::inflate_zlib(include_bytes!("fixtures/sounding/december-2026.z"));
+    let mut pairs: std::collections::BTreeMap<String, [RaobProfile; 2]> =
+        serde_json::from_slice(&raw).expect("paired IEM soundings");
+    let mut catalogs = Vec::new();
+    for (place, group) in GROUPS.iter().enumerate().skip(1) {
+        let mut soundings = Vec::new();
+        for &(code, name) in *group {
+            let [active, prior] = pairs.remove(code).expect("regional IEM station");
+            assert_eq!(active.station, code);
+            assert_eq!(prior.station, code);
+            let mut snd = unpack(active, name, false).expect("measured regional sounding");
+            let baseline = unpack(prior, name, false).expect("previous day's flight");
+            snd.compare_label = Some(baseline.valid_utc);
+            snd.compare_levels = baseline.levels;
+            soundings.push(snd);
+        }
+        catalogs.push(Arc::new(Catalog {
+            place,
+            live: false,
+            soundings,
+        }));
+    }
+    assert!(pairs.is_empty());
+    catalogs
+}
+
+pub(crate) fn reference_at(index: usize) -> Arc<Catalog> {
+    static CATALOGS: OnceLock<Vec<Arc<Catalog>>> = OnceLock::new();
+    if index == 0 || index >= GROUPS.len() {
+        return reference_heat_dome();
+    }
+    Arc::clone(&CATALOGS.get_or_init(regional_flights)[index - 1])
+}
+
+pub(crate) fn demo_at(snapshot: &mut crate::model::Snapshot, index: usize) {
+    if index == 0 || index >= GROUPS.len() {
+        return demo(snapshot);
+    }
+    snapshot.source = format!(
+        "Iowa Environmental Mesonet RAOB / {} / Dec 20-21 2026 00Z archive",
+        PLACES[index].name
+    );
+    snapshot.sounding = Some(reference_at(index));
 }
 
 pub(crate) fn demo(snapshot: &mut crate::model::Snapshot) {
@@ -387,10 +566,100 @@ mod tests {
             {"pres":250.0,"hght":10350.0,"tmpc":-56.8,"dwpc":null,"drct":270.0,"sknt":124.0},
             {"pres":200.0,"hght":11780.0,"tmpc":-54.2,"dwpc":null,"drct":268.0,"sknt":95.0}
         ]}]}"#;
-        let s = parse_raob(raw, "QUILLAYUTE WA").unwrap();
+        let s = parse_raob(raw, "KUIL", "QUILLAYUTE WA", "202612181200").unwrap();
+        assert!(parse_raob(raw, "PADQ", "KODIAK AK", "202612181200").is_err());
+        assert!(parse_raob(raw, "KUIL", "QUILLAYUTE WA", "202612180000").is_err());
         assert_eq!(s.levels.len(), 8);
         assert!(s.freezing_level_m().is_some());
         assert_eq!(s.tropopause().unwrap().0, 250.0);
         assert!(s.jet_max().unwrap().1 > 60.0);
+    }
+
+    #[test]
+    fn regional_archive_pairs_every_launch_with_its_own_previous_day() {
+        let mut count = 0;
+        let mut stations = std::collections::BTreeSet::new();
+        for (index, group) in GROUPS.iter().enumerate().skip(1) {
+            let mut snap = crate::model::Snapshot::default();
+            demo_at(&mut snap, index);
+            assert!(snap.source.contains(PLACES[index].name));
+            let cat = snap.sounding.unwrap();
+            assert_eq!(cat.place, index);
+            assert!(!cat.live);
+            assert_eq!(cat.soundings.len(), group.len());
+            assert!((2..=4).contains(&cat.requested()));
+            for (snd, &(code, name)) in cat.soundings.iter().zip(*group) {
+                assert!(stations.insert(code));
+                assert_eq!(snd.station, code);
+                assert_eq!(snd.name, name);
+                assert!(!snd.live);
+                assert_eq!(snd.valid_utc, "2026-12-21T00:00:00Z");
+                assert_eq!(snd.compare_label.as_deref(), Some("2026-12-20T00:00:00Z"));
+                for profile in [&snd.levels, &snd.compare_levels] {
+                    assert!(profile.len() >= 8);
+                    assert!(profile.windows(2).all(|p| p[0].pres_hpa >= p[1].pres_hpa));
+                    count += profile.len();
+                }
+            }
+        }
+        assert_eq!(stations.len(), 51);
+        assert_eq!(count, 16_748);
+    }
+
+    #[test]
+    fn capture_preserves_units_and_missing_values_across_regions() {
+        let site = |id: &str| reference_at(PLACES.iter().position(|p| p.id == id).unwrap());
+        let alaska = site("alaska");
+        let panc = &alaska.soundings[0];
+        assert_eq!(panc.station, "PANC");
+        assert_eq!(panc.temp_at_hpa(850.), Some(-15.9));
+        let lv = panc.levels.iter().find(|l| l.pres_hpa == 850.).unwrap();
+        assert_eq!(lv.wind_ms, Some(9. * 0.514_444));
+        assert_eq!(lv.height_m, Some(1311.));
+        assert_eq!(site("caribbean").soundings[1].temp_at_hpa(850.), Some(17.8));
+        let sw = site("southwest");
+        let level = sw.soundings[0]
+            .levels
+            .iter()
+            .find(|l| l.pres_hpa == 850.)
+            .unwrap();
+        assert_eq!((level.temp_c, level.wind_ms), (None, None));
+        assert_eq!(sw.soundings[0].temp_at_hpa(850.), None);
+        assert_eq!(sw.soundings[0].temp_at_hpa(838.), Some(14.6));
+        assert_eq!(site("sierra").soundings[1].temp_at_hpa(850.), None);
+    }
+
+    #[test]
+    fn mountain_shear_uses_six_km_above_the_launch_site() {
+        let index = PLACES.iter().position(|p| p.id == "southwest").unwrap();
+        let mut abq = reference_at(index).soundings[0].clone();
+        // 1,619 m launch, with 7,420 and 7,711.37 m bracketing 7,619 m.
+        assert!((abq.shear_0_6km_ms().unwrap() - 15.004).abs() < 0.001);
+        abq.levels.retain(|l| l.height_m.is_some_and(|h| h < 7619.));
+        assert_eq!(abq.shear_0_6km_ms(), None);
+    }
+
+    #[test]
+    fn fetch_only_asks_for_the_selected_stations_and_keeps_partial_results() {
+        let index = PLACES.iter().position(|p| p.id == "alaska").unwrap();
+        let mut asked = Vec::new();
+        let cat = fetch_group(index, |code, _| {
+            asked.push(code.to_owned());
+            if code == "PANC" {
+                return Err(bad());
+            }
+            let mut item = reference_at(index).soundings[1].clone();
+            item.live = true;
+            Ok(item)
+        })
+        .unwrap();
+        assert_eq!(asked, ["PANC", "PADQ"]);
+        assert!(cat.live);
+        assert_eq!(cat.place, index);
+        assert_eq!(cat.requested(), 2);
+        assert_eq!(cat.soundings.len(), 1);
+        assert_eq!(cat.soundings[0].station, "PADQ");
+        assert!(fetch_group(0, |_, _| Err(bad())).is_err());
+        assert!(fetch_group(usize::MAX, |_, _| panic!("unexpected network call")).is_err());
     }
 }

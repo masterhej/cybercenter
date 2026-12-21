@@ -1,4 +1,4 @@
-//! EPICA Dome C: measured isotope profile and two modeled clocks.
+//! Polar ice cores with ice and trapped air ages on matched depth scales.
 use std::sync::OnceLock;
 
 use super::display::{self, Pane, fill, inks, label, line, px};
@@ -11,20 +11,86 @@ use crate::{
     },
     input::OrbitCamera,
     keymap::WidgetOp,
+    places::Place,
     scenes::SceneState,
     theme::{self, AMBER, MINT, MUTED, TEAL, bold, fg},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
+const VOSTOK: &str = "https://www.ncei.noaa.gov/access/paleo-search/study/2453";
+const AICC: &str = "https://www.ncei.noaa.gov/access/paleo-search/study/15076";
+pub(crate) const PLACES: &[Place] = &[
+    Place::new(
+        "dome-c",
+        "EPICA Dome C",
+        "East Antarctica",
+        "EDC3 / 802 ka / deuterium + local temperature",
+        URL,
+    )
+    .coords(-75.1, 123.35)
+    .aliases("Concordia Antarctic Plateau"),
+    Place::new(
+        "vostok",
+        "Vostok",
+        "East Antarctica",
+        "GT4 / 423 ka / deuterium + local temperature",
+        VOSTOK,
+    )
+    .coords(-78.47, 106.8)
+    .aliases("Vostok Station"),
+    Place::new(
+        "taldice",
+        "Talos Dome",
+        "Victoria Land, Antarctica",
+        "AICC2012 / 154 ka / accumulation + thinning",
+        AICC,
+    )
+    .coords(-72.8166, 159.1833)
+    .aliases("TALDICE"),
+    Place::new(
+        "edml",
+        "Dronning Maud Land",
+        "East Antarctica",
+        "AICC2012 / 144 ka / accumulation + thinning",
+        AICC,
+    )
+    .coords(-75., 0.07)
+    .aliases("EPICA Kohnen Station Queen Maud Land"),
+    Place::new(
+        "ngrip",
+        "NorthGRIP",
+        "Greenland",
+        "AICC2012 / 120 ka / accumulation + thinning",
+        AICC,
+    )
+    .coords(75.1, -42.33)
+    .aliases("North Greenland Ice Core Project Arctic"),
+];
 pub(super) const BANDS: (u16, u16) = (3, 1);
 pub(super) const KEYS: crate::keymap::WidgetKeys =
-    super::keys("Depth", "20 bags", "Proxy", "Max gap", Some("Bag"));
+    super::keys("Depth", "20 rows", "Measure", "Max gap", Some("Row"));
 pub(super) const SOURCES: &[&str] = &[
-    "NOAA WDS PALEOCLIMATOLOGY / EPICA DOME C ARCHIVE",
+    "NOAA WDS PALEOCLIMATOLOGY / POLAR ICE AND TRAPPED AIR",
     URL,
-    "Reported isotope and local temperature estimates. Modeled EDC3 ice and air ages at the same sample bag.",
+    "https://www.ncei.noaa.gov/access/paleo-search/study/6081",
+    VOSTOK,
+    AICC,
+    "EDC3 and GT4 include local temperature anomalies and deuterium. Vostok uses the authors' interpolation to metre depths.",
+    "AICC2012 profiles show ice-equivalent accumulation and the dimensionless thinning function.",
+    "The gap compares modeled ice and gas ages at one depth. BP is before 1950.",
 ];
 
 impl Ctrl {
+    pub(super) fn locate(&mut self, index: usize) {
+        let site = if index < PLACES.len() { index } else { 0 };
+        if self.site != site {
+            *self = Self {
+                site,
+                bag: PROFILES[site].peak,
+                ..Self::default()
+            };
+        }
+    }
+
     pub(super) fn is_3d(self) -> bool {
         true
     }
@@ -34,10 +100,52 @@ const URL: &str = "https://www.ncei.noaa.gov/access/paleo-search/study/6080";
 const TAG: u16 = Ctrl::TAG;
 type Pt = (f32, f32);
 type Ink = [u8; 3];
-const WINDOWS: [(usize, usize, &str); 3] = [
-    (0, 5799, "FULL CORE"),
-    (0, 1518, "UPPER 835 m"),
-    (4436, 5799, "DEEP SECTION"),
+const WINDOWS: [&str; 3] = ["FULL CORE", "UPPER 835 m", "DEEP SECTION"];
+// The upper and deep windows are row indices. Only the EDML profile
+// has irregular spacing. For that core both plots use the actual depths.
+struct Profile {
+    model: &'static str,
+    top: usize,
+    deep: usize,
+    peak: usize,
+    gap_kyr: u8,
+}
+const PROFILES: [Profile; PLACES.len()] = [
+    Profile {
+        model: "EDC3",
+        top: 1518,
+        deep: 4436,
+        peak: DEFAULT,
+        gap_kyr: 5,
+    },
+    Profile {
+        model: "GT4",
+        top: 835,
+        deep: 2483,
+        peak: 497,
+        gap_kyr: 7,
+    },
+    Profile {
+        model: "AICC2012",
+        top: 835,
+        deep: 1079,
+        peak: 875,
+        gap_kyr: 2,
+    },
+    Profile {
+        model: "AICC2012",
+        top: 509,
+        deep: 1161,
+        peak: 1549,
+        gap_kyr: 2,
+    },
+    Profile {
+        model: "AICC2012",
+        top: 827,
+        deep: 2304,
+        peak: 2476,
+        gap_kyr: 2,
+    },
 ];
 const DEFAULT: usize = 1058;
 
@@ -46,15 +154,15 @@ struct Sample {
     depth: f32,
     ice: f64,
     air: Option<f64>,
-    dd: Option<f32>,
-    temp: Option<f32>,
+    secondary: Option<f32>,
+    primary: Option<f32>,
 }
 impl Sample {
     fn gap(self) -> Option<f32> {
         self.air.map(|a| (self.ice - a) as f32)
     }
 }
-fn samples() -> &'static [Sample] {
+fn dome_c() -> &'static [Sample] {
     static CORE: OnceLock<Vec<Sample>> = OnceLock::new();
     CORE.get_or_init(|| {
         archive_text!("ice_core/samples.csv")
@@ -66,13 +174,59 @@ fn samples() -> &'static [Sample] {
                     depth: f.next().unwrap().parse().unwrap(),
                     ice: f.next().unwrap().parse().unwrap(),
                     air: f.next().unwrap().parse().ok(),
-                    dd: f.next().unwrap().parse().ok(),
-                    temp: f.next().unwrap().parse().ok(),
+                    secondary: f.next().unwrap().parse().ok(),
+                    primary: f.next().unwrap().parse().ok(),
                 }
             })
             .collect()
     })
 }
+
+fn unpack(raw: &[u8], reconstruction: bool) -> Vec<Sample> {
+    let bytes = crate::asset_codec::inflate_zlib(raw);
+    let count = bytes.len() / 20;
+    assert_eq!(bytes.len(), count * 20);
+    let mut columns = bytes.chunks_exact(count * 4);
+    let [depth, ice, air, first, second]: [Vec<i32>; 5] = std::array::from_fn(|_| {
+        let mut value = 0;
+        columns
+            .next()
+            .unwrap()
+            .as_chunks::<4>()
+            .0
+            .iter()
+            .map(|&delta| {
+                value += i32::from_le_bytes(delta);
+                value
+            })
+            .collect()
+    });
+    (0..count)
+        .map(|i| Sample {
+            depth: depth[i] as f32 / 100.,
+            ice: f64::from(ice[i]) / 100.,
+            air: (air[i] != -100_000_000).then(|| f64::from(air[i]) / 100.),
+            // GT4 uses degrees and permil. Convert AICC2012 accumulation to mm/year.
+            primary: Some(first[i] as f32 / if reconstruction { 100. } else { 10. }),
+            secondary: Some(second[i] as f32 / if reconstruction { 100. } else { 10000. }),
+        })
+        .collect()
+}
+
+fn profile(site: usize) -> &'static [Sample] {
+    if site == 0 {
+        return dome_c();
+    }
+    const PACKED: [&[u8]; PLACES.len() - 1] = [
+        include_bytes!("../providers/fixtures/ice_core/vostok.z"),
+        include_bytes!("../providers/fixtures/ice_core/taldice.z"),
+        include_bytes!("../providers/fixtures/ice_core/edml.z"),
+        include_bytes!("../providers/fixtures/ice_core/ngrip.z"),
+    ];
+    static CORES: [OnceLock<Vec<Sample>>; PACKED.len()] = [const { OnceLock::new() }; PACKED.len()];
+    CORES[site - 1].get_or_init(|| unpack(PACKED[site - 1], site == 1))
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(super) enum Pick {
     Window(usize),
@@ -80,25 +234,32 @@ pub(super) enum Pick {
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
 pub(crate) struct Ctrl {
+    site: usize,
     window: usize,
     bag: usize,
-    delta_d: bool,
+    alternate: bool,
     tour: Option<u64>,
 }
 impl Default for Ctrl {
     fn default() -> Self {
         Self {
+            site: 0,
             window: 0,
             bag: DEFAULT,
-            delta_d: false,
+            alternate: false,
             tour: None,
         }
     }
 }
 impl Ctrl {
     fn bounds(self) -> (usize, usize) {
-        let (l, r, _) = WINDOWS[self.window];
-        (l, r)
+        let info = &PROFILES[self.site];
+        let last = self.samples().len() - 1;
+        match self.window {
+            1 => (0, info.top),
+            2 => (info.deep, last),
+            _ => (0, last),
+        }
     }
     fn resolved(self, tick: u64) -> Self {
         let Some(start) = self.tour else {
@@ -112,13 +273,16 @@ impl Ctrl {
             ..self
         }
     }
+    fn samples(self) -> &'static [Sample] {
+        profile(self.site)
+    }
     fn sample(self) -> Sample {
-        samples()[self.bag]
+        self.samples()[self.bag]
     }
     fn closest_gap(self) -> usize {
         let (l, r) = self.bounds();
         (l..=r)
-            .filter_map(|i| samples()[i].gap().map(|v| (i, v)))
+            .filter_map(|i| self.samples()[i].gap().map(|v| (i, v)))
             .max_by(|a, b| a.1.total_cmp(&b.1))
             .map_or(self.bag, |x| x.0)
     }
@@ -145,7 +309,7 @@ impl Ctrl {
             ),
             WidgetOp::Zoom(i) => self.set(Pick::Bag(c.bag.saturating_add_signed(i.into())), tick),
             WidgetOp::Verb => self.set(Pick::Bag(c.closest_gap()), tick),
-            WidgetOp::View => self.delta_d = !self.delta_d,
+            WidgetOp::View => self.alternate = !self.alternate,
             WidgetOp::Tour => {
                 *self = c;
                 self.tour = self.tour.is_none().then_some(tick);
@@ -155,11 +319,23 @@ impl Ctrl {
     }
     fn u(self, index: usize) -> f32 {
         let (l, r) = self.bounds();
-        (index - l) as f32 / (r - l) as f32
+        let rows = self.samples();
+        (rows[index].depth - rows[l].depth) / (rows[r].depth - rows[l].depth)
     }
     fn bag_at(self, u: f32) -> usize {
         let (l, r) = self.bounds();
-        l + (u.clamp(0., 1.) * (r - l) as f32).round() as usize
+        let u = u.clamp(0., 1.);
+        if self.site != 3 {
+            return l + (u * (r - l) as f32).round() as usize;
+        }
+        let rows = self.samples();
+        let depth = rows[l].depth + (rows[r].depth - rows[l].depth) * u;
+        let i = (l + rows[l..r].partition_point(|s| s.depth < depth)).clamp(l + 1, r);
+        if depth - rows[i - 1].depth < rows[i].depth - depth {
+            i - 1
+        } else {
+            i
+        }
     }
 }
 
@@ -190,11 +366,65 @@ const PROXY: Pane = Pane(0.104, 0.553, 0.713, 0.676);
 const GAP: Pane = Pane(0.104, 0.765, 0.713, 0.897);
 const RAIL: Pane = Pane(0.743, 0.088, 0.963, 0.943);
 const CHIPS: Pane = Pane(0.762, 0.864, 0.946, 0.935);
-fn deviation(s: Sample, dd: bool) -> Option<f32> {
-    if dd {
-        s.dd.map(|v| (v + 455.) / 100.)
-    } else {
-        s.temp.map(|v| (v + 11.) / 17.)
+struct Axis {
+    title: &'static str,
+    compact: &'static str,
+    lo: f32,
+    hi: f32,
+}
+
+impl Ctrl {
+    fn name(self) -> String {
+        PLACES[self.site].name.to_ascii_uppercase()
+    }
+    fn axis(self) -> Axis {
+        match (self.site, self.alternate) {
+            (0, true) => Axis {
+                title: "MEASURED dD (permil SMOW)",
+                compact: "dD PERMIL",
+                lo: -455.,
+                hi: -355.,
+            },
+            (1, true) => Axis {
+                title: "INTERPOLATED dD (permil SMOW)",
+                compact: "dD PERMIL",
+                lo: -500.,
+                hi: -400.,
+            },
+            (0 | 1, false) => Axis {
+                title: "ESTIMATED LOCAL TEMPERATURE ANOMALY (C)",
+                compact: "TEMP C",
+                lo: -11.,
+                hi: 6.,
+            },
+            (_, false) => Axis {
+                title: "ICE ACCUMULATION (mm ice equiv/yr)",
+                compact: "ACCUM mm/yr",
+                lo: 0.,
+                hi: if self.site == 4 { 350. } else { 120. },
+            },
+            (_, true) => Axis {
+                title: "MODELED THINNING FUNCTION",
+                compact: "THINNING",
+                lo: 0.,
+                hi: 1.1,
+            },
+        }
+    }
+    fn reading(self, s: Sample) -> Option<f32> {
+        if self.alternate {
+            s.secondary
+        } else {
+            s.primary
+        }
+    }
+    fn deviation(self, s: Sample) -> Option<f32> {
+        let axis = self.axis();
+        self.reading(s).map(|v| (v - axis.lo) / (axis.hi - axis.lo))
+    }
+    fn gap_scale(self, s: Sample) -> Option<f32> {
+        s.gap()
+            .map(|v| v / (1000. * f32::from(PROFILES[self.site].gap_kyr)))
     }
 }
 fn ice_rgb(q: f32, palette: [Ink; 4]) -> Ink {
@@ -265,7 +495,7 @@ impl Core {
 fn core(f: &mut PixelFb, c: Ctrl, view: Core) {
     let k = inks();
     let palette = [k.ocean, k.blue, k.primary, k.warm];
-    let samples = samples();
+    let samples = c.samples();
     let [l, t, r, b] = Pane(0.065, 0.173, 0.752, 0.433).bounds(f);
     let (w, h) = (f.w as f32, f.h as f32);
     for y in t..b {
@@ -275,7 +505,7 @@ fn core(f: &mut PixelFb, c: Ctrl, view: Core) {
                 continue;
             };
             let sample = samples[c.bag_at(u)];
-            let ink = deviation(sample, c.delta_d).map_or(k.grid, |q| ice_rgb(q, palette));
+            let ink = c.deviation(sample).map_or(k.grid, |q| ice_rgb(q, palette));
             let light = if cap {
                 0.48 + 0.28 * z
             } else {
@@ -297,7 +527,7 @@ fn trace(f: &mut PixelFb, c: Ctrl, p: Pane, ch: impl Fn(Sample) -> Option<f32>, 
     grid(f, p, 8, 3);
     let (left, right) = c.bounds();
     let mut prev = None;
-    for (i, &s) in samples().iter().enumerate().take(right + 1).skip(left) {
+    for (i, &s) in c.samples().iter().enumerate().take(right + 1).skip(left) {
         let point = ch(s).map(|v| p.pt(c.u(i), 1. - v));
         if let (Some(a), Some(b)) = (prev, point) {
             line(f, a, b, ink, 0.76);
@@ -316,18 +546,23 @@ fn draw(f: &mut PixelFb, c: Ctrl, view: Core, moving: bool) {
         w: f.w as u16,
         h: f.h as u16,
         pal_hash: display::palette_hash(),
-        params: crate::holo::sig_hash(&[c.window as u64, c.delta_d as u64]),
+        params: crate::holo::sig_hash(&[c.site as u64, c.window as u64, c.alternate as u64]),
     };
     let pose = BackdropKey {
-        params: crate::holo::sig_hash(&[view.key, c.window as u64, c.delta_d as u64]),
+        params: crate::holo::sig_hash(&[
+            view.key,
+            c.site as u64,
+            c.window as u64,
+            c.alternate as u64,
+        ]),
         ..chart
     };
     cache::get_or_render(f, pose, moving, |f| {
         cache::get_or_render(f, chart, false, |f| {
             f.fill_bg(color_rgb(pal.night_bg));
             fill(f, RAIL, inks().panel, 0.85);
-            trace(f, c, PROXY, |s| deviation(s, c.delta_d), inks().cool);
-            trace(f, c, GAP, |s| s.gap().map(|q| q / 5000.), inks().warm);
+            trace(f, c, PROXY, |s| c.deviation(s), inks().cool);
+            trace(f, c, GAP, |s| c.gap_scale(s), inks().warm);
             stage25d::draw_chamber_frame(f, color_rgb(pal.edge), color_rgb(pal.primary));
         });
         core(f, c, view);
@@ -342,8 +577,8 @@ fn draw(f: &mut PixelFb, c: Ctrl, view: Core, moving: bool) {
         0.96,
     );
     for (pane, v) in [
-        (PROXY, deviation(c.sample(), c.delta_d)),
-        (GAP, c.sample().gap().map(|q| q / 5000.)),
+        (PROXY, c.deviation(c.sample())),
+        (GAP, c.gap_scale(c.sample())),
     ] {
         line(f, pane.pt(u, 0.), pane.pt(u, 1.), inks().primary, 0.62);
         if let Some(v) = v {
@@ -364,8 +599,27 @@ fn draw(f: &mut PixelFb, c: Ctrl, view: Core, moving: bool) {
         );
     }
 }
+fn fields(site: usize, s: Sample) -> [String; 2] {
+    if site >= 2 {
+        return [
+            format!("ACC {:5.1} mm/yr", s.primary.unwrap()),
+            format!("THIN  {:.4}", s.secondary.unwrap()),
+        ];
+    }
+    [
+        s.primary.map_or_else(
+            || "TEMP NO ESTIMATE".into(),
+            |v| format!("TEMP  {v:+.2} deg C"),
+        ),
+        s.secondary.map_or_else(
+            || "dD  NO MEASUREMENT".into(),
+            |v| format!("dD {v:+.2} permil"),
+        ),
+    ]
+}
 fn receipts(c: Ctrl) -> [String; 6] {
     let a = c.sample();
+    let [first, second] = fields(c.site, a);
     [
         format!("#{:04} / {:.2} m", c.bag + 1, a.depth),
         format!("ICE  {:8.2} ka BP", a.ice / 1000.),
@@ -377,14 +631,8 @@ fn receipts(c: Ctrl) -> [String; 6] {
             || "GAP  NO PAIR".into(),
             |v| format!("GAP  {:+8.2} kyr", v / 1000.),
         ),
-        a.temp.map_or_else(
-            || "TEMP NO ESTIMATE".into(),
-            |v| format!("TEMP    {v:+.2} deg C"),
-        ),
-        a.dd.map_or_else(
-            || "dD   NO MEASUREMENT".into(),
-            |v| format!("dD   {v:+.2} permil"),
-        ),
+        first,
+        second,
     ]
 }
 fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
@@ -392,13 +640,17 @@ fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
         buf,
         r,
         (0.104, 0.10),
-        "01 / DOME C SAMPLE CORE / TOP DEPTH",
+        &format!(
+            "01 / {} / {}",
+            c.name(),
+            if c.site == 0 { "TOP DEPTH" } else { "DEPTH" }
+        ),
         bold(TEAL),
     );
     label(buf, r, (0.011, 0.933), "ka BP", fg(MUTED));
     for i in 0..=4 {
         let u = i as f32 / 4.;
-        let sample = samples()[c.bag_at(u)];
+        let sample = c.samples()[c.bag_at(u)];
         let m = sample.depth;
         label(
             buf,
@@ -419,22 +671,17 @@ fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
         buf,
         r,
         (0.104, 0.506),
-        if c.delta_d {
-            "02 / MEASURED dD (permil SMOW)"
-        } else {
-            "02 / ESTIMATED LOCAL TEMPERATURE ANOMALY"
-        },
+        &format!("02 / {}", c.axis().title),
         bold(TEAL),
     );
-    for (i, name) in if c.delta_d {
-        ["-355", "-455"]
-    } else {
-        ["+6 C", "-11 C"]
-    }
-    .into_iter()
-    .enumerate()
-    {
-        label(buf, r, (0.051, PROXY.pt(0., i as f32).1), name, fg(MUTED));
+    for (i, tick) in [c.axis().hi, c.axis().lo].into_iter().enumerate() {
+        label(
+            buf,
+            r,
+            (0.051, PROXY.pt(0., i as f32).1),
+            &tick.to_string(),
+            fg(MUTED),
+        );
     }
     label(
         buf,
@@ -443,11 +690,12 @@ fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
         "03 / MODELED ICE AGE MINUS AIR AGE",
         bold(TEAL),
     );
-    for (i, name) in ["5 kyr", "0 kyr"].into_iter().enumerate() {
+    let high = format!("{} kyr", PROFILES[c.site].gap_kyr);
+    for (i, name) in [high.as_str(), "0 kyr"].into_iter().enumerate() {
         label(buf, r, (0.051, GAP.pt(0., i as f32).1), name, fg(MUTED));
     }
 
-    label(buf, r, (0.765, 0.136), "EPICA / EDC3", bold(TEAL));
+    label(buf, r, (0.765, 0.136), PROFILES[c.site].model, bold(TEAL));
     let read = receipts(c);
     for (i, s) in read.iter().enumerate() {
         label(
@@ -470,34 +718,32 @@ fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
     }
 }
 fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
-    let [bag, ice, air, gap, temp, dd] = receipts(c);
-    let (first, second) = if c.delta_d { (dd, temp) } else { (temp, dd) };
+    let [bag, ice, air, gap, a, b] = receipts(c);
+    let (first, second) = if c.alternate { (b, a) } else { (a, b) };
     let area = display::readout(
         buf,
         r,
         &[
+            &c.name(),
             &bag,
             &first,
             &gap,
             &ice,
             &air,
             &second,
-            "EPICA / MODELED AGES",
+            PROFILES[c.site].model,
             "BP = BEFORE 1950",
         ],
     );
     let (l, h) = c.bounds();
-    let measure = if c.delta_d { "dD PERMIL" } else { "TEMP C" };
+    let measure = c.axis().compact;
     display::plot(
         buf,
         area,
-        &format!("{measure} / {}", WINDOWS[c.window].2),
+        &format!("{measure} / {}", WINDOWS[c.window]),
         h - l + 1,
         c.bag - l,
-        |i| {
-            let s = samples()[l + i];
-            if c.delta_d { s.dd } else { s.temp }
-        },
+        |i| c.reading(c.samples()[l + i]),
     );
 }
 pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
@@ -520,7 +766,7 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
             &[
                 ("ICE ka", &age(sample.ice)),
                 ("AIR ka", &sample.air.map_or_else(|| "N/A".into(), age)),
-                ("MODEL", "EDC3"),
+                ("MODEL", PROFILES[c.site].model),
             ],
         );
         return compact(buf, r, c);
@@ -530,8 +776,9 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         buf,
         r,
         &format!(
-            "EPICA DOME C   /   NOAA WDS   /   {}   /   {}",
-            WINDOWS[c.window].2,
+            "{}   /   NOAA WDS   /   {}   /   {}",
+            c.name(),
+            WINDOWS[c.window],
             display::mode(c.tour)
         ),
         &format!("{}   /   {}   /   {}", s[0], s[4], s[5]),
@@ -541,7 +788,10 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     display::footer(
         buf,
         r,
-        "TOP AXIS IN METRES   /   LOWER AXIS IN THOUSANDS OF YEARS BEFORE 1950   /   EDC3",
+        &format!(
+            "DEPTH IN METRES   /   ICE AGE IN THOUSANDS OF YEARS BEFORE 1950   /   {}",
+            PROFILES[c.site].model
+        ),
     );
 }
 fn pick_norm(p: Pt, c: Ctrl, view: Core) -> Option<Pick> {
@@ -569,14 +819,74 @@ pub(super) fn pick(hit: display::Hit, st: &SceneState) -> Option<Pick> {
 mod tests {
     use super::*;
     #[test]
+    fn geographically_distinct_clocks_use_each_cores_own_depths_and_missing_values() {
+        let mut c = Ctrl::default();
+        for (site, (count, missing, depth, gap)) in [
+            (5800, 180, 581.90, 4670.375),
+            (3311, 98, 497., 6757.),
+            (1439, 71, 875., 1512.),
+            (1564, 4, 2395., 1700.),
+            (3075, 14, 2484., 1196.6),
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            c.locate(site);
+            let rows = c.samples();
+            assert_eq!(rows.len(), count);
+            assert_eq!(rows.iter().filter(|s| s.air.is_none()).count(), missing);
+            assert!(
+                rows.windows(2)
+                    .all(|p| p[0].depth < p[1].depth && p[0].ice < p[1].ice)
+            );
+            assert_eq!(c.bag, c.closest_gap());
+            assert_eq!(c.sample().depth, depth);
+            assert!((c.sample().gap().unwrap() - gap).abs() < 0.01);
+            for i in 0..count {
+                assert_eq!(c.bag_at(c.u(i)), i);
+            }
+            c.action(WidgetOp::Tab(1), 0);
+            assert_eq!(c.samples()[c.bounds().1].depth.round(), 835.);
+            c.locate(site);
+            assert_eq!(c.window, 1);
+        }
+        c.locate(usize::MAX);
+        assert_eq!(c, Ctrl::default());
+    }
+
+    #[test]
+    fn units_and_plot_limits_follow_the_selected_core() {
+        let mut c = Ctrl::default();
+        c.locate(1);
+        assert_eq!(c.sample().primary, Some(-7.07));
+        assert_eq!(c.sample().secondary, Some(-475.12));
+        c.locate(2);
+        assert_eq!(c.sample().primary, Some(33.2));
+        assert_eq!(c.sample().secondary, Some(0.2966));
+        assert_eq!(c.samples()[0].secondary, Some(1.0052));
+        assert_eq!(profile(3)[2].air, Some(-42.92));
+        for site in 0..PLACES.len() {
+            c.locate(site);
+            for _ in 0..2 {
+                let values = c
+                    .samples()
+                    .iter()
+                    .flat_map(|&s| [c.deviation(s), c.gap_scale(s)]);
+                assert!(values.flatten().all(|v| (0.0..=1.0).contains(&v)));
+                c.action(WidgetOp::View, 0);
+            }
+        }
+    }
+
+    #[test]
     fn independently_missing_proxy_and_modeled_clocks() {
-        let s = samples();
+        let s = dome_c();
         assert_eq!(s.len(), 5800);
         assert_eq!(s.iter().filter(|a| a.air.is_none()).count(), 180);
-        assert_eq!(s.iter().filter(|a| a.dd.is_none()).count(), 15);
-        assert_eq!(s.iter().filter(|a| a.temp.is_none()).count(), 12);
-        assert_eq!(s[169].dd, None);
-        assert_eq!(s[169].temp, Some(0.20));
+        assert_eq!(s.iter().filter(|a| a.secondary.is_none()).count(), 15);
+        assert_eq!(s.iter().filter(|a| a.primary.is_none()).count(), 12);
+        assert_eq!(s[169].secondary, None);
+        assert_eq!(s[169].primary, Some(0.20));
         assert_eq!(s[5799].depth, 3189.45);
         let c = Ctrl::default();
         assert_eq!(c.closest_gap(), DEFAULT);
@@ -610,5 +920,34 @@ mod tests {
         c.action(WidgetOp::Tab(-1), 12);
         assert_eq!(c.bag, 4436);
         assert_eq!(c.tour, None);
+    }
+
+    #[test]
+    fn selected_core_controls_render_and_use_own_chart_depths() {
+        let snapshots = std::collections::BTreeMap::new();
+        let mut tracking = crate::tracking::Tracking::default();
+        for (index, place) in PLACES.iter().enumerate() {
+            tracking.place = index;
+            let mut state = SceneState::demo_for_test(&snapshots, &tracking);
+            let c = Ctrl::read(&state);
+            assert_eq!(c.site, index);
+            let point = PROXY.pt(c.u(c.bag), 0.5);
+            assert_eq!(
+                pick_norm(point, c, Core::new(state.camera)),
+                Some(Pick::Bag(c.bag))
+            );
+            for (width, height, tiled) in [(44, 13, true), (120, 36, false)] {
+                state.tiled = tiled;
+                crate::holo::begin_frame(Default::default(), false, false, false);
+                let area = Rect::new(6, 2, width, height);
+                let mut buf = Buffer::empty(area);
+                render(&mut buf, area, &state);
+                let text: String = buf.content.iter().map(|cell| cell.symbol()).collect();
+                assert!(text.contains(&place.name.to_ascii_uppercase()));
+                assert!(text.contains(&format!("{:.2} m", c.sample().depth)));
+                assert_eq!(text.contains("TEMP"), index < 2);
+            }
+        }
+        crate::holo::begin_frame(Default::default(), false, false, false);
     }
 }

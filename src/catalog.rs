@@ -63,11 +63,12 @@ collections! {
     Ports => "Ports & canals", [Ocean, Logistics], GatunReplay, "nautical port container canal maritime cargo port traffic trade",
     Tides => "Tides & waves", [Ocean], Coastal, "tide wave surf swell buoy coastal",
     Currents => "Currents & ice", [Ocean], OceanDrifters, "current drift ice oceanography",
+    OceanClimate => "Reefs & ocean heat", [Ocean], CoralThermalMemory, "reefs coral climate water warming sst sea surface temperature heat",
     Seafloor => "Seafloor & hazards", [Ocean], CanyonRelief, "subsea tsunami ocean floor",
     Geohazards => "Geohazards", [Earth], Seismology, "earthquake quakes tectonics volcano volcanic",
     EarthObservation => "Earth observation", [Earth], EarthContactSheet, "geophysics planet earth earth science",
     Terrain => "Terrain & water", [Earth], RiverGauge, "land geology bathymetry",
-    Hydrology => "Rivers & basins", [Earth], Gravis, "water rivers hydrology storage basin soil",
+    Hydrology => "Rivers & basins", [Earth], Gravis, "water river rivers lake lakes reservoirs hydrology storage basin soil",
     Particles => "Particles & radiation", [Earth], Collision, "particles detector radiation physics laboratory",
     Orbit => "Orbit & missions", [Space], Satellites, "satellite satellites mission spacecraft spaceflight",
     Sun => "Sun & eclipses", [Space], Solar, "solar sun eclipse eclipses",
@@ -77,7 +78,9 @@ collections! {
     DeepSpace => "Deep space", [Space], Supernova, "stars galaxy astronomy astrophysics black hole",
     Aviation => "Aviation", [Logistics], Flights, "plane planes flight flights aircraft air traffic transport",
     Land => "Land & rail", [Logistics], RailReplay, "rail road train transport crossings",
+    Supply => "Freight & supply", [Logistics], PortFlow, "freight cargo supply goods fuel",
     Power => "Power grid", [Energy], GridPulse, "power electricity generation grid",
+    Output => "Production & GDP", [Energy], RealGdpExpenditure, "economic activity economy output production GDP energy fuels",
     Markets => "Markets", [Energy], Stocks, "market finance financial bonds investing",
     LocalNetwork => "Local networks", [Network], LanReef, "lan sockets subnet local network",
     Internet => "Internet infrastructure", [Network], BgpStorm, "internet backbone routes routing ntp",
@@ -154,7 +157,7 @@ pub struct Channel {
 }
 
 macro_rules! channels {
-    ($($kind:ident $(($module:ident))? => $key:literal, $title:literal, $short:literal,
+    ($($kind:ident $(($module:ident $(, $sites:ident)?))? => $key:literal, $title:literal, $short:literal,
         [$($collection:ident),+], $source:ident, $size:expr, $aliases:literal, $description:literal;)+) => {
         #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]
         pub enum Kind {
@@ -163,7 +166,7 @@ macro_rules! channels {
         // Each optional module binds a typed controller, hit test, renderer,
         // sources and keys without a second list of archive names.
         macro_rules! each_observatory {
-            ($visit:ident) => { $visit! { $($( $kind => $module, )?)+ } };
+            ($visit:ident) => { $visit! { $($( $kind => $module $([$sites])?, )?)+ } };
         }
         pub(crate) use each_observatory;
         pub const PANELS: &[Kind] = &[$(Kind::$kind,)+];
@@ -233,17 +236,17 @@ channels! {
         [Visualizers], Visual, TEXT, "pipes maze mainframe",
         "Mainframe breach: 3D maze, 4D pipes, glitch term, 0-day, onion";
     Coastal => "coastal", "COASTAL SIGNAL", "TIDES",
-        [Tides], Feed, COMPACT, "tides forecast sea level",
-        "NOAA tide gauge and predicted water levels";
+        [Tides], Feed, COMPACT, "tides forecast sea level coastal gauge noaa norway kartverket queensland australia",
+        "Observed and predicted coastal water levels relative to each station's own datum";
     GridPulse => "grid_pulse", "GRID PULSE", "GRID PULSE",
-        [Power], Feed, COMPACT, "gb uk carbon emissions power",
-        "Great Britain generation mix and carbon-intensity forecast";
+        [Power], Feed, COMPACT, "gb uk carbon emissions power electricity forecast england scotland wales neso denmark energinet",
+        "Great Britain generation mix and regional carbon intensity forecasts in Britain and Denmark";
     WaveWatch => "wave_watch", "WAVE WATCH", "WAVE WATCH",
         [Tides], Feed, COMPACT, "buoy sea swell height",
         "NOAA buoy wave height, dominant period, and direction";
-    RiverGauge => "river_gauge", "RIVER GAUGE", "RIVER GAUGE",
-        [WaterIce, Terrain, Hydrology], Feed, COMPACT, "rivers water level stream floods",
-        "USGS river flow and water level over the past day";
+    RiverGauge => "river_gauge", "RIVER GAUGES & LAKES", "RIVER GAUGE",
+        [WaterIce, Terrain, Hydrology], Feed, COMPACT, "rivers water level stream floods lakes gauge runoff gage usgs wsv eccc hubeau discharge france germany canada england australia queensland sweden ireland czechia new zealand switzerland liechtenstein foen netherlands rijkswaterstaat",
+        "River flow, stage or lake elevation at selected gauges in the Americas, Europe and Oceania";
     YieldCurve => "yield_curve", "YIELD CURVE", "YIELD CURVE",
         [Markets], Feed, COMPACT, "bonds interest rates treasury maturity",
         "U.S. Treasury daily par yields by maturity";
@@ -279,7 +282,7 @@ channels! {
         "NASA/JPL CAD close approaches: 3D Earth-Moon NEO corridor, TDB range & hazard matrix";
     Magnetometer => "magnetometer", "MAGNETOMETERS", "MAGNETIC",
         [EarthObservation, SpaceWeather], Feed, COMPACT, "geomagnetic storms magnetic fields",
-        "USGS 1-minute ground magnetometers (CMO/BOU/TUC): coils, 3D hodogram & GIC dB/dt";
+        "One-minute USGS magnetic field observations in groups of three, with vector paths and changes in nT/min";
     EarthRotation => "earth_rotation", "EARTH ROTATION", "EARTH SPIN",
         [EarthObservation], Feed, COMPACT, "wobble time ut1 pole",
         "USNO/IERS Bulletin A polar wobble gimbal, 3D Chandler helix, UT1-UTC & day length";
@@ -288,7 +291,7 @@ channels! {
         "NOAA NDBC/NCEI DART deep-ocean tsunami buoys, 3D abyssal risers & Tohoku 2011 ref";
     SoundingDesk => "sounding_desk", "RADIOSONDE", "SOUNDING",
         [Forecast], Feed, COMPACT, "weather balloon upper atmosphere wind",
-        "Global 00Z/12Z upper-air radiosonde Skew-T/Log-P, wind hodograph & 3D wind spiral";
+        "North American and Caribbean 00Z/12Z radiosonde profiles, wind hodograph and 3D wind spiral";
     MarsRelief => "mars_relief", "MARS MOLA 3D", "MARS MOLA",
         [SolarSystem], Archive, COMPACT, "mars terrain olympus mons",
         "NASA MGS MOLA 16-ppd Mars 3D terrain relief (Olympus Mons & Hebes Chasma) + transects";
@@ -297,7 +300,7 @@ channels! {
         "NASA/GSFC 3D solar eclipse umbra globe, corona/ring optics & 2027/2024 ground tracks";
     OceanDrifters => "ocean_drifters", "OCEAN DRIFTERS", "DRIFTERS",
         [Currents], Feed, COMPACT, "floats buoys currents gps",
-        "NOAA AOML Global Drifter Program live Iridium buoys, 3D ocean globe & eddy current roses";
+        "NOAA Global Drifter Program regional tracks, a 3D ocean globe and velocity roses";
     SolarButterfly => "solar_butterfly", "SOLAR BUTTERFLY", "BUTTERFLY",
         [Sun], Archive, COMPACT, "sunspot history cycles",
         "NASA Marshall 140-year sunspot butterfly spectrogram, 3D solar magnetic dynamo & cycle lab";
@@ -356,14 +359,14 @@ channels! {
         [DeepSpace, Particles], Hybrid, COMPACT, "cosmic rays neutrons",
         "NMDB neutron monitors & 3D Pierre Auger 25ns Cherenkov air-shower tank cascade";
     HarborClockwork => "harbor_clockwork", "HARBOR BASIN", "HARBOR",
-        [Shipping], Feed, COMPACT, "harbour port finland baltic shipping basin marina",
-        "Fintraffic Baltic/Finland AIS Admiralty basin with 19.47° Kelvin wakes & quay berth";
+        [Shipping], Feed, COMPACT, "harbour port finland baltic shipping basin marina norway saimaa",
+        "Harbor traffic in Finland and Norway from Fintraffic and Kystverket AIS reports";
     GridHum => "grid_hum", "GRID HUM ENF", "GRID HUM",
         [Power, Audio], Local, COMPACT, "mains frequency power hum",
         "Zero-network pure-Rust Goertzel 50/60 Hz ENF phasor synchroscope & deviation spiral";
     GammaLab => "gamma_lab", "GAMMA LAB", "GAMMA LAB",
-        [EarthObservation, Particles], Feed, COMPACT, "radiation dosimetry gamma",
-        "BfS ODL / EURDEP ambient gamma 3D NaI(Tl) scintillation crystal & autoradiograph";
+        [EarthObservation, Particles], Feed, COMPACT, "radiation dosimetry gamma germany bundesland environment bfs odl",
+        "Hourly BfS ambient gamma measurements at individual stations, across Germany and in each state";
     RfFoundry => "rf_foundry", "RF FOUNDRY", "RF FOUNDRY",
         [Radio], Local, COMPACT, "sdr tuner rf spectrum",
         "SDR rtl_tcp / wideband I/Q 3D resonant-cavity RF mesa, I/Q constellation & waterfall";
@@ -375,16 +378,16 @@ channels! {
         "NOAA/NSIDC paired polar ice concentration, seasonal extent and historical comparison";
     OceanCargo => "ocean_cargo", "OCEAN CARGO RADAR", "CARGO RADAR",
         [Shipping], Hybrid, graphic(91, 27), "cargo shipping routes vessels ships norway maritime sea traffic",
-        "Live Kystverket Norway & Fintraffic Gulf of Finland commercial AIS + US coastal lanes";
+        "Live commercial AIS in Norway and Finland, plus recorded US coastal and Great Lakes vessel traffic";
     CanyonRelief => "canyon_relief", "SEAFLOOR CANYON ATLAS", "CANYONS",
-        [Seafloor, Terrain], Archive, graphic(89, 26), "bathymetry seafloor terrain canyon",
-        "NOAA ETOPO 2022 3D seafloor canyon relief & linked Monterey/Hudson transects";
+        [Seafloor, Terrain], Archive, graphic(89, 26), "bathymetry seafloor terrain canyon monterey hudson",
+        "NOAA ETOPO 2022 relief and linked transects across submarine canyons around the world";
     TransitLab => "transit_lab", "KEPLER TRANSIT LAB", "KEPLER",
         [Exoplanets], Archive, graphic(90, 26), "kepler photometry light curve",
         "NASA Kepler Q2 photometry, per-passage waterfall and phase-folded transit light curves";
-    Ridgecrest => "ridgecrest", "RIDGECREST RUPTURE REPLAY", "RIDGECREST",
-        [Geohazards], Archive, graphic(90, 25), "quake earthquake fault aftershocks",
-        "USGS 2019 Ridgecrest 3D subsurface finite-fault slip replay & first-week aftershock catalog";
+    Ridgecrest => "ridgecrest", "EARTHQUAKE RUPTURE REPLAY", "RUPTURES",
+        [Geohazards], Archive, graphic(90, 25), "quake earthquake fault ridgecrest aftershocks",
+        "USGS finite-fault models and first-week earthquake catalogs from around the world";
     SolarRadio => "solar_radio", "SOLAR RADIO REPLAY", "SOLAR RF",
         [SpaceWeather, Radio], Archive, graphic(88, 25), "sun radio bursts",
         "NASA Wind/WAVES RAD2 3D volumetric RF spectrogram terrain, spectrum & channel history";
@@ -396,16 +399,16 @@ channels! {
         "EIA 2024 solar eclipse 3D generation-mix prism bank, signed storage wells & hourly curves";
     WaveSpectrum => "wave_spectrum", "WAVE SPECTRUM REPLAY", "WAVE FFT",
         [Tides], Archive, graphic(88, 25), "buoy swell sea spectra",
-        "NOAA NDBC 46026 3D ocean spectral energy ridge waterfall, frequency slice & swell partitions";
-    KilaueaPressure => "kilauea_pressure", "KILAUEA PRESSURE REPLAY", "KILAUEA",
-        [Geohazards, Audio], Archive, graphic(88, 25), "volcano hawaii eruption infrasound",
-        "2018 Kilauea 3D acoustic infrasound relief (FIS8/HLE7), spectrum slice & 10s RMS";
-    CascadiaGps => "cascadia_gps", "CASCADIA GPS REPLAY", "CASCADIA",
-        [Geohazards], Archive, graphic(88, 25), "tectonic displacement slow slip",
-        "1999 Cascadia slow-slip 3D geodetic displacement table, coastline & E/N/U daily traces";
-    SierraSnow => "sierra_snow", "SIERRA SNOWPACK REPLAY", "SIERRA",
-        [WaterIce, Terrain], Archive, graphic(88, 25), "snow snowpack drought reservoir",
-        "USGS 3DEP 3D Sierra Nevada cutaway terrain with paired WY22/WY23 SNOTEL snow towers";
+        "Recorded NOAA buoy spectra, frequency slices and swell partitions at multiple wave stations";
+    KilaueaPressure => "kilauea_pressure", "VOLCANO INFRASOUND", "INFRASOUND",
+        [Geohazards, Audio], Archive, graphic(88, 25), "volcano hawaii alaska eruption infrasound kilauea pressure shishaldin great sitkin",
+        "Paired pressure spectra and ten-second amplitude measurements from Hawaii and Alaska";
+    CascadiaGps => "cascadia_gps", "GPS DISPLACEMENT REPLAY", "GPS MOTION",
+        [Geohazards], Archive, graphic(88, 25), "tectonic displacement slow slip cascadia geodetic gnss",
+        "Daily east, north and vertical GPS station displacements across North America in 1999";
+    SierraSnow => "sierra_snow", "SNOWPACK REPLAY", "SNOWPACK",
+        [WaterIce, Terrain], Archive, graphic(88, 25), "snow snowpack drought reservoir sierra nevada snotel cascades rocky mountains",
+        "Western US terrain and SNOTEL measurements of snow depth and water content for water years 2022 and 2023";
     Wasp39 => "wasp39", "WASP-39B TRANSMISSION", "WASP-39B",
         [Exoplanets], Archive, graphic(88, 25), "transmission spectroscopy exoplanet atmosphere",
         "JWST NIRISS & Hubble WFC3 3D WASP-39b native transmission rails, error crosses & magnifier";
@@ -457,69 +460,81 @@ channels! {
     Probe => "probe", "CUSTOM PROBE", "PROBE",
         [Probes], Feed, COMPACT, "json http endpoint monitor",
         "Declarative HTTP/JSON metric";
-    GatunReplay(gatun_replay) => "gatun_replay", "PANAMA CANAL REPLAY", "GATUN",
-        [Ports], Archive, graphic(92, 26), "gatun lake elevation panama canal water transits shipping ship beam drought locks traffic",
-        "Panama Canal Authority daily Gatun levels and completed monthly transits by beam, Jan-Aug 2024";
-    PortFlow(port_flow) => "port_flow", "PORT OF LA CONTAINER FLOW", "PORT OF LA",
-        [Ports], Archive, graphic(88, 25), "los angeles california freight cargo shipping ship port containers imports exports empty teu",
-        "Port of Los Angeles monthly loaded and empty containers, imports and exports in TEU";
-    RailReplay(rail_replay) => "rail_replay", "PASSENGER RAIL REPLAY", "RAIL",
+    GatunReplay(gatun_replay, PLACES) => "gatun_replay", "CANALS & LOCKS REPLAY", "CANALS",
+        [Ports], Archive, graphic(92, 26), "gatun lake elevation panama canal water transits shipping ship beam drought locks traffic welland saint lawrence seaway montreal illinois ohio mississippi arkansas grain barge lock brittany bretagne france boats",
+        "Water levels and monthly vessel counts or grain tonnage in Panama, North America and Brittany";
+    PortFlow(port_flow, PLACES) => "port_flow", "PORT CONTAINER FLOW", "CONTAINERS",
+        [Ports, Supply], Archive, graphic(88, 25), "los angeles la california freight cargo shipping ship port ports containers imports exports empty teu chile taiwan new zealand japan slovenia singapore hong kong europe quarterly eurostat finland",
+        "Monthly or quarterly container volumes in TEU, with direction and load status where reported";
+    RailReplay(rail_replay, PLACES) => "rail_replay", "PASSENGER RAIL REPLAY", "RAIL",
         [Land], Archive, graphic(88, 25), "trains train railway railroad finland ic 945 helsinki turku delay digitraffic gps stops",
-        "Fintraffic IC 945 GPS, speeds and scheduled vs recorded stop times on three Helsinki-Turku runs";
-    BorderReplay(border_replay) => "border_replay", "BORDER CROSSINGS", "BORDERS",
-        [Land], Archive, graphic(90, 25), "us customs crossing traffic freight truck rail bts mexico canada border entry trade",
-        "BTS inbound crossings at nine US ports of entry in 2019, 2020 and 2025";
-    PacificHarbor(pacific_harbor) => "pacific_harbor", "PACIFIC HARBOR REPLAY", "HAWAII",
+        "Fintraffic GPS, speeds and scheduled vs recorded station times on ten passenger services";
+    BorderReplay(border_replay, PLACES) => "border_replay", "BORDER CROSSINGS", "BORDERS",
+        [Land, Supply], Archive, graphic(90, 25), "us customs crossing traffic freight truck rail bts mexico canada border entry trade",
+        "BTS inbound crossings at US ports of entry on both land borders in 2019, 2020 and 2025";
+    PacificHarbor(pacific_harbor, PLACES) => "pacific_harbor", "PACIFIC HARBOR REPLAY", "PACIFIC",
         [Tides, Seafloor], Archive, graphic(86, 24), "hawaii kamchatka tsunami tide water level harbor harbour hilo kahului honolulu",
-        "NOAA one-minute tide gauges and ETOPO relief around Hawaii during the July 2025 tsunami";
-    ErieReplay(erie_replay) => "erie_replay", "LAKE ERIE STORM REPLAY", "ERIE STORM",
-        [WaterIce, Tides], Archive, graphic(88, 25), "great lakes seiche storm surge water level toledo buffalo wind gauges",
-        "December 2022 seiche on Lake Erie with four NOAA water levels and local wind observations";
-    TortugasCutaway(tortugas_cutaway) => "tortugas_cutaway", "TORTUGAS LIDAR CUTAWAY", "TORTUGAS",
+        "One-minute NOAA tide gauge records and relief around Pacific harbors during the July 2025 tsunami";
+    ErieReplay(erie_replay, PLACES) => "erie_replay", "GREAT LAKES STORM REPLAY", "LAKE STORM",
+        [WaterIce, Tides], Archive, graphic(88, 25), "great lakes lake erie superior michigan huron ontario seiche storm surge water level toledo buffalo wind gauges",
+        "December 2022 storm on all five Great Lakes, with four water gauges per lake and local wind observations";
+    TortugasCutaway(tortugas_cutaway, PLACES) => "tortugas_cutaway", "COASTAL LIDAR CUTAWAY", "LIDAR",
         [Seafloor, Terrain], Archive, graphic(92, 26), "garden key dry tortugas florida lidar topobathymetry seafloor reef bathymetry point cloud fort jefferson",
-        "NOAA lidar returns and a linked cross section through Garden Key, Dry Tortugas";
-    SuperiorIce(superior_ice) => "superior_ice", "LAKE SUPERIOR ICE", "SUPERIOR",
-        [WaterIce, Currents], Archive, graphic(88, 27), "great lakes winter freshwater glerl freeze ice chart concentration",
-        "NOAA cell-by-cell Lake Superior ice concentration and lakewide totals in February 2014 and 2024";
+        "NOAA lidar returns and linked sections through coastal terrain, beaches, reefs and shallow water";
+    SuperiorIce(superior_ice, PLACES) => "superior_ice", "GREAT LAKES ICE", "LAKE ICE",
+        [WaterIce, Currents], Archive, graphic(88, 27), "great lakes lake superior michigan huron erie ontario st clair winter freshwater glerl freeze ice chart concentration",
+        "NOAA ice concentration maps and lakewide totals for the Great Lakes and Lake St. Clair in February 2014 and 2024";
     EnsoReplay(enso_replay) => "enso_replay", "EL NINO THERMAL REPLAY", "EL NINO",
-        [Climate, Currents], Archive, graphic(89, 27), "enso el nino niño pacific sst sea surface temperature anomaly",
+        [Climate, Currents, OceanClimate], Archive, graphic(89, 27), "enso el nino niño pacific sst sea surface temperature anomaly",
         "NOAA tropical Pacific sea temperatures and anomalies across three warm seasons";
-    CarbonHelix(carbon_helix) => "carbon_helix", "CARBON HELIX", "CO2 HELIX",
+    CarbonHelix(carbon_helix, PLACES) => "carbon_helix", "CARBON HELIX", "CO2 HELIX",
         [Climate], Archive, graphic(92, 26), "carbon dioxide co2 flask atmosphere mauna loa south pole seasonal",
-        "Monthly NOAA flask CO2 at four sites from the Arctic to the South Pole, 1976-2025";
-    IceCore(ice_core) => "ice_core", "DOME C ICE CORE", "ICE CORE",
-        [Climate], Archive, graphic(88, 25), "epica antarctica deuterium ice age air temperature paleoclimate proxy isotope",
-        "5,800 EPICA sample bags with deuterium, temperature estimates and distinct ice and air ages";
-    PolarSoundings(polar_soundings) => "polar_soundings", "POLAR OZONE SOUNDINGS", "OZONE",
+        "Monthly NOAA flask CO2 observations with four reference stations, 1976-2025 where available";
+    IceCore(ice_core, PLACES) => "ice_core", "POLAR ICE CORES", "ICE CORE",
+        [Climate], Archive, graphic(88, 25), "epica antarctica dome c greenland vostok deuterium ice age air temperature paleoclimate proxy isotope",
+        "Antarctic and Greenland ice cores with separate ice and air ages and site-specific climate indicators";
+    PolarSoundings(polar_soundings, PLACES) => "polar_soundings", "OZONE SOUNDINGS", "OZONE",
         [Climate], Archive, graphic(92, 26), "antarctic ozone hole polar ozonesonde south pole balloon profiles stratosphere ozone watch",
-        "Paired South Pole ozone and temperature profiles with partial columns and launch-day ozone hole area";
-    Gravis(gravis) => "gravis", "GRAVITY WATER ATLAS", "GRAVIS",
+        "Paired NOAA balloon profiles with ozone, temperature and partial columns at eight launch sites";
+    Gravis(gravis, PLACES) => "gravis", "GRAVITY WATER ATLAS", "GRAVIS",
         [Hydrology, Climate], Archive, graphic(89, 27), "grace gfz gravis water storage river basin drought amazon mississippi murray",
-        "GRACE and GRACE-FO water storage anomalies for three basins with uncertainty and mission gaps";
-    SoilPulse(soil_pulse) => "soil_pulse", "SOIL PULSE", "SOIL",
-        [Hydrology, WaterIce], Archive, graphic(92, 26), "moisture precipitation rain temperature ground soil uscrn durham tucson drought",
-        "Hourly NOAA rainfall, soil moisture and temperature at five sensor depths in two storms";
-    Merced(merced) => "merced", "YOSEMITE RIVER REPLAY", "YOSEMITE",
+        "GRACE and GRACE-FO water storage anomalies for 100 basins with uncertainty and mission gaps";
+    SoilPulse(soil_pulse, PLACES) => "soil_pulse", "SOIL PULSE", "SOIL",
+        [Hydrology, Forecast], Archive, graphic(92, 26), "moisture precipitation rain temperature ground soil uscrn durham tucson drought",
+        "Compare storms at paired NOAA stations using hourly rain, soil moisture and temperature at five depths";
+    Merced(merced, PLACES) => "merced", "RIVER VALLEY REPLAY", "RIVER REPLAY",
         [Hydrology, Terrain], Archive, graphic(88, 25), "merced yosemite well water river runoff happy isles pohono streamflow discharge",
-        "USGS terrain and paired Merced River discharge observations in Yosemite, April-July 2022 and 2023";
+        "USGS terrain and paired discharge measurements along US rivers and streams, April-July 2022 and 2023";
     HungaLightning(hunga_lightning) => "hunga_lightning", "HUNGA LIGHTNING REPLAY", "HUNGA",
         [Geohazards, Forecast], Archive, graphic(90, 25), "tonga underwater volcanic eruption umbrella lightning flashes goes glm radio",
         "Radio and GOES-17 optical flash detections during the January 2022 Hunga eruption";
-    MigrationRadar(migration_radar) => "migration_radar", "NIGHT MIGRATION RADAR", "MIGRATION",
+    MigrationRadar(migration_radar, PLACES) => "migration_radar", "NIGHT MIGRATION RADAR", "MIGRATION",
         [Forecast, EarthObservation], Archive, graphic(92, 26), "bird wildlife migration europe weather radar altitude biological density movement ecology",
-        "Aloft radar profiles across four European stations on two nights in October 2016";
+        "Aloft bird migration profiles from European weather radars on two nights in October 2016";
     MarsImpact(mars_impact) => "mars_impact", "MARS IMPACT REPLAY", "MARS IMPACT",
         [Orbit], Archive, graphic(86, 24), "mars insight mro hirise impact crater seismic earthquake marsquake planetary seismology",
         "HiRISE crater terrain and three InSight seismic components from the December 2021 Mars impact";
     MarsWeather(mars_weather) => "mars_weather", "JEZERO WEATHER", "JEZERO",
         [Orbit], Archive, graphic(88, 25), "mars weather meda perseverance temperature pressure atmospheric jezero rover planet sols",
         "Perseverance MEDA pressure and air temperatures by local solar time on four Mars sols";
-    BatteryClock(battery_clock) => "battery_clock", "TEXAS BATTERY CLOCK", "BATTERIES",
+    BatteryClock(battery_clock, PLACES) => "battery_clock", "REGIONAL BATTERY CLOCK", "BATTERIES",
         [Power], Archive, graphic(87, 26), "ercot texas batteries storage demand solar electricity charging discharge generation energy",
-        "EIA hourly ERCOT battery output, solar generation and demand during two weeks in 2025";
+        "EIA hourly battery output, solar generation and demand for 12 US grid regions over two weeks in 2025";
     Collision(collision) => "collision", "COLLISION SPECTRUM", "COLLISIONS",
         [Particles], Archive, graphic(90, 25), "cern lhc cms muon dimuon mass pair particle collider physics j psi upsilon boson",
         "CERN CMS invariant mass spectra and measured muon pair examples from Run2010B";
+    SwotWater(lake_heights, PLACES) => "swot_water", "SWOT WATER LEVELS", "SWOT WATER",
+        [WaterIce, Hydrology, EarthObservation], Archive, graphic(88, 25), "lakes lake water level reservoirs rivers reaches hydrocron nasa cnes satellite elevation swot altimetry height surface titicaca victoria",
+        "Water surface heights and uncertainty from individual SWOT satellite passes over rivers and lakes";
+    CoralThermalMemory(coral_thermal_memory, PLACES) => "coral_thermal_memory", "CORAL THERMAL MEMORY", "CORAL",
+        [OceanClimate, Climate], Archive, graphic(64, 18), "noaa coral reef watch puerto rico bleaching degree heating weeks dhw sea surface temperature sst",
+        "Two 12-week calendars and an annual overlay of coral heat or sea temperature in 214 reef regions";
+    EthanolFlowStock(ethanol_flow_stock, PLACES) => "ethanol_flow_stock", "ETHANOL FLOW AND STOCK", "ETHANOL",
+        [Output, Supply], Archive, graphic(64, 18), "eia fuel ethanol production inventory stocks padd energy barrels supply districts",
+        "Weekly fuel ethanol output and ending stocks for the US and five supply districts, 2024 and 2025";
+    RealGdpExpenditure(real_gdp_expenditure) => "real_gdp_expenditure", "REAL GDP EXPENDITURE", "REAL GDP",
+        [Output, Markets], Archive, graphic(64, 19), "bea gross domestic product expenditure demand growth trade exports investment consumption imports government economy",
+        "US real GDP growth and contributions from consumption, investment, trade and government over 16 quarters";
 }
 
 /// Stable title ordering shared by All channels and the A-Z tab.

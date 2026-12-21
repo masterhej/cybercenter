@@ -1,4 +1,4 @@
-//! Finite NOAA NDBC 46026 archive. Never substitute one timestamp for another.
+//! Finite NOAA NDBC archives. Never substitute one timestamp for another.
 use crate::asset_codec::inflate_zlib_str;
 use sgp4::chrono::NaiveDateTime;
 use std::sync::OnceLock;
@@ -40,7 +40,8 @@ impl Frame {
 
 pub(crate) struct Capture {
     pub(crate) label: &'static str,
-    pub(crate) first_date: &'static str,
+    pub(crate) first_date: String,
+    pub(crate) ceiling: f32,
     pub(crate) span: u16,
     pub(crate) reference: usize,
     pub(crate) frames: Vec<Frame>,
@@ -86,16 +87,10 @@ fn timestamp(s: &str) -> NaiveDateTime {
     NaiveDateTime::parse_from_str(s, DATETIME).expect("valid bundled timestamp")
 }
 
-fn parse(
-    compressed: &[u8],
-    label: &'static str,
-    start: &'static str,
-    end: &'static str,
-    reference: &'static str,
-) -> Capture {
+fn parse(csv: &str, label: &'static str, start: &str, end: &str, reference: &str) -> Capture {
     let t0 = timestamp(start);
     let span = (timestamp(end) - t0).num_minutes().try_into().unwrap();
-    let frames: Vec<_> = inflate_zlib_str(compressed)
+    let frames: Vec<_> = csv
         .lines()
         .skip(1)
         .map(|line| {
@@ -127,7 +122,8 @@ fn parse(
     let reference = frames.iter().position(|f| f.utc == reference).unwrap();
     Capture {
         label,
-        first_date: &start[..10],
+        first_date: start[..10].to_owned(),
+        ceiling: 90.,
         span,
         reference,
         frames,
@@ -147,19 +143,19 @@ pub(crate) fn bins() -> &'static [f32; N] {
     })
 }
 
-pub(crate) fn captures() -> &'static [Capture; 2] {
+fn san_francisco() -> &'static [Capture; 2] {
     static WINDOWS: OnceLock<[Capture; 2]> = OnceLock::new();
     WINDOWS.get_or_init(|| {
         [
             parse(
-                WIND,
+                &inflate_zlib_str(WIND),
                 "WIND-WAVE CAPTURE",
                 "2026-12-03T00:00Z",
                 "2026-12-05T00:00Z",
                 "2026-12-04T01:40Z",
             ),
             parse(
-                SWELL,
+                &inflate_zlib_str(SWELL),
                 "LONG-PERIOD CAPTURE",
                 "2026-12-18T00:00Z",
                 "2026-12-19T22:00Z",
@@ -167,6 +163,58 @@ pub(crate) fn captures() -> &'static [Capture; 2] {
             ),
         ]
     })
+}
+
+// These station pairs share a vertical scale so different energies remain
+// comparable when switching between the wind-wave and swell examples.
+fn window(csv: &str, id: &str, label: &'static str) -> Capture {
+    let mut header = csv.lines().next().unwrap().split(',');
+    assert_eq!(header.next(), Some(id));
+    parse(
+        csv,
+        label,
+        header.next().unwrap(),
+        header.next().unwrap(),
+        header.next().unwrap(),
+    )
+}
+
+fn replays() -> &'static [[Capture; 2]] {
+    static WINDOWS: OnceLock<Vec<[Capture; 2]>> = OnceLock::new();
+    WINDOWS.get_or_init(|| {
+        let csv = inflate_zlib_str(include_bytes!(
+            "providers/fixtures/wave_spectrum/replays.csv.zlib"
+        ));
+        let mut windows = csv.split('@').skip(1);
+        let pairs = crate::wave_spectrum::PLACES[1..]
+            .iter()
+            .map(|station| {
+                let mut pair = [
+                    window(windows.next().unwrap(), station.id, "WIND-WAVE CAPTURE"),
+                    window(windows.next().unwrap(), station.id, "SWELL CAPTURE"),
+                ];
+                let max = pair
+                    .iter()
+                    .flat_map(|c| &c.frames)
+                    .flat_map(|f| f.density.iter().flatten())
+                    .copied()
+                    .fold(0., f32::max);
+                for c in &mut pair {
+                    c.ceiling = (max / 5.).ceil().max(1.) * 5.;
+                }
+                pair
+            })
+            .collect();
+        assert!(windows.next().is_none());
+        pairs
+    })
+}
+
+pub(crate) fn captures(station: usize) -> &'static [Capture; 2] {
+    match station {
+        0 => san_francisco(),
+        i => &replays()[i - 1],
+    }
 }
 
 /// Display support only. Internal boundaries are midpoints in **frequency**;
@@ -197,7 +245,7 @@ mod tests {
 
     #[test]
     fn exact_anchors_and_no_nearest_summary() {
-        let [w, s] = captures();
+        let [w, s] = captures(0);
         assert_eq!([w.frames.len(), s.frames.len()], [94, 91]);
         assert_eq!(
             [w, s].map(|c| c.frames.iter().filter(|f| f.summary.is_some()).count()),
@@ -233,13 +281,38 @@ mod tests {
     }
 
     #[test]
+    fn replay_pairs_have_ordered_rows_common_scale_and_exact_contrasting_partitions() {
+        for [wind, swell] in replays() {
+            assert_eq!(wind.ceiling, swell.ceiling);
+            for c in [wind, swell] {
+                assert!(c.frames.len() >= 80);
+                assert!(c.frames.array_windows().all(|[a, b]| a.utc < b.utc));
+                for (i, frame) in c.frames.iter().enumerate() {
+                    assert_eq!(c.frame_at(f32::from(frame.minute)), Some(i));
+                    assert!(
+                        frame
+                            .density
+                            .iter()
+                            .flatten()
+                            .all(|v| (0.0..=c.ceiling).contains(v))
+                    );
+                }
+            }
+            let a = wind.frames[wind.reference].summary.unwrap();
+            let b = swell.frames[swell.reference].summary.unwrap();
+            assert!(a.wind_m.unwrap() > a.swell_m.unwrap());
+            assert!(b.wind_m.unwrap() < b.swell_m.unwrap());
+        }
+    }
+
+    #[test]
     fn frequency_and_time_use_real_variable_spacing_and_gaps() {
         for (i, &v) in bins().iter().enumerate() {
             assert_eq!(bin_at(v), Some(i));
         }
         assert_eq!(bin_at(0.), None);
         assert!(edges()[1] - edges()[0] < edges()[N] - edges()[N - 1]);
-        for c in captures() {
+        for c in captures(0) {
             let frames = &c.frames;
             for (i, f) in frames.iter().enumerate() {
                 assert_eq!(c.frame_at(f32::from(f.minute)), Some(i));

@@ -19,6 +19,9 @@ pub(super) fn station(config: &Config) -> &str {
 }
 
 pub(super) fn fetch(agent: &ureq::Agent, station: &str) -> Result<Acquired, FeedError> {
+    if !valid_wave_station(station) {
+        return Err(FeedError::new("Invalid NOAA wave station ID"));
+    }
     fetch_from(agent, URL, station, now())
 }
 
@@ -39,7 +42,7 @@ fn fetch_from(
         .unwrap_or(0);
     let mut snap = snapshot("wave", "NOAA National Data Buoy Center", observed);
     snap.lines
-        .push(format!("Buoy {station} / wave observations"));
+        .push(format!("Station {station} / wave observations"));
     snap.wave = Some(Arc::new(report));
     Ok(acquired(snap))
 }
@@ -62,6 +65,19 @@ fn parse(body: &str, station: &str, clock: u64) -> Result<WaveReport, FeedError>
         return Err(FeedError::new("Unexpected NOAA buoy header"));
     }
     let columns = wave_columns(&header)?;
+    let units: Vec<_> = lines
+        .next()
+        .unwrap_or_default()
+        .split_ascii_whitespace()
+        .collect();
+    if units.get(columns.height) != Some(&"m")
+        || columns.period.is_some_and(|i| units.get(i) != Some(&"sec"))
+        || columns
+            .direction
+            .is_some_and(|i| units.get(i) != Some(&"degT"))
+    {
+        return Err(FeedError::new("Unexpected NOAA wave units"));
+    }
     let first_hour = (clock / 3600).saturating_sub(23);
     let mut hours: [Option<WaveSample>; 24] = [None; 24];
     for line in lines.take(1800) {
@@ -196,6 +212,18 @@ fn assign_wave_field(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn all_presets_use_valid_ids_and_wrong_units_are_rejected() {
+        for place in crate::wave_view::PLACES {
+            assert!(valid_wave_station(place.id));
+        }
+        let input = "#YY MM DD hh mm WVHT\n#yr mo dy hr mn ft\n2026 12 21 08 00 2.6";
+        assert!(parse(input, "62107", 1_797_840_000).is_err());
+        let report = parse(&input.replace(" ft", " m"), "62107", 1_797_840_000).unwrap();
+        assert_eq!(report.hours[23].unwrap().meters, 2.6);
+        assert!(report.hours[23].unwrap().dom_period.is_none());
+    }
 
     #[test]
     fn buoy_rows_keep_gaps_and_latest_valid_height_with_optional_period() {

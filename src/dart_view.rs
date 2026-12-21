@@ -1,9 +1,8 @@
-//! HOLOCORE v3 NOAA NDBC/NCEI DART Deep-Ocean Tsunami Array:
-//! live Pacific/Cascadia bottom-pressure buoys (`46404`, `46407`, `46411`) with
-//! M2/K1 harmonic tidal detrending + authentic March 11, 2011 Tohoku M9.1 benchmark,
-//! Pacific bathymetry wavefront map, interactive 3D abyssal column, and arrival-lag bench.
+//! NOAA NDBC regional bottom-pressure arrays and NCEI's 2011 Tohoku record.
+//! Local tide residuals are descriptive. This view issues no alerts.
 use crate::holo::grid::format_utc;
 use crate::holo::grid::label as put_lbl;
+pub(crate) use crate::providers::dart::PLACES;
 use crate::{
     holo::{
         self,
@@ -70,22 +69,37 @@ fn buoy_ink(idx: usize) -> Color {
 }
 
 fn sample_at(buoy: &DartBuoy, utc: u64) -> Option<&DartSample> {
-    if buoy.samples.is_empty() {
-        return None;
-    }
-    let pos = buoy.samples.partition_point(|s| s.utc <= utc);
-    buoy.samples.get(pos.saturating_sub(1))
+    let i = buoy.samples.binary_search_by_key(&utc, |s| s.utc).ok()?;
+    buoy.samples.get(i)
 }
 
-fn alert_level(max_res: f64) -> (String, Color) {
-    if max_res >= 0.50 {
-        ("MAJOR TSUNAMI".into(), CORAL)
-    } else if max_res >= 0.20 {
-        ("TSUNAMI WARNING".into(), CORAL)
-    } else if max_res >= 0.05 {
-        ("WAVE ADVISORY".into(), AMBER)
+fn gap_before(b: &DartBuoy, i: usize) -> bool {
+    i > 0 && b.samples[i].utc.saturating_sub(b.samples[i - 1].utc) > 900
+}
+
+fn station_position(b: &DartBuoy) -> String {
+    let ns = if b.lat < 0. { 'S' } else { 'N' };
+    let ew = if b.lon < 0. { 'W' } else { 'E' };
+    format!(
+        "   {:.3}{ns} {:.3}{ew} / {} m",
+        b.lat.abs(),
+        b.lon.abs(),
+        b.depth_m
+    )
+}
+
+fn reading_at(b: &DartBuoy, utc: u64, raw: bool) -> String {
+    let Some(sample) = sample_at(b, utc) else {
+        return "--".into();
+    };
+    if raw {
+        sample
+            .observed_m
+            .map_or_else(|| "--".into(), |v| format!("{v:.3}m"))
     } else {
-        ("DEEP-OCEAN CALM".into(), MINT)
+        sample
+            .residual_m
+            .map_or_else(|| "--".into(), |v| format!("{:+.1}cm", v * 100.0))
     }
 }
 
@@ -126,25 +140,34 @@ fn draw_header(
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    theme::fields(buf, head, " NOAA DART / TSUNAMI ARRAY", bold(TEAL));
+    let area = arr
+        .map(DartArray::basin)
+        .or_else(|| PLACES.get(crate::places::index(st)).map(|p| p.name))
+        .unwrap_or("NDBC");
+    theme::fields(
+        buf,
+        head,
+        &format!(" DART / {}", area.to_ascii_uppercase()),
+        bold(TEAL),
+    );
     if r.width >= 76 {
         let x0 = head.x + 28;
         write(
             buf,
             Rect::new(x0, head.y, 14, 1),
-            " TSUNAMI WAVE ",
+            " WATER COLUMN ",
             pill_style(ctrl.view == DartView::TsunamiWave),
         );
         write(
             buf,
             Rect::new(x0 + 15, head.y, 15, 1),
-            " 3D BATHYMETRY ",
+            "  3D MOORINGS  ",
             pill_style(ctrl.view == DartView::Bathymetry3D),
         );
         write(
             buf,
             Rect::new(x0 + 31, head.y, 14, 1),
-            " WAVE SPECTRA ",
+            "  COMPARISON  ",
             pill_style(ctrl.view == DartView::WaveSpectra),
         );
     }
@@ -163,8 +186,10 @@ fn draw_status_badge(
         (" [REF] 2011 TOHOKU ", CORAL)
     } else if arr.is_none() {
         (" [OFFLINE] ", AMBER)
-    } else if demo || arr.is_some_and(|a| !a.live) {
+    } else if arr.is_some_and(|a| a.epicenter.is_some()) {
         (" [DEMO] 2011 TOHOKU ", AMBER)
+    } else if demo || arr.is_some_and(|a| !a.live) {
+        (" [DEMO] 09 DEC 2026 ", AMBER)
     } else if snap.is_some_and(|s| s.error.is_some()) {
         (" [CACHED] NDBC DART ", AMBER)
     } else {
@@ -183,9 +208,7 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, arr: &DartArray, cursor_utc: u64, ctrl
     }
     let mut vals = String::new();
     for b in arr.buoys.iter().flatten() {
-        let res = sample_at(b, cursor_utc)
-            .and_then(|s| s.residual_m)
-            .map_or_else(|| "--".into(), |v| format!("{:+5.1}cm", v * 100.0));
+        let res = reading_at(b, cursor_utc, ctrl.raw_column);
         vals.push_str(&format!(" {} {res}", b.id));
     }
     let mode = if ctrl.raw_column {
@@ -195,10 +218,9 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, arr: &DartArray, cursor_utc: u64, ctrl
     };
     let left = format!(
         " {} | {mode} |{vals}",
-        format_utc(cursor_utc, "%Y-%m-%d %H:%MZ")
+        format_utc(cursor_utc, "%Y-%m-%d %H:%M:%SZ")
     );
-    let max_res = arr.max_abs_residual();
-    let reading = if r.width >= 92 {
+    let reading = if r.width >= 100 {
         let lock = if ctrl.tour_disabled || ctrl.pinned_utc.is_some() {
             "LOCK"
         } else {
@@ -211,12 +233,7 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, arr: &DartArray, cursor_utc: u64, ctrl
     } else {
         row(r, 1)
     };
-    theme::fields(
-        buf,
-        reading,
-        &left,
-        bold(if max_res >= 0.20 { CORAL } else { MINT }),
-    );
+    theme::fields(buf, reading, &left, bold(MINT));
 }
 
 fn draw_body(
@@ -261,7 +278,7 @@ fn draw_buoy_rail(
     let mode = if ctrl.raw_column {
         "RAW COLUMN + TIDE"
     } else {
-        "TSUNAMI RESIDUAL"
+        "PRESSURE RESIDUAL"
     };
     write(buf, row(r, 0), &format!(" MODE: {mode}"), bold(TEAL));
     for (i, slot) in arr.buoys.iter().enumerate() {
@@ -272,7 +289,7 @@ fn draw_buoy_rail(
         draw_buoy_card(buf, r, y, i, slot.as_ref(), cursor_utc, ctrl);
     }
     if r.height >= 28 {
-        draw_tsunami_diagnostics(buf, r, 18, ascii, arr, cursor_utc);
+        draw_pressure_summary(buf, r, 18, ascii, arr, cursor_utc);
     }
     let foot_y = r.height.saturating_sub(1);
     if foot_y > 16 {
@@ -314,14 +331,9 @@ fn draw_buoy_card(
     write(buf, row(r, y), &head, hsty);
     let s = sample_at(b, cursor_utc);
     let res = s.and_then(|x| x.residual_m);
-    let res_str = res.map_or_else(|| "   --".into(), |v| format!("{:+6.2} m", v));
-    let res_col = match res.map(f64::abs) {
-        Some(v) if v >= 0.20 => CORAL,
-        Some(v) if v >= 0.05 => AMBER,
-        _ => MINT,
-    };
+    let res_str = res.map_or_else(|| "   --".into(), |v| format!("{:+6.2} cm", v * 100.0));
     let ev = if s.is_some_and(|x| x.event_mode) {
-        " [EVENT!]"
+        " [FAST]"
     } else {
         ""
     };
@@ -329,26 +341,16 @@ fn draw_buoy_card(
         buf,
         row(r, y + 1),
         &format!("   RESID  {res_str}{ev}"),
-        bold(res_col),
+        bold(buoy_ink(idx)),
     );
     let obs = s
         .and_then(|x| x.observed_m)
         .map_or_else(|| "--".into(), |v| format!("{v:8.3} m"));
     write(buf, row(r, y + 2), &format!("   COL    {obs}"), fg(TEAL));
-    write(
-        buf,
-        row(r, y + 3),
-        &format!(
-            "   {:.1}N {:.1}E | DEPTH {}m",
-            b.lat,
-            b.lon.abs(),
-            b.depth_m
-        ),
-        fg(MUTED),
-    );
+    write(buf, row(r, y + 3), &station_position(b), fg(MUTED));
 }
 
-fn draw_tsunami_diagnostics(
+fn draw_pressure_summary(
     buf: &mut Buffer,
     r: Rect,
     y0: u16,
@@ -357,43 +359,42 @@ fn draw_tsunami_diagnostics(
     cursor_utc: u64,
 ) {
     let max_res = arr.max_abs_residual();
-    let (status, col) = alert_level(max_res);
-    write(buf, row(r, y0), " TSUNAMI DIAGNOSTICS", bold(TEAL));
-    write(
-        buf,
-        row(r, y0 + 1),
-        &format!(" ALERT   {status}"),
-        bold(col),
-    );
-    write(
-        buf,
-        row(r, y0 + 2),
-        &format!(" PEAK    {:+.2} m ({:.0} cm)", max_res, max_res * 100.0),
-        fg(col),
-    );
-    if y0 + 8 >= r.height {
+    write(buf, row(r, y0), " PRESSURE RESIDUALS", bold(TEAL));
+    write(buf, row(r, y0 + 1), " OBSERVATIONS ONLY", fg(MUTED));
+    if !arr.buoys.iter().flatten().any(DartBuoy::has_residuals) {
+        write(buf, row(r, y0 + 2), " INSUFFICIENT DATA FOR FIT", fg(MUTED));
         return;
     }
     write(
         buf,
-        row(r, y0 + 4),
-        " WAVE AMPLITUDE NOW (|RES|)",
-        bold(TEAL),
+        row(r, y0 + 2),
+        &format!(" MAX |RES|   {:.2} cm", max_res * 100.0),
+        fg(MINT),
     );
+    if y0 + 8 >= r.height {
+        return;
+    }
+    write(buf, row(r, y0 + 4), " AT CURSOR (|RES|)", bold(TEAL));
     let (on, off) = if ascii { ('#', '-') } else { ('█', '░') };
     let scale = max_res.max(0.05);
     for (i, slot) in arr.buoys.iter().enumerate() {
         let Some(b) = slot.as_ref() else {
             continue;
         };
-        let cur = sample_at(b, cursor_utc)
-            .and_then(|s| s.residual_m)
-            .unwrap_or(0.0);
+        let Some(cur) = sample_at(b, cursor_utc).and_then(|s| s.residual_m) else {
+            write(
+                buf,
+                row(r, y0 + 5 + i as u16),
+                &format!(" {} --", b.id),
+                fg(MUTED),
+            );
+            continue;
+        };
         let fill = ((cur.abs() / scale).clamp(0.0, 1.0) * 12.0).round() as usize;
         let bar: String = std::iter::repeat_n(on, fill)
             .chain(std::iter::repeat_n(off, 12 - fill))
             .collect();
-        let line = format!(" {} {bar} {:+5.0}cm", b.id, cur * 100.0);
+        let line = format!(" {} {bar} {:+5.1}cm", b.id, cur * 100.0);
         write(buf, row(r, y0 + 5 + i as u16), &line, fg(buoy_ink(i)));
     }
 }
@@ -442,6 +443,28 @@ pub(crate) fn pick_click(col: u16, row_y: u16, r: Rect) -> Option<DartClick> {
     None
 }
 
+// Many arrays share an identical UTC grid. Hash the actual reports, too,
+// so a changed region or corrected value invalidates all three backdrops.
+fn series_key(arr: &DartArray) -> u64 {
+    use std::hash::{DefaultHasher, Hash, Hasher};
+    let mut key = DefaultHasher::new();
+    arr.title.hash(&mut key);
+    for (slot, b) in arr.buoys.iter().enumerate() {
+        let Some(buoy) = b else {
+            continue;
+        };
+        slot.hash(&mut key);
+        buoy.id.hash(&mut key);
+        for s in &buoy.samples {
+            s.utc.hash(&mut key);
+            s.observed_m.map(f64::to_bits).hash(&mut key);
+            s.fitted_m.to_bits().hash(&mut key);
+            s.residual_m.map(f64::to_bits).hash(&mut key);
+        }
+    }
+    key.finish()
+}
+
 fn render_canvas(
     buf: &mut Buffer,
     area: Rect,
@@ -455,7 +478,7 @@ fn render_canvas(
     let pulse_tick = stage25d::anim_step(st.tick, 60);
     let sig = holo::sig_hash(&[
         0x4441_5254_5633,
-        times.len() as u64,
+        series_key(arr),
         cursor_utc,
         ctrl.view as u64,
         u64::from(ctrl.tohoku_ref),
@@ -500,14 +523,6 @@ fn draw_gpu_canvas(
     stage25d::draw_chamber_frame(fb, color_rgb(pal.edge), color_rgb(pal.primary));
 }
 
-fn basin_bounds(arr: &DartArray) -> (f64, f64, f64, f64) {
-    if arr.epicenter.is_some() {
-        (25.0, 50.0, 128.0, 162.0)
-    } else {
-        (33.0, 52.0, -138.0, -118.0)
-    }
-}
-
 fn map_geo_pt(
     lat: f64,
     lon: f64,
@@ -516,6 +531,8 @@ fn map_geo_pt(
 ) -> (f32, f32) {
     let (lat0, lat1, lon0, lon1) = bounds;
     let (x0, y0, w, h) = mbox;
+    // Aleutian and central Pacific windows cross 180 degrees east.
+    let lon = lon0 + (lon - lon0 + 180.).rem_euclid(360.) - 180.;
     let u = ((lon - lon0) / (lon1 - lon0)).clamp(0.0, 1.0) as f32;
     let v = ((lat1 - lat) / (lat1 - lat0)).clamp(0.0, 1.0) as f32;
     (x0 + u * w, y0 + v * h)
@@ -528,7 +545,7 @@ fn draw_basin_map_static(
     mbox: (f32, f32, f32, f32),
 ) {
     let (x0, y0, mw, mh) = mbox;
-    let bounds = basin_bounds(arr);
+    let bounds = arr.bounds();
     let (lat0, lat1, lon0, lon1) = bounds;
     let ocean = color_rgb(pal.night_bg);
     let land = stage25d::lerp_rgb(ocean, color_rgb(pal.secondary), 0.34);
@@ -652,11 +669,16 @@ fn draw_dart_lane_static(
     };
     let span = (tspan.1 - tspan.0).max(60) as f32;
     let base = b.samples.first().map_or(0.0, |s| s.fitted_m);
+    let show_fit = ctrl.raw_column && b.has_residuals();
     let mut prev: Option<(f32, f32)> = None;
     let mut prev_fit: Option<(f32, f32)> = None;
     for (i, s) in b.samples.iter().enumerate() {
+        if gap_before(b, i) {
+            prev = None;
+            prev_fit = None;
+        }
         let x = x0 + ((s.utc.saturating_sub(tspan.0)) as f32 / span).clamp(0.0, 1.0) * (x1 - x0);
-        if ctrl.raw_column {
+        if show_fit {
             let fy = cy - (((s.fitted_m - base) / scale).clamp(-1.0, 1.0) as f32) * half_h * 0.88;
             if let Some(pf) = prev_fit
                 && i.is_multiple_of(2)
@@ -671,13 +693,8 @@ fn draw_dart_lane_static(
         };
         let y = cy - ((v / scale).clamp(-1.0, 1.0) as f32) * half_h * 0.88;
         if let Some((px, py)) = prev {
-            let seg_col = if !ctrl.raw_column && v >= 0.25 {
-                color_rgb(pal.alert)
-            } else {
-                col
-            };
-            stage25d::fill_scan_quad(fb, [(px, py), (x, y), (x, cy), (px, cy)], seg_col, 44);
-            fb.line_aa((px, py), (x, y), seg_col, 0.90, 1.8, 0.92, true);
+            stage25d::fill_scan_quad(fb, [(px, py), (x, y), (x, cy), (px, cy)], col, 44);
+            fb.line_aa((px, py), (x, y), col, 0.90, 1.8, 0.92, true);
         }
         prev = Some((x, y));
     }
@@ -707,7 +724,7 @@ fn draw_tsunami_wave(
         pal_hash: holo::palette_hash(*pal),
         params: holo::sig_hash(&[
             1,
-            times.len() as u64,
+            series_key(arr),
             t0,
             t1,
             u64::from(ctrl.tohoku_ref),
@@ -755,29 +772,11 @@ fn draw_basin_beacons(
     scale: f64,
     pulse: f32,
 ) {
-    let bounds = basin_bounds(arr);
+    let bounds = arr.bounds();
     let hi = color_rgb(pal.kernel);
     if let Some((elat, elon)) = arr.epicenter {
         let (ex, ey) = map_geo_pt(elat, elon, bounds, mbox);
         let alert = color_rgb(pal.alert);
-        let sec = color_rgb(pal.secondary);
-        // Physical shallow-water tsunami propagation front (c = sqrt(g*H) ~ 220 m/s) since 05:46:24Z
-        const QUAKE_UTC: u64 = 1_299_822_384;
-        if cursor_utc > QUAKE_UTC {
-            let elapsed_s = (cursor_utc - QUAKE_UTC) as f64;
-            let deg_r = (elapsed_s * 0.220) / 111.32;
-            let px_per_deg = mbox.3 / (bounds.1 - bounds.0).max(1.0) as f32;
-            let front_r = (deg_r as f32 * px_per_deg).min(mbox.2 * 1.1);
-            if front_r > 6.0 {
-                fb.ring_aa(ex, ey, front_r, alert, 1.05, 3.0, 0.68, true);
-                if front_r > 26.0 {
-                    fb.ring_aa(ex, ey, front_r * 0.72, sec, 0.70, 1.8, 0.36, true);
-                }
-                if front_r > 52.0 {
-                    fb.ring_aa(ex, ey, front_r * 0.44, sec, 0.55, 1.2, 0.24, true);
-                }
-            }
-        }
         fb.ring_aa(
             ex,
             ey,
@@ -806,25 +805,13 @@ fn draw_basin_beacons(
         };
         let (bx, by) = map_geo_pt(b.lat, b.lon, bounds, mbox);
         let col = buoy_rgb(pal, i);
-        let res = sample_at(b, cursor_utc)
-            .and_then(|s| s.residual_m)
-            .unwrap_or(0.0);
+        let Some(res) = sample_at(b, cursor_utc).and_then(|s| s.residual_m) else {
+            fb.dot_glow(bx, by, color_rgb(pal.muted), 2., 2., 0.65, true);
+            continue;
+        };
         let amp = (res.abs() / scale.max(0.05)).clamp(0.0, 1.0) as f32;
         let ring_r = 6.0 + 22.0 * amp + 5.0 * pulse;
-        fb.ring_aa(
-            bx,
-            by,
-            ring_r,
-            if amp > 0.35 {
-                color_rgb(pal.alert)
-            } else {
-                col
-            },
-            0.85,
-            2.4,
-            0.82,
-            true,
-        );
+        fb.ring_aa(bx, by, ring_r, col, 0.85, 2.4, 0.82, true);
         fb.dot_glow(bx, by, hi, 2.6, 6.5, 0.96, true);
     }
 }
@@ -901,7 +888,7 @@ fn draw_bathymetry_3d(
         pal_hash: holo::palette_hash(*pal),
         params: holo::sig_hash(&[
             2,
-            times.len() as u64,
+            series_key(arr),
             t0,
             t1,
             u64::from(ctrl.tohoku_ref),
@@ -928,7 +915,7 @@ fn draw_bathy_static(
 ) {
     let grid = color_rgb(pal.grid);
     let sec = color_rgb(pal.secondary);
-    // Abyssal seafloor grid (-0.75) + ocean surface frame (+0.32)
+    // 6 km reference grid (-0.75) + ocean surface frame (+0.32)
     stage25d::draw_floor_grid(
         fb,
         stage,
@@ -950,8 +937,11 @@ fn draw_bathy_static(
         let col = buoy_rgb(pal, i);
         let mut prev: Option<(f32, f32)> = None;
         let mut prev_base: Option<(f32, f32)> = None;
-        let step = (b.samples.len() / 140).max(1);
-        for s in b.samples.iter().step_by(step) {
+        for (j, s) in b.samples.iter().enumerate() {
+            if gap_before(b, j) {
+                prev = None;
+                prev_base = None;
+            }
             let Some(res) = s.residual_m else {
                 prev = None;
                 prev_base = None;
@@ -962,13 +952,8 @@ fn draw_bathy_static(
             let cur = stage.pt((wx, wy, z_lane)).0;
             let base = stage.pt((wx, 0.32, z_lane)).0;
             if let (Some(a), Some(ab)) = (prev, prev_base) {
-                let c = if res >= 0.25 {
-                    color_rgb(pal.alert)
-                } else {
-                    col
-                };
-                stage25d::fill_scan_quad(fb, [a, cur, base, ab], c, 48);
-                fb.line_aa(a, cur, c, 1.05, 2.2, 0.92, true);
+                stage25d::fill_scan_quad(fb, [a, cur, base, ab], col, 48);
+                fb.line_aa(a, cur, col, 1.05, 2.2, 0.92, true);
             }
             prev = Some(cur);
             prev_base = Some(base);
@@ -999,15 +984,17 @@ fn draw_bathy_cursor(
             continue;
         };
         let z_lane = -0.58 + i as f32 * 0.58;
-        let res = sample_at(b, cursor_utc)
-            .and_then(|s| s.residual_m)
-            .unwrap_or(0.0);
+        let Some(res) = sample_at(b, cursor_utc).and_then(|s| s.residual_m) else {
+            continue;
+        };
         let wy = 0.32 + ((res / scale).clamp(-1.0, 1.0) as f32) * 0.44;
         let col = buoy_rgb(pal, i);
-        // Acoustic mooring riser from seabed BPR (-0.75) to surface wave crest
-        stage25d::draw_drop_pillar(fb, stage, (wx, wy, z_lane), -0.75, col, 0.82);
-        let mid_y = -0.75 + (wy + 0.75) * pulse;
-        let mid_y2 = -0.75 + (wy + 0.75) * ((pulse + 0.5) % 1.0);
+        // Depth is proportional to the published station depth. Vertical
+        // excursions are exaggerated independently to make residuals visible.
+        let bottom = 0.32 - 1.07 * b.depth_m as f32 / 6000.;
+        stage25d::draw_drop_pillar(fb, stage, (wx, wy, z_lane), bottom, col, 0.82);
+        let mid_y = bottom + (wy - bottom) * pulse;
+        let mid_y2 = bottom + (wy - bottom) * ((pulse + 0.5) % 1.0);
         let acoustic = stage.pt((wx, mid_y, z_lane)).0;
         let acoustic2 = stage.pt((wx, mid_y2, z_lane)).0;
         fb.ring_aa(acoustic.0, acoustic.1, 4.8, col, 0.75, 1.6, 0.72, true);
@@ -1042,7 +1029,7 @@ fn draw_wave_spectra(
         pal_hash: holo::palette_hash(*pal),
         params: holo::sig_hash(&[
             3,
-            times.len() as u64,
+            series_key(arr),
             t0,
             t1,
             u64::from(ctrl.tohoku_ref),
@@ -1088,7 +1075,7 @@ fn draw_spectra_static(
     let (x0, x1) = xs;
     let edge = color_rgb(pal.edge);
     let grid = color_rgb(pal.grid);
-    // Top chamber: overlaid 3-buoy residual arrival-lag comparison
+    // Top chamber: overlaid 3-buoy residual comparison
     let (t_top, t_bot, t_cy) = (h * 0.09, h * 0.47, h * 0.28);
     stage25d::fill_scan_quad(
         fb,
@@ -1112,7 +1099,10 @@ fn draw_spectra_static(
         };
         let col = buoy_rgb(pal, i);
         let mut prev: Option<(f32, f32)> = None;
-        for s in &b.samples {
+        for (j, s) in b.samples.iter().enumerate() {
+            if gap_before(b, j) {
+                prev = None;
+            }
             let Some(r) = s.residual_m else {
                 prev = None;
                 continue;
@@ -1180,26 +1170,15 @@ fn overlay_wave_labels(
     ctrl: DartCtrl,
 ) {
     let (aw, ah) = (f32::from(area.width), f32::from(area.height));
-    let map_lbl = if arr.epicenter.is_some() {
-        "NW PACIFIC / TOHOKU BASIN"
-    } else {
-        "NE PACIFIC / CASCADIA BASIN"
-    };
+    let map_lbl = arr.basin().to_ascii_uppercase();
     holo::grid::band(
         buf,
         area,
         [aw * 0.03, ah * 0.04, aw * 0.42],
-        &[
-            map_lbl,
-            if arr.epicenter.is_some() {
-                "TOHOKU BASIN"
-            } else {
-                "CASCADIA"
-            },
-        ],
+        &[&map_lbl, "NDBC"],
         bold(TEAL),
     );
-    let bounds = basin_bounds(arr);
+    let bounds = arr.bounds();
     let mbox = (aw * 0.025, ah * 0.08, aw * 0.39, ah * 0.82);
     if let Some((elat, elon)) = arr.epicenter {
         let (ex, ey) = map_geo_pt(elat, elon, bounds, mbox);
@@ -1217,7 +1196,12 @@ fn overlay_wave_labels(
             continue;
         };
         let (bx, by) = map_geo_pt(b.lat, b.lon, bounds, mbox);
-        put_lbl(buf, area, bx + 1.2, by - 0.5, &b.id, bold(buoy_ink(i)));
+        let label_x = if bx + 7.0 > aw * 0.42 {
+            bx - 6.2
+        } else {
+            bx + 1.2
+        };
+        put_lbl(buf, area, label_x, by - 0.5, &b.id, bold(buoy_ink(i)));
         let scale = buoy_scale(arr, ctrl);
         let ly = ah * (0.048 + i as f32 * 0.30);
         holo::grid::band(
@@ -1254,8 +1238,8 @@ fn overlay_bathy_labels(
         area,
         [2.0, 1.0, f32::from(area.width) - 1.],
         &[
-            "3D ABYSSAL BPR MOORING & TSUNAMI WAVEFRONT | DRAG TO ORBIT",
-            "3D BUOY MOORING & WAVEFRONT",
+            "BPR MOORINGS / EXAGGERATED RESIDUALS | DRAG TO ORBIT",
+            "3D MOORINGS / RESIDUALS",
         ],
         bold(TEAL),
     );
@@ -1280,7 +1264,7 @@ fn overlay_bathy_labels(
         area,
         sea.0 / cw,
         sea.1 / ch,
-        "ABYSSAL FLOOR (BPR)",
+        "6 KM DEPTH GRID",
         fg(MUTED),
     );
 }
@@ -1300,23 +1284,25 @@ fn overlay_spectra_labels(
         area,
         [aw * 0.05, ah * 0.045, f32::from(area.width) - 1.],
         &[
-            &format!("MULTI-BUOY TSUNAMI ARRIVAL LAG COMPARISON (+/-{scale:.2}m)"),
-            &format!("ARRIVAL LAG  +/-{scale:.2}m"),
+            &format!("MULTI-BUOY RESIDUAL COMPARISON (+/-{scale:.2}m)"),
+            &format!("RESIDUALS  +/-{scale:.2}m"),
         ],
         bold(TEAL),
     );
     let focus = ctrl.buoy_focus % 3;
     if let Some(b) = arr.buoys[focus].as_ref() {
+        let label = if b.has_residuals() {
+            "COLUMN vs TIDE FIT"
+        } else {
+            "COLUMN / NO FIT"
+        };
         holo::grid::band(
             buf,
             area,
             [aw * 0.05, ah * 0.51, f32::from(area.width) - 1.],
             &[
-                &format!(
-                    "DART {} {} — OBSERVED COLUMN vs HARMONIC TIDE FIT",
-                    b.id, b.name
-                ),
-                &format!("{}  COLUMN vs TIDE FIT", b.id),
+                &format!("DART {} {} / {label}", b.id, b.name),
+                &format!("{}  {label}", b.id),
             ],
             bold(buoy_ink(focus)),
         );
@@ -1358,16 +1344,22 @@ fn render_text_fallback(
         if y >= area.bottom() {
             break;
         }
-        let res = sample_at(b, cursor_utc)
-            .and_then(|s| s.residual_m)
-            .unwrap_or(0.0);
+        let Some(res) = sample_at(b, cursor_utc).and_then(|s| s.residual_m) else {
+            write(
+                buf,
+                row(area, y - area.y),
+                &format!(" {} --", b.id),
+                fg(MUTED),
+            );
+            continue;
+        };
         let len = ((res.abs() / scale).clamp(0.0, 1.0) * f64::from(area.width.saturating_sub(22)))
             .round() as usize;
-        let bar: String = std::iter::repeat_n(ch, len.max(1)).collect();
+        let bar: String = std::iter::repeat_n(ch, len).collect();
         write(
             buf,
             Rect::new(area.x + 1, y, area.width.saturating_sub(2), 1),
-            &format!("{} {:+6.2}m {bar}", b.id, res),
+            &format!("{} {:+6.2}cm {bar}", b.id, res * 100.),
             fg(buoy_ink(i)),
         );
     }
@@ -1378,6 +1370,47 @@ mod tests {
     use super::*;
     use crate::tracking::Tracking;
     use std::collections::BTreeMap;
+
+    #[test]
+    fn all_three_stations_project_inside_each_region_even_across_the_date_line() {
+        let mut snap = Snapshot::default();
+        let mut keys = std::collections::BTreeSet::new();
+        for (i, place) in PLACES.iter().enumerate() {
+            crate::providers::dart::demo_at(&mut snap, i);
+            let arr = resolved_array(Some(&snap), DartCtrl::default()).unwrap();
+            assert_eq!(arr.basin(), place.name);
+            assert!(keys.insert(series_key(&arr)));
+            for b in arr.buoys.iter().flatten() {
+                let (x, y) = map_geo_pt(b.lat, b.lon, arr.bounds(), (0., 0., 100., 100.));
+                assert!(x > 0. && x < 100. && y > 0. && y < 100., "{}", b.id);
+            }
+        }
+        let ctrl = DartCtrl {
+            tohoku_ref: true,
+            ..DartCtrl::default()
+        };
+        assert!(
+            resolved_array(Some(&snap), ctrl)
+                .unwrap()
+                .epicenter
+                .is_some()
+        );
+    }
+
+    #[test]
+    fn display_preserves_report_gaps_and_signed_coordinates() {
+        let mut snap = Snapshot::default();
+        crate::providers::dart::demo_at(&mut snap, 0);
+        let b = snap.dart.as_ref().unwrap().buoys[2].as_ref().unwrap();
+        assert_eq!(station_position(b).trim(), "39.337N 127.040W / 4265 m");
+        assert_eq!(reading_at(b, b.samples[0].utc, true), "4264.492m");
+        assert_eq!(reading_at(b, b.samples[0].utc - 900, true), "--");
+        let i = (1..b.samples.len()).find(|&i| gap_before(b, i)).unwrap();
+        assert_eq!(reading_at(b, b.samples[i].utc - 900, false), "--");
+        crate::providers::dart::demo_at(&mut snap, 7);
+        let b = snap.dart.as_ref().unwrap().buoys[0].as_ref().unwrap();
+        assert_eq!(station_position(b).trim(), "5.374S 164.990E / 1802 m");
+    }
 
     #[test]
     fn renders_all_three_dart_views_without_panic() {

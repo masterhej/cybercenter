@@ -1,0 +1,515 @@
+# Run cybercenter --demo --config examples/water-atlas.toml
+# [ and ] move between six desks. p changes one location.
+# Lake Erie combines several observation periods. Check each tile's date.
+# River gauges use local units and datums. Port coverage varies by authority.
+# The Rhine desk follows the river downstream, ending on the Waal branch.
+# The fifth desk compares reported quarters. Check X for coverage changes.
+# Ocean Drifters selects up to four nearby GPS tracks per region from a shared NOAA feed.
+version = 3
+theme = "phosphor_mint"
+fps = 24
+ticker = false
+audio_reactive = false
+fx_transitions = true
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "erie-atlas"
+name = "Lake Erie"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "erie-atlas-1"
+kind = "superior_ice"
+place = "erie"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "erie-atlas-2"
+kind = "erie_replay"
+place = "erie"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "erie-atlas-3"
+kind = "swot_water"
+place = "erie"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "erie-atlas-4"
+kind = "merced"
+place = "cuyahoga"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "erie-atlas-5"
+kind = "gatun_replay"
+place = "welland"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "erie-atlas-6"
+kind = "ocean_cargo"
+place = "huron-erie"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards]]
+id = "six-rivers"
+name = "River stations"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "six-rivers-1"
+kind = "river_gauge"
+river_station = "01646500"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "six-rivers-2"
+kind = "river_gauge"
+river_station = "DE-2730010"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "six-rivers-3"
+kind = "river_gauge"
+river_station = "FR-F700000103"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "six-rivers-4"
+kind = "river_gauge"
+river_station = "UK-3400TH"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "six-rivers-5"
+kind = "river_gauge"
+river_station = "AU-143001C"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "six-rivers-6"
+kind = "river_gauge"
+river_station = "NZ-FERNHILL"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards]]
+id = "ports-atlas"
+name = "Container ports"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "ports-atlas-1"
+kind = "port_flow"
+place = "los-angeles"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "ports-atlas-2"
+kind = "port_flow"
+place = "yokohama"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "ports-atlas-3"
+kind = "port_flow"
+place = "kaohsiung"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "ports-atlas-4"
+kind = "port_flow"
+place = "tauranga"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "ports-atlas-5"
+kind = "port_flow"
+place = "valparaiso"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "ports-atlas-6"
+kind = "port_flow"
+place = "koper"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards]]
+id = "rhine"
+name = "Rhine from Basel to Nijmegen"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "rhine-1"
+kind = "river_gauge"
+river_station = "CH-2289"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "rhine-2"
+kind = "river_gauge"
+river_station = "DE-25100100"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "rhine-3"
+kind = "river_gauge"
+river_station = "DE-25700100"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "rhine-4"
+kind = "river_gauge"
+river_station = "DE-2730010"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "rhine-5"
+kind = "river_gauge"
+river_station = "NL-lobith_bovenrijn_tolkamer"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "rhine-6"
+kind = "river_gauge"
+river_station = "NL-nijmegen_waal"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards]]
+id = "ports-europe"
+name = "European ports by quarter"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "ports-europe-1"
+kind = "port_flow"
+place = "eu-nlrtm"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "ports-europe-2"
+kind = "port_flow"
+place = "eu-be003"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "ports-europe-3"
+kind = "port_flow"
+place = "eu-deham"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "ports-europe-4"
+kind = "port_flow"
+place = "eu-debrv"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "ports-europe-5"
+kind = "port_flow"
+place = "eu-fr001"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "ports-europe-6"
+kind = "port_flow"
+place = "eu-nlams"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards]]
+id = "drifting"
+name = "Ocean drifters"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "drifting-1"
+kind = "ocean_drifters"
+place = "gulf-stream"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "drifting-2"
+kind = "ocean_drifters"
+place = "western-med"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "drifting-3"
+kind = "ocean_drifters"
+place = "agulhas"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "drifting-4"
+kind = "ocean_drifters"
+place = "kuroshio"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "drifting-5"
+kind = "ocean_drifters"
+place = "fiji"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "drifting-6"
+kind = "ocean_drifters"
+place = "drake"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

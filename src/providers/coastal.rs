@@ -1,8 +1,10 @@
-//! NOAA CO-OPS water levels. All samples share UTC and MLLW in metres.
+//! Tide gauges. One local vertical datum per station, UTC and metres throughout.
+mod kartverket;
+mod queensland;
 use super::{Acquired, FeedError, acquired, get, snapshot};
 use crate::{
     config::{COASTAL_DEFAULT_STATION, Config},
-    model::{CoastalReport, CoastalSample, now, sanitize},
+    model::{CoastalDatum, CoastalReport, CoastalSample, now, sanitize},
 };
 use serde::Deserialize;
 use sgp4::chrono::{DateTime, NaiveDateTime};
@@ -14,6 +16,16 @@ const FORECAST: u64 = 43_200;
 const LIMIT: usize = 64 * 1024;
 const ENDPOINT: &str = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter";
 
+impl CoastalDatum {
+    // Each current product has its own reference and regular sampling grid.
+    pub(crate) const fn interval_secs(self) -> u64 {
+        match self {
+            Self::Mllw => STEP,
+            Self::Chart | Self::Lat => 600,
+        }
+    }
+}
+
 pub(super) fn station(config: &Config) -> &str {
     config
         .coastal_station
@@ -22,6 +34,12 @@ pub(super) fn station(config: &Config) -> &str {
 }
 
 pub(super) fn fetch(agent: &ureq::Agent, station: &str) -> Result<Acquired, FeedError> {
+    if station.starts_with("NO-") {
+        return kartverket::fetch(agent, station);
+    }
+    if station.starts_with("AU-") {
+        return queensland::fetch(agent, station);
+    }
     if station.len() != 7 || !station.bytes().all(|b| b.is_ascii_digit()) {
         return Err(FeedError::new("Invalid NOAA tide station ID"));
     }
@@ -57,16 +75,20 @@ fn fetch_from(
         LIMIT,
     )?;
     let report = normalize(&observed, &predicted, station, start, end, prediction_end)?;
+    Ok(complete(report, "NOAA CO-OPS"))
+}
+
+fn complete(report: CoastalReport, source: &str) -> Acquired {
     let last = report
         .samples
         .iter()
         .rev()
         .find(|s| s.observed.is_some())
         .map_or(0, |s| s.time);
-    let mut snap = snapshot("coastal", "NOAA CO-OPS", last);
+    let mut snap = snapshot("coastal", source, last);
     snap.lines.push(report.station.clone());
     snap.coastal = Some(Arc::new(report));
-    Ok(acquired(snap))
+    acquired(snap)
 }
 
 fn query_date(time: u64) -> String {
@@ -140,14 +162,32 @@ fn normalize(
         .iter()
         .filter_map(|r| sample(r, start, prediction_end))
         .collect();
+    assemble(
+        format!("{station_name} / {station}"),
+        CoastalDatum::Mllw,
+        start,
+        end,
+        obs,
+        pred,
+    )
+}
+
+fn assemble(
+    station: String,
+    datum: CoastalDatum,
+    start: u64,
+    end: u64,
+    obs: BTreeMap<u64, (f64, bool)>,
+    pred: BTreeMap<u64, f64>,
+) -> Result<CoastalReport, FeedError> {
     if obs.is_empty() || pred.is_empty() {
-        return Err(FeedError::new("NOAA returned no usable samples"));
+        return Err(FeedError::new("No usable observations or tide predictions"));
     }
     let plot_end = pred
         .last_key_value()
         .map_or(end, |(&last, _)| end.max(last));
     let samples = (start..=plot_end)
-        .step_by(STEP as usize)
+        .step_by(datum.interval_secs() as usize)
         .map(|time| {
             let obs = obs.get(&time).copied();
             CoastalSample {
@@ -159,7 +199,8 @@ fn normalize(
         })
         .collect();
     Ok(CoastalReport {
-        station: station_name,
+        datum,
+        station,
         start,
         end: plot_end,
         forecast_from: (plot_end > end).then_some(end),
@@ -229,6 +270,7 @@ mod tests {
         let snap = result.unwrap().snapshot;
         assert_eq!(snap.observed, end - STEP);
         let report = snap.coastal.unwrap();
+        assert_eq!(report.station, "San Francisco / 9414290");
         assert_eq!(report.samples.len(), 361);
         assert_eq!(report.forecast_from, Some(end));
         assert_eq!(report.end, end + FORECAST);

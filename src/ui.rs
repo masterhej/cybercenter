@@ -18,6 +18,7 @@ mod directory;
 #[cfg(test)]
 mod grid_tests;
 mod library;
+pub(crate) mod place_browser;
 pub(crate) use library::page_size as library_page_size;
 pub(crate) mod top_bar;
 type Sources = BTreeMap<String, Snapshot>;
@@ -105,12 +106,33 @@ impl std::ops::Index<&str> for ReadySources<'_> {
 pub enum Screen {
     Dashboard,
     Fullscreen,
-    Picker { query: String, cursor: usize },
-    Library { query: String, cursor: usize },
-    SaveDesk { name: String },
-    Commands { query: String, cursor: usize },
+    Picker {
+        query: String,
+        cursor: usize,
+    },
+    Library {
+        query: String,
+        cursor: usize,
+    },
+    Places {
+        query: String,
+        cursor: usize,
+        channel: Option<Kind>,
+        library: Option<(String, usize)>,
+        near: Option<Box<crate::places::Nearby>>,
+        draft: crate::places::Draft,
+    },
+    SaveDesk {
+        name: String,
+    },
+    Commands {
+        query: String,
+        cursor: usize,
+    },
     Settings(Box<crate::settings::Settings>),
-    Inspector { scroll: usize },
+    Inspector {
+        scroll: usize,
+    },
     Help,
 }
 
@@ -680,7 +702,7 @@ impl ViewState {
         if let Some(instrument) = crate::observatories::get(kind) {
             let tick = widget_tick(self, self.widget());
             let track = self.tracking.entry(self.widget().id.clone()).or_default();
-            (instrument.action)(&mut track.observatory, op, tick);
+            (instrument.action)(&mut track.observatory, op, tick, track.place);
         }
     }
 
@@ -992,7 +1014,11 @@ impl ViewState {
                 apply_rd_pick(track, pick, tick)
             }
             MapPick::Ext(click) => {
-                let len = crate::ext_registry::item_count(widget.kind, data);
+                let len = crate::ext_registry::item_count(
+                    widget.kind,
+                    data,
+                    self.tracking.get(&widget.id),
+                );
                 let tick = widget_tick(self, widget);
                 let ctrl = {
                     let t = self.tracking.entry(widget.id.clone()).or_default();
@@ -1106,7 +1132,7 @@ impl ViewState {
     fn track_ext(&mut self, raw: &Sources, op: crate::keymap::WidgetOp) {
         let w = self.widget().clone();
         let data = widget_snapshots(self, &w, raw);
-        let len = crate::ext_registry::item_count(w.kind, &data);
+        let len = crate::ext_registry::item_count(w.kind, &data, self.tracking.get(&w.id));
         let tick = widget_tick(self, &w);
         let ctrl = {
             let t = self.tracking.entry(w.id).or_default();
@@ -1843,7 +1869,7 @@ fn find_map_pick(
         | Kind::Wasp39
         | Kind::Supernova => find_geospace_pick(widget.kind, &sc, data, inner, col, row_y),
         other if crate::ext_registry::is_ext_kind(other) => {
-            crate::ext_registry::pick_click(other, inner, col, row_y)
+            crate::ext_registry::pick_click(other, inner, col, row_y, &sc)
                 .map_or(MapPick::None, MapPick::Ext)
         }
         kind => crate::observatories::get(kind)
@@ -2084,6 +2110,10 @@ pub fn draw_with_fx(
                                 rect,
                                 settings.preview_palette(),
                             );
+                        }
+                        Screen::Places { .. } => {
+                            place_browser::draw(frame, state, hits);
+                            remap_skip(frame.buffer_mut(), area, pal);
                         }
                         Screen::Library { query, cursor } => {
                             library::draw(frame, state, snapshots, query, *cursor, hits);
@@ -2511,6 +2541,10 @@ fn live_only_source(key: &str) -> bool {
             | "fireballs"
             | "flyby"
             | "magnetometer"
+            | "harbor"
+            | "gamma_lab"
+            | "ocean_ais"
+            | "baltic_ais"
             | "earth_rotation"
             | "dart"
             | "sounding"
@@ -2543,7 +2577,9 @@ fn widget_snapshots(state: &ViewState, widget: &Widget, snapshots: &Sources) -> 
             || (state.mode != Mode::Live && !operational && !live_only)
         {
             let mut generated = instance_demo(key, widget, state.seed, widget_tick(state, widget));
-            generated.error = raw.and_then(|s| s.error.clone());
+            if let Some(error) = raw.and_then(|s| s.error.clone()) {
+                generated.error = Some(error);
+            }
             display.insert(key.into(), generated);
         }
     }
@@ -2630,6 +2666,11 @@ fn demo_cache_key(key: &str, widget: &crate::config::Widget, seed: u64, q_tick: 
     key.hash(&mut h);
     seed.hash(&mut h);
     q_tick.hash(&mut h);
+    // Every registered instrument must keep its own selected recording.
+    // Include the saved site even for new providers without a key-specific arm.
+    if let Some(place) = crate::places::saved_id(widget) {
+        place.hash(&mut h);
+    }
     match key {
         "stocks" => widget.symbols.hash(&mut h),
         "satellites" => widget.satellites.hash(&mut h),
@@ -2640,7 +2681,6 @@ fn demo_cache_key(key: &str, widget: &crate::config::Widget, seed: u64, q_tick: 
         }
         "service-status" => widget.status_services.hash(&mut h),
         "releases" => widget.release_repos.hash(&mut h),
-        "wave" => widget.wave_station.hash(&mut h),
         "probe" => {
             if let Some(p) = &widget.probe {
                 hash_probe_spec(p, &mut h);
@@ -2682,12 +2722,53 @@ thread_local! {
         std::cell::RefCell::new(DemoCache::default());
 }
 
+// Start recordings with a fresh snapshot. Otherwise the default station's
+// generated observations and timestamps can survive a location change.
+fn place_demo(key: &str, widget: &Widget) -> Option<Snapshot> {
+    use crate::providers;
+    use std::sync::Arc;
+    let index = || crate::places::configured(widget).unwrap_or_default();
+    let mut snap = Snapshot {
+        id: key.into(),
+        ..Snapshot::default()
+    };
+    match key {
+        "coastal" => crate::coastal_view::demo_for(&mut snap, widget),
+        "wave" => crate::wave_view::demo(&mut snap, widget),
+        "river" => {
+            let id = widget.river_station.as_deref()?;
+            if let Some(recording) = providers::river::archive(id) {
+                return Some(recording);
+            }
+            snap.source = providers::river::agency(id).into();
+            snap.error = Some(format!("No archived samples for station {id}"));
+        }
+        "grid" if index() != 0 => providers::grid::demo_at(&mut snap, index()),
+        "dart" => providers::dart::demo_at(&mut snap, index()),
+        "drifters" if widget.place.is_some() => providers::drifters::demo_at(&mut snap, index()),
+        "magnetometer" if widget.place.is_some() => {
+            providers::magnetometer::demo_at(&mut snap, index())
+        }
+        "sounding" if widget.place.is_some() => providers::sounding::demo_at(&mut snap, index()),
+        "harbor" if widget.place.is_some() => {
+            let harbor = providers::harbor::demo_harbor_at(index());
+            snap.source = format!("{} / AIS archive", providers::harbor::source_at(index()));
+            snap.ext = Some(Arc::new(crate::model::ExtPayload::Harbor(Arc::new(harbor))));
+        }
+        _ => return None,
+    }
+    Some(snap)
+}
+
 fn build_instance_demo(
     key: &str,
     widget: &crate::config::Widget,
     seed: u64,
     tick: u64,
 ) -> Snapshot {
+    if let Some(bound) = place_demo(key, widget) {
+        return bound;
+    }
     let mut local = local_snapshot(key, seed, tick);
     match key {
         "stocks" => {
@@ -2701,7 +2782,6 @@ fn build_instance_demo(
         "weather" => crate::demo::weather(&mut local, &widget.cities, tick),
         "air" => crate::air_view::demo(&mut local, &widget.cities),
         "service-status" => crate::status_view::demo(&mut local, widget),
-        "wave" => crate::wave_view::demo(&mut local, widget),
         "treasury" => crate::treasury_view::demo(&mut local),
         "releases" => crate::release_view::demo(&mut local, widget),
         "satellites" if !widget.satellites.is_empty() => {
@@ -2844,11 +2924,11 @@ fn with_source_guide(kind: Kind, mut lines: Vec<String>) -> Vec<String> {
     let (guide, reading) = match kind {
         Kind::Coastal => (
             "https://api.tidesandcurrents.noaa.gov/api/prod/",
-            "Observed and predicted water levels share a datum; the difference is not a surge forecast.",
+            "Observed and predicted water levels share the local station datum. Use the difference to compare tide predictions with observations.",
         ),
         Kind::RiverGauge => (
             "https://api.waterdata.usgs.gov/",
-            "Streamflow and stage are gauge reports, not forecasts; recent measurements may be provisional.",
+            "Gauge measurements of streamflow, stage or lake elevation. Recent readings may be provisional. Reference levels vary by site.",
         ),
         Kind::WaveWatch => (
             "https://www.ndbc.noaa.gov/faq/measdes.shtml",
@@ -2856,7 +2936,7 @@ fn with_source_guide(kind: Kind, mut lines: Vec<String>) -> Vec<String> {
         ),
         Kind::GridPulse => (
             "https://api.carbonintensity.org.uk/",
-            "Great Britain: reported generation mix and forecast carbon intensity are different products.",
+            "National GB generation mix and intensity. Regional figures are forecasts. Denmark reports carbon intensity only.",
         ),
         Kind::AirQuality => (
             "https://open-meteo.com/en/docs/air-quality-api",
@@ -2896,7 +2976,7 @@ fn with_source_guide(kind: Kind, mut lines: Vec<String>) -> Vec<String> {
         ),
         Kind::Magnetometer => (
             "https://geomag.usgs.gov/ws/docs",
-            "USGS Geomagnetism 1-minute ground observatory XYZ array (CMO College, BOU Boulder, TUC Tucson) in nanotesla; gaps are never bridged.",
+            "USGS one-minute XYZ magnetic field measurements in nanotesla. Changes are measured in nT/min. Gaps stay blank.",
         ),
         Kind::EarthRotation => (
             "https://maia.usno.navy.mil/products/bulletin-a",
@@ -2916,12 +2996,12 @@ fn with_source_guide(kind: Kind, mut lines: Vec<String>) -> Vec<String> {
 fn planetary_source_guide(kind: Kind) -> Option<(&'static str, &'static str)> {
     Some(match kind {
         Kind::DartTsunami => (
-            "https://www.ndbc.noaa.gov/dart.shtml",
-            "NOAA NDBC real-time DART deep-ocean bottom-pressure buoys (46404, 46407, 46411) with harmonic tidal detrending, plus NOAA NCEI 2011 Tohoku M9.1 archive (doi:10.7289/V5F18WNS).",
+            "https://www.ndbc.noaa.gov/dart/dart.shtml",
+            "NOAA DART bottom pressure at 28 moorings in groups of three. The local tide model produces residuals only. Use F for the 2011 Tohoku archive (doi:10.7289/V5F18WNS).",
         ),
         Kind::SoundingDesk => (
             "https://mesonet.agron.iastate.edu/json/raob.py",
-            "Iowa Environmental Mesonet global 00Z/12Z upper-air radiosonde soundings (KUIL, KOAK, KDNR, KOKX), plus NOAA NCEI IGRA 2.2 June 2021 PNW Heat Dome benchmark.",
+            "Iowa Environmental Mesonet 00Z/12Z station groups. Regional demos compare Dec 21 and 20, 2026 at 00Z. The default demo uses NOAA NCEI IGRA 2.2 for the June 2021 Pacific Northwest heat dome.",
         ),
         Kind::MarsRelief => (
             "https://pds-geosciences.wustl.edu/missions/mgs/megdr.html",
@@ -2933,7 +3013,7 @@ fn planetary_source_guide(kind: Kind) -> Option<(&'static str, &'static str)> {
         ),
         Kind::OceanDrifters => (
             "https://erddap.aoml.noaa.gov/gdp/erddap/",
-            "NOAA AOML Global Drifter Program live hourly Iridium SBD buoys (SBD_RealTime) + 2012 North Atlantic eddy archive (doi:10.25921/x46c-3620, CC BY 4.0).",
+            "NOAA AOML Iridium SBD. Each region shows up to four nearby buoy tracks. Speeds come from GPS changes. F cycles to the North Atlantic 2012 experiment.",
         ),
         Kind::SolarButterfly => (
             "https://solarscience.msfc.nasa.gov/greenwch.shtml",
@@ -2954,7 +3034,7 @@ fn planetary_source_guide(kind: Kind) -> Option<(&'static str, &'static str)> {
 fn rd_option_a_source_lines(kind: Kind) -> Option<Vec<String>> {
     Some(match kind {
         Kind::Ridgecrest => vec![
-            "USGS / 2019 RIDGECREST ARCHIVE".into(),
+            "USGS NEIC / FINITE-FAULT MODELS & EARTHQUAKE CATALOG".into(),
             crate::ridgecrest::URL.into(),
             "Single-plane inversion and separate first-week ComCat window. Modeled slip is not observed surface offset.".into(),
         ],
@@ -2977,12 +3057,13 @@ fn rd_option_a_source_lines(kind: Kind) -> Option<Vec<String>> {
             "NOAA AOML GLOBAL DRIFTER PROGRAM / NOAA STAR SATELLITE ALTIMETRY".into(),
             "https://erddap.aoml.noaa.gov/gdp/erddap/".into(),
             crate::spurs_compare::SOURCE.into(),
-            "2012 archive: V compares paired daily buoy and geostrophic velocities.".into(),
+            "SBD sectors show the four nearest qualifying tracks within 1200 km.".into(),
+            "In the 2012 reference, V compares daily buoy and geostrophic velocities.".into(),
         ],
         Kind::OceanCargo => vec![
-            "KYSTVERKET REGIONAL AIS / NOAA SELECTED REPLAY".into(),
+            "KYSTVERKET + FINTRAFFIC REGIONAL AIS / NOAA SELECTED REPLAY".into(),
             crate::providers::ocean_ais::URL.into(),
-            "FINTRAFFIC DIGITRAFFIC / GULF OF FINLAND".into(),
+            "FINTRAFFIC DIGITRAFFIC / BALTIC AND INLAND AIS".into(),
             crate::providers::baltic_ais::URL.into(),
             "Fintraffic data: CC BY 4.0 · filtered and joined; tracks use successive observed reports.".into(),
             crate::ocean_cargo_view::NOAA.into(),
@@ -3007,17 +3088,18 @@ fn rd2_source_lines(kind: Kind) -> Option<Vec<String>> {
         Kind::AerosolPrism => vec![
             "NASA AERONET / DIRECT SUN V3 LEVEL 2.0 / ARCHIVED".into(),
             crate::aerosol_prism::URL.into(),
-            "Column aerosol optical depth; not surface air quality or composition.".into(),
+            "Optical depth measures light attenuation by aerosols through the atmospheric column."
+                .into(),
         ],
         Kind::GridEclipse => vec![
-            "EIA-930 / REPORTED HOURS / TEXAS AND CALIFORNIA".into(),
+            "EIA-930 / REPORTED HOURS / SIX U.S. GRID REGIONS".into(),
             crate::grid_eclipse::URL.into(),
             "Archived hour-ending average MW, not live operations or an eclipse counterfactual."
                 .into(),
         ],
         Kind::WaveSpectrum => vec![
-            "NOAA NDBC / BUOY 46026 / ARCHIVED CAPTURES".into(),
-            crate::wave_spectrum::URL.into(),
+            "NOAA NDBC / BUOY WAVE SPECTRA / ARCHIVED CAPTURES".into(),
+            crate::wave_spectrum::Ctrl::default().url(),
             "Measured variance density per Hz; summary displayed only at an exact UTC match."
                 .into(),
         ],
@@ -3028,19 +3110,19 @@ fn rd2_source_lines(kind: Kind) -> Option<Vec<String>> {
 fn rd34_source_lines(kind: Kind) -> Option<Vec<String>> {
     Some(match kind {
         Kind::KilaueaPressure => vec![
-            "2018 KILAUEA VOLCANO TEMPORARY DEPLOYMENT (5L) / EARTHSCOPE".into(),
+            "EARTHSCOPE 5L / ALASKA VOLCANO OBSERVATORY AV".into(),
             crate::kilauea_pressure::URL.into(),
-            "400 Hz infrasound PSD (0.5-12.0 Hz) at FIS8 & HLE7; USGS hv70432927 is an independent catalog marker.".into(),
+            "Infrasound at 0.5-12 Hz in ten-second pressure windows. Markers indicate reported reference times.".into(),
         ],
         Kind::CascadiaGps => vec![
             "NEVADA GEODETIC LABORATORY / IGS20 NA DAILY TENV3 (1999)".into(),
             crate::cascadia_gps::URL.into(),
-            "Daily E/N/U positions & formal sigmas (NANO/ALBH/SEDR/NEAH); no slip inversion or interpolation.".into(),
+            "Daily east, north and vertical position estimates with formal uncertainties. Gaps preserve missing observation days.".into(),
         ],
         Kind::SierraSnow => vec![
-            "USDA NRCS SNOTEL + USGS 3DEP 96x96 SIERRA NEVADA RELIEF".into(),
+            "USDA NRCS SNOTEL + USGS 3DEP 96x96 REGIONAL RELIEF".into(),
             crate::sierra_snow::URL.into(),
-            "Daily WY2022 vs WY2023 WTEQ & SNWD at 4 point stations; terrain is static elevation only.".into(),
+            "Daily WY2022 vs WY2023 WTEQ & SNWD at 4 points per region. Static terrain.".into(),
         ],
         Kind::Wasp39 => vec![
             "JWST NIRISS/SOSS (FEINSTEIN ET AL. 2023) & HUBBLE WFC3 G141".into(),
@@ -3054,6 +3136,95 @@ fn rd34_source_lines(kind: Kind) -> Option<Vec<String>> {
         ],
         _ => return None,
     })
+}
+
+// One nationwide BfS response supplies every state. The newest reading in
+// the country may be later than every observation in the selected state.
+fn gamma_source(lines: &mut Vec<String>, data: &dyn SnapshotLookup, index: usize, clock: u64) {
+    let payload = data.get("gamma_lab").and_then(|s| s.ext.as_deref());
+    let Some(crate::model::ExtPayload::Gamma(gamma)) = payload else {
+        return;
+    };
+    let group = gamma.group(index);
+    let end = group.latest.unwrap_or(0);
+    for line in lines {
+        let replacement = match line.split_whitespace().next() {
+            Some("OBSERVED") => format!("OBSERVED   {}", utc_stamp(end)),
+            Some("DATA") if line.starts_with("DATA AGE") => {
+                format!("DATA AGE   {}", age(clock, end))
+            }
+            Some("POINTS") => format!("STATIONS   {}", group.stations.len()),
+            Some("RECORDS") => {
+                "Each report covers one hour. The time shown is the newest sample end in this area."
+                    .into()
+            }
+            _ => continue,
+        };
+        *line = replacement;
+    }
+}
+
+fn place_source_lines(
+    choice: crate::places::Choice,
+    data: &dyn SnapshotLookup,
+    lines: &mut Vec<String>,
+    clock: u64,
+) {
+    use crate::places;
+    let kind = choice.kind;
+    let p = choice.place();
+    // Replace default station links with the active observation URL.
+    // Keep links to related archives such as elevation and traffic data.
+    let default = places::list(kind)[0].url;
+    lines.retain(|line| line != p.url && line != default);
+    match kind {
+        Kind::GammaLab => gamma_source(lines, data, choice.index, clock),
+        Kind::GridPulse if crate::providers::grid::is_danish(choice.index) => {
+            lines.retain(|line| !line.contains("carbonintensity.org.uk"));
+            lines.push("Energinet Energi Data Service, CC BY 4.0. Each forecast averages six five-minute values.".into());
+        }
+        Kind::RiverGauge => lines.retain(|line| line != "https://api.waterdata.usgs.gov/"),
+        Kind::Coastal if !p.id.bytes().all(|b| b.is_ascii_digit()) => {
+            lines.retain(|line| !line.contains("tidesandcurrents.noaa.gov"))
+        }
+        Kind::Ridgecrest => lines.retain(|line| line != crate::ridgecrest::URL),
+        _ => {}
+    }
+}
+
+fn widget_source_lines(state: &ViewState, data: &dyn SnapshotLookup) -> Vec<String> {
+    use crate::places;
+    let widget = state.widget();
+    let kind = widget.kind;
+    let mut lines = source_lines(kind, data, state.clock());
+    let track = state.tracking.get(&widget.id);
+    let Some(choice) = places::active(widget, track) else {
+        if !places::list(kind).is_empty()
+            && let Some(id) = places::saved_id(widget)
+        {
+            lines.insert(0, format!("CUSTOM STATION    {id}"));
+        }
+        return lines;
+    };
+    let p = choice.place();
+    place_source_lines(choice, data, &mut lines, state.clock());
+    let mut info = vec![
+        format!("PLACE      {} / {}", p.name, p.region),
+        format!(
+            "ID         {}    ({} of {})",
+            p.id,
+            choice.index + 1,
+            places::list(kind).len()
+        ),
+        p.detail.into(),
+        p.url.into(),
+    ];
+    if let Some((lat, lon)) = p.coordinates {
+        info.push(format!("MAP POINT  {lat:.4}, {lon:.4}"));
+    }
+    info.push(String::new());
+    info.extend(lines);
+    info
 }
 
 fn source_lines(kind: Kind, snapshots: &dyn SnapshotLookup, clock: u64) -> Vec<String> {
@@ -3331,8 +3502,14 @@ fn ascii_symbol(symbol: &str) -> &'static str {
         '✓' => "v",
         '▲' => "!",
         'Ⅱ' => "I",
-        '°' | 'ö' => "o",
-        'Ö' => "O",
+        '°' | 'ø' => "o",
+        'Ø' => "O",
+        'ʻ' | '’' | '‘' | 'ʼ' => "'",
+        'ł' => "l",
+        'Ł' => "L",
+        'æ' => "a",
+        'Æ' => "A",
+        'ß' => "s",
         '…' => ".",
         '–' | '—' => "-",
         '▏' => "|",
@@ -3343,6 +3520,15 @@ fn ascii_symbol(symbol: &str) -> &'static str {
         '↑' => "^",
         '↓' => "v",
         c if (0x2800..=0x28ff).contains(&(c as u32)) => "*",
+        c if c.is_alphabetic() => {
+            use unicode_normalization::UnicodeNormalization;
+            const LETTERS: &str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+            symbol
+                .nfd()
+                .next()
+                .and_then(|first| LETTERS.find(first))
+                .map_or("+", |offset| &LETTERS[offset..offset + 1])
+        }
         _ => "+",
     }
 }

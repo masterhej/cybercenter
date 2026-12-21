@@ -18,9 +18,9 @@
 │   SOCKET MATRIX           │ ▀▀▀▝⠉⠸▟⢳⣴⢧⡞⠻▘⠉▀▘▀▀⠈⠉▜⡞⣇▞▄⠟▀⠉⠁▀▝▀▀⠉⠉▙▜⣴▚▟⠹⠏⠈⠁▀▀ │ │
 │   SEAFLOOR CANYON ATLAS   │ ⣇⣀▀▀▀▀▀⠈⠁⠈⠁▀▀▀▀▘▀▀▀▀▀▀⠈⠁⠉▀▀▀▀▀▝▀▀▀▀▀▝⠉⠈⠁▀▀▀▀⣀⣸ │ │
 │   SOLAR RADIO REPLAY      │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰··|··  RMS -10.3 dBFS │ │
-│   SIERRA SNOWPACK REPLA   └────────────────────────────────────────────────┘ │
+│   SNOWPACK REPLAY         └────────────────────────────────────────────────┘ │
 │                                                                              │
 │ ↑↓ Select   Enter Swap Home slots   Esc Back                                 │
 └──────────────────────────────────────────────────────────────────────────────┘
 
-Styled buffer FNV: 95d917b48174cdf2
+Styled buffer FNV: e61bdb6244a8a65f

@@ -6,7 +6,7 @@ use serde::Deserialize;
 use sgp4::chrono::DateTime;
 use std::{
     collections::{BTreeMap, VecDeque},
-    sync::{Mutex, OnceLock},
+    sync::{Arc, Mutex, OnceLock},
     time::Duration,
 };
 
@@ -236,7 +236,18 @@ struct Session {
     meta: BTreeMap<u32, Metadata>,
     tracks: Tracks,
 }
-pub(super) fn read(agent: &ureq::Agent, url: &str) -> Option<Vec<u8>> {
+pub(super) fn read(agent: &ureq::Agent, url: &str) -> Option<Arc<Vec<u8>>> {
+    use super::ocean_ais::DownloadCache;
+    static LOCATIONS: DownloadCache = DownloadCache::new();
+    static SHIPS: DownloadCache = DownloadCache::new();
+    match url {
+        POSITIONS => LOCATIONS.read(|| download(agent, url)),
+        VESSELS => SHIPS.read(|| download(agent, url)),
+        _ => None,
+    }
+}
+
+fn download(agent: &ureq::Agent, url: &str) -> Option<Vec<u8>> {
     agent
         .get(url)
         .header("Digitraffic-User", "Cybercenter/1.14")
@@ -269,16 +280,32 @@ pub fn fetch(agent: &ureq::Agent) -> Option<OceanSnapshot> {
     apply(collection(&bytes)?, meta, tracks, super::now() as i64)
 }
 const FIXTURE_ZLIB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/baltic-capture.json.zlib"));
+#[derive(Deserialize)]
+struct Capture {
+    vessels: Vec<Metadata>,
+    packets: Vec<Packet>,
+}
+
+fn capture() -> Capture {
+    let raw = crate::asset_codec::inflate_zlib(FIXTURE_ZLIB);
+    serde_json::from_slice(&raw).expect("Baltic replay fixture")
+}
+
+pub(super) fn harbor_capture() -> (i64, Vec<Position>, BTreeMap<u32, Metadata>) {
+    let mut data = capture();
+    let table = raw_metadata_table(data.vessels).expect("Baltic metadata");
+    let packet = data.packets.pop().expect("Baltic locations");
+    let as_of = DateTime::parse_from_rfc3339(packet.updated.as_deref().unwrap())
+        .unwrap()
+        .timestamp();
+    let (_, rows) = packet_positions(packet, as_of).unwrap();
+    (as_of, rows, table)
+}
+
 pub fn demo() -> &'static OceanSnapshot {
     static DEMO: OnceLock<OceanSnapshot> = OnceLock::new();
     DEMO.get_or_init(|| {
-        #[derive(Deserialize)]
-        struct Capture {
-            vessels: Vec<Metadata>,
-            packets: Vec<Packet>,
-        }
-        let raw = crate::asset_codec::inflate_zlib(FIXTURE_ZLIB);
-        let data: Capture = serde_json::from_slice(&raw).expect("Baltic replay fixture");
+        let data = capture();
         let meta = metadata_table(data.vessels).unwrap();
         let mut tracks = Tracks::new();
         let mut latest = None;

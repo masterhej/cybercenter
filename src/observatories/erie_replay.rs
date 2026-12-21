@@ -1,4 +1,4 @@
-//! Observed water and wind over the December 2022 Lake Erie storm.
+//! Observed water and wind across the Great Lakes during the December 2022 storm.
 use std::sync::OnceLock;
 
 use crate::{
@@ -10,6 +10,7 @@ use crate::{
     },
     input::OrbitCamera,
     keymap::WidgetOp,
+    places::Place,
     scenes::SceneState,
     theme::{self, AMBER, MINT, MUTED, TEAL, bold, fg},
 };
@@ -20,9 +21,58 @@ pub(super) const BANDS: (u16, u16) = (3, 1);
 pub(super) const KEYS: crate::keymap::WidgetKeys =
     super::keys("Gauge", "Hour", "Level/Wind", "Peak gap", Some("6 min"));
 pub(super) const SOURCES: &[&str] = &[
-    "NOAA CO-OPS / LAKE ERIE / DECEMBER 2022 ARCHIVE",
-    URL,
-    "Four six-minute gauge records with independent wind and water quality masks. No interpolated observations.",
+    "NOAA CO-OPS / GREAT LAKES / DECEMBER 2022 ARCHIVE",
+    "https://api.tidesandcurrents.noaa.gov/api/prod/",
+    "Four US gauges per lake. Verified levels in metres IGLD 1985. Six-minute wind and level gaps are independent.",
+    "Peak gap compares two named gauges at matching times within this storm. Shorelines from Natural Earth.",
+];
+
+pub(crate) const PLACES: &[Place] = &[
+    Place::new(
+        "erie",
+        "Lake Erie",
+        "Ohio and New York, US",
+        "4 gauges with wind / Dec 22-25 2022",
+        "https://tidesandcurrents.noaa.gov/inundationdb/inundation.html?id=9063020",
+    )
+    .coords(42.877445, -78.89047)
+    .aliases("Toledo Cleveland Fairport Buffalo"),
+    Place::new(
+        "superior",
+        "Lake Superior",
+        "Minnesota and Michigan, US",
+        "4 gauges, 3 with wind / Dec 22-25 2022",
+        "https://tidesandcurrents.noaa.gov/stationhome.html?id=9099004",
+    )
+    .coords(46.484444, -84.63084)
+    .aliases("Duluth Grand Marais Marquette Point Iroquois"),
+    Place::new(
+        "michigan",
+        "Lake Michigan",
+        "Wisconsin, Illinois and Michigan, US",
+        "4 gauges with wind / Dec 22-25 2022",
+        "https://tidesandcurrents.noaa.gov/stationhome.html?id=9087031",
+    )
+    .coords(42.773335, -86.212776)
+    .aliases("Green Bay East Calumet Harbor Chicago Port Inland Holland"),
+    Place::new(
+        "huron",
+        "Lake Huron",
+        "Michigan, US",
+        "4 gauges with wind / Dec 22-25 2022",
+        "https://tidesandcurrents.noaa.gov/stationhome.html?id=9075014",
+    )
+    .coords(43.84639, -82.64306)
+    .aliases("Mackinaw City De Tour Village Alpena Harbor Beach"),
+    Place::new(
+        "ontario",
+        "Lake Ontario",
+        "New York, US",
+        "4 gauges, Oswego wind / Dec 22-25 2022",
+        "https://tidesandcurrents.noaa.gov/stationhome.html?id=9052030",
+    )
+    .coords(43.46417, -76.51183)
+    .aliases("Olcott Rochester Oswego Cape Vincent"),
 ];
 
 impl Ctrl {
@@ -31,7 +81,6 @@ impl Ctrl {
     }
 }
 
-const URL: &str = "https://tidesandcurrents.noaa.gov/inundationdb/inundation.html?id=9063020";
 const END: u16 = 959;
 const REFERENCE: u16 = 450;
 const TAG: u16 = Ctrl::TAG;
@@ -41,8 +90,6 @@ fn colors() -> [Ink; 4] {
     let k = inks();
     [k.blue, k.violet, k.primary, k.warm]
 }
-const NAMES: [&str; 4] = ["Toledo", "Cleveland", "Fairport", "Buffalo"];
-const CODES: [&str; 4] = ["TOL", "CLE", "FAI", "BUF"];
 
 #[derive(Clone, Copy)]
 struct Wind {
@@ -59,63 +106,200 @@ struct Frame {
     utc: &'static str,
     gauges: [Obs; 4],
 }
+impl Frame {
+    fn parse(row: &'static str) -> Self {
+        let mut f = row.split(',');
+        Frame {
+            utc: f.next().unwrap(),
+            gauges: std::array::from_fn(|_| {
+                let mut read = || f.next().unwrap().parse::<f32>().ok();
+                let water = read();
+                let wind = match (read(), read(), read()) {
+                    (Some(speed), Some(from), Some(gust)) => Some(Wind { speed, from, gust }),
+                    _ => None,
+                };
+                Obs { water, wind }
+            }),
+        }
+    }
+    fn gap(&self) -> Option<f32> {
+        Some(self.gauges[3].water? - self.gauges[0].water?)
+    }
+}
+
+struct Site {
+    id: &'static str,
+    name: &'static str,
+    position: Pt,
+}
+
 struct Archive {
     frames: Vec<Frame>,
     coast: Vec<Vec<Pt>>,
-    sites: [Pt; 4],
+    sites: [Site; 4],
+    codes: [&'static str; 4],
+    levels: [f32; 2],
+    peak: u16,
+    north_right: bool,
 }
-fn archive() -> &'static Archive {
-    static ARCHIVE: OnceLock<Archive> = OnceLock::new();
-    ARCHIVE.get_or_init(|| {
-        let frames = archive_labels!("erie/observations.csv")
-            .lines()
-            .skip(1)
-            .map(|line| {
-                let mut f = line.split(',');
-                Frame {
-                    utc: f.next().unwrap(),
-                    gauges: std::array::from_fn(|_| {
-                        let mut read = || f.next().unwrap().parse::<f32>().ok();
-                        let water = read();
-                        let wind = match (read(), read(), read()) {
-                            (Some(speed), Some(from), Some(gust)) => {
-                                Some(Wind { speed, from, gust })
-                            }
-                            _ => None,
-                        };
-                        Obs { water, wind }
-                    }),
-                }
-            })
-            .collect();
-        let sites = archive_text!("erie/stations.csv")
-            .lines()
-            .skip(1)
-            .map(|line| {
-                let mut f = line.split(',').skip(2);
-                (
-                    f.next().unwrap().parse().unwrap(),
-                    f.next().unwrap().parse().unwrap(),
-                )
-            })
-            .collect::<Vec<_>>()
-            .try_into()
-            .unwrap();
-        let mut coast = vec![Vec::new(); 4];
-        for line in archive_text!("erie/shore.csv").lines().skip(1) {
+
+fn point<'a>(mut fields: impl Iterator<Item = &'a str>) -> Pt {
+    let mut read = || fields.next().unwrap().parse::<f32>().unwrap();
+    (read(), read())
+}
+
+// In the tall Michigan basin north points right. Rotate the observed
+// wind vectors with the map, before applying the shared orbit camera.
+fn orient((east, south): Pt, north_right: bool) -> Pt {
+    if north_right {
+        (-south, east)
+    } else {
+        (east, south)
+    }
+}
+
+fn project(coast: &mut [Vec<Pt>], sites: &mut [Site]) -> bool {
+    let (mut west, mut south) = coast[0][0];
+    let (mut east, mut north) = (west, south);
+    for &(x, y) in &coast[0] {
+        west = west.min(x);
+        south = south.min(y);
+        east = east.max(x);
+        north = north.max(y);
+    }
+    let center = ((east + west) * 0.5, (north + south) * 0.5);
+    let cos_lat = center.1.to_radians().cos();
+    let (width, height) = ((east - west) * cos_lat, north - south);
+    let north_right = height > width;
+    let (w, h) = if north_right {
+        (height, width)
+    } else {
+        (width, height)
+    };
+    let scale = (1.9 / w).min(0.95 / h);
+    let positions = sites.iter_mut().map(|site| &mut site.position);
+    for pos in coast.iter_mut().flatten().chain(positions) {
+        *pos = orient(
+            (
+                (pos.0 - center.0) * cos_lat * scale,
+                (center.1 - pos.1) * scale,
+            ),
+            north_right,
+        );
+    }
+    north_right
+}
+
+impl Archive {
+    fn parse(
+        observations: &'static str,
+        stations: &'static str,
+        shoreline: &str,
+        codes: [&'static str; 4],
+        levels: [f32; 2],
+    ) -> Self {
+        let frames: Vec<_> = observations.lines().skip(1).map(Frame::parse).collect();
+        // Compare only simultaneous pairs at the archive's millimetre precision.
+        let peak = frames
+            .iter()
+            .enumerate()
+            .filter_map(|(i, f)| Some((i, (f.gap()? * 1000.).round() as i32)))
+            .max_by_key(|p| p.1)
+            .unwrap()
+            .0 as u16;
+        let mut rows = stations.lines().skip(1);
+        let mut sites: [Site; 4] = std::array::from_fn(|_| {
+            let mut f = rows.next().unwrap().split(',');
+            Site {
+                id: f.next().unwrap(),
+                name: f.next().unwrap(),
+                position: point(f),
+            }
+        });
+        let mut coast = Vec::new();
+        for line in shoreline.lines().skip(1) {
             let mut f = line.split(',');
             let i: usize = f.next().unwrap().parse().unwrap();
-            coast[i].push((
-                f.next().unwrap().parse().unwrap(),
-                f.next().unwrap().parse().unwrap(),
-            ));
+            if i == coast.len() {
+                coast.push(Vec::new());
+            }
+            coast[i].push(point(f));
         }
-        Archive {
+        let north_right = project(&mut coast, &mut sites);
+        Self {
             frames,
             coast,
             sites,
+            codes,
+            levels,
+            peak,
+            north_right,
         }
-    })
+    }
+    fn value_v(&self, v: f32, wind: bool) -> f32 {
+        let [lo, hi] = if wind { [0., 36.] } else { self.levels };
+        (hi - v) / (hi - lo)
+    }
+}
+
+impl Ctrl {
+    fn archive(self) -> &'static Archive {
+        static ARCHIVES: [OnceLock<Archive>; PLACES.len()] =
+            [const { OnceLock::new() }; PLACES.len()];
+        ARCHIVES[self.place as usize].get_or_init(|| match self.place {
+            0 => Archive::parse(
+                archive_labels!("erie/observations.csv"),
+                archive_labels!("erie/stations.csv"),
+                &archive_text!("erie/shore.csv"),
+                ["TOL", "CLE", "FAI", "BUF"],
+                [171., 177.],
+            ),
+            1 => Archive::parse(
+                archive_labels!("erie/superior/observations.csv"),
+                archive_labels!("erie/superior/stations.csv"),
+                &archive_text!("erie/superior/shore.csv"),
+                ["DUL", "GMA", "MAR", "IRO"],
+                [183.2, 184.],
+            ),
+            2 => Archive::parse(
+                archive_labels!("erie/michigan/observations.csv"),
+                archive_labels!("erie/michigan/stations.csv"),
+                &archive_text!("erie/michigan/shore.csv"),
+                ["GBE", "CAL", "PIN", "HOL"],
+                [175.8, 176.8],
+            ),
+            3 => Archive::parse(
+                archive_labels!("erie/huron/observations.csv"),
+                archive_labels!("erie/huron/stations.csv"),
+                &archive_text!("erie/huron/shore.csv"),
+                ["MAC", "DET", "ALP", "HBR"],
+                [176.2, 176.8],
+            ),
+            4 => Archive::parse(
+                archive_labels!("erie/ontario/observations.csv"),
+                archive_labels!("erie/ontario/stations.csv"),
+                &archive_text!("erie/ontario/shore.csv"),
+                ["OLC", "ROC", "OSW", "CVE"],
+                [74.1, 75.1],
+            ),
+            _ => unreachable!(),
+        })
+    }
+
+    pub(super) fn locate(&mut self, index: usize) {
+        let place = if index < PLACES.len() { index as u8 } else { 0 };
+        if place != self.place {
+            self.place = place;
+            self.time = self.archive().peak;
+            // Only Oswego has a wind record on Ontario.
+            self.station = if place == 4 { 2 } else { 3 };
+            self.tour = None;
+        }
+    }
+
+    fn name(self) -> &'static str {
+        PLACES[self.place as usize].name
+    }
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -126,6 +310,7 @@ pub(super) enum Pick {
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
 pub(crate) struct Ctrl {
+    place: u8,
     time: u16,
     station: usize,
     wind: bool,
@@ -134,6 +319,7 @@ pub(crate) struct Ctrl {
 impl Default for Ctrl {
     fn default() -> Self {
         Self {
+            place: 0,
             time: REFERENCE,
             station: 3,
             wind: false,
@@ -169,7 +355,7 @@ impl Ctrl {
             WidgetOp::Item(d) => self.step(i16::from(d) * 10, tick),
             WidgetOp::Zoom(d) => self.step(i16::from(d), tick),
             WidgetOp::View => self.wind = !self.wind,
-            WidgetOp::Verb => self.set(Pick::Time(REFERENCE), tick),
+            WidgetOp::Verb => self.set(Pick::Time(self.archive().peak), tick),
             WidgetOp::Tour => {
                 *self = self.resolved(tick);
                 self.tour = self.tour.is_none().then_some(tick);
@@ -184,7 +370,7 @@ impl Ctrl {
         );
     }
     fn frame(self) -> &'static Frame {
-        &archive().frames[usize::from(self.time)]
+        &self.archive().frames[usize::from(self.time)]
     }
 }
 
@@ -222,48 +408,63 @@ fn lake(cam: OrbitCamera) -> Stage {
         [MAP.0, MAP.1, MAP.2, MAP.3],
     )
 }
-fn world((lon, lat): Pt) -> Pt {
-    (2. * (lon + 83.6) / 4.9 - 1., (43.08 - lat) / 1.83 - 0.5)
-}
-fn station(s: Stage, i: usize) -> Pt {
-    let (x, z) = world(archive().sites[i]);
+fn station(c: Ctrl, s: Stage, i: usize) -> Pt {
+    let (x, z) = c.archive().sites[i].position;
     s.at(x, 0., z)
 }
 fn endpoint(c: Ctrl, s: Stage, i: usize) -> Option<Pt> {
-    let (x, z) = world(archive().sites[i]);
+    let (x, z) = c.archive().sites[i].position;
     let o = c.frame().gauges[i];
     if c.wind {
         let w = o.wind?;
         // NOAA reports where the wind comes from. Draw toward its destination.
         let a = w.from.to_radians();
         let d = 0.24 * w.speed / 36.;
-        Some(s.at(x - a.sin() * d, 0., z + a.cos() * d))
+        let (dx, dz) = orient((-a.sin() * d, a.cos() * d), c.archive().north_right);
+        Some(s.at(x + dx, 0., z + dz))
     } else {
-        Some(s.at(x, 0.39 * (1. - value_v(o.water?, false)), z))
+        Some(s.at(x, 0.39 * (1. - c.archive().value_v(o.water?, false)), z))
     }
 }
+fn arrow(f: &mut PixelFb, base: Pt, tip: Pt, ink: Ink, alpha: f32) {
+    let v = (tip.0 - base.0, tip.1 - base.1);
+    line(f, base, tip, ink, alpha);
+    for sign in [-1., 1.] {
+        line(
+            f,
+            tip,
+            (
+                tip.0 - v.0 * 0.24 + sign * v.1 * 0.11,
+                tip.1 - v.1 * 0.24 - sign * v.0 * 0.28,
+            ),
+            ink,
+            alpha,
+        );
+    }
+}
+
+fn north_arrow(f: &mut PixelFb, s: Stage, a: &Archive) {
+    let (x, z) = orient((0., -1.), a.north_right);
+    let origin = s.at(0., 0., 0.);
+    let north = s.at(x, 0., z);
+    let (dx, dy) = (north.0 - origin.0, north.1 - origin.1);
+    let scale = 0.028 / dx.hypot(dy);
+    let point = |t: f32| (0.675 + t * dx * scale, 0.106 + t * dy * scale);
+    arrow(f, point(-1.), point(1.), inks().primary, 0.9);
+}
+
 fn marker(f: &mut PixelFb, s: Stage, c: Ctrl, i: usize, ink: Ink, alpha: f32) {
-    let base = station(s, i);
+    let base = station(c, s, i);
     dot(f, base, if i == c.station { 7. } else { 5. }, ink, alpha);
     let Some(tip) = endpoint(c, s, i) else { return };
     if c.wind {
-        let v = (tip.0 - base.0, tip.1 - base.1);
-        line(f, base, tip, ink, alpha);
-        for sign in [-1., 1.] {
-            line(
-                f,
-                tip,
-                (
-                    tip.0 - v.0 * 0.24 + sign * v.1 * 0.11,
-                    tip.1 - v.1 * 0.24 - sign * v.0 * 0.28,
-                ),
-                ink,
-                alpha,
-            );
-        }
+        arrow(f, base, tip, ink, alpha);
     } else {
-        let (x, z) = world(archive().sites[i]);
-        let h = 0.39 * (1. - value_v(c.frame().gauges[i].water.unwrap(), false));
+        let (x, z) = c.archive().sites[i].position;
+        let h = 0.39
+            * (1.
+                - c.archive()
+                    .value_v(c.frame().gauges[i].water.unwrap(), false));
         s.prism(
             f,
             stage25d::Box3D::new(x - 0.018, x + 0.018, 0., h, z - 0.018, z + 0.018),
@@ -276,10 +477,7 @@ fn marker(f: &mut PixelFb, s: Stage, c: Ctrl, i: usize, ink: Ink, alpha: f32) {
 fn time_u(index: u16) -> f32 {
     f32::from(index) / f32::from(END)
 }
-fn value_v(v: f32, wind: bool) -> f32 {
-    if wind { 1. - v / 36. } else { (177. - v) / 6. }
-}
-fn shoreline(f: &mut PixelFb, s: Stage) {
+fn shoreline(f: &mut PixelFb, s: Stage, a: &Archive) {
     let k = inks();
     for i in 0..=12 {
         let x = i as f32 / 6. - 1.;
@@ -294,15 +492,12 @@ fn shoreline(f: &mut PixelFb, s: Stage) {
         (0.016, inks().grid, 245),
         (0., crate::holo::stage25d::scale_rgb(inks().blue, 0.33), 250),
     ] {
-        let rings: Vec<Vec<Pt>> = archive()
+        let rings: Vec<Vec<Pt>> = a
             .coast
             .iter()
             .map(|ring| {
                 ring.iter()
-                    .map(|&ll| {
-                        let (x, z) = world(ll);
-                        px(f, s.at(x, -depth, z))
-                    })
+                    .map(|&(x, z)| px(f, s.at(x, -depth, z)))
                     .collect()
             })
             .collect();
@@ -338,20 +533,21 @@ fn chart_value(o: Obs, wind: bool) -> Option<f32> {
         o.water
     }
 }
-fn chart(f: &mut PixelFb, wind: bool) {
+fn chart(f: &mut PixelFb, c: Ctrl) {
+    let a = c.archive();
     grid(f, PLOT, 8, 6);
     for (i, ink) in colors().into_iter().enumerate() {
         let mut prev = None;
-        for (index, obs) in archive().frames.iter().enumerate() {
-            let next = chart_value(obs.gauges[i], wind)
-                .map(|v| PLOT.pt(time_u(index as u16), value_v(v, wind)));
+        for (index, obs) in a.frames.iter().enumerate() {
+            let next = chart_value(obs.gauges[i], c.wind)
+                .map(|v| PLOT.pt(time_u(index as u16), a.value_v(v, c.wind)));
             if let (Some(a), Some(b)) = (prev, next) {
                 line(f, a, b, ink, 0.63);
             }
             prev = next;
         }
     }
-    let u = time_u(REFERENCE);
+    let u = time_u(a.peak);
     line(f, PLOT.pt(u, 0.), PLOT.pt(u, 1.), colors()[3], 0.36);
 }
 fn draw(f: &mut PixelFb, c: Ctrl, s: Stage, moving: bool) {
@@ -361,13 +557,14 @@ fn draw(f: &mut PixelFb, c: Ctrl, s: Stage, moving: bool) {
         w: f.w as u16,
         h: f.h as u16,
         pal_hash: display::palette_hash(),
-        params: crate::holo::sig_hash(&[s.key(), c.wind as u64]),
+        params: crate::holo::sig_hash(&[s.key(), c.wind as u64, u64::from(c.place)]),
     };
     cache::get_or_render(f, key, moving, |f| {
         f.fill_bg(color_rgb(pal.night_bg));
         fill(f, RAIL, inks().panel, 0.9);
-        shoreline(f, s);
-        chart(f, c.wind);
+        shoreline(f, s, c.archive());
+        north_arrow(f, s, c.archive());
+        chart(f, c);
         stage25d::draw_chamber_frame(f, color_rgb(pal.edge), color_rgb(pal.primary));
     });
     let u = time_u(c.time);
@@ -380,7 +577,7 @@ fn draw(f: &mut PixelFb, c: Ctrl, s: Stage, moving: bool) {
         if let Some(value) = chart_value(o, c.wind) {
             dot(
                 f,
-                PLOT.pt(u, value_v(value, c.wind)),
+                PLOT.pt(u, c.archive().value_v(value, c.wind)),
                 if active { 6. } else { 3.8 },
                 ink,
                 alpha,
@@ -399,13 +596,11 @@ fn draw(f: &mut PixelFb, c: Ctrl, s: Stage, moving: bool) {
 fn readouts(c: Ctrl) -> [String; 6] {
     let g = c.frame().gauges;
     let o = g[c.station];
-    let gap = g[3].water.zip(g[0].water);
+    let a = c.archive();
+    let site = &a.sites[c.station];
+    let pair = format!("{}-{}", a.codes[3], a.codes[0]);
     [
-        format!(
-            "{} / {}",
-            NAMES[c.station],
-            ["9063085", "9063063", "9063053", "9063020"][c.station]
-        ),
+        format!("{} / {}", site.name, site.id),
         o.water.map_or_else(
             || "LEVEL  NO OBS".into(),
             |w| format!("LEVEL  {w:.3} m IGLD"),
@@ -422,26 +617,29 @@ fn readouts(c: Ctrl) -> [String; 6] {
             || "FROM   NO OBS".into(),
             |w| format!("FROM   {:03.0} deg T", w.from),
         ),
-        gap.map_or_else(
-            || "BUF-TOL  NO PAIR".into(),
-            |(b, t)| format!("BUF-TOL  {:+.3} m", b - t),
+        c.frame().gap().map_or_else(
+            || format!("{pair}  NO PAIR"),
+            |gap| format!("{pair}  {gap:+.3} m"),
         ),
     ]
 }
 fn labels(buf: &mut Buffer, r: Rect, c: Ctrl, s: Stage) {
+    let a = c.archive();
+    let view = if c.wind {
+        "DOWNWIND VECTORS"
+    } else {
+        "FOUR GAUGE COLUMNS"
+    };
     label(
         buf,
         r,
         (0.075, 0.09),
-        if c.wind {
-            "LAKE ERIE / DOWNWIND VECTORS"
-        } else {
-            "LAKE ERIE / FOUR GAUGE COLUMNS"
-        },
+        &format!("{} / {view}", c.name().to_ascii_uppercase()),
         bold(TEAL),
     );
-    for (i, name) in CODES.into_iter().enumerate() {
-        let (x, y) = station(s, i);
+    label(buf, r, (0.614, 0.09), "N", bold(TEAL));
+    for (i, name) in a.codes.into_iter().enumerate() {
+        let (x, y) = station(c, s, i);
         label(
             buf,
             r,
@@ -468,21 +666,15 @@ fn labels(buf: &mut Buffer, r: Rect, c: Ctrl, s: Stage) {
         },
         bold(TEAL),
     );
-    for (i, text) in if c.wind {
-        ["36", "18", " 0"]
-    } else {
-        ["177", "174", "171"]
-    }
-    .into_iter()
-    .enumerate()
-    {
-        label(
-            buf,
-            r,
-            (0.056, PLOT.pt(0., i as f32 * 0.5).1),
-            text,
-            fg(MUTED),
-        );
+    let [lo, hi] = if c.wind { [0., 36.] } else { a.levels };
+    for (i, value) in [hi, (lo + hi) * 0.5, lo].into_iter().enumerate() {
+        let text = if value.fract() == 0. {
+            format!("{value:.0}")
+        } else {
+            format!("{value:.1}")
+        };
+        let x = (0.095 - text.len() as f32 / f32::from(r.width)).max(0.);
+        label(buf, r, (x, PLOT.pt(0., i as f32 * 0.5).1), &text, fg(MUTED));
     }
     for (i, day) in ["DEC 22", "DEC 23", "DEC 24", "DEC 25"]
         .into_iter()
@@ -497,7 +689,12 @@ fn labels(buf: &mut Buffer, r: Rect, c: Ctrl, s: Stage) {
         );
     }
     label(buf, r, (0.772, 0.13), "NOAA / CO-OPS", bold(TEAL));
-    for (i, s) in readouts(c).iter().enumerate() {
+    let mut lines = readouts(c);
+    lines[0] = a.sites[c.station].name.into();
+    if r.width < 104 {
+        lines[1] = lines[1].trim_end_matches(" IGLD").into();
+    }
+    for (i, s) in lines.iter().enumerate() {
         label(
             buf,
             r,
@@ -513,13 +710,14 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
         buf,
         r,
         &[
-            &lines[0],
-            &lines[1],
+            &format!("{} / {}", c.name(), c.archive().sites[c.station].name),
+            if c.wind { &lines[3] } else { &lines[1] },
             &lines[5],
             &c.frame().utc[..16].replace('T', " "),
             &lines[2],
-            &lines[3],
+            if c.wind { &lines[1] } else { &lines[3] },
             &lines[4],
+            &lines[0],
             "NOAA / UTC / IGLD 1985",
         ],
     );
@@ -528,9 +726,9 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
         buf,
         area,
         &format!("{name} / DEC 22-25"),
-        archive().frames.len(),
+        c.archive().frames.len(),
         c.time.into(),
-        |i| chart_value(archive().frames[i].gauges[c.station], c.wind),
+        |i| chart_value(c.archive().frames[i].gauges[c.station], c.wind),
     );
 }
 pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
@@ -563,7 +761,7 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
                 ],
             );
         } else {
-            display::tag(buf, a, [0.754, 0.40, 0.966], "NO OBS", MUTED);
+            display::tag(buf, a, [0.754, 0.40, 0.966], "NO WIND", MUTED);
         }
         return compact(buf, r, c);
     }
@@ -571,7 +769,10 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     display::header(
         buf,
         r,
-        "NOAA CO-OPS   /   LAKE ERIE STORM   /   DEC 22-25 2022",
+        &format!(
+            "NOAA CO-OPS   /   {} STORM   /   DEC 22-25 2022",
+            c.name().to_ascii_uppercase()
+        ),
         &format!(
             "{} UTC   /   {}   /   {}   /   {}",
             c.frame().utc[..16].replace('T', " "),
@@ -582,16 +783,27 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         &format!("{}   /   {}   /   {}", lines[1], lines[2], lines[3]),
     );
     labels(buf, a, c, s);
+    let a = c.archive();
     let note = if c.wind {
-        "ARROWS POINT DOWNWIND   /   LOGGED ANGLES ARE FROM TRUE NORTH   /   TRACE = GUST"
+        let coverage = match c.place {
+            1 => "NO WIND AT GRAND MARAIS",
+            4 => "OSWEGO WIND ONLY",
+            _ => "TRACE = GUST",
+        };
+        format!("ARROWS DOWNWIND   /   ANGLES FROM TRUE NORTH   /   {coverage}")
     } else {
-        "IGLD 1985   /   COLUMNS START AT 171 m   /   BUFFALO MINUS TOLEDO AT MATCHED TIMES"
+        format!(
+            "IGLD 1985   /   COLUMNS START AT {} m   /   {} MINUS {} AT MATCHED TIMES",
+            a.levels[0],
+            a.sites[3].name.to_ascii_uppercase(),
+            a.sites[0].name.to_ascii_uppercase()
+        )
     };
-    display::footer(buf, r, note);
+    display::footer(buf, r, &note);
 }
 
 fn gauge_distance(c: Ctrl, s: Stage, p: Pt, aspect: f32, i: usize) -> f32 {
-    let base = station(s, i);
+    let base = station(c, s, i);
     let tip = endpoint(c, s, i).unwrap_or(base);
     let d = ((tip.0 - base.0) * aspect, tip.1 - base.1);
     let v = ((p.0 - base.0) * aspect, p.1 - base.1);
@@ -627,7 +839,7 @@ mod tests {
     use super::*;
     #[test]
     fn exact_endpoint_difference_and_independent_missingness() {
-        let a = archive();
+        let a = Ctrl::default().archive();
         assert_eq!(a.frames.len(), 960);
         assert_eq!(a.frames[0].utc, "2022-12-22T00:00Z");
         assert_eq!(a.frames[959].utc, "2022-12-25T23:54Z");
@@ -657,17 +869,89 @@ mod tests {
         assert!((peak.1 - 5.085).abs() < 0.0001);
     }
     #[test]
+    fn peak_action_finds_the_largest_signed_matched_difference_in_each_archive() {
+        let mut c = Ctrl::default();
+        let expected = [
+            ("BUF-TOL", 450, 5085, 942),
+            ("IRO-DUL", 660, 598, 960),
+            ("HOL-GBE", 554, 539, 960),
+            ("HBR-MAC", 829, 308, 959),
+            ("CVE-OLC", 418, 788, 958),
+        ];
+        for (index, (pair, time, mm, count)) in expected.into_iter().enumerate() {
+            c.locate(index);
+            assert_eq!(c.time, time);
+            assert!(readouts(c)[5].starts_with(pair));
+            let a = c.archive();
+            assert_eq!(a.frames.len(), usize::from(END) + 1);
+            assert_eq!(a.frames.iter().filter_map(Frame::gap).count(), count);
+            assert_eq!((c.frame().gap().unwrap() * 1000.).round() as i32, mm);
+            assert!(c.frame().gauges[c.station].wind.is_some());
+            c.action(WidgetOp::Item(1), 0);
+            c.locate(index);
+            assert_eq!(c.time, time + 10);
+            c.action(WidgetOp::Verb, 1);
+            assert_eq!(c.time, time);
+        }
+        c.locate(usize::MAX);
+        assert_eq!(c, Ctrl::default());
+    }
+
+    #[test]
+    fn shores_levels_and_gusts_fit_and_missing_wind_stays_missing() {
+        let counts = [
+            [960, 960, 960, 933],
+            [960, 0, 960, 960],
+            [960, 960, 960, 959],
+            [960, 960, 960, 959],
+            [0, 0, 960, 0],
+        ];
+        for (index, expected) in counts.into_iter().enumerate() {
+            let mut c = Ctrl::default();
+            c.locate(index);
+            let a = c.archive();
+            assert_eq!(a.coast.len(), [4, 17, 8, 15, 8][index]);
+            assert!(
+                a.coast
+                    .iter()
+                    .flatten()
+                    .all(|(x, z)| x.abs() <= 1. && z.abs() <= 0.5)
+            );
+            assert_eq!(a.north_right, index == 2);
+            for (i, n) in expected.into_iter().enumerate() {
+                let gauge = a.frames.iter().map(|f| f.gauges[i]);
+                assert_eq!(gauge.clone().filter_map(|o| o.wind).count(), n);
+                for wind in [false, true] {
+                    assert!(
+                        gauge
+                            .clone()
+                            .filter_map(|o| chart_value(o, wind))
+                            .all(|v| (0.0..=1.).contains(&a.value_v(v, wind)))
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
     fn select_a_column_or_arrow_after_rotating_the_lake() {
+        for index in 0..PLACES.len() {
+            check_rotations(index);
+        }
+    }
+
+    fn check_rotations(index: usize) {
         for yaw_off in [-1., 0., 1.] {
             let s = lake(OrbitCamera {
                 yaw_off,
                 ..Default::default()
             });
             for wind in [false, true] {
-                let c = Ctrl {
+                let mut c = Ctrl {
                     wind,
                     ..Default::default()
                 };
+                c.locate(index);
                 for i in 0..4 {
                     if let Some(p) = endpoint(c, s, i) {
                         assert_eq!(pick_norm(c, s, p, 1.6), Some(Pick::Station(i)));
@@ -677,12 +961,37 @@ mod tests {
         }
     }
     #[test]
+    fn scene_selection_changes_the_shore_and_the_readout() {
+        let snapshots = std::collections::BTreeMap::new();
+        let mut track = crate::tracking::Tracking::default();
+        let mut f = PixelFb::default();
+        f.resize_clear(360, 200);
+        let mut basins = std::collections::HashSet::new();
+        for (index, place) in PLACES.iter().enumerate() {
+            track.place = index;
+            let mut state = SceneState::demo_for_test(&snapshots, &track);
+            state.ascii = true;
+            let r = Rect::new(3, 2, 62, 14);
+            let mut b = Buffer::empty(r);
+            render(&mut b, r, &state);
+            let text: String = b.content.iter().map(|cell| cell.symbol()).collect();
+            assert!(text.contains(place.name));
+            let c = Ctrl::read(&state);
+            assert!(text.contains(c.archive().sites[c.station].id));
+            draw(&mut f, c, lake(state.camera), false);
+            // Compare a cross-section through the map, away from the time cursor.
+            let row = 4 * f.w;
+            assert!(basins.insert(f.rgba[80 * row..81 * row].to_vec()));
+        }
+    }
+
+    #[test]
     fn shared_hit_geometry_and_tour() {
         assert_eq!(
             pick_norm(
                 Ctrl::default(),
                 lake(Default::default()),
-                station(lake(Default::default()), 1),
+                station(Ctrl::default(), lake(Default::default()), 1),
                 1.4
             ),
             Some(Pick::Station(1))

@@ -1,4 +1,4 @@
-//! Sierra Nevada station snow pillows and depth sensors; static 3DEP terrain context.
+//! Western U.S. station snow pillows and depth sensors; static 3DEP terrain context.
 use crate::{
     asset_codec::{inflate_zlib, inflate_zlib_str},
     holo::{
@@ -29,7 +29,7 @@ const MONTHS: [usize; 12] = [0, 31, 61, 92, 123, 151, 182, 212, 243, 273, 304, 3
 const N: usize = 96;
 const DEM: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/sierra-3dep-96.i16le.zlib"));
 const ARCHIVE: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/sierra-snotel-daily.csv.zlib"));
-const LIMITS: [f32; 2] = [80., 200.];
+const COUNT: usize = 4;
 type Pt = (f32, f32);
 type World = (f32, f32, f32);
 type Ink = [u8; 3];
@@ -39,45 +39,21 @@ struct Site {
     name: &'static str,
     short: &'static str,
     alt_ft: u16,
-    lon: f32,
-    lat: f32,
+    lon: f64,
+    lat: f64,
 }
-const SITES: [Site; 4] = [
-    Site {
-        id: "428",
-        name: "CENTRAL SIERRA SNOW LAB",
-        short: "CSS LAB",
-        alt_ft: 6890,
-        lon: -120. - 22. / 60.,
-        lat: 39. + 20. / 60.,
-    },
-    Site {
-        id: "652",
-        name: "MT ROSE SKI AREA",
-        short: "MT ROSE",
-        alt_ft: 8810,
-        lon: -119. - 54. / 60.,
-        lat: 39. + 19. / 60.,
-    },
-    Site {
-        id: "462",
-        name: "EBBETTS PASS",
-        short: "EBBETTS",
-        alt_ft: 8660,
-        lon: -119. - 48. / 60.,
-        lat: 38. + 33. / 60.,
-    },
-    Site {
-        id: "846",
-        name: "VIRGINIA LAKES RIDGE",
-        short: "VA LAKES",
-        alt_ft: 9400,
-        lon: -119. - 14. / 60.,
-        lat: 38. + 4. / 60.,
-    },
-];
+struct Area {
+    west: f64,
+    north: f64,
+    span: f64,
+    limits: [f32; 2],
+    sites: [Site; COUNT],
+}
+
+include!("providers/fixtures/sierra_snow/stations.rs");
+
 type Measure = [Option<f32>; 2];
-type Archive = [[[Measure; DAYS]; 2]; 4];
+type Archive = [[[Measure; DAYS]; 2]; COUNT];
 fn reading(field: &str) -> Option<f32> {
     (!field.is_empty()).then(|| {
         let v: f32 = field.parse().expect("SNOTEL inches");
@@ -86,27 +62,32 @@ fn reading(field: &str) -> Option<f32> {
     })
 }
 
-fn archive() -> &'static Archive {
-    static DATA: OnceLock<Archive> = OnceLock::new();
-    DATA.get_or_init(|| {
-        let mut data = [[[[None; 2]; DAYS]; 2]; 4];
-        let mut counts = [0; 4];
+fn archive(region: usize) -> &'static Archive {
+    static DATA: OnceLock<Vec<Archive>> = OnceLock::new();
+    &DATA.get_or_init(|| {
+        let text = inflate_zlib_str(ARCHIVE);
+        let mut rows = text.lines().skip(1);
         let first = NaiveDate::from_ymd_opt(2021, 10, 1).unwrap();
-        for row in inflate_zlib_str(ARCHIVE).lines().skip(1) {
-            let mut f = row.split(',');
-            let id = f.next().unwrap();
-            let i = SITES.iter().position(|s| s.id == id).unwrap();
-            let day = NaiveDate::parse_from_str(f.next().unwrap(), "%Y-%m-%d").unwrap();
-            let offset = usize::try_from((day - first).num_days()).unwrap();
-            assert_eq!(offset, counts[i]);
-            counts[i] += 1;
-            let pair = std::array::from_fn(|_| reading(f.next().unwrap()));
-            assert!(f.next().is_none());
-            data[i][offset / DAYS][offset % DAYS] = pair;
+        let dates = first
+            .iter_days()
+            .take(2 * DAYS)
+            .map(|day| day.to_string())
+            .collect::<Vec<_>>();
+        let mut data = vec![[[[[None; 2]; DAYS]; 2]; COUNT]; AREAS.len()];
+        for (area, region) in AREAS.iter().zip(&mut data) {
+            for (site, years) in area.sites.iter().zip(region) {
+                for (pair, date) in years.iter_mut().flatten().zip(&dates) {
+                    let mut row = rows.next().unwrap().split(',');
+                    assert_eq!(row.next(), Some(site.id));
+                    assert_eq!(row.next(), Some(date.as_str()));
+                    *pair = std::array::from_fn(|_| reading(row.next().unwrap()));
+                    assert!(row.next().is_none());
+                }
+            }
         }
-        assert_eq!(counts, [730; 4]);
+        assert!(rows.next().is_none());
         data
-    })
+    })[region]
 }
 fn day_text(i: usize) -> String {
     let d = NaiveDate::from_yo_opt(2022, 1).unwrap()
@@ -121,6 +102,7 @@ pub(crate) enum Pick {
 }
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Ctrl {
+    region: u8,
     site: usize,
     day: usize,
     depth: bool,
@@ -129,6 +111,7 @@ pub(crate) struct Ctrl {
 impl Default for Ctrl {
     fn default() -> Self {
         Self {
+            region: 0,
             site: 2,
             day: ANCHOR,
             depth: false,
@@ -137,6 +120,26 @@ impl Default for Ctrl {
     }
 }
 impl Ctrl {
+    pub(crate) fn locate(&mut self, index: usize) {
+        self.region = if index < AREAS.len() { index as u8 } else { 0 };
+    }
+    fn area(self) -> &'static Area {
+        &AREAS[usize::from(self.region)]
+    }
+    fn archive(self) -> &'static Archive {
+        archive(usize::from(self.region))
+    }
+    fn limit(self) -> f32 {
+        self.area().limits[self.metric()]
+    }
+    fn title(self) -> String {
+        if self.region == 0 {
+            "SIERRA SNOWPACK".into()
+        } else {
+            PLACES[usize::from(self.region)].name.to_ascii_uppercase()
+        }
+    }
+
     fn resolved(self, tick: u64) -> Self {
         self.tour.map_or(self, |start| Self {
             day: (self.day + ((tick.saturating_sub(start) / 7) % DAYS as u64) as usize) % DAYS,
@@ -147,7 +150,7 @@ impl Ctrl {
         *self = self.resolved(tick);
         self.tour = None;
         match p {
-            Pick::Station(i) => self.site = i.min(SITES.len() - 1),
+            Pick::Station(i) => self.site = i.min(COUNT - 1),
             Pick::Day(i) => self.day = i.min(DAYS - 1),
         }
     }
@@ -156,9 +159,7 @@ impl Ctrl {
         let c = self.resolved(tick);
         match op {
             WidgetOp::Item(d) => self.set(
-                Pick::Station(
-                    (c.site as i16 + i16::from(d)).rem_euclid(SITES.len() as i16) as usize,
-                ),
+                Pick::Station((c.site as i16 + i16::from(d)).rem_euclid(COUNT as i16) as usize),
                 tick,
             ),
             WidgetOp::Tab(d) => self.set(Pick::Day(c.day.saturating_add_signed(d.into())), tick),
@@ -176,7 +177,7 @@ impl Ctrl {
         }
     }
     fn values(self, station: usize, metric: usize) -> [Option<f32>; 2] {
-        std::array::from_fn(|y| archive()[station][y][self.day][metric])
+        std::array::from_fn(|y| self.archive()[station][y][self.day][metric])
     }
     fn metric(self) -> usize {
         usize::from(self.depth)
@@ -186,7 +187,7 @@ impl Ctrl {
     }
     // Keep the first occurrence of a tied maximum.
     fn peak(self) -> usize {
-        archive()[self.site][1]
+        self.archive()[self.site][1]
             .iter()
             .enumerate()
             .rev()
@@ -195,10 +196,9 @@ impl Ctrl {
             .map_or(self.day, |p| p.0)
     }
     fn from_state(st: &SceneState) -> Self {
-        st.tracking
-            .map(|t| t.sierra_snow)
-            .unwrap_or_default()
-            .resolved(st.tick)
+        let mut ctrl = st.tracking.map(|t| t.sierra_snow).unwrap_or_default();
+        ctrl.locate(crate::places::index(st));
+        ctrl.resolved(st.tick)
     }
 }
 
@@ -288,11 +288,14 @@ struct Sample {
 
 // Ground height and northwest illumination only. The station archive never
 // participates in this calculation, even when switching instruments.
-fn relief() -> &'static [Sample] {
-    static RELIEF: OnceLock<Vec<Sample>> = OnceLock::new();
-    RELIEF.get_or_init(|| {
-        let bytes = inflate_zlib(DEM);
-        assert_eq!(bytes.len(), N * N * 2);
+fn relief(region: usize) -> &'static [Sample] {
+    static RAW: OnceLock<Vec<u8>> = OnceLock::new();
+    static RELIEF: [OnceLock<Vec<Sample>>; AREAS.len()] = [const { OnceLock::new() }; AREAS.len()];
+    RELIEF[region].get_or_init(|| {
+        let all = RAW.get_or_init(|| inflate_zlib(DEM));
+        let tile = 2 * N * N;
+        assert_eq!(all.len(), tile * AREAS.len());
+        let bytes = &all[tile * region..tile * (region + 1)];
         let at = |x: usize, z: usize| {
             let i = (z * N + x) * 2;
             f32::from(i16::from_le_bytes([bytes[i], bytes[i + 1]]))
@@ -433,8 +436,7 @@ fn skirt(f: &mut PixelFb, s: &StageBox25, k: Inks, a: World, b: World) {
     f.line_aa(s.pt(a).0, s.pt(b).0, k.bright, 0.36, 0., 0.52, false);
 }
 
-fn cutaway(f: &mut PixelFb, s: &StageBox25, k: Inks, stride: usize) {
-    let dem = relief();
+fn cutaway(f: &mut PixelFb, s: &StageBox25, k: Inks, stride: usize, dem: &[Sample]) {
     let side = if s.cam.sin_y < 0. { 0 } else { N };
     for i in (0..N).step_by(stride) {
         skirt(f, s, k, vertex(i, N, dem), vertex(i + stride, N, dem));
@@ -459,8 +461,7 @@ fn cutaway(f: &mut PixelFb, s: &StageBox25, k: Inks, stride: usize) {
 
 // Positive cos(yaw) always brings the south edge forward. Reverse each
 // west/east sweep for negative yaw. Only two projected rows are needed.
-fn terrain(f: &mut PixelFb, s: &StageBox25, k: Inks, stride: usize) {
-    let dem = relief();
+fn terrain(f: &mut PixelFb, s: &StageBox25, k: Inks, stride: usize, dem: &[Sample]) {
     let mut top = [(0., 0.); N + 1];
     let mut bottom = top;
     for z in (0..=N).step_by(stride) {
@@ -480,7 +481,7 @@ fn terrain(f: &mut PixelFb, s: &StageBox25, k: Inks, stride: usize) {
         }
         std::mem::swap(&mut top, &mut bottom);
     }
-    cutaway(f, s, k, stride);
+    cutaway(f, s, k, stride, dem);
 }
 
 #[derive(Clone, Copy)]
@@ -492,13 +493,14 @@ struct Tower {
 
 impl Tower {
     fn new(c: Ctrl, index: usize) -> Self {
-        let site = &SITES[index];
-        let u = (site.lon + 121.1) / 2.2;
-        let v = (39.825 - site.lat) / 2.2;
+        let site = &c.area().sites[index];
+        let area = c.area();
+        let u = ((site.lon - area.west) / area.span) as f32;
+        let v = ((area.north - site.lat) / area.span) as f32;
         let level = f32::from(site.alt_ft) * 0.3048 * METRE;
         let heights = c
             .values(index, c.metric())
-            .map(|v| v.map(|n| GAUGE * n / LIMITS[c.metric()]));
+            .map(|v| v.map(|n| GAUGE * n / c.limit()));
         Self {
             index,
             base: ((2. * u - 1.) * R, level + 0.045, (2. * v - 1.) * R),
@@ -621,7 +623,7 @@ fn grid(f: &mut PixelFb, k: Inks) {
     for v in [0., 0.25, 0.5, 0.75, 1.] {
         line(f, PLOT.pt(0., v), PLOT.pt(1., v), k.grid, 0.42);
     }
-    for i in 0..SITES.len() {
+    for i in 0..COUNT {
         let card = card(i);
         fill(f, card, k.glass, 0.89);
         line(f, card.pt(0., 0.), card.pt(1., 0.), k.edge, 0.76);
@@ -629,7 +631,7 @@ fn grid(f: &mut PixelFb, k: Inks) {
 }
 
 fn rail(f: &mut PixelFb, c: Ctrl, k: Inks) {
-    for i in 0..SITES.len() {
+    for i in 0..COUNT {
         let panel = card(i);
         if i == c.site {
             fill(f, panel, k.year[1], 0.10);
@@ -639,7 +641,7 @@ fn rail(f: &mut PixelFb, c: Ctrl, k: Inks) {
             if let Some(v) = n {
                 let y = 0.35 + year as f32 * 0.25;
                 let (x0, y0) = panel.pt(0.04, y - 0.09);
-                let (x1, y1) = panel.pt(0.04 + 0.92 * v / LIMITS[c.metric()], y + 0.10);
+                let (x1, y1) = panel.pt(0.04 + 0.92 * v / c.limit(), y + 0.10);
                 fill(f, Pane(x0, y0, x1, y1), k.year[year], 0.18);
                 line(f, (x1, y0), (x1, y1), k.year[year], 0.8);
             }
@@ -647,15 +649,15 @@ fn rail(f: &mut PixelFb, c: Ctrl, k: Inks) {
     }
 }
 
-fn chart_point(day: usize, n: f32, metric: usize) -> Pt {
-    PLOT.pt(day_x(day), 1. - n / LIMITS[metric])
+fn chart_point(day: usize, n: f32, limit: f32) -> Pt {
+    PLOT.pt(day_x(day), 1. - n / limit)
 }
 
 fn trace(f: &mut PixelFb, c: Ctrl, k: Inks, year: usize, days: &[Measure]) {
     let color = k.year[year];
     let mut prev = None;
     for (day, report) in days.iter().enumerate() {
-        let point = report[c.metric()].map(|v| xy(f, chart_point(day, v, c.metric())));
+        let point = report[c.metric()].map(|v| xy(f, chart_point(day, v, c.limit())));
         let Some(b) = point else {
             // An absent reading breaks both the outline and its area fill.
             prev = None;
@@ -682,14 +684,14 @@ fn trace(f: &mut PixelFb, c: Ctrl, k: Inks, year: usize, days: &[Measure]) {
 
 fn hydrograph(f: &mut PixelFb, c: Ctrl, k: Inks) {
     for year in [1, 0] {
-        trace(f, c, k, year, &archive()[c.site][year]);
+        trace(f, c, k, year, &c.archive()[c.site][year]);
     }
     let peak = c.peak();
     let u = day_x(peak);
     line(f, PLOT.pt(u, 0.), PLOT.pt(u, 1.), k.year[1], 0.48);
     let r = (f.h as f32 * 0.011).max(1.);
-    if let Some(v) = archive()[c.site][1][peak][c.metric()] {
-        let (x, y) = xy(f, chart_point(peak, v, c.metric()));
+    if let Some(v) = c.archive()[c.site][1][peak][c.metric()] {
+        let (x, y) = xy(f, chart_point(peak, v, c.limit()));
         let d = r * 1.6;
         f.fill_quad_over(
             [(x, y - d), (x + d, y), (x, y + d), (x - d, y)],
@@ -700,7 +702,7 @@ fn hydrograph(f: &mut PixelFb, c: Ctrl, k: Inks) {
     let u = day_x(c.day);
     line(f, PLOT.pt(u, 0.), PLOT.pt(u, 1.), k.cursor, 1.);
     for (year, n) in c.values(c.site, c.metric()).into_iter().enumerate() {
-        let (x, y) = xy(f, chart_point(c.day, n.unwrap_or_default(), c.metric()));
+        let (x, y) = xy(f, chart_point(c.day, n.unwrap_or_default(), c.limit()));
         match n {
             None => cross(f, (x, y), r, k.year[year]),
             Some(_) if year == 0 => f.ring_aa(x, y, r * 1.4, k.year[0], 0.8, 1., 1., false),
@@ -717,7 +719,7 @@ fn draw(f: &mut PixelFb, c: Ctrl, cam: OrbitCamera) {
         w: f.w as u16,
         h: f.h as u16,
         pal_hash: holo::palette_hash(theme::pal()),
-        params: cam_key(cam),
+        params: holo::sig_hash(&[cam_key(cam), u64::from(c.region)]),
     };
     cache::get_or_render(f, key, cam.moving(), |f| {
         f.fill_bg(k.night);
@@ -732,7 +734,13 @@ fn draw(f: &mut PixelFb, c: Ctrl, cam: OrbitCamera) {
             k.grid,
             0.24,
         );
-        terrain(f, &s, k, if cam.moving() { 2 } else { 1 });
+        terrain(
+            f,
+            &s,
+            k,
+            if cam.moving() { 2 } else { 1 },
+            relief(usize::from(c.region)),
+        );
         grid(f, k);
         stage25d::draw_chamber_frame(f, k.edge, k.year[1]);
     });
@@ -770,7 +778,7 @@ fn delta([a, b]: Measure, metric: usize) -> String {
 }
 fn card_labels(buf: &mut Buffer, a: Rect, c: Ctrl, i: usize) {
     let p = theme::pal();
-    let site = &SITES[i];
+    let site = &c.area().sites[i];
     let panel = card(i);
     let unit = c.metric();
     let pair = c.values(i, unit);
@@ -802,7 +810,7 @@ fn card_labels(buf: &mut Buffer, a: Rect, c: Ctrl, i: usize) {
 
 fn labels(buf: &mut Buffer, a: Rect, c: Ctrl) {
     let p = theme::pal();
-    for (i, site) in SITES.iter().enumerate() {
+    for (i, site) in c.area().sites.iter().enumerate() {
         card_labels(buf, a, c, i);
         label(
             buf,
@@ -846,7 +854,7 @@ fn labels(buf: &mut Buffer, a: Rect, c: Ctrl) {
         buf,
         a,
         (0.019, PLOT.1),
-        &format!("{:.0}", LIMITS[c.metric()]),
+        &format!("{:.0}", c.limit()),
         fg(p.muted),
     );
     label(buf, a, (0.019, PLOT.3), "0", fg(p.muted));
@@ -877,6 +885,7 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
     let sig = holo::sig_hash(&[
         u64::from(TAG),
         cam_key(cam),
+        u64::from(c.region),
         c.site as u64,
         c.day as u64,
         u64::from(c.depth),
@@ -891,12 +900,15 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
 
 fn header(buf: &mut Buffer, r: Rect, c: Ctrl) {
     let p = theme::pal();
-    let site = &SITES[c.site];
+    let site = &c.area().sites[c.site];
     theme::fill(buf, row(r, 0), p.bar);
     write(
         buf,
         row(r, 0),
-        " SIERRA SNOWPACK REPLAY   /   USDA SNOTEL   +   USGS 3DEP   /   RELIEF TICKS 1000 m",
+        &format!(
+            " {} REPLAY  /  USDA SNOTEL  +  USGS 3DEP  /  RELIEF TICKS 1000 m",
+            c.title()
+        ),
         bold(p.secondary),
     );
     let mode = if c.tour.is_some() { "TOUR" } else { "LOCK" };
@@ -936,7 +948,7 @@ fn tiny(buf: &mut Buffer, r: Rect, c: Ctrl) {
     write(
         buf,
         row(r, 0),
-        &format!("{} {}", SITES[c.site].id, day_text(c.day)),
+        &format!("{} {}", c.area().sites[c.site].id, day_text(c.day)),
         bold(p.text),
     );
     write(buf, row(r, 1), &format!("{name} in"), fg(p.secondary));
@@ -953,7 +965,7 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
         return tiny(buf, r, c);
     }
     let p = theme::pal();
-    let site = &SITES[c.site];
+    let site = &c.area().sites[c.site];
     let [swe22, swe23] = c.values(c.site, 0);
     let [snow22, snow23] = c.values(c.site, 1);
     let mut y = 0;
@@ -1006,10 +1018,7 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
         ),
         fg(p.text),
     );
-    print(
-        &format!("SIERRA SNOWPACK / {}", site.name),
-        bold(p.secondary),
-    );
+    print(&format!("{} / {}", c.title(), site.name), bold(p.secondary));
     print("USDA SNOTEL / START OF DAY / USGS 3DEP RELIEF", fg(p.muted));
     print("4 POINT SNOTEL / NO INTERP / NO FORECAST", fg(p.muted));
     print(
@@ -1026,7 +1035,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let c = Ctrl::from_state(st);
     if let Some((info, area)) = holo::grid::compact(r, st, canvas(r)) {
         let metric = c.metric();
-        let site = &SITES[c.site];
+        let site = &c.area().sites[c.site];
         let title = format!("{} {} {}", site.id, day_text(c.day), site.short);
         let [earlier, later] = c.values(c.site, metric).map(|v| value(v, metric));
         let summary = format!("{title} / {} ft", site.alt_ft);
@@ -1042,7 +1051,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         holo::grid::readings(buf, info, [&summary, &first, &second]);
         panel(buf, area, c, st.camera);
         let pal = theme::pal();
-        for (i, site) in SITES.iter().enumerate() {
+        for (i, site) in c.area().sites.iter().enumerate() {
             let p = card(i);
             let label = if area.width >= 34 {
                 site.short
@@ -1113,7 +1122,7 @@ fn pick_card(a: Rect, x: f32, row: u16) -> Option<Pick> {
     // Match the cell rounding in label(). A heading can start above the
     // panel's first pixel, even in the preceding card's last halfblock.
     let cell = |v: f32| (v * f32::from(a.height)) as u16;
-    (0..SITES.len())
+    (0..COUNT)
         .find(|&i| {
             let panel = card(i);
             (cell(panel.1)..cell(panel.3)).contains(&row)
@@ -1137,7 +1146,7 @@ pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
     if let Some(station) = pick_card(a, p.0, y - a.y) {
         return Some(station);
     }
-    for i in 0..SITES.len() {
+    for i in 0..COUNT {
         let (u, v) = callout(i);
         if Pane(u - 0.01, v - 0.024, u + 0.05, v + 0.045).hit(p) {
             return Some(Pick::Station(i));
@@ -1159,31 +1168,83 @@ mod tests {
 
     #[test]
     fn frozen_terrain_and_daily_reports_are_complete() {
-        let dem = relief();
+        let dem = relief(0);
         assert_eq!(dem.len(), 96 * 96);
         assert_eq!((dem[0].metres, dem[N * N - 1].metres), (1410., 2235.));
         assert!(
             dem.iter()
                 .all(|v| v.light.is_finite() && (19.0..=3644.).contains(&v.metres))
         );
-        let a = archive();
+        let a = archive(0);
         assert_eq!(a.iter().flatten().flatten().count(), 2920);
         for metric in [0, 1] {
             assert!(
-                a.iter()
-                    .flatten()
-                    .flatten()
-                    .all(|m| m[metric].is_some_and(|n| (0.0..=LIMITS[metric]).contains(&n)))
+                a.iter().flatten().flatten().all(
+                    |m| m[metric].is_some_and(|n| (0.0..=AREAS[0].limits[metric]).contains(&n))
+                )
             );
         }
         assert_eq!(
-            SITES.each_ref().map(|s| (s.id, s.alt_ft)),
+            AREAS[0].sites.each_ref().map(|s| (s.id, s.alt_ft)),
             [("428", 6890), ("652", 8810), ("462", 8660), ("846", 9400)]
         );
         assert_eq!(a[2][0][ANCHOR], [Some(16.3), Some(33.)]);
         assert_eq!(a[2][1][ANCHOR], [Some(75.6), Some(189.)]);
         assert_eq!(a[2][1][0], [Some(0.), Some(0.)]);
         assert_eq!([0, ANCHOR, 364].map(day_text), ["10-01", "04-01", "09-30"]);
+    }
+
+    #[test]
+    fn regions_use_their_own_terrain_report_gaps_and_calibration() {
+        assert_eq!(PLACES.len(), AREAS.len());
+        assert_eq!(AREAS.len(), 14);
+        let mut sites = HashSet::new();
+        let mut gaps = [0; 2];
+        for (i, area) in AREAS.iter().enumerate() {
+            let mut c = Ctrl::default();
+            c.locate(i);
+            assert_eq!(relief(i).len(), N * N);
+            for (station, site) in area.sites.iter().enumerate() {
+                assert!(sites.insert(site.id));
+                let (x, _, z) = Tower::new(c, station).base;
+                assert!(x.abs() < R && z.abs() < R);
+                for pair in c.archive()[station].iter().flatten() {
+                    for (m, &v) in pair.iter().enumerate() {
+                        assert!(v.is_none_or(|v| (0.0..=area.limits[m]).contains(&v)));
+                        gaps[m] += usize::from(v.is_none());
+                    }
+                }
+            }
+        }
+        assert_eq!(gaps, [23, 103]);
+        assert_eq!(archive(1)[1][0][93], [Some(17.7), None]);
+    }
+
+    #[test]
+    fn place_changes_labels_backdrop_and_peak() {
+        let snapshots = BTreeMap::new();
+        let mut f = PixelFb::default();
+        f.resize_no_clear(420, 224);
+        let mut frames = HashSet::new();
+        for (place, title, value, peak) in [
+            (0, "EBBETTS PASS", "75.6 in", 77.6_f32),
+            (1, "STEVENS PASS", "37.0 in", 40.0),
+            (6, "INDEPENDENCE MINE", "22.2 in", 25.9),
+            (10, "BALDY", "8.5 in", 10.0),
+        ] {
+            let mut track = Tracking::default();
+            track.place = place;
+            let st = SceneState::demo_for_test(&snapshots, &track);
+            let mut c = Ctrl::from_state(&st);
+            let r = Rect::new(0, 0, 80, 16);
+            let mut b = Buffer::empty(r);
+            compact(&mut b, r, c);
+            assert!(text(&b).contains(title) && text(&b).contains(value));
+            draw(&mut f, c, st.camera);
+            assert!(frames.insert(f.rgba.clone()));
+            c.action(WidgetOp::Verb, 1);
+            assert_eq!(c.values(c.site, 0)[1], Some(peak));
+        }
     }
 
     #[test]
@@ -1222,7 +1283,7 @@ mod tests {
         let mut f = PixelFb::default();
         f.resize_fill_bg(2048, 320, k.night);
         let blank = f.rgba.clone();
-        let x = xy(&f, chart_point(81, 0., 0)).0 as usize;
+        let x = xy(&f, chart_point(81, 0., c.limit())).0 as usize;
         let gap_is_clear = |f: &PixelFb| {
             f.rgba
                 .chunks_exact(4 * f.w)
@@ -1342,7 +1403,7 @@ mod tests {
         for height in 25..=48 {
             let r = Rect::new(2, 1, 88, height);
             let a = canvas(r).unwrap();
-            for i in 0..SITES.len() {
+            for i in 0..COUNT {
                 let (u, v) = card(i).pt(0.055, 0.03);
                 let x = a.x + (u * f32::from(a.width)) as u16;
                 let y = a.y + (v * f32::from(a.height)) as u16;

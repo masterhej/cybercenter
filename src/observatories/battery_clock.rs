@@ -9,6 +9,7 @@ use crate::{
     },
     input::OrbitCamera,
     keymap::WidgetOp,
+    places::Place,
     scenes::SceneState,
     theme::{self, MINT, MUTED, TEAL, bold, fg},
 };
@@ -18,7 +19,7 @@ pub(super) const BANDS: (u16, u16) = (3, 1);
 pub(super) const KEYS: crate::keymap::WidgetKeys =
     super::keys("Week", "Hour", "Measure", "Peak", Some("Day"));
 pub(super) const SOURCES: &[&str] = &[
-    "EIA-930 / ERCOT / REPORTED HOURLY NET GENERATION",
+    "EIA-930 / REPORTED HOURLY NET GENERATION",
     URL,
     "Battery net draw/output is not stored energy or a dispatch forecast.",
 ];
@@ -30,6 +31,48 @@ impl Ctrl {
 }
 
 const URL: &str = "https://www.eia.gov/electricity/930-content/about.html";
+const DETAIL: &str = "Battery, solar and demand (MW) / Jul 14-20 and Dec 15-21, 2025";
+pub(crate) const PLACES: &[Place] = &[
+    Place::new("erco", "ERCOT", "Texas, US", DETAIL, URL)
+        .aliases("Electric Reliability Council of Texas"),
+    Place::new(
+        "iid",
+        "Imperial Irrigation District",
+        "California, US",
+        DETAIL,
+        URL,
+    ),
+    Place::new(
+        "ldwp",
+        "Los Angeles Water and Power",
+        "California, US",
+        DETAIL,
+        URL,
+    )
+    .aliases("LADWP"),
+    Place::new("ipco", "Idaho Power", "Idaho and Oregon, US", DETAIL, URL),
+    Place::new("azps", "Arizona Public Service", "Arizona, US", DETAIL, URL).aliases("APS"),
+    Place::new("srp", "Salt River Project", "Arizona, US", DETAIL, URL),
+    Place::new("tepc", "Tucson Electric Power", "Arizona, US", DETAIL, URL).aliases("TEP"),
+    Place::new(
+        "pnm",
+        "Public Service of New Mexico",
+        "New Mexico, US",
+        DETAIL,
+        URL,
+    ),
+    Place::new("miso", "MISO", "Midwest and South, US", DETAIL, URL).aliases("Midcontinent"),
+    Place::new("soco", "Southern Company", "Southeast, US", DETAIL, URL),
+    Place::new(
+        "cple",
+        "Duke Energy Progress East",
+        "Carolinas, US",
+        DETAIL,
+        URL,
+    ),
+    Place::new("isne", "ISO New England", "Northeast, US", DETAIL, URL).aliases("ISO-NE"),
+];
+
 const TAG: u16 = Ctrl::TAG;
 const H: usize = 24;
 const D: usize = 7;
@@ -45,38 +88,63 @@ const CH: f32 = 0.071;
 #[derive(Clone, Copy, Debug)]
 struct Sample {
     date: &'static str,
+    zone: &'static str,
     utc: &'static str,
     he: usize,
     battery: Option<i32>,
     solar: Option<i32>,
     demand: Option<i32>,
 }
-fn samples() -> &'static [Sample] {
-    static SAMPLES: OnceLock<Vec<Sample>> = OnceLock::new();
-    SAMPLES.get_or_init(|| {
-        archive_labels!("battery_clock/reported.csv")
+struct Grid {
+    ba: &'static str,
+    samples: Vec<Sample>,
+    scales: [Scale; 3],
+}
+
+fn grid(index: usize) -> &'static Grid {
+    static ARCHIVE: OnceLock<Vec<Grid>> = OnceLock::new();
+    &ARCHIVE.get_or_init(|| {
+        let mut rows = archive_labels!("battery_clock/reported.csv")
             .lines()
-            .skip(1)
-            .map(|r| {
-                let mut c = r.split(',');
+            .skip(1);
+        let mut grids = Vec::new();
+        for place in PLACES {
+            let mut samples = Vec::with_capacity(2 * HOURS);
+            let mut ba = "";
+            for row in rows.by_ref().take(2 * HOURS) {
+                let mut c = row.split(',');
+                ba = c.next().unwrap();
+                assert!(ba.eq_ignore_ascii_case(place.id));
                 let date = c.next().unwrap();
                 let he = c.next().unwrap().parse().unwrap();
+                let zone = c.next().unwrap();
                 let utc = c.next().unwrap();
                 let mut read = || {
                     let v = c.next().unwrap();
                     (!v.is_empty()).then(|| v.parse().expect("checked EIA decimal MW"))
                 };
-                Sample {
+                samples.push(Sample {
                     date,
                     he,
+                    zone,
                     utc,
                     battery: read(),
                     solar: read(),
                     demand: read(),
-                }
-            })
-            .collect()
-    })
+                });
+            }
+            assert_eq!(samples.len(), 2 * HOURS);
+            let scales = [Measure::Battery, Measure::Solar, Measure::Demand]
+                .map(|m| Scale::new(m, &samples));
+            grids.push(Grid {
+                ba,
+                samples,
+                scales,
+            });
+        }
+        assert!(rows.next().is_none());
+        grids
+    })[index]
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
 enum Measure {
@@ -106,30 +174,74 @@ impl Measure {
             Self::Demand => s.demand,
         }
     }
-    fn ink(self, n: i32) -> (Ink, f32) {
-        let (ink, max) = match self {
-            Self::Battery if n < 0 => (inks().violet, 5000.),
-            Self::Battery => (inks().cool, 5000.),
-            Self::Solar => (inks().warm, 28000.),
-            Self::Demand => (inks().frost, 80000.),
-        };
-        (ink, (n.unsigned_abs() as f32 / max).min(1.))
-    }
-    fn limits(self, n: i32) -> (f32, f32) {
-        let (_, v) = self.ink(n);
-        if self != Self::Battery {
-            (0.22, 0.22 + 0.78 * v)
-        } else if n < 0 {
-            (0.62 - 0.38 * v, 0.62)
-        } else {
-            (0.62, 0.62 + 0.38 * v)
-        }
-    }
     fn rim(self) -> Self {
         if self == Self::Demand {
             Self::Solar
         } else {
             Self::Demand
+        }
+    }
+}
+
+// Keep both weeks on the same scale. Some grids report signed solar too.
+#[derive(Clone, Copy)]
+struct Scale {
+    measure: Measure,
+    maximum: u32,
+    signed: bool,
+}
+impl Scale {
+    fn new(measure: Measure, samples: &[Sample]) -> Self {
+        let mut maximum = 0;
+        let mut signed = measure == Measure::Battery;
+        for n in samples.iter().filter_map(|s| measure.read(*s)) {
+            maximum = maximum.max(n.unsigned_abs());
+            signed |= n < 0;
+        }
+        let step = match maximum {
+            0..=10 => 1,
+            11..=100 => 10,
+            101..=999 => 100,
+            1000..=9999 => 1000,
+            _ => 2000,
+        };
+        Self {
+            measure,
+            maximum: maximum.max(1).next_multiple_of(step),
+            signed,
+        }
+    }
+    fn label(self) -> String {
+        if self.maximum.is_multiple_of(1000) {
+            format!("{} GW", self.maximum / 1000)
+        } else {
+            format!("{} MW", self.maximum)
+        }
+    }
+    fn range(self) -> String {
+        let start = if self.signed { "+/-" } else { "0-" };
+        format!("{start}{}", self.label())
+    }
+    fn ink(self, n: i32) -> (Ink, f32) {
+        let ink = match self.measure {
+            _ if n < 0 => inks().violet,
+            Measure::Battery => inks().cool,
+            Measure::Solar => inks().warm,
+            Measure::Demand => inks().frost,
+        };
+        (ink, n.unsigned_abs() as f32 / self.maximum as f32)
+    }
+    fn zero(self) -> f32 {
+        if self.signed { 0.62 } else { 0.22 }
+    }
+    fn limits(self, n: i32) -> (f32, f32) {
+        let (_, v) = self.ink(n);
+        if !self.signed {
+            (0.22, 0.22 + 0.78 * v)
+        } else if n < 0 {
+            (0.62 - 0.38 * v, 0.62)
+        } else {
+            (0.62, 0.62 + 0.38 * v)
         }
     }
 }
@@ -142,6 +254,7 @@ pub(super) enum Pick {
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
 pub(crate) struct Ctrl {
+    place: usize,
     week: usize,
     cell: usize,
     measure: Measure,
@@ -150,6 +263,7 @@ pub(crate) struct Ctrl {
 impl Default for Ctrl {
     fn default() -> Self {
         Self {
+            place: 0,
             week: 1,
             cell: 14,
             measure: Measure::Battery,
@@ -158,8 +272,14 @@ impl Default for Ctrl {
     }
 }
 impl Ctrl {
+    pub(super) fn locate(&mut self, index: usize) {
+        self.place = if index < PLACES.len() { index } else { 0 };
+    }
+    fn scale(self, measure: Measure) -> Scale {
+        grid(self.place).scales[measure as usize]
+    }
     fn week(self) -> &'static [Sample] {
-        &samples()[self.week * HOURS..(self.week + 1) * HOURS]
+        &grid(self.place).samples[self.week * HOURS..(self.week + 1) * HOURS]
     }
     fn day(self) -> &'static [Sample] {
         let d = self.cell / H * H;
@@ -241,10 +361,12 @@ fn band(f: &mut PixelFb, d: Dial, h: usize, range: (f32, f32), ink: Ink, alpha: 
         );
     }
 }
-fn rim(f: &mut PixelFb, d: Dial, m: Measure, s: Sample, angle: f32) {
-    let Some(n) = m.read(s) else { return };
-    let (color, fraction) = m.ink(n);
-    let height = fraction * 0.32;
+fn rim(f: &mut PixelFb, d: Dial, scale: Scale, s: Sample, angle: f32) {
+    let Some(n) = scale.measure.read(s) else {
+        return;
+    };
+    let (color, fraction) = scale.ink(n);
+    let height = fraction * 0.32 * n.signum() as f32;
     let a = angle - 0.424 * STEP;
     let b = angle + 0.424 * STEP;
     let p = d.point(a, 1.11, height);
@@ -258,11 +380,9 @@ fn rim(f: &mut PixelFb, d: Dial, m: Measure, s: Sample, angle: f32) {
     line(f, p, q, color, 0.72);
 }
 fn clock(f: &mut PixelFb, c: Ctrl, d: Dial) {
-    let zero = if c.measure == Measure::Battery {
-        0.62
-    } else {
-        0.22
-    };
+    let scale = c.scale(c.measure);
+    let outer = c.scale(c.measure.rim());
+    let zero = scale.zero();
     for r in [0.22, 0.43, 0.62, 0.81, 1.0, 1.11] {
         d.ring(f, r, inks().edge, if r == zero { 0.87 } else { 0.31 });
     }
@@ -276,8 +396,8 @@ fn clock(f: &mut PixelFb, c: Ctrl, d: Dial) {
             if (h + 1) % 6 == 0 { 0.86 } else { 0.46 },
         );
         if let Some(n) = c.value(sample) {
-            let (ink, v) = c.measure.ink(n);
-            let range = c.measure.limits(n);
+            let (ink, v) = scale.ink(n);
+            let range = scale.limits(n);
             if n != 0 {
                 band(f, d, h, range, lerp(inks().bed, ink, 0.36 + 0.41 * v), 0.92);
                 let cap = if n < 0 { range.0 } else { range.1 };
@@ -293,7 +413,7 @@ fn clock(f: &mut PixelFb, c: Ctrl, d: Dial) {
         } else {
             band(f, d, h, (zero - 0.03, zero + 0.03), inks().dim, 0.41);
         }
-        rim(f, d, c.measure.rim(), sample, a);
+        rim(f, d, outer, sample, a);
     }
 }
 fn backdrop(f: &mut PixelFb, c: Ctrl, d: Dial) {
@@ -323,13 +443,14 @@ fn backdrop(f: &mut PixelFb, c: Ctrl, d: Dial) {
         );
     }
     clock(f, c, d);
+    let scale = c.scale(c.measure);
     for (i, &s) in c.week().iter().enumerate() {
         let (h, d) = (i % H, i / H);
         let (x, y) = (X + h as f32 * CW, Y + d as f32 * CH);
         let tile = c
             .value(s)
             .map_or(crate::holo::stage25d::scale_rgb(inks().violet, 0.27), |n| {
-                let (ink, v) = c.measure.ink(n);
+                let (ink, v) = scale.ink(n);
                 lerp(inks().wall, ink, v.powf(0.56) * 0.86)
             });
         rect(
@@ -359,6 +480,7 @@ fn native(f: &mut PixelFb, c: Ctrl, dial: Dial, moving: bool) {
             pal_hash: display::palette_hash(),
             params: crate::holo::sig_hash(&[
                 dial.key(),
+                c.place as u64,
                 (c.week * D + c.cell / H) as u64,
                 c.measure as u64,
             ]),
@@ -387,8 +509,9 @@ fn native(f: &mut PixelFb, c: Ctrl, dial: Dial, moving: bool) {
         inks().text,
         0.66,
     );
-    let r = c.value(c.week()[c.cell]).map_or(0.62, |n| {
-        let (lo, hi) = c.measure.limits(n);
+    let scale = c.scale(c.measure);
+    let r = c.value(c.week()[c.cell]).map_or(scale.zero(), |n| {
+        let (lo, hi) = scale.limits(n);
         if n < 0 { lo } else { hi }
     });
     let (px, py) = xy(f, dial.point(a, r, 0.));
@@ -403,7 +526,7 @@ fn labels(b: &mut Buffer, r: Rect, c: Ctrl, d: Dial) {
         &format!("{} / HOURLY MW", c.measure.name()),
         bold(TEAL),
     );
-    for (k, (x, name)) in [(0.467, "14-20 JUL / CDT"), (0.725, "15-21 DEC / CST")]
+    for (k, (x, name)) in [(0.467, "14-20 JUL"), (0.725, "15-21 DEC")]
         .into_iter()
         .enumerate()
     {
@@ -411,7 +534,7 @@ fn labels(b: &mut Buffer, r: Rect, c: Ctrl, d: Dial) {
             b,
             r,
             (x, 0.108),
-            name,
+            &format!("{name} / {}", grid(c.place).samples[k * HOURS].zone),
             if c.week == k { bold(MINT) } else { fg(MUTED) },
         );
     }
@@ -449,26 +572,35 @@ fn labels(b: &mut Buffer, r: Rect, c: Ctrl, d: Dial) {
             },
         );
     }
+    let scale = c.scale(c.measure);
     match c.measure {
         Measure::Battery => {
-            at(b, r, (0.481, 0.822), "DRAW -5 GW", rgb(inks().violet));
-            at(b, r, (0.692, 0.822), "OUTPUT +5 GW", rgb(inks().cool));
+            at(
+                b,
+                r,
+                (0.481, 0.822),
+                &format!("DRAW -{}", scale.label()),
+                rgb(inks().violet),
+            );
+            at(
+                b,
+                r,
+                (0.692, 0.822),
+                &format!("OUTPUT +{}", scale.label()),
+                rgb(inks().cool),
+            );
         }
-        Measure::Solar => at(b, r, (0.481, 0.822), "SOLAR   0 TO 28 GW", rgb(inks().warm)),
-        Measure::Demand => at(
+        m => at(
             b,
             r,
             (0.481, 0.822),
-            "DEMAND   0 TO 80 GW",
-            rgb(inks().frost),
+            &format!("{}   {}", m.name(), scale.range()),
+            rgb(scale.ink(0).0),
         ),
     }
-    let (caption, ink) = if c.measure == Measure::Demand {
-        ("RIM HEIGHT / SOLAR 0-28 GW", inks().warm)
-    } else {
-        ("RIM HEIGHT / DEMAND 0-80 GW", inks().frost)
-    };
-    at(b, r, (0.481, 0.879), caption, rgb(ink));
+    let rim = c.scale(c.measure.rim());
+    let caption = format!("RIM HEIGHT / {} {}", rim.measure.name(), rim.range());
+    at(b, r, (0.481, 0.879), &caption, rgb(rim.ink(0).0));
 }
 fn mw(v: Option<i32>, signed: bool) -> String {
     match (v, signed) {
@@ -477,19 +609,19 @@ fn mw(v: Option<i32>, signed: bool) -> String {
         (Some(v), false) => v.to_string(),
     }
 }
-fn compact(b: &mut Buffer, r: Rect, c: Ctrl, zone: &str) {
+fn compact(b: &mut Buffer, r: Rect, c: Ctrl) {
     let s = c.week()[c.cell];
     let rows = display::readout(
         b,
         r,
         &[
-            &format!("{} HE {:02} {zone}", s.date, s.he),
+            &format!("{} {} HE {:02} {}", grid(c.place).ba, s.date, s.he, s.zone),
             &format!("{} {} MW", c.measure.name(), mw(c.value(s), true)),
             &format!("DEMAND {} MW", mw(s.demand, false)),
             &format!("SOLAR {} MW", mw(s.solar, false)),
             &format!("BATTERY {} MW", mw(s.battery, true)),
             &format!("{} UTC", s.utc[0..16].replace('T', " ")),
-            "NEGATIVE = NET DRAW",
+            "NEGATIVE BATTERY = NET DRAW",
         ],
     );
     display::plot(
@@ -504,9 +636,8 @@ fn compact(b: &mut Buffer, r: Rect, c: Ctrl, zone: &str) {
 pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
     let c = current(st);
     let s = c.week()[c.cell];
-    let zone = if c.week == 0 { "CDT" } else { "CST" };
     let Some(plot) = Ctrl::canvas(r, st) else {
-        return compact(b, r, c, zone);
+        return compact(b, r, c);
     };
     let a = plot.area;
     let dial = dial(st.camera).fitted(a);
@@ -528,26 +659,32 @@ pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
                 if c.week == i { MINT } else { MUTED },
             );
         }
-        let legend = match c.measure {
-            Measure::Battery => "DRAW / OUTPUT",
-            Measure::Solar => "0 TO 28 GW",
-            Measure::Demand => "0 TO 80 GW",
-        };
-        display::tag(b, a, [0.465, 0.867, 0.955], legend, TEAL);
-        return compact(b, r, c, zone);
+        let legend = c.scale(c.measure).range();
+        display::tag(b, a, [0.465, 0.867, 0.955], &legend, TEAL);
+        return compact(b, r, c);
     }
+    let authority = if c.place == 0 {
+        "TEXAS   /   EIA-930 ERCOT".to_owned()
+    } else {
+        format!(
+            "{}   /   EIA-930 {}",
+            PLACES[c.place].name.to_ascii_uppercase(),
+            grid(c.place).ba
+        )
+    };
     display::header(
         b,
         r,
         &format!(
-            "TEXAS   /   EIA-930 ERCOT   /   {}   /   {}",
+            "{authority}   /   {}   /   {}",
             c.measure.name(),
             display::mode(c.tour)
         ),
         &format!(
-            "{}   /   HOUR ENDING {:02} {zone}   /   {} UTC",
+            "{}   /   HOUR ENDING {:02} {}   /   {} UTC",
             s.date,
             s.he,
+            s.zone,
             s.utc[..16].replace('T', " ")
         ),
         &format!(
@@ -592,13 +729,73 @@ mod tests {
 
     #[test]
     fn archive_is_two_complete_local_weeks_with_utc_rollover() {
-        assert_eq!(samples().len(), 2 * HOURS);
-        assert!(samples().iter().enumerate().all(|(i, s)| s.he == i % H + 1));
+        let samples = &grid(0).samples;
+        assert_eq!(samples.len(), 2 * HOURS);
+        assert!(samples.iter().enumerate().all(|(i, s)| s.he == i % H + 1));
         assert_eq!(Ctrl::default().week()[14].battery, Some(-3956));
         assert_eq!(Ctrl::default().week()[14].solar, Some(19_770));
-        assert_eq!(samples()[23].utc, "2025-07-15T05:00:00Z");
-        assert_eq!(samples()[HOURS + 23].utc, "2025-12-16T06:00:00Z");
-        assert_eq!(samples()[0].solar, Some(0));
+        assert_eq!(samples[23].utc, "2025-07-15T05:00:00Z");
+        assert_eq!(samples[HOURS + 23].utc, "2025-12-16T06:00:00Z");
+        assert_eq!(samples[0].solar, Some(0));
+    }
+
+    #[test]
+    fn regional_reports_preserve_hours_signs_and_scales() {
+        for i in 0..PLACES.len() {
+            let g = grid(i);
+            for (h, &s) in g.samples.iter().enumerate() {
+                assert_eq!(s.he, h % H + 1);
+                assert_eq!(s.date, grid(0).samples[h].date);
+                for scale in g.scales {
+                    let n = scale.measure.read(s).unwrap();
+                    assert!(n.unsigned_abs() <= scale.maximum);
+                    assert!(n >= 0 || scale.signed);
+                }
+            }
+        }
+        assert_eq!(grid(0).scales.map(|s| s.maximum), [5000, 28000, 80000]);
+        assert_eq!(grid(9).samples[HOURS + 11].solar, Some(-6059));
+        let solar = grid(9).scales[Measure::Solar as usize];
+        assert_eq!(solar.limits(-6059).1, solar.zero());
+        assert_eq!(mw(None, true), "NR");
+    }
+
+    #[test]
+    fn selected_grid_applies_its_reporting_clock_and_keeps_the_cursor() {
+        use crate::tracking::Tracking;
+        use std::collections::BTreeMap;
+        let snapshots = BTreeMap::new();
+        for (id, summer, winter, draw) in [
+            ("iid", "PDT", "PST", -34),
+            ("ipco", "PDT", "PST", 0),
+            ("pnm", "MST", "MST", -594),
+            ("miso", "EST", "EST", -148),
+            ("isne", "EDT", "EST", 7),
+        ] {
+            let place = PLACES.iter().position(|p| p.id == id).unwrap();
+            let mut track = Tracking::default();
+            track.place = place;
+            let mut state = SceneState::demo_for_test(&snapshots, &track);
+            state.ascii = true;
+            let mut c = current(&state);
+            assert_eq!(c.week()[c.cell].zone, winter);
+            assert_eq!(c.week()[c.cell].battery, Some(draw));
+            let r = Rect::new(0, 0, 55, 9);
+            let mut b = Buffer::empty(r);
+            render(&mut b, r, &state);
+            let text: String = b.content.iter().map(|cell| cell.symbol()).collect();
+            assert!(text.contains(&format!(
+                "{} 2025-12-15 HE 15 {winter}",
+                id.to_ascii_uppercase()
+            )));
+            c.action(WidgetOp::Tab(1), 0);
+            c.locate(place);
+            assert_eq!(c.week()[c.cell].zone, summer);
+            assert_eq!(c.week()[c.cell].he, 15);
+        }
+        assert_eq!(grid(3).samples[23].utc, "2025-07-15T07:00:00Z");
+        assert_eq!(grid(3).samples[HOURS + 23].utc, "2025-12-16T08:00:00Z");
+        assert_eq!(grid(8).samples[23].utc, "2025-07-15T05:00:00Z");
     }
 
     #[test]

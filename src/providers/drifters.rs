@@ -8,9 +8,42 @@ use std::{
     sync::{Arc, OnceLock},
 };
 
+mod regions;
+pub(crate) use regions::{PLACES, bind_sector, demo_at};
+
 const LIVE_URL: &str = "https://erddap.aoml.noaa.gov/gdp/erddap/tabledap/SBD_RealTime.csv";
+const LIVE_COLUMNS: &str =
+    "Platform_ID,Platform_WMO,Timestamp_UTC,GPS_Latitude_deg,GPS_Longitude_deg,SST_degC,SLP_mB";
 const LIMIT: usize = 4 * 1024 * 1024;
 const EARTH_M_PER_DEG: f64 = 111_320.0;
+const WINDOW_SECS: u64 = 18 * 3600;
+const RECENT_SECS: u64 = 3 * 3600;
+
+#[derive(Clone, Copy)]
+struct UtcWindow {
+    start: u64,
+    end: u64,
+}
+
+impl UtcWindow {
+    fn ending_at(end: u64) -> Self {
+        let hour = (end / 3600) * 3600;
+        Self {
+            start: hour.saturating_sub(WINDOW_SECS),
+            end,
+        }
+    }
+
+    fn contains(self, utc: u64) -> bool {
+        (self.start..=self.end).contains(&utc)
+    }
+}
+
+struct SbdRow {
+    id: String,
+    wmo: String,
+    fix: Fix,
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Fix {
@@ -49,7 +82,7 @@ pub struct DrifterTrack {
     pub id: String,
     pub label: String,
     pub wmo: Option<String>,
-    pub drogue_attached: bool,
+    pub drogue_attached: Option<bool>,
     pub fixes: Vec<Fix>,
 }
 
@@ -65,13 +98,16 @@ impl DrifterTrack {
         if self.fixes.is_empty() {
             return None;
         }
-        let pos = self.fixes.partition_point(|f| f.utc <= utc);
-        let cand = self
+        let pos = self.fixes.partition_point(|f| f.utc < utc);
+        let closest = self
             .fixes
-            .get(pos.saturating_sub(1))
-            .copied()
-            .or_else(|| self.fixes.first().copied())?;
-        (cand.utc.abs_diff(utc) <= max_gap_s).then_some(cand)
+            .get(pos)
+            .into_iter()
+            .chain(pos.checked_sub(1).and_then(|i| self.fixes.get(i)))
+            .min_by_key(|f| f.utc.abs_diff(utc))?;
+        // An unmatched hour should stay empty, including the first and
+        // last missing hours of the SPURS gap.
+        (closest.utc.abs_diff(utc) <= max_gap_s.min(1800)).then_some(*closest)
     }
 }
 
@@ -88,7 +124,7 @@ impl DrifterArray {
         let mut set = std::collections::BTreeSet::new();
         for tr in &self.tracks {
             for f in &tr.fixes {
-                set.insert((f.utc / 3600) * 3600);
+                set.insert((f.utc.saturating_add(1800) / 3600) * 3600);
             }
         }
         set.into_iter().collect()
@@ -102,14 +138,20 @@ impl DrifterArray {
     }
 
     pub fn bounds(&self) -> (f64, f64, f64, f64) {
+        let origin = self
+            .tracks
+            .iter()
+            .find_map(|t| t.fixes.first())
+            .map_or(0., |f| f.lon);
         let (mut lat0, mut lat1) = (f64::INFINITY, f64::NEG_INFINITY);
         let (mut lon0, mut lon1) = (f64::INFINITY, f64::NEG_INFINITY);
         for tr in &self.tracks {
             for f in &tr.fixes {
                 lat0 = lat0.min(f.lat);
                 lat1 = lat1.max(f.lat);
-                lon0 = lon0.min(f.lon);
-                lon1 = lon1.max(f.lon);
+                let local = relative_lon(f.lon, origin);
+                lon0 = lon0.min(local);
+                lon1 = lon1.max(local);
             }
         }
         if !lat0.is_finite() {
@@ -118,12 +160,17 @@ impl DrifterArray {
         let pad_lat = ((lat1 - lat0) * 0.16).max(0.45);
         let pad_lon = ((lon1 - lon0) * 0.16).max(0.55);
         (
-            (lat0 - pad_lat).max(-82.0),
-            (lat1 + pad_lat).min(82.0),
-            (lon0 - pad_lon).max(-180.0),
-            (lon1 + pad_lon).min(180.0),
+            (lat0 - pad_lat).max(-90.0),
+            (lat1 + pad_lat).min(90.0),
+            lon0 - pad_lon,
+            lon1 + pad_lon,
         )
     }
+}
+
+/// Longitude nearest the center of a chart, including across the date line.
+pub(crate) fn relative_lon(lon: f64, center: f64) -> f64 {
+    center + (lon - center + 180.).rem_euclid(360.) - 180.
 }
 
 fn bad() -> super::FeedError {
@@ -197,7 +244,7 @@ fn parse_atlantic_2012_fixture() -> Arc<DrifterArray> {
                 id: id.into(),
                 label: name.into(),
                 wmo: Some(format!("EXP6129-{id}")),
-                drogue_attached: true,
+                drogue_attached: Some(true),
                 fixes,
             });
         }
@@ -215,43 +262,53 @@ pub fn reference_atlantic_2012() -> Arc<DrifterArray> {
     Arc::clone(REF.get_or_init(parse_atlantic_2012_fixture))
 }
 
-fn parse_sbd_row(line: &str) -> Option<(String, String, Fix)> {
+fn valid_platform_id(id: &str) -> bool {
+    !id.is_empty() && id.len() <= 24 && id.bytes().all(|c| c.is_ascii_digit())
+}
+
+fn parse_wmo(raw: &str) -> String {
+    let wmo = raw.trim();
+    if (5..=9).contains(&wmo.len()) && wmo.bytes().all(|c| c.is_ascii_digit()) {
+        wmo.to_string()
+    } else {
+        String::new()
+    }
+}
+
+fn parse_sbd_row(line: &str) -> Option<SbdRow> {
     let cols: Vec<&str> = line.split(',').collect();
     if cols.len() < 7 {
         return None;
     }
     let id = cols[0].trim();
-    if id.is_empty() {
+    if !valid_platform_id(id) {
         return None;
     }
-    let wmo = cols[1].trim().to_string();
     let utc = parse_utc(cols[2])?;
     let lat = parse_opt_f64(cols[3], -89.5, 89.5)?;
     let lon = parse_opt_f64(cols[4], -180.0, 180.0)?;
-    if lat.abs() < 1e-4 && lon.abs() < 1e-4 {
+    if lat == 0.0 && lon == 0.0 {
         return None;
     }
-    let sst_c = parse_opt_f64(cols[5], -3.0, 40.0);
-    let slp_hpa = parse_opt_f64(cols[6], 850.0, 1085.0);
-    Some((
-        id.to_string(),
-        wmo,
-        Fix {
+    Some(SbdRow {
+        id: id.to_string(),
+        wmo: parse_wmo(cols[1]),
+        fix: Fix {
             utc,
             lat,
             lon,
             ve_ms: None,
             vn_ms: None,
-            sst_c,
-            slp_hpa,
+            sst_c: parse_opt_f64(cols[5], -3.0, 40.0),
+            slp_hpa: parse_opt_f64(cols[6], 850.0, 1085.0),
         },
-    ))
+    })
 }
 
 fn derive_velocities(fixes: &mut [Fix]) {
     for i in 1..fixes.len() {
         let dt = fixes[i].utc.saturating_sub(fixes[i - 1].utc) as f64;
-        if !(600.0..=14_400.0).contains(&dt) {
+        if !(600.0..=10_800.0).contains(&dt) {
             continue;
         }
         let mid_lat = (fixes[i].lat + fixes[i - 1].lat) * 0.5;
@@ -271,63 +328,89 @@ fn derive_velocities(fixes: &mut [Fix]) {
     }
 }
 
-fn region_score(tr: &DrifterTrack) -> f64 {
-    let Some(last) = tr.fixes.last() else {
-        return 0.0;
-    };
-    let in_atlantic = (15.0..=55.0).contains(&last.lat) && (-85.0..=-5.0).contains(&last.lon);
-    let bonus = if in_atlantic { 10.0 } else { 1.0 };
-    bonus + tr.max_speed_ms() * 4.0 + (tr.fixes.len().min(24) as f64) * 0.1
+fn sbd_rows(body: &str) -> Vec<SbdRow> {
+    body.lines().skip(2).filter_map(parse_sbd_row).collect()
 }
 
-pub(crate) fn parse_sbd_csv(body: &str) -> Result<Arc<DrifterArray>, super::FeedError> {
-    let mut by_id: BTreeMap<String, (String, Vec<Fix>)> = BTreeMap::new();
-    for line in body.lines().skip(2) {
-        if let Some((id, wmo, fix)) = parse_sbd_row(line) {
-            let entry = by_id.entry(id).or_insert_with(|| (wmo, Vec::new()));
-            entry.1.push(fix);
+fn capture_end(rows: &[SbdRow]) -> Option<u64> {
+    let mut times: Vec<u64> = rows.iter().map(|row| row.fix.utc).collect();
+    times.sort_unstable();
+    times
+        .windows(2)
+        .filter(|pair| pair[1] - pair[0] <= RECENT_SECS)
+        .map(|pair| pair[1])
+        .next_back()
+        .or_else(|| times.last().copied())
+}
+
+fn group_sbd_rows(rows: impl IntoIterator<Item = SbdRow>) -> BTreeMap<String, (String, Vec<Fix>)> {
+    let mut by_id = BTreeMap::new();
+    for row in rows {
+        let entry = by_id
+            .entry(row.id)
+            .or_insert_with(|| (String::new(), Vec::new()));
+        if entry.0.is_empty() {
+            entry.0 = row.wmo;
         }
+        entry.1.push(row.fix);
     }
-    if by_id.is_empty() {
+    by_id
+}
+
+fn prepare_fixes(mut fixes: Vec<Fix>) -> Vec<Fix> {
+    fixes.sort_by_key(|f| f.utc);
+    fixes.dedup_by_key(|f| f.utc);
+    derive_velocities(&mut fixes);
+    fixes
+}
+
+fn recent_swarm(fixes: &[Fix], end: u64) -> Option<SwarmFix> {
+    let last = fixes.last()?;
+    (end.saturating_sub(last.utc) <= RECENT_SECS).then_some(SwarmFix {
+        lat: last.lat,
+        lon: last.lon,
+        sst_c: last.sst_c,
+    })
+}
+
+fn drifter_label(id: &str, wmo: &str) -> String {
+    let short = if wmo.len() >= 5 {
+        wmo
+    } else {
+        &id[id.len().saturating_sub(6)..]
+    };
+    format!("SBD-{short}")
+}
+
+fn sbd_track(id: String, wmo: String, fixes: Vec<Fix>) -> DrifterTrack {
+    let label = drifter_label(&id, &wmo);
+    DrifterTrack {
+        id,
+        label,
+        wmo: (!wmo.is_empty()).then_some(wmo),
+        drogue_attached: None,
+        fixes,
+    }
+}
+
+fn decode_sbd_rows(rows: Vec<SbdRow>, end: u64) -> Result<Arc<DrifterArray>, super::FeedError> {
+    let window = UtcWindow::ending_at(end);
+    let grouped = group_sbd_rows(rows.into_iter().filter(|row| window.contains(row.fix.utc)));
+    if grouped.is_empty() {
         return Err(bad());
     }
     let mut swarm = Vec::new();
     let mut candidates = Vec::new();
-    for (id, (wmo, mut fixes)) in by_id {
-        fixes.sort_by_key(|f| f.utc);
-        fixes.dedup_by_key(|f| f.utc);
-        if let Some(last) = fixes.last() {
-            swarm.push(SwarmFix {
-                lat: last.lat,
-                lon: last.lon,
-                sst_c: last.sst_c,
-            });
+    for (id, (wmo, fixes)) in grouped {
+        let fixes = prepare_fixes(fixes);
+        if let Some(fix) = recent_swarm(&fixes, end) {
+            swarm.push(fix);
         }
-        if fixes.len() >= 6 {
-            derive_velocities(&mut fixes);
-            let short = if wmo.len() >= 5 {
-                wmo.clone()
-            } else {
-                id.chars()
-                    .rev()
-                    .take(6)
-                    .collect::<String>()
-                    .chars()
-                    .rev()
-                    .collect()
-            };
-            candidates.push(DrifterTrack {
-                label: format!("SBD-{short}"),
-                id,
-                wmo: (!wmo.is_empty()).then_some(wmo),
-                drogue_attached: true,
-                fixes,
-            });
+        if regions::usable(&fixes, end) {
+            candidates.push(sbd_track(id, wmo, fixes));
         }
     }
-    candidates.sort_by(|a, b| region_score(b).total_cmp(&region_score(a)));
-    candidates.truncate(4);
-    swarm.truncate(420);
+    regions::trim_fleet(&mut candidates);
     if candidates.is_empty() {
         return Err(bad());
     }
@@ -339,21 +422,46 @@ pub(crate) fn parse_sbd_csv(body: &str) -> Result<Arc<DrifterArray>, super::Feed
     }))
 }
 
+fn parse_sbd_csv_at(body: &str, now: u64) -> Result<Arc<DrifterArray>, super::FeedError> {
+    decode_sbd_rows(sbd_rows(body), now)
+}
+
+fn parse_sbd_csv(body: &str) -> Result<Arc<DrifterArray>, super::FeedError> {
+    let rows = sbd_rows(body);
+    let end = capture_end(&rows).ok_or_else(bad)?;
+    decode_sbd_rows(rows, end)
+}
+
+fn erddap_time(utc: u64) -> Option<String> {
+    let seconds = i64::try_from(utc).ok()?;
+    let dt = DateTime::from_timestamp(seconds, 0)?;
+    Some(dt.format("%Y-%m-%d%%20%H:%M:%S").to_string())
+}
+
+fn live_url(window: UtcWindow) -> Result<String, super::FeedError> {
+    let start = erddap_time(window.start).ok_or_else(bad)?;
+    let end = erddap_time(window.end).ok_or_else(bad)?;
+    Ok(format!(
+        "{LIVE_URL}?{LIVE_COLUMNS}&Timestamp_UTC%3E=%22{start}%22&Timestamp_UTC%3C=%22{end}%22"
+    ))
+}
+
 pub(super) fn fetch(agent: &ureq::Agent) -> Result<Arc<DrifterArray>, super::FeedError> {
-    let since_unix = super::now().saturating_sub(18 * 3600);
-    let since = DateTime::from_timestamp(since_unix as i64, 0)
-        .ok_or_else(bad)?
-        .format("%Y-%m-%d%%20%H:00:00")
-        .to_string();
-    let url = format!(
-        "{LIVE_URL}?Platform_ID,Platform_WMO,Timestamp_UTC,GPS_Latitude_deg,GPS_Longitude_deg,SST_degC,SLP_mB&Timestamp_UTC%3E=%22{since}%22"
-    );
+    let now = super::now();
+    let url = live_url(UtcWindow::ending_at(now))?;
     let (body, ..) = super::get(agent, &url, LIMIT)?;
-    parse_sbd_csv(&body)
+    parse_sbd_csv_at(&body, now)
 }
 
 pub(crate) fn demo(snapshot: &mut crate::model::Snapshot) {
     let arr = reference_atlantic_2012();
+    snapshot.source = "NOAA GDP v2.01 / Atlantic 2012 reference".into();
+    snapshot.observed = arr
+        .tracks
+        .iter()
+        .filter_map(|t| t.fixes.last().map(|f| f.utc))
+        .max()
+        .unwrap_or_default();
     snapshot.lines.push(arr.title.clone());
     snapshot.drifters = Some(arr);
 }
@@ -391,5 +499,51 @@ mod tests {
         assert_eq!(arr.swarm.len(), 1);
         let spd = arr.tracks[0].fixes[5].speed_ms().expect("derived velocity");
         assert!(spd > 0.30 && spd < 0.60);
+    }
+
+    #[test]
+    fn live_decoder_discards_out_of_window_and_malformed_sbd() {
+        let now = parse_utc("2026-12-18 05:30:00").expect("valid test time");
+        let sample = concat!(
+            "Platform_ID,Platform_WMO,Timestamp_UTC,GPS_Latitude_deg,GPS_Longitude_deg,SST_degC,SLP_mB\n",
+            ",,degrees_north,degrees_east,,,\n",
+            "300234010626080,1501788,2026-12-17 10:59:59,33.900,-65.100,21.5,1016.2\n",
+            "300234010626080,1501788,2026-12-18 00:00:00,34.000,-65.000,21.5,1016.2\n",
+            "300234010626080,1501788,2026-12-18 01:00:00,34.010,-64.990,21.6,1016.1\n",
+            "300234010626080,1501788,2026-12-18 02:00:00,34.020,-64.980,21.5,1016.0\n",
+            "300234010626080,1501788,2026-12-18 03:00:00,34.030,-64.970,21.4,1015.9\n",
+            "300234010626080,1501788,2026-12-18 04:00:00,34.040,-64.960,21.3,1015.8\n",
+            "300234010626080,1501788,2026-12-18 05:00:00,34.050,-64.950,21.3,1015.7\n",
+            "300234010626080,1501788,2026-12-18 05:30:01,34.060,-64.940,21.3,1015.7\n",
+            "invalid-id,1501788,2026-12-18 04:00:00,34.040,-64.960,21.3,1015.8\n",
+            "300234010626080,1501788,not-a-time,34.040,-64.960,21.3,1015.8\n",
+            "300234010626080,1501788,2026-12-18 04:30:00,,-64.960,21.3,1015.8\n",
+            "300234010626080,1501788,2026-12-18 04:45:00,91.0,-64.960,21.3,1015.8\n",
+        );
+        let arr = parse_sbd_csv_at(sample, now).expect("valid windowed SBD CSV");
+        assert_eq!(arr.tracks.len(), 1);
+        assert_eq!(arr.tracks[0].fixes.len(), 6);
+        assert!(arr.tracks[0].fixes.iter().all(|fix| fix.utc <= now));
+    }
+
+    #[test]
+    fn recording_parser_ignores_isolated_future_timestamp() {
+        let sample = concat!(
+            "Platform_ID,Platform_WMO,Timestamp_UTC,GPS_Latitude_deg,GPS_Longitude_deg,SST_degC,SLP_mB\n",
+            ",,degrees_north,degrees_east,,,\n",
+            "300234010626080,1501788,2026-12-18 00:00:00,34.000,-65.000,21.5,1016.2\n",
+            "300234010626080,1501788,2026-12-18 01:00:00,34.010,-64.990,21.6,1016.1\n",
+            "300234010626080,1501788,2026-12-18 02:00:00,34.020,-64.980,21.5,1016.0\n",
+            "300234010626080,1501788,2026-12-18 03:00:00,34.030,-64.970,21.4,1015.9\n",
+            "300234010626080,1501788,2026-12-18 04:00:00,34.040,-64.960,21.3,1015.8\n",
+            "300234010626080,1501788,2026-12-18 05:00:00,34.050,-64.950,21.3,1015.7\n",
+            "300234010626080,1501788,2027-01-01 00:00:00,34.060,-64.940,21.3,1015.7\n",
+        );
+        let arr = parse_sbd_csv(sample).expect("valid recorded SBD CSV");
+        assert_eq!(arr.tracks[0].fixes.len(), 6);
+        assert_eq!(
+            arr.tracks[0].fixes[5].utc,
+            capture_end(&sbd_rows(sample)).unwrap()
+        );
     }
 }

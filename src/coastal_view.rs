@@ -7,7 +7,7 @@ use crate::{
         fb::{self, PixelFb},
         pip, stage25d as stage,
     },
-    model::{CoastalReport, CoastalSample, Snapshot},
+    model::{CoastalDatum, CoastalReport, CoastalSample, Snapshot},
     scenes::SceneState,
     theme::{self, AMBER, BAR, GRID, MINT, MUTED, TEXT, bold, fg, right, row, write},
 };
@@ -17,12 +17,48 @@ use std::{
     sync::Arc,
 };
 
+mod places;
+pub(crate) use places::PLACES;
+
+const ARCHIVE: &str = "NOAA CO-OPS / preliminary archive / 2026-12-21";
+const QLD_ARCHIVE: &str = "Queensland Government / Coastal Data System / archive / 2026-12-21";
+const NORWAY_ARCHIVE: &str =
+    "Kartverket / Norwegian Mapping Authority, Hydrographic Service / archive / 2026-12-21";
+
+impl CoastalDatum {
+    fn label(self) -> &'static str {
+        match self {
+            Self::Mllw => "MLLW",
+            Self::Chart => "CD",
+            Self::Lat => "LAT",
+        }
+    }
+
+    fn agency(self) -> &'static str {
+        match self {
+            Self::Mllw => "NOAA",
+            Self::Chart => "Kartverket",
+            Self::Lat => "Queensland",
+        }
+    }
+
+    fn archive(self) -> &'static str {
+        match self {
+            Self::Mllw => ARCHIVE,
+            Self::Chart => NORWAY_ARCHIVE,
+            Self::Lat => QLD_ARCHIVE,
+        }
+    }
+}
+
 // Both views of the water use exactly the same data window and vertical transform.
+#[cfg(test)]
 const STEP: u64 = 360;
 const CYCLE: u64 = 84;
 const STAFF_X: f32 = 0.36;
 
 struct Hydro<'a> {
+    datum: CoastalDatum,
     axes: plot::Axes,
     forecast: Option<u64>,
     samples: &'a [CoastalSample],
@@ -63,17 +99,19 @@ impl<'a> Hydro<'a> {
             samples,
             history,
             last,
-            phase: Phase::at_end(history),
+            datum: report.datum,
+            phase: Phase::at_end(history, report.datum.interval_secs()),
         })
     }
 
     fn next_turn(&self) -> Option<(&'static str, u64)> {
         let cut = self.forecast?;
+        let step = self.datum.interval_secs();
         for &[a, b, c] in self.samples.array_windows() {
             if b.time <= cut {
                 continue;
             }
-            let (Some(before), Some(after)) = (rate(a, b), rate(b, c)) else {
+            let (Some(before), Some(after)) = (rate(a, b, step), rate(b, c, step)) else {
                 continue;
             };
             if before > 0.0 && after <= 0.0 {
@@ -104,11 +142,11 @@ fn range(values: impl Iterator<Item = f64>) -> (f64, f64) {
     })
 }
 
-fn rate(a: CoastalSample, b: CoastalSample) -> Option<f64> {
-    if b.time.checked_sub(a.time)? != STEP {
+fn rate(a: CoastalSample, b: CoastalSample, step: u64) -> Option<f64> {
+    if b.time.checked_sub(a.time)? != step {
         return None;
     }
-    Some((b.predicted? - a.predicted?) * 3600.0 / STEP as f64)
+    Some((b.predicted? - a.predicted?) * 3600.0 / step as f64)
 }
 
 #[derive(Clone, Copy)]
@@ -118,17 +156,17 @@ struct Phase {
 }
 
 impl Phase {
-    fn at_end(history: &[CoastalSample]) -> Option<Self> {
+    fn at_end(history: &[CoastalSample], step: u64) -> Option<Self> {
         let &[.., a, b] = history else {
             return None;
         };
-        let rate = rate(a, b)?;
+        let rate = rate(a, b, step)?;
         let (lo, hi) = range(history.iter().filter_map(|s| s.predicted));
         // Rising tide on the right, falling on the left. Noon is high water,
         // six o'clock is low water. Infer the quadrature scale from this window.
         let max_rate = history
             .array_windows()
-            .filter_map(|&[a, b]| self::rate(a, b))
+            .filter_map(|&[a, b]| self::rate(a, b, step))
             .map(f64::abs)
             .fold(0.0, f64::max);
         let level = (2.0 * b.predicted? - lo - hi) / (hi - lo).max(1e-6);
@@ -151,7 +189,7 @@ pub(crate) fn render(buf: &mut Buffer, area: Rect, state: &SceneState) {
     let Some((snap, report)) = snap.and_then(|s| Some((s, s.coastal.as_deref()?))) else {
         let msg = snap
             .and_then(|s| s.error.as_deref())
-            .unwrap_or("Waiting for NOAA CO-OPS");
+            .unwrap_or("Waiting for tide gauge");
         write(
             buf,
             row(area, 0),
@@ -184,7 +222,7 @@ pub(crate) fn render(buf: &mut Buffer, area: Rect, state: &SceneState) {
         write(
             buf,
             row(summary, 0),
-            &format!("OBS {:.2} m MLLW", data.observed()),
+            &format!("OBS {:.2} m {}", data.observed(), data.datum.label()),
             bold(MINT),
         );
         write(buf, row(summary, 1), &data.comparison(), fg(TEXT));
@@ -198,7 +236,7 @@ pub(crate) fn render(buf: &mut Buffer, area: Rect, state: &SceneState) {
         write(
             buf,
             row(body, 0),
-            &format!("OBS {:.2} m MLLW", data.observed()),
+            &format!("OBS {:.2} m {}", data.observed(), data.datum.label()),
             bold(MINT),
         );
         write(buf, row(body, 1), &data.comparison(), fg(TEXT));
@@ -220,10 +258,15 @@ fn header(
     let title = format!(
         "{} / {}",
         plot::source(&report.station, state.ascii),
-        if state.demo { "DEMO" } else { "NOAA" }
+        match (state.demo, report.datum) {
+            (true, CoastalDatum::Mllw) => "DEMO",
+            (true, CoastalDatum::Chart) => "DEMO / Kartverket",
+            (true, CoastalDatum::Lat) => "DEMO / Queensland",
+            (false, datum) => datum.agency(),
+        }
     );
     let seconds = state.clock.saturating_sub(data.last.time);
-    let live = state.demo || (seconds <= 18 * 60 && snap.error.is_none());
+    let live = state.demo || (seconds <= 3 * data.datum.interval_secs() && snap.error.is_none());
     let status = freshness(state, snap, data, seconds / 60, live);
     let ink = if live { MUTED } else { AMBER };
     (plot::heading(buf, area, &title, &status, ink), live)
@@ -231,9 +274,16 @@ fn header(
 
 fn freshness(state: &SceneState, snap: &Snapshot, data: &Hydro, age: u64, live: bool) -> String {
     if state.demo {
-        "Simulated data".into()
+        if snap.source == data.datum.archive() {
+            format!(
+                "Archive 2026-12-21 {}Z / preliminary",
+                plot::utc(data.last.time)
+            )
+        } else {
+            "Simulated data".into()
+        }
     } else if snap.error.is_some() {
-        format!("NOAA refresh failed / {age} min old")
+        format!("{} refresh failed / {age} min old", data.datum.agency())
     } else if !live {
         format!("STALE / {age} min old")
     } else {
@@ -259,7 +309,12 @@ fn cards(buf: &mut Buffer, area: Rect, left: u16, data: &Hydro, ascii: bool) {
         "WATER COLUMN / SCHEMATIC",
         bold(theme::TEAL),
     );
-    write(buf, row(area, 1), "STAFF  0.1 m  /  MLLW", fg(MUTED));
+    write(
+        buf,
+        row(area, 1),
+        &format!("STAFF  0.1 m  /  {}", data.datum.label()),
+        fg(MUTED),
+    );
     let turn = data.next_turn().map_or_else(
         || "NEXT --".into(),
         |(kind, t)| format!("NEXT {kind} {}Z", plot::utc(t)),
@@ -277,7 +332,7 @@ fn cards(buf: &mut Buffer, area: Rect, left: u16, data: &Hydro, ascii: bool) {
         .map_or_else(|| "TIDE --".into(), |v| format!("TIDE {v:.2} m"));
     let items = [
         (
-            format!("OBS {:.2} m MLLW", data.observed()),
+            format!("OBS {:.2} m {}", data.observed(), data.datum.label()),
             format!("{} UTC", plot::utc(data.last.time)),
             MINT,
         ),
@@ -342,7 +397,7 @@ fn instruments(
     }
     chart(buf, scope, state, data, sig);
     let axis_bar = Rect::new(scope.x, scope.bottom(), scope.width, 1);
-    axis(buf, axis_bar, data.axes.start, data.axes.end, data.forecast);
+    axis(buf, axis_bar, data);
     if lower_rows == 1 {
         return;
     }
@@ -352,15 +407,21 @@ fn instruments(
         area.width - x,
         lower_rows - 1,
     );
-    telemetry(buf, lower, data.history);
+    telemetry(buf, lower, data);
     if wide {
         ledger(buf, lower, data, state.ascii);
     }
 }
 
-fn axis(buf: &mut Buffer, axis: Rect, start: u64, end: u64, forecast: Option<u64>) {
+fn axis(buf: &mut Buffer, axis: Rect, data: &Hydro) {
+    let plot::Axes { start, end, .. } = data.axes;
+    if data.datum == CoastalDatum::Lat {
+        write(buf, axis, "24h history", fg(MUTED));
+        right(buf, axis, &format!("{}Z", plot::utc(end)), fg(MUTED));
+        return;
+    }
     write(buf, axis, "24h ago", fg(MUTED));
-    if let Some(cut) = forecast {
+    if let Some(cut) = data.forecast {
         let minutes = end.saturating_sub(cut) / 60;
         let label = if minutes.is_multiple_of(60) {
             format!("+{}h", minutes / 60)
@@ -384,7 +445,8 @@ fn axis(buf: &mut Buffer, axis: Rect, start: u64, end: u64, forecast: Option<u64
     }
 }
 
-fn telemetry(buf: &mut Buffer, area: Rect, samples: &[CoastalSample]) {
+fn telemetry(buf: &mut Buffer, area: Rect, data: &Hydro) {
+    let samples = data.history;
     let (low, high) = range(samples.iter().filter_map(|s| s.observed));
     let peak = samples
         .iter()
@@ -414,7 +476,15 @@ fn telemetry(buf: &mut Buffer, area: Rect, samples: &[CoastalSample]) {
         (format!("24h HIGH {high:.2} m"), MINT),
         (format!("24h LOW {low:.2} m"), theme::TEAL),
         (surge_label, AMBER),
-        ("DATUM MLLW".into(), TEXT),
+        (
+            match data.datum {
+                CoastalDatum::Mllw => "DATUM MLLW",
+                CoastalDatum::Chart => "CHART DATUM",
+                CoastalDatum::Lat => "DATUM LAT",
+            }
+            .into(),
+            TEXT,
+        ),
     ]
     .into_iter()
     .enumerate()
@@ -516,8 +586,18 @@ fn ledger(buf: &mut Buffer, area: Rect, data: &Hydro, ascii: bool) {
     if y < area.height {
         let footer = row(area, area.height - 1);
         theme::fill(buf, footer, BAR);
-        write(buf, footer, "UTC  /  6 MIN SAMPLES", bold(theme::TEAL));
-        right(buf, footer, "MLLW  /  METRES", fg(MUTED));
+        write(
+            buf,
+            footer,
+            &format!("UTC  /  {} MIN SAMPLES", data.datum.interval_secs() / 60),
+            bold(theme::TEAL),
+        );
+        right(
+            buf,
+            footer,
+            &format!("{}  /  METRES", data.datum.label()),
+            fg(MUTED),
+        );
     }
 }
 
@@ -609,12 +689,12 @@ fn chart(buf: &mut Buffer, area: Rect, state: &SceneState, data: &Hydro, sig: u6
         area.height,
     );
     if holo::grid::panel(buf, graph, state, sig, |pix| {
-        draw_tides(pix, axes, forecast, samples)
+        draw_tides(pix, axes, forecast, samples, data.datum.interval_secs())
     }) {
         return;
     }
     with_braille(graph, buf, state.ascii, state.reduced_color, |grid| {
-        tide_braille(grid, axes, forecast, samples);
+        tide_braille(grid, axes, forecast, samples, data.datum.interval_secs());
     });
 }
 
@@ -643,14 +723,14 @@ fn column(
             section_wire(g, data)
         });
     }
-    staff_labels(buf, scale, data.axes, state.ascii);
+    staff_labels(buf, scale, data.axes, state.ascii, data.datum);
     if dial > 0 {
         let footer = Rect::new(area.x, scale.bottom(), area.width, dial);
         phase_labels(buf, footer, data, state, gpu);
     }
 }
 
-fn staff_labels(buf: &mut Buffer, area: Rect, axes: plot::Axes, ascii: bool) {
+fn staff_labels(buf: &mut Buffer, area: Rect, axes: plot::Axes, ascii: bool, datum: CoastalDatum) {
     let pal = theme::pal();
     let last_row = f64::from(area.height.saturating_sub(1));
     let zero = axes
@@ -663,7 +743,7 @@ fn staff_labels(buf: &mut Buffer, area: Rect, axes: plot::Axes, ascii: bool) {
             continue;
         }
         let label = if n == 0 && area.width >= 32 {
-            "MLLW 0.0m".into()
+            format!("{} 0.0m", datum.label())
         } else {
             format!("{:.1}m", f64::from(n) / 10.0)
         };
@@ -1376,6 +1456,7 @@ fn tide_braille(
     axes: plot::Axes,
     forecast: Option<u64>,
     samples: &[CoastalSample],
+    step: u64,
 ) {
     let width = grid.width() - 1.0;
     let height = grid.height() - 1.0;
@@ -1396,7 +1477,7 @@ fn tide_braille(
             next_dot = x + 4.0;
         }
     }
-    axes.braille(grid, observations(samples), STEP, MINT);
+    axes.braille(grid, observations(samples), step, MINT);
 }
 
 fn observations(samples: &[CoastalSample]) -> impl Iterator<Item = (u64, f64)> + '_ {
@@ -1426,6 +1507,7 @@ fn draw_tides(
     axes: plot::Axes,
     forecast: Option<u64>,
     samples: &[CoastalSample],
+    step: u64,
 ) {
     let pal = theme::pal();
     let amber = color_rgb(pal.warn);
@@ -1447,15 +1529,15 @@ fn draw_tides(
         forecast_region(pix, grid.x(cut), amber);
     }
     for &[a, b] in samples.array_windows() {
-        if b.time.saturating_sub(a.time) <= STEP {
+        if b.time.saturating_sub(a.time) <= step {
             anomaly(pix, &grid, a, b);
         }
     }
-    predicted(pix, &grid, samples, amber);
+    predicted(pix, &grid, samples, amber, step);
     grid.trace(
         pix,
         observations(samples),
-        STEP,
+        step,
         color_rgb(pal.primary),
         false,
     );
@@ -1548,7 +1630,13 @@ fn anomaly(pix: &mut PixelFb, grid: &plot::Grid, a: CoastalSample, b: CoastalSam
 }
 
 // Space the dots by arc length, independent of sample density and display DPI.
-fn predicted(pix: &mut PixelFb, grid: &plot::Grid, samples: &[CoastalSample], amber: [u8; 3]) {
+fn predicted(
+    pix: &mut PixelFb,
+    grid: &plot::Grid,
+    samples: &[CoastalSample],
+    amber: [u8; 3],
+    step: u64,
+) {
     let mut previous: Option<(u64, f32, f32)> = None;
     let mut offset = 0.0;
     for s in samples {
@@ -1558,7 +1646,7 @@ fn predicted(pix: &mut PixelFb, grid: &plot::Grid, samples: &[CoastalSample], am
         };
         let (x, y) = (grid.x(s.time), grid.y(level));
         if let Some((time, px, py)) = previous
-            && s.time.saturating_sub(time) <= STEP
+            && s.time.saturating_sub(time) <= step
         {
             let length = (x - px).hypot(y - py);
             while offset < length {
@@ -1583,7 +1671,89 @@ fn predicted(pix: &mut PixelFb, grid: &plot::Grid, samples: &[CoastalSample], am
     }
 }
 
+// Like the live provider, retain the complete UTC grid even when a gauge omits
+// an observation. Millimetres in the compact archive are exact decimal metres.
+#[derive(serde::Deserialize)]
+struct Levels(Vec<Option<i32>>, Vec<Option<i32>>);
+
+fn archived(place: &crate::places::Place) -> Option<(CoastalReport, u64)> {
+    const END: u64 = 1_797_840_000;
+    const START: u64 = END - 86_400;
+    type Archive = std::sync::OnceLock<std::collections::BTreeMap<String, Levels>>;
+    static NOAA: Archive = Archive::new();
+    static NORWAY: Archive = Archive::new();
+    static QUEENSLAND: Archive = Archive::new();
+    let (datum, cache, bytes) = if place.id.starts_with("NO-") {
+        (
+            CoastalDatum::Chart,
+            &NORWAY,
+            include_bytes!("providers/fixtures/coastal/norway.json.zlib").as_slice(),
+        )
+    } else if place.id.starts_with("AU-") {
+        (
+            CoastalDatum::Lat,
+            &QUEENSLAND,
+            include_bytes!("providers/fixtures/coastal/queensland.json.zlib").as_slice(),
+        )
+    } else {
+        (
+            CoastalDatum::Mllw,
+            &NOAA,
+            include_bytes!("providers/fixtures/coastal/levels.json.zlib").as_slice(),
+        )
+    };
+    let archive = cache
+        .get_or_init(|| serde_json::from_slice(&crate::asset_codec::inflate_zlib(bytes)).unwrap());
+    let Levels(observed, predicted) = archive.get(place.id)?;
+    let last = observed.iter().rposition(Option::is_some)?;
+    let last = START + last as u64 * datum.interval_secs();
+    let metres = |mm| f64::from(mm) / 1000.;
+    let samples = predicted
+        .iter()
+        .enumerate()
+        .map(|(i, tide)| {
+            let observed = observed.get(i).copied().flatten().map(metres);
+            CoastalSample {
+                time: START + i as u64 * datum.interval_secs(),
+                observed,
+                predicted: tide.map(metres),
+                preliminary: observed.is_some(),
+            }
+        })
+        .collect();
+    let end = START + predicted.len().checked_sub(1)? as u64 * datum.interval_secs();
+    Some((
+        CoastalReport {
+            datum,
+            station: format!("{} / {}", place.name, place.id),
+            start: START,
+            end,
+            forecast_from: (end > END).then_some(END),
+            samples,
+        },
+        last,
+    ))
+}
+
+pub(crate) fn demo_for(snap: &mut Snapshot, widget: &crate::config::Widget) {
+    let Some(id) = widget.coastal_station.as_deref() else {
+        return demo(snap);
+    };
+    let Some((report, last)) = PLACES.iter().find(|p| p.id == id).and_then(archived) else {
+        snap.coastal = None;
+        snap.source = ARCHIVE.into();
+        snap.error = Some(format!("No archive for station {id}"));
+        return;
+    };
+    snap.source = report.datum.archive().into();
+    snap.observed = last;
+    snap.lines.push(report.station.clone());
+    snap.coastal = Some(Arc::new(report));
+}
+
 pub(crate) fn demo(snap: &mut Snapshot) {
+    snap.source = "LOCAL DISPLAY DATA // Simulated water levels".into();
+    snap.observed = 0;
     const END: u64 = 1_800_000_000;
     const START: u64 = END - 86_400;
     let samples = (0..=360)
@@ -1599,6 +1769,7 @@ pub(crate) fn demo(snap: &mut Snapshot) {
         })
         .collect();
     snap.coastal = Some(Arc::new(CoastalReport {
+        datum: CoastalDatum::Mllw,
         station: "San Francisco".into(),
         start: START,
         end: END + 43_200,
@@ -1664,7 +1835,13 @@ pub(crate) mod plot {
 
     pub fn source(text: &str, ascii: bool) -> Cow<'_, str> {
         if ascii && !text.is_ascii() {
-            return Cow::Owned(text.replace(|c: char| !c.is_ascii(), "?"));
+            return Cow::Owned(
+                text.replace('ø', "o")
+                    .replace('æ', "ae")
+                    .replace('Å', "A")
+                    .replace('å', "a")
+                    .replace(|c: char| !c.is_ascii(), "?"),
+            );
         }
         Cow::Borrowed(text)
     }
@@ -1807,6 +1984,104 @@ pub(crate) mod tests {
     use crate::holo::kitty;
     use std::collections::BTreeMap;
 
+    #[test]
+    fn station_demos_keep_gaps_datum_and_prediction_boundary() {
+        assert_eq!(PLACES[0].id, crate::config::COASTAL_DEFAULT_STATION);
+        let mut widget =
+            crate::config::Widget::new(crate::scenes::Kind::Coastal, &Default::default());
+        for station in PLACES {
+            let mut snap = Snapshot::default();
+            widget.coastal_station = Some(station.id.into());
+            demo_for(&mut snap, &widget);
+            let data = snap.coastal.unwrap();
+            assert!(data.station.contains(station.id));
+            let (cut, length, datum) = match station.id.get(..3) {
+                Some("NO-") => (144, 217, CoastalDatum::Chart),
+                Some("AU-") => (144, 145, CoastalDatum::Lat),
+                _ => (240, 361, CoastalDatum::Mllw),
+            };
+            assert_eq!(data.datum, datum);
+            assert_eq!(data.samples.len(), length);
+            assert_eq!(data.samples[cut].time, 1_797_840_000);
+            assert_eq!(data.samples[length - 1].time, data.end);
+            assert_eq!(
+                (length > cut + 1).then_some(data.samples[cut].time),
+                data.forecast_from
+            );
+            assert!(
+                data.samples[cut + 1..]
+                    .iter()
+                    .all(|row| row.observed.is_none())
+            );
+            assert_eq!(snap.source, data.datum.archive());
+        }
+        let mut snap = Snapshot::default();
+        widget.coastal_station = Some("1612340".into());
+        demo_for(&mut snap, &widget);
+        assert_eq!(
+            snap.coastal.as_ref().unwrap().samples[240].observed,
+            Some(0.275)
+        );
+        let snapshots = BTreeMap::from([("coastal".into(), snap)]);
+        let (screen, _) = frame(render, &scene(&snapshots), 80, 24);
+        assert!(screen.contains("Honolulu / 1612340 / DEMO"));
+        assert!(screen.contains("Archive 2026-12-21"));
+        let mut snap = Snapshot::default();
+        widget.coastal_station = Some("1631428".into());
+        demo_for(&mut snap, &widget);
+        assert_eq!(
+            snap.coastal
+                .unwrap()
+                .samples
+                .iter()
+                .filter(|s| s.observed.is_some())
+                .count(),
+            232
+        );
+    }
+
+    #[test]
+    fn international_gauges_show_matching_datum_and_utc_cadence() {
+        for (id, station, datum, agency) in [
+            ("NO-KAZ", "Kaupanger", "CHART DATUM", "Kartverket"),
+            ("AU-cairns", "Cairns", "DATUM LAT", "Queensland"),
+        ] {
+            let mut snap = Snapshot::default();
+            let mut widget =
+                crate::config::Widget::new(crate::scenes::Kind::Coastal, &Default::default());
+            widget.coastal_station = Some(id.into());
+            demo_for(&mut snap, &widget);
+            let report = snap.coastal.as_deref().unwrap();
+            if id == "NO-KAZ" {
+                assert_eq!(report.samples[108].observed, None);
+                assert_eq!(report.samples[108].predicted, Some(0.754));
+            }
+            let snapshots = BTreeMap::from([("coastal".into(), snap.clone())]);
+            let state = scene(&snapshots);
+            let (wide, _) = frame(render, &state, 160, 50);
+            for label in [station, datum, agency, "10 MIN SAMPLES"] {
+                assert!(wide.contains(label), "{label}: {wide}");
+            }
+            assert!(!wide.contains("MLLW"));
+            assert_eq!(wide.contains("+12h"), id == "NO-KAZ");
+            check_modes("coastal", snap, render, 2, "PEAK SURGE");
+        }
+    }
+
+    #[test]
+    fn custom_gauge_demo_does_not_claim_archived_measurements() {
+        let mut widget =
+            crate::config::Widget::new(crate::scenes::Kind::Coastal, &Default::default());
+        widget.coastal_station = Some("1234567".into());
+        let mut snap = Snapshot::default();
+        demo_for(&mut snap, &widget);
+        assert!(snap.coastal.is_none());
+        assert_eq!(
+            snap.error.as_deref(),
+            Some("No archive for station 1234567")
+        );
+    }
+
     pub fn pixels(draw: impl FnOnce(&mut PixelFb)) -> Vec<u8> {
         let mut pix = PixelFb::default();
         pix.resize_clear(289, 121);
@@ -1948,7 +2223,7 @@ pub(crate) mod tests {
             min: -0.2,
             scale: 2.5,
         };
-        let render = |cut| pixels(|pix| draw_tides(pix, axes, cut, &report.samples));
+        let render = |cut| pixels(|pix| draw_tides(pix, axes, cut, &report.samples, STEP));
         let forecast = render(report.forecast_from);
         assert!(forecast != render(None));
         let mut changed = report.samples.clone();
@@ -1957,7 +2232,9 @@ pub(crate) mod tests {
             signature(axes, None, &report.samples),
             signature(axes, None, &changed)
         );
-        assert!(forecast != pixels(|pix| draw_tides(pix, axes, report.forecast_from, &changed)));
+        assert!(
+            forecast != pixels(|pix| draw_tides(pix, axes, report.forecast_from, &changed, STEP))
+        );
     }
 
     #[test]
@@ -1973,20 +2250,20 @@ pub(crate) mod tests {
             predicted: Some(0.6),
             ..a
         };
-        let flood = Phase::at_end(&[a, b]).unwrap();
+        let flood = Phase::at_end(&[a, b], STEP).unwrap();
         assert_eq!(flood.label(), "FLOOD");
         assert!(flood.angle.cos() > 0.0);
         a.predicted = Some(0.7);
-        let ebb = Phase::at_end(&[a, b]).unwrap();
+        let ebb = Phase::at_end(&[a, b], STEP).unwrap();
         assert_eq!(ebb.label(), "EBB");
         assert!(ebb.angle.cos() < 0.0);
         a.predicted = b.predicted;
-        assert_eq!(Phase::at_end(&[a, b]).unwrap().label(), "SLACK");
+        assert_eq!(Phase::at_end(&[a, b], STEP).unwrap().label(), "SLACK");
         b.time = STEP * 2;
-        assert!(Phase::at_end(&[a, b]).is_none());
+        assert!(Phase::at_end(&[a, b], STEP).is_none());
         b.time = STEP;
         b.predicted = None;
-        assert!(Phase::at_end(&[a, b]).is_none());
+        assert!(Phase::at_end(&[a, b], STEP).is_none());
     }
 
     #[test]
@@ -2140,6 +2417,7 @@ pub(crate) mod tests {
     #[test]
     fn next_turn_requires_an_adjacent_forecast_reversal() {
         let mut report = CoastalReport {
+            datum: CoastalDatum::Mllw,
             end: 3 * STEP,
             forecast_from: Some(STEP),
             samples: [0.0, 1.0, 2.0, 1.5]
@@ -2179,7 +2457,7 @@ pub(crate) mod tests {
         assert!(marks(axes).count() <= 41);
         let area = Rect::new(0, 0, 32, 1);
         let mut buf = Buffer::empty(area);
-        staff_labels(&mut buf, area, axes, true);
+        staff_labels(&mut buf, area, axes, true, CoastalDatum::Mllw);
         let label: String = buf.content.iter().map(|cell| cell.symbol()).collect();
         assert_eq!(label.trim(), "MLLW 0.0m");
     }
@@ -2237,6 +2515,7 @@ pub(crate) mod tests {
     #[test]
     fn zero_crossing_tides_leave_the_wall_and_dial_unchanged() {
         let report = CoastalReport {
+            datum: CoastalDatum::Mllw,
             end: 2 * STEP,
             samples: [-0.4, 1.2, -0.3]
                 .into_iter()

@@ -655,3 +655,28 @@ fn a_full_preset_can_browse_and_still_validate() {
     app.view.config.validate().unwrap();
     assert!(!app.path.exists());
 }
+
+#[test]
+fn place_navigation_supports_mouse_and_preserves_library_queries() {
+    let mut app = home();
+    app.resize(144, 42);
+    search(&mut app, "river_gauge");
+    render(&mut app);
+    click(&mut app, HitTarget::Navigate(Navigation::Places));
+    render(&mut app);
+    click(&mut app, HitTarget::Navigate(Navigation::Result(1)));
+    render(&mut app);
+    click(&mut app, HitTarget::Navigate(Navigation::PlaceScope(true)));
+    render(&mut app);
+    click(&mut app, HitTarget::Navigate(Navigation::Open));
+    assert_eq!(
+        app.view.widget().river_station.as_deref(),
+        Some(crate::places::list(Kind::RiverGauge)[1].id)
+    );
+    app.control(Char('/'));
+    app.paste("Choptank");
+    render(&mut app);
+    click(&mut app, HitTarget::Navigate(Navigation::Open));
+    assert_eq!(app.view.widget().river_station.as_deref(), Some("01491000"));
+    std::fs::remove_file(app.path).unwrap();
+}

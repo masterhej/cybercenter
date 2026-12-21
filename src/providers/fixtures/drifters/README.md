@@ -55,3 +55,20 @@ Two of the drifters (36300 and 37658) are explicitly listed in the
 [SPURS R/V Knorr cruise report deployment table](https://salinity.oceansciences.org/docs/2012_Knorr_Cruise_Report-compressed.pdf#page=88).
 The records used here begin five days later. The map shows only this
 archive footprint, not the entire study region or live circulation.
+
+## Iridium SBD regional sample
+
+Choose a region with `p` for a separate recording from the [NOAA AOML Global Drifter Program real-time feed](https://erddap.aoml.noaa.gov/gdp/erddap/info/SBD_RealTime/index.html). The live and recorded paths share the quality checks. In demo mode the original North Atlantic reference still opens when no region is specified.
+
+The query in `sbd-source-url.txt` requests 20 December 2026 17:00 through 21 December 2026 11:00 UTC, with the end excluded. NOAA was still receiving reports at capture. The latest recorded fix is at 09:45 UTC. The response has 10,431 observations and two header lines. Later downloads may include delayed fixes.
+
+Each of 53 regional views uses up to four tracks whose latest points are within 1,200 km of the reference coordinates. Each track needs six fixes, four usable velocity intervals and a fix within the last three hours. The viewer estimates drift from consecutive GPS fixes 10 minutes to three hours apart, checking for jumps faster than 3.5 m/s. A buoy's drift can differ from local water velocity. The messages do not establish drogue attachment. Dots around the tracks show nearby reporting platforms. A region without qualifying data remains empty.
+
+From this directory, verify the bundled recording and inspect a new download separately.
+
+```sh
+python3 -c 'import hashlib,zlib,pathlib; b=zlib.decompress(pathlib.Path("iridium-20261221.csv.zlib").read_bytes()); print(len(b),hashlib.sha256(b).hexdigest())'
+curl -fsSL "$(cat sbd-source-url.txt)" -o /tmp/cybercenter-sbd.csv
+```
+
+The original response was 780,612 bytes, SHA-256 `51500df10c64a4a36723f59c9bc6e1f5d2b7b529b01d5a31bfff4f0266ceaf7e`. The stored file is the response compressed with Python `zlib.compress(data, 9)`.

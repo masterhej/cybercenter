@@ -35,8 +35,8 @@ def read(path, site):
     return rows
 
 
-def export(raw, out):
-    sites = {s: read(raw / f"{s}.NA.tenv3", s) for s in SITES}
+def export(raw, out, station_ids=SITES):
+    sites = {s: read(raw / f"{s}.NA.tenv3", s) for s in station_ids}
     joint = set.intersection(*(set(rows) for rows in sites.values()))
     early = sorted(d for d in joint if EARLY[0] <= d <= EARLY[1])
     late = sorted(d for d in joint if LATE[0] <= d <= LATE[1])

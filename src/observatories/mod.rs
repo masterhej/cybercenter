@@ -2,6 +2,7 @@
 //! supplies both the Library metadata and the typed dispatch below.
 //! Only the active instrument occupies space in each widget's tracking state.
 
+mod comparison;
 mod display;
 #[cfg(test)]
 mod tests;
@@ -14,9 +15,10 @@ use ratatui::{buffer::Buffer, layout::Rect};
 
 pub(crate) struct Instrument {
     pub keys: WidgetKeys,
+    pub places: &'static [crate::places::Place],
     pub sources: &'static [&'static str],
     pub render: fn(&mut Buffer, Rect, &SceneState),
-    pub action: fn(&mut Control, WidgetOp, u64),
+    pub action: fn(&mut Control, WidgetOp, u64, usize),
     pub pick: fn(Rect, u16, u16, &SceneState) -> Option<Control>,
     pub orbit: fn(Control) -> bool,
 }
@@ -55,8 +57,20 @@ macro_rules! archive_bytes {
     };
 }
 
+// A registered location table requires a matching controller method. A
+// missing binding is a compile error, even for a newly added instrument.
+macro_rules! locations {
+    ($module:ident, $sites:ident) => {
+        const PLACES: &'static [crate::places::Place] = $module::$sites;
+    };
+    ($module:ident) => {
+        const PLACES: &'static [crate::places::Place] = &[];
+        fn locate(&mut self, _index: usize) {}
+    };
+}
+
 macro_rules! instruments {
-    ($($kind:ident => $module:ident,)+) => {
+    ($($kind:ident => $module:ident $([$sites:ident])?,)+) => {
         $(mod $module;)+
 
         #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -73,6 +87,7 @@ macro_rules! instruments {
                 }
             }
             impl $module::Ctrl {
+                locations!($module $(, $sites)?);
                 const KIND: Kind = Kind::$kind;
                 const TAG: u16 = 1100 + Self::KIND as u16;
 
@@ -80,7 +95,9 @@ macro_rules! instruments {
                     crate::holo::grid::Plot::layout(Self::KIND, r, state, $module::BANDS)
                 }
                 fn read(state: &SceneState) -> Self {
-                    state.tracking.map(|t| Self::from(t.observatory)).unwrap_or_default()
+                    let mut ctrl = state.tracking.map(|t| Self::from(t.observatory)).unwrap_or_default();
+                    ctrl.locate(crate::places::index(state));
+                    ctrl
                 }
             }
         )+
@@ -89,10 +106,12 @@ macro_rules! instruments {
             match kind {
                 $(Kind::$kind => Some(&Instrument {
                     keys: $module::KEYS,
+                    places: $module::Ctrl::PLACES,
                     sources: $module::SOURCES,
                     render: $module::render,
-                    action: |control, op, tick| {
+                    action: |control, op, tick, place| {
                         let mut c = $module::Ctrl::from(*control);
+                        c.locate(place);
                         c.action(op, tick);
                         *control = Control::$kind(c);
                     },

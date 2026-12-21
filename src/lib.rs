@@ -60,6 +60,7 @@ pub mod ooni_view;
 pub mod opsec;
 pub mod palette;
 pub mod pass_radar;
+pub mod places;
 pub mod plasma;
 pub mod pod_forge_view;
 pub mod probe;

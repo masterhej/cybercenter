@@ -27,6 +27,9 @@ use ratatui::{buffer::Buffer, layout::Rect, style::Color};
 use std::f32::consts::TAU;
 use std::sync::Arc;
 
+mod regional;
+use crate::providers::drifters::relative_lon;
+
 const RAIL_W: u16 = 34;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -90,14 +93,12 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         return crate::spurs_compare::render(buf, r, st, c);
     }
     let arr = resolved_array(snap, ctrl);
-    draw_header(buf, r, st, snap, arr.as_deref(), ctrl);
+    draw_header(buf, r, snap, arr.as_deref(), ctrl);
     let Some(arr) = arr else {
-        let msg = if snap.is_some_and(|s| s.error.is_some()) {
-            " NOAA AOML OCEAN DRIFTER FEED UNAVAILABLE"
-        } else {
-            " AWAITING NOAA GLOBAL DRIFTER PROGRAM"
-        };
-        write(buf, row(r, 2), msg, bold(AMBER));
+        let msg = snap
+            .and_then(|s| s.error.as_deref())
+            .unwrap_or("Waiting for NOAA drifters");
+        write(buf, row(r, 1), msg, bold(AMBER));
         return;
     };
     let times = arr.time_grid();
@@ -116,14 +117,25 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
 fn draw_header(
     buf: &mut Buffer,
     r: Rect,
-    st: &SceneState,
     snap: Option<&Snapshot>,
     arr: Option<&DrifterArray>,
     ctrl: DrifterCtrl,
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    theme::fields(buf, head, " NOAA GDP / OCEAN DRIFTERS", bold(TEAL));
+    if let Some(a) = arr.filter(|a| !a.swarm.is_empty()) {
+        write(
+            buf,
+            Rect {
+                width: head.width.min(27),
+                ..head
+            },
+            &format!(" {}", a.title.to_uppercase()),
+            bold(TEAL),
+        );
+    } else {
+        theme::fields(buf, head, " NOAA GDP / OCEAN DRIFTERS", bold(TEAL));
+    }
     if r.width >= 76 {
         let x0 = head.x + 28;
         write(
@@ -145,22 +157,37 @@ fn draw_header(
             pill_style(ctrl.view == DrifterView::VelocityRoses),
         );
     }
-    let (badge, col) = if ctrl.atlantic_ref {
-        (" [REF] ATLANTIC 2012 ", AMBER)
-    } else if st.demo {
-        (" [DEMO] ATLANTIC 2012 ", AMBER)
-    } else if snap.is_some_and(|s| s.error.is_some()) {
-        (" [ERR] AOML ERDDAP ", CORAL)
-    } else if arr.is_some_and(|a| a.live) {
-        (" [LIVE] IRIDIUM SBD ", MINT)
-    } else {
-        (" [SYNC] NOAA GDP ", TEAL)
-    };
-    if r.width >= 96 {
+    let (badge, col) = regional::mode(snap, arr, ctrl.atlantic_ref);
+    if r.width >= 100 || (48..76).contains(&r.width) {
         right(buf, head, badge, bold(col));
     } else if r.height == 2 {
         write(buf, row(r, 1), badge, bold(col));
     }
+}
+
+fn full_reading(fix: Option<DrifterFix>, utc: u64, tr: &DrifterTrack) -> String {
+    let stamp = format_utc(fix.map_or(utc, |f| f.utc), "%Y-%m-%d %H:%MZ");
+    let Some(f) = fix else {
+        return format!(" {stamp} | {} | GAP (NO FIX REPORTED)", tr.label);
+    };
+    let speed = f.speed_ms().map_or_else(
+        || "-- m/s".into(),
+        |s| format!("{s:.2} m/s ({:.2}kt)", s * 1.9438),
+    );
+    let extra = f.sst_c.map_or_else(
+        || {
+            f.heading_deg().map_or_else(
+                || "HDG --".into(),
+                |h| format!("HDG {:03.0}deg", h.round() % 360.),
+            )
+        },
+        |t| format!("SST {t:.1}C"),
+    );
+    format!(
+        " {stamp} | {} | {} | {speed} | {extra}",
+        tr.label,
+        regional::coordinates(f)
+    )
 }
 
 fn draw_subbar(buf: &mut Buffer, r: Rect, arr: &DrifterArray, utc: u64, ctrl: DrifterCtrl) {
@@ -168,26 +195,17 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, arr: &DrifterArray, utc: u64, ctrl: Dr
         return;
     }
     let tr = &arr.tracks[ctrl.track_focus % arr.tracks.len()];
-    let stamp = format_utc(utc, "%Y-%m-%d %H:%MZ");
-    let fix = tr.fix_near(utc, 3600);
-    let info = match fix {
-        Some(f) => format!(
-            " {stamp} | {} | {:.2}N {:.2}E | {} | {}",
-            tr.label,
-            f.lat,
-            f.lon,
-            f.speed_ms().map_or_else(
-                || "-- m/s".into(),
-                |s| format!("{s:.2} m/s ({:.2}kt)", s * 1.9438)
-            ),
-            f.sst_c.map_or_else(
-                || f.heading_deg()
-                    .map_or_else(|| "HDG --".into(), |h| format!("HDG {h:03.0}deg")),
-                |t| format!("SST {t:.1}C")
-            )
-        ),
-        None => format!(" {stamp} | {} | GAP (NO FIX REPORTED)", tr.label),
-    };
+    let fix = tr.fix_near(utc, 1800);
+    if r.width < 74 {
+        theme::fields(
+            buf,
+            row(r, 1),
+            &regional::compact_reading(fix, utc, r.width),
+            bold(MINT),
+        );
+        return;
+    }
+    let info = full_reading(fix, utc, tr);
     let reading = if r.width >= 96 {
         let lock = if ctrl.tour_disabled || ctrl.pinned_utc.is_some() {
             "LOCK"
@@ -243,10 +261,10 @@ fn draw_drifter_rail(buf: &mut Buffer, r: Rect, arr: &DrifterArray, utc: u64, ct
     write(
         buf,
         row(r, 0),
-        if arr.live {
-            " MODE: LIVE IRIDIUM SBD BUOYS"
+        if !arr.swarm.is_empty() {
+            " NOAA SBD / GPS DRIFT"
         } else {
-            " MODE: ATLANTIC 2012 EDDY EXP"
+            " ATLANTIC 2012 EDDY EXPERIMENT"
         },
         bold(TEAL),
     );
@@ -273,7 +291,7 @@ fn draw_rail_card(
 ) {
     let ink = track_ink(idx);
     let mark = if active { ">" } else { " " };
-    let head = format!(" {mark}{:<20} {}", tr.label, tr.id);
+    let head = format!(" {mark}{:<14} {}", tr.label, tr.id);
     write(
         buf,
         row(r, y),
@@ -285,21 +303,25 @@ fn draw_rail_card(
         write(buf, row(r, y + 2), "   (NO INTERPOLATION)", fg(MUTED));
         return;
     };
-    let spd = f.speed_ms().unwrap_or(0.0);
+    let speed = f.speed_ms();
     let hdg = f
         .heading_deg()
-        .map_or_else(|| "--".into(), |h| format!("{h:03.0}deg"));
+        .map_or_else(|| "--".into(), |h| format!("{:03.0}deg", h.round() % 360.));
+    let text = speed.map_or_else(
+        || "   SPD  --".into(),
+        |spd| format!("   SPD  {spd:.2} m/s ({:.2}kt) {hdg}", spd * 1.9438),
+    );
     write(
         buf,
         row(r, y + 1),
-        &format!("   SPD  {spd:.2} m/s ({:.2}kt) {hdg}", spd * 1.9438),
-        fg(if spd >= max_spd * 0.72 { CORAL } else { ink }),
+        &text,
+        fg(if speed.is_some_and(|s| s >= max_spd * 0.72) {
+            CORAL
+        } else {
+            ink
+        }),
     );
-    let sub = if let Some(sst) = f.sst_c {
-        format!("   {:.2}N {:.2}E | SST {sst:.1}C", f.lat, f.lon)
-    } else {
-        format!("   {:.2}N {:.2}E | DROGUE OK", f.lat, f.lon)
-    };
+    let sub = regional::track_info(&f, tr);
     write(buf, row(r, y + 2), &sub, fg(MUTED));
 }
 
@@ -325,7 +347,7 @@ fn draw_rail_diagnostics(
     let swarm_lbl = if arr.swarm.is_empty() {
         format!(" FLEET  {} DROGUED BUOYS", arr.tracks.len())
     } else {
-        format!(" SWARM  {} ACTIVE IRIDIUM", arr.swarm.len())
+        format!(" SWARM  {} NEARBY PLATFORMS", arr.swarm.len())
     };
     write(buf, row(r, base + 2), &swarm_lbl, fg(MINT));
     for (i, tr) in arr.tracks.iter().enumerate() {
@@ -333,19 +355,10 @@ fn draw_rail_diagnostics(
         if y + 1 >= r.height {
             break;
         }
-        let spd = tr
-            .fix_near(utc, 3600)
-            .and_then(DrifterFix::speed_ms)
-            .unwrap_or(0.0);
-        let frac = (spd / max_spd).clamp(0.0, 1.0);
-        let fill = (frac * 12.0).round() as usize;
-        let bar: String = std::iter::repeat_n('█', fill)
-            .chain(std::iter::repeat_n('░', 12 - fill))
-            .collect();
         write(
             buf,
             row(r, y),
-            &format!(" {:<6} {bar} {:4.2}m/s", &tr.id[..tr.id.len().min(6)], spd),
+            &regional::diagnostic(tr, utc, max_spd),
             fg(track_ink(i)),
         );
     }
@@ -420,6 +433,9 @@ fn render_canvas(
     let pulse_tick = stage25d::anim_step(st.tick, 60);
     let sig = holo::sig_hash(&[
         0x4452_4946_5433,
+        u64::from(area.width),
+        u64::from(area.height),
+        regional::plot_key(arr),
         ctrl.view as u64,
         ctrl.track_focus as u64,
         u64::from(ctrl.atlantic_ref),
@@ -435,7 +451,7 @@ fn render_canvas(
     ]);
     if holo::grid::graphical(st) {
         holo::grid::present(buf, area, sig, |fb| {
-            draw_gpu_canvas(fb, &pal, st, arr, times, utc, ctrl, pulse_tick);
+            draw_gpu_canvas(fb, &pal, st, arr, times, utc, ctrl, pulse_tick, area);
         });
         overlay_labels(buf, area, arr, times, utc, ctrl);
         return;
@@ -453,10 +469,11 @@ fn draw_gpu_canvas(
     utc: u64,
     ctrl: DrifterCtrl,
     pulse_tick: u64,
+    area: Rect,
 ) {
     let pulse = 0.5 + 0.5 * ((pulse_tick as f32 / 60.0) * TAU).sin();
     match ctrl.view {
-        DrifterView::CurrentTracks => draw_current_tracks(fb, pal, arr, times, utc, ctrl, pulse),
+        DrifterView::CurrentTracks => draw_current_tracks(fb, pal, arr, times, utc, area, pulse),
         DrifterView::OceanGlobe3D => draw_ocean_globe(fb, pal, st, arr, utc, ctrl, pulse),
         DrifterView::VelocityRoses => draw_velocity_roses(fb, pal, arr, times, utc, ctrl, pulse),
     }
@@ -466,7 +483,8 @@ fn draw_gpu_canvas(
 fn map_ll(ll: (f64, f64), b: (f64, f64, f64, f64), mbox: (f32, f32, f32, f32)) -> (f32, f32) {
     let (lat0, lat1, lon0, lon1) = b;
     let (x0, y0, w, h) = mbox;
-    let u = ((ll.1 - lon0) / (lon1 - lon0).max(0.2)).clamp(0.0, 1.0) as f32;
+    let u = ((relative_lon(ll.1, (lon0 + lon1) * 0.5) - lon0) / (lon1 - lon0).max(0.2))
+        .clamp(0.0, 1.0) as f32;
     let v = ((lat1 - ll.0) / (lat1 - lat0).max(0.2)).clamp(0.0, 1.0) as f32;
     (x0 + u * w, y0 + v * h)
 }
@@ -496,15 +514,16 @@ fn draw_current_tracks(
     arr: &DrifterArray,
     times: &[u64],
     utc: u64,
-    ctrl: DrifterCtrl,
+    area: Rect,
     pulse: f32,
 ) {
+    let lanes = regional::Lanes::new(area, arr.tracks.len());
     let w = fb.w as f32;
     let h = fb.h as f32;
     let mbox = (w * 0.03, h * 0.08, w * 0.51, h * 0.82);
     let lane_x0 = w * 0.57;
     let lane_x1 = w * 0.97;
-    let bounds = arr.bounds();
+    let bounds = regional::bounds(arr, (fb.w, fb.h));
     let t0 = *times.first().unwrap_or(&0);
     let t1 = *times.last().unwrap_or(&1).max(&(t0 + 3600));
     let max_spd = arr.max_speed_ms().max(0.2);
@@ -517,20 +536,21 @@ fn draw_current_tracks(
             1,
             t0,
             t1,
-            arr.tracks.len() as u64,
-            u64::from(ctrl.atlantic_ref),
+            regional::plot_key(arr),
+            u64::from(area.height),
+            u64::from(area.width),
         ]),
     };
     cache::get_or_render(fb, key, false, |fb| {
         fb.fill_bg(color_rgb(pal.panel));
         draw_basin_static(fb, pal, arr, bounds, mbox, max_spd);
         for (i, tr) in arr.tracks.iter().enumerate() {
-            let cy = h * (0.165 + i as f32 * 0.215);
+            let (top, bottom) = lanes.interval(i, h);
             draw_speed_lane(
                 fb,
                 pal,
                 tr,
-                (lane_x0, lane_x1, cy, h * 0.075),
+                (lane_x0, lane_x1, top, bottom),
                 (t0, t1),
                 max_spd,
                 track_rgb(pal, i),
@@ -543,6 +563,7 @@ fn draw_current_tracks(
         pal,
         arr,
         (lane_x0, lane_x1),
+        lanes,
         (t0, t1),
         utc,
         max_spd,
@@ -558,33 +579,13 @@ fn draw_basin_static(
     mbox: (f32, f32, f32, f32),
     max_spd: f64,
 ) {
-    let (x0, y0, mw, mh) = mbox;
-    let (lat0, lat1, lon0, lon1) = bounds;
-    let ocean = color_rgb(pal.night_bg);
-    let land = stage25d::lerp_rgb(ocean, color_rgb(pal.secondary), 0.36);
-    let ix0 = x0.max(0.0) as usize;
-    let ix1 = ((x0 + mw) as usize).min(fb.w);
-    let iy0 = y0.max(0.0) as usize;
-    let iy1 = ((y0 + mh) as usize).min(fb.h);
-    for py in (iy0..iy1).step_by(2) {
-        let lat = lat1 - ((py as f32 - y0) / mh.max(1.0)) as f64 * (lat1 - lat0);
-        let scan = if (py / 2).is_multiple_of(2) {
-            1.0
-        } else {
-            0.88
-        };
-        for px in (ix0..ix1).step_by(2) {
-            let lon = lon0 + ((px as f32 - x0) / mw.max(1.0)) as f64 * (lon1 - lon0);
-            let rgb = if backdrop_is_land(lat, lon) {
-                land
-            } else {
-                ocean
-            };
-            fb.blend_block_u8(px, py, 2, stage25d::scale_rgb(rgb, scan), 255);
-        }
-    }
+    regional::chart_land(fb, pal, bounds, mbox);
     draw_basin_grid(fb, pal, mbox);
-    draw_basin_flow_field(fb, pal, arr, bounds, mbox, max_spd);
+    if arr.swarm.is_empty() {
+        draw_basin_flow_field(fb, pal, arr, bounds, mbox, max_spd);
+    } else {
+        regional::positions(fb, pal, arr, bounds, mbox);
+    }
     for (i, tr) in arr.tracks.iter().enumerate() {
         let col = track_rgb(pal, i);
         for pair in tr.fixes.windows(2) {
@@ -675,7 +676,7 @@ fn draw_basin_flow_field(
         for gx in 0..13 {
             let fx = (gx as f32 + 0.5) / 13.0;
             let lon = lon0 + f64::from(fx) * (lon1 - lon0);
-            if backdrop_is_land(lat, lon) {
+            if backdrop_is_land(lat, relative_lon(lon, 0.)) {
                 continue;
             }
             let (ve, vn) = idw_current_at(arr, lat, lon);
@@ -738,9 +739,7 @@ fn draw_speed_lane(
     max_spd: f64,
     col: [u8; 3],
 ) {
-    let (x0, x1, cy, hh) = geom;
-    let top = cy - hh;
-    let bot = cy + hh;
+    let (x0, x1, top, bot) = geom;
     draw_box(fb, pal, (x0, top, x1 - x0, bot - top));
     let span = (tspan.1 - tspan.0).max(3600) as f32;
     for pair in tr.fixes.windows(2) {
@@ -805,6 +804,7 @@ fn draw_lane_cursors(
     pal: &Palette,
     arr: &DrifterArray,
     xs: (f32, f32),
+    lanes: regional::Lanes,
     tspan: (u64, u64),
     utc: u64,
     max_spd: f64,
@@ -814,21 +814,21 @@ fn draw_lane_cursors(
     let span = (tspan.1 - tspan.0).max(3600) as f32;
     let cx = xs.0 + ((utc.saturating_sub(tspan.0)) as f32 / span).clamp(0.0, 1.0) * (xs.1 - xs.0);
     let hi = color_rgb(pal.kernel);
-    fb.line_aa(
-        (cx, h * 0.08),
-        (cx, h * 0.90),
-        color_rgb(pal.reticle),
-        0.75,
-        2.2,
-        0.82,
-        true,
-    );
     for (i, tr) in arr.tracks.iter().enumerate() {
+        let (top, bot) = lanes.interval(i, h);
+        fb.line_aa(
+            (cx, top),
+            (cx, bot),
+            color_rgb(pal.reticle),
+            0.75,
+            2.2,
+            0.82,
+            true,
+        );
         let Some(spd) = tr.fix_near(utc, 3600).and_then(DrifterFix::speed_ms) else {
             continue;
         };
-        let bot = h * (0.165 + i as f32 * 0.215) + h * 0.075;
-        let py = bot - (spd / max_spd).clamp(0.0, 1.0) as f32 * (h * 0.15) * 0.90;
+        let py = bot - (spd / max_spd).clamp(0.0, 1.0) as f32 * (bot - top) * 0.90;
         fb.ring_aa(cx, py, 5.0 + 2.0 * pulse, hi, 0.90, 2.0, 0.94, true);
     }
 }
@@ -866,7 +866,10 @@ fn eddy_stage(st: &SceneState, ctrl: DrifterCtrl, w: f32, h: f32) -> StageBox25 
 
 fn eddy_pt(ll: (f64, f64), spd_frac: f32, bounds: (f64, f64, f64, f64)) -> (f32, f32, f32) {
     let (lat0, lat1, lon0, lon1) = bounds;
-    let wx = (((ll.1 - lon0) / (lon1 - lon0).max(0.2)) as f32 * 2.0 - 1.0).clamp(-0.98, 0.98);
+    let wx = (((relative_lon(ll.1, (lon0 + lon1) * 0.5) - lon0) / (lon1 - lon0).max(0.2)) as f32
+        * 2.0
+        - 1.0)
+        .clamp(-0.98, 0.98);
     let wz = (((lat1 - ll.0) / (lat1 - lat0).max(0.2)) as f32 * 2.0 - 1.0).clamp(-0.98, 0.98);
     let wy = -0.58 + spd_frac.clamp(0.0, 1.0) * 1.28;
     (wx, wy, wz)
@@ -894,7 +897,7 @@ fn draw_ocean_globe(
         pal_hash: holo::palette_hash(*pal),
         params: holo::sig_hash(&[
             2,
-            arr.tracks.len() as u64,
+            regional::plot_key(arr),
             arr.swarm.len() as u64,
             u64::from(ctrl.atlantic_ref),
             ctrl.zoom_step as u64,
@@ -906,7 +909,9 @@ fn draw_ocean_globe(
     cache::get_or_render(fb, key, true, |fb| {
         fb.fill_bg(color_rgb(pal.panel));
         draw_fresnel_globe(fb, pal, &g);
-        draw_atlantic_gyre_arcs(fb, pal, &g);
+        if arr.swarm.is_empty() {
+            draw_atlantic_gyre_arcs(fb, pal, &g);
+        }
         draw_globe_drifters_static(fb, pal, &g, arr, max_spd);
         draw_eddy_volume_static(fb, pal, &stage, arr, bounds, max_spd);
     });
@@ -985,8 +990,11 @@ fn draw_eddy_volume_static(
             if pair[1].utc.saturating_sub(pair[0].utc) > 10_800 {
                 continue;
             }
-            let s0 = (pair[0].speed_ms().unwrap_or(0.0) / max_spd) as f32;
-            let s1 = (pair[1].speed_ms().unwrap_or(0.0) / max_spd) as f32;
+            let (Some(a), Some(b)) = (pair[0].speed_ms(), pair[1].speed_ms()) else {
+                continue;
+            };
+            let s0 = (a / max_spd) as f32;
+            let s1 = (b / max_spd) as f32;
             let p0 = eddy_pt((pair[0].lat, pair[0].lon), s0, bounds);
             let p1 = eddy_pt((pair[1].lat, pair[1].lon), s1, bounds);
             let t0 = stage.pt(p0).0;
@@ -1016,7 +1024,10 @@ fn draw_eddy_volume_heads(
         let Some(f) = tr.fix_near(utc, 3600) else {
             continue;
         };
-        let sf = (f.speed_ms().unwrap_or(0.0) / max_spd) as f32;
+        let Some(speed) = f.speed_ms() else {
+            continue;
+        };
+        let sf = (speed / max_spd) as f32;
         let p3 = eddy_pt((f.lat, f.lon), sf, bounds);
         let col = track_rgb(pal, i);
         stage25d::draw_drop_pillar(fb, stage, p3, -0.60, col, 0.85);
@@ -1143,9 +1154,20 @@ fn draw_globe_drifters_static(
         let col = track_rgb(pal, i);
         let mut prev_top: Option<(f32, f32)> = None;
         let mut prev_sea: Option<(f32, f32)> = None;
+        let mut prior = None;
         for f in &tr.fixes {
+            if prior.is_some_and(|last| f.utc.saturating_sub(last) > 10_800) {
+                prev_top = None;
+                prev_sea = None;
+            }
+            prior = Some(f.utc);
+            let Some(speed) = f.speed_ms() else {
+                prev_top = None;
+                prev_sea = None;
+                continue;
+            };
             let v = geo_vec(f.lat, f.lon);
-            let alt = 1.0 + (f.speed_ms().unwrap_or(0.0) / max_spd).clamp(0.0, 1.0) * 0.08;
+            let alt = 1.0 + (speed / max_spd).clamp(0.0, 1.0) * 0.08;
             let (Some(sea), Some(top)) = (g.project(v), g.project(scale(v, alt))) else {
                 prev_top = None;
                 prev_sea = None;
@@ -1188,7 +1210,14 @@ fn draw_velocity_roses(
         w: fb.w.min(u16::MAX as usize) as u16,
         h: fb.h.min(u16::MAX as usize) as u16,
         pal_hash: holo::palette_hash(*pal),
-        params: holo::sig_hash(&[3, t0, t1, focus as u64, u64::from(ctrl.atlantic_ref)]),
+        params: holo::sig_hash(&[
+            3,
+            regional::plot_key(arr),
+            t0,
+            t1,
+            focus as u64,
+            u64::from(ctrl.atlantic_ref),
+        ]),
     };
     cache::get_or_render(fb, key, false, |fb| {
         fb.fill_bg(color_rgb(pal.panel));
@@ -1442,7 +1471,7 @@ fn overlay_labels(
                 area,
                 [2.0, 1.0, aw * 0.52],
                 &[
-                    "3D FRESNEL OCEAN GLOBE — ATLANTIC GYRE | DRAG TO ORBIT",
+                    "3D OCEAN GLOBE / DRAG TO ORBIT",
                     "3D OCEAN GLOBE",
                     "OCEAN GLOBE",
                 ],
@@ -1453,9 +1482,9 @@ fn overlay_labels(
                 area,
                 [aw * 0.55, ah * 0.05, f32::from(area.width) - 1.],
                 &[
-                    "3D EDDY CURRENTS VOLUME (SPEED CURTAIN)",
-                    "EDDY SPEED CURTAIN",
-                    "EDDY SPEED",
+                    "DRIFTER VELOCITY / SPEED CURTAIN",
+                    "SPEED CURTAIN",
+                    "BUOY SPEED",
                 ],
                 bold(MINT),
             );
@@ -1472,41 +1501,64 @@ fn overlay_tracks_labels(
     utc: u64,
 ) {
     let (aw, ah) = (f32::from(area.width), f32::from(area.height));
-    let bounds = arr.bounds();
+    let bounds = regional::bounds(arr, holo::grid::pixels(area));
+    let lanes = regional::Lanes::new(area, arr.tracks.len());
     let mbox = (aw * 0.03, ah * 0.08, aw * 0.51, ah * 0.82);
+    let name = if arr.swarm.is_empty() {
+        "SPURS 2012 / ESTIMATED FIELD".to_owned()
+    } else {
+        format!("{} / GPS TRACKS", arr.title.to_uppercase())
+    };
     holo::grid::band(
         buf,
         area,
-        [aw * 0.03, ah * 0.04, aw * 0.54],
-        &[
-            &format!(
-                "LAGRANGIAN CURRENT TRACKS ({:.1}..{:.1}N, {:.1}..{:.1}E)",
-                bounds.0, bounds.1, bounds.2, bounds.3
-            ),
-            "LAGRANGIAN CURRENT TRACKS",
-            "CURRENT TRACKS",
-        ],
+        [aw * 0.03, 0., aw * 0.54],
+        &[&name, "BUOY TRACKS"],
         bold(TEAL),
     );
     for (i, tr) in arr.tracks.iter().enumerate() {
         if let Some(f) = tr.fix_near(utc, 3600) {
             let (bx, by) = map_ll((f.lat, f.lon), bounds, mbox);
-            put_lbl(buf, area, bx + 1.2, by - 0.6, &tr.id, bold(track_ink(i)));
+            let label = if tr.id.len() < 8 {
+                tr.id.clone()
+            } else {
+                format!("#{}", i + 1)
+            };
+            let x = if bx + 2. + label.len() as f32 > aw * 0.54 {
+                bx - 1.6 - label.len() as f32
+            } else {
+                bx + 1.55
+            };
+            holo::grid::band(
+                buf,
+                area,
+                [x, (by - 0.9).max(1.), aw * 0.55],
+                &[&label],
+                bold(track_ink(i)),
+            );
         }
-        let ly = ah * (0.048 + i as f32 * 0.215);
+        let ly = lanes.caption(i);
         holo::grid::band(
             buf,
             area,
             [aw * 0.57, ly, aw * 0.99],
             &[
-                &format!("{} (MAX {:.2} m/s)", tr.label, tr.max_speed_ms()),
+                &format!("#{} {} (MAX {:.2} m/s)", i + 1, tr.label, tr.max_speed_ms()),
+                &format!("#{} {}", i + 1, tr.label),
                 &tr.label,
                 &tr.id,
             ],
             bold(track_ink(i)),
         );
     }
-    holo::grid::time_axis(buf, area, times, [0.57, 0.98, ah * 0.925], 2, "%m-%d %HZ");
+    holo::grid::time_axis(
+        buf,
+        area,
+        times,
+        [0.57, 0.98, ah - 1.],
+        2,
+        if aw < 58. { "%HZ" } else { "%m-%d %HZ" },
+    );
 }
 
 fn overlay_roses_labels(
@@ -1592,17 +1644,20 @@ fn render_text_fallback(
         if y >= area.bottom() {
             break;
         }
-        let spd = tr
-            .fix_near(utc, 3600)
-            .and_then(DrifterFix::speed_ms)
-            .unwrap_or(0.0);
-        let len = ((spd / max_spd).clamp(0.0, 1.0) * f64::from(area.width.saturating_sub(24)))
-            .round() as usize;
-        let bar: String = std::iter::repeat_n(ch, len.max(1)).collect();
+        let speed = tr.fix_near(utc, 1800).and_then(DrifterFix::speed_ms);
+        let info = speed.map_or_else(
+            || "--".into(),
+            |spd| {
+                let len = ((spd / max_spd).clamp(0., 1.) * f64::from(area.width.saturating_sub(26)))
+                    .round() as usize;
+                let bar: String = std::iter::repeat_n(ch, len).collect();
+                format!("{spd:.2}m/s {bar}")
+            },
+        );
         write(
             buf,
             Rect::new(area.x + 1, y, area.width.saturating_sub(2), 1),
-            &format!("{:<10} {:4.2}m/s {bar}", tr.id, spd),
+            &format!("#{} {info}", i + 1),
             fg(track_ink(i)),
         );
     }
@@ -1638,7 +1693,9 @@ mod tests {
                 view,
                 ..DrifterCtrl::default()
             };
-            draw_gpu_canvas(&mut fb, &pal, &st, arr, &times, times[60], ctrl, 15);
+            draw_gpu_canvas(
+                &mut fb, &pal, &st, arr, &times, times[60], ctrl, 15, buf.area,
+            );
             assert!(
                 fb.rgba
                     .as_chunks::<4>()

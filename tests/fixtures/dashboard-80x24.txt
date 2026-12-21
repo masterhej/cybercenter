@@ -21,6 +21,6 @@
  │ 186 processes                                                    Load 2.82 │
  └────────────────────────────────────────────────────────────────────────────┘
  6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
- WASD Move  E Full  / Library  \ Directory  * Favorite  H Home            ▸ RUN
+ WASD Move  E Full  / Library  p Places  \ Directory  * Favorite  H Home  ▸ RUN
 
-Styled buffer FNV: 13a33b5e861be533
+Styled buffer FNV: 075e17c20a0b49f9

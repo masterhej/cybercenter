@@ -1,8 +1,6 @@
-//! HOLOCORE v3 Atmospheric Radiosonde / Weather Balloon Observatory:
-//! live 00Z/12Z global upper-air soundings (IEM RAOB) + authentic June 2021 PNW Heat Dome
-//! NOAA IGRA 2.2 benchmark with Skew-T/Log-P diagram, machined polar Wind Hodograph,
-//! interactive 3D Wind Shear Spiral, and Thermal/Jet-Stream bench.
+//! Regional upper-air station groups, a paired flight archive and a NOAA IGRA benchmark.
 use crate::holo::grid::label as put_lbl;
+pub(crate) use crate::providers::sounding::PLACES;
 use crate::{
     holo::{
         self,
@@ -15,7 +13,7 @@ use crate::{
     palette::Palette,
     providers::{Sounding, SoundingCatalog, SoundingLevel, sounding_reference_heat_dome},
     scenes::SceneState,
-    theme::{self, AMBER, BAR, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
+    theme::{self, AMBER, BAR, CORAL, MINT, MUTED, TEAL, bold, fg, row, write},
     tracking::{SoundingCtrl, SoundingView},
 };
 use ratatui::{buffer::Buffer, layout::Rect};
@@ -40,10 +38,16 @@ pub(crate) fn resolved_catalog(
     snap: Option<&Snapshot>,
     ctrl: SoundingCtrl,
 ) -> Option<Arc<SoundingCatalog>> {
+    let catalog = snap.and_then(|s| s.sounding.as_ref());
     if ctrl.heat_dome_ref {
-        return Some(sounding_reference_heat_dome());
+        let place = catalog.map_or(0, |c| c.place);
+        return Some(if place == 0 {
+            sounding_reference_heat_dome()
+        } else {
+            crate::providers::sounding::reference_at(place)
+        });
     }
-    snap.and_then(|s| s.sounding.clone())
+    catalog.cloned()
 }
 
 pub(crate) fn active_sounding(cat: &SoundingCatalog, ctrl: SoundingCtrl) -> Option<&Sounding> {
@@ -53,24 +57,25 @@ pub(crate) fn active_sounding(cat: &SoundingCatalog, ctrl: SoundingCtrl) -> Opti
     Some(&cat.soundings[ctrl.station_idx % cat.soundings.len()])
 }
 
-fn pill_style(active: bool) -> ratatui::style::Style {
-    if active {
-        theme::selected()
-    } else {
-        fg(MUTED).bg(BAR)
-    }
+fn header_tabs(head: Rect) -> (Rect, [&'static str; 3]) {
+    let (width, labels) = match head.width {
+        96.. => (50, ["SKEW-T + HODO", "3D WIND SPIRAL", "THERMO PROFILE"]),
+        64.. => (28, ["SKEW-T", "3D WIND", "THERMO"]),
+        _ => return (Rect::default(), [""; 3]),
+    };
+    (Rect::new(head.x + 24, head.y, width, head.height), labels)
 }
 
 pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let snap = st.snapshots.get("sounding");
     let ctrl = sounding_ctrl(st);
-    let cat = resolved_catalog(snap, ctrl);
+    let cat = resolved_catalog(snap, ctrl).filter(|c| c.place == crate::places::index(st));
     draw_header(buf, r, st, snap, cat.as_deref(), ctrl);
     let Some(cat) = cat else {
         let msg = if snap.is_some_and(|s| s.error.is_some()) {
             " UPPER-AIR RADIOSONDE FEED UNAVAILABLE"
         } else {
-            " AWAITING GLOBAL RADIOSONDE SOUNDING"
+            " AWAITING REGIONAL SOUNDING"
         };
         write(buf, row(r, 2), msg, bold(AMBER));
         return;
@@ -97,55 +102,78 @@ fn draw_header(
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    theme::fields(buf, head, " UPPER-AIR / RADIOSONDE", bold(TEAL));
-    if r.width >= 76 {
-        let x0 = head.x + 25;
-        write(
-            buf,
-            Rect::new(x0, head.y, 15, 1),
-            " SKEW-T + HODO ",
-            pill_style(ctrl.view == SoundingView::SkewTHodo),
-        );
-        write(
-            buf,
-            Rect::new(x0 + 16, head.y, 16, 1),
-            " 3D WIND SPIRAL ",
-            pill_style(ctrl.view == SoundingView::WindSpiral3D),
-        );
-        write(
-            buf,
-            Rect::new(x0 + 33, head.y, 16, 1),
-            " THERMO PROFILE ",
-            pill_style(ctrl.view == SoundingView::ThermoProfile),
-        );
+    let place = crate::places::index(st);
+    let title = if place == 0 {
+        " UPPER-AIR / RADIOSONDE".to_string()
+    } else {
+        format!(
+            " {}",
+            PLACES
+                .get(place)
+                .unwrap_or(&PLACES[0])
+                .name
+                .to_ascii_uppercase()
+        )
+    };
+    let (tabs, labels) = header_tabs(head);
+    let cached = snap.is_some_and(|s| s.error.is_some());
+    let (status, details, col) = badge(cat, ctrl.heat_dome_ref, st.demo, cached);
+    let full = format!(" [{status}] {details} ");
+    let end = if tabs.is_empty() {
+        24
+    } else {
+        tabs.right() - head.x
+    };
+    let label = if full.len() <= usize::from(head.width.saturating_sub(end)) {
+        full
+    } else {
+        format!("[{status}]")
+    };
+    let name = theme::trailing(buf, head, &label, bold(col));
+    theme::fields(buf, name, &title, bold(TEAL));
+    if !tabs.is_empty() {
+        theme::paint_tabs(buf, tabs, labels, ctrl.view as usize);
     }
-    draw_status_badge(buf, r, st.demo, snap, cat, ctrl);
 }
 
-fn draw_status_badge(
-    buf: &mut Buffer,
-    r: Rect,
-    demo: bool,
-    snap: Option<&Snapshot>,
+fn badge(
     cat: Option<&SoundingCatalog>,
-    ctrl: SoundingCtrl,
-) {
-    let (badge, col) = if ctrl.heat_dome_ref {
-        (" [REF] 2021 HEAT DOME ", CORAL)
-    } else if cat.is_none() {
-        (" [OFFLINE] ", AMBER)
-    } else if demo || cat.is_some_and(|c| !c.live) {
-        (" [DEMO] IGRA 2021 ", AMBER)
-    } else if snap.is_some_and(|s| s.error.is_some()) {
-        (" [CACHED] RAOB ", AMBER)
-    } else {
-        (" [LIVE] IEM RAOB ", MINT)
+    reference: bool,
+    demo: bool,
+    cached: bool,
+) -> (&'static str, String, ratatui::style::Color) {
+    let Some(c) = cat else {
+        return ("OFFLINE", String::new(), AMBER);
     };
-    if r.width >= 96 {
-        right(buf, row(r, 0), badge, bold(col));
-    } else if r.height == 2 {
-        write(buf, row(r, 1), badge, bold(col));
+    if reference {
+        let text = if c.place == 0 {
+            "2021 HEAT DOME"
+        } else {
+            "IEM DEC 2026"
+        };
+        return ("REF", text.into(), CORAL);
     }
+    if demo || !c.live {
+        let text = if c.place == 0 {
+            "IGRA 2021"
+        } else {
+            "IEM DEC 2026"
+        };
+        return ("DEMO", text.into(), AMBER);
+    }
+    let (n, total) = (c.soundings.len(), c.requested());
+    if cached {
+        return ("CACHED", format!("RAOB {n}/{total}"), AMBER);
+    }
+    if n < total {
+        return ("PARTIAL", format!("RAOB {n}/{total}"), AMBER);
+    }
+    ("LIVE", format!("IEM RAOB {n}/{total}"), MINT)
+}
+
+fn wind_dir(lv: SoundingLevel) -> String {
+    lv.wind_dir_deg
+        .map_or_else(|| "--".into(), |deg| format!("{deg:03.0}"))
 }
 
 fn fmt_temp_label(lv: SoundingLevel) -> String {
@@ -164,22 +192,38 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, snd: &Sounding, idx: usize, ctrl: Soun
     let td_str = lv
         .dew_c
         .map_or_else(|| "--".into(), |d| format!("{d:+.1}C"));
-    let w_str = lv.wind_ms.map_or_else(
-        || "--".into(),
-        |s| format!("{:.0}deg/{:.1}m/s", lv.wind_dir_deg.unwrap_or(0.0), s),
-    );
-    let left = format!(
-        " {} {} ({}) | {:.0} hPa | T {t_str} Td {td_str} | {w_str}",
-        snd.station, snd.name, snd.valid_utc, lv.pres_hpa
-    );
+    let w_str = lv
+        .wind_ms
+        .map_or_else(|| "--".into(), |s| format!("{}deg/{s:.1}m/s", wind_dir(lv)));
+    let left = if r.width < 53 {
+        let valid = snd
+            .valid_utc
+            .get(5..13)
+            .unwrap_or(&snd.valid_utc)
+            .replace('T', " ");
+        format!(
+            " {} {valid}Z | {:.0} hPa | {t_str} | {w_str}",
+            snd.station, lv.pres_hpa
+        )
+    } else {
+        format!(
+            " {} {} ({}) | {:.0} hPa | T {t_str} Td {td_str} | {w_str}",
+            snd.station, snd.name, snd.valid_utc, lv.pres_hpa
+        )
+    };
     let reading = if r.width >= 96 {
-        let ceil = if ctrl.stratosphere { "10hPa" } else { "150hPa" };
+        let ceil = pres_top(ctrl);
         let lock = if ctrl.tour_disabled || ctrl.pinned_level.is_some() {
             "LOCK"
         } else {
             "ASCENT"
         };
-        theme::trailing(buf, row(r, 1), &format!(" TOP {ceil} / {lock} "), fg(TEAL))
+        theme::trailing(
+            buf,
+            row(r, 1),
+            &format!(" TOP {ceil:.0}hPa / {lock} "),
+            fg(TEAL),
+        )
     } else {
         row(r, 1)
     };
@@ -264,11 +308,7 @@ fn draw_sounding_rail(buf: &mut Buffer, r: Rect, snd: &Sounding, idx: usize, ctr
             " WIND   {} / RH {}",
             lv.wind_ms.map_or_else(
                 || "--".into(),
-                |s| format!(
-                    "{:03.0}@{:.0}kt",
-                    lv.wind_dir_deg.unwrap_or(0.0),
-                    s * 1.9438
-                )
+                |s| format!("{}@{:.0}kt", wind_dir(lv), s * 1.9438)
             ),
             lv.rh_pct()
                 .map_or_else(|| "--".into(), |rh| format!("{rh:.0}%"))
@@ -276,6 +316,9 @@ fn draw_sounding_rail(buf: &mut Buffer, r: Rect, snd: &Sounding, idx: usize, ctr
         fg(TEAL),
     );
     draw_thermo_summary(buf, r, 5, snd);
+    if let Some(reference) = &snd.compare_label {
+        write(buf, row(r, 10), &format!(" COMPARE {reference}"), fg(MUTED));
+    }
     draw_level_ledger(buf, r, 12, snd, idx, ctrl);
 }
 
@@ -301,7 +344,7 @@ fn draw_thermo_summary(buf: &mut Buffer, r: Rect, y0: u16, snd: &Sounding) {
         &format!(
             " FREEZE {}",
             snd.freezing_level_m().map_or_else(
-                || "SFC <= 0C".into(),
+                || "NO CROSSING".into(),
                 |m| format!("{:.2} km ({m:.0}m)", m / 1000.0)
             )
         ),
@@ -400,19 +443,16 @@ fn draw_level_ledger(
 }
 
 fn pick_header_pill(col: u16, row_y: u16, r: Rect) -> Option<SoundingClick> {
-    if row_y != r.y || r.width < 76 {
-        return None;
-    }
-    let x0 = r.x + 25;
-    if (x0..x0 + 15).contains(&col) {
-        Some(SoundingClick::View(SoundingView::SkewTHodo))
-    } else if (x0 + 16..x0 + 32).contains(&col) {
-        Some(SoundingClick::View(SoundingView::WindSpiral3D))
-    } else if (x0 + 33..x0 + 49).contains(&col) {
-        Some(SoundingClick::View(SoundingView::ThermoProfile))
-    } else {
-        None
-    }
+    let (line, labels) = header_tabs(row(r, 0));
+    let views = [
+        SoundingView::SkewTHodo,
+        SoundingView::WindSpiral3D,
+        SoundingView::ThermoProfile,
+    ];
+    theme::tab_positions(line, labels, 0)
+        .into_iter()
+        .find(|(area, _)| area.contains((col, row_y).into()))
+        .map(|(_, index)| SoundingClick::View(views[index as usize]))
 }
 
 fn rail_rel_row(col: u16, row_y: u16, r: Rect) -> Option<(u16, u16)> {
@@ -457,6 +497,32 @@ pub(crate) fn pick_click(
         .then_some(SoundingClick::Level(start + slot))
 }
 
+// Corrected launches and neighboring stations can have the same number of
+// levels. Include the actual profiles in all three cached backdrops.
+fn profile_key(snd: &Sounding) -> u64 {
+    let mut key = holo::Signature::new();
+    for b in snd.station.bytes().chain(snd.valid_utc.bytes()) {
+        key.push(u64::from(b));
+    }
+    for levels in [&snd.levels, &snd.compare_levels] {
+        key.push(levels.len() as u64);
+        for lv in levels {
+            key.push(lv.pres_hpa.to_bits());
+            for field in [
+                lv.height_m,
+                lv.temp_c,
+                lv.dew_c,
+                lv.wind_dir_deg,
+                lv.wind_ms,
+            ] {
+                key.push(field.map_or(u64::MAX, f64::to_bits));
+            }
+            key.push(u64::from(lv.qc_removed));
+        }
+    }
+    key.finish()
+}
+
 fn render_canvas(
     buf: &mut Buffer,
     area: Rect,
@@ -469,7 +535,7 @@ fn render_canvas(
     let pulse_tick = stage25d::anim_step(st.tick, 60);
     let sig = holo::sig_hash(&[
         0x534E_4447_5633,
-        snd.levels.len() as u64,
+        profile_key(snd),
         idx as u64,
         ctrl.view as u64,
         ctrl.station_idx as u64,
@@ -879,7 +945,7 @@ fn draw_skewt_hodo(
         pal_hash: holo::palette_hash(*pal),
         params: holo::sig_hash(&[
             1,
-            snd.levels.len() as u64,
+            profile_key(snd),
             ctrl.station_idx as u64,
             u64::from(ctrl.stratosphere),
             u64::from(ctrl.heat_dome_ref),
@@ -932,13 +998,27 @@ fn spiral_stage(st: &SceneState, ctrl: SoundingCtrl, w: f32, h: f32) -> StageBox
     StageBox25::fit(yaw, pitch, 5.0, bounds, [margin; 4], w, h)
 }
 
+fn spiral_height(pressure: f64, p_top: f64) -> f32 {
+    let t = (1050.0_f64.ln() - pressure.clamp(p_top, 1050.0).ln()) / (1050.0_f64.ln() - p_top.ln());
+    -0.80 + t as f32 * 1.60
+}
+
+fn spiral_ticks(p_top: f64) -> [f64; 3] {
+    if p_top < 150.0 {
+        [400., 100., p_top]
+    } else {
+        [700., 400., p_top]
+    }
+}
+
 fn spiral_pt(lv: SoundingLevel, max_ms: f64, p_top: f64) -> Option<(f32, f32, f32)> {
+    if lv.pres_hpa < p_top {
+        return None;
+    }
     let (u, v) = lv.wind_uv()?;
     let wx = (u / max_ms).clamp(-0.92, 0.92) as f32;
     let wz = (-v / max_ms).clamp(-0.92, 0.92) as f32;
-    let t_alt = ((1050.0_f64.ln() - lv.pres_hpa.clamp(p_top, 1050.0).ln())
-        / (1050.0_f64.ln() - p_top.ln())) as f32;
-    Some((wx, -0.80 + t_alt * 1.60, wz))
+    Some((wx, spiral_height(lv.pres_hpa, p_top), wz))
 }
 
 fn draw_wind_spiral_3d(
@@ -960,7 +1040,7 @@ fn draw_wind_spiral_3d(
         pal_hash: holo::palette_hash(*pal),
         params: holo::sig_hash(&[
             2,
-            snd.levels.len() as u64,
+            profile_key(snd),
             ctrl.station_idx as u64,
             u64::from(ctrl.stratosphere),
             u64::from(ctrl.heat_dome_ref),
@@ -1017,11 +1097,12 @@ fn draw_spiral_static(
         grid,
         0.68,
     );
+    let [low, mid, high] = spiral_ticks(p_top).map(|p| spiral_height(p, p_top));
     for (wy, alpha, dash) in [
         (-0.82f32, 0.62, 3),
-        (-0.28, 0.36, 4),
-        (0.28, 0.36, 4),
-        (0.82, 0.50, 3),
+        (low, 0.36, 4),
+        (mid, 0.36, 4),
+        (high, 0.50, 3),
     ] {
         stage25d::draw_plane_ring(
             fb,
@@ -1084,7 +1165,7 @@ fn draw_thermo_profile(
         pal_hash: holo::palette_hash(*pal),
         params: holo::sig_hash(&[
             3,
-            snd.levels.len() as u64,
+            profile_key(snd),
             ctrl.station_idx as u64,
             u64::from(ctrl.stratosphere),
             u64::from(ctrl.heat_dome_ref),
@@ -1364,15 +1445,17 @@ fn overlay_spiral_labels(
         "+ALT (hPa)",
         bold(TEAL),
     );
-    for (wy, lbl) in [(-0.28f32, "700hPa"), (0.28, "400hPa"), (0.82, "150hPa")] {
+    let p_top = pres_top(ctrl);
+    for pressure in spiral_ticks(p_top) {
+        let wy = spiral_height(pressure, p_top);
+        let lbl = format!("{pressure:.0}hPa");
         let p = stage.pt((0.90, wy, 0.0)).0;
-        put_lbl(buf, area, p.0 / cw + 0.6, p.1 / ch, lbl, fg(MUTED));
+        put_lbl(buf, area, p.0 / cw + 0.6, p.1 / ch, &lbl, fg(MUTED));
     }
     for (pt3, card) in [((0.0, -0.82, -1.04), "N"), ((1.04, -0.82, 0.0), "E")] {
         let p = stage.pt(pt3).0;
         put_lbl(buf, area, p.0 / cw, p.1 / ch, card, fg(TEAL));
     }
-    let p_top = pres_top(ctrl);
     let max_ms = snd.jet_max().map_or(35.0, |(_, s, _)| s.max(25.0)) * 1.15;
     if let Some(p3) = spiral_pt(snd.levels[idx], max_ms, p_top) {
         let pt = stage.pt(p3).0;
@@ -1456,11 +1539,22 @@ fn render_text_fallback(buf: &mut Buffer, area: Rect, st: &SceneState, snd: &Sou
         buf,
         row(area, 2),
         &format!(
-            " PRES {:.1} hPa | TEMP {:?} | WIND {:?}",
-            lv.pres_hpa, lv.temp_c, lv.wind_ms
+            " PRES {:.1} hPa | TEMP {} | WIND {}",
+            lv.pres_hpa,
+            fmt_temp_label(lv),
+            lv.wind_ms
+                .map_or_else(|| "--".into(), |speed| format!("{speed:.1} m/s"))
         ),
         fg(TEAL),
     );
+    if let Some(reference) = &snd.compare_label {
+        theme::fields(
+            buf,
+            row(area, 3),
+            &format!(" COMPARE {reference}"),
+            fg(MUTED),
+        );
+    }
 }
 
 #[cfg(test)]
@@ -1502,5 +1596,107 @@ mod tests {
                     .any(|p| p[0] > 40 || p[1] > 40)
             );
         }
+    }
+
+    #[test]
+    fn cache_tracks_site_cycle_corrections_and_baseline() {
+        let mut snd = crate::providers::sounding::reference_at(1).soundings[0].clone();
+        let original = profile_key(&snd);
+        snd.station.push('X');
+        assert_ne!(original, profile_key(&snd));
+        snd.station.pop();
+        snd.valid_utc.push('X');
+        assert_ne!(original, profile_key(&snd));
+        snd.valid_utc.pop();
+        let original_t = snd.levels[0].temp_c;
+        snd.levels[0].temp_c = Some(1.375);
+        assert_ne!(original, profile_key(&snd));
+        snd.levels[0].temp_c = original_t;
+        snd.compare_levels[0].qc_removed = !snd.compare_levels[0].qc_removed;
+        assert_ne!(original, profile_key(&snd));
+    }
+
+    #[test]
+    fn badges_distinguish_regional_measurements_partial_and_cached() {
+        let mut cat = (*crate::providers::sounding::reference_at(1)).clone();
+        assert!(
+            badge(Some(&cat), false, true, false)
+                .1
+                .contains("IEM DEC 2026")
+        );
+        assert!(badge(Some(&cat), true, false, false).0.contains("REF"));
+        cat.live = true;
+        assert!(badge(Some(&cat), false, false, false).1.contains("4/4"));
+        cat.soundings.pop();
+        assert!(badge(Some(&cat), false, false, false).0.contains("PARTIAL"));
+        assert!(badge(Some(&cat), false, false, true).0.contains("CACHED"));
+    }
+
+    #[test]
+    fn spiral_tracks_the_pressure_ceiling_and_excludes_higher_levels() {
+        let cat = crate::providers::sounding::reference_at(1);
+        let lv = cat.soundings[0]
+            .levels
+            .iter()
+            .find(|l| (20.0..150.0).contains(&l.pres_hpa) && l.wind_uv().is_some())
+            .unwrap();
+        assert_eq!(spiral_pt(*lv, 50.0, 150.0), None);
+        assert!(spiral_pt(*lv, 50.0, 20.0).is_some());
+        for top in [20., 150.] {
+            let [low, mid, high] = spiral_ticks(top).map(|p| spiral_height(p, top));
+            assert!(low < mid && mid < high);
+            assert_eq!(high, 0.8);
+        }
+    }
+
+    #[test]
+    fn compact_and_wide_header_tabs_keep_status_clear_of_mouse_targets() {
+        for width in [64, 76, 80, 95, 96, 120] {
+            let area = Rect::new(5, 2, width, 24);
+            let (line, labels) = header_tabs(row(area, 0));
+            let mut view = SoundingView::SkewTHodo;
+            for (tab, _) in theme::tab_positions(line, labels, 0) {
+                let hit = Some(SoundingClick::View(view));
+                assert_eq!(pick_header_pill(tab.x, area.y, area), hit);
+                assert_eq!(pick_header_pill(tab.right() - 1, area.y, area), hit);
+                view = view.next();
+            }
+            assert_eq!(pick_header_pill(line.right(), area.y, area), None);
+            assert!(area.right() - line.right() >= 9);
+        }
+    }
+
+    #[test]
+    fn selected_place_drives_station_cycle_and_reference_on_all_layouts() {
+        let mut track = Tracking::default();
+        track.place = PLACES.iter().position(|p| p.id == "caribbean").unwrap();
+        let mut snap = Snapshot::default();
+        crate::providers::sounding::demo_at(&mut snap, track.place);
+        let map = BTreeMap::from([("sounding".into(), snap)]);
+        track.sounding.cycle_station_or_ceiling(2);
+        for &(width, height, tiled) in &[(41, 13, true), (80, 22, false), (120, 32, false)] {
+            let mut state = SceneState::demo_for_test(&map, &track);
+            state.tiled = tiled;
+            let r = Rect::new(5, 4, width, height);
+            let mut buf = Buffer::empty(r);
+            holo::begin_frame(Default::default(), false, false, false);
+            render(&mut buf, r, &state);
+            let text: String = buf.content.iter().map(|cell| cell.symbol()).collect();
+            assert!(text.contains("GREATER ANTILLES"));
+            assert!(text.contains("MDSD"));
+            assert!(text.contains("[DEMO]"));
+            assert!(!text.contains("IGRA"));
+            if width == 120 {
+                assert!(text.contains("COMPARE 2026-12-20T00:00:00Z"));
+                assert!(text.contains("[DEMO] IEM DEC 2026"));
+            }
+        }
+        track.sounding.heat_dome_ref = true;
+        let cat = resolved_catalog(map.get("sounding"), track.sounding).unwrap();
+        assert_eq!(
+            active_sounding(&cat, track.sounding).unwrap().station,
+            "MDSD"
+        );
+        holo::begin_frame(Default::default(), false, false, false);
     }
 }

@@ -1,8 +1,69 @@
 # GFZ GravIS terrestrial water storage
-[GFZ GravIS terrestrial water storage](https://gravis.gfz.de/tws) publishes GFZ RL06 (GFZOP) and COST-G RL02 (COSTG) basin means. We froze the official chart JSON for [Amazonas](https://gravis.gfz.de/chartdata/TWS/tws/rivbas/Amazonas), [Mississippi River](https://gravis.gfz.de/chartdata/TWS/tws/rivbas/Mississippi%20River) and [Murray](https://gravis.gfz.de/chartdata/TWS/tws/rivbas/Murray) on 2026-12-20. Products: [GFZ RL06](https://doi.org/10.5880/GFZ.GRAVIS_06_L3_TWS) and [COST-G RL02](https://doi.org/10.5880/COST-G.GRAVIS_02_L3_TWS). Geometry: [official GFZ regional polygons](https://gravis.gfz.de/basins/rivbas/river_basins.geojson).
 
-Data attribution: Eva Boergens, Henryk Dobslaw and Robert Dill, GFZ Data Services (2019 and 2025 collections, linked above), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adaptations: subset of three basins, conversion to calendar dates, six-decimal CSV and triangulated regional outlines.
+[GFZ GravIS](https://gravis.gfz.de/tws) publishes monthly estimates of
+water storage from GRACE and GRACE-FO. The archive includes all 100
+[river basin outlines](https://gravis.gfz.de/basins/rivbas/river_basins.geojson)
+and their chart records as retrieved on 2026-12-21. Select a basin by
+name or region. The three maps compare the same observation date.
+The opening group shows the Amazonas, Mississippi and Murray basins.
 
-Values and published basin uncertainty are in cm equivalent water height relative to April 2002–March 2020. This is the inferred integrated storage anomaly (groundwater, soil moisture, snow and surface water), not water depth, a flood map, or groundwater alone. Values are the published water-storage field, without the optional spatial-leakage adjustment. Dates are the provider's year/ordinal converted to Gregorian calendar dates; the two solutions are never compared across different dates. GFZ RL06 has 262 records and COST-G RL02 261 per basin, with 279 dates in their union. Blank columns are deliberate. There is no modelled uncertainty for the difference of these two correlated solutions. The full plot shades the 2017–18 mission gap, and does not interpolate any interval.
+## Reading the plots
 
-Save the three responses above as Amazonas.json, Mississippi.json and Murray.json with the river_basins.geojson file. Run `python tools/make_gravis_fixture.py <download-directory> src/providers/fixtures/gravis`. The exporter keeps six decimal places in cm and all valid records. For the originals, SHA-256: Amazonas b2d10f4159141f2c3e28ee9678a821ab5b034e62e43afe371216079e2c0ebba1; Mississippi bea3d1ae3c3befd45f245305190f2e59d19d725b6074bc5eebe34b94ca16eaf6; Murray 2e10f7fa30a9daab6c8971ee45417538da437c68ae6cd147f5fcaf6266d96f69. The meshed outlines use a local latitude correction and individual scale per basin. The vertical offset encodes the selected mean, not terrain.
+The quantity is an anomaly in **cm of equivalent water height** relative
+to April 2002 through March 2020. It includes water stored as groundwater,
+soil moisture, snow and surface water throughout a drainage basin.
+Even for basins named after lakes, the result describes integrated basin
+storage. It cannot be used to infer the lake's elevation, depth or flood
+extent. We use GFZ's published field without the optional spatial leakage
+correction. Each outline has its own horizontal scale. The vertical offset
+represents the selected anomaly or inter-product difference.
+
+Each basin has 262 GFZ RL06 and 261 COST-G RL02 observations between
+2002-04-18 and 2026-10-16. Of 279 distinct dates, 244 have observations
+from both products. The difference is calculated only for those exact
+matches. The two estimates are correlated, so the display reports the
+published uncertainties separately and omits uncertainty for the
+difference. Missing values stay blank, including the 2017–18 mission
+gap highlighted in the full timeline. For example, on 2024-10-16
+the [Nile series](https://gravis.gfz.de/chartdata/TWS/tws/rivbas/Nile)
+records +20.117560 cm for GFZ and +24.254656 cm for COST-G.
+
+## Reproduction
+
+Run from the repository root with Python 3. The first command downloads
+missing responses to a local cache. Omit `--download` to rebuild offline
+from the cached files.
+
+```sh
+python3 tools/make_gravis_fixture.py --download target/gravis-input target/gravis-rebuilt
+(cd target/gravis-input && sha256sum -c ../../src/providers/fixtures/gravis/SHA256SUMS)
+```
+
+The [source digests](SHA256SUMS) use the provider's basin spelling.
+For each `gfz/NAME.json`, the source is
+`https://gravis.gfz.de/chartdata/TWS/tws/rivbas/NAME` with NAME
+URL-encoded as a single path component. The service may revise or add
+observations. The exporter checks record counts and shared calendar
+dates to prevent accidentally combining vintages.
+
+- `calendar.csv` lists each ISO date and the day offset from 2002-01-01.
+  Year and ordinal day are converted to Gregorian dates.
+- `basins.z` is a sequence of independent zlib streams. Each contains
+  three CSV sections separated by blank lines. The first lists GFZ value,
+  GFZ uncertainty, COST-G value and COST-G uncertainty in calendar order,
+  all in cm to six decimals. Then come normalized x,y vertices with a
+  local latitude correction, followed by zero-based triangle indices.
+- `basins.in` supplies each display label, source URL component and
+  byte range into the archive. The location marker is the midpoint
+  of the longest interior segment at the basin's middle latitude.
+  It is a search aid. The series covers the whole basin. Regional and
+  alternate names aid discovery and do not enumerate all riparian states.
+
+## Attribution
+
+Eva Boergens, Henryk Dobslaw and Robert Dill, GFZ Data Services,
+[GFZ GravIS RL06 Continental Water Storage Anomalies](https://doi.org/10.5880/GFZ.GRAVIS_06_L3_TWS)
+(2019) and [COST-G GravIS RL02 Terrestrial Water Storage Anomalies](https://doi.org/10.5880/COST-G.GRAVIS_02_L3_TWS)
+(2025), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Adaptations include calendar conversion, numeric rounding, outline
+triangulation, display labels and approximate map markers.

@@ -1,23 +1,45 @@
-//! Great Britain national carbon intensity and electricity mix from NESO.
+//! GB national and regional electricity from NESO, plus Danish forecasts from Energinet.
 use super::{Acquired, FeedError, acquired, fetch_pair, get, snapshot};
 use crate::model::{GridFuel, GridMix, GridPeriod, GridReport, Snapshot, now, sanitize};
 use serde::Deserialize;
 use sgp4::chrono::DateTime;
 use std::{collections::BTreeMap, sync::Arc};
 
+mod denmark;
+mod regional;
+pub(crate) use regional::{PLACES, demo_at, preview_mix};
+
 pub(crate) const PERIOD: u64 = 1800;
 const LIMIT: usize = 64 * 1024;
 const URL: &str = "https://api.carbonintensity.org.uk";
+
+pub(crate) fn is_danish(index: usize) -> bool {
+    matches!(index, 18 | 19)
+}
+
+pub(super) fn fetch_at(agent: &ureq::Agent, index: usize) -> Result<Acquired, FeedError> {
+    if index == 0 {
+        fetch(agent)
+    } else if is_danish(index) {
+        denmark::fetch(agent, index)
+    } else {
+        regional::fetch(agent, URL, now(), index)
+    }
+}
 
 pub(super) fn fetch(agent: &ureq::Agent) -> Result<Acquired, FeedError> {
     fetch_from(agent, URL, now())
 }
 
+fn stamp(current: u64) -> Result<String, FeedError> {
+    DateTime::from_timestamp(current as i64, 0)
+        .map(|t| t.format("%Y-%m-%dT%H:%MZ").to_string())
+        .ok_or_else(|| FeedError::new("Clock out of range"))
+}
+
 fn fetch_from(agent: &ureq::Agent, endpoint: &str, clock: u64) -> Result<Acquired, FeedError> {
     let current = clock / PERIOD * PERIOD;
-    let stamp = DateTime::from_timestamp(current as i64, 0)
-        .ok_or_else(|| FeedError::new("Clock out of range"))?
-        .format("%Y-%m-%dT%H:%MZ");
+    let stamp = stamp(current)?;
     let pair = fetch_pair(
         || {
             get(agent, &format!("{endpoint}/intensity/{stamp}/fw48h"), LIMIT)
@@ -52,6 +74,11 @@ pub(super) fn retain_partial(previous: &Snapshot, fresh: &mut Snapshot) {
     let (Some(old), Some(current)) = (previous.grid.as_deref(), fresh.grid.as_mut()) else {
         return;
     };
+    // A regional response is one forecast issue. Never carry shares from a
+    // different half-hour or use a national snapshot to fill a regional gap.
+    if current.region_id.is_some() || old.region_id.is_some() {
+        return;
+    }
     let current = Arc::make_mut(current);
     let fetched = old.intensity_fetched.unwrap_or(previous.fetched);
     if current.periods.is_empty()
@@ -155,9 +182,11 @@ fn mix(raw: &str) -> Result<GridMix, FeedError> {
         serde_json::from_str(raw).map_err(|_| FeedError::new("NESO generation mix unavailable"))?;
     let start = half_hour(&response.data.from, &response.data.to)
         .ok_or_else(|| FeedError::new("Invalid generation mix period"))?;
-    let mut fuels: Vec<_> = response
-        .data
-        .generationmix
+    fuel_mix(start, response.data.generationmix)
+}
+
+fn fuel_mix(start: u64, shares: Vec<FuelRow>) -> Result<GridMix, FeedError> {
+    let mut fuels: Vec<_> = shares
         .into_iter()
         .filter_map(|r| {
             if !(0.0..=100.0).contains(&r.perc) {

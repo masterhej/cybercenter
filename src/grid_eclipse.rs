@@ -1,4 +1,4 @@
-//! Explore observed Texas and California grid generation during April 2024.
+//! Explore reported power generation across six US grids during the April 2024 eclipse.
 use crate::{
     holo::{
         self,
@@ -9,6 +9,7 @@ use crate::{
     },
     input::OrbitCamera,
     keymap::WidgetOp,
+    places::Place,
     scenes::SceneState,
     theme::{self, bold, fg, row, write},
 };
@@ -21,27 +22,102 @@ const REPORTED: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/reported.csv.z
 const HOURS: usize = 24;
 const FUELS: usize = 8;
 
+const DETAIL: &str = "Hourly fuel mix, demand and interchange / Apr 8 vs Apr 1, 2024";
+pub(crate) const PLACES: &[Place] = &[
+    Place::new("erco", "ERCOT", "Texas, US", DETAIL, URL)
+        .aliases("Electric Reliability Council of Texas"),
+    Place::new("ciso", "California ISO", "California, US", DETAIL, URL).aliases("CAISO"),
+    Place::new(
+        "swpp",
+        "Southwest Power Pool",
+        "Great Plains, US",
+        DETAIL,
+        URL,
+    )
+    .aliases("SPP"),
+    Place::new("miso", "MISO", "Midwest and South, US", DETAIL, URL).aliases("Midcontinent"),
+    Place::new(
+        "pjm",
+        "PJM Interconnection",
+        "Mid-Atlantic and Midwest, US",
+        DETAIL,
+        URL,
+    ),
+    Place::new("isne", "ISO New England", "Northeast, US", DETAIL, URL).aliases("ISO-NE"),
+];
+
 struct Region {
-    ba: &'static str,
+    tab: &'static str,
     name: &'static str,
     time_zone: &'static str,
     reference: usize,
     window: (usize, usize),
+    band: &'static str,
+    pair_scale: Scale,
+    diff_scale: Scale,
 }
-const REGIONS: [Region; 2] = [
+// Zero-based slots. The four city windows use NASA's local contact times,
+// converted to the reporting clock. They are time references only.
+const REGIONS: [Region; PLACES.len()] = [
     Region {
-        ba: "ERCO",
+        tab: "ERCOT",
         name: "ERCOT / TEXAS",
         time_zone: "CDT",
         reference: 13,
         window: (12, 16),
+        band: "BAND / ECLIPSE HOURS",
+        pair_scale: Scale(-5000, 30000),
+        diff_scale: Scale(-10000, 10000),
     },
     Region {
-        ba: "CISO",
+        tab: "CAISO",
         name: "CAISO / CALIFORNIA",
         time_zone: "PDT",
         reference: 12,
         window: (10, 13),
+        band: "BAND / ECLIPSE HOURS",
+        pair_scale: Scale(-5000, 30000),
+        diff_scale: Scale(-10000, 10000),
+    },
+    Region {
+        tab: "SPP",
+        name: "SPP / GREAT PLAINS",
+        time_zone: "CDT",
+        reference: 13,
+        window: (12, 16),
+        band: "BAND / LITTLE ROCK",
+        pair_scale: Scale(-5000, 20000),
+        diff_scale: Scale(-10000, 10000),
+    },
+    Region {
+        tab: "MISO",
+        name: "MISO / MIDWEST AND SOUTH",
+        time_zone: "EST",
+        reference: 14,
+        window: (12, 16),
+        band: "BAND / CARBONDALE",
+        pair_scale: Scale(-5000, 30000),
+        diff_scale: Scale(-10000, 10000),
+    },
+    Region {
+        tab: "PJM",
+        name: "PJM / MID-ATLANTIC AND MIDWEST",
+        time_zone: "EDT",
+        reference: 15,
+        window: (13, 17),
+        band: "BAND / CLEVELAND",
+        pair_scale: Scale(-5000, 50000),
+        diff_scale: Scale(-15000, 15000),
+    },
+    Region {
+        tab: "ISO-NE",
+        name: "ISO-NE / NEW ENGLAND",
+        time_zone: "EDT",
+        reference: 15,
+        window: (14, 17),
+        band: "BAND / BURLINGTON",
+        pair_scale: Scale(-2000, 10000),
+        diff_scale: Scale(-5000, 5000),
     },
 ];
 
@@ -119,14 +195,18 @@ impl Report {
     }
 }
 
-fn records() -> &'static [[[Report; HOURS]; 2]; 2] {
-    static ARCHIVE: OnceLock<[[[Report; HOURS]; 2]; 2]> = OnceLock::new();
+type Archive = [[[Report; HOURS]; 2]; REGIONS.len()];
+fn records() -> &'static Archive {
+    static ARCHIVE: OnceLock<Archive> = OnceLock::new();
     ARCHIVE.get_or_init(|| {
-        let mut grid = [[[None; HOURS]; 2]; 2];
+        let mut grid = [[[None; HOURS]; 2]; REGIONS.len()];
         let csv = crate::asset_codec::inflate_zlib_str(REPORTED);
         for line in csv.lines().skip(1) {
             let c: [&str; 16] = line.split(',').collect::<Vec<_>>().try_into().unwrap();
-            let r = REGIONS.iter().position(|r| r.ba == c[0]).unwrap();
+            let r = PLACES
+                .iter()
+                .position(|p| p.id.eq_ignore_ascii_case(c[0]))
+                .unwrap();
             let d = match c[1] {
                 "2024-04-08" => 0,
                 "2024-04-01" => 1,
@@ -179,6 +259,15 @@ impl Default for Ctrl {
     }
 }
 impl Ctrl {
+    pub(crate) fn place(self) -> usize {
+        self.region
+    }
+    pub(crate) fn locate(&mut self, index: usize) {
+        let region = if index < REGIONS.len() { index } else { 0 };
+        if self.region != region {
+            self.set(Pick::Region(region), 0);
+        }
+    }
     pub(crate) fn is_3d(self) -> bool {
         true
     }
@@ -260,7 +349,16 @@ const BANK: Pane = Pane(0.083, 0.142, 0.700, 0.515);
 const SLOTS: Pane = Pane(BANK.0, BANK.3, BANK.2, 0.603);
 const TIMELINE: Pane = Pane(0.100, 0.700, 0.700, 0.896);
 const RAIL: Pane = Pane(0.724, 0.160, 0.976, 0.946);
-const TABS: Pane = Pane(0.724, 0.066, 0.976, 0.136);
+const TABS: Pane = Pane(0.724, 0.019, 0.976, 0.149);
+const COLS: usize = 3;
+const ROWS: usize = REGIONS.len().div_ceil(COLS);
+
+fn tab(i: usize) -> Pane {
+    let (x, y) = ((i % COLS) as f32, (i / COLS) as f32);
+    let a = TABS.pt(x / COLS as f32, y / ROWS as f32);
+    let b = TABS.pt((x + 0.95) / COLS as f32, (y + 0.95) / ROWS as f32);
+    Pane(a.0, a.1, b.0, b.1)
+}
 
 fn pixels(f: &PixelFb, p: Pt) -> Pt {
     (p.0 * f.w as f32, p.1 * f.h as f32)
@@ -311,9 +409,9 @@ impl Scale {
 }
 fn bank_scale(c: Ctrl) -> Scale {
     if c.delta {
-        Scale(-10_000, 10_000)
+        c.region().diff_scale
     } else {
-        Scale(-5_000, 30_000)
+        c.region().pair_scale
     }
 }
 fn history_scale(c: Ctrl) -> Scale {
@@ -621,9 +719,8 @@ fn backdrop(f: &mut PixelFb, c: Ctrl, deck: Deck, k: Inks) {
         fill(f, p, ink, 0.095);
         line(f, p.pt(0.0, 0.), p.pt(0.0, 1.), ink, 0.49);
     }
-    for i in 0..2 {
-        let tab = inset(TABS, i as f32 / 2., (i as f32 + 0.95) / 2.);
-        fill(f, tab, k.datum, if i == c.region { 0.44 } else { 0.15 });
+    for i in 0..REGIONS.len() {
+        fill(f, tab(i), k.datum, if i == c.region { 0.44 } else { 0.15 });
     }
     stage25d::draw_chamber_frame(f, k.grid, k.event);
 }
@@ -787,12 +884,12 @@ fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
         let x = TIMELINE.pt(at(hour - 1, HOURS), 1.).0 - 0.006;
         label(buf, r, (x, 0.944), &format!("{hour:02}"), fg(pal.muted));
     }
-    for (i, name) in ["ERCOT", "CAISO"].into_iter().enumerate() {
+    for (i, region) in REGIONS.iter().enumerate() {
         label(
             buf,
             r,
-            TABS.pt((i as f32 + 0.1) / 2., 0.32),
-            name,
+            tab(i).pt(0.12, 0.5),
+            region.tab,
             bold(if i == c.region {
                 pal.primary
             } else {
@@ -867,15 +964,16 @@ fn rail(buf: &mut Buffer, r: Rect, c: Ctrl) {
             0.817,
             fg(pal.muted),
         ),
-        ("BAND / ECLIPSE HOURS".into(), 0.898, fg(pal.warn)),
+        (c.region().band.into(), 0.898, fg(pal.warn)),
     ];
     for (text, y, style) in report {
         label(buf, r, (0.735, y), &text, style);
     }
 }
 fn pick_norm(p: Pt) -> Option<Pick> {
-    if let Some((x, _)) = TABS.hit(p) {
-        return Some(Pick::Region(idx(x, REGIONS.len())));
+    if let Some((x, y)) = TABS.hit(p) {
+        let i = idx(y, ROWS) * COLS + idx(x, COLS);
+        return (i < REGIONS.len()).then_some(Pick::Region(i));
     }
     if let Some((x, _)) = SLOTS.hit(p) {
         return Some(Pick::Fuel(idx(x, FUELS)));
@@ -1151,7 +1249,7 @@ mod tests {
             Some(Pick::Hour(h))
         );
         assert_eq!(pick_norm(SLOTS.pt(at(7, FUELS), 0.5)), Some(Pick::Fuel(7)));
-        assert_eq!(pick_norm(TABS.pt(0.75, 0.5)), Some(Pick::Region(1)));
+        assert_eq!(pick_norm(tab(1).pt(0.5, 0.5)), Some(Pick::Region(1)));
         c.action(WidgetOp::Tour, 12);
         assert_eq!(c.resolved(24).hour, h + 1);
         c.set(Pick::Fuel(5), 24);
@@ -1164,6 +1262,74 @@ mod tests {
         assert_eq!(c.hour, 12);
         c.action(WidgetOp::View, 25);
         assert!(c.delta);
+    }
+
+    #[test]
+    fn city_windows_use_the_reporting_clock_and_preserve_source_values() {
+        let mut c = Ctrl::default();
+        for (i, zone, he, utc, event, comparison) in [
+            (2, "CDT", 14, "2024-04-08T19:00Z", 88, 186),
+            (3, "EST", 15, "2024-04-08T20:00Z", 1325, 1708),
+            (4, "EDT", 16, "2024-04-08T20:00Z", 5074, 2880),
+            (5, "EDT", 16, "2024-04-08T20:00Z", 173, 410),
+        ] {
+            c.locate(i);
+            let (start, end) = c.region().window;
+            assert!((start..end).contains(&c.hour));
+            assert_eq!((c.place(), c.region().time_zone, c.hour + 1), (i, zone, he));
+            assert_eq!(c.day(0, c.hour).utc(), utc);
+            assert_eq!(c.pair(c.hour, 0), [Some(event), Some(comparison)]);
+            c.action(WidgetOp::Item(1), 0);
+            c.locate(i);
+            assert_eq!(c.hour, he);
+        }
+        c.action(WidgetOp::Tab(1), 0);
+        assert_eq!(c.place(), 0);
+    }
+
+    #[test]
+    fn tab_labels_are_clickable_on_the_minimum_canvas() {
+        let r = Rect::new(4, 2, 88, 25);
+        let a = canvas(r).unwrap();
+        let mut buf = Buffer::empty(r);
+        labels(&mut buf, a, Ctrl::default());
+        for (i, region) in REGIONS.iter().enumerate() {
+            let (x, y) = tab(i).pt(0.12, 0.5);
+            let left = a.x + (x * f32::from(a.width)) as u16;
+            let top = a.y + (y * f32::from(a.height)) as u16;
+            for (k, ch) in region.tab.chars().enumerate() {
+                let col = left + k as u16;
+                assert_eq!(buf[(col, top)].symbol(), ch.to_string());
+                assert_eq!(
+                    pick_with_ctrl(r, col, top, Ctrl::default(), 0),
+                    Some(Pick::Region(i))
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn no_prism_overflows_its_region_scale() {
+        for region in 0..REGIONS.len() {
+            for delta in [false, true] {
+                let c = Ctrl {
+                    region,
+                    delta,
+                    ..Ctrl::default()
+                };
+                let Scale(lo, hi) = bank_scale(c);
+                for hour in 0..HOURS {
+                    for fuel in 0..FUELS {
+                        assert!(
+                            c.readings(hour, fuel)
+                                .into_iter()
+                                .flatten()
+                                .all(|n| (lo..=hi).contains(&n))
+                        );
+                    }
+                }
+            }
+        }
     }
 
     #[test]

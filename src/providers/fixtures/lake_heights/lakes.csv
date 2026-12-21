@@ -1,0 +1,80 @@
+id,name,region,lake_id,ne_id
+titicaca,Lake Titicaca,Peru / Bolivia,6640022783,1159113279
+baikal,Lake Baikal,Russia,3220495563,1159113127
+victoria,Lake Victoria,Uganda / Kenya / Tanzania,1720004433,1159113191
+tahoe,Lake Tahoe,"California / Nevada, US",7730001053,1159106907
+taupo,Lake Taupo,New Zealand,5710004693,1159127099
+garda,Lake Garda,Italy,2140010663,1159116699
+itaipu,Itaipu Reservoir,Brazil / Paraguay,6420321843,1159125135
+north-aral,North Aral Sea,Kazakhstan,4620094823,1729982865
+biwa,Lake Biwa,Japan,4130049563,1159115641
+balaton,Lake Balaton,Hungary,2270102272,1159114609
+albert,Lake Albert,Uganda / DR Congo,1720010283,1159113145
+tana,Lake Tana,Ethiopia,1720046943,1159113265
+mweru,Lake Mweru,Zambia / DR Congo,1320036033,1159113405
+bangweulu,Lake Bangweulu,Zambia,1320035403,1159113531
+kyoga,Lake Kyoga,Uganda,1720010273,1159114279
+tumba,Lake Tumba,DR Congo,1320015883,1159114657
+bunyonyi,Lake Bunyonyi,Uganda,1720003932,1159117553
+kainji,Kainji Lake,Nigeria,1420040063,1159124975
+kossou,Lake Kossou,Cote d'Ivoire,1450003703,1159125571
+hongze,Hongze Lake,China,4340964753,1159113359
+khovsgol,Lake Khovsgol,Mongolia,3220484042,1159113373
+khanka,Lake Khanka,Russia / China,4220147803,1159113423
+hulun,Hulun Lake,China,4220050753,1159113513
+taihu,Lake Tai,China,4350115813,1159113611
+nam-co,Nam Co,"Tibet, China",4910036843,1159113637
+bosten,Bosten Lake,China,4820026673,1159113927
+khar-us,Khar-Us Lake,Mongolia,3610020603,1159114107
+taymyr,Lake Taymyr,Russia,3311353493,1159114189
+uvs,Uvs Lake,Mongolia / Russia,3610019913,1159126709
+qinghai,Qinghai Lake,China,4320000782,1159126725
+alakol,Lake Alakol,Kazakhstan,4630060642,1159126789
+vanern,Lake Vanern,Sweden,2440022513,1159113235
+peipus,Lake Peipus,Estonia / Russia,2420223933,1159113563
+pielinen,Lake Pielinen,Finland,2430306733,1159113873
+neagh,Lough Neagh,"Northern Ireland, UK",2340009363,1159114155
+vattern,Lake Vattern,Sweden,2440072192,1159114173
+malaren,Lake Malaren,Sweden,2440224732,1159122891
+oulujarvi,Lake Oulujarvi,Finland,2430231573,1159123301
+manapouri,Lake Manapouri,New Zealand,5720002473,1159127183
+rotorua,Lake Rotorua,New Zealand,5710000532,1159127233
+wairarapa,Lake Wairarapa,New Zealand,5710007353,1159127249
+wyangala,Wyangala Reservoir,"New South Wales, Australia",5640024423,1159125559
+burrendong,Burrendong Reservoir,"New South Wales, Australia",5640041303,1159125863
+gordon,Lake Gordon,"Tasmania, Australia",5690005153,1159122971
+llanquihue,Lake Llanquihue,Chile,6610156233,1159113343
+ranco,Lake Ranco,Chile,6620002583,1159114631
+san-martin,Lake San Martin / O'Higgins,Argentina / Chile,6610112613,1159116627
+musters,Lake Musters,Argentina,6530037053,1159117977
+rupanco,Lake Rupanco,Chile,6620002553,1159118013
+barra-bonita,Barra Bonita Reservoir,Brazil,6420321833,1159123497
+tucurui,Tucurui Reservoir,Brazil,6240098313,1159125177
+rincon-del-bonete,Rincon del Bonete,Uruguay,6410063653,1159125767
+nicaragua,Lake Nicaragua,Nicaragua,7530096743,1159106791
+chapala,Lake Chapala,Mexico,7710032962,1159107251
+enriquillo,Lake Enriquillo,Dominican Republic,7640002812,1159126465
+superior,Lake Superior,US / Canada,7250202733,1159112991
+michigan,Lake Michigan,US,7250080513,1159113005
+huron,Lake Huron,US / Canada,7250113933,1159113021
+erie,Lake Erie,US / Canada,7250092313,1159106757
+ontario,Lake Ontario,US / Canada,7250160143,1159106765
+saint-clair,Lake Saint Clair,US / Canada,7250093653,1159106775
+okeechobee,Lake Okeechobee,"Florida, US",7320057063,1159106781
+oneida,Oneida Lake,"New York, US",7250161903,1159106881
+iliamna,Iliamna Lake,"Alaska, US",8110863063,1159106893
+winnebago,Lake Winnebago,"Wisconsin, US",7250051493,1159106917
+keuka,Keuka Lake,"New York, US",7250133153,1159106979
+cayuga,Cayuga Lake,"New York, US",7250130173,1159106997
+flathead,Flathead Lake,"Montana, US",7820057683,1159107217
+winnipesaukee,Lake Winnipesaukee,"New Hampshire, US",7310143403,1159107675
+great-salt,Great Salt Lake,"Utah, US",7730013832,1159126421
+salton,Salton Sea,"California, US",7720002402,1159126453
+great-slave,Great Slave Lake,Canada,8220812383,1159106729
+wollaston,Wollaston Lake,Canada,7110461282,1159106809
+reindeer,Reindeer Lake,Canada,7110445003,1159106817
+nipigon,Lake Nipigon,Canada,7250292303,1159106833
+athabasca,Lake Athabasca,Canada,8222417333,1159106863
+nettilling,Nettilling Lake,Canada,8520750352,1159106925
+dubawnt,Dubawnt Lake,Canada,8320784523,1159106935
+nipissing,Lake Nipissing,Canada,7250533142,1159107053

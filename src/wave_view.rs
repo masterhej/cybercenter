@@ -17,6 +17,10 @@ use crate::{
 use ratatui::{buffer::Buffer, layout::Rect};
 use std::{f32::consts::TAU, sync::Arc};
 
+mod places;
+pub(crate) use places::PLACES;
+
+const ARCHIVE: &str = "NOAA NDBC / archive / 2026-12-21";
 const NOTICE: &str = "OBSERVED / NOT A FORECAST";
 const CYCLE: u64 = 96;
 type Point = (f32, f32);
@@ -41,8 +45,7 @@ pub(crate) fn render(buf: &mut Buffer, area: Rect, state: &SceneState) {
         return;
     };
     let wide = area.width >= 96 && area.height >= 24;
-    let cached = snap.is_some_and(|s| s.error.is_some());
-    let mut body = station(buf, area, state, &report.station, last, cached);
+    let mut body = station(buf, area, state, &report.station, last, snap);
     if state.tiled && (area.height < 12 || area.width < 30) && body.height >= 2 {
         let lines = body.height.saturating_sub(2).min(2);
         compact(
@@ -136,17 +139,26 @@ fn station(
     state: &SceneState,
     id: &str,
     last: &WaveSample,
-    cached: bool,
+    snapshot: Option<&Snapshot>,
 ) -> Rect {
-    let name = if id == WAVE_DEFAULT_STATION && bar.width >= 64 {
-        " / SAN FRANCISCO"
-    } else {
-        ""
-    };
+    let name = PLACES
+        .iter()
+        .find(|p| p.id == id)
+        .map_or_else(String::new, |p| {
+            format!(" / {}", p.name.to_ascii_uppercase())
+        });
     let source = if state.demo { "DEMO" } else { "NDBC" };
     let label = format!("{source} / {}{name}", plot::source(id, state.ascii));
     let age = state.clock.saturating_sub(last.time) / 60;
-    let (status, ink) = freshness(last, state.demo, cached, age);
+    let cached = snapshot.is_some_and(|s| s.error.is_some());
+    let (status, ink) = if state.demo && snapshot.is_some_and(|s| s.source == ARCHIVE) {
+        (
+            format!("Archive 2026-12-21 {}Z", plot::utc(last.time)),
+            MUTED,
+        )
+    } else {
+        freshness(last, state.demo, cached, age)
+    };
     plot::heading(buf, bar, &label, &status, ink)
 }
 
@@ -845,6 +857,30 @@ fn wire(g: &mut BrailleGrid, last: &WaveSample, tick: u64) {
     }
 }
 pub(crate) fn demo(snap: &mut Snapshot, widget: &Widget) {
+    static DATA: std::sync::OnceLock<std::collections::BTreeMap<String, Arc<WaveReport>>> =
+        std::sync::OnceLock::new();
+    if let Some(id) = widget.wave_station.as_deref() {
+        let Some(report) = DATA
+            .get_or_init(|| {
+                let bytes = include_bytes!("providers/fixtures/coastal/waves.json.zlib");
+                serde_json::from_slice(&crate::asset_codec::inflate_zlib(bytes)).unwrap()
+            })
+            .get(id.trim())
+        else {
+            snap.wave = None;
+            snap.source = ARCHIVE.into();
+            snap.error = Some(format!("No archive for station {id}"));
+            return;
+        };
+        snap.observed = report.hours.iter().flatten().next_back().unwrap().time;
+        snap.source = ARCHIVE.into();
+        snap.lines
+            .push(format!("Station {} / wave observations", report.station));
+        snap.wave = Some(Arc::clone(report));
+        return;
+    }
+    snap.source = "LOCAL DISPLAY DATA // Simulated wave observations".into();
+    snap.observed = 0;
     const END: u64 = 1_791_072_000;
     let hours = std::array::from_fn(|i| {
         if matches!(i, 8 | 9) {
@@ -860,12 +896,7 @@ pub(crate) fn demo(snap: &mut Snapshot, widget: &Widget) {
     });
     snap.lines.push("Simulated wave observations".into());
     snap.wave = Some(Arc::new(WaveReport {
-        station: widget
-            .wave_station
-            .as_deref()
-            .map(str::trim)
-            .unwrap_or(WAVE_DEFAULT_STATION)
-            .into(),
+        station: WAVE_DEFAULT_STATION.into(),
         hours,
     }));
 }
@@ -875,6 +906,42 @@ mod tests {
     use super::*;
     use crate::coastal_view::tests::{check_modes, frame, pixels, scene};
     use std::collections::BTreeMap;
+
+    #[test]
+    fn station_demos_have_local_readings_and_no_fabricated_period_or_direction() {
+        assert_eq!(PLACES[0].id, WAVE_DEFAULT_STATION);
+        let mut widget = Widget::new(crate::scenes::Kind::WaveWatch, &Default::default());
+        for place in PLACES {
+            let mut snap = Snapshot::default();
+            widget.wave_station = Some(place.id.into());
+            demo(&mut snap, &widget);
+            let report = snap.wave.unwrap();
+            assert_eq!(report.station, place.id);
+            assert_eq!(snap.source, ARCHIVE);
+            assert!(report.hours.iter().flatten().count() >= 12);
+        }
+        let mut snap = Snapshot::default();
+        widget.wave_station = Some("62107".into());
+        demo(&mut snap, &widget);
+        let last = snap.wave.as_ref().unwrap().hours[23].unwrap();
+        assert_eq!(last.meters, 2.6);
+        assert_eq!(last.dom_period, None);
+        assert_eq!(last.from_deg, None);
+        let snapshots = BTreeMap::from([("wave".into(), snap)]);
+        let (screen, _) = frame(render, &scene(&snapshots), 80, 24);
+        assert!(screen.contains("DEMO / 62107 / SEVENSTONES LIGHTSHIP"));
+        assert!(screen.contains("Archive 2026-12-21"));
+    }
+
+    #[test]
+    fn custom_station_does_not_relabel_the_archive() {
+        let mut widget = Widget::new(crate::scenes::Kind::WaveWatch, &Default::default());
+        widget.wave_station = Some("12345".into());
+        let mut snap = Snapshot::default();
+        demo(&mut snap, &widget);
+        assert!(snap.wave.is_none());
+        assert_eq!(snap.error.as_deref(), Some("No archive for station 12345"));
+    }
 
     fn report() -> WaveReport {
         WaveReport {

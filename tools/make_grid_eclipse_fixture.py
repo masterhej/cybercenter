@@ -2,11 +2,19 @@
 """Export reported EIA-930 observations; Python standard library only."""
 import argparse
 import csv
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-ZONES = {"ERCO": "America/Chicago", "CISO": "America/Los_Angeles"}
+# MISO reports fixed Eastern Standard Time even during daylight saving.
+ZONES = {
+    "ERCO": ZoneInfo("America/Chicago"),
+    "CISO": ZoneInfo("America/Los_Angeles"),
+    "SWPP": ZoneInfo("America/Chicago"),
+    "MISO": timezone(timedelta(hours=-5), "EST"),
+    "PJM": ZoneInfo("America/New_York"),
+    "ISNE": ZoneInfo("America/New_York"),
+}
 DATES = {"04/01/2024": "2024-04-01", "04/08/2024": "2024-04-08"}
 FUELS = {
     "solar": "Solar",
@@ -26,6 +34,17 @@ TOTALS = {
 }
 TIMESTAMP = "%m/%d/%Y %I:%M:%S %p"
 FIELDS = ["ba", "date", "hour_ending", "utc_end", *FUELS, *TOTALS]
+COLUMNS = {name: f"Net Generation (MW) from {fuel}" for name, fuel in FUELS.items()} | TOTALS
+
+
+def utc_end(row, ba, date, hour):
+    local = datetime.strptime(row["Local Time at End of Hour"], TIMESTAMP)
+    expected_local = datetime.fromisoformat(date) + timedelta(hours=hour)
+    utc = datetime.strptime(row["UTC Time at End of Hour"], TIMESTAMP)
+    expected_utc = local.replace(tzinfo=ZONES[ba]).astimezone(timezone.utc)
+    if local != expected_local or utc != expected_utc.replace(tzinfo=None):
+        raise ValueError(f"unexpected local/UTC hour-ending pair: {ba}, {date}, {hour}")
+    return utc
 
 
 def export(source: Path, output: Path) -> None:
@@ -36,18 +55,12 @@ def export(source: Path, output: Path) -> None:
             if ba not in ZONES or local_date not in DATES:
                 continue
             date, hour = DATES[local_date], int(row["Hour Number"])
-            local = datetime.strptime(row["Local Time at End of Hour"], TIMESTAMP)
-            expected_local = datetime.fromisoformat(date) + timedelta(hours=hour)
-            utc = datetime.strptime(row["UTC Time at End of Hour"], TIMESTAMP)
-            expected_utc = local.replace(tzinfo=ZoneInfo(ZONES[ba])).astimezone(ZoneInfo("UTC"))
-            if local != expected_local or utc != expected_utc.replace(tzinfo=None):
-                raise ValueError(f"unexpected local/UTC hour-ending pair: {ba}, {date}, {hour}")
+            utc = utc_end(row, ba, date, hour)
             key = ba, date, hour
             if key in found or not 1 <= hour <= 24:
                 raise ValueError(f"duplicate/out-of-range record: {key}")
             record = dict(ba=ba, date=date, hour_ending=hour, utc_end=utc.strftime("%Y-%m-%dT%H:%MZ"))
-            columns = {name: f"Net Generation (MW) from {fuel}" for name, fuel in FUELS.items()} | TOTALS
-            for name, col in columns.items():
+            for name, col in COLUMNS.items():
                 field = row[col].strip()
                 record[name] = int(field.replace(",", "")) if field else ""
             found[key] = record

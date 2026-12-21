@@ -20,7 +20,7 @@
  ┃      .              |                              ... ..  . ..          ..┃
  ┃   27                |                                           .. ..      ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
- 6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
- A/D Radar  W/S 15 min  V Measure  T Tour  F Night  +/- Layer  E Back     ▸ RUN
+ 6 channels ─p  Eisberg   1/48───────────────────────────── < PgUp  1/3  PgDn >
+ p Places  A/D Radar  W/S 15 min  V Measure  T Tour  F Night  +/- Layer   ▸ RUN
 
-Styled buffer FNV: 899288574bd89ee8
+Styled buffer FNV: 31ce8ecc4970e380

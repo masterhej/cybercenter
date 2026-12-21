@@ -1,0 +1,178 @@
+# Run cybercenter --demo --config examples/reef-atlas.toml
+# Use [ and ] to visit the Great Barrier Reef. Compare readings because each site uses its own two-year scale.
+version = 3
+theme = "arctic_radar"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "world-reefs"
+name = "Coral Reef Watch"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "world-reefs-1"
+kind = "coral_thermal_memory"
+place = "puerto_rico"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "world-reefs-2"
+kind = "coral_thermal_memory"
+place = "florida_keys"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "world-reefs-3"
+kind = "coral_thermal_memory"
+place = "hawaii"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "world-reefs-4"
+kind = "coral_thermal_memory"
+place = "maldives"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "world-reefs-5"
+kind = "coral_thermal_memory"
+place = "fiji"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "world-reefs-6"
+kind = "coral_thermal_memory"
+place = "gbr_central"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards]]
+id = "coral-sea"
+name = "Great Barrier Reef"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "coral-sea-1"
+kind = "coral_thermal_memory"
+place = "gbr_far_northern"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "coral-sea-2"
+kind = "coral_thermal_memory"
+place = "gbr_northern"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "coral-sea-3"
+kind = "coral_thermal_memory"
+place = "gbr_central"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "coral-sea-4"
+kind = "coral_thermal_memory"
+place = "gbr_southern"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "coral-sea-5"
+kind = "coral_thermal_memory"
+place = "northern_coral_sea"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "coral-sea-6"
+kind = "coral_thermal_memory"
+place = "southern_coral_sea"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

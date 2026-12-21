@@ -1,4 +1,4 @@
-"""Clip Natural Earth 1:10m (v5.1.1) land to Cascadia or Harbor Basin."""
+"""Clip Natural Earth 1:10m (v5.1.1) land to Cascadia."""
 import argparse
 import hashlib
 import io
@@ -9,7 +9,6 @@ import shapefile
 from shapely.geometry import box, shape
 
 SECTORS = [(-125.25, 47.95, -121.85, 49.60, 0.0035)]
-HARBOR = [(19.5, 58.4, 28.7, 61.8, 0.005)]
 digest = "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc"
 
 def rings(geom):
@@ -43,6 +42,5 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", type=Path)
     parser.add_argument("destination", type=Path)
-    parser.add_argument("--harbor", action="store_true")
     args = parser.parse_args()
-    make(args.archive, args.destination, HARBOR if args.harbor else SECTORS)
+    make(args.archive, args.destination)

@@ -3,7 +3,7 @@
 <h1>C Y B E R C E N T E R</h1>
 
 <p><strong>A native HiDPI Linux, macOS &amp; Windows terminal control wall.</strong><br>
-112 channels across 10 topics and 39 collections powered by the SIMD/multi-threaded <strong>HOLOCORE v3</strong> Kitty GPU + Braille pixel engine — combining beyond-<code>btop</code> 6-page hardware telemetry, live multi-city weather &amp; Doppler storm radar, live commercial AIS shipping radar, real-time PipeWire/PulseAudio/Core Audio/WASAPI DSP, local operator &amp; SRE diagnostics, keyless planetary/space/earth/cyber/RF feeds, <strong>BLACK BOX Chrono-DVR</strong> time-travel scrubbing, <strong>SYNAPSE LENS</strong> cross-channel brushing, and volumetric GPU visualizers in one zero-dependency native Rust binary.<br>
+116 channels across 10 topics and 42 collections powered by the SIMD/multi-threaded <strong>HOLOCORE v3</strong> Kitty GPU + Braille pixel engine — combining beyond-<code>btop</code> 6-page hardware telemetry, live multi-city weather &amp; Doppler storm radar, live commercial AIS shipping radar, real-time PipeWire/PulseAudio/Core Audio/WASAPI DSP, local operator &amp; SRE diagnostics, keyless planetary/space/earth/cyber/RF feeds, <strong>BLACK BOX Chrono-DVR</strong> time-travel scrubbing, <strong>SYNAPSE LENS</strong> cross-channel brushing, and volumetric GPU visualizers in one zero-dependency native Rust binary.<br>
 By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com"><strong>CYBERFRACTURE.COM</strong></a>.</p>
 
 <p>
@@ -14,7 +14,7 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
 
 <p>
   <a href="https://github.com/masterhej/cybercenter/releases"><img src="https://img.shields.io/github/downloads/masterhej/cybercenter/total?label=Downloads&amp;color=2dd4bf" alt="Total Downloads"></a>
-  <img src="https://img.shields.io/badge/Channels-112_Built--In-10b981" alt="112 Built-In Channels">
+  <img src="https://img.shields.io/badge/Channels-116_Built--In-10b981" alt="116 Built-In Channels">
   <img src="https://img.shields.io/badge/Rust-1.99%2B-f97316?logo=rust&amp;logoColor=white" alt="Rust 1.99+">
   <img src="https://img.shields.io/badge/Linux-x86__64%20%7C%20aarch64-22c55e?logo=linux&amp;logoColor=white" alt="Linux x86_64 and aarch64">
   <img src="https://img.shields.io/badge/macOS-Apple_Silicon-64748b?logo=apple&amp;logoColor=white" alt="macOS Apple Silicon">
@@ -26,7 +26,7 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
   <img src="docs/shot-control-wall.png" width="100%" alt="Home with the topic directory and six channels including Global Tracking and Weather Radar">
 </a>
 
-<p><a href="#find-a-channel"><strong>Find a channel</strong></a> &nbsp;·&nbsp; <a href="docs/channel-index.md">Browse all 112 channels</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
+<p><a href="#find-a-channel"><strong>Find a channel</strong></a> &nbsp;·&nbsp; <a href="docs/channel-index.md">Browse all 116 channels</a> &nbsp;·&nbsp; <a href="docs/places.md">Browse places</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
 
 <details>
 <summary>Watch the v1.12.0 showcase with the earlier dashboard</summary>
@@ -52,7 +52,9 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
 
 ## Quick Start
 
-Run `cybercenter --version` to check the installed release. Use `cybercenter --demo` to explore the Library offline. Press `/`, type `ship` and press Enter to try Shipping. Use `--ascii` on minimal terminals, `Z` for controls and `Q` `Q` to quit.
+Run `cybercenter --version` to check the installed release. Start `cybercenter --demo` to explore offline. Press `/` and type `ship` to open Shipping. Use `--ascii` on minimal terminals, `Z` for controls and `Q` `Q` to quit.
+
+The v1.14.0 downloads predate [Places](#find-a-place). To try it from this checkout, run `cargo run --locked -- --demo`, press `p` and type `Lake Erie`.
 
 > [!IMPORTANT]
 > Upgrading from an unversioned, v1 or v2 installed config? The first normal launch saves a backup as `config.toml.bak` and **replaces all old dashboards, per-widget settings and channel enablement** with the new defaults. Global preferences carry over. Version 3 configs keep their desks. To try the Library separately, pass `--config config.example.toml`. Saved edits go to the selected file. See [how upgrades work](docs/channel-library.md#configuration-and-upgrades).
@@ -94,6 +96,8 @@ cargo build --release
 ./target/release/cybercenter
 ```
 
+For a smaller local test build on Linux or macOS, run `CARGO_INCREMENTAL=0 CARGO_PROFILE_TEST_DEBUG=0 cargo test --locked --all-targets`. This skips incremental caches and debug symbols for that run. `cargo clean --profile dev` clears development and test outputs in this checkout. A copy installed in `~/.local/bin` stays available.
+
 ### Launch Modes & Ready-Made Observatory Desks
 
 ```bash
@@ -110,13 +114,18 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 
 | Desk Config | What It Opens |
 | --- | --- |
+| [`examples/water-atlas.toml`](examples/water-atlas.toml) | Six desks covering Lake Erie, world rivers, the Rhine, monthly and quarterly port traffic and ocean drifters. Switch with `[` and `]`. |
+| [`examples/rd6-rebuilt-archives.toml`](examples/rd6-rebuilt-archives.toml) | Press `]` to move from Coral Thermal Memory to Ethanol Flow and Stock, then Real GDP Expenditure. [Controls and data notes](docs/observatories.md#coral-fuel-and-gdp) |
+| [`examples/reef-atlas.toml`](examples/reef-atlas.toml) | Compare six coral regions on one date. Press `]` to zoom in on the Great Barrier Reef and the Coral Sea. |
+| [`examples/ethanol-districts.toml`](examples/ethanol-districts.toml) | View the US total and all five fuel supply districts on the same Friday. |
+| [`examples/swot-water.toml`](examples/swot-water.toml) | **SWOT Water Levels** starts on Lake Victoria. Press `p` for other lakes and rivers. |
 | [`examples/mars-relief-desk.toml`](examples/mars-relief-desk.toml) | NASA MGS MOLA 16-ppd **Mars 3D Relief** (`Olympus Mons` & `Hebes Chasma`) |
 | [`examples/eclipse-desk.toml`](examples/eclipse-desk.toml) | NASA GSFC **Solar Eclipse Shadow** (`2027-08-02 Total` & `2027-02-06 Annular`) |
-| [`examples/dart-desk.toml`](examples/dart-desk.toml) | NOAA **DART Deep-Ocean Tsunami Array** (live Cascadia buoys / 2011 Tohoku M9.1) |
-| [`examples/sounding-desk.toml`](examples/sounding-desk.toml) | Global **Atmospheric Radiosonde** Skew-T/Log-P + Wind Barbs + 3D Wind Spiral |
-| [`examples/drifter-desk.toml`](examples/drifter-desk.toml) | NOAA AOML **Global Ocean Drifters** (live Iridium SBD / 2012 Atlantic eddy) |
+| [`examples/dart-desk.toml`](examples/dart-desk.toml) | **DART Tsunami** with eleven regional buoy groups and the March 2011 Tōhoku event |
+| [`examples/sounding-desk.toml`](examples/sounding-desk.toml) | **Radiosonde** Skew-T profiles, wind barbs and 3D wind spirals across 15 regional groups |
+| [`examples/drifter-desk.toml`](examples/drifter-desk.toml) | NOAA AOML **Global Ocean Drifters** (53 live regions and the 2012 Atlantic eddy) |
 | [`examples/flyby-desk.toml`](examples/flyby-desk.toml) | NASA/JPL **Asteroid Flyby** 3D NEO Corridor + Apophis 2029 reference |
-| [`examples/magnetometer-desk.toml`](examples/magnetometer-desk.toml) | USGS **Ground Magnetometers** (`CMO`/`BOU`/`TUC`, 3D Hodogram & GIC `dB/dt`) |
+| [`examples/magnetometer-desk.toml`](examples/magnetometer-desk.toml) | **Magnetometers** with five USGS station groups, 3D hodogram and rate of magnetic change |
 | [`examples/earth-rotation-desk.toml`](examples/earth-rotation-desk.toml) | USNO/IERS Bulletin A **Earth Rotation** (polar wobble gimbal & 3D Chandler helix) |
 | [`examples/aurora-desk.toml`](examples/aurora-desk.toml) | NOAA SWPC **OVATION Auroral Oval** dual-pole observatory |
 | [`examples/earth-contact-desk.toml`](examples/earth-contact-desk.toml) | NASA DSCOVR **Earth L1 EPIC** sunlit full-disc photography & timelapse |
@@ -126,20 +135,20 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 | [`examples/solar-butterfly-desk.toml`](examples/solar-butterfly-desk.toml) | NASA Marshall **Solar Butterfly** 140-year sunspot spectrogram & 3D Solar Magnetic Dynamo |
 | [`examples/saturn-occultation-desk.toml`](examples/saturn-occultation-desk.toml) | Cassini UVIS **Saturn Rings** 3D optical-depth ring system & EUV occultation laser |
 | [`examples/subsurface-lab.toml`](examples/subsurface-lab.toml) | Mars Perseverance **RIMFAX Jezero GPR** 3D trench & **Apollo 15/17** lunar thermal boreholes |
-| [`examples/ocean-cargo.toml`](examples/ocean-cargo.toml) | Live **Ocean Cargo Radar** (Kystverket Norway & Fintraffic Gulf of Finland AIS + NOAA US shipping lanes) |
-| [`examples/canyon-relief.toml`](examples/canyon-relief.toml) | NOAA ETOPO 2022 **Seafloor Canyon Atlas** (drag-orbit 3D Monterey & Hudson submarine canyons + transects) |
+| [`examples/ocean-cargo.toml`](examples/ocean-cargo.toml) | **Ocean Cargo Radar** with eight live AIS sectors and 19 US replays |
+| [`examples/canyon-relief.toml`](examples/canyon-relief.toml) | **Seafloor Canyon Atlas** with 18 NOAA ETOPO terrain windows |
 | [`examples/polar-ice-desk.toml`](examples/polar-ice-desk.toml) | NOAA/NSIDC **Polar Ice Observatory** (paired Arctic & Antarctic 25 km concentration + seasonal extent bands) |
-| [`examples/ridgecrest.toml`](examples/ridgecrest.toml) | USGS 2019 **Ridgecrest Rupture Replay** (drag-orbit 3D finite-fault slip prism & 1,800-event aftershock catalog) |
+| [`examples/ridgecrest.toml`](examples/ridgecrest.toml) | **Earthquake Rupture Replay** with 27 USGS finite-fault models and first-week catalogs |
 | [`examples/transit-lab.toml`](examples/transit-lab.toml) | NASA Kepler **Transit Lab** (Q2 DR25 phase-folded light curves, event waterfall & transit optic) |
 | [`examples/whodis-desk.toml`](examples/whodis-desk.toml) | **Whodis v2.6.0** Domain, IP, CIDR & ASN Investigation Deck (`Schema v6`, 4×4 Hardening Matrix & Pivot Graph) |
-| [`examples/harbor-basin.toml`](examples/harbor-basin.toml) | Live Fintraffic **Harbor Basin** Baltic AIS radar & Kelvin wake model basin |
+| [`examples/harbor-basin.toml`](examples/harbor-basin.toml) | **Harbor Basin** with Finnish and Norwegian AIS and a Kelvin wake model |
 | [`examples/solar-radio.toml`](examples/solar-radio.toml) | NASA Wind/WAVES RAD2 **Solar Radio Replay** (May 2024 G5 3D spectrogram & cross-sections) |
 | [`examples/aerosol-prism.toml`](examples/aerosol-prism.toml) | NASA AERONET V3 **Aerosol Prism** (5-band 340–1020 nm 3D optical bench & dispersion prism) |
-| [`examples/grid-eclipse.toml`](examples/grid-eclipse.toml) | U.S. EIA-930 **Eclipse Grid Replay** (Apr 8, 2024 ERCOT/CAISO 3D fuel deck & eclipse curve) |
-| [`examples/wave-spectrum.toml`](examples/wave-spectrum.toml) | NOAA NDBC 46026 **Wave Spectrum Replay** (47-band 3D spectral waterfall & swell/wind-sea slice) |
-| [`examples/kilauea-pressure.toml`](examples/kilauea-pressure.toml) | 2018 EarthScope **Kilauea Pressure Replay** (400 Hz Fissure 8 & Summit 3D infrasound relief + RMS) |
-| [`examples/cascadia-gps.toml`](examples/cascadia-gps.toml) | 1999 NGL **Cascadia GPS Replay** (slow-slip silent earthquake 3D coastline vector table + E/N/U strips) |
-| [`examples/sierra-snow.toml`](examples/sierra-snow.toml) | USGS 3DEP + USDA SNOTEL **Sierra Snowpack Replay** (3D mountain cutaway + paired WY22/WY23 snow towers) |
+| [`examples/grid-eclipse.toml`](examples/grid-eclipse.toml) | **Eclipse Grid Replay** covers the April 2024 eclipse at six US grid operators |
+| [`examples/wave-spectrum.toml`](examples/wave-spectrum.toml) | **Wave Spectrum Replay** with paired wind-wave and swell records from 24 NDBC buoys |
+| [`examples/kilauea-pressure.toml`](examples/kilauea-pressure.toml) | **Volcano Infrasound** compares pressure recordings from Hawaiʻi and Alaska |
+| [`examples/cascadia-gps.toml`](examples/cascadia-gps.toml) | **GPS Displacement Replay** with 13 groups of four stations each |
+| [`examples/sierra-snow.toml`](examples/sierra-snow.toml) | **Snowpack Replay** with USGS 3DEP terrain and 56 USDA SNOTEL stations |
 | [`examples/wasp39.toml`](examples/wasp39.toml) | JWST NIRISS + Hubble WFC3 **WASP-39b Transmission Desk** (3D native-bin rails, error crosses & magnifier) |
 | [`examples/supernova.toml`](examples/supernova.toml) | Palomar ZTF Type Ia DR1 **Supernova Color Replay** (3D signed `g/r/i` photometry chamber & S/N mode) |
 | [`examples/research-wall.toml`](examples/research-wall.toml) | Two-desk 12-widget **HOLOCORE GPU Research Wall** (`[` / `]` flips desks) |
@@ -163,9 +172,25 @@ Press `/`, type `ship` and press **Enter**. The wall switches to **Ocean Cargo R
 - **Make it yours** with `R`. Replace a Home slot or save an independent copy of a collection. Press `H` for Home and `Backspace` for the previous wall.
 - **See the whole wall** with `V` to cycle to Command Grid. Each instrument keeps its plot or character effect as the panes shrink. See the [grid graphics guide](docs/grid-graphics.md) for the per-channel review, terminal modes and smallest supported sizes.
 
-Try `ports` for **Panama Canal Replay** and **Port of LA Container Flow**, available under both Ocean and Logistics. Search `cern` for **Collision Spectrum** or `bird migration` for **Night Migration Radar**. The [archive viewer guide](docs/observatories.md) links the data, presets and controls for all 21 additions.
+Try `ports` for **Canals & Locks Replay** and **Port Container Flow**, available under both Ocean and Logistics. Search `cern` for **Collision Spectrum** or `bird migration` for **Night Migration Radar**. The [archive viewer guide](docs/observatories.md) covers presets, data and controls.
 
 See the [complete channel index](docs/channel-index.md) and the [Library guide](docs/channel-library.md) for navigation, upgrades and how to add channels.
+
+## Find a place
+
+Press lowercase **`p`** on a wall or inside an instrument. **Tab** switches between one channel and all places. Search for a name, station ID or topic. Try `Rhine`, `ports Rotterdam` or `shipping Bergen`. Add `live` or `archive` to filter. The preview uses local data. **Enter** saves the location and **Esc** backs out.
+
+| Look around Lake Erie | Save a six-channel desk |
+| --- | --- |
+| [![Nearby gauges, ice, satellite passes and shipping around Lake Erie](docs/shot-places.png)](docs/shot-places.png) | [![Lake Erie Command Grid with ice, storm, satellite, traffic, river and lock observations](docs/shot-erie-desk.png)](docs/shot-erie-desk.png) |
+
+1. Search `Lake Erie`. Press **F2** for nearby places. Type `river` to find gauges and replays by distance. Press F2 again to return.
+2. Mark each place you want with **F3**. Use `Ctrl+U` to clear the search and keep your marks.
+3. Press **Enter** to review the desk, give it a name and press **Enter** to save. You can compare several sites on the same channel. Your Home layout stays intact.
+
+The [Places directory](docs/places.md) has **3,699 selections in 38 channels**. A selection can be a station, an array or an entire region. Search `Puerto Rico coral` for the reef calendars, `Iowa ethanol` for the Midwest supply district or `Fiji drifters` for buoy tracks across the date line.
+
+Browse [all locations and sources](docs/places.md) and [coverage and data quality](docs/location-sources.md). The [source index](docs/feed-survey.csv) connects 2,238 links to the channels that use them. The [research queue](docs/next-stage.md) lists potential additions.
 
 ## High-Resolution Gallery (HOLOCORE v3 GPU)
 
@@ -191,21 +216,22 @@ See the [complete channel index](docs/channel-index.md) and the [Library guide](
 | **Real-Time Audio DSP Deck** | Native PipeWire/PulseAudio (Linux), Core Audio (macOS), and WASAPI (Windows) capture driving a 7-mode analyzer (`Waveform`, `512-pt FFT`, `L×R XY Phase Goniometer`, `64-Band HDR Waterfall`, `360° Polar Radar`, `Dual VU+RTA`, `3D Wave Terrain`) plus cross-channel audio reactivity. |
 | **Two-Stage WASD Focus & Pluggable Top Bar** | Left-hand `WASD` + arrow navigation with clean `Mainframe → Widget → Fullscreen` engagement (`E`/`Enter`, `Esc`), click-to-lock target tracking across every touring channel, and a flush 1-row HOLOCORE Top Bar with an optional vendor-neutral local **Usage HUD** (off by default; bring your own JSON snapshot or local script). |
 | **BLACK BOX DVR · SYNAPSE LENS · Optical Post-FX** | `Ctrl+R` opens an in-memory 32 MiB byte-accounted **Chrono-DVR** ring to scrub/replay snapshots and export compressed `CCR1` cassettes; **SYNAPSE LENS** links clicked/selected IPs, ASNs, prefixes, PIDs, domains, and MMSIs across panes (`Shift+Y` OSC-52 copies safe read-only commands); opt-in **P31 CRT Phosphor Afterglow** (`Shift+P`) & **2.5× Optical Focus Loupe** (`Shift+L`). |
-| **One Native Binary, Zero Bloat** | Single stripped static Linux `musl`, native macOS ARM64 Mach-O, or native Windows x64 PE executable with all 112 channels and their embedded archives — zero runtime dependencies, zero telemetry, private `0600`/user-ACL credential storage, and custom desks with 1–128 slots. |
+| **One Native Binary, Zero Bloat** | Single stripped static Linux `musl`, native macOS ARM64 Mach-O, or native Windows x64 PE executable with all 116 channels and their embedded archives — zero runtime dependencies, zero telemetry, private `0600`/user-ACL credential storage, and custom desks with 1–128 slots. |
 
 ---
 
-## All 112 Built-In Channels
+## All 116 Built-In Channels
 
-All 112 channels are available on first launch. Home starts with six. The [directory index](docs/channel-index.md) lists every topic, collection and shared path. The tables below describe the instruments by area of interest.
+All 116 channels are available on first launch. Home starts with six. The [directory index](docs/channel-index.md) lists every topic, collection and shared path. The tables below describe the instruments by area of interest.
 
-### Interactive archive viewers *(21)*
+### Interactive archive viewers *(25)*
 
 | Area | Channels |
 | --- | --- |
-| Transport and electricity | [Panama Canal Replay, Port of LA Container Flow, Passenger Rail Replay, Border Crossings, Texas Battery Clock](docs/observatories.md#transport-and-electricity) |
-| Water, terrain and ice | [Pacific Harbor Replay, Lake Erie Storm Replay, Lake Superior Ice, Tortugas Lidar Cutaway, Yosemite River Replay, Gravity Water Atlas, Soil Pulse](docs/observatories.md#water-terrain-and-ice) |
-| Climate, storms and migration | [El Niño Thermal Replay, Carbon Helix, Dome C Ice Core, Polar Ozone Soundings, Hunga Lightning Replay, Night Migration Radar](docs/observatories.md#climate-storms-and-migration) |
+| Coral, fuel and GDP | [Coral Thermal Memory, Ethanol Flow and Stock, Real GDP Expenditure](docs/observatories.md#coral-fuel-and-gdp) |
+| Transport and electricity | [Canals & Locks Replay, Port Container Flow, Passenger Rail Replay, Border Crossings, Regional Battery Clock](docs/observatories.md#transport-and-electricity) |
+| Water, terrain and ice | [SWOT Water Levels, Pacific Harbor Replay, Great Lakes Storm Replay, Great Lakes Ice, Coastal Lidar Cutaway, River Valley Replay, Gravity Water Atlas, Soil Pulse](docs/observatories.md#water-terrain-and-ice) |
+| Climate, storms and migration | [El Niño Thermal Replay, Carbon Helix, Polar Ice Cores, Ozone Soundings, Hunga Lightning Replay, Night Migration Radar](docs/observatories.md#climate-storms-and-migration) |
 | Mars and particle physics | [Mars Impact Replay, Jezero Weather, Collision Spectrum](docs/observatories.md#mars-and-particle-physics) |
 
 ### Earth, Ocean & Atmosphere Observatories *(27)*
@@ -214,31 +240,31 @@ All 112 channels are available on first launch. Home starts with six. The [direc
 | --- | --- |
 | **Mars MOLA 3D** | Authentic NASA MGS MOLA 16-ppd laser altimetry (`Olympus Mons` +21.2 km, `Hebes Chasma` −5.1 km). Drag-orbit cutaway **3D Relief** diorama block with synchronized laser transect + profile, **Topo Contour** hillshaded map with HUD landmark badges, and **Transect Lab** E–W / N–S slices (`F` switches site / MOLA shot-density mode). |
 | **Solar Eclipse** | Fred Espenak / NASA GSFC central-line ephemeris (`2027-08-02 Total 6m23s`, `2027-02-06 Annular 7m51s`, `2024-04-08 Total 4m28s`) with live `T-Nd` countdown. Drag-orbit **3D Umbra Globe** + volumetric dipole Solar Corona & Diamond-Ring / Annular Ring-of-Fire optical simulator, **Path Corridor** regional ground track, and **Eclipse Optics** duration/altitude/width bench. |
-| **DART Tsunami** | Live keyless NOAA NDBC Pacific/Cascadia bottom-pressure buoys (`46404`/`46407`/`46411`) with M2/K1 harmonic tidal detrending + `F` toggle to the authentic **2011 Tohoku M9.1** benchmark (`21418`/`21401`/`21413`). **Tsunami Wave** map with expanding physical `c=√(gH)` wavefront rings + 3 strip charts, drag-orbit **3D Bathymetry** abyssal BPR mooring risers + acoustic pings, and **Wave Spectra** arrival-lag bench. |
-| **Radiosonde** | Live keyless 00Z/12Z global upper-air soundings (Iowa Environmental Mesonet RAOB: `KUIL`/`KOAK`/`KDNR`/`KOKX`) + authentic **NOAA IGRA 2.2 June 2021 PNW Heat Dome** (`+29.3°C` at 850 hPa, preserving `-8888` `QC-REM` rows). **Skew-T + Hodo** with dry adiabats, anti-aliased meteorological wind barbs & machined polar hodograph, drag-orbit **3D Wind Spiral**, and **Thermo Profile** jet-stream bench. |
-| **Ocean Drifters** | Live keyless hourly NOAA AOML Iridium SBD real-time buoys (`SBD_RealTime`, 1,000+ global buoys with SST/SLP & derived velocities) + authentic **2012 North Atlantic Eddy** 4-buoy archive (`V` toggles **SPURS** NOAA delayed-time satellite altimetry geostrophic current comparison & heading compass). **Current Tracks**, drag-orbit **3D Ocean Globe** with Atlantic Gyre & **3D Eddy Currents Volume**, and **Velocity Roses** polar hodograph. |
+| **DART Tsunami** | Eleven trios of live NOAA NDBC pressure stations with tidal detrending where coverage allows. Press `F` to compare the Tōhoku reference. |
+| **Radiosonde** | Iowa Environmental Mesonet balloon profiles at 00/12 UTC, 51 stations in 15 groups and a NOAA IGRA June 2021 Pacific Northwest reference. |
+| **Ocean Drifters** | Choose among 53 regions, from Cape Hatteras to the Tasman Sea. One NOAA AOML Iridium SBD download supplies the nearest qualifying buoy tracks for every panel. Switch between **Current Tracks**, **3D Ocean Globe** and **Velocity Roses**. Cycle through the buoys with `F` to reach the **2012 North Atlantic** reference. There, `V` compares the drifters with NOAA satellite altimetry. |
 | **Weather Radar** | Live tropical cyclones & Doppler precipitation (RainViewer tiles decoded in pure Rust + NOAA NHC + NASA EONET + GDACS + Open-Meteo). Edge-to-edge **2D Radar** across 6 projections (`Mercator`, `Equirect`, `Ortho 3D`, `Azimuthal`, `Mollweide`, `Sinusoidal`) and drag-orbit **3D Globe** with Coriolis spiral rainbands, forecast cones, landmarks, and Orbital Hurricane PIP. |
 | **Seismology** | 5 categories (`ALL`, `QUAKES`, `VOLCANO`, `SUBSEA`, `PLATES`) combining USGS earthquakes, NASA EONET, USGS HANS, GDACS, and 1,582 embedded **PB2002** tectonic plate boundaries (`SUB`/`DIV`/`TRF`) on a drag-orbit 3D globe with P/S-wave shockwaves, 3D volcanic caldera cones, abyssal ROV sonar vents, and category-specific Orbital PIPs. |
 | **Weather** | Open-Meteo current conditions, humidity, wind, WMO codes, and 7-day GPU forecast cards across configurable cities. |
-| **Coastal Signal** | NOAA CO-OPS 6-minute observed vs predicted MLLW water levels (24h history + 12h forecast) in a HOLOCORE hydrographic chamber. |
-| **Wave Watch** | NOAA NDBC offshore wave height, dominant period, and incoming direction traces with honest gap preservation. |
-| **River Gauge** | USGS Water Data continuous 24h streamflow discharge (`ft³/s`) and gauge height (`ft`) marking provisional observations and gaps. |
+| **Coastal Signal** | Observed and predicted water levels at 180 NOAA, Norwegian and Queensland gauges. The Australian prediction series stops at the last published time. |
+| **Wave Watch** | Significant wave height, dominant period and incoming direction from 112 NOAA NDBC reporting buoys. |
+| **River Gauges & Lakes** | A day of water level or discharge at 501 stations across [12 networks](docs/location-sources.md#river-gauges-and-lakes). Each gauge identifies its units, including lake elevations, rated flow and missing measurements. |
 | **Air Quality** | Open-Meteo / CAMS ENSEMBLE current & 48h US AQI, PM2.5, and PM10 multi-city comparison. |
-| **Grid Pulse** | NESO Great Britain half-hourly carbon-intensity actuals & 48h forecast paired with a 3D HV Substation generation-mix manifold. |
+| **Grid Pulse** | Great Britain generation mix and carbon intensity, 17 regional consumption forecasts from NESO, and intensity forecasts for the two Danish electricity zones from Energinet. |
 | **Subsurface Lab** | Dual-world (`F` toggle) subsurface observatory: Mars 2020 Perseverance **RIMFAX Sol 909 Jezero Crater** 3D cutaway GPR trench + rover radar cone & **Apollo 15/17 1973** lunar borehole thermal shafts. |
-| **Harbor Basin** | Verified keyless Fintraffic Digitraffic Marine **Baltic / Finland AIS** vessel positions & metadata (15m retry backoff, 1h cache) in a 2.5D Admiralty Model Basin with physically exact **19.47° Kelvin wave V-wakes** and VTS polar rose (demo mode adds simulated quay visits). |
-| **Gamma Lab** | Keyless German BfS ODL / EURDEP ambient gamma (`μSv/h`) 3D NaI(Tl) scintillation crystal chamber, darkroom autoradiograph, and cosmic/terrestrial decade caliper. |
+| **Harbor Basin** | Commercial AIS coverage in 16 areas across Finland and Norway. Inspect ship positions and headings or switch to the modeled Kelvin wakes. The default demo includes illustrative quay visits. |
+| **Gamma Lab** | BfS hourly ambient gamma dose rates (`μSv/h`). Choose Germany, any of its 16 states or a named monitoring station. Compare the reported components and explore crystal and film simulations. |
 | **Grid Hum ENF** | Zero-network pure-Rust Goertzel **50/60 Hz Electrical Network Frequency** resonator (live mic/audio or synthetic grid load; `F` switches 50/60 Hz) with phasor synchroscope spiral & inertia pendulum. |
-| **Ocean Cargo Radar** | Live keyless commercial vessel radar pulling real-time **Kystverket** (Norway / North Sea) & **Fintraffic Digitraffic** (Gulf of Finland) Class A AIS plus **NOAA** US East/West Coast shipping lanes & replays — tactical range rings, glowing coastlines, speed-scaled course arrows, graduated trails, and magnified target inset. |
-| **Seafloor Canyon Atlas** | Authentic **NOAA NCEI ETOPO 2022** 15-arc-second bathymetry of **Monterey** & **Hudson** submarine canyons: drag-orbit 3D Z-exaggerated seafloor relief, north-up plan view, click-to-inspect grid cells, and synchronized E–W / N–S elevation transects relative to EGM2008. |
+| **Ocean Cargo Radar** | Eight live sectors using Norwegian Kystverket and Finnish Fintraffic AIS. Nineteen US sector replays use January 2025 NOAA records. Inspect tracks over the shipping lanes or open the roster. |
+| **Seafloor Canyon Atlas** | Explore 18 submarine canyons on 3D terrain from NOAA ETOPO 2022 and read elevations along a transect. |
 | **Polar Ice** | **NOAA/NSIDC Sea Ice Index v4** paired oblique Arctic & Antarctic 25 km concentration plates, 15% ice threshold & pole-hole hatching, seasonal daily extent vs 1981–2010 10th–90th percentile bands, and Sep-16 / anomaly comparison. |
-| **Ridgecrest Rupture Replay** | **USGS 2019 M7.1 Ridgecrest** subsurface finite-fault inversion (`336` slip patches) on a drag-orbit 3D inclined fault prism with relative moment-rate timeline + separate **1,800-event USGS ComCat** first-week aftershock catalog & 6-hour histogram. |
-| **AERONET Aerosol Prism** | **NASA AERONET V3 Level 2.0** 5-band direct-sun optical depth (`340–1020 nm`): drag-orbit **3D Optical Bench & Refractive Dispersion Prism** projecting wavelength rays onto paired 3D glass AOD columns (Fine/Coarse + Ångström exponent) and a linked diurnal scatter plot. |
-| **EIA Eclipse Grid Replay** | **U.S. EIA-930** hourly generation replay of the **April 8, 2024 solar eclipse** (`ERCOT` & `CAISO`): drag-orbit **3D Fuel-Source Monolith Deck** beneath a coronal eclipse ring (reported MW & `Δ`-baseline modes with recessed storage wells) and linked 24h stepped totality curve. |
-| **NOAA Wave Spectrum Replay** | **NOAA NDBC 46026** (San Francisco) 47-band directional wave spectral density replay: drag-orbit **3D Spectral Waterfall Relief** with glowing peak contour meshes & segmented timeline rail plus linked 2D spectral density slice separating swell from wind-sea bands. |
-| **Kilauea Pressure Replay** | **2018 Kilauea Volcano Temporary Deployment (Network 5L)** 400 Hz infrasound acoustic PSD (`0.5–12.0 Hz`) at Fissure 8 (`FIS8`) & Summit (`HLE7`): drag-orbit **3D Acoustic Relief Terrain** with independent translucent **`USGS hv70432927`** catalog curtain plus linked 10s spectrum slice and log-RMS strip. |
-| **Cascadia GPS Replay** | **1999 Cascadia Slow-Slip Silent Earthquake** (Nevada Geodetic Lab IGS20 daily `tenv3` at `NANO`/`ALBH`/`SEDR`/`NEAH`): drag-orbit **3D Pacific Northwest Geodetic Table** with coastline hairlines, `(E, N)` displacement vectors, signed vertical `U` glass prisms, `Aug 1–7` vs `Sep 17–23` reversal mode, and 3 aligned 107-day `E/N/U` strips. |
-| **Sierra Snowpack Replay** | **USGS 3DEP 96×96 Sierra Nevada DEM** + **USDA NRCS SNOTEL** (`428 CSS Lab`, `652 Mt Rose`, `462 Donner`, `846 Virginia Lakes`): drag-orbit **3D Geological Cutaway Terrain** with precomputed NW hillshade and paired twin-year glass towers comparing drought **WY2022** vs historic record **WY2023** (`WTEQ`/`SNWD`) plus linked 365-day dual-year hydrograph. |
+| **Earthquake Rupture Replay** | Explore 27 USGS single-plane slip models in 3D, with source-time histories and first-week earthquake catalogs. Ridgecrest opens first. |
+| **Aerosol Prism** | AERONET Version 3 Level 2.0 direct-sun optical depth across ten sites on six continents. Rotate the five-band optical bench and prism. |
+| **Eclipse Grid Replay** | Compare hourly EIA-930 generation, demand and interchange at six US grid operators during the 8 April 2024 eclipse and a week earlier. |
+| **Wave Spectrum Replay** | A 3D waterfall of 46 irregularly spaced spectral density bins. Compare wind waves with longer-period swell at 24 NDBC stations. |
+| **Volcano Infrasound** | Paired pressure records from Kīlauea in Hawaiʻi and Shishaldin, Great Sitkin and Pavlof in Alaska. |
+| **GPS Displacement Replay** | Daily Nevada Geodetic Laboratory position changes and reported uncertainties at 52 stations across 13 North American regions in 1999. |
+| **Snowpack Replay** | Compare snow depth and water equivalent over USGS 3DEP relief for water years 2022 and 2023. Four SNOTEL sites per region. |
 
 ### Space, Solar, Orbital, RF & Deep-Space Observatories *(23)*
 
@@ -254,7 +280,7 @@ All 112 channels are available on first launch. Home starts with six. The [direc
 | **CNEOS Bolides** | Live NASA/JPL CNEOS atmospheric fireball archive (40-row offline archive incl. Chelyabinsk `441 kt`) with `3D GLOBE` airburst shockwaves, `ALT / ENERGY` scatter, and `HISTORY` timeline. |
 | **Exoplanet Atlas** | Live NASA Exoplanet Archive (`TAP`, `<=15 pc`) with conservative Kopparapu habitable-zone orbital deck, drag-orbit `3D GALACTIC` star map, and discovery telemetry. |
 | **Asteroid Flyby** | Live NASA/JPL SBDB Close-Approach API (`<=0.05 AU`, 21 days) + **Apophis 2029** (`0.099 LD` sub-GEO) benchmark (`F`) with drag-orbit `3D CORRIDOR`, `RANGE/TDB` 3-sigma scatter, and `SIZE/VEL` kinetic hazard matrix. |
-| **Magnetometers** | Live USGS 1-minute XYZ ground observatory array (`CMO` College AK, `BOU` Boulder CO, `TUC` Tucson AZ; real May 2024 G5 Superstorm demo) with volumetric fluxgate coils, drag-orbit `3D HODOGRAM` magnetic tornado, and `GIC dB/dt` monitor. |
+| **Magnetometers** | Five regional trios of USGS stations with minute magnetic field components, a 3D hodogram and a May 2024 storm replay. |
 | **Earth Rotation** | Live USNO/IERS Bulletin A (`finals2000A.daily`) distinguishing IERS measured (`I`) vs forecast (`P`) across machined `GYRO CONSOLE` polar-wobble gimbal, drag-orbit `3D HELIX` Chandler cylinder, and `UT1-UTC`/`LOD` bench. |
 | **Lunar Phase** | Offline SunCalc astronomical ephemeris showing live phase disc, illumination, age, rise/set, and observer Alt/Az. |
 | **Solar Butterfly** | NASA Marshall 140-year sunspot area archive (1,907 Carrington rotations, 1874–2016) rendered as a latitude butterfly spectrogram, drag-orbit **3D Solar Magnetic Dynamo** with migrating toroidal belts, and Cycle Lab. |
@@ -337,6 +363,7 @@ All 112 channels are available on first launch. Home starts with six. The [direc
 | **Mainframe Navigation** | `WASD` / `↑↓←→` · `Shift+Arrows` | Move between visible panes and the directory · Reorder slots on Home or a saved desk |
 | **Active Widget / Fullscreen** | `A`/`D` (`←`/`→`) · `W`/`S` (`↑`/`↓`) · `V` · `T` · `F` · `+`/`-` | Tabs/views/projections · Items/rows/time/targets (`WASD` orbits 3D Wireframe) · Alt view/mesh/sort · Lock/Tour toggle (`[TOUR]`/`[LOCK]`) · Search/ref-toggle/site · Zoom/window |
 | **Find & return** | `/` · `\` · `*` · `H` · `Backspace` | Library · Toggle directory · Favorite the selected channel · Home · Previous wall |
+| **Places** | `p` · `Tab` · `F2` · `F3` · `Enter` | Search · Switch scope · Nearby · Mark for a desk · Use a place or review marks |
 | **Pane navigation** | `1`–`6` · `Tab`/`Shift+Tab` · `PgUp`/`PgDn` | Focus a numbered pane · Next/previous channel · Turn the page |
 | **Desk & channels** | `R` · `G` · `V` · `T` | Replace a slot or save the wall as a desk · Channel settings · Cycle layout · Toggle rotation |
 | **DVR · Lens · Post-FX** | `Ctrl+R` · `,`/`.` · `Shift+P` · `Shift+L` · `Shift+Y` | Toggle BLACK BOX Chrono-DVR replay bar · Scrub DVR cursor · Toggle P31 CRT Phosphor Afterglow · Toggle 2.5× Optical Focus Loupe · OSC-52 copy focused Synapse Lens command |
@@ -353,9 +380,9 @@ Cybercenter runs live with **zero API keys** and degrades gracefully if any upst
 
 | Provider | Channels | Data Supplied | Min Refresh |
 | --- | --- | --- | --- |
-| **[NOAA NDBC DART](https://www.ndbc.noaa.gov/dart.shtml)** (`ndbc.noaa.gov/data/realtime2/*.dart`) | **DART Tsunami** | Real-time deep-ocean bottom-pressure water-column buoys (`46404`, `46407`, `46411`) with M2/K1 harmonic tidal detrending | `15m` |
-| **[Iowa Environmental Mesonet RAOB](https://mesonet.agron.iastate.edu/json/raob.py)** | **Radiosonde** | Global 00Z/12Z upper-air weather balloon soundings (`KUIL`, `KOAK`, `KDNR`, `KOKX`: pressure, altitude, temp, dewpoint, wind) | `1h` |
-| **[NOAA AOML ERDDAP](https://erddap.aoml.noaa.gov/gdp/erddap/)** (`SBD_RealTime`) | **Ocean Drifters** | Live hourly Iridium SBD ocean drifter buoys worldwide (GPS position, SST, SLP, derived surface current velocity) | `1h` |
+| **[NOAA NDBC DART](https://www.ndbc.noaa.gov/dart.shtml)** (`ndbc.noaa.gov/data/realtime2/*.dart`) | **DART Tsunami** | Real-time deep-ocean bottom-pressure water-column buoys in 11 arrays with M2/K1 harmonic tidal detrending | `15m` |
+| **[Iowa Environmental Mesonet RAOB](https://mesonet.agron.iastate.edu/json/raob.py)** | **Radiosonde** | 00Z/12Z upper-air balloon soundings from North America and the Caribbean | `1h` |
+| **[NOAA AOML ERDDAP](https://erddap.aoml.noaa.gov/gdp/erddap/)** (`SBD_RealTime`) | **Ocean Drifters** | Iridium SBD buoy GPS fixes, reported temperature and pressure when available, and derived drift velocity | `1h` |
 | **[USGS Earthquake Hazards](https://earthquake.usgs.gov/)** · **[NASA EONET](https://eonet.gsfc.nasa.gov/)** · **[USGS HANS](https://volcanoes.usgs.gov/)** · **[GDACS](https://www.gdacs.org/)** | **Seismology**, **Weather Radar** | Live M2.5+/M4.5+ earthquakes, active & submarine volcanoes, aviation alert levels, and global tropical cyclones | `5m` / `10m` |
 | **[RainViewer](https://www.rainviewer.com/)** · **[NOAA NHC](https://www.nhc.noaa.gov/)** · **[Open-Meteo](https://open-meteo.com/)** | **Weather Radar**, **Weather**, **Air Quality** | Live Doppler precipitation PNG tiles, official Atlantic/Pacific hurricane tracks, 7-day forecasts, and CAMS ENSEMBLE AQI/PM2.5/PM10 | `10m` / `15m` |
 | **[NOAA SWPC](https://www.swpc.noaa.gov/)** (GOES, Kp, Geospace, OVATION, D-RAP) | **Solar Activity**, **Auroral Oval**, **HF Absorption** | GOES X-ray flux, 3-hour Kp bins, L1 upstream solar wind (`Bz`/`Pdyn`), 360×181 OVATION aurora grid, and D-RAP HF absorption | `5m` |
@@ -364,17 +391,17 @@ Cybercenter runs live with **zero API keys** and degrades gracefully if any upst
 | **[CelesTrak](https://celestrak.org/)** · **[OpenSky Network](https://opensky-network.org/)** · **[adsb.lol](https://www.adsb.lol/)** | **Orbital Objects**, **Air Traffic**, **Global Tracking** | NORAD GP orbital elements (propagated via SGP4) and global ADS-B aircraft vectors + on-demand flight search *(OpenSky OAuth2 optional)* | `6h` / `15m` |
 | **[NetAPI Compromised IPs](https://netapi.com/compromised-ips/)** (`CC BY 4.0`) · **[SANS ISC](https://isc.sans.edu/)** *(+ `ip-api.com` / `abuse.ch` fallback)* | **Network Threats**, **Global Threats**, **Global Tracking** | Hourly ~33.8k active compromised IPs across 170+ countries (ASN, vector, sensor count) merged with SANS ISC top attackers | `15m` |
 | **[Yahoo Finance](https://finance.yahoo.com/)** *(+ optional [Finnhub](https://finnhub.io/))* · **[U.S. Treasury](https://home.treasury.gov/)** | **Market Tape**, **Yield Curve** | 5-day hourly OHLCV candlesticks + intraday quotes and daily par yield curve reference observations (3M–30Y) | `30s` / `6h` |
-| **[NOAA CO-OPS](https://tidesandcurrents.noaa.gov/)** · **[NOAA NDBC](https://www.ndbc.noaa.gov/)** · **[USGS Water Data](https://api.waterdata.usgs.gov/)** · **[NESO](https://api.carbonintensity.org.uk/)** | **Coastal Signal**, **Wave Watch**, **River Gauge**, **Grid Pulse** | Observed/predicted tides, offshore buoy waves, continuous river discharge/height, and GB carbon intensity + generation mix | `6m`–`20m` |
+| [Gauge, buoy and tide sources](docs/location-sources.md) · [NESO](https://api.carbonintensity.org.uk/) · [Energinet](https://www.energidataservice.dk/tso-electricity/CO2EmisProg) | **Coastal Signal**, **Wave Watch**, **River Gauges & Lakes**, **Grid Pulse** | Tides, offshore waves, water levels, discharge, British and Danish electricity reports | `6m`–`20m` |
 | **Provider Status APIs** · **GitHub / npm / PyPI** · **Custom HTTP Probe** | **Status Deck**, **Release Radar**, **Custom Probe** | Official provider status JSON, public release tags/RSS metadata, and user-defined HTTP/JSON/RTT probes | `15s`–`1h` |
 | **[RIPEstat](https://stat.ripe.net/)** · **[Georgia Tech IODA](https://ioda.inetintel.cc.gatech.edu/)** · **[CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog)** · **[FIRST EPSS](https://www.first.org/epss/)** | **BGP Storm**, **Patch Gravity** | Prefix BGP announcements/withdrawals, RPKI ROA validation, global outage signals, and live KEV + EPSS exploitation scores | `2m`–`30m` |
 | **[Tor Onionoo](https://onionoo.torproject.org/)** · **RFC 6962 CT Logs** · **[mempool.space](https://mempool.space/)** · **[OONI Explorer](https://explorer.ooni.org/)** · **RFC 5905 SNTP** | **Tor Mesh**, **CT Frontier**, **Mempool Quarry**, **OONI Pressure**, **Clock Orrery** | Relay consensus & ASN shares, Signed Tree Heads, projected block fee strata, censorship aggregations, and UDP/123 atomic time offsets | `45s`–`5m` |
-| **[NASA JPL DSN](https://eyes.nasa.gov/dsn/)** · **[Kystverket](https://kystdatahuset.kystverket.no/)** · **[Fintraffic Digitraffic](https://www.digitraffic.fi/en/marine/)** · **[BfS ODL / EURDEP](https://odlinfo.bfs.de/)** · **[Oulu NMDB](https://cosmicrays.oulu.fi/)** | **NASA DSN Now**, **Ocean Cargo Radar**, **Harbor Basin**, **Gamma Lab**, **Cosmic Impact** | 5-second deep-space dish XML, live Norwegian & Baltic/Finland commercial AIS & Port Call v2, German ambient gamma `μSv/h`, and cosmic-ray neutron monitor flux | `10s`–`5m` |
+| **[NASA JPL DSN](https://eyes.nasa.gov/dsn/)** · **[Kystverket](https://kystdatahuset.kystverket.no/)** · **[Fintraffic Digitraffic](https://www.digitraffic.fi/en/marine/)** · **[BfS ODL](https://odlinfo.bfs.de/)** · **[Oulu NMDB](https://cosmicrays.oulu.fi/)** | **NASA DSN Now**, **Ocean Cargo Radar**, **Harbor Basin**, **Gamma Lab**, **Cosmic Impact** | 5-second deep-space dish XML, live Norwegian and Finnish commercial AIS, German ambient gamma `μSv/h`, and cosmic-ray neutron monitor flux | `10s`–`5m` |
 
 ### Embedded Offline Planetary & Reference Datasets (Zero Network)
 
 - **NASA MGS MOLA 16-ppd Altimetry (PDS MEGDR):** Embedded topographic tiles for Olympus Mons & Hebes Chasma (heights relative to Mars areoid).
 - **NASA GSFC Solar Eclipse Predictions (Fred Espenak):** Besselian central-path ephemeris for `2027-08-02 Total`, `2027-02-06 Annular`, and `2024-04-08 Total`.
-- **NOAA NCEI Geophysical & Atmospheric Benchmarks:** 2011-03-11 Tohoku M9.1 DART (`doi:10.7289/V5F18WNS`), NOAA IGRA 2.2 June 2021 PNW Heat Dome (`USW00094240`), NOAA Global Drifter Program v2.01 North Atlantic 2012 (`doi:10.25921/x46c-3620`, CC BY 4.0) paired with NOAA STAR delayed-time satellite altimetry (SPURS), NOAA NCEI ETOPO 2022 seafloor relief, NOAA/NSIDC Sea Ice Index v4, NOAA NDBC 46026 47-band wave spectral density, USGS 2019 Ridgecrest finite-fault & ComCat catalog, 2018 Kilauea Network 5L EarthScope infrasound (`doi:10.7914/SN/5L_2018`), 1999 Nevada Geodetic Lab Cascadia IGS20 slow-slip GPS (`doi:10.1029/2018EO104623`), USGS 3DEP Sierra Nevada DEM & USDA NRCS SNOTEL WY2022–WY2023 snowpack, JWST NIRISS/SOSS & Hubble WFC3 WASP-39b transmission spectrum (`doi:10.5281/zenodo.7709712`), ZTF Type Ia Supernova DR1 (`doi:10.1093/mnras/stab3093`), NASA Wind/WAVES RAD2 May 2024 G5 dynamic radio bursts, NASA AERONET V3 Level 2.0 direct-sun aerosol optical depth, U.S. EIA-930 April 8, 2024 solar eclipse power grid generation, NASA Kepler MAST Q2 DR25 photometry, and May 2024 G5 Superstorm magnetograms.
+- **NOAA NCEI Geophysical & Atmospheric Benchmarks:** 2011-03-11 Tohoku M9.1 DART (`doi:10.7289/V5F18WNS`), NOAA IGRA 2.2 June 2021 PNW Heat Dome (`USW00094240`), NOAA Global Drifter Program v2.01 North Atlantic 2012 (`doi:10.25921/x46c-3620`, CC BY 4.0) paired with NOAA STAR delayed-time satellite altimetry (SPURS), NOAA NCEI ETOPO 2022 seafloor relief, NOAA/NSIDC Sea Ice Index v4, NOAA NDBC 46-bin wave spectral density, USGS 2019 Ridgecrest finite-fault & ComCat catalog, 2018 Kilauea Network 5L EarthScope infrasound (`doi:10.7914/SN/5L_2018`), 1999 Nevada Geodetic Lab Cascadia IGS20 slow-slip GPS (`doi:10.1029/2018EO104623`), USGS 3DEP Sierra Nevada DEM & USDA NRCS SNOTEL WY2022–WY2023 snowpack, JWST NIRISS/SOSS & Hubble WFC3 WASP-39b transmission spectrum (`doi:10.5281/zenodo.7709712`), ZTF Type Ia Supernova DR1 (`doi:10.1093/mnras/stab3093`), NASA Wind/WAVES RAD2 May 2024 G5 dynamic radio bursts, NASA AERONET V3 Level 2.0 direct-sun aerosol optical depth, U.S. EIA-930 April 8, 2024 solar eclipse power grid generation, NASA Kepler MAST Q2 DR25 photometry, and May 2024 G5 Superstorm magnetograms.
 - **Cartography, Tectonics & Astronomy:** Public-domain Natural Earth 110m/50m coastlines, 177 country borders & city labels; Peter Bird PB2002 tectonic plate boundaries (1,582 polylines); SunCalc (BSD-2-Clause) local solar/lunar ephemeris.
 
 ### Config, Credentials & Cache Paths
@@ -389,7 +416,7 @@ Cybercenter runs live with **zero API keys** and degrades gracefully if any upst
 
 ## Development & Verification
 
-When adding an instrument or a directory path, follow [Adding a channel](docs/channel-library.md#adding-a-channel) and regenerate the index with `cargo run --quiet --example catalog -- --write`.
+Follow [Adding a channel](docs/channel-library.md#adding-a-channel) or [Adding a location](docs/channel-library.md#adding-a-location). Regenerate both directories with `cargo run --quiet --example catalog -- --write`. The `--places-json` option exports the full inventory.
 
 ```bash
 ./scripts/check.sh                                                # Format, Clippy (-D warnings), all tests, Lizard CCN <= 10

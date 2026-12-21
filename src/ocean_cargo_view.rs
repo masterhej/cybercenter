@@ -11,7 +11,7 @@ use ratatui::{buffer::Buffer, layout::Rect, style::Style};
 use sgp4::chrono::{DateTime, Utc};
 
 const FILTERS: [&str; 3] = ["CARGO + TANKER", "CARGO ONLY", "TANKER ONLY"];
-pub(crate) const NOAA: &str = "https://coast.noaa.gov/accessais/";
+pub(crate) use crate::providers::ocean_ais::NOAA;
 const HELP: &str = " A/D Sector  W/S Ship  V Class  F Clear Lock  +/- Replay Minute  T Play/Pause";
 
 fn state(st: &SceneState) -> CargoCtrl {
@@ -20,34 +20,49 @@ fn state(st: &SceneState) -> CargoCtrl {
 fn area(r: Rect) -> Option<Rect> {
     (r.width >= 91 && r.height >= 27).then(|| Rect::new(r.x, r.y + 2, r.width, r.height - 3))
 }
-fn subtitle(c: CargoCtrl, s: Option<&OceanSnapshot>, st: &SceneState) -> String {
-    let name = SECTORS[c.zone].name;
-    let tag = if c.baltic() {
-        return format!(" {name} | {}", baltic_status(s, st));
-    } else if c.archive() {
-        "NOAA / REPLAY 2025-01-15"
-    } else if st.demo {
-        "KYSTVERKET / ARCHIVE 2026-12-19"
-    } else if s.is_none() {
-        "KYSTVERKET / NO LIVE REPORT"
-    } else if s.is_some_and(|s| st.clock.saturating_sub(s.as_of as u64) > 190) {
-        "KYSTVERKET / DELAYED REGIONAL"
+fn subtitle(c: CargoCtrl, s: Option<&OceanSnapshot>, st: &SceneState, width: u16) -> String {
+    let name = SECTORS[c.zone].place.name.to_uppercase();
+    let source = if c.archive() {
+        "NOAA"
+    } else if c.baltic() {
+        "FINTRAFFIC"
     } else {
-        "KYSTVERKET / LIVE REGIONAL"
+        "KYSTVERKET"
     };
-    format!(" {name} | {tag}")
+    let status = source_status(c, s, st);
+    let title = format!(" {name} | {source} / {status}");
+    if title.len() <= usize::from(width) {
+        return title;
+    }
+    // Narrow tiles drop receiver detail before the archive/live qualifier.
+    let tag = status
+        .split_once(' ')
+        .map_or(status.as_str(), |(word, _)| word);
+    let tag = if s.is_none() { "NO FIX" } else { tag };
+    format!(" {tag} {name}")
 }
-fn baltic_status(s: Option<&OceanSnapshot>, st: &SceneState) -> &'static str {
-    if st.demo {
-        "FINTRAFFIC / ARCHIVE 2026-12-19"
-    } else if s.is_none() {
-        "FINTRAFFIC / NO LIVE REPORT"
-    } else if s.is_some_and(|s| st.clock.saturating_sub(s.as_of as u64) > 190) {
-        "FINTRAFFIC / DELAYED REGIONAL"
-    } else {
-        "FINTRAFFIC / LIVE REGIONAL"
+fn source_status(c: CargoCtrl, s: Option<&OceanSnapshot>, st: &SceneState) -> String {
+    match s {
+        None => "NO LIVE REPORT".into(),
+        Some(s) if s.archive => {
+            let kind = if c.archive() { "REPLAY" } else { "ARCHIVE" };
+            let date = DateTime::<Utc>::from_timestamp(s.as_of, 0)
+                .map_or_else(|| "UNKNOWN DATE".into(), |t| t.format("%F").to_string());
+            format!("{kind} {date}")
+        }
+        Some(s) if st.clock.saturating_sub(s.as_of as u64) > 190 => "DELAYED REGIONAL".into(),
+        Some(_)
+            if st
+                .snapshots
+                .get(c.provider())
+                .is_some_and(|s| s.error.is_some()) =>
+        {
+            "CACHED REGIONAL".into()
+        }
+        Some(_) => "LIVE REGIONAL".into(),
     }
 }
+
 fn fix_time(clock: i64) -> String {
     DateTime::<Utc>::from_timestamp(clock, 0)
         .map_or_else(|| "--:--:--".into(), |t| t.format("%H:%M:%S").to_string())
@@ -188,7 +203,12 @@ fn compact(
             fg(AMBER),
         );
     } else {
-        write(buf, row(r, 3), " No recent report in this view", fg(AMBER));
+        let missing = if c.archive() {
+            " No matching report at this minute"
+        } else {
+            " No recent report in this view"
+        };
+        write(buf, row(r, 3), missing, fg(AMBER));
     }
     let time = s.map_or(clock as i64, |s| s.as_of);
     write(
@@ -205,12 +225,12 @@ fn compact(
         row(r, 6),
         if r.width < 50 {
             " A/D Sector  W/S Ship  V Class"
-        } else if c.archive() && c.selected.is_none() {
+        } else if c.has_lanes() && c.selected.is_none() {
             " A/D Sector  W/S Ship  F Annual Lanes  +/- Minute"
-        } else if c.baltic() {
-            " A/D Sector  W/S Ship  V Class  F Release"
+        } else if c.archive() {
+            " A/D Sector  W/S Ship  V Class  +/- Minute  T Play"
         } else {
-            " A/D Sector  W/S Ship  V Class  +/- Replay Minute"
+            " A/D Sector  W/S Ship  V Class  F Release"
         },
         fg(MUTED),
     );
@@ -347,7 +367,10 @@ fn render_lanes(buf: &mut Buffer, r: Rect, st: &SceneState, c: CargoCtrl) {
     write(
         buf,
         row(r, 1),
-        &format!(" {} | NOAA AIS ANNUAL / ALL CLASSES", SECTORS[c.zone].name),
+        &format!(
+            " {} | NOAA AIS ANNUAL / ALL CLASSES",
+            SECTORS[c.zone].place.name.to_uppercase()
+        ),
         fg(MUTED),
     );
     let readings = lane_readout(c);
@@ -368,7 +391,7 @@ fn render_lanes(buf: &mut Buffer, r: Rect, st: &SceneState, c: CargoCtrl) {
                 buf,
                 info,
                 [
-                    &format!("{} / NOAA AIS", SECTORS[c.zone].name),
+                    &format!("{} / NOAA AIS", SECTORS[c.zone].place.name.to_uppercase()),
                     &readings[0],
                     &readings[1],
                 ],
@@ -463,7 +486,8 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
             bold(MINT),
         );
     }
-    write(buf, row(r, 1), &subtitle(c, s, st), fg(MUTED));
+    let heading = subtitle(c, s, st, r.width);
+    theme::ellipsize(buf, row(r, 1), &heading, fg(MUTED));
     let Some(plot) = holo::grid::Plot::instrument(r, st, area(r)) else {
         compact(buf, r, c, &rows, s, st.clock);
         return;
@@ -507,21 +531,24 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
             buf,
             info,
             [
-                &subtitle(c, s, st),
+                &heading,
                 &format!("{} / {} SHIPS", FILTERS[c.filter], rows.len()),
                 &focus,
             ],
         );
     }
     canvas_text(buf, a, c, s, &rows, st.clock);
-    let help = if c.archive() && c.selected.is_none() {
+    write(buf, row(r, r.height - 1), chart_help(c), fg(MUTED));
+}
+
+fn chart_help(c: CargoCtrl) -> &'static str {
+    if c.has_lanes() && c.selected.is_none() {
         " A/D Sector  W/S Ship  V Class  F Annual Lanes  +/- Minute  T Play/Pause"
-    } else if c.baltic() {
-        " A/D Sector  W/S Ship  V Class  F Release  Click Lock"
-    } else {
+    } else if c.archive() {
         HELP
-    };
-    write(buf, row(r, r.height - 1), help, fg(MUTED));
+    } else {
+        " A/D Sector  W/S Ship  V Class  F Release  Click Lock"
+    }
 }
 
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
@@ -570,4 +597,40 @@ fn nearest(a: Rect, c: CargoCtrl, rows: &[&Vessel], x: f32, y: f32) -> Option<Pi
         })
         .min_by(|u, v| u.0.total_cmp(&v.0))
         .map(|(_, mmsi)| Pick::Ship(mmsi))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{model::Snapshot, tracking::Tracking};
+    use std::collections::BTreeMap;
+
+    #[test]
+    fn narrow_tiles_keep_replay_and_archive_badges() {
+        let data = BTreeMap::<String, Snapshot>::new();
+        let mut tracking = Tracking::default();
+        for (zone, area) in SECTORS.iter().enumerate() {
+            tracking.ocean_cargo.set_place(zone);
+            let ctrl = tracking.ocean_cargo;
+            let st = SceneState::demo_for_test(&data, &tracking);
+            let snap = ctrl::source(st.snapshots, true, ctrl, 0);
+            let status = if ctrl.archive() { "REPLAY" } else { "ARCHIVE" };
+            let narrow = subtitle(ctrl, snap, &st, 22);
+            let wide = subtitle(ctrl, snap, &st, 92);
+            assert!(narrow.trim_start().starts_with(status), "{narrow}");
+            assert!(wide.contains(&area.place.name.to_uppercase()));
+            assert!(wide.contains(status));
+        }
+    }
+
+    #[test]
+    fn only_the_two_annual_rasters_advertise_lanes() {
+        let mut ctrl = CargoCtrl::default();
+        for zone in 0..SECTORS.len() {
+            ctrl.set_place(zone);
+            let hint = chart_help(ctrl);
+            assert_eq!(hint.contains("Annual Lanes"), matches!(zone, 3 | 4));
+            assert_eq!(hint.contains("Minute"), ctrl.archive());
+        }
+    }
 }

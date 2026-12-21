@@ -5,10 +5,11 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty, stage25d,
+        stage25d,
     },
     keymap::WidgetOp,
     palette::Palette,
+    places::Place,
     scenes::SceneState,
     theme::{self, BAR, MINT, MUTED, TEAL, bold, fg, row, write},
 };
@@ -26,8 +27,8 @@ fn grid_bytes() -> &'static [u8] {
 }
 const MAP: [f32; 4] = [0.054, 0.124, 0.671, 0.652];
 const SECTION: [f32; 4] = [0.086, 0.759, 0.931, 0.922];
-const ZMIN: f32 = -4500.;
-const ZMAX: f32 = 1800.;
+const ZMIN: f32 = -5400.;
+const ZMAX: f32 = 2100.;
 type Pt = (f32, f32);
 type Ink = [u8; 3];
 
@@ -36,23 +37,61 @@ pub(crate) struct Pick(usize, usize);
 
 #[derive(Clone, Copy)]
 struct Region {
-    name: &'static str,
-    bounds: [f32; 4],
+    bounds: [f64; 4],
     focus: Pick,
 }
 
-const REGIONS: [Region; 2] = [
-    Region {
-        name: "MONTEREY CANYON",
-        bounds: [-122.8, 36.28, -121.68, 37.08],
-        focus: Pick(89, 53),
-    },
-    Region {
-        name: "HUDSON CANYON",
-        bounds: [-74.15, 38.65, -71.65, 40.60],
-        focus: Pick(117, 70),
-    },
-];
+impl Region {
+    const fn geo(self, Pick(x, y): Pick) -> (f64, f64) {
+        let [l, b, r, t] = self.bounds;
+        (
+            l + (r - l) * (x as f64 + 0.5) / W as f64,
+            t - (t - b) * (y as f64 + 0.5) / H as f64,
+        )
+    }
+    const fn place(self, id: &'static str, name: &'static str, region: &'static str) -> Place {
+        let (lon, lat) = self.geo(self.focus);
+        Place::new(
+            id,
+            name,
+            region,
+            "ETOPO 2022 / elevation relative to EGM2008 (m)",
+            URL,
+        )
+        .coords(lat, lon)
+    }
+}
+
+// Keep the directory and the ET01 plate indices in the same order.
+macro_rules! atlas {
+    ($(($id:literal, $name:literal, $area:literal, $bounds:expr, $focus:expr)),+ $(,)?) => {
+        const REGIONS: &[Region] = &[$(Region { bounds: $bounds, focus: $focus }),+];
+        pub(crate) const PLACES: &[Place] = &[$(
+            Region { bounds: $bounds, focus: $focus }.place($id, $name, $area)
+        ),+];
+    }
+}
+
+atlas! {
+    ("monterey", "Monterey Canyon", "California, USA", [-122.8, 36.28, -121.68, 37.08], Pick(89, 53)),
+    ("hudson", "Hudson Canyon", "New York Bight, USA", [-74.15, 38.65, -71.65, 40.6], Pick(117, 70)),
+    ("astoria", "Astoria Canyon", "Pacific Northwest, USA", [-125.45, 45.79, -123.9, 46.64], Pick(87, 52)),
+    ("zhemchug", "Zhemchug Canyon", "Bering Sea, Alaska", [-175.5, 57.51, -172.66, 58.67], Pick(50, 60)),
+    ("gully", "The Gully", "Nova Scotia, Canada", [-60.1, 43.78, -58.4, 44.72], Pick(70, 57)),
+    ("guayanilla", "Guayanilla Canyon", "Puerto Rico", [-67.2, 17.34, -66.3, 18.1], Pick(71, 23)),
+    ("banderas", "Banderas Canyon", "Mexico", [-106.2, 20.15, -105.15, 20.9], Pick(61, 58)),
+    ("nazare", "Nazare Canyon", "Portugal", [-10.58, 39.14, -9.0, 40.08], Pick(85, 68)),
+    ("var", "Var Canyon", "French Riviera, France", [6.86, 43.18, 7.78, 43.79], Pick(61, 41)),
+    ("congo", "Congo Canyon", "Congo River mouth, Atlantic", [10.73, -6.63, 12.45, -5.32], Pick(85, 58)),
+    ("kayar", "Kayar Canyon", "Senegal", [-18.41, 14.95, -17.03, 15.98], Pick(41, 70)),
+    ("indus", "Indus Canyon", "Pakistan, Arabian Sea", [66.4, 22.68, 67.98, 23.76], Pick(67, 58)),
+    ("tenryu", "Tenryu Canyon", "Japan", [136.88, 33.57, 138.6, 34.81], Pick(61, 52)),
+    ("perth", "Perth Canyon", "Western Australia", [114.31, -32.51, 115.86, -31.48], Pick(64, 58)),
+    ("hokitika", "Hokitika Canyon", "South Island, New Zealand", [169.11, -42.99, 171.0, -41.93], Pick(86, 60)),
+    ("biobio", "Biobio Canyon", "Chile", [-74.33, -37.18, -73.04, -36.41], Pick(106, 60)),
+    ("sao-francisco", "Sao Francisco Canyon", "Brazil", [-36.61, -11.0, -35.93, -10.48], Pick(99, 64)),
+    ("drygalski", "Drygalski Canyon", "Southern Ocean, Antarctica", [-13.6, -70.23, -9.21, -69.04], Pick(69, 44)),
+}
 
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Ctrl {
@@ -75,11 +114,32 @@ fn step(n: usize, d: i8, limit: usize) -> usize {
     n.saturating_add_signed(isize::from(d)).min(limit - 1)
 }
 impl Ctrl {
+    pub(crate) fn locate(&mut self, index: usize) {
+        let index = if index < REGIONS.len() { index } else { 0 };
+        if self.region != index {
+            self.region = index;
+            self.point = REGIONS[index].focus;
+        }
+    }
+    pub(crate) fn place(self) -> usize {
+        self.region
+    }
+    fn name(self) -> String {
+        PLACES[self.place()].name.to_ascii_uppercase()
+    }
+    fn coordinates(self) -> String {
+        let (lon, lat) = REGIONS[self.region].geo(self.point);
+        let ns = if lat < 0. { 'S' } else { 'N' };
+        let ew = if lon < 0. { 'W' } else { 'E' };
+        format!("{:.3}{ns} / {:.3}{ew}", lat.abs(), lon.abs())
+    }
     pub fn action(&mut self, op: WidgetOp) {
         match op {
-            WidgetOp::Tab(_) => {
-                self.region = 1 - self.region;
-                self.point = REGIONS[self.region].focus;
+            WidgetOp::Tab(d) => {
+                self.locate(
+                    (self.region as isize + isize::from(d)).rem_euclid(REGIONS.len() as isize)
+                        as usize,
+                );
             }
             WidgetOp::View => self.plan = !self.plan,
             WidgetOp::Verb => self.north_south = !self.north_south,
@@ -124,13 +184,6 @@ fn elevation(region: usize, Pick(x, y): Pick) -> f32 {
     let i = 8 + 2 * ((region * H + y) * W + x);
     f32::from(i16::from_le_bytes([raw[i], raw[i + 1]]))
 }
-fn geo(region: usize, Pick(x, y): Pick) -> Pt {
-    let [l, b, r, t] = REGIONS[region].bounds;
-    (
-        l + (r - l) * (x as f32 + 0.5) / W as f32,
-        t - (t - b) * (y as f32 + 0.5) / H as f32,
-    )
-}
 fn rect_point([l, t, r, b]: [f32; 4], u: f32, v: f32) -> Pt {
     (l + u * (r - l), t + v * (b - t))
 }
@@ -142,28 +195,30 @@ fn cam_angles(cam: crate::input::OrbitCamera) -> (f32, f32) {
 }
 fn cam_key(cam: crate::input::OrbitCamera) -> u64 {
     let (yaw, pitch) = cam_angles(cam);
-    let yq = ((yaw + 1.5) * 60.0).round() as u64;
-    let pq = ((pitch + 1.0) * 60.0).round() as u64;
-    (yq << 16) ^ pq
+    (u64::from(yaw.to_bits()) << 32) | u64::from(pitch.to_bits())
 }
 fn world_cam(u: f32, v: f32, z: f32, cam: crate::input::OrbitCamera) -> (Pt, f32) {
     let (yaw, pitch) = cam_angles(cam);
     let (sy, cy) = yaw.sin_cos();
-    let du = u - 0.5;
-    let dv = v - 0.5;
+    // Keep rotated corners within the terrain panel at every tilt.
+    let span = cy.abs() + sy.abs();
+    let du = (u - 0.5) / span;
+    let dv = (v - 0.5) / span;
     let ru = du * cy - dv * sy + 0.5;
     let rv = du * sy + dv * cy + 0.5;
     let tilt = (1.0 + pitch * 0.72).clamp(0.62, 1.42);
-    let z_scale = 0.000052 * (1.0 - pitch * 0.45).clamp(0.68, 1.35);
+    let z_scale = 0.000040 * (1.0 - pitch * 0.45).clamp(0.68, 1.35);
     let x = 0.055 + ru * 0.505 + rv * 0.116;
-    let y = 0.213 + (rv - 0.5) * 0.235 * tilt + 0.1175 - (ru - 0.5) * 0.05 - 0.025 - z * z_scale;
+    let y = 0.315 + (rv - 0.5) * 0.235 * tilt - (ru - 0.5) * 0.05 - z * z_scale;
     let depth = rv + z * 0.00012;
     ((x, y), depth)
 }
 fn position(c: Ctrl, p: Pick, z: f32, cam: crate::input::OrbitCamera) -> (Pt, f32) {
     let (u, v) = (p.0 as f32 / (W - 1) as f32, p.1 as f32 / (H - 1) as f32);
     if c.plan {
-        (rect_point(MAP, u, v), v)
+        let x = (p.0 as f32 + 0.5) / W as f32;
+        let y = (p.1 as f32 + 0.5) / H as f32;
+        (rect_point(MAP, x, y), y)
     } else {
         world_cam(u, v, z, cam)
     }
@@ -187,9 +242,9 @@ fn tint(p: &Palette, z: f32) -> Ink {
     let coast = lerp(color_rgb(p.primary), color_rgb(p.warn), 0.52);
     let peak = lerp(color_rgb(p.warn), color_rgb(p.text), 0.35);
     if z >= 0. {
-        return lerp(coast, peak, (z / 1100.).min(1.));
+        return lerp(coast, peak, (z / ZMAX).min(1.));
     }
-    let v = (1. + z / 3800.).clamp(0., 1.);
+    let v = (1. - z / ZMIN).clamp(0., 1.);
     if v < 0.56 {
         lerp(deep, mid, v / 0.56)
     } else {
@@ -211,15 +266,15 @@ fn grid(f: &mut PixelFb, p: &Palette, cam: crate::input::OrbitCamera) {
         let v = i as f32 / 8.;
         line(
             f,
-            world_cam(0., v, -4200., cam).0,
-            world_cam(1., v, -4200., cam).0,
+            world_cam(0., v, ZMIN, cam).0,
+            world_cam(1., v, ZMIN, cam).0,
             edge,
             0.59,
         );
         line(
             f,
-            world_cam(v, 0., -4200., cam).0,
-            world_cam(v, 1., -4200., cam).0,
+            world_cam(v, 0., ZMIN, cam).0,
+            world_cam(v, 1., ZMIN, cam).0,
             edge,
             0.59,
         );
@@ -319,12 +374,12 @@ fn relief(f: &mut PixelFb, p: &Palette, c: Ctrl, cam: crate::input::OrbitCamera)
     let a = terrain(c, Pick(0, H - 1), cam);
     let b = terrain(c, Pick(W - 1, H - 1), cam);
     let edge = color_rgb(p.edge);
-    line(f, a, world_cam(0., 1., -4200., cam).0, edge, 0.7);
-    line(f, b, world_cam(1., 1., -4200., cam).0, edge, 0.7);
+    line(f, a, world_cam(0., 1., ZMIN, cam).0, edge, 0.7);
+    line(f, b, world_cam(1., 1., ZMIN, cam).0, edge, 0.7);
     line(
         f,
-        world_cam(0., 1., -4200., cam).0,
-        world_cam(1., 1., -4200., cam).0,
+        world_cam(0., 1., ZMIN, cam).0,
+        world_cam(1., 1., ZMIN, cam).0,
         edge,
         0.7,
     );
@@ -362,7 +417,7 @@ fn depth_key(f: &mut PixelFb, p: &Palette) {
     let (x, y) = pixel(f, (0.717, 0.653));
     let n = (f.w as f32 * 0.24) as usize;
     for i in 0..n {
-        let ink = tint(p, -3800. + i as f32 / n as f32 * 3800.);
+        let ink = tint(p, ZMIN * (1. - i as f32 / n as f32));
         for j in y as usize..y as usize + 6 {
             f.blend_span_u8(j, x as usize + i, x as usize + i + 1, ink, 256);
         }
@@ -385,7 +440,7 @@ fn plot_point(c: Ctrl, i: usize) -> Pt {
     rect_point(
         SECTION,
         i as f32 / (c.len() - 1) as f32,
-        ((ZMAX - z) / (ZMAX - ZMIN)).clamp(0., 1.),
+        (ZMAX - z) / (ZMAX - ZMIN),
     )
 }
 fn section(f: &mut PixelFb, p: &Palette, c: Ctrl, cam: crate::input::OrbitCamera) {
@@ -418,7 +473,7 @@ fn draw(f: &mut PixelFb, p: &Palette, c: Ctrl, cam: crate::input::OrbitCamera) {
         w: f.w as u16,
         h: f.h as u16,
         pal_hash: holo::palette_hash(*p),
-        params: ((c.region * 2 + usize::from(c.plan)) as u64) ^ (ck.rotate_left(7)),
+        params: holo::sig_hash(&[c.region as u64, c.plan as u64, ck]),
     };
     cache::get_or_render(f, key, false, |f| paint(f, p, c, cam));
     section(f, p, c, cam);
@@ -442,7 +497,9 @@ fn text(buf: &mut Buffer, a: Rect, x: f32, y: f32, s: &str, style: Style) {
 }
 fn read(c: Ctrl) -> String {
     let z = elevation(c.region, c.point);
-    if z < 0. {
+    if z == 0. {
+        "0 m AT DATUM".to_owned()
+    } else if z < 0. {
         format!("{:.0} m BELOW DATUM", -z)
     } else {
         format!("{z:.0} m ABOVE DATUM")
@@ -462,28 +519,21 @@ fn canvas(buf: &mut Buffer, a: Rect, c: Ctrl) {
         "OBLIQUE / Z EXAGGERATED"
     };
     text(buf, a, 0.048, 0.047, mode, bold(TEAL));
-    let (lon, lat) = geo(c.region, c.point);
     text(buf, a, 0.715, 0.107, "SELECTED CELL", bold(TEAL));
-    text(
-        buf,
-        a,
-        0.715,
-        0.175,
-        &format!("{lat:.3} N / {:.3} W", -lon),
-        fg(MUTED),
-    );
+    text(buf, a, 0.715, 0.175, &c.coordinates(), fg(MUTED));
     text(buf, a, 0.715, 0.253, &read(c), bold(MINT));
     text(buf, a, 0.715, 0.378, section_name(c), fg(MUTED));
     let range = format!("{} / {} CELLS", c.index() + 1, c.len());
     text(buf, a, 0.715, 0.45, &range, fg(MUTED));
     text(buf, a, 0.715, 0.552, "ETOPO 2022 / EGM2008", fg(MUTED));
     text(buf, a, 0.715, 0.611, "NOT FOR NAVIGATION", fg(MUTED));
-    text(buf, a, 0.716, 0.692, "-3800 m", fg(MUTED));
+    text(buf, a, 0.716, 0.692, &format!("{ZMIN} m"), fg(MUTED));
     text(buf, a, 0.914, 0.692, "0 m", fg(MUTED));
     text(buf, a, 0.085, 0.702, "SECTION / ELEVATION (m)", bold(TEAL));
-    text(buf, a, 0.025, 0.756, "1800", fg(MUTED));
-    text(buf, a, 0.052, 0.808, "0", fg(MUTED));
-    text(buf, a, 0.017, 0.901, "-4500", fg(MUTED));
+    text(buf, a, 0.025, 0.756, &ZMAX.to_string(), fg(MUTED));
+    let datum_y = rect_point(SECTION, 0., ZMAX / (ZMAX - ZMIN)).1;
+    text(buf, a, 0.052, datum_y, "0", fg(MUTED));
+    text(buf, a, 0.017, 0.901, &ZMIN.to_string(), fg(MUTED));
     text(
         buf,
         a,
@@ -501,14 +551,34 @@ fn canvas(buf: &mut Buffer, a: Rect, c: Ctrl) {
         fg(MUTED),
     );
 }
+fn text_profile(buf: &mut Buffer, r: Rect, c: Ctrl) {
+    if r.height < 14 || r.width < 24 {
+        return;
+    }
+    let left = r.x + 7;
+    let top = r.y + 9;
+    let height = r.height - 10;
+    let project = |z: f32| top + (f32::from(height) * (ZMAX - z) / (ZMAX - ZMIN)).round() as u16;
+    for z in [ZMAX, 0., ZMIN] {
+        write(
+            buf,
+            Rect::new(r.x, project(z), 6, 1),
+            &format!("{z:5}"),
+            fg(MUTED),
+        );
+    }
+    let sample = |i: usize| {
+        let x = left + ((i * usize::from(r.width - 8)) / (c.len() - 1)) as u16;
+        Rect::new(x, project(elevation(c.region, c.track(i))), 1, 1)
+    };
+    for i in 0..c.len() {
+        write(buf, sample(i), ".", fg(TEAL));
+    }
+    write(buf, sample(c.index()), "*", bold(MINT));
+}
+
 fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
-    let (lon, lat) = geo(c.region, c.point);
-    write(
-        buf,
-        row(r, 3),
-        &format!(" {lat:.3} N / {:.3} W", -lon),
-        fg(MUTED),
-    );
+    write(buf, row(r, 3), &c.coordinates(), fg(MUTED));
     write(buf, row(r, 4), &read(c), bold(MINT));
     let axis = if c.north_south {
         "NORTH-SOUTH SECTION"
@@ -516,6 +586,8 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
         "WEST-EAST SECTION"
     };
     write(buf, row(r, 5), axis, bold(TEAL));
+    write(buf, row(r, 6), "Elevation (m) / EGM2008", fg(MUTED));
+    text_profile(buf, r, c);
     write(
         buf,
         row(r, 7),
@@ -523,10 +595,8 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
         fg(MUTED),
     );
 }
-fn gpu(buf: &mut Buffer, r: Rect, st: &SceneState, c: Ctrl) -> bool {
-    let Some(plot) =
-        holo::grid::Plot::instrument(r, st, area(r)).filter(|_| st.tiled || kitty::is_active())
-    else {
+fn graphical(buf: &mut Buffer, r: Rect, st: &SceneState, c: Ctrl) -> bool {
+    let Some(plot) = holo::grid::Plot::instrument(r, st, area(r)) else {
         return false;
     };
     let p = theme::pal();
@@ -545,14 +615,13 @@ fn gpu(buf: &mut Buffer, r: Rect, st: &SceneState, c: Ctrl) -> bool {
     holo::grid::present(buf, a, sig, |f| draw(f, &p, c, cam));
     if let Some(info) = plot.summary {
         let axis = if c.north_south { "N–S" } else { "W–E" };
-        let (lon, lat) = geo(c.region, c.point);
         holo::grid::readings(
             buf,
             info,
             [
-                REGIONS[c.region].name,
+                &c.name(),
                 &read(c),
-                &format!("{axis} / {lat:.3}N {:.3}W", -lon),
+                &format!("{axis} / {}", c.coordinates()),
             ],
         );
         return true;
@@ -573,15 +642,15 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     write(
         buf,
         row(r, 1),
-        &format!(" {} / NOAA NCEI ETOPO 2022", REGIONS[c.region].name),
+        &format!(" {} / NOAA NCEI ETOPO 2022", c.name()),
         fg(MUTED),
     );
-    if !gpu(buf, r, st, c) {
+    if !graphical(buf, r, st, c) {
         compact(buf, r, c);
     }
 }
 fn point_in([l, t, r, b]: [f32; 4], (x, y): Pt) -> Option<Pt> {
-    ((l..r).contains(&x) && (t..b).contains(&y)).then(|| ((x - l) / (r - l), (y - t) / (b - t)))
+    ((l..=r).contains(&x) && (t..=b).contains(&y)).then(|| ((x - l) / (r - l), (y - t) / (b - t)))
 }
 fn hit_face(
     c: Ctrl,
@@ -616,7 +685,7 @@ fn pick_mesh(c: Ctrl, at: Pt, cam: crate::input::OrbitCamera) -> Option<Pick> {
 
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
     let a = holo::grid::bounds(r, st, area(r))?;
-    if (!st.tiled && !kitty::runtime_caps().enabled()) || !a.contains((x, y).into()) {
+    if !a.contains((x, y).into()) {
         return None;
     }
     let p = (
@@ -624,18 +693,22 @@ pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
         (f32::from(y - a.y) + 0.5) / f32::from(a.height),
     );
     let c = st.tracking.map(|s| s.canyon_relief).unwrap_or_default();
+    pick_norm(c, p, st.camera)
+}
+
+fn pick_norm(c: Ctrl, p: Pt, cam: crate::input::OrbitCamera) -> Option<Pick> {
     if let Some((u, _)) = point_in(SECTION, p) {
         return Some(c.track((u * (c.len() - 1) as f32).round() as usize));
     }
     if c.plan {
         point_in(MAP, p).map(|(u, v)| {
             Pick(
-                (u * (W - 1) as f32).round() as usize,
-                (v * (H - 1) as f32).round() as usize,
+                ((u * W as f32) as usize).min(W - 1),
+                ((v * H as f32) as usize).min(H - 1),
             )
         })
     } else {
-        pick_mesh(c, p, st.camera)
+        pick_mesh(c, p, cam)
     }
 }
 
@@ -643,11 +716,21 @@ pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
 mod tests {
     use super::*;
     #[test]
-    fn two_real_relief_domains_have_signed_vertical_samples() {
+    fn etopo_crops_fit_the_shared_section_without_clipping() {
         assert_eq!(&grid_bytes()[..8], b"ET01\x90\x00\x70\x00");
-        assert_eq!(grid_bytes().len(), 8 + W * H * 4);
-        for r in 0..2 {
-            assert!((0..W).any(|x| (0..H).any(|y| elevation(r, Pick(x, y)) < -1000.)));
+        assert_eq!(grid_bytes().len(), 8 + W * H * 2 * REGIONS.len());
+        let focus_metres = [
+            -1878, -1572, -607, -2388, -231, -591, -1944, -2243, -1387, -1220, -2499, -863, -1577,
+            -1643, -863, -621, -1631, -4462,
+        ];
+        assert_eq!(focus_metres.len(), REGIONS.len());
+        for (r, region) in REGIONS.iter().enumerate() {
+            let cells = (0..W).flat_map(|x| (0..H).map(move |y| elevation(r, Pick(x, y))));
+            let min = cells.clone().fold(f32::INFINITY, f32::min);
+            let max = cells.fold(f32::NEG_INFINITY, f32::max);
+            assert!(min >= ZMIN && max <= ZMAX);
+            assert_eq!(elevation(r, region.focus), focus_metres[r] as f32);
+            assert!(min < -1000.);
         }
         assert!(elevation(0, Pick(W - 1, H - 1)) > 0.);
     }
@@ -663,5 +746,90 @@ mod tests {
         assert_eq!(c.point, Pick(original.0 + 1, original.1));
         c.action(WidgetOp::Zoom(-1));
         assert_eq!(c.point, Pick(original.0 + 1, original.1 - 1));
+    }
+
+    #[test]
+    fn tabs_and_place_selection_share_the_same_georeferenced_cell() {
+        let mut c = Ctrl::default();
+        c.action(WidgetOp::Tab(-1));
+        assert_eq!(c.place(), REGIONS.len() - 1);
+        for (i, region) in REGIONS.iter().enumerate() {
+            c.action(WidgetOp::Tab(1));
+            assert_eq!(c.place(), i);
+            let (lon, lat) = region.geo(c.point);
+            assert_eq!(PLACES[i].coordinates, Some((lat, lon)));
+            let (ns, opposite) = if lat < 0. { ('S', 'N') } else { ('N', 'S') };
+            assert!(c.coordinates().contains(ns) && !c.coordinates().contains(opposite));
+            assert!(c.coordinates().ends_with(if lon < 0. { 'W' } else { 'E' }));
+            c.action(WidgetOp::Zoom(1));
+            let selected = c.point;
+            assert_ne!(selected, region.focus);
+            c.locate(i);
+            assert_eq!(c.point, selected);
+        }
+        c.locate(usize::MAX);
+        assert_eq!(c.place(), 0);
+        assert_eq!(c.point, REGIONS[0].focus);
+    }
+
+    #[test]
+    fn selected_cell_is_recoverable_from_plan_and_both_profile_axes() {
+        let mut c = Ctrl::default();
+        c.action(WidgetOp::View);
+        let camera = crate::input::OrbitCamera::default();
+        for i in 0..PLACES.len() {
+            c.locate(i);
+            for p in [Pick(0, 0), c.point, Pick(W - 1, H - 1)] {
+                c.pick(p);
+                assert_eq!(pick_norm(c, terrain(c, p, camera), camera), Some(p));
+                for _ in 0..2 {
+                    c.action(WidgetOp::Verb);
+                    assert_eq!(pick_norm(c, plot_point(c, c.index()), camera), Some(p));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn terrain_fits_the_panel_at_camera_limits() {
+        let mut camera = crate::input::OrbitCamera::default();
+        for (x, y) in [(0, 0), (190, 170), (-380, -340)] {
+            camera.drag(x, y);
+            for (u, v) in [(0., 0.), (1., 0.), (1., 1.), (0., 1.)] {
+                for z in [ZMIN, ZMAX] {
+                    let ((a, b), _) = world_cam(u, v, z, camera);
+                    assert!((0.01..0.70).contains(&a) && (0.01..0.70).contains(&b));
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn atlas_has_a_linked_section_in_text_grid_and_fullscreen() {
+        let snapshots = std::collections::BTreeMap::new();
+        let mut tracking = crate::tracking::Tracking::default();
+        for i in [0, 7, 14, 17] {
+            tracking.canyon_relief.locate(i);
+            let c = tracking.canyon_relief;
+            let mut state = SceneState::demo_for_test(&snapshots, &tracking);
+            for (width, height, tiled, ascii) in [
+                (70, 20, false, true),
+                (45, 12, true, false),
+                (100, 35, false, false),
+            ] {
+                let r = Rect::new(6, 7, width, height);
+                let mut buf = Buffer::empty(r);
+                state.tiled = tiled;
+                state.ascii = ascii;
+                holo::begin_frame(Default::default(), ascii, false, false);
+                render(&mut buf, r, &state);
+                let body: String = buf.content.iter().map(|cell| cell.symbol()).collect();
+                assert!(body.contains(&c.name()) && body.contains(&read(c)));
+                if ascii {
+                    assert!(body.is_ascii() && body.contains('*'));
+                }
+            }
+        }
+        holo::begin_frame(Default::default(), false, false, false);
     }
 }

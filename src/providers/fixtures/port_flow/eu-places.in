@@ -1,0 +1,318 @@
+[
+    Place::new("eu-nlrtm", "Rotterdam", "Netherlands", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(51.9, 4.48333).aliases("NLRTM"),
+    Place::new("eu-be003", "Antwerp-Bruges", "Belgium", "Eurostat quarterly TEU 2019–2025 / Antwerp + Zeebrugge, reported jointly from 2022", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(51.21667, 4.4).aliases("BE003, Antwerpen, Anvers, Zeebrugge, Brugge, BEANR, BEZEE"),
+    Place::new("eu-deham", "Hamburg", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.55, 9.93333).aliases("DEHAM"),
+    Place::new("eu-esvlc", "Valencia", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(39.45, -0.31667).aliases("ESVLC"),
+    Place::new("eu-esalg", "Algeciras", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(36.13333, -5.43333).aliases("ESALG"),
+    Place::new("eu-debrv", "Bremerhaven", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.53333, 8.58333).aliases("DEBRV"),
+    Place::new("eu-grpir", "Piraeus", "Greece", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(37.93333, 23.65).aliases("GRPIR, Πειραιάς, Pireas"),
+    Place::new("eu-itgit", "Gioia Tauro", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(38.444, 15.89).aliases("ITGIT"),
+    Place::new("eu-esbcn", "Barcelona", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(41.35, 2.16667).aliases("ESBCN"),
+    Place::new("eu-tramb", "Ambarli", "Türkiye", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(40.96667, 28.7).aliases("TRAMB, Ambarlı, Istanbul"),
+    Place::new("eu-fr001", "HAROPA", "France", "Eurostat quarterly TEU 2019–2025 / Le Havre + Rouen, reported jointly from 2022", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(49.48333, 0.11667).aliases("FR001, FRLEH, FRURO, HAROPA (Le Havre and Rouen)"),
+    Place::new("eu-plgdn", "Gdansk", "Poland", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(54.35, 18.66667).aliases("PLGDN, Gdańsk"),
+    Place::new("eu-trizt", "Izmit", "Türkiye", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(40.76667, 29.91667).aliases("TRIZT, İzmit, Kocaeli"),
+    Place::new("eu-trtek", "Tekirdag", "Türkiye", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(40.98333, 27.51667).aliases("TRTEK, Tekirdağ"),
+    Place::new("eu-itgoa", "Genoa", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(44.40667, 8.86139).aliases("ITGOA, Genova"),
+    Place::new("eu-trmer", "Mersin", "Türkiye", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(36.8, 34.63333).aliases("TRMER"),
+    Place::new("eu-ptsie", "Sines", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(37.95, -8.86667).aliases("PTSIE"),
+    Place::new("eu-trali", "Aliaga", "Türkiye", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(38.83333, 26.93333).aliases("TRALI, Aliağa"),
+    Place::new("eu-eslpa", "Las Palmas", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(28.15, -15.41667).aliases("ESLPA, Gran Canaria, Canary Islands"),
+    Place::new("eu-frmrs", "Marseille", "France", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(43.31667, 5.36667).aliases("FRMRS"),
+    Place::new("eu-ltklj", "Klaipeda", "Lithuania", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(55.71667, 21.11667).aliases("LTKLJ, Klaipėda"),
+    Place::new("eu-sikop", "Koper (quarterly)", "Slovenia", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(45.55, 13.73333).aliases("SIKOP, Capodistria, Koper"),
+    Place::new("eu-dewvn", "Wilhelmshaven", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.53333, 8.16667).aliases("DEWVN"),
+    Place::new("eu-itspe", "La Spezia", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(44.1, 9.83333).aliases("ITSPE"),
+    Place::new("eu-plgdy", "Gdynia", "Poland", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(54.53333, 18.55).aliases("PLGDY"),
+    Place::new("eu-iedub", "Dublin", "Ireland", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.35, -6.25).aliases("IEDUB"),
+    Place::new("eu-segot", "Gothenburg", "Sweden", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(57.70972, 11.95472).aliases("SEGOT, Goteborg, Göteborg"),
+    Place::new("eu-grskg", "Thessaloniki", "Greece", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(40.63333, 22.93333).aliases("GRSKG"),
+    Place::new("eu-trgem", "Gemlik", "Türkiye", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(40.41667, 29.11667).aliases("TRGEM"),
+    Place::new("eu-trisk", "Iskenderun", "Türkiye", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(36.6, 36.16667).aliases("TRISK, İskenderun, Iskenderun, Hatay"),
+    Place::new("eu-rocnd", "Constanta", "Romania", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(44.16667, 28.65).aliases("ROCND, Constanța"),
+    Place::new("eu-dkaar", "Aarhus", "Denmark", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(56.15, 10.21667).aliases("DKAAR, Århus"),
+    Place::new("eu-frdkk", "Dunkerque", "France", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(51.05, 2.38333).aliases("FRDKK, Dunkirk"),
+    Place::new("eu-itnap", "Naples", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(40.833, 14.275).aliases("ITNAP, Napoli"),
+    Place::new("eu-ptlei", "Leixoes", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(41.18333, -8.7).aliases("PTLEI, Leixões"),
+    Place::new("eu-essct", "Santa Cruz de Tenerife", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(28.46667, -16.23333).aliases("ESSCT, Canary Islands"),
+    Place::new("eu-ittrs", "Trieste", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(45.651, 13.746).aliases("ITTRS"),
+    Place::new("eu-fi002", "HaminaKotka", "Finland", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(60.46667, 26.96667).aliases("FI002, Hamina, Kotka"),
+    Place::new("eu-itvce", "Venice", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(45.41667, 12.43333).aliases("ITVCE, Venezia"),
+    Place::new("eu-nlmoe", "Moerdijk", "Netherlands", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(51.70167, 4.62639).aliases("NLMOE"),
+    Place::new("eu-hrrjk", "Rijeka", "Croatia", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(45.33333, 14.43333).aliases("HRRJK"),
+    Place::new("eu-itliv", "Livorno", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(43.542, 10.29).aliases("ITLIV"),
+    Place::new("eu-lvrix", "Riga", "Latvia", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(56.95, 24.1).aliases("LVRIX, Rīga"),
+    Place::new("eu-ptlis", "Lisbon", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(38.7, -9.16667).aliases("PTLIS, Lisboa"),
+    Place::new("eu-fihel", "Helsinki", "Finland", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(60.16667, 24.96667).aliases("FIHEL"),
+    Place::new("eu-itsal", "Salerno", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(40.66667, 14.75).aliases("ITSAL"),
+    Place::new("eu-esbio", "Bilbao", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(43.35, -3.05).aliases("ESBIO"),
+    Place::new("eu-cylms", "Limassol", "Cyprus", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(34.64889, 33.01972).aliases("CYLMS, Lemesos"),
+    Place::new("eu-repdg", "Port Reunion", "France", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(-20.93333, 55.31667).aliases("REPDG, Pointe des Galets, Le Port, Port Réunion (ex Pointe-des-Galets) (Réunion)"),
+    Place::new("eu-esagp", "Malaga", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(36.71667, -4.41667).aliases("ESAGP, Málaga"),
+    Place::new("eu-itcag", "Cagliari", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(39.19, 9.102).aliases("ITCAG"),
+    Place::new("eu-itran", "Ravenna", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(44.495, 12.291).aliases("ITRAN"),
+    Place::new("eu-itsvn", "Savona", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(44.31667, 8.5).aliases("ITSVN"),
+    Place::new("eu-esvgo", "Vigo", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(42.23333, -8.71667).aliases("ESVGO"),
+    Place::new("eu-ieork", "Cork", "Ireland", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(51.85, -8.26667).aliases("IEORK"),
+    Place::new("eu-sehel", "Helsingborg", "Sweden", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(56.03528, 12.68778).aliases("SEHEL"),
+    Place::new("eu-noosl", "Oslo", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(59.89806, 10.74556).aliases("NOOSL"),
+    Place::new("eu-escad", "Cadiz", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(36.53333, -6.3).aliases("ESCAD, Cádiz"),
+    Place::new("eu-trizm", "Izmir", "Türkiye", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(38.45472, 27.14639).aliases("TRIZM, İzmir"),
+    Place::new("eu-itaoi", "Ancona", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(43.629, 13.494).aliases("ITAOI"),
+    Place::new("eu-gpptp", "Pointe-a-Pitre", "France", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(16.23333, -61.53333).aliases("GPPTP, Pointe-à-Pitre (Guadeloupe)"),
+    Place::new("eu-firau", "Rauma", "Finland", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(61.125, 21.44611).aliases("FIRAU"),
+    Place::new("eu-esalc", "Alicante", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(38.33333, -0.48333).aliases("ESALC"),
+    Place::new("eu-segvx", "Gavle", "Sweden", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(60.68333, 17.16667).aliases("SEGVX, Gävle"),
+    Place::new("eu-mqfdf", "Fort-de-France", "France", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(14.6, -61.06667).aliases("MQFDF, Fort-de France (Martinique)"),
+    Place::new("eu-itcvv", "Civitavecchia", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(42.102, 11.771).aliases("ITCVV"),
+    Place::new("eu-nlzsp", "Zeeland Seaports", "Netherlands", "Eurostat quarterly TEU 2019–2025 / Vlissingen + Terneuzen", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(51.45, 3.6).aliases("NLZSP, Vlissingen, Terneuzen"),
+    Place::new("eu-dkfrc", "Fredericia", "Denmark", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(55.56667, 9.76667).aliases("DKFRC, Fredericia (Og Shell-Havnen)"),
+    Place::new("eu-ptset", "Setubal", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(38.51667, -8.9).aliases("PTSET, Setúbal"),
+    Place::new("eu-essdr", "Santander", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(43.46667, -3.78333).aliases("ESSDR"),
+    Place::new("eu-essvq", "Sevilla", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(37.36667, -6.0).aliases("ESSVQ, Seville"),
+    Place::new("eu-bgboj", "Burgas", "Bulgaria", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(42.48333, 27.48333).aliases("BGBOJ"),
+    Place::new("eu-eshuv", "Huelva", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(37.25, -6.95).aliases("ESHUV"),
+    Place::new("eu-ptpdl", "Ponta Delgada", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(37.73333, -25.66667).aliases("PTPDL, Ponta Delgada (Ilha de S. Miguel, Açores)"),
+    Place::new("eu-bgvar", "Varna", "Bulgaria", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(43.18333, 27.96667).aliases("BGVAR"),
+    Place::new("eu-ptcnl", "Canical", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(32.7367, -16.73294).aliases("PTCNL, Madeira, Caniçal"),
+    Place::new("eu-frnte", "Nantes Saint-Nazaire", "France", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(47.2, -1.56667).aliases("FRNTE"),
+    Place::new("eu-dkcph", "Copenhagen", "Denmark", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(55.7, 12.61667).aliases("DKCPH, Kobenhavn, Københavns Havn"),
+    Place::new("eu-delbc", "Lubeck", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.88333, 10.7).aliases("DELBC, Lübeck"),
+    Place::new("eu-itmdc", "Marina di Carrara", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(44.027, 10.047).aliases("ITMDC"),
+    Place::new("eu-plszz", "Szczecin", "Poland", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.41667, 14.55).aliases("PLSZZ"),
+    Place::new("eu-escas", "Castellon", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(39.96667, 0.01667).aliases("ESCAS, Castellón"),
+    Place::new("eu-senrk", "Norrkoping", "Sweden", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(58.58333, 16.2).aliases("SENRK, Norrköping"),
+    Place::new("eu-nogvl", "Porsgrunn group", "Norway", "Eurostat quarterly TEU 2019–2025 / seven port areas", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(59.14722, 9.65389).aliases("NOGVL, Grenland, Heroya, Porsgrunn, Rafnes, Herøya, Brevik, Skien, Langesund, Voldsfjorden"),
+    Place::new("eu-trayt", "Antalya", "Türkiye", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(36.83333, 30.61667).aliases("TRAYT"),
+    Place::new("eu-espmi", "Palma de Mallorca", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(39.56667, 2.63333).aliases("ESPMI"),
+    Place::new("eu-trssx", "Samsun", "Türkiye", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(41.3, 36.35).aliases("TRSSX"),
+    Place::new("eu-itbri", "Bari", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(41.146, 16.846).aliases("ITBRI"),
+    Place::new("eu-esgij", "Gijon", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(43.55, -5.66667).aliases("ESGIJ, Gijón"),
+    Place::new("eu-mtmar", "Marsaxlokk", "Malta", "Eurostat quarterly TEU 2019–2025 / international traffic", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(35.82667, 14.54833).aliases("MTMAR"),
+    Place::new("eu-nomss", "Moss", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(59.44056, 10.65528).aliases("NOMSS"),
+    Place::new("eu-noaes", "Alesund", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(62.46667, 6.16667).aliases("NOAES, Ålesund"),
+    Place::new("eu-nofrk", "Fredrikstad", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(59.17917, 10.95278).aliases("NOFRK"),
+    Place::new("eu-nlams", "Amsterdam", "Netherlands", "Eurostat quarterly TEU 2019–2025 / incl. IJmuiden and Velsen", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(52.36667, 4.9).aliases("NLAMS, IJmuiden, Velsen"),
+    Place::new("eu-nolar", "Larvik", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(59.03806, 10.03111).aliases("NOLAR"),
+    Place::new("eu-iewat", "Waterford", "Ireland", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(52.26667, -7.11667).aliases("IEWAT"),
+    Place::new("eu-esmpg", "Marin-Pontevedra", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(42.4, -8.7).aliases("ESMPG, Marín-Pontevedra"),
+    Place::new("eu-ptprv", "Praia da Vitoria", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(38.71667, -27.05).aliases("PTPRV, Praia da Vitória (Ilha Terceira, Açores)"),
+    Place::new("eu-escar", "Cartagena", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(37.58333, -0.98333).aliases("ESCAR"),
+    Place::new("eu-nohau", "Haugesund", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(59.41222, 5.25361).aliases("NOHAU"),
+    Place::new("eu-nokrs", "Kristiansand", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(58.13889, 8.01278).aliases("NOKRS, Kristiansand S"),
+    Place::new("eu-decux", "Cuxhaven", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.86667, 8.71667).aliases("DECUX"),
+    Place::new("eu-esvil", "Vilagarcia de Arousa", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(42.6, -8.76667).aliases("ESVIL, Villagarcía (de Arosa)"),
+    Place::new("eu-hrple", "Ploce", "Croatia", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(43.05, 17.43333).aliases("HRPLE, Ploče"),
+    Place::new("eu-nomjf", "Mosjoen", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(65.85889, 13.17083).aliases("NOMJF, Mosjøen"),
+    Place::new("eu-nosvg", "Stavanger", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(58.96667, 5.75).aliases("NOSVG"),
+    Place::new("eu-nobgo", "Bergen", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(60.40278, 5.29861).aliases("NOBGO"),
+    Place::new("eu-dkkal", "Kalundborg", "Denmark", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(55.68333, 11.1).aliases("DKKAL"),
+    Place::new("eu-trtzx", "Trabzon", "Türkiye", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(41.01667, 39.76667).aliases("TRTZX"),
+    Place::new("eu-esfro", "Ferrol", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(43.48333, -8.23333).aliases("ESFRO"),
+    Place::new("eu-sesto", "Stockholm", "Sweden", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(59.33333, 18.05).aliases("SESTO"),
+    Place::new("eu-itpmo", "Palermo", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(38.119, 13.38).aliases("ITPMO"),
+    Place::new("eu-notrd", "Trondheim / Flakk", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(63.44833, 10.40167).aliases("NOTRD, Trondheim/Flakk"),
+    Place::new("eu-begne", "Ghent", "Belgium", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(51.06667, 3.73333).aliases("BEGNE, Gent (Ghent)"),
+    Place::new("eu-grher", "Heraklion", "Greece", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(35.35, 25.15).aliases("GRHER, Irakleio"),
+    Place::new("eu-eslei", "Almeria", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(36.83333, -2.46667).aliases("ESLEI, Almería"),
+    Place::new("eu-frbod", "Bordeaux", "France", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(44.86667, -0.56667).aliases("FRBOD"),
+    Place::new("eu-grlav", "Lavrio", "Greece", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(37.7, 24.06667).aliases("GRLAV"),
+    Place::new("eu-dekel", "Kiel", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(54.31667, 10.13333).aliases("DEKEL"),
+    Place::new("eu-estar", "Tarragona", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(41.1, 1.23333).aliases("ESTAR"),
+    Place::new("eu-frbes", "Brest", "France", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(48.38333, -4.5).aliases("FRBES"),
+    Place::new("eu-itpzl", "Pozzallo", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(36.71667, 14.85).aliases("ITPZL"),
+    Place::new("eu-seahu", "Ahus", "Sweden", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(55.9275, 14.32806).aliases("SEAHU, Åhus"),
+    Place::new("eu-grvol", "Volos", "Greece", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(39.35444, 22.94028).aliases("GRVOL"),
+    Place::new("eu-fitor", "Tornio", "Finland", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(65.76667, 24.16667).aliases("FITOR"),
+    Place::new("eu-noksu", "Kristiansund / Grip", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(63.11389, 7.73861).aliases("NOKSU, Kristiansund N/Grip"),
+    Place::new("eu-pthor", "Horta", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(38.53333, -28.63333).aliases("PTHOR, Horta (Ilha das Faial, Açores)"),
+    Place::new("eu-nomay", "Maloy", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(61.93333, 5.11667).aliases("NOMAY, Måløy"),
+    Place::new("eu-dkaal", "Aalborg", "Denmark", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(57.05, 9.93333).aliases("DKAAL"),
+    Place::new("eu-ptcdp", "Cais do Pico", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(38.5292, -28.31958).aliases("PTCDP, Cais do Pico (Ilha do Pico, Açores)"),
+    Place::new("eu-ptfdf", "Figueira da Foz", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(40.15, -8.85).aliases("PTFDF"),
+    Place::new("eu-nosve", "Svelgen", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(61.76976, 5.29544).aliases("NOSVE"),
+    Place::new("eu-ptvel", "Velas", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(38.67921, -28.20346).aliases("PTVEL, Velas (Ilha de São Jorge, Açores)"),
+    Place::new("eu-deeme", "Emden", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.33333, 7.18333).aliases("DEEME"),
+    Place::new("eu-nodrm", "Drammen", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(59.73333, 10.25).aliases("NODRM"),
+    Place::new("eu-lvlpx", "Liepaja", "Latvia", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(56.51667, 21.01667).aliases("LVLPX, Liepāja"),
+    Place::new("eu-trist", "Istanbul", "Türkiye", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(41.01667, 28.96667).aliases("TRIST, İstanbul"),
+    Place::new("eu-itcta", "Catania", "Italy", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(37.5, 15.1).aliases("ITCTA"),
+    Place::new("eu-deage", "Wangerooge", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.77536, 7.86737).aliases("DEAGE"),
+    Place::new("eu-dewmd", "Wittmund", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.70636, 7.80746).aliases("DEWMD, Harlesiel"),
+    Place::new("eu-esceu", "Ceuta", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(35.9, -5.31667).aliases("ESCEU"),
+    Place::new("eu-nofro", "Floro / Flora", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(61.60389, 5.03083).aliases("NOFRO, Florø/Flora"),
+    Place::new("eu-ptvdp", "Vila do Porto", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(36.93333, -25.15).aliases("PTVDP, Vila do Porto (Ilha de Sta Maria, Açores)"),
+    Place::new("eu-esmln", "Melilla", "Spain", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(35.28978, -2.92868).aliases("ESMLN"),
+    Place::new("eu-ptpxo", "Porto Santo", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(33.06112, -16.31284).aliases("PTPXO, Porto Santo (Ilha de Porto Santo, Madeira)"),
+    Place::new("eu-denoe", "Norddeich", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.61349, 7.16043).aliases("DENOE"),
+    Place::new("eu-noege", "Egersund", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(58.43861, 5.98639).aliases("NOEGE"),
+    Place::new("eu-ptprg", "Praia da Graciosa", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(39.05262, -27.97034).aliases("PTPRG, Praia da Graciosa (Ilha da Graciosa, Açores)"),
+    Place::new("eu-debre", "Bremen", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.13333, 8.76667).aliases("DEBRE"),
+    Place::new("eu-dersk", "Rostock", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(54.1, 12.13333).aliases("DERSK"),
+    Place::new("eu-denrd", "Norderney", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.7, 7.16667).aliases("DENRD"),
+    Place::new("eu-ptfnc", "Funchal", "Portugal", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(32.63333, -16.91667).aliases("PTFNC, Funchal (Madeira)"),
+    Place::new("eu-de76y", "Esens", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.67271, 7.57835).aliases("DE76Y, Bensersiel"),
+    Place::new("eu-delgo", "Langeoog", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.74552, 7.48175).aliases("DELGO"),
+    Place::new("eu-dejui", "Juist", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.67787, 6.99575).aliases("DEJUI"),
+    Place::new("eu-debmr", "Baltrum", "Germany", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(53.72306, 7.36707).aliases("DEBMR"),
+    Place::new("eu-nohft", "Hammerfest", "Norway", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(70.66667, 23.66667).aliases("NOHFT"),
+    Place::new("eu-fitku", "Turku", "Finland", "Eurostat inward and outward TEU / quarterly 2019–2025", "https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en")
+        .coords(60.45, 22.23333).aliases("FITKU"),
+]

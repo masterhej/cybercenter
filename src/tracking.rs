@@ -897,7 +897,7 @@ impl SoundingCtrl {
     }
 
     pub(crate) fn cycle_station_or_ceiling(&mut self, station_count: usize) {
-        if station_count > 1 {
+        if station_count > 1 && !self.heat_dome_ref {
             self.station_idx = (self.station_idx + 1) % station_count;
             if self.station_idx == 0 {
                 self.stratosphere = !self.stratosphere;
@@ -1226,11 +1226,7 @@ impl DrifterCtrl {
             WidgetOp::Item(d) if !times.is_empty() => {
                 let cur = self.resolved_utc(times, tick);
                 let pos = times.partition_point(|&t| t < cur).min(times.len() - 1);
-                let step = if d >= 0 {
-                    2
-                } else {
-                    times.len().saturating_sub(2)
-                };
+                let step = if d >= 0 { 1 } else { times.len() - 1 };
                 self.pinned_utc = Some(times[(pos + step) % times.len()]);
                 self.tour_disabled = true;
             }
@@ -1548,6 +1544,7 @@ impl SubsurfaceCtrl {
 
 #[derive(Clone, Debug, Default)]
 pub struct Tracking {
+    pub(crate) place: usize,
     pinned: Option<Target>,
     pub(crate) tour_disabled: bool,
     pub(crate) zoom: Option<u8>,
@@ -1864,6 +1861,23 @@ impl Target {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn drifter_time_control_can_select_every_hour_in_either_direction() {
+        let times = [0, 3600, 7200, 10800, 14400, 18000];
+        let mut c = DrifterCtrl {
+            pinned_utc: Some(0),
+            ..Default::default()
+        };
+        for i in 1..=times.len() {
+            c.action(&times, 4, 42, WidgetOp::Item(1));
+            assert_eq!(c.resolved_utc(&times, 47), times[i % times.len()]);
+        }
+        for &utc in times.iter().rev() {
+            c.action(&times, 4, 49, WidgetOp::Item(-1));
+            assert_eq!(c.resolved_utc(&times, 51), utc);
+        }
+    }
+
     #[test]
     fn track_survives_reordering_and_keeps_lock_until_toggled() {
         let mut s = Snapshot {

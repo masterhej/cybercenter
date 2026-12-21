@@ -1,0 +1,1 @@
+https://erddap.aoml.noaa.gov/gdp/erddap/tabledap/SBD_RealTime.csv?Platform_ID,Platform_WMO,Timestamp_UTC,GPS_Latitude_deg,GPS_Longitude_deg,SST_degC,SLP_mB&Timestamp_UTC%3E=%222026-12-20%2017:00:00%22&Timestamp_UTC%3C%222026-12-21%2011:00:00%22

@@ -1,40 +1,70 @@
-"""Select exact ERCOT reported rows and preserve blanks and both timestamps."""
+"""Export EIA-930 reported MW by authority and local hour ending."""
 import argparse
 import csv
-from datetime import date, datetime, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 STARTS = [date(2025, 7, 14), date(2025, 12, 15)]
-DAYS = [d + timedelta(days=i) for d in STARTS for i in range(7)]
+DATES = [start + timedelta(days=i) for start in STARTS for i in range(7)]
+DAYS = {d.strftime('%m/%d/%Y'): d for d in DATES}
+# EIA uses each authority's chosen reporting clock, including fixed EST
+# for MISO, Arizona time for PNM and Pacific time for Idaho Power.
+ZONES = {
+    'ERCO': ZoneInfo('America/Chicago'),
+    'IID': ZoneInfo('America/Los_Angeles'),
+    'LDWP': ZoneInfo('America/Los_Angeles'),
+    'IPCO': ZoneInfo('America/Los_Angeles'),
+    'AZPS': ZoneInfo('America/Phoenix'),
+    'SRP': ZoneInfo('America/Phoenix'),
+    'TEPC': ZoneInfo('America/Phoenix'),
+    'PNM': ZoneInfo('America/Phoenix'),
+    'MISO': timezone(timedelta(hours=-5), 'EST'),
+    'SOCO': ZoneInfo('America/Chicago'),
+    'CPLE': ZoneInfo('America/New_York'),
+    'ISNE': ZoneInfo('America/New_York'),
+}
 FIELDS = {
     'Battery': 'Net Generation (MW) from Battery Storage',
     'Solar': 'Net Generation (MW) from Solar without Integrated Battery Storage',
     'Demand': 'Demand (MW)',
 }
+STAMP = '%m/%d/%Y %I:%M:%S %p'
+
+
+def observation(row, ba, day, hour):
+    local = datetime.strptime(row['Local Time at End of Hour'], STAMP)
+    utc = datetime.strptime(row['UTC Time at End of Hour'], STAMP)
+    expected = datetime.combine(day, datetime.min.time(), ZONES[ba]) + timedelta(hours=hour)
+    if (local != expected.replace(tzinfo=None)
+            or utc != expected.astimezone(timezone.utc).replace(tzinfo=None)):
+        raise ValueError(f'unexpected time: {ba}, {day}, HE {hour}')
+    values = [int(row[k]) if row[k] else '' for k in FIELDS.values()]
+    return [ba, day.isoformat(), hour, expected.tzname(), utc.isoformat() + 'Z', *values]
 
 
 def convert(src, dst):
     rows = {}
     with src.open(newline='', encoding='utf-8-sig') as f:
         for row in csv.DictReader(f):
-            if row['Balancing Authority'] != 'ERCO':
+            ba = row['Balancing Authority']
+            day = DAYS.get(row['Data Date'])
+            if ba not in ZONES or day is None:
                 continue
-            d = datetime.strptime(row['Data Date'], '%m/%d/%Y').date()
-            if d not in DAYS:
-                continue
-            h = int(row['Hour Number'])
-            assert 1 <= h <= 24 and (d, h) not in rows
-            local = datetime.strptime(row['Local Time at End of Hour'], '%m/%d/%Y %I:%M:%S %p')
-            utc = datetime.strptime(row['UTC Time at End of Hour'], '%m/%d/%Y %I:%M:%S %p')
-            assert local == datetime.combine(d, datetime.min.time()) + timedelta(hours=h)
-            assert utc - local == timedelta(hours=5 if d.month == 7 else 6)
-            rows[d, h] = [d.isoformat(), h, utc.isoformat() + 'Z'] + [row[k] for k in FIELDS.values()]
-    with dst.open('w', newline='') as f:
+            hour = int(row['Hour Number'])
+            key = ba, day, hour
+            if not 1 <= hour <= 24 or key in rows:
+                raise ValueError(f'duplicate or out of bounds: {key}')
+            rows[key] = observation(row, *key)
+    if len(rows) != len(ZONES) * len(DAYS) * 24:
+        raise ValueError(f'incomplete source archive, found {len(rows)} rows')
+    with dst.open('w', newline='', encoding='utf-8') as f:
         out = csv.writer(f, lineterminator='\n')
-        out.writerow(['date', 'hour', 'utc', *FIELDS])
-        for d in DAYS:
-            for h in range(1, 25):
-                out.writerow(rows[d, h])
+        out.writerow(['ba', 'date', 'hour', 'zone', 'utc', *FIELDS])
+        for ba in ZONES:
+            for day in DAYS.values():
+                for hour in range(1, 25):
+                    out.writerow(rows[ba, day, hour])
 
 
 if __name__ == '__main__':

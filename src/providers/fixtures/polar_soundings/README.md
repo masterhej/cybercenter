@@ -1,4 +1,6 @@
-# Polar Ozone Soundings
+# Ozone soundings
+
+## South Pole
 
 South Pole Observatory balloon profiles from the [NOAA GML South Pole
 ozonesonde archive](https://gml.noaa.gov/data/dataset.php?item=spo-ozsondes),
@@ -7,25 +9,21 @@ published under CC0 by NOAA. Scientific context and attribution:
 The original directory label misspells Antarctica.
 
 Nine selected 2019/2020 pairs span late August through mid-November.
-Pairs align similar dates of the seasonal cycle, not simultaneous
-observations. The x-axis of the bottom panel uses each pair's **2019**
-date; the receipt gives both actual dates. `launches.csv` preserves
+Pairs align similar dates of the seasonal cycle in different years.
+The bottom panel labels each pair with its **2019** date. The receipt
+gives both dates. `launches.csv` preserves
 both exact UTC launch times and IDs. Each point represents an individual launch.
 
-Profiles use the provider's 0.10 km altitude averages (ascent-only
-for ozone and temperature), 4.0 to 34.0 km. Ozone is partial pressure
-in millipascals, not mixing ratio, and relative uncertainty is the
-provider's reported percent. 2020-10-09 at 16.0 km reports 0.11 mPa
+Profiles use the provider's 0.10 km altitude averages from 4.0 to 34.0 km.
+Ozone and temperature are ascent-only. Ozone is partial pressure in
+millipascals. Relative uncertainty is the provider's reported percent. 2020-10-09 at 16.0 km reports 0.11 mPa
 with 94.716% relative uncertainty; 2019-10-10 reports 5.75 mPa at
 that height with 3.851%. The paired 12–20 km partial columns
-(51.2/7.6 DU) are independent values from the provider's layer table,
-not values digitized from the view, derived from map pixels or total
-ozone. Measurements above balloon burst or flagged as missing remain
-blank. The 3D columns' widths encode values, not the amount of air
-sampled; graphics tessellation groups adjacent valid source bins,
-while the traces and receipts retain native 100 m bins.
+(51.2/7.6 DU) are independent values from the provider's layer table. Measurements above balloon burst or flagged as missing remain
+blank. Column widths encode the measured values. The 3D surface groups adjacent
+valid bins. Traces and receipts retain native 100 m bins.
 
-## Satellite context
+### Satellite context
 
 The third view compares the [NASA Ozone Watch 2019](https://ozonewatch.gsfc.nasa.gov/meteorology/ozone_2019_MERRA2_SH.html)
 and [2020](https://ozonewatch.gsfc.nasa.gov/meteorology/ozone_2020_MERRA2_SH.html)
@@ -43,7 +41,7 @@ This uses the Data column, checks for missing measurements, and matches
 ISO dates because the 2020 file skips February 29. SHA-256 of `areas.csv`
 is `245ec367b5f03e88dae3c0f9d0cd64a1d113113bf7bdf483fe048c7a545ed871`.
 
-## Reproduction
+### Reproduction
 
 - Download the exact flight filenames in `flights.txt` from the
   [official 100 m directory](https://gml.noaa.gov/aftp/data/ozwv/Ozonesonde/South%20Pole%2C%20Antartica/100%20Meter%20Average%20Files/).
@@ -75,3 +73,33 @@ e92c922267a4ed8041c08f811a3f2b3f043d8ef3a8aaceff2700924d20bf12d2  raw/sp980_2019
 d1b3dc81d7d72e0248b581de4e5919ade020fda0f28da8714950f3d901fb24b0  raw/sp984_2019_11_11_21.l100
 09be383f2cbe18509a5c0e63cd9e000adfe85edf7dfea943d123c999d0d6e1ca  raw/history.csv
 ```
+
+## Seven other stations
+
+Credit NOAA Global Monitoring Laboratory (GML), Ozone and Water Vapor program, Bryan J. Johnson and the station teams. Each linked station page identifies the exact 100 m archive and grants [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). NOAA asks for scientific credit and encourages consultation with the data providers. The older flight headers also ask authors planning a scientific publication or presentation to seek the principal investigator’s permission early and request manuscript review. See the original files for the PI contact. This software displays selected observations independently. No agency review or endorsement is implied.
+
+The seven additions use 126 flights in nine pairs per station, accessed 2026-12-21 UTC. The coordinates in the picker are from the launch headers. Data Finder can list a nearby observatory for the same station. Each pair compares launches on similar calendar dates in successive years. Pairs occupy equal slots regardless of elapsed time. The main graphic labels the earlier year’s dates. The compact summary chart uses the later year.
+
+| GML station and archive license | Matched seasons | Valid 100 m ozone bins |
+| --- | --- | ---: |
+| [Summit, Greenland](https://gml.noaa.gov/data/dataset.php?item=sum-ozsondes) | March–June 2016 and 2017 | 5,397 |
+| [Hilo, Hawaii](https://gml.noaa.gov/data/dataset.php?item=hih-ozsondes) | August–November 2019 and 2020 | 4,856 |
+| [Boulder, Colorado](https://gml.noaa.gov/data/dataset.php?item=bld-ozsondes) | August–November 2019 and 2020 | 4,889 |
+| [Pago Pago, Tutuila, American Samoa](https://gml.noaa.gov/data/dataset.php?item=smo-ozsondes) | August–November 2019 and 2020 | 4,997 |
+| [Trinidad Head, California](https://gml.noaa.gov/data/dataset.php?item=thd-ozsondes) | July–September 2019 and 2020 | 4,747 |
+| [Suva, Fiji](https://gml.noaa.gov/data/dataset.php?item=suv-ozsondes) | February–July 2017 and 2018 | 4,832 |
+| [Huntsville, Alabama](https://gml.noaa.gov/data/dataset.php?item=hva-ozsondes) | March–June 2016 and 2017 | 5,013 |
+
+Each of the seven sites uses the cumulative ozone column in field 10 of the GML file. Subtract the lower reading from the upper reading and multiply the difference in atmosphere-centimetres by 1,000 to obtain [Dobson units](https://www.gml.noaa.gov/grad/neubrew/Glossary.jsp). All 161 bins at 4–20 km have ozone readings in the selected files. The main layer spans 12–20 km. The third view instead compares the 4–12 km layer. No total-column residual or satellite area enters either calculation. For example, [Summit GR584](https://gml.noaa.gov/aftp/data/ozwv/Ozonesonde/Summit%2C%20Greenland/100%20Meter%20Average%20Files/gr584_2016_03_12_14.l100) yielded 197.7 DU and 63.8 DU in the upper and lower layers, respectively. The South Pole retains its GML layer summary and NASA regional area.
+
+The profiles use the South Pole binary format and 4–34 km altitude range. The exporter leaves absent bins, 99.90 mPa ozone and 999.9 °C temperature blank. Uncertainties of 99999 or the repeated 99.999 placeholder are omitted, as are uncertainties without a valid ozone reading. High measured uncertainty above 100% remains visible when present. The ozone scale extends to 30 mPa at Summit and 20 mPa at other sites. The layer charts have labeled site-specific scales.
+
+### Reproducing the regional archives
+
+[regional_flights.csv](regional_flights.csv) lists all input filenames and SHA-256 checksums in pair order. [regional.csv](regional.csv) retains station code, flight ID, launch date, UTC time and both layer values. With Python 3.10 or newer, run the exporter from this directory.
+
+```sh
+python export_regional.py INPUT_DIR OUTPUT_DIR --download
+```
+
+Omit `--download` for a fully offline rebuild from existing files. The script verifies the input digest and flight identity before using the measurements.

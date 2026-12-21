@@ -1,7 +1,7 @@
-//! HOLOCORE v3 USGS Ground Magnetometer Array (`CMO`, `BOU`, `TUC`):
+//! HOLOCORE v3 USGS Ground Magnetometer Array
 //! synchronized 3-observatory volumetric fluxgate pickup coils & strip charts,
 //! interactive 3D geomagnetic perturbation vector hodogram (`dX, dY, dZ`), and
-//! GIC rate-of-change (`|dB/dt|` nT/min) storm intensity bench.
+//! one-minute magnetic field rate of change (`|dB/dt|` nT/min).
 use crate::holo::grid::format_utc;
 use crate::holo::grid::label as put_lbl;
 use crate::{
@@ -14,17 +14,102 @@ use crate::{
     },
     model::Snapshot,
     palette::Palette,
-    providers::{MagnetometerArray, MagnetometerStation},
+    places::Place,
+    providers::{
+        MagnetometerArray, MagnetometerStation,
+        magnetometer::{GROUPS, group_index},
+    },
     scenes::SceneState,
     theme::{self, AMBER, BAR, CORAL, MINT, MUTED, TEAL, bold, fg, right, row, write},
     tracking::{MagnetometerCtrl, MagnetometerView},
 };
 use ratatui::{buffer::Buffer, layout::Rect, style::Color};
-use std::f32::consts::{FRAC_PI_2, TAU};
+use std::{
+    f32::consts::{FRAC_PI_2, TAU},
+    hash::{DefaultHasher, Hash, Hasher},
+};
 
 const RAIL_W: u16 = 34;
-const CODES: [&str; 3] = ["CMO", "BOU", "TUC"];
-const NAMES: [&str; 3] = ["COLLEGE AK", "BOULDER CO", "TUCSON AZ"];
+const URL: &str = "https://www.usgs.gov/programs/geomagnetism/science/observatories";
+pub(crate) const PLACES: &[Place] = &[
+    Place::new(
+        "western",
+        "College / Boulder / Tucson",
+        "Alaska to Arizona, US",
+        "CMO BOU TUC / USGS 1-min XYZ / May 10-11, 2024 demo",
+        URL,
+    )
+    .coords(64.874, -147.86)
+    .aliases("Colorado Fairbanks"),
+    Place::new(
+        "alaska",
+        "Barrow / Deadhorse / Shumagin",
+        "Alaska, US",
+        "BRW DED SHU / USGS 1-min XYZ / May 10-11, 2024 demo",
+        URL,
+    )
+    .coords(71.322, -156.622)
+    .aliases("Utqiagvik Arctic Sand Point"),
+    Place::new(
+        "pacific-coast",
+        "Sitka / Newport / Fresno",
+        "Alaska to California, US",
+        "SIT NEW FRN / USGS 1-min XYZ / May 10-11, 2024 demo",
+        URL,
+    )
+    .coords(57.058, -135.325)
+    .aliases("Washington"),
+    Place::new(
+        "eastern",
+        "Fredericksburg / Stennis / San Juan",
+        "Virginia to Puerto Rico, US",
+        "FRD BSL SJG / USGS 1-min XYZ / May 10-11, 2024 demo",
+        URL,
+    )
+    .coords(38.205, -77.37299999999999)
+    .aliases("Mississippi Bay St Louis Caribbean"),
+    Place::new(
+        "pacific-islands",
+        "Shumagin / Honolulu / Guam",
+        "Pacific islands, US",
+        "SHU HON GUA / USGS 1-min XYZ / May 10-11, 2024 demo lacks HON",
+        URL,
+    )
+    .coords(55.348, -160.462)
+    .aliases("Alaska Hawaii"),
+];
+const _: () = assert!(PLACES.len() == GROUPS.len());
+
+fn codes(arr: &MagnetometerArray) -> [&str; 3] {
+    group_index(arr).map_or(["---"; 3], |i| GROUPS[i])
+}
+
+fn short_name(code: &str, station: Option<&MagnetometerStation>) -> String {
+    match code {
+        "CMO" => "COLLEGE AK".into(),
+        "BOU" => "BOULDER CO".into(),
+        "TUC" => "TUCSON AZ".into(),
+        "BSL" => "STENNIS MS".into(),
+        "HON" => "HONOLULU HI".into(),
+        _ => station.map_or_else(String::new, |s| s.name.to_ascii_uppercase()),
+    }
+}
+
+// A retry can fill gaps without moving the time window. Key plots by both
+// station identity and actual data, including missing components.
+fn series_key(arr: &MagnetometerArray) -> u64 {
+    let mut hash = DefaultHasher::new();
+    for (i, slot) in arr.iter().enumerate() {
+        let Some(s) = slot else { continue };
+        (i, &s.code, s.samples.len()).hash(&mut hash);
+        for sample in &s.samples {
+            sample.utc.hash(&mut hash);
+            sample.nt.map(|v| v.map(f64::to_bits)).hash(&mut hash);
+        }
+    }
+    hash.finish()
+}
+
 const AXES: [&str; 4] = ["X NORTH", "Y EAST", "Z DOWN", "|dB| VEC"];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
@@ -100,7 +185,10 @@ fn reading_at(st: &MagnetometerStation, i: usize, ctrl: MagnetometerCtrl) -> Opt
 pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let snap = st.snapshots.get("magnetometer");
     let ctrl = mag_ctrl(st);
-    let arr = snap.and_then(|s| s.magnetometer.as_deref());
+    let place = crate::places::index(st);
+    let arr = snap
+        .and_then(|s| s.magnetometer.as_deref())
+        .filter(|a| group_index(a) == Some(place));
     draw_header(buf, r, st, snap, arr, ctrl);
     let Some(arr) = arr else {
         let msg = if snap.is_some_and(|s| s.error.is_some()) {
@@ -108,6 +196,14 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         } else {
             " AWAITING USGS GEOMAGNETISM ARRAY"
         };
+        if let Some(group) = GROUPS.get(place) {
+            write(
+                buf,
+                row(r, 1),
+                &format!(" {}", group.join(" / ")),
+                fg(MUTED),
+            );
+        }
         write(buf, row(r, 2), msg, bold(AMBER));
         return;
     };
@@ -139,7 +235,16 @@ fn draw_header(
 ) {
     let head = row(r, 0);
     theme::fill(buf, head, BAR);
-    theme::fields(buf, head, " USGS GEOMAG / MAG ARRAY", bold(TEAL));
+    let ids = GROUPS
+        .get(crate::places::index(st))
+        .copied()
+        .unwrap_or(["---"; 3]);
+    let title = if head.width < 44 {
+        format!(" {}", ids.join(" "))
+    } else {
+        format!(" USGS XYZ / {}", ids.join(" "))
+    };
+    theme::fields(buf, head, &title, bold(TEAL));
     if r.width >= 72 {
         let x0 = head.x + 26;
         write(
@@ -157,7 +262,7 @@ fn draw_header(
         write(
             buf,
             Rect::new(x0 + 27, head.y, 11, 1),
-            " GIC dB/dt ",
+            " dB/dt XYZ ",
             pill_style(ctrl.view == MagnetometerView::GicRate),
         );
     }
@@ -171,19 +276,20 @@ fn draw_status_badge(
     snap: Option<&Snapshot>,
     arr: Option<&MagnetometerArray>,
 ) {
-    let (badge, col) = if arr.is_none() {
-        (" [OFFLINE] ", AMBER)
-    } else if demo {
-        (" [DEMO] MAY 2024 G5 ", AMBER)
-    } else if snap.is_some_and(|s| s.error.is_some()) {
-        (" [CACHED] USGS ", AMBER)
-    } else {
-        (" [LIVE] USGS 1-MIN ", MINT)
+    let count = arr.map_or(0, |a| a.iter().flatten().count());
+    let partial = (1..3).contains(&count);
+    let (badge, col) = match (count, demo, partial) {
+        (0, _, _) => (" [OFFLINE] ", AMBER),
+        (_, true, true) => (" [DEMO] PARTIAL ", AMBER),
+        (_, true, false) => (" [DEMO] MAY 2024 G5 ", AMBER),
+        _ if snap.is_some_and(|s| s.error.is_some()) => (" [CACHED] USGS ", AMBER),
+        (_, _, true) => (" [LIVE] PARTIAL ", AMBER),
+        _ => (" [LIVE] USGS 1-MIN ", MINT),
     };
-    if r.width >= 88 {
+    if r.width >= 88 || (34..72).contains(&r.width) {
         right(buf, row(r, 0), badge, bold(col));
-    } else if r.height == 2 {
-        write(buf, row(r, 1), badge, bold(col));
+    } else if partial && r.width >= 16 {
+        right(buf, row(r, 0), &format!("{count}/3"), bold(AMBER));
     }
 }
 
@@ -198,14 +304,15 @@ fn draw_subbar(
         return;
     }
     let ax = AXES[usize::from(ctrl.axis).min(3)];
-    let unit = if ctrl.rate_mode { "nT/m" } else { "nT" };
+    let unit = if ctrl.rate_mode { "nT/min" } else { "nT" };
+    let ids = codes(arr);
     let mut vals = String::new();
     for i in 0..3 {
         let v = arr[i]
             .as_ref()
             .and_then(|s| reading_at(s, sample_at(s, cursor_utc)?, ctrl))
             .map_or_else(|| "--".into(), |x| format!("{x:+.0}"));
-        vals.push_str(&format!(" {} {v}", CODES[i]));
+        vals.push_str(&format!(" {} {v}", ids[i]));
     }
     let left = format!(
         " {} | {ax} ({unit}) |{vals}",
@@ -217,7 +324,7 @@ fn draw_subbar(
         } else {
             "TOUR"
         };
-        let info = format!(" FOCUS {} / {mode} ", CODES[ctrl.station_focus % 3]);
+        let info = format!(" FOCUS {} / {mode} ", ids[ctrl.station_focus % 3]);
         theme::trailing(buf, row(r, 1), &info, fg(TEAL))
     } else {
         row(r, 1)
@@ -277,12 +384,12 @@ fn draw_station_rail(
         &format!(" CHANNEL: {ax} ({mode_lbl})"),
         bold(TEAL),
     );
-    for (i, slot) in arr.iter().enumerate() {
+    for i in 0..arr.len() {
         let y = 2 + i as u16 * 5;
         if y + 4 >= r.height {
             break;
         }
-        draw_station_block(buf, r, y, i, slot.as_ref(), cursor_utc, ctrl);
+        draw_station_block(buf, r, y, i, arr, cursor_utc, ctrl);
     }
     if r.height >= 28 {
         draw_storm_diagnostics(buf, r, 18, ascii, arr, times, cursor_utc);
@@ -298,27 +405,25 @@ fn draw_station_rail(
     }
 }
 
-fn array_storm_peaks(arr: &MagnetometerArray) -> (f64, f64, usize) {
-    let mut peak_db = 0.0_f64;
-    let mut peak_rate = 0.0_f64;
-    let mut peak_idx = 0usize;
+fn array_storm_peaks(arr: &MagnetometerArray) -> (Option<f64>, Option<(f64, usize)>) {
+    let mut peak_db: Option<f64> = None;
+    let mut peak_rate = None;
     for (idx, st) in arr.iter().enumerate() {
         let Some(st) = st else {
             continue;
         };
         for i in 0..st.samples.len() {
             if let Some(d) = st.delta_mag(i) {
-                peak_db = peak_db.max(d);
+                peak_db = Some(peak_db.map_or(d, |peak| peak.max(d)));
             }
             if let Some(r) = st.rate_mag(i)
-                && r > peak_rate
+                && peak_rate.is_none_or(|(peak, _)| r > peak)
             {
-                peak_rate = r;
-                peak_idx = idx;
+                peak_rate = Some((r, idx));
             }
         }
     }
-    (peak_db, peak_rate, peak_idx)
+    (peak_db, peak_rate)
 }
 
 fn draw_storm_diagnostics(
@@ -330,36 +435,41 @@ fn draw_storm_diagnostics(
     times: &[u64],
     cursor_utc: u64,
 ) {
-    let (peak_db, peak_rate, peak_idx) = array_storm_peaks(arr);
-    let (lvl, lvl_col) = if peak_rate >= 200.0 {
-        ("G5 EXTREME GIC", CORAL)
-    } else if peak_rate >= 50.0 {
-        ("G3-G4 SEVERE GIC", CORAL)
-    } else if peak_rate >= 15.0 {
-        ("ACTIVE INDUCTION", AMBER)
-    } else {
-        ("QUIET BASELINE", MINT)
-    };
-    write(buf, row(r, y0), " STORM DIAGNOSTICS", bold(TEAL));
+    let (peak_db, peak_rate) = array_storm_peaks(arr);
+    let count = arr.iter().flatten().count();
+    write(buf, row(r, y0), " FIELD CHANGE / WINDOW PEAKS", bold(TEAL));
     write(
         buf,
         row(r, y0 + 1),
-        &format!(" STATUS  {lvl}"),
-        bold(lvl_col),
+        &format!(" REPORTING STATIONS   {count}/3"),
+        fg(TEAL),
     );
+    let peak = peak_db.map_or_else(|| "--".into(), |v| format!("{v:.0} nT"));
     write(
         buf,
         row(r, y0 + 2),
-        &format!(" PEAK |dB|   {peak_db:6.0} nT"),
+        &format!(" PEAK |dB|   {peak}"),
         fg(MINT),
+    );
+    let rate = peak_rate.map_or_else(
+        || "--".into(),
+        |(value, idx)| format!("{value:.1} nT/min {}", codes(arr)[idx]),
     );
     write(
         buf,
         row(r, y0 + 3),
-        &format!(" PEAK dB/dt  {peak_rate:5.1} nT/m ({})", CODES[peak_idx]),
-        fg(lvl_col),
+        &format!(" PEAK dB/dt  {rate}"),
+        fg(AMBER),
     );
-    draw_lat_gradient_bars(buf, r, y0 + 5, ascii, arr, cursor_utc, peak_db.max(50.0));
+    draw_lat_gradient_bars(
+        buf,
+        r,
+        y0 + 5,
+        ascii,
+        arr,
+        cursor_utc,
+        peak_db.unwrap_or_default().max(50.0),
+    );
     if y0 + 10 < r.height.saturating_sub(1)
         && let (Some(&t0), Some(&t1)) = (times.first(), times.last())
     {
@@ -389,18 +499,32 @@ fn draw_lat_gradient_bars(
     if y0 + 4 >= r.height {
         return;
     }
-    write(buf, row(r, y0), " AURORAL GRADIENT (|dB| NOW)", bold(TEAL));
+    write(
+        buf,
+        row(r, y0),
+        " FIELD CHANGE (|dB| AT CURSOR)",
+        bold(TEAL),
+    );
     let (on, off) = if ascii { ('#', '-') } else { ('█', '░') };
     for (i, slot) in arr.iter().enumerate() {
-        let mag = slot
+        let code = codes(arr)[i];
+        let Some(mag) = slot
             .as_ref()
             .and_then(|s| s.delta_mag(sample_at(s, cursor_utc)?))
-            .unwrap_or(0.0);
+        else {
+            write(
+                buf,
+                row(r, y0 + 1 + i as u16),
+                &format!(" {code} --"),
+                fg(MUTED),
+            );
+            continue;
+        };
         let fill = ((mag / scale).clamp(0.0, 1.0) * 14.0).round() as usize;
         let bar: String = std::iter::repeat_n(on, fill)
             .chain(std::iter::repeat_n(off, 14 - fill))
             .collect();
-        let line = format!(" {} {bar} {:5.0}nT", CODES[i], mag);
+        let line = format!(" {code} {bar} {mag:5.0}nT");
         write(buf, row(r, y0 + 1 + i as u16), &line, fg(station_ink(i)));
     }
 }
@@ -410,18 +534,16 @@ fn draw_station_block(
     r: Rect,
     y: u16,
     idx: usize,
-    st: Option<&MagnetometerStation>,
+    arr: &MagnetometerArray,
     cursor_utc: u64,
     ctrl: MagnetometerCtrl,
 ) {
+    let st = arr[idx].as_ref();
+    let code = codes(arr)[idx];
     let focus = (ctrl.station_focus % 3) == idx;
     let mark = if focus { ">" } else { " " };
-    let head = format!(
-        " {mark}{} {} (LAT {:.1}N)",
-        CODES[idx],
-        NAMES[idx],
-        st.map_or(0.0, |s| s.lat)
-    );
+    let lat = st.map_or_else(String::new, |s| format!(" (LAT {:.1}N)", s.lat));
+    let head = format!(" {mark}{code} {}{lat}", short_name(code, st));
     let hsty = if focus {
         theme::selected()
     } else {
@@ -429,7 +551,7 @@ fn draw_station_block(
     };
     write(buf, row(r, y), &head, hsty);
     let Some(st) = st else {
-        write(buf, row(r, y + 1), "   STATION OFFLINE", fg(AMBER));
+        write(buf, row(r, y + 1), "   NO REPORT IN WINDOW", fg(AMBER));
         return;
     };
     let pos = sample_at(st, cursor_utc);
@@ -444,7 +566,7 @@ fn draw_station_block(
         &format!("   dX{} dY{} dZ{}", fmt_v(dx), fmt_v(dy), fmt_v(dz)),
         fg(MINT),
     );
-    let rate_str = rate.map_or_else(|| "--".into(), |v| format!("{v:5.1} nT/m"));
+    let rate_str = rate.map_or_else(|| "--".into(), |v| format!("{v:5.1} nT/min"));
     let rate_col = match rate {
         Some(v) if v >= 50.0 => CORAL,
         Some(v) if v >= 15.0 => AMBER,
@@ -520,6 +642,7 @@ fn render_canvas(
     let pulse_tick = stage25d::anim_step(st.tick, 60);
     let sig = holo::sig_hash(&[
         0x4D41_474E_5633,
+        series_key(arr),
         times.len() as u64,
         cursor_utc,
         ctrl.view as u64,
@@ -603,6 +726,7 @@ fn draw_array_deck(
         pal_hash: holo::palette_hash(*pal),
         params: holo::sig_hash(&[
             1,
+            series_key(arr),
             times.len() as u64,
             t0,
             t1,
@@ -835,7 +959,7 @@ fn draw_strip_lane(
         let x = x0 + ((utc.saturating_sub(tspan.0)) as f32 / span).clamp(0.0, 1.0) * (x1 - x0);
         let y = cy - ((v / scale).clamp(-1.0, 1.0) as f32) * half_h * 0.88;
         if let Some((pu, px, py)) = prev
-            && utc.saturating_sub(pu) <= 120
+            && utc.saturating_sub(pu) == 60
         {
             stage25d::fill_scan_quad(fb, [(px, py), (x, y), (x, cy), (px, cy)], col, 38);
             fb.line_aa((px, py), (x, y), col, 0.85, 1.8, 0.90, true);
@@ -871,6 +995,7 @@ fn draw_hodogram_3d(
         pal_hash: holo::palette_hash(*pal),
         params: holo::sig_hash(&[
             2,
+            series_key(arr),
             ctrl.station_focus as u64,
             ctrl.zoom_step as u64,
             u64::from(st_state.camera.yaw_off.to_bits()),
@@ -988,6 +1113,10 @@ fn draw_hodogram_ribbon(
             prev_s = None;
             continue;
         };
+        if i > 0 && st.samples[i].utc.saturating_sub(st.samples[i - 1].utc) != 60 {
+            prev = None;
+            prev_s = None;
+        }
         let p3 = ((dx * inv) as f32, (-dz * inv) as f32, (dy * inv) as f32);
         let cur = stage.pt(p3).0;
         let cur_s = stage.pt((p3.0, -0.80, p3.2)).0;
@@ -1014,10 +1143,7 @@ fn draw_hodogram_ribbon(
 
 fn station_tip_3d(st: &MagnetometerStation, peak: f64, cursor_utc: u64) -> Option<(f32, f32, f32)> {
     let inv = 1.0 / peak.max(1.0);
-    let pos = st
-        .samples
-        .iter()
-        .rposition(|s| s.utc <= cursor_utc && s.nt.iter().all(Option::is_some))?;
+    let pos = sample_at(st, cursor_utc)?;
     let (dx, dy, dz) = (st.delta(pos, 0)?, st.delta(pos, 1)?, st.delta(pos, 2)?);
     Some(((dx * inv) as f32, (-dz * inv) as f32, (dy * inv) as f32))
 }
@@ -1150,7 +1276,7 @@ fn draw_gic_rate(
         w: fb.w.min(u16::MAX as usize) as u16,
         h: fb.h.min(u16::MAX as usize) as u16,
         pal_hash: holo::palette_hash(*pal),
-        params: holo::sig_hash(&[3, times.len() as u64, t0, t1]),
+        params: holo::sig_hash(&[3, series_key(arr), times.len() as u64, t0, t1]),
     };
     cache::get_or_render(fb, key, false, |fb| {
         draw_gic_backdrop(fb, pal, arr, times, gbox, max_rate);
@@ -1214,19 +1340,21 @@ fn overlay_array_labels(
     ctrl: MagnetometerCtrl,
 ) {
     let scale = max_abs_scale(arr, ctrl);
-    let unit = if ctrl.rate_mode { "nT/m" } else { "nT" };
+    let unit = if ctrl.rate_mode { "nT/min" } else { "nT" };
     let lx = f32::from(area.width) * 0.255;
     let cx = f32::from(area.width) * 0.07;
     for (i, slot) in arr.iter().enumerate() {
+        let code = codes(arr)[i];
+        let name = short_name(code, slot.as_ref());
         let y_head = f32::from(area.height) * (0.055 + i as f32 * 0.305);
         holo::grid::band(
             buf,
             area,
             [lx, y_head, f32::from(area.width) * 0.98],
             &[
-                &format!("{} {}  (+/-{scale:.0} {unit})", CODES[i], NAMES[i]),
-                &format!("{} +/-{scale:.0} {unit}", CODES[i]),
-                CODES[i],
+                &format!("{code} {name}  (+/-{scale:.0} {unit})"),
+                &format!("{code} +/-{scale:.0} {unit}"),
+                code,
             ],
             bold(station_ink(i)),
         );
@@ -1297,7 +1425,7 @@ fn overlay_hodogram_labels(
                 area,
                 pt.0 / cw + 1.5,
                 pt.1 / ch + dy,
-                CODES[idx],
+                &s.code,
                 bold(station_ink(idx)),
             );
         }
@@ -1321,16 +1449,19 @@ fn overlay_gic_labels(
         area,
         [2.0, 1.0, f32::from(area.width) - 1.],
         &[
-            &format!("GIC INDUCTION RATE |dB/dt| (PEAK {max_rate:.0} nT/m | CMO / BOU / TUC)"),
-            &format!("|dB/dt| MAX {max_rate:.0} nT/m"),
+            &format!(
+                "FIELD RATE |dB/dt| (SCALE {max_rate:.0} nT/min | {})",
+                codes(arr).join(" / ")
+            ),
+            &format!("|dB/dt| SCALE {max_rate:.0} nT/min"),
         ],
         bold(CORAL),
     );
     for (rate, txt, col) in [
-        (500.0, "500 nT/m", MUTED),
-        (200.0, "200 nT/m EXTREME", CORAL),
-        (50.0, "50 nT/m SEVERE GIC", CORAL),
-        (15.0, "15 nT/m ACTIVE", AMBER),
+        (500.0, "500 nT/min", MUTED),
+        (200.0, "200 nT/min", CORAL),
+        (50.0, "50 nT/min", CORAL),
+        (15.0, "15 nT/min", AMBER),
     ] {
         if rate <= max_rate * 0.96 {
             let y = (y1 - ((rate / max_rate) as f32) * ph) / ch;
@@ -1345,7 +1476,7 @@ fn overlay_gic_labels(
             .and_then(|s| s.rate_mag(sample_at(s, cursor_utc)?))
         {
             let py = (y1 - ((r / max_rate).clamp(0.0, 1.0) as f32) * ph) / ch;
-            let tag = format!("CMO {r:.1} nT/m");
+            let tag = format!("{} {r:.1} nT/min", codes(arr)[0]);
             let tx = if cx + 16.0 > f32::from(area.width) {
                 (cx - 15.0).max(2.0)
             } else {
@@ -1376,27 +1507,38 @@ fn render_text_fallback(
     cursor_utc: u64,
     ctrl: MagnetometerCtrl,
 ) {
-    if area.height < 4 || area.width < 20 {
+    if area.height < 3 || area.width < 16 {
         return;
     }
     let scale = max_abs_scale(arr, ctrl);
     let ch = if st.ascii { '#' } else { '█' };
     for i in 0..3 {
-        let y = area.y + 1 + i as u16 * 2;
-        if y >= area.bottom() {
-            break;
-        }
-        let val = arr[i]
+        let y = area.y
+            + if area.height < 6 {
+                i as u16
+            } else {
+                1 + i as u16 * 2
+            };
+        let code = codes(arr)[i];
+        let Some(val) = arr[i]
             .as_ref()
             .and_then(|s| reading_at(s, sample_at(s, cursor_utc)?, ctrl))
-            .unwrap_or(0.0);
+        else {
+            write(
+                buf,
+                row(area, y - area.y),
+                &format!(" {code} --"),
+                fg(MUTED),
+            );
+            continue;
+        };
         let len = ((val.abs() / scale).clamp(0.0, 1.0) * f64::from(area.width.saturating_sub(16)))
             .round() as usize;
         let bar: String = std::iter::repeat_n(ch, len.max(1)).collect();
         write(
             buf,
             Rect::new(area.x + 1, y, area.width.saturating_sub(2), 1),
-            &format!("{} {:+6.0} {bar}", CODES[i], val),
+            &format!("{code} {val:+6.0} {bar}"),
             fg(station_ink(i)),
         );
     }
@@ -1407,6 +1549,60 @@ mod tests {
     use super::*;
     use crate::tracking::Tracking;
     use std::collections::BTreeMap;
+
+    fn frame(index: usize, payload: usize, view: MagnetometerView, ascii: bool) -> String {
+        let mut snap = Snapshot::default();
+        crate::providers::magnetometer::demo_at(&mut snap, payload);
+        let map = BTreeMap::from([("magnetometer".to_string(), snap)]);
+        let mut track = Tracking::default();
+        track.place = index;
+        track.magnetometer.view = view;
+        let mut st = SceneState::demo_for_test(&map, &track);
+        st.ascii = ascii;
+        holo::begin_frame(holo::kitty::GpuCaps::default(), ascii, false, false);
+        let mut buf = Buffer::empty(Rect::new(0, 0, 120, 36));
+        let area = buf.area;
+        render(&mut buf, area, &st);
+        buf.content.iter().map(|cell| cell.symbol()).collect()
+    }
+
+    #[test]
+    fn views_reject_old_payloads_and_label_real_gaps() {
+        let stale = frame(1, 0, MagnetometerView::ArrayDeck, false);
+        assert!(!stale.contains("CMO"));
+        assert!(stale.contains("AWAITING"));
+        for view in [
+            MagnetometerView::ArrayDeck,
+            MagnetometerView::Hodogram3D,
+            MagnetometerView::GicRate,
+        ] {
+            for ascii in [false, true] {
+                let text = frame(4, 4, view, ascii);
+                assert!(text.contains("PARTIAL"));
+                assert!(text.contains("HON --"));
+                assert!(text.contains("NO REPORT IN WINDOW"));
+                assert!(text.contains("GUA"));
+                assert!(!text.contains("CMO"));
+            }
+        }
+    }
+
+    #[test]
+    fn same_timestamps_do_not_reuse_another_groups_curves() {
+        let mut keys = std::collections::HashSet::new();
+        let mut snap = Snapshot::default();
+        for i in 0..GROUPS.len() {
+            crate::providers::magnetometer::demo_at(&mut snap, i);
+            let arr = snap.magnetometer.as_deref().unwrap();
+            assert!(keys.insert(series_key(arr)));
+        }
+        let arr = std::sync::Arc::make_mut(snap.magnetometer.as_mut().unwrap());
+        let station = arr[0].as_mut().unwrap();
+        let stamp = station.samples[3].utc;
+        station.samples[3].nt[0] = None;
+        assert!(station_tip_3d(station, 1., stamp).is_none());
+        assert!(keys.insert(series_key(arr)));
+    }
 
     #[test]
     fn renders_all_three_magnetometer_views_without_panic() {

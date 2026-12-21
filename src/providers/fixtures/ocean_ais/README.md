@@ -1,34 +1,137 @@
-# Commercial vessel records (preflight)
+# Ocean Cargo Radar and Harbor Basin
 
-- Live source: [Kystdatahuset Open API](https://kystdatahuset.kystverket.no/ws/swagger/index.html),
-  [Kystverket license and coverage](https://www.kystverket.no/en/sea-transport-and-ports/ais/access-to-ais-data/).
-  Attribute Kystverket, Norwegian Coastal Administration, under its published NLOD open-data terms.
-  `kystverket-cargo.json` is a commercial-only subset of a successfully obtained public GeoJSON
-  response at 2026-12-19 09:31:30 UTC. It preserves 30 vessels from three broad sectors,
-  with up to 64 positions each and no destinations. Fixes inside each live linestring do not carry
-  individual timestamps. The API is not a global service; silence means no report available here.
-  SHA-256 of original response: `ba19600a9320ccb8bac701e1be999da87d8db759698935c872cbb21339625efc`.
-- U.S. replay source: NOAA Office for Coastal Management/USCG [AIS bulk archive](https://noaaocm.blob.core.windows.net/ais/csv2/csv2025/index.html).
-  Source file `ais-2025-01-15.csv.zst`; retrieved byte range 0–2999999 inclusive, SHA-256
-  `76815b78c15d7d74965ff688b32aa4abc9fba780f8e2b810fc130a8a574878a6`.
-  `tools/select_ocean_ais_noaa.py` decompresses the readable prefix, discards the last partial row,
-  then selects reported cargo/tanker tracks from Southern California and the New York Bight up to
-  00:20 UTC. This is a bounded replay sample, not a coverage claim or vessel count. AIS positions
-  are reported, identities/categories can be stale or erroneous, and neither source is for navigation.
+[The region table](../../ocean_ais/regions.rs) holds the stable place IDs,
+display names, source and west/south/east/north extent of every chart.
+Picker coordinates indicate the chart center. Each position is a reported
+AIS fix. Coverage varies, vessel metadata can be wrong or stale, and absence
+of a fix says nothing about waterway conditions. These displays are unsuitable
+for navigation, safety decisions or enforcement.
 
-Shaded land: Natural Earth 1:10m land, v5.1.1, public domain,
-[download and metadata](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/).
-Use `tools/make_ocean_cargo_coasts.py` with the published `ne_10m_land.zip`
-and the destination `coasts.txt` (PyShp and Shapely required). Geometries are
-clipped and simplified for display; these are not nautical charts.
+## Regional feeds
 
-Harbor Basin uses a wider crop of the same [Natural Earth land polygons](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-land/).
-It covers the western edge of the Fintraffic basin and leaves room around the vessel markers.
-Recreate the offline backdrop with PyShp, Shapely and the pinned v5.1.1 archive.
+| Provider | Cargo sectors | Harbor basins |
+| --- | --- | --- |
+| [Kystverket](https://www.kystverket.no/en/sea-transport-and-ports/ais/access-to-ais-data/) | North Sea / Skagerrak, Norwegian coast, Norwegian far north | Oslofjord, Stavanger, Bergen, Ålesund, Trondheim Fjord, Lofoten / Vestfjord, Tromsø |
+| [Fintraffic / digitraffic.fi](https://www.digitraffic.fi/en/marine-traffic/) | Gulf of Finland, Åland Sea, Bothnian Sea, Bothnian Bay, Lake Saimaa | Southern Finland, Helsinki / Tallinn, Kotka / Hamina, Hanko, Turku / Åland, Rauma / Pori, Vaasa / Kvarken, Oulu / Kemi, Lake Saimaa |
+
+Widgets reuse a regional download for up to 40 seconds, including failed
+attempts. The receiver filter uses the original timestamps, with 12 minutes
+of history and at most 60 seconds of clock skew into the future. Only the
+latest qualified fix per MMSI enters a roster. Ocean Cargo Radar includes
+cargo and tanker ship types 70–89. Local harbor charts add passenger types
+60–69 and display up to 16 most recent vessels. The original Southern Finland
+overview continues to accept other classes and unclassified vessels. The
+quay examples appear only in the original unconfigured demo. Selecting
+Southern Finland explicitly loads recorded AIS just like any other basin.
+Recorded timelines indicate the absence of berth data.
+
+### Norway
+
+The Norwegian Coastal Administration (Kystverket) provides
+[open AIS](https://www.kystverket.no/en/sea-transport-and-ports/ais/access-to-ais-data/)
+under the Norwegian Licence for Open Government Data (NLOD).
+The [Kystdatahuset GeoJSON service](https://kystdatahuset.kystverket.no/ws/api/ais/realtime/geojson)
+supplies recent tracks. Its timestamp belongs to the latest report.
+Intermediate coordinates have no independent times.
+
+- `kystverket-cargo.json` preserves the original 30-vessel sample from
+  December 19, 2026 at 09:31:30 UTC with up to 64 positions per vessel.
+  SHA-256 of the original response was `ba19600a9320ccb8bac701e1be999da87d8db759698935c872cbb21339625efc`.
+- `harbor-capture.json` is a filtered subset of a December 21, 2026 download.
+  It keeps 600 regional track records with the last two coordinates and
+  selected properties. The export sets its archive clock to the latest retained
+  report at 09:01:14 UTC. Norway's basin view uses only the last coordinate
+  and omits destinations. The same freshness and region rules apply at playback.
+
+### Finland
+
+Source © Fintraffic / [digitraffic.fi](https://www.digitraffic.fi/en/marine-traffic/),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+See [terms of service](https://www.digitraffic.fi/en/terms-of-service/)
+and [Class A AIS messages](https://www.digitraffic.fi/en/marine-traffic/ais/).
+The reduced `baltic-capture.json` joins two position collections to selected
+metadata by MMSI, retaining 483 passenger, cargo and tanker records per
+collection across the combined chart bounds. Their reported collection times
+are December 21, 2026 at 09:00:03 and 09:01:14 UTC. Captures omit destinations.
+Live Harbor Basin can show a sanitized AIS destination from metadata at most
+24 hours old. Ocean Cargo Radar builds live trails only from observations in
+the current session, capped at 32 fixes or 30 minutes per vessel. Gaps over
+five minutes break a trail. No extrapolated positions are inserted.
+
+## US historical replays
+
+NOAA Office for Coastal Management (2025), AIS Vessel Broadcast Points,
+[Marine Cadastre](https://coast.noaa.gov/accessais/), from US Coast Guard
+NAIS. The underlying US Government material is in the public domain in
+the United States. See the [NOAA AIS FAQ, appropriate use](https://coast.noaa.gov/data/marinecadastre/ais/faq.pdf#page=10).
+This derived sample is for historical visualization. It is not a current
+vessel inventory or a complete survey.
+
+The 19 sectors cover Southern California, New York Bight, Puget Sound /
+Juan de Fuca, San Francisco Bay, the lower Columbia, Galveston / Sabine Pass,
+the lower Mississippi, Chesapeake Bay, Savannah / Charleston, Florida Straits,
+Lake Superior, Oʻahu, Puerto Rico, Lakes Huron / Erie, Delaware River / Bay,
+Boston / Cape Cod, Mobile Bay, Jacksonville and Corpus Christi.
+
+`noaa-20250115.json` contains 2,122 fixes for 186 vessels between 00:00 and
+00:20 UTC on January 15, 2025. The exporter uses bytes 0–2,999,999 of the
+[bulk archive](https://noaaocm.blob.core.windows.net/ais/csv2/csv2025/index.html)
+and discards the incomplete last line. It selects cargo and tanker rows
+with valid course and speed, at least six distinct report times and a
+report at or after minute 17. Each sector keeps at most 14 tracks, favoring
+more underway reports and longer series. A minute displays only reports
+already received within three minutes. An empty first minute is possible.
+A gap over three minutes breaks a trail. The sample favors motion and cannot
+estimate class shares, counts or traffic density.
+
+## Reproduction
+
+Run these commands from the repository root with Python 3, the `zstd` CLI,
+PyShp and Shapely. Geometry generation was checked with PyShp 3.2.0,
+Shapely 2.2.0 and GEOS 3.14.1. The NOAA prefix and Natural Earth archives
+are SHA-256 pinned by the exporters.
 
 ```sh
-python tools/make_cascadia_gps_coast.py --harbor ne_10m_land.zip src/providers/fixtures/ocean_ais/harbor-coast.txt
+mkdir -p target/ais
+curl -fsS --range 0-2999999 https://noaaocm.blob.core.windows.net/ais/csv2/csv2025/ais-2025-01-15.csv.zst -o target/ais/noaa.zst
+python tools/make_shipping_ais.py target/ais --only noaa
+for layer in land lakes rivers_lake_centerlines
+do
+  curl -fsS "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_${layer}.zip" -o "target/ais/ne_10m_${layer}.zip"
+done
+python tools/make_shipping_charts.py target/ais
 ```
+
+The charts use [Natural Earth public-domain vectors](https://www.naturalearthdata.com/about/terms-of-use/)
+at 1:10 million, with land v5.1.1, lakes v5.0.0 and river centerlines v5.0.0.
+The exporter clips land, subtracts lake polygons and simplifies the shapes.
+Narrow waters, docks and islands can be displaced or omitted at this scale.
+It stores longitude/latitude pairs in ten-thousandths of a degree, one
+ring per line and one `#` section per chart. A leading `>` marks an open
+river centerline. Harbor charts add plotting margins around the selection.
+
+Live endpoints change. The following commands demonstrate a fresh capture.
+Use the original inputs listed below to reproduce the pinned observations
+exactly. The commands intentionally replace the corresponding sample files.
+
+```sh
+url=https://meri.digitraffic.fi/api/ais/v1
+curl -fsS --compressed -H 'Digitraffic-User: Cybercenter/1.14' "$url/locations" -o target/ais/first.json
+curl -fsS --compressed -H 'Digitraffic-User: Cybercenter/1.14' "$url/vessels" -o target/ais/vessels.json
+curl -fsS --compressed https://kystdatahuset.kystverket.no/ws/api/ais/realtime/geojson -o target/ais/kyst.json
+sleep 90
+curl -fsS --compressed -H 'Digitraffic-User: Cybercenter/1.14' "$url/locations" -o target/ais/second.json
+python tools/make_shipping_ais.py target/ais --only fintraffic
+python tools/make_shipping_ais.py target/ais --only norway
+```
+
+| Raw input | SHA-256 before reduction |
+| --- | --- |
+| `first.json` | `c95cc0c9d6519c1ad917bff70a402e4286708ca811f05663cc4803e449821262` |
+| `vessels.json` | `137e85255b984b868a8862124b9d97646a55fd6519318d59a79a9d3874063d2f` |
+| `second.json` | `3433f77256f4590949908517c98af01b2529c470b89f2f74df0b234f1436d844` |
+| `kyst.json` | `34009af0aab7e037c6379cfd868ac67091bccf8d27c555e531707c5193997ef5` |
+| `noaa.zst` | `76815b78c15d7d74965ff688b32aa4abc9fba780f8e2b810fc130a8a574878a6` |
 
 ## Annual transit layer
 
@@ -42,33 +145,12 @@ bin keeps the maximum valid source-cell count in the bin, not a bin-wide sum.
 The source cells attaining the peak may differ between years. No valid source
 cell means missing, not a measured zero; coverage and recording can change.
 
-Regenerate with `/usr/bin/python3 tools/make_ocean_lane_fixture.py
-src/providers/fixtures/ocean_ais/ocean-lanes.bin` (GDAL and NumPy). The script
-reads bounded windows from the original NOAA cloud-optimized GeoTIFFs.
+This existing two-region layer was generated from bounded GDAL and NumPy
+windows in the original NOAA cloud-optimized GeoTIFFs. Only Southern
+California and New York Bight have this layer.
 The output starts with `AIS1`, four little-endian u16 fields (width, height,
 number of years, number of coasts), then little-endian u32 counts in
 year/coast/row/column order; 0 is no valid source cell. Because NOAA's
 [map service](https://coast.noaa.gov/arcgismc/rest/services/marinecadastre/AISVesselTransitCounts2023/MapServer)
 declares 3857, the exporter uses spherical Web Mercator rather than inferring
 an ellipsoidal Mercator from the legacy GeoTIFF metadata.
-
-## Gulf of Finland
-
-Fintraffic Digitraffic [open marine AIS](https://www.digitraffic.fi/en/marine-traffic/)
-is [CC BY 4.0](https://www.digitraffic.fi/en/terms-of-service/). Positions were
-taken from `https://meri.digitraffic.fi/api/ais/v1/locations` at source snapshots
-16:24:25 and 16:26:25 UTC on December 19, 2026 and joined by MMSI to
-`https://meri.digitraffic.fi/api/ais/v1/vessels`. The reduced
-`baltic-capture.json` contains 38 moving cargo/tanker contacts with real
-positions in both source snapshots. It retains public name/class and usable
-dimensions, position, absolute report time, speed, course and heading; other
-fields are discarded. The two snapshots are a brief archive, not a traffic
-count. Run `python tools/make_baltic_ais_fixture.py vessels.json first.json
-second.json src/providers/fixtures/ocean_ais/baltic-capture.json` to regenerate;
-download with gzip enabled and the app's `Digitraffic-User` header.
-
-Live position reports are filtered to fresh commercial Class A contacts.
-The Finnish map shows observed fixes from this app session, never projected
-course extensions or archived tracks labeled as live. It retains at most 30
-minutes and 32 points per contact, with no connection across a gap over
-five minutes. Missing or unavailable reports are not evidence of clear water.

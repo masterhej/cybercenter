@@ -1,4 +1,4 @@
-//! Grid Pulse: half-hour national intensity and generation mix from NESO.
+//! Grid Pulse: GB national grid data, regional consumption forecasts and Danish intensity forecasts.
 use crate::{
     holo::{
         self,
@@ -9,7 +9,10 @@ use crate::{
         stage25d::{self as stage, Box3D, StageBox25},
     },
     model::{GridFuel, GridMix, GridPeriod, GridReport, Snapshot},
-    providers::GRID_PERIOD,
+    providers::{
+        GRID_PERIOD,
+        grid::{PLACES, is_danish},
+    },
     scenes::SceneState,
     theme::{self, AMBER, BAR, GRID, MUTED, TEAL, TEXT, bold, fg, right, row, write},
 };
@@ -48,7 +51,18 @@ fn bar(buf: &mut Buffer, r: Rect, label: &str, detail: &str) -> bool {
     fits
 }
 
-fn footer(buf: &mut Buffer, r: Rect, demo: bool) {
+fn footer(buf: &mut Buffer, r: Rect, state: &SceneState) {
+    let demo = state.demo;
+    let index = crate::places::index(state);
+    if index > 0 {
+        let source = if is_danish(index) {
+            "ENERGINET / 6 x 5 MIN MEAN"
+        } else {
+            "NESO / CONSUMPTION FORECAST"
+        };
+        bar(buf, r, source, "30 MIN / UTC");
+        return;
+    }
     let source = if demo {
         "DEMO / GREAT BRITAIN"
     } else {
@@ -66,18 +80,55 @@ fn footer(buf: &mut Buffer, r: Rect, demo: bool) {
     }
 }
 
+fn title(index: usize, demo: bool, width: u16) -> String {
+    if index == 0 {
+        return if demo {
+            "GREAT BRITAIN / DEMO"
+        } else {
+            "GREAT BRITAIN / NESO"
+        }
+        .into();
+    }
+    let place = PLACES
+        .get(index)
+        .map_or("Unknown grid", |p| p.name)
+        .to_ascii_uppercase();
+    let mode = if demo { "DEMO FCST" } else { "FORECAST" };
+    let full = format!("{mode} / {place}");
+    if demo && full.len() + 13 <= usize::from(width) {
+        return format!("{full} / 2026-10-04");
+    }
+    full
+}
+
+fn matches_place(report: &GridReport, index: usize) -> bool {
+    match report.region_id {
+        None => index == 0,
+        Some(id) => {
+            id > 0
+                && index < PLACES.len()
+                && usize::from(id) == index
+                && report.periods.iter().all(|p| p.actual.is_none())
+                && (!is_danish(index) || report.mix.is_none())
+        }
+    }
+}
+
 pub(crate) fn render(buf: &mut Buffer, area: Rect, state: &SceneState) {
     let live = state.snapshots.get("grid");
-    let title = if state.demo {
-        "GREAT BRITAIN / DEMO"
-    } else {
-        "GREAT BRITAIN / NESO"
-    };
-    let Some((snap, report)) = live.and_then(|s| Some((s, s.grid.as_deref()?))) else {
-        write(buf, row(area, 0), title, bold(TEAL));
-        let reason = live
-            .and_then(|s| s.error.as_deref())
-            .unwrap_or("Waiting for NESO");
+    let index = crate::places::index(state);
+    let title = title(index, state.demo, area.width);
+    let Some((snap, report)) = live
+        .and_then(|s| Some((s, s.grid.as_deref()?)))
+        .filter(|(_, r)| matches_place(r, index))
+    else {
+        write(buf, row(area, 0), &title, bold(TEAL));
+        let waiting = if is_danish(index) {
+            "Waiting for Energinet"
+        } else {
+            "Waiting for NESO"
+        };
+        let reason = live.and_then(|s| s.error.as_deref()).unwrap_or(waiting);
         write(buf, row(area, 1), reason, fg(MUTED));
         return;
     };
@@ -86,11 +137,15 @@ pub(crate) fn render(buf: &mut Buffer, area: Rect, state: &SceneState) {
     let note = if snap.error.is_some() {
         "Cached data / refresh failed"
     } else if report.mix_cached {
-        "Cached generation mix"
+        if index == 0 {
+            "Cached generation mix"
+        } else {
+            "Cached consumption mix"
+        }
     } else {
         ""
     };
-    let shown = bar(buf, row(area, 0), title, note);
+    let shown = bar(buf, row(area, 0), &title, note);
     let mix_stale = mix_is_stale(snap, report, state);
     let grid = Grid {
         mix_stale,
@@ -113,8 +168,48 @@ struct Grid<'a> {
 }
 
 impl Grid<'_> {
+    fn regional(&self) -> bool {
+        self.report.region_id.is_some()
+    }
+    fn danish(&self) -> bool {
+        self.report.region_id.is_some_and(|id| is_danish(id.into()))
+    }
+    fn mix(&self, demo: bool) -> Option<&GridMix> {
+        if let Some(id) = self.report.region_id {
+            if self.danish() {
+                return None;
+            }
+            if demo {
+                return crate::providers::grid::preview_mix(id.into(), self.start());
+            }
+            return self
+                .report
+                .mix
+                .as_ref()
+                .filter(|mix| mix.start == self.start());
+        }
+        self.report.mix.as_ref()
+    }
+    fn mix_name(&self) -> &'static str {
+        if self.regional() {
+            "CONSUMPTION MIX"
+        } else {
+            "GENERATION MIX"
+        }
+    }
+    fn mix_status(&self, buf: &mut Buffer, r: Rect) {
+        if self.danish() {
+            bar(buf, r, "NO FUEL MIX", "6 x 5 MIN MEAN / UTC");
+        } else {
+            bar(buf, r, self.mix_name(), "Unavailable");
+        }
+    }
     fn cards(&self, buf: &mut Buffer, r: Rect) {
-        let now = current_label(&self.report.periods, self.clock, self.stale);
+        let now = if self.regional() {
+            regional_label(&self.report.periods, self.clock, self.stale)
+        } else {
+            current_label(&self.report.periods, self.clock, self.stale)
+        };
         let low = window_label(self.report, self.clock, self.stale);
         let ink = if self.stale {
             AMBER
@@ -137,7 +232,7 @@ impl Grid<'_> {
             write(buf, row(r, lines - 1), note, fg(AMBER));
         }
         let forecast = self.forecast(plot.height);
-        match (&self.report.mix, forecast) {
+        match (self.mix(state.demo), forecast) {
             (Some(mix), Some(f)) if plot.width >= 26 && plot.width > 4 * plot.height => {
                 let (model, trend) = columns(plot, plot.width * 2 / 5);
                 self.core(buf, model, state, mix);
@@ -145,12 +240,7 @@ impl Grid<'_> {
             }
             (Some(mix), _) => self.core(buf, plot, state, mix),
             (_, Some(f)) => plot_forecast(buf, plot, state, &f),
-            _ => write(
-                buf,
-                row(plot, 0),
-                "No generation mix or forecast",
-                fg(MUTED),
-            ),
+            _ => write(buf, row(plot, 0), "No mix or forecast", fg(MUTED)),
         }
     }
 
@@ -172,12 +262,12 @@ impl Grid<'_> {
         }
         // Leave at least three rows for the core and five for the forecast.
         if r.height - start > 8 {
-            footer(buf, row(r, r.height - 1), state.demo);
+            footer(buf, row(r, r.height - 1), state);
             r.height -= 1;
         }
         let h = r.height - start;
-        let Some(mix) = &self.report.mix else {
-            bar(buf, row(r, start), "GENERATION MIX", "Unavailable");
+        let Some(mix) = self.mix(state.demo) else {
+            self.mix_status(buf, row(r, start));
             self.chart(buf, rows(r, start + 1, h - 1), state);
             return;
         };
@@ -191,14 +281,14 @@ impl Grid<'_> {
             (u32::from(r.width) * 46 / 100) as u16,
         );
         self.core(buf, hero, state, mix);
-        matrix_view(buf, matrix, state, mix, false);
+        matrix_view(buf, matrix, state, mix, false, self);
         self.chart(buf, rows(r, r.height - plot_h, plot_h), state);
     }
 
     fn wide(&self, buf: &mut Buffer, r: Rect, state: &SceneState) {
         let content = rows(r, 1, r.height - 2);
         let (left, mut right) = columns(content, (u32::from(r.width) * 46 / 100) as u16);
-        if let Some(mix) = &self.report.mix {
+        if let Some(mix) = self.mix(state.demo) {
             let count = mix.fuels.iter().filter(|f| f.percent > 0.0).count() as u16;
             let deck =
                 ((u32::from(left.height) * 35 / 100) as u16).clamp(9, (count + 8).clamp(9, 16));
@@ -207,18 +297,28 @@ impl Grid<'_> {
                 ..left
             };
             self.core(buf, hero, state, mix);
-            matrix_view(buf, rows(left, hero.height, deck), state, mix, true);
+            matrix_view(buf, rows(left, hero.height, deck), state, mix, true, self);
         } else {
-            bar(buf, row(content, 0), "GENERATION MIX", "Unavailable");
+            self.mix_status(buf, row(content, 0));
             right = rows(content, 1, content.height - 1);
         }
-        bar(buf, row(right, 0), "CARBON INTENSITY", "GB / gCO2/kWh");
+        let units = if self.regional() {
+            "FORECAST / gCO2/kWh"
+        } else {
+            "GB / gCO2/kWh"
+        };
+        bar(buf, row(right, 0), "CARBON INTENSITY", units);
         self.cards(buf, rows(right, 1, 2));
-        bar(buf, row(right, 3), "48H MIN / MEAN / PEAK", &self.stats());
+        let stats = if self.regional() {
+            "MIN / MEAN / PEAK"
+        } else {
+            "48H MIN / MEAN / PEAK"
+        };
+        bar(buf, row(right, 3), stats, &self.stats());
         let strip = (right.height / 6).clamp(4, 8);
         self.chart(buf, rows(right, 4, right.height - 4 - strip), state);
         self.ribbon(buf, rows(right, right.height - strip, strip), state.ascii);
-        footer(buf, row(r, r.height - 1), state.demo);
+        footer(buf, row(r, r.height - 1), state);
     }
 
     fn start(&self) -> u64 {
@@ -351,6 +451,31 @@ fn utc(t: u64) -> String {
     format!("{:02}:{:02}", minute / 60 % 24, minute % 60)
 }
 
+fn regional_label(rows: &[GridPeriod], now: u64, stale: bool) -> String {
+    let start = now / GRID_PERIOD * GRID_PERIOD;
+    let Some((t, value)) = rows
+        .iter()
+        .filter(|p| p.start >= start)
+        .find_map(|p| Some((p.start, p.forecast?)))
+    else {
+        return "Forecast unavailable".into();
+    };
+    let status = if stale {
+        "CACHED"
+    } else if t > start {
+        "NEXT"
+    } else {
+        "NOW"
+    };
+    let day = (t / 86400).saturating_sub(now / 86400);
+    let offset = if day > 0 {
+        format!(" +{day}d")
+    } else {
+        String::new()
+    };
+    format!("{status} {value} gCO2/kWh / {}Z{offset} forecast", utc(t))
+}
+
 fn current_label(rows: &[GridPeriod], now: u64, stale: bool) -> String {
     let Some(row) = rows.iter().rev().find(|row| row.start <= now) else {
         return "Intensity unavailable".into();
@@ -424,26 +549,40 @@ fn shares(mix: &GridMix) -> [f64; 4] {
     groups
 }
 
-fn matrix_view(buf: &mut Buffer, r: Rect, state: &SceneState, mix: &GridMix, wide: bool) {
-    let groups = shares(mix);
-    let clean = format!("ZERO {:.0}%", groups[0] + groups[1]);
-    let shown = bar(buf, row(r, 0), "GENERATION MIX", &clean);
-    let stamp = if state.clock.saturating_sub(mix.start) > 3600 {
+fn matrix_header(buf: &mut Buffer, r: Rect, mix: &GridMix, grid: &Grid, percent: f64) {
+    let tag = if grid.regional() { "REN+NUC" } else { "ZERO" };
+    let clean = format!("{tag} {percent:.0}%");
+    let shown = bar(buf, row(r, 0), grid.mix_name(), &clean);
+    let stale = if grid.regional() {
+        grid.mix_stale || grid.clock.saturating_sub(mix.start) >= GRID_PERIOD
+    } else {
+        grid.clock.saturating_sub(mix.start) > 3600
+    };
+    let stamp = if stale {
         "stale"
+    } else if grid.regional() {
+        "forecast"
     } else {
         "UTC"
     };
     let info = format!("{}Z / {stamp}", utc(mix.start));
-    if !shown {
-        write(buf, row(r, 1), &clean, bold(theme::pal().primary));
+    if shown || grid.regional() {
+        write(buf, row(r, 1), &info, fg(if stale { AMBER } else { MUTED }));
     } else {
-        write(
-            buf,
-            row(r, 1),
-            &info,
-            fg(if stamp == "stale" { AMBER } else { MUTED }),
-        );
+        write(buf, row(r, 1), &clean, bold(theme::pal().primary));
     }
+}
+
+fn matrix_view(
+    buf: &mut Buffer,
+    r: Rect,
+    state: &SceneState,
+    mix: &GridMix,
+    wide: bool,
+    grid: &Grid,
+) {
+    let groups = shares(mix);
+    matrix_header(buf, r, mix, grid, groups[0] + groups[1]);
     let n = mix.fuels.iter().filter(|f| f.percent > 0.0).count();
     let totals = matrix_totals(wide, r.height, n as u16);
     let fuels = rows(r, 2, r.height.saturating_sub(2 + totals));
@@ -596,6 +735,7 @@ fn strata(mix: &GridMix, i: usize) -> impl Iterator<Item = (Box3D, Color)> + '_ 
 }
 
 struct Station<'a> {
+    regional: bool,
     mix: &'a GridMix,
     groups: [f64; 4],
     current: Option<u16>,
@@ -637,6 +777,7 @@ impl Grid<'_> {
             _ => 1,
         };
         Station {
+            regional: self.regional(),
             mix,
             groups,
             current,
@@ -725,8 +866,13 @@ impl Station<'_> {
         let (x, y) = view.cell(r, (0.0, -0.29, 0.89));
         let y = y.clamp(self.header + 2, r.height - 1);
         if self.header > 0 {
-            pip::put_pal_text(buf, row(r, 0), TITLE, pal.secondary, true, ascii);
-            let zero = format!("ZERO {clean}");
+            let title = if self.regional { "FORECAST MIX" } else { TITLE };
+            pip::put_pal_text(buf, row(r, 0), title, pal.secondary, true, ascii);
+            let zero = if self.regional {
+                format!("REN+NUC {clean}")
+            } else {
+                format!("ZERO {clean}")
+            };
             center_text(
                 buf,
                 row(r, self.header - 1),
@@ -1154,6 +1300,7 @@ fn carbon_ink(v: u16) -> Color {
 }
 
 struct Forecast<'a> {
+    horizon: u64,
     rows: &'a [GridPeriod],
     start: u64,
     units: u32,
@@ -1168,6 +1315,10 @@ enum Trace {
 }
 
 impl Forecast<'_> {
+    fn levels(&self) -> [u16; 2] {
+        let step = (self.units.min(250) / 5) as u16;
+        [2 * step, 4 * step]
+    }
     fn signature(&self) -> u64 {
         let mut data = holo::Signature::new();
         for p in self.rows {
@@ -1177,6 +1328,7 @@ impl Forecast<'_> {
         }
         holo::sig_hash(&[
             822,
+            self.horizon,
             self.start,
             self.low.unwrap_or(u64::MAX),
             u64::from(self.units),
@@ -1192,7 +1344,7 @@ impl Forecast<'_> {
         } else {
             self.start
         };
-        let range = from..self.start.saturating_add(HORIZON);
+        let range = from..self.start.saturating_add(self.horizon);
         self.rows
             .iter()
             .filter(move |p| range.contains(&p.start))
@@ -1204,7 +1356,7 @@ impl Forecast<'_> {
 
     fn x(&self, t: u64) -> f32 {
         (1.0 + (t as i128 - self.start as i128) as f32 / GRID_PERIOD as f32)
-            / (1.0 + HORIZON as f32 / GRID_PERIOD as f32)
+            / (1.0 + self.horizon as f32 / GRID_PERIOD as f32)
     }
 
     fn draw(&self, pix: &mut PixelFb) {
@@ -1219,13 +1371,13 @@ impl Forecast<'_> {
         self.fill(pix, point, y(0));
         for k in 1..8 {
             pix.vline_1px(
-                x(self.start + k * HORIZON / 8).round() as usize,
+                x(self.start + k * self.horizon / 8).round() as usize,
                 edge,
                 0.66,
                 3,
             );
         }
-        for v in [100, 200] {
+        for v in self.levels() {
             pix.hline_1px(y(v).round() as usize, color_rgb(carbon_ink(v)), 0.68, 3);
         }
         if let Some(t) = self.low {
@@ -1375,8 +1527,22 @@ fn low_gate(pix: &mut PixelFb, left: f32, right: f32) {
 }
 
 impl Grid<'_> {
+    fn horizon(&self) -> u64 {
+        if !self.danish() {
+            return HORIZON;
+        }
+        let end = self
+            .report
+            .periods
+            .last()
+            .map_or(0, |p| p.start.saturating_add(GRID_PERIOD));
+        const STEP: u64 = 4 * 3600;
+        (end.saturating_sub(self.start()).div_ceil(STEP).clamp(3, 12)) * STEP
+    }
+
     fn forecast(&self, height: u16) -> Option<Forecast<'_>> {
         let mut f = Forecast {
+            horizon: self.horizon(),
             rows: &self.report.periods,
             start: self.start(),
             units: 250,
@@ -1385,17 +1551,33 @@ impl Grid<'_> {
         };
         let peak = f.points(false).map(|p| p.1).max()?;
         let peak = f.points(true).map(|p| p.1).max().unwrap_or(0).max(peak);
-        f.units = (u32::from(peak).div_ceil(50) * 50).max(250);
+        f.units = match (self.regional(), u32::from(peak)) {
+            (true, v @ 0..=20) => v.max(1).div_ceil(5) * 5,
+            (true, v @ 21..=200) => v.div_ceil(25) * 25,
+            (_, v) => (v.div_ceil(50) * 50).max(250),
+        };
         Some(f)
     }
 
+    fn chart_header(&self, buf: &mut Buffer, r: Rect) {
+        let hours = self.horizon() / 3600;
+        let title = format!("CARBON FORECAST / {hours}h");
+        let n = self
+            .report
+            .periods
+            .iter()
+            .filter(|p| p.start >= self.start() && p.forecast.is_some())
+            .count();
+        let detail = if self.regional() {
+            format!("{n}/{} HALF-HOURS", 2 * hours)
+        } else {
+            "100 / 200 gCO2/kWh".into()
+        };
+        bar(buf, row(r, 0), &title, &detail);
+    }
     fn chart(&self, buf: &mut Buffer, r: Rect, state: &SceneState) {
-        bar(
-            buf,
-            row(r, 0),
-            "CARBON FORECAST / 48h",
-            "100 / 200 gCO2/kWh",
-        );
+        let hours = self.horizon() / 3600;
+        self.chart_header(buf, r);
         let Some(f) = self.forecast(r.height.saturating_sub(2)) else {
             write(buf, row(r, 1), "No forecast", fg(MUTED));
             return;
@@ -1408,7 +1590,7 @@ impl Grid<'_> {
         write(buf, row(r, 1), &f.units.to_string(), fg(MUTED));
         write(buf, row(r, r.height - 2), "0", fg(MUTED));
         if body.height >= 7 {
-            for v in [100, 200] {
+            for v in f.levels() {
                 let y = 1
                     + ((body.height - 1) as f32 * (1.0 - v as f32 / f.units as f32)).round() as u16;
                 if y > 1 && y < body.height {
@@ -1418,13 +1600,13 @@ impl Grid<'_> {
         }
         let axis = row(r, r.height - 1);
         write(buf, axis, "NOW", fg(TEXT));
-        right(buf, axis, "+48h", fg(MUTED));
+        right(buf, axis, &format!("+{hours}h"), fg(MUTED));
         for k in 1..4 {
-            let offset = (f.x(f.start + k * HORIZON / 4) * f32::from(body.width)).round() as u16;
+            let offset = (f.x(f.start + k * f.horizon / 4) * f32::from(body.width)).round() as u16;
             write(
                 buf,
                 Rect::new(body.x + offset - 2, axis.y, 4, 1),
-                &format!("+{}h", k * 12),
+                &format!("+{}h", k * hours / 4),
                 fg(MUTED),
             );
         }
@@ -1459,11 +1641,11 @@ fn braille_forecast(g: &mut BrailleGrid, f: &Forecast) {
     let h = g.height() - 1.0;
     let x = |t| f64::from(f.x(t)) * w;
     let y = |v| h * (1.0 - f64::from(v) / f64::from(f.units));
-    for v in [100, 200] {
+    for v in f.levels() {
         g.grid_hline(y(v), GRID, 4);
     }
     for k in 1..8 {
-        g.grid_vline(x(f.start + k * HORIZON / 8), GRID, 4);
+        g.grid_vline(x(f.start + k * f.horizon / 8), GRID, 4);
     }
     g.grid_vline(x(f.start), TEXT, 3);
     if let Some(t) = f.low {
@@ -1727,6 +1909,94 @@ pub(crate) mod tests {
         }
     }
 
+    fn preview(index: usize, snap: &Snapshot, size: (u16, u16), ascii: bool) -> String {
+        let snapshots = std::collections::BTreeMap::from([("grid".to_owned(), snap.clone())]);
+        let track = crate::places::Choice {
+            kind: crate::catalog::Kind::GridPulse,
+            index,
+        }
+        .tracking();
+        let mut state = test_state(&snapshots);
+        state.tracking = Some(&track);
+        state.ascii = ascii;
+        state.tiled = !ascii;
+        let area = Rect::new(2, 3, size.0, size.1);
+        let mut buf = Buffer::empty(area);
+        holo::begin_frame(Default::default(), false, false, false);
+        render(&mut buf, area, &state);
+        buf.content.iter().map(|c| c.symbol()).collect()
+    }
+
+    #[test]
+    fn different_grids_never_share_a_payload_or_claim_actual_observations() {
+        let mut snap = Snapshot::default();
+        demo(&mut snap);
+        assert!(preview(13, &snap, (72, 18), true).contains("Waiting for NESO"));
+        crate::providers::grid::demo_at(&mut snap, 13);
+        assert!(preview(0, &snap, (72, 18), true).contains("Waiting for NESO"));
+        assert!(preview(18, &snap, (72, 18), true).contains("Waiting for Energinet"));
+        Arc::make_mut(snap.grid.as_mut().unwrap()).periods[0].actual = Some(99);
+        assert!(preview(13, &snap, (72, 18), true).contains("Waiting for NESO"));
+    }
+
+    #[test]
+    fn forecast_panels_use_dated_consumption_or_danish_mean_labels() {
+        for index in [13, 18, 19] {
+            let mut snap = Snapshot::default();
+            crate::providers::grid::demo_at(&mut snap, index);
+            for size in [(44, 14), (80, 20), (96, 24), (150, 42)] {
+                for ascii in [true, false] {
+                    let text = preview(index, &snap, size, ascii);
+                    assert!(text.contains("2026-10-04"), "{text}");
+                    assert!(text.contains("96/96 HALF-HOURS"));
+                    assert!(!text.contains("ACTUAL"));
+                    assert!(!text.contains("GENERATION MIX"));
+                    if index == 13 {
+                        assert!(text.contains("CONSUMPTION MIX"));
+                        assert!(text.contains("NOW 170 gCO2/kWh"));
+                    } else {
+                        assert!(text.contains("NO FUEL MIX"));
+                        assert!(text.contains("6 x 5 MIN MEAN"));
+                        assert!(text.contains("DENMARK"));
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn forecast_previews_fit_tiny_tiles_and_the_demo_mix_tracks_utc() {
+        let mut snap = Snapshot::default();
+        for index in 1..PLACES.len() {
+            crate::providers::grid::demo_at(&mut snap, index);
+            let text = preview(index, &snap, (16, 4), false);
+            assert!(text.contains("DEMO FCST"));
+        }
+        crate::providers::grid::demo_at(&mut snap, 2);
+        let mut grid = fixture(snap.grid.as_ref().unwrap());
+        assert_eq!(grid.forecast(12).unwrap().units, 5);
+        grid.clock += GRID_PERIOD;
+        assert_eq!(grid.mix(true).unwrap().start, grid.clock);
+        assert!(grid.mix(false).is_none());
+    }
+
+    #[test]
+    fn shorter_forecasts_leave_the_uncovered_intervals_blank() {
+        let mut snap = Snapshot::default();
+        crate::providers::grid::demo_at(&mut snap, 18);
+        let report = Arc::make_mut(snap.grid.as_mut().unwrap());
+        report.periods.truncate(25);
+        report.periods.remove(0);
+        let grid = fixture(report);
+        let f = grid.forecast(10).unwrap();
+        assert_eq!(f.horizon, 16 * 3600);
+        assert_eq!(f.points(false).count(), 24);
+        assert!(f.points(true).next().is_none());
+        let text = preview(18, &snap, (80, 22), true);
+        for label in ["NEXT", "00:30Z", "24/32 HALF-HOURS", "+16h"] {
+            assert!(text.contains(label), "{label} absent in {text}");
+        }
+    }
     #[test]
     fn stale_panels_keep_chart_but_hide_low_window() {
         let mut snap = Snapshot::default();

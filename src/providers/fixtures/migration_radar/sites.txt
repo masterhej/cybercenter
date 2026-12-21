@@ -1,0 +1,61 @@
+# Each group begins with nominal western, southern, eastern and northern bounds in degrees.
+-4 42 16 55
+deeis Eisberg
+frbor Bordeaux
+nldhl Den Helder
+bewid Wideumont
+-12 34 6 46
+ptfar Loulé
+ptliz Coruche
+ptprt Arouca
+ctpda Puig d'Arques
+0 40 9 46
+frtou Toulouse
+frnim Nîmes
+frcol Collobrières
+fropo Opoul
+-7 45 5 53
+frcae Falaise
+frpla Plabennec
+frabb Abbeville
+frbou Bourges
+1 49 9 54
+bejab Jabbeke
+nldbl De Bilt
+deess Essen
+denhb Neuheilenbach
+7 50 16 55
+deboo Boostedt
+dehnr Hannover
+depro Protzel
+dedrs Dresden
+10 40 31 53
+czbrd Brdy-Praha
+czska Skalky
+plbrz Brzuchania
+bgvar Varna
+13 48 25 56
+plgda Gdańsk
+plleg Legionowo
+plpoz Poznań
+plrze Rzeszów
+9 55 22 62
+sease Hemse
+searl Stockholm-Arlanda
+sevil Vilebo
+selek Leksand
+15 63 33 70
+sekir Kiruna
+selul Luleå
+filuo Luosto
+fiuta Utajärvi
+19 59 30 64
+fivan Vantaa
+fikuo Kuopio
+fipet Petäjävesi
+fikor Korpo
+2 45 13 51
+frniz Saint Nizier
+deoft Offenthal
+demem Memmingen
+defbg Feldberg

@@ -1,0 +1,501 @@
+01646500 MD Potomac / Little Falls
+01491000 MD Choptank / Greensboro
+01014000 ME St. John / Fort Kent
+01034500 ME Penobscot / West Enfield
+01059000 ME Androscoggin / Auburn
+01092000 NH Merrimack / Manchester
+01104500 MA Charles / Waltham
+01170500 MA Connecticut / Montague City
+01184000 CT Connecticut / Thompsonville
+01205500 CT Housatonic / Stevenson
+01112500 RI Blackstone / Woonsocket
+04290500 VT Winooski / Essex Junction
+04294500 VT Lake Champlain / Burlington
+01327750 NY Hudson / Fort Edward
+01358000 NY Hudson / Green Island
+01357500 NY Mohawk / Cohoes
+04233500 NY Cayuga Lake / Ithaca
+04240495 NY Onondaga Lake / Liverpool
+04260500 NY Black River / Watertown
+01379500 NJ Passaic / Chatham
+01463500 NJ Delaware / Trenton
+01474500 PA Schuylkill / Philadelphia
+01570500 PA Susquehanna / Harrisburg
+03086000 PA Ohio / Sewickley
+01481500 DE Brandywine / Wilmington
+01578310 MD Susquehanna / Conowingo
+01638500 MD Potomac / Point of Rocks
+01668000 VA Rappahannock / Fredericksburg
+02037500 VA James / Richmond
+03184500 WV New River / Hinton
+03193000 WV Kanawha / Kanawha Falls
+03451500 NC French Broad / Asheville
+02083500 NC Tar / Tarboro
+02169500 SC Congaree / Columbia
+02198500 GA Savannah / Clyo
+02336000 GA Chattahoochee / Atlanta
+02238500 FL Ocklawaha / Moss Bluff
+02232400 FL St. Johns / Cocoa
+02323500 FL Suwannee / Wilcox
+02358000 FL Apalachicola / Chattahoochee
+02423500 AL Cahaba / Acton
+02489500 LA Pearl / Bogalusa
+07289000 MS Mississippi / Vicksburg
+07288500 MS Big Sunflower / Sunflower
+03255000 OH Ohio / Cincinnati
+04198000 OH Sandusky / Fremont
+03287500 KY Kentucky / Frankfort
+03353000 IN White River / Indianapolis
+03377500 IL Wabash / Mount Carmel
+03431500 TN Cumberland / Nashville
+07032000 TN Mississippi / Memphis
+04024000 MN St. Louis / Scanlon
+04045500 MI Tahquamenon / Paradise
+04174500 MI Huron / Ann Arbor
+04166500 MI River Rouge / Detroit
+04087000 WI Milwaukee / Milwaukee
+040851385 WI Fox / Green Bay
+05428000 WI Lake Mendota / Madison
+05054000 ND Red River / Fargo
+05082500 ND Red River / Grand Forks
+05288500 MN Mississippi / Brooklyn Park
+05331000 MN Mississippi / St. Paul
+05378500 MN Mississippi / Winona
+05420500 IA Mississippi / Clinton
+05454500 IA Iowa / Iowa City
+05532500 IL Des Plaines / Riverside
+05586100 IL Illinois / Valley City
+06090300 MT Missouri / Great Falls
+06214500 MT Yellowstone / Billings
+06342500 ND Missouri / Bismarck
+06482020 SD Big Sioux / Sioux Falls
+06486000 IA Missouri / Sioux City
+06610000 NE Missouri / Omaha
+06805500 NE Platte / Louisville
+06893000 MO Missouri / Kansas City
+07010000 MO Mississippi / St. Louis
+07144550 KS Arkansas / Derby
+07194500 OK Arkansas / Muskogee
+07263450 AR Arkansas / Little Rock
+07374000 LA Mississippi / Baton Rouge
+07374525 LA Mississippi / Belle Chasse
+08057000 TX Trinity / Dallas
+08074500 TX Whiteoak Bayou / Houston
+08158000 TX Colorado / Austin
+08178000 TX San Antonio / San Antonio
+08330000 NM Rio Grande / Albuquerque
+09095500 CO Colorado / Cameo
+09180500 UT Colorado / Cisco
+09261000 UT Green River / Jensen
+09379500 UT San Juan / Mexican Hat
+09379900 AZ Lake Powell / Glen Canyon Dam
+09380000 AZ Colorado / Lees Ferry
+09402500 AZ Colorado / Grand Canyon
+09421500 NV Colorado / Below Hoover Dam
+09427500 CA Lake Havasu / Parker Dam
+09502000 AZ Salt / Stewart Mountain Dam
+10126000 UT Bear / Corinne
+10168000 UT Little Cottonwood / Salt Lake
+10337000 CA Lake Tahoe / Tahoe City
+10348000 NV Truckee / Reno
+11074000 CA Santa Ana / Prado Dam
+11092450 CA Los Angeles / Sepulveda Dam
+11264500 CA Merced / Yosemite Happy Isles
+11266500 CA Merced / Yosemite Pohono
+11303500 CA San Joaquin / Vernalis
+11446500 CA American / Fair Oaks
+11447650 CA Sacramento / Freeport
+11467000 CA Russian / Guerneville
+11530500 CA Klamath / Klamath
+12031000 WA Chehalis / Porter
+12113390 WA Duwamish / Tukwila
+12119000 WA Cedar / Renton
+12134500 WA Skykomish / Gold Bar
+12194000 WA Skagit / Concrete
+12353000 MT Clark Fork / Missoula
+12422500 WA Spokane / Spokane
+12472800 WA Columbia / Priest Rapids Dam
+12510500 WA Yakima / Kiona
+13022500 WY Snake / Alpine
+13154500 ID Snake / King Hill
+13206000 ID Boise / Glenwood Bridge
+13317000 ID Salmon / White Bird
+14105700 OR Columbia / The Dalles
+14144700 WA Columbia / Vancouver
+14211720 OR Willamette / Portland
+14361500 OR Rogue / Grants Pass
+15052500 AK Mendenhall / Auke Bay
+15485500 AK Tanana / Fairbanks
+16213000 HI Waikele / Waipahu
+16240500 HI Waiakeakua / Honolulu
+16704000 HI Wailuku / Piihonua
+50081000 PR Humacao / Las Piedras
+50144000 PR Grande de Anasco / San Sebastian
+16865000 GU Pago / Ordot
+CA-08MF005 BC Fraser / Hope
+CA-08MH024 BC Fraser / Mission
+CA-08LF023 BC Thompson / Kamloops
+CA-08EF001 BC Skeena / Usk
+CA-08NE049 BC Columbia / Birchbank
+CA-08NH064 BC Kootenay Lake / Queens Bay
+CA-08NM083 BC Okanagan Lake / Kelowna
+CA-05BB001 AB Bow / Banff
+CA-05BH004 AB Bow / Calgary
+CA-05DF001 AB N. Saskatchewan / Edmonton
+CA-07AD002 AB Athabasca / Hinton
+CA-05HG001 SK S. Saskatchewan / Saskatoon
+CA-07MC003 SK Lake Athabasca / Crackingstone
+CA-05LK002 MB Lake Manitoba / Steep Rock
+CA-05SB006 MB Lake Winnipeg / Gimli
+CA-05MH001 MB Assiniboine / Brandon
+CA-05OJ015 MB Red River / Winnipeg
+CA-05PD011 ON Lake of the Woods / Clearwater
+CA-02HA013 ON Niagara / Fort Erie
+CA-02HC024 ON Don / Toronto, Todmorden
+CA-02HC003 ON Humber / Weston
+CA-02KF005 ON Ottawa / Britannia
+CA-02OA016 QC St. Lawrence / LaSalle
+CA-01AK003 NB Saint John / Fredericton
+CA-01AP005 NB Saint John / Saint John
+CA-01CB002 PE Dunk / Wall Road
+CA-01DC007 NS Annapolis / Lawrencetown
+CA-02YL003 NL Humber / Humber Village
+CA-09AB001 YT Yukon / Whitehorse
+CA-09EB001 YT Yukon / Dawson
+CA-10GC001 NT Mackenzie / Fort Simpson
+CA-10KA001 NT Mackenzie / Norman Wells
+CA-07SB001 NT Great Slave Lake / Yellowknife
+CA-10JE002 NT Great Bear Lake / Hornby Bay
+CA-10UH001 NU Sylvia Grinnell / Iqaluit
+CA-10UH013 NU Lake Geraldine / Iqaluit
+DE-25700100 DE Rhine / Kaub
+DE-2730010 DE Rhine / Cologne
+DE-2750010 DE Rhine / Dusseldorf
+DE-2770010 DE Rhine / Duisburg-Ruhrort
+DE-25100100 DE Rhine / Mainz
+DE-2710080 DE Rhine / Bonn
+DE-26900400 DE Moselle / Cochem
+DE-24700404 DE Main / Frankfurt Osthafen
+DE-24300600 DE Main / Wurzburg
+DE-23800745 DE Neckar / Ziegelhausen
+DE-501060 DE Elbe / Dresden
+DE-502180 DE Elbe / Magdeburg
+DE-5952050 DE Elbe / Hamburg St. Pauli
+DE-10062000 DE Danube / Schwabelweis
+DE-10088003 DE Danube / Hofkirchen
+DE-603000 DE Oder / Eisenhuttenstadt
+DE-2769510000100 DE Ruhr / Hattingen
+DE-26400220 DE Saar / Sankt Arnual
+DE-4910050 DE Weser / Bremen
+DE-582730 DE Spree / Berlin Muhlendamm
+DE-580412 DE Havel / Potsdam
+DE-906 DE Lake Constance / Konstanz
+FR-F700000103 FR Seine / Paris Austerlitz
+FR-H503011001 FR Seine / Rouen
+FR-F664000404 FR Marne / Creteil
+FR-K435001010 FR Loire / Orleans
+FR-K490003010 FR Loire / Tours
+FR-M800001010 FR Loire / Nantes
+FR-O200004001 FR Garonne / Toulouse
+FR-O972001001 FR Garonne / Bordeaux
+FR-U251201001 FR Doubs / Besancon
+FR-U472002001 FR Saone / Lyon
+FR-V300002001 FR Rhone / Lyon
+FR-V621501001 FR Rhone / Avignon
+FR-V720001002 FR Rhone / Tarascon
+FR-V000201001 FR Arve / Chamonix
+FR-V505401001 FR Ardeche / Vallon-Pont-d'Arc
+FR-V133001001 FR Lake Bourget / Aix-les-Bains
+FR-W141001001 FR Isere / Grenoble
+FR-A743061001 FR Moselle / Metz
+FR-A061005051 FR Rhine / Strasbourg
+FR-Y321002101 FR Lez / Montpellier
+FR-Y442501301 FR Huveaune / Marseille
+FR-Y644201002 FR Var / Nice
+FR-Y900000201 Corsica Tavignano / Corte
+FR-1011000101 Guadeloupe Grande Riviere / Petit-Bourg
+FR-1015000101 Guadeloupe Bras David / Petit-Bourg
+FR-2501000101 Martinique Lezarde / Gros-Morne
+FR-3053000201 Mayotte Ouroveni / Tsingoni
+FR-5041000101 Guiana Maroni / Apatou
+FR-5061000101 Guiana Maroni / St. Laurent
+FR-5221000101 Guiana Lawa / Maripasoula
+FR-6020000101 Guiana Oyapock / Saut Maripa
+UK-3400TH GB Thames / Kingston
+UK-2200TH GB Thames / Reading
+UK-2700TH GB Thames / Windsor Park
+UK-1490TH GB Cherwell / Oxford
+UK-4085 GB Derwent / Derby
+UK-2001 GB Severn / Bewdley
+UK-4022 GB Trent / North Muskham
+UK-692726 GB Mersey / Ashton Weir
+UK-F0908 GB Don / Doncaster
+UK-2128 GB Avon / Bredon
+UK-690503 GB Irwell / Kearsley
+AU-143001C QLD Brisbane / Savages Crossing
+AU-143007A QLD Brisbane / Linville
+AU-143901A QLD Stanley / Woodford
+AU-145014A QLD Logan / Yarrahappini
+AU-146002B QLD Nerang / Glenhurst
+AU-144003A QLD Blue Lake / Outflow
+AU-138001A QLD Mary / Miva
+AU-136002D QLD Burnett / Mount Lawless
+AU-130005A QLD Fitzroy / The Gap
+AU-120006B QLD Burdekin / Clare
+AU-116001F QLD Herbert / Ingham
+AU-113006A QLD Tully / Euramo
+AU-111007A QLD Mulgrave / Peets Bridge
+AU-110001D QLD Barron / Myola
+AU-109001A QLD Mossman / Mossman
+AU-108002A QLD Daintree / Bairds
+AU-919009B QLD Mitchell / Dunbar
+AU-003103A QLD Cooper Creek / Nappa Merrie
+AU-002104A QLD Diamantina / Diamantina Lakes
+AU-003202A QLD Thomson / Longreach
+AU-422310C QLD Condamine / Warwick
+AU-422201F QLD Balonne / St. George
+AU-416201B QLD Macintyre / Goondiwindi
+SE-17 SE Räktfors
+SE-2395 SE Kallio 2
+SE-1387 SE Gransel
+SE-2238 SE Sorsele 2
+SE-2616 SE Säffle Övre
+SE-20002 SE Emsfors
+SE-20 SE Niemisel
+SE-2525 SE Torsebro Övre
+SE-2284 SE Byske
+SE-186 SE Mörrum
+SE-2506 SE Torrböle 2
+SE-2117 SE Fyrås
+SE-2201 SE Åsbro 3
+SE-1273 SE Hallbosjön
+SE-1583 SE Västersel
+SE-257 SE Munkedal 2
+SE-855 SE Getebro
+SE-2283 SE Lillänget
+SE-2139 SE Karlslund 2
+SE-2618 SE Vagelö
+SE-2612 SE Näs 2 Tämnarån
+SE-654 SE Ersbo
+SE-2444 SE Collins Mölla 2
+SE-2240 SE Konstdalsströmmen
+SE-2235 SE Kåge 2
+SE-2400 SE Mariefors
+SE-364 SE Hillared
+SE-2606 SE Hestraviken
+SE-1609 SE Strömfors
+SE-2342 SE Stensjön 2
+SE-2273 SE Hassela
+SE-2236 SE Ytterträsk Nedre
+SE-751 SE Vassbotten
+SE-2362 SE Fryele
+SE-1378 SE Röån
+SE-2611 SE Fors 2
+SE-2607 SE Stupforsen
+SE-1160 SE Kukkasjärvi
+SE-2357 SE Abisko
+SE-2189 SE Bräkne-Hoby
+SE-2126 SE Ellinge
+SE-2365 SE Hörsne
+SE-1456 SE Kaalasjärvi
+SE-1780 SE Mertajärvi
+SE-2200 SE Nedra Bägby
+SE-1879 SE Svedala
+SE-2768 SE Trolleberg 2
+SE-957 SE Övre Abiskojokk
+IE-01043 Donegal Finn / Ballybofey
+IE-07005 Meath Boyne / Trim
+IE-07009 Meath Boyne / Navan Weir
+IE-07012 Meath Boyne / Slane Castle
+IE-07081 Cavan Lough Ramor / Virginia
+IE-09010 Dublin Dodder / Waldron's Bridge
+IE-09369 Dublin Dodder / Anglesea Road
+IE-12002 Wexford Slaney / Enniscorthy
+IE-13072 Wexford Lough Tacumshin / Sigginstown
+IE-14022 Carlow Barrow New Bridge
+IE-15002 Kilkenny Nore / John's Bridge
+IE-16004 Tipperary Suir / Thurles
+IE-16011 Tipperary Suir / Clonmel
+IE-18056 Cork Blackwater / Mallow Bridge upstream
+IE-19101 Cork Sullane / Macroom Town Bridge
+IE-22005 Kerry Owengarriff / Torc Weir
+IE-22071 Kerry Lough Leane / Tomies Pier
+IE-25017 Offaly Shannon / Banagher
+IE-25341 Galway Shannon / Portumna Bridge
+IE-25343 Limerick Shannon / Castleconnell
+IE-26027 Westmeath Shannon / Athlone
+IE-26028 Offaly Shannonbridge
+IE-26074 Leitrim Lough Allen / Blackrock Lock
+IE-26075 Sligo Lough Gara / Cuppanagh
+IE-26079 Leitrim Lough Rinn
+IE-26082 Westmeath Lough Derravaragh
+IE-26083 Cavan Lough Sheelin / Mount Nugent
+IE-26088 Roscommon Lough Ree / Hodson's Bay
+IE-26354 Galway Suck / Ballinasloe Town
+IE-28001 Clare Inagh / Ennistimon
+IE-30081 Mayo Lough Mask / Caher Pier
+IE-30082 Mayo Lough Carra / Burriscara
+IE-30083 Galway Lough Corrib / Annaghdown Pier
+IE-30084 Mayo Lough Corrib / Cong Pier
+IE-30099 Galway Corrib / Galway Barrage
+IE-34081 Mayo Lough Cullin / Pontoon
+IE-34082 Mayo Lough Conn / Gortnaraby
+IE-35071 Leitrim Lough Melvin / Lareen
+IE-35087 Sligo Lough Arrow / Ballynary
+IE-36019 Cavan Erne / Belturbet
+IE-36083 Cavan Lough Oughter / Killykeen Forest Park
+IE-36171 Cavan Upper Lough Erne / Foalies Bridge
+IE-39001 Donegal Swilly / New Mills
+IE-39008 Donegal Leannan / Gartan Bridge
+CZ-200100 CZ Vltava / Praha Chuchle
+CZ-200700 CZ Vltava / Praha Výtoň
+CZ-200900 CZ Vltava / Praha Na Františku
+CZ-109000 CZ Vltava / Vyšší Brod
+CZ-115100 CZ Vltava / České Budějovice
+CZ-169000 CZ Vltava / Zbraslav
+CZ-203000 CZ Vltava / Vraňany
+CZ-001000 CZ Labe / Špindlerův Mlýn
+CZ-006000 CZ Labe / Les Království
+CZ-042000 CZ Labe / Němčice
+CZ-061000 CZ Labe / Přelouč
+CZ-080000 CZ Labe / Nymburk
+CZ-220000 CZ Labe / Litoměřice
+CZ-221000 CZ Labe / Ústí nad Labem
+CZ-240000 CZ Labe / Děčín
+CZ-245000 CZ Labe / Hřensko
+CZ-294000 CZ Odra / Bohumín
+CZ-257000 CZ Odra / Svinov
+CZ-252000 CZ Odra / Bartošovice
+CZ-367000 CZ Morava / Olomouc-Nové Sady
+CZ-355000 CZ Morava / Moravičany
+CZ-413000 CZ Morava / Spytihněv
+CZ-421500 CZ Morava / Strážnice
+CZ-430000 CZ Dyje / Podhradí nad Dyjí
+CZ-435000 CZ Dyje / Znojmo
+CZ-480500 CZ Dyje / Břeclav-Ladná
+CZ-154900 CZ Sázava / Žďár nad Sázavou
+CZ-159000 CZ Sázava / Světlá nad Sázavou
+CZ-167200 CZ Sázava / Nespeky
+CZ-198000 CZ Berounka / Beroun
+CZ-110200 CZ Polečnice / Český Krumlov
+CZ-299000 CZ Olše / Český Těšín
+CZ-214000 CZ Ohře / Karlovy Vary Drahovice
+CZ-316000 CZ Lužická Nisa / Liberec
+CZ-293000 CZ Ostravice / Ostrava
+CZ-151000 CZ Otava / Písek
+CZ-176800 CZ Vejprnický potok / Plzeň-Skvrňany
+CZ-412000 CZ Dřevnice / Zlín
+NZ-BERRY HB Esk / Berry Road
+NZ-DONERAILLE HB Hangaroa / Doneraille Park
+NZ-WHAKAKI HB Lake Whakaki
+NZ-BURNT HB Makaroro / Burnt Bridge
+NZ-RISSINGTON HB Mangaone / Rissington
+NZ-MCVICARS HB Mohaka / McVicars Bridge
+NZ-PORONUI HB Mohaka / Poronui Station
+NZ-RAUPUNGA HB Mohaka / Raupunga
+NZ-FERNHILL HB Ngaruroro / Fernhill
+NZ-KURIPAPANGO HB Ngaruroro / Kuripapango
+NZ-WHANAWHANA HB Ngaruroro / Whanawhana
+NZ-SALEYARDS HB Porangahau / Saleyards
+NZ-TUKIPO HB Tukipo / State Highway 50
+NZ-REDBRIDGE HB Tukituki / Red Bridge
+NZ-TAPAIRU HB Tukituki / Tapairu Rd
+NZ-PUKETAPU HB Tutaekuri / Puketapu HBRC Site
+NZ-ARDKEEN HB Waiau / Ardkeen
+NZ-OTOI HB Waiau / Otoi
+NZ-TERAPATIKI HB Waikaretaheke / Terapatiki
+NZ-WAIPAWA HB Waipawa / RDS/SH2
+NZ-MARUMARU HB Wairoa / Marumaru
+CH-2028 CH Lac Léman / Genève
+CH-2026 CH Lac Léman / Chillon
+CH-2027 CH Lac Léman / St-Prex
+CH-2209 CH Zürichsee / Zürich
+CH-2014 CH Zürichsee / Schmerikon
+CH-2207 CH Vierwaldstättersee / Luzern
+CH-2025 CH Vierwaldstättersee / Brunnen
+CH-2022 CH Lago Maggiore / Locarno
+CH-2021 CH Lago di Lugano / Ponte Tresa
+CH-2101 CH Lago di Lugano / Melide
+CH-2032 CH Bodensee / Romanshorn
+CH-2043 CH Bodensee (Untersee) / Berlingen
+CH-2154 CH Lac de Neuchâtel / Grandson
+CH-2093 CH Thunersee / Spiez
+CH-2023 CH Brienzersee / Ringgenberg
+CH-2208 CH Bielersee / Ligerz
+CH-2017 CH Zugersee / Zug
+CH-2004 CH Murtensee / Murten
+CH-2007 CH Lac de Joux / Le Pont
+CH-2031 CH Ägerisee / Unterägeri
+CH-2057 CH Lac des Brenets / Les Brenets
+CH-2066 CH St. Moritzersee / St. Moritz
+CH-2072 CH Silsersee / Sils Baselgia
+CH-2073 CH Silvaplanersee / Silvaplana
+CH-2088 CH Sarnersee / Sarnen
+CH-2097 CH Hallwilersee / Meisterschwanden
+CH-2118 CH Walensee / Murg
+CH-2137 CH Baldeggersee / Gelfingen
+CH-2168 CH Sempachersee / Sempach
+CH-2018 CH Reuss / Mellingen
+CH-2135 CH Aare / Bern
+CH-2030 CH Aare / Thun
+CH-2016 CH Aare / Brugg
+CH-2019 CH Aare / Brienzwiler
+CH-2289 CH Rhein / Basel
+CH-2288 CH Rhein / Neuhausen
+CH-2091 CH Rhein / Rheinfelden
+CH-2041 CH Rhein / Oberriet
+CH-2033 CH Vorderrhein / Ilanz
+CH-2387 CH Hinterrhein / Fürstenau
+CH-2009 CH Rhône / Porte du Scex
+CH-2011 CH Rhône / Sion
+CH-2174 CH Rhône / Chancy
+CH-2268 CH Rhone / Gletsch
+CH-2346 CH Rhone / Brig
+CH-2170 CH Arve / Genève
+CH-2020 CH Ticino / Bellinzona
+CH-2368 CH Maggia / Locarno
+CH-2067 CH Inn / Martina
+CH-2105 CH Inn / St. Moritzbad
+CH-2265 CH Inn / Tarasp
+CH-2152 CH Reuss / Luzern
+CH-2087 CH Reuss / Andermatt
+CH-2099 CH Limmat / Zürich
+CH-2176 CH Sihl / Zürich
+CH-2243 CH Limmat / Baden
+CH-2215 CH Saane / Laupen
+CH-2410 LI Liechtensteiner Binnenkanal / Ruggell
+CH-2116 CH Rhein / Koblenz
+FR-5220000101 Guiana Lawa / Taluen
+FR-5221000201 Guiana Lawa / Papaichton
+FR-5241000101 Guiana Lawa / Grand-Santi
+FR-6000000102 Guiana Oyapock / Mokata
+FR-6122000301 Guiana Camopi / Saut Chien
+FR-6242000101 Guiana Oyapock / Alikoto
+FR-7050000101 Guiana Mana / Saut Sabbat
+FR-8032000101 Guiana Approuague / Saut Athanase
+FR-9104000101 Guiana Comté / Saut Bief
+FR-9110000101 Guiana Orapu / Saut Bernard
+FR-9121000102 Guiana Tonnégrande / Montsinéry
+FR-9131000102 Guiana Kourou / Roche Léodate
+NL-lobith_bovenrijn_tolkamer NLQ Bovenrijn / Lobith
+NL-arnhem_nederrijn NLQ Nederrijn / Arnhem
+NL-nijmegen_waal NL Waal / Nijmegen
+NL-westervoort_ijsselkop NL IJsselkop / Westervoort
+NL-olst NLQ IJssel / Olst
+NL-zutphen_ijssel NL IJssel / Zutphen
+NL-deventer NL IJssel / Deventer
+NL-zwolle_ijssel NL IJssel / Zwolle
+NL-venlo NL Maas / Venlo
+NL-maastricht_sintpieter NLQ Maas / Maastricht Sint Pieter
+NL-maastricht_borgharen_maas_beneden NLQ Maas / Borgharen
+NL-amsterdam_surinamekade NL Amsterdam / Surinamekade
+NL-weesp_amsterdamrijnkanaal NLQ Amsterdam-Rijnkanaal / Weesp
+NL-ommen_vecht NLQ Vecht / Ommen
+NL-gouda_hollandscheijssel NL Hollandsche IJssel / Gouda
+NL-krabbersgat_ijsselmeer NL IJsselmeer / Krabbersgat
+NL-krabbersgat_markermeer NL Markermeer / Krabbersgat
+NL-lemmer_ijsselmeer NL IJsselmeer / Lemmer
+NL-denoever_ijsselmeer_binnenhaven NL IJsselmeer / Den Oever
+NL-ketelhaven_ketelmeer NL Ketelmeer / Ketelhaven
+NL-dronten_reevesluis_drontermeer NL Drontermeer / Dronten
+NL-dronten_reevesluis_vossemeer NL Vossemeer / Dronten

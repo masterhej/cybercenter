@@ -255,6 +255,23 @@ impl DvrStore {
         self.is_replaying().then_some(&self.cursor_map)
     }
 
+    /// Retire only the widget whose station or region changed. A replay
+    /// cannot label the old observations with the new station name.
+    pub(crate) fn forget_widget(&mut self, id: &str) {
+        let prefix = format!("{id}:");
+        self.tracks.retain(|key, entries| {
+            if !key.starts_with(&prefix) {
+                return true;
+            }
+            for entry in entries {
+                self.bytes_used = self.bytes_used.saturating_sub(entry.bytes);
+            }
+            false
+        });
+        self.cursor_map.retain(|key, _| !key.starts_with(&prefix));
+        self.materialized_cursor = None;
+    }
+
     pub fn clear(&mut self) {
         self.tracks.clear();
         self.bookmarks.clear();
@@ -429,6 +446,19 @@ fn heavy_report_bytes(snap: &Snapshot) -> usize {
     let mut extra = 0usize;
     if let Some(epic) = &snap.earth_epic {
         extra += epic.frames.iter().map(|f| f.rgb.len()).sum::<usize>();
+    }
+    if let Some(buoys) = &snap.drifters {
+        extra += buoys.swarm.capacity() * std::mem::size_of::<crate::providers::DrifterSwarmFix>()
+            + buoys.tracks.capacity() * std::mem::size_of::<crate::providers::DrifterTrack>()
+            + buoys
+                .tracks
+                .iter()
+                .map(|track| {
+                    track.fixes.capacity() * std::mem::size_of::<crate::providers::DrifterFix>()
+                        + track.id.len()
+                        + track.label.len()
+                })
+                .sum::<usize>();
     }
     if snap.aurora.is_some() {
         extra += 65_536;

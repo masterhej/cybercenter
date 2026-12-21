@@ -147,7 +147,8 @@ pub(crate) fn valid_wave_station(id: &str) -> bool {
 pub(crate) const RIVER_DEFAULT_STATION: &str = "01646500";
 
 pub(crate) fn valid_river_station(id: &str) -> bool {
-    (8..=15).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_digit())
+    ((8..=15).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_digit()))
+        || crate::providers::river::valid_extra(id)
 }
 
 fn default_true() -> bool {
@@ -158,6 +159,11 @@ fn default_true() -> bool {
 #[serde(default, deny_unknown_fields)]
 pub struct Config {
     pub version: u32,
+    /// Resolved when configuring this widget's live provider. Each widget
+    /// stores its own stable ID, even on desks with duplicate instruments.
+    #[serde(skip)]
+    #[doc(hidden)]
+    pub provider_place: usize,
     pub dashboards: Vec<Dashboard>,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub favorites: Vec<Kind>,
@@ -272,6 +278,7 @@ impl Default for Config {
                 },
             ],
             satellites: vec![],
+            provider_place: 0,
             coastal_station: None,
             river_station: None,
             wave_station: None,
@@ -544,7 +551,9 @@ impl Config {
         if let Some(id) = &self.coastal_station
             && !valid_coastal_station(id)
         {
-            return Err("coastal_station must be a seven-digit NOAA tide station ID".into());
+            return Err(
+                "coastal_station must be a seven-digit NOAA ID or a listed tide station".into(),
+            );
         }
         Ok(())
     }
@@ -555,7 +564,10 @@ impl Config {
             .as_deref()
             .is_some_and(|id| !valid_river_station(id))
         {
-            return Err("river_station must be an 8–15 digit USGS station ID".into());
+            return Err(
+                "river_station must be an 8–15 digit USGS station ID or a station code from Places"
+                    .into(),
+            );
         }
         Ok(())
     }
@@ -601,7 +613,10 @@ impl Config {
 }
 
 fn valid_coastal_station(id: &str) -> bool {
-    id.len() == 7 && id.bytes().all(|b| b.is_ascii_digit())
+    (id.len() == 7 && id.bytes().all(|b| b.is_ascii_digit()))
+        || crate::coastal_view::PLACES
+            .iter()
+            .any(|place| place.id == id)
 }
 
 fn invalid_release_repos(repos: &[String]) -> bool {
@@ -1052,6 +1067,9 @@ pub struct Dashboard {
 pub struct Widget {
     pub id: String,
     pub kind: crate::scenes::Kind,
+    /// Archive or region ID. Station feeds retain their original fields.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub place: Option<String>,
     pub title: String,
     pub accent: String,
     #[serde(default, skip_serializing_if = "crate::mesh::Mesh::is_default")]
@@ -1117,6 +1135,7 @@ impl Widget {
             symbols: config.symbols.clone(),
             cities: config.cities.clone(),
             satellites: config.satellites.clone(),
+            place: None,
             coastal_station: config.coastal_station.clone(),
             river_station: config.river_station.clone(),
             wave_station: config.wave_station.clone(),
@@ -1141,6 +1160,7 @@ impl Widget {
                 .collect(),
             cities: self.cities.clone(),
             satellites: self.satellites.clone(),
+            provider_place: crate::places::configured(self).unwrap_or_default(),
             coastal_station: self.coastal_station.clone(),
             river_station: self.river_station.clone(),
             wave_station: self.wave_station.clone(),
@@ -1379,6 +1399,7 @@ fn valid_id(id: &str, ids: &mut std::collections::HashSet<String>) -> Result<(),
 impl Widget {
     fn validate(&self) -> Result<(), String> {
         self.feed_config().validate()?;
+        crate::places::validate(self)?;
         if !(0.1..=10.0).contains(&self.speed) {
             return Err("animation speed must be 0.1–10".into());
         }

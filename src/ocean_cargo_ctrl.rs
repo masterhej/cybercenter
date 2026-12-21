@@ -4,68 +4,14 @@ use crate::{
     ocean_cargo_lanes::{Cell, YEARS, archive_focus},
     providers::{
         baltic_ais,
-        ocean_ais::{self, Class, Fix, OceanSnapshot, Vessel},
+        ocean_ais::{self, Class, OceanSnapshot, Vessel},
     },
 };
 
-#[derive(Clone, Copy)]
-pub(crate) struct Sector {
-    pub name: &'static str,
-    pub west: f32,
-    pub east: f32,
-    pub south: f32,
-    pub north: f32,
-}
-impl Sector {
-    pub fn contains(self, p: Fix) -> bool {
-        (self.west..=self.east).contains(&p.lon) && (self.south..=self.north).contains(&p.lat)
-    }
-}
-const BALTIC: usize = 5;
-pub(crate) const SECTORS: [Sector; 6] = [
-    Sector {
-        name: "NORTH SEA / SKAGERRAK",
-        west: -4.,
-        east: 13.,
-        south: 53.,
-        north: 61.,
-    },
-    Sector {
-        name: "NORWEGIAN COAST",
-        west: 2.,
-        east: 16.,
-        south: 59.5,
-        north: 66.,
-    },
-    Sector {
-        name: "NORWEGIAN FAR NORTH",
-        west: 8.,
-        east: 33.,
-        south: 65.5,
-        north: 72.8,
-    },
-    Sector {
-        name: "SOUTHERN CALIFORNIA",
-        west: -120.,
-        east: -116.,
-        south: 32.,
-        north: 35.,
-    },
-    Sector {
-        name: "NEW YORK BIGHT",
-        west: -75.,
-        east: -71.,
-        south: 39.5,
-        north: 42.,
-    },
-    Sector {
-        name: "GULF OF FINLAND",
-        west: 22.,
-        east: 31.,
-        south: 58.8,
-        north: 61.,
-    },
-];
+use ocean_ais::regions::{self, Feed};
+pub(crate) use ocean_ais::regions::{Area as Sector, SECTORS};
+
+pub(crate) const PLACES: &[crate::places::Place] = &regions::places::<{ SECTORS.len() }>(SECTORS);
 
 #[derive(Clone, Copy, Debug)]
 pub(crate) enum Pick {
@@ -114,8 +60,8 @@ pub(crate) fn from_snapshot(
     c: CargoCtrl,
     tick: u64,
 ) -> Option<&OceanSnapshot> {
-    if c.archive() {
-        return Some(ocean_ais::noaa(c.zone - 3, c.minute(tick)));
+    if let Feed::Noaa(index) = SECTORS[c.zone].feed {
+        return Some(ocean_ais::noaa(index, c.minute(tick)));
     }
     if demo {
         return Some(if c.baltic() {
@@ -125,7 +71,7 @@ pub(crate) fn from_snapshot(
         });
     }
     match snap?.ext.as_deref()? {
-        ExtPayload::OceanCargo(s) => Some(s),
+        ExtPayload::OceanCargo(s) if !s.archive => Some(s),
         _ => None,
     }
 }
@@ -146,7 +92,7 @@ pub(crate) fn visible(s: Option<&OceanSnapshot>, c: CargoCtrl, clock: u64) -> Ve
 
 impl CargoCtrl {
     pub fn baltic(self) -> bool {
-        self.zone == BALTIC
+        SECTORS[self.zone].feed == Feed::Fintraffic
     }
     pub fn provider(self) -> &'static str {
         if self.baltic() {
@@ -156,7 +102,19 @@ impl CargoCtrl {
         }
     }
     pub fn archive(self) -> bool {
+        matches!(SECTORS[self.zone].feed, Feed::Noaa(_))
+    }
+    pub fn has_lanes(self) -> bool {
         matches!(self.zone, 3 | 4)
+    }
+    pub fn set_place(&mut self, place: usize) {
+        if place >= SECTORS.len() {
+            return;
+        }
+        self.zone = place;
+        self.selected = None;
+        self.since = None;
+        self.lanes = false;
     }
     pub fn minute(self, tick: u64) -> usize {
         (self.minute
@@ -197,10 +155,8 @@ impl CargoCtrl {
         }
         match op {
             WidgetOp::Tab(d) => {
-                self.zone = (self.zone as isize + isize::from(d)).rem_euclid(SECTORS.len() as isize)
-                    as usize;
-                self.selected = None;
-                self.since = None;
+                let zone = (self.zone as isize + isize::from(d)).rem_euclid(SECTORS.len() as isize);
+                self.set_place(zone as usize);
             }
             WidgetOp::Item(d) => self.step(d, tick, rows),
             WidgetOp::View => {
@@ -213,7 +169,7 @@ impl CargoCtrl {
         }
     }
     fn verb(&mut self, tick: u64) {
-        if self.archive() && self.selected.is_none() {
+        if self.has_lanes() && self.selected.is_none() {
             self.minute = self.minute(tick);
             self.since = None;
             self.lanes = true;
@@ -271,9 +227,9 @@ mod tests {
     use super::*;
 
     #[test]
-    fn finland_wraps_from_norway_without_changing_noaa_archive_indices() {
+    fn finland_and_the_two_original_noaa_archive_indices_stay_stable() {
         let mut c = CargoCtrl::default();
-        c.action(WidgetOp::Tab(-1), 0, &[]);
+        c.set_place(5);
         assert!(c.baltic());
         assert!(!c.archive());
         assert_eq!(c.provider(), "baltic_ais");
@@ -287,6 +243,48 @@ mod tests {
         assert_eq!(c.zone, 4);
         assert!(c.archive());
         assert!(from_snapshot(None, false, c, 0).unwrap().archive);
+    }
+
+    #[test]
+    fn every_sector_maps_to_the_right_capture_and_live_source() {
+        let mut ctrl = CargoCtrl::default();
+        for (i, area) in SECTORS.iter().enumerate() {
+            assert_eq!(ctrl.zone, i);
+            assert_eq!(PLACES[i], area.place);
+            let snapshot = from_snapshot(None, true, ctrl, 0).unwrap();
+            let rows = visible(Some(snapshot), ctrl, 0);
+            assert!(snapshot.archive && !rows.is_empty(), "{}", area.place.id);
+            assert!(rows.iter().all(|v| area.contains(v.latest)));
+            assert_eq!(
+                from_snapshot(None, false, ctrl, 0).is_some(),
+                ctrl.archive()
+            );
+            ctrl.action(WidgetOp::Verb, 0, &rows);
+            assert_eq!(ctrl.lanes, i == 3 || i == 4);
+            if ctrl.lanes {
+                ctrl.action(WidgetOp::Verb, 0, &[]);
+            }
+            ctrl.action(WidgetOp::Tab(1), 0, &[]);
+        }
+        assert_eq!(ctrl.zone, 0);
+    }
+
+    #[test]
+    fn switching_a_chart_clears_locks_and_replay_state() {
+        let mut ctrl = CargoCtrl::default();
+        ctrl.set_place(3);
+        ctrl.action(WidgetOp::Verb, 0, &[]);
+        assert!(ctrl.lanes);
+        ctrl.set_place(10);
+        assert!(!ctrl.lanes);
+        ctrl.pick(Pick::Ship(1), 0);
+        ctrl.action(WidgetOp::Tour, 0, &[]);
+        ctrl.set_place(9);
+        assert!(!ctrl.touring());
+        assert_eq!(ctrl.selected, None);
+        assert_eq!(ctrl.provider(), "baltic_ais");
+        ctrl.set_place(usize::MAX);
+        assert_eq!(ctrl.zone, 9);
     }
 
     #[test]

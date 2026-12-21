@@ -1,4 +1,4 @@
-//! Local projection for the Fintraffic basin. Use the identical transform
+//! Local projections for Fintraffic and Kystverket. Use the identical transform
 //! for the cached chart and the changing AIS fixes.
 use super::*;
 use std::sync::OnceLock;
@@ -8,27 +8,41 @@ type Point = (f32, f32);
 
 pub(super) struct Basin {
     pub width: usize,
+    place: usize,
     center: Point,
+    origin: Point,
+    degrees: Point,
+    longitude_scale: f32,
     scale: f32,
 }
 
 impl Basin {
-    pub fn new(fb: &PixelFb) -> Self {
+    pub fn new(fb: &PixelFb, place: usize) -> Self {
         // Spare width on a shallow shelf holds a square speed/course rose.
         let width = if fb.w > 3 * fb.h { fb.w - fb.h } else { fb.w };
         let (w, h) = (width as f32, fb.h as f32);
+        let area = BASINS[place];
+        let origin = (
+            (area.east + area.west) * 0.5,
+            (area.north + area.south) * 0.5,
+        );
+        let degrees = (area.east - area.west, area.north - area.south);
+        let longitude_scale = origin.1.to_radians().cos();
         Self {
+            place,
             width,
             center: (w * 0.5, h * 0.5),
-            scale: (w / 3.85).min(h / 1.48),
+            origin,
+            degrees,
+            longitude_scale,
+            scale: (w / (1.24 * degrees.0 * longitude_scale)).min(h / (1.52 * degrees.1)),
         }
     }
 
     pub fn project(&self, lon: f32, lat: f32) -> Point {
-        // At 60° N one degree of longitude spans half a degree of latitude.
         (
-            self.center.0 + (lon - 24.1) * 0.5 * self.scale,
-            self.center.1 + (60.075 - lat) * self.scale,
+            self.center.0 + (lon - self.origin.0) * self.longitude_scale * self.scale,
+            self.center.1 + (self.origin.1 - lat) * self.scale,
         )
     }
 
@@ -39,7 +53,9 @@ impl Basin {
             .min(self.width as f32 - x)
             .min(y)
             .min(2. * self.center.1 - y);
-        (self.scale / 216.).min((margin - 2.) / 106.).clamp(0., 1.)
+        (self.scale * self.degrees.1 / 205.)
+            .min((margin - 2.) / 106.)
+            .clamp(0., 1.)
     }
 
     pub fn backdrop(&self, fb: &mut PixelFb, pal: Palette) {
@@ -52,12 +68,9 @@ impl Basin {
     }
 
     fn land(&self, fb: &mut PixelFb, pal: Palette) {
-        static RINGS: OnceLock<Vec<Vec<Point>>> = OnceLock::new();
-        let rings = RINGS.get_or_init(|| crate::asset_codec::land_rings(LAND, |x, y| (x, y)));
-        let projected: Vec<Vec<_>> = rings
-            .iter()
-            .map(|ring| ring.iter().map(|&(x, y)| self.project(x, y)).collect())
-            .collect();
+        static CHARTS: OnceLock<String> = OnceLock::new();
+        let data = CHARTS.get_or_init(|| crate::asset_codec::inflate_zlib_str(LAND));
+        let projected = regions::chart(data, self.place, false, |p| self.project(p.lon, p.lat));
         let slices: Vec<_> = projected.iter().map(Vec::as_slice).collect();
         let edge = color_rgb(pal.edge);
         let base = color_rgb(pal.night_bg);
@@ -71,26 +84,40 @@ impl Basin {
             fb.line_aa(line[0], line[1], rim, 0.64, 1.3, 0.72, false);
         }
         self.chart_edges(fb, pal);
-        for meridian in 20..=28 {
-            let x = self.project(meridian as f32, 60.).0;
+        self.graticule(fb, edge);
+        stage25d::draw_chamber_frame(fb, edge, color_rgb(pal.primary));
+    }
+
+    fn graticule(&self, fb: &mut PixelFb, edge: [u8; 3]) {
+        let (lon, lat) = self.origin;
+        let (dx, dy) = self.degrees;
+        let lon_step = if dx < 2. { 0.25 } else { 0.5 };
+        let lat_step = if dy < 1. { 0.25 } else { 0.5 };
+        let first = ((lon - dx * 0.75) / lon_step).ceil() as i32;
+        let last = ((lon + dx * 0.75) / lon_step).floor() as i32;
+        for i in first..=last {
+            let x = self.project(i as f32 * lon_step, lat).0;
             if x >= 0. {
                 fb.vline_1px(x as usize, edge, 0.66, 4);
             }
         }
-        for half in 117..=123 {
-            let y = self.project(24., half as f32 * 0.5).1;
+        let first = ((lat - dy) / lat_step).ceil() as i32;
+        let last = ((lat + dy) / lat_step).floor() as i32;
+        for i in first..=last {
+            let y = self.project(lon, i as f32 * lat_step).1;
             if y >= 0. {
                 fb.hline_1px(y as usize, edge, 0.62, 4);
             }
         }
-        stage25d::draw_chamber_frame(fb, edge, color_rgb(pal.primary));
     }
 
     // On very tall or wide panes the edges of the cropped land polygons
     // can be visible. Mark the chart limits instead of drawing false coasts.
     fn chart_edges(&self, fb: &mut PixelFb, pal: Palette) {
-        let (left, top) = self.project(19.5, 61.8);
-        let (right, bottom) = self.project(28.7, 58.4);
+        let (lon, lat) = self.origin;
+        let (dx, dy) = self.degrees;
+        let (left, top) = self.project(lon - dx * 0.75, lat + dy);
+        let (right, bottom) = self.project(lon + dx * 0.75, lat - dy);
         let shade = color_rgb(pal.panel);
         let grid = color_rgb(pal.edge);
         for (lo, hi, boundary) in [(0., left + 1., left), (right - 1., fb.w as f32, right)] {
@@ -117,20 +144,23 @@ mod tests {
         for (w, h) in [(192, 80), (400, 156), (360, 90), (144, 312)] {
             let mut fb = PixelFb::default();
             fb.resize_clear(w, h);
-            let chart = Basin::new(&fb);
-            let p = chart.project(24., 60.);
-            let q = chart.project(25., 60.5);
-            assert!((q.0 - p.0 - (p.1 - q.1)).abs() < 0.001);
-            for lon in [21., 27.2] {
-                for lat in [59.6, 60.55] {
-                    let (x, y) = chart.project(lon, lat);
-                    let pad = 106. * chart.symbol_scale((x, y));
-                    assert!(x > pad && x + pad < chart.width as f32);
-                    assert!(y > pad && y + pad < h as f32);
+            for (i, area) in BASINS.iter().enumerate() {
+                let chart = Basin::new(&fb, i);
+                let (lon, lat) = chart.origin;
+                let p = chart.project(lon, lat);
+                let q = chart.project(lon + 1., lat + lat.to_radians().cos());
+                assert!((q.0 - p.0 - (p.1 - q.1)).abs() < 0.003);
+                for x in [area.west, area.east] {
+                    for y in [area.south, area.north] {
+                        let (x, y) = chart.project(x, y);
+                        let pad = 106. * chart.symbol_scale((x, y));
+                        assert!(x > pad && x + pad < chart.width as f32);
+                        assert!(y > pad && y + pad < h as f32);
+                    }
                 }
+                chart.backdrop(&mut fb, theme::pal());
+                assert!(fb.rgba.as_chunks::<4>().0.iter().any(|p| p[1] > 60));
             }
-            chart.backdrop(&mut fb, theme::pal());
-            assert!(fb.rgba.as_chunks::<4>().0.iter().any(|p| p[1] > 60));
         }
     }
 }

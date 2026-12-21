@@ -76,6 +76,7 @@ pub(crate) fn items(state: &ViewState, query: &str) -> Vec<Command> {
     let commands = [
         ("Configurations", "G", Key(Char('g'))),
         ("Channel library", "/", Key(Char('/'))),
+        ("Places and stations", "p", Key(Char('p'))),
         ("Home", "H", Key(Char('h'))),
         ("Toggle directory", "\\", Key(Char('\\'))),
         ("Favorite channel", "*", Key(Char('*'))),
@@ -318,7 +319,7 @@ mod tests {
             opsec[0].target,
             Target::Catalog(crate::catalog::Match::Channel(crate::catalog::Kind::Opsec))
         ));
-        for legacy in ['o', 'i', 'p', 'y', 'm', ':', 'l', 'u', 'b', 'j', 'k'] {
+        for legacy in ['o', 'i', 'y', 'm', ':', 'l', 'u', 'b', 'j', 'k'] {
             assert!(
                 list.iter()
                     .all(|command| command.target != Target::Key(KeyCode::Char(legacy))),

@@ -1,0 +1,95 @@
+# Run cybercenter --demo --config examples/ethanol-districts.toml
+# Each panel starts on the same Friday. Gauges use the two-year peak for that district and measure.
+version = 3
+theme = "arctic_radar"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = false
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "fuel-ethanol"
+name = "US Ethanol Supply"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "fuel-ethanol-1"
+kind = "ethanol_flow_stock"
+place = "us"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "fuel-ethanol-2"
+kind = "ethanol_flow_stock"
+place = "padd1"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "fuel-ethanol-3"
+kind = "ethanol_flow_stock"
+place = "padd2"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "fuel-ethanol-4"
+kind = "ethanol_flow_stock"
+place = "padd3"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "fuel-ethanol-5"
+kind = "ethanol_flow_stock"
+place = "padd4"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "fuel-ethanol-6"
+kind = "ethanol_flow_stock"
+place = "padd5"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

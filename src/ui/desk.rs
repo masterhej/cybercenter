@@ -169,6 +169,11 @@ fn source_origin(kind: Kind, key: &str, data: &dyn SnapshotLookup) -> &'static s
 
 fn widget_origin(state: &ViewState, widget: &Widget, scene: &SceneState) -> &'static str {
     let data = scene.snapshots;
+    if state.mode == Mode::Demo
+        && let Some(label) = recording_origin(widget, scene)
+    {
+        return label;
+    }
     if state.mode != Mode::Demo {
         match widget.kind {
             Kind::HarborClockwork => return crate::harbor_view::origin(scene),
@@ -184,6 +189,27 @@ fn widget_origin(state: &ViewState, widget: &Widget, scene: &SceneState) -> &'st
         }
     }
     origin(widget.kind, data, state.mode)
+}
+
+fn recording_origin(widget: &Widget, sc: &SceneState) -> Option<&'static str> {
+    if widget.kind == Kind::GridPulse && crate::places::configured(widget) == Some(0) {
+        return None;
+    }
+    if widget.kind == Kind::OceanCargo {
+        return sc
+            .tracking
+            .is_some_and(|t| t.ocean_cargo.archive())
+            .then_some("ARCHIVE");
+    }
+    if !matches!(widget.kind, Kind::DartTsunami | Kind::GammaLab) {
+        crate::places::saved_id(widget)?;
+    }
+    let key = widget.kind.source_key()?;
+    let snapshot = sc.snapshots.get(key)?;
+    if snapshot.error.is_some() && !snapshot.has_observations() {
+        return Some("NO SAMPLE");
+    }
+    Some("ARCHIVE")
 }
 
 // A single cargo instrument can switch both provider and playback mode
@@ -245,6 +271,64 @@ fn snapshot_origin(kind: Kind, s: &Snapshot) -> &'static str {
     }
 }
 
+// A desk can show the same channel at several sites. Keep the location
+// identifiable even when the tile has room for just one label.
+fn pane_label<'a>(
+    state: &ViewState,
+    widget: &'a Widget,
+    scene: &SceneState,
+    width: u16,
+) -> &'a str {
+    if !widget.title.is_empty() {
+        return widget.label();
+    }
+    if !state.config.dashboards[state.dashboard].is_catalog()
+        && state
+            .widgets()
+            .iter()
+            .any(|other| other.kind == widget.kind && other.id != widget.id)
+        && let Some(site) = crate::places::active(widget, scene.tracking)
+    {
+        return site.place().name;
+    }
+    if widget.label().len() + 21 > usize::from(width) {
+        widget.kind.short()
+    } else {
+        widget.label()
+    }
+}
+
+fn pane_title(
+    state: &ViewState,
+    widget: &Widget,
+    scene: &SceneState,
+    n: usize,
+    label: &str,
+    width: u16,
+) -> String {
+    let favorite = if state.config.favorites.contains(&widget.kind) {
+        "* "
+    } else {
+        ""
+    };
+    let mut title = format!("[{n}] {favorite}{label}");
+    if widget.title.is_empty()
+        && let Some(choice) = crate::places::active(widget, scene.tracking)
+        && (choice.index != 0 || crate::places::saved_id(widget).is_some())
+    {
+        let place = if label == choice.place().name {
+            widget.kind.short()
+        } else {
+            choice.place().name
+        };
+        if Span::raw(&title).width() + Span::raw(place).width() + 23 <= usize::from(width) {
+            title.push_str(" / ");
+            title.push_str(place);
+        }
+    }
+    title
+}
+
 fn pane(
     frame: &mut Frame,
     r: Rect,
@@ -257,17 +341,8 @@ fn pane(
     hits.push(r, HitTarget::Pane(index));
     let widget = &state.widgets()[index];
     let scene = scene(state, widget, data);
-    let favorite = if state.config.favorites.contains(&widget.kind) {
-        "* "
-    } else {
-        ""
-    };
-    let label = if widget.title.is_empty() && widget.label().len() + 21 > usize::from(r.width) {
-        widget.kind.short()
-    } else {
-        widget.label()
-    };
-    let title = format!("[{n}] {favorite}{label}");
+    let label = pane_label(state, widget, &scene, r.width);
+    let title = pane_title(state, widget, &scene, n, label, r.width);
     let accent = if pfocus != PaneFocus::Idle {
         scene.accent
     } else {
@@ -656,6 +731,9 @@ fn footer_entries(
         if let Some(entry) = entries.iter_mut().find(|(k, _)| *k == "R") {
             entry.1 = edit;
         }
+        if !crate::places::list(state.widget().kind).is_empty() {
+            entries.insert(0, ("p", "Places"));
+        }
         return entries;
     }
     if state.directory_focused() {
@@ -688,6 +766,7 @@ fn footer_entries(
         ("WASD", "Move"),
         ("E", engage),
         ("/", "Library"),
+        ("p", "Places"),
         ("\\", "Directory"),
         ("*", "Favorite"),
         ("H", "Home"),
@@ -699,6 +778,54 @@ fn footer_entries(
         ("Z", "Help"),
         ("QQ", "Quit"),
     ]
+}
+
+fn place_status(
+    buf: &mut ratatui::buffer::Buffer,
+    content: Rect,
+    state: &ViewState,
+    hits: &mut HitMap,
+    start: u16,
+) {
+    let widget = state.widget();
+    let region = Rect {
+        x: content.x + start,
+        width: content.width.saturating_sub(start),
+        ..content
+    };
+    if region.width >= 18
+        && let Some(choice) = crate::places::active(widget, state.tracking.get(&widget.id))
+    {
+        let label = format!(
+            "p  {}   {}/{}",
+            choice.place().name,
+            choice.index + 1,
+            crate::places::list(widget.kind).len()
+        );
+        write(buf, region, &label, fg(TEAL).bg(BASE));
+        hits.push(
+            Rect {
+                width: region.width.min(Span::raw(&label).width() as u16),
+                ..region
+            },
+            HitTarget::Navigate(Navigation::Places),
+        );
+    }
+}
+
+fn wall_summary(state: &ViewState, total: usize) -> String {
+    let lead = if state.directory_focused() {
+        " BROWSE ".to_string()
+    } else if total == 1 {
+        " 1 channel ".into()
+    } else {
+        format!(" {total} channels ")
+    };
+    if state.config.top_bar.style == crate::config::TopBarStyle::Off {
+        format!(" {} /{lead}", state.wall_label())
+    } else {
+        lead
+    }
 }
 
 fn wall_status(buf: &mut ratatui::buffer::Buffer, top: Rect, state: &ViewState, hits: &mut HitMap) {
@@ -725,24 +852,22 @@ fn wall_status(buf: &mut ratatui::buffer::Buffer, top: Rect, state: &ViewState, 
     } else {
         String::new()
     };
-    let lead = if state.directory_focused() {
-        " BROWSE ".to_string()
-    } else if total == 1 {
-        " 1 channel ".into()
-    } else {
-        format!(" {total} channels ")
-    };
-    let summary = if state.config.top_bar.style == crate::config::TopBarStyle::Off {
-        format!(" {} /{lead}", state.wall_label())
-    } else {
-        lead
-    };
+    let summary = wall_summary(state, total);
     let content = Rect {
         x: top.x + width,
         width: top.width.saturating_sub(width + pager.len() as u16),
         ..top
     };
     write(buf, content, &summary, fg(MUTED).bg(BASE));
+    if !state.directory_focused() && total > 0 {
+        place_status(
+            buf,
+            content,
+            state,
+            hits,
+            Span::raw(&summary).width() as u16 + 1,
+        );
+    }
     if !pager.is_empty() && top.width > width + pager.len() as u16 {
         right(buf, top, &pager, fg(TEAL).bg(BASE));
         let x = top.right() - pager.len() as u16;
@@ -812,8 +937,16 @@ fn footer_keys(
         );
         x = x.saturating_add(pw);
     }
+    // Preserve all primary controls on an 80-column terminal even when the
+    // Places shortcut and paused indicator share this row.
+    let primary = keys.iter().position(|&(key, _)| key == "E").unwrap_or(0);
+    let trailing = if entries_width(&keys[..primary]) > left_width {
+        ""
+    } else {
+        " "
+    };
     for &(key, label) in keys {
-        let text = format!(" {key} {label} ");
+        let text = format!(" {key} {label}{trailing}");
         if x.saturating_sub(line.x) + text.len() as u16 > left_width {
             break;
         }
@@ -851,6 +984,7 @@ fn footer_hit(key: &str, label: &str) -> Option<HitTarget> {
         ))),
         "Esc" => Some(HitTarget::Navigate(Navigation::Shortcut(KeyCode::Esc))),
         "/" => Some(HitTarget::Navigate(Navigation::Library)),
+        "p" => Some(HitTarget::Navigate(Navigation::Places)),
         "\\" => Some(HitTarget::Navigate(Navigation::Directory)),
         "H" => Some(HitTarget::Navigate(Navigation::Home)),
         "*" => Some(HitTarget::Navigate(Navigation::Star)),
@@ -1002,6 +1136,38 @@ mod tests {
             widget_origin(&state, &widget, &scene(&state, &widget, &data)),
             "ARCHIVE"
         );
+    }
+
+    #[test]
+    fn placed_archives_fit_every_primary_control_when_paused() {
+        let mut state = control_desk_state(2, 0);
+        state.paused = true;
+        state.screen = Screen::Fullscreen;
+        let area = Rect::new(0, 0, 80, 1);
+        for &kind in crate::catalog::PANELS {
+            if crate::observatories::get(kind).is_none() || crate::places::list(kind).is_empty() {
+                continue;
+            }
+            state.config.dashboards[0].widgets[0].kind = kind;
+            let entries = footer_entries(&state, true, true);
+            let mut buf = ratatui::buffer::Buffer::empty(area);
+            let prefix = widget_prefix(&state, 80, &entries);
+            footer_keys(
+                &mut buf,
+                area,
+                70,
+                &prefix,
+                &entries,
+                &mut HitMap::default(),
+            );
+            let line: String = buf.content.iter().map(|cell| cell.symbol()).collect();
+            for (key, name) in entries.iter().take_while(|(key, _)| *key != "E") {
+                assert!(
+                    line.contains(&format!(" {key} {name}")),
+                    "{kind:?} missing {name} in {line}"
+                );
+            }
+        }
     }
 
     #[test]

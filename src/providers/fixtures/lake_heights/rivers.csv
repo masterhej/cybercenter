@@ -1,0 +1,129 @@
+id,name,region,reach_id,source_name,aliases
+river-amazon,Amazon,Brazil,62235900021,Amazon river,South America Amazonas Amazonia Pará Para
+river-madeira,Madeira,Bolivia / Brazil,62265900081,Rio Madeira,South America Rio Madeira
+river-parana,Parana,Argentina,64219000051,Parana,South America Paraná Rio de la Plata
+river-paraguay,Paraguay,Paraguay,64245700121,Paraguay,South America Paraguai La Victoria
+river-orinoco,Orinoco,Venezuela,61589000061,Orinoco,South America
+river-magdalena,Magdalena,Colombia,61209300061,Magdalena,South America Puerto Berrio
+river-tocantins,Tocantins,Brazil,62441500051,Rio Tocantins,South America Rio Tocantins Tocantinopolis
+river-uruguay,Uruguay,Brazil / Argentina,64187300191,Uruguay River,South America
+river-xingu,Xingu,Brazil,62223100051,Rio Xingu,South America Rio Xingu
+river-beni,Beni,Bolivia,62266500631,Beni River,South America Rio Beni Rurrenabaque
+river-mamore,Mamore,Bolivia,62269500121,Mamore River,South America Mamoré Rio Mamore
+river-ucayali,Ucayali,Peru,62299300531,Ucayali River,South America
+river-maranon,Maranon,Peru,62298900251,Maranon River,South America Marañón Rio Maranon
+river-guaviare,Guaviare,Colombia,61595000341,Guaviare,South America
+river-essequibo,Essequibo,Guyana,61627000041,Essequibo,South America
+river-santa-cruz,Santa Cruz,Argentina,65380000091,Santa Cruz,South America Patagonia
+river-chubut,Chubut,Argentina,65341000161,Rio Chubut,South America Rio Chubut Patagonia
+river-maroni,Maroni,Suriname / French Guiana,61660300061,Maroni,South America Marowijne France
+river-suriname,Suriname,Suriname,61650800321,Suriname,South America
+river-courantyne,Courantyne,Guyana / Suriname,61640300151,Courantyne,South America Corentyne
+river-demerara,Demerara,Guyana,61630200031,Demerara,South America
+river-napo,Napo,Ecuador,62297802851,Rio Napo,South America Rio Napo Amazonia
+river-pastaza,Pastaza,Peru,62298601751,Rio Pastaza,South America
+river-putumayo,Putumayo,Colombia,62297402121,Putumayo,South America Ica Içá
+river-purus,Purus,Peru,62292900531,Purus River,South America Purus Purús
+river-nile,Nile,Sudan,17230900101,Nile River,Africa Nil Bahr al Nil
+river-blue-nile,Blue Nile,Sudan,17245100141,Blue Nile,Africa
+river-victoria-nile,Victoria Nile,Uganda,17295100101,Victoria Nile,Africa
+river-congo,Congo,DR Congo,13215000021,Congo,Africa Zaire DRC Democratic Republic of the Congo
+river-niger,Niger,Niger,14275000011,Niger River,Africa Ayorou
+river-senegal,Senegal,Senegal / Mauritania,14637000111,Senegal,Africa Sénégal
+river-zambezi,Zambezi,Mozambique,12231000151,Zambezi,Africa
+river-orange,Orange,Namibia / South Africa,12730300031,Orange River,Africa Gariep Senqu
+river-white-volta,White Volta,Ghana,14449100041,White Volta,Africa
+river-volta,Volta,Ghana,14410300071,Volta River,Africa
+river-limpopo,Limpopo,Mozambique,12450100031,Limpopo River,Africa
+river-okavango,Okavango,Botswana,12950300061,Okavango,Africa Cubango Delta
+river-kasai,Kasai,DR Congo,13225100121,Kasai River,Africa DRC Democratic Republic of the Congo Kassai
+river-ubangi,Ubangi,Central African Republic / DR Congo,13263700041,Ubangi River,Africa Oubangui
+river-gambia,Gambia,Senegal,14580900111,Gambia,Africa
+river-chari,Chari,Chad,16285000011,Chari River,Africa Lake Chad Sarh
+river-rufiji,Rufiji,Tanzania,11743000131,Rufiji,Africa
+river-ganges,Ganges (Bihar),"Bihar, India",45241900051,Ganges,Asia Ganga
+river-ganga,Ganges (Uttar Pradesh),"Uttar Pradesh, India",45246700231,Ganga,Asia Ganges
+river-brahmaputra,Brahmaputra,India,45291000151,Brahmaputra,Asia Siang Tsangpo
+river-indus,Indus,Pakistan,45651000011,Indus,Asia Sindhu
+river-mekong,Mekong,Laos / Thailand,44279500051,Mekong River,Asia Mekong Laos Thailand Lao PDR
+river-yangtze,Yangtze (Hubei),"Hubei, China",43450900051,Yangtze,Asia Chang Jiang Changjiang Wuhan
+river-chang-jiang,Yangtze (Sichuan),"Sichuan, China",43495700041,Chang Jiang,Asia Yangtze Changjiang Luzhou
+river-yellow,Yellow River,China,43210500051,Yellow River,Asia Huang He Huanghe
+river-irrawaddy,Irrawaddy,Myanmar,44585000121,Irrawaddy,Asia Ayeyarwady Burma
+river-salween,Salween,Myanmar,44543000021,Salween River,Asia Thanlwin Burma
+river-lena,Lena,Russia,34289900021,Lena River,Asia Siberia
+river-ob,Ob River,Russia,31248100051,Ob River,Asia Siberia
+river-yenisei,Yenisei River,Russia,32263100031,Yenisei River,Asia Siberia Yenisey
+river-amur,Amur,Russia,42213200011,Amur,Asia Heilongjiang
+river-tigris,Tigris,Syria / Turkey,29469300011,Tigris River,Asia Dicle Dijla
+river-euphrates,Euphrates,Turkey,29498000191,Euphrates,Asia Firat Türkiye
+river-godavari,Godavari,India,45347500011,Godavari,Asia
+river-krishna,Krishna,India,45366100171,Krishna,Asia
+river-chao-phraya,Chao Phraya,Thailand,44306300081,Chao Phraya River,Asia Nakhon Sawan
+river-han,Han River,China,43469700241,Han River,Asia Hanjiang Hanzhong
+river-irtysh,Irtysh,Kazakhstan,31297500071,Irtysh,Asia Ertis Oskemen
+river-amu-darya,Amu Darya,Afghanistan / Tajikistan,46179000011,Amu Darya,Asia Amudarya Oxus
+river-syr-darya,Syr Darya,Uzbekistan,46217300051,Syr Darya,Asia Syrdarya
+river-kolyma,Kolyma,Russia,35189100021,Kolyma River,Asia Siberia
+river-chindwin,Chindwin,Myanmar,44582100151,Chindwin River,Asia Burma
+river-kaveri,Kaveri,India,45380900381,Kaveri,Asia Cauvery
+river-ili,Ili River,China,46395000211,Ili River,Asia Yining Xinjiang
+river-mahanadi,Mahanadi,India,45325000201,Mahanadi River,Asia
+river-narmada,Narmada,India,45406300171,Narmada,Asia
+river-nan,Nan River,Thailand,44306900321,Nan River,Asia
+river-yalu,Yalu,China / North Korea,42440100051,Yalu River,Asia Amnok Dandong
+river-murray,Murray,Australia,56424900221,Murray River,Oceania Murray Darling
+river-sepik,Sepik,Papua New Guinea,53180900191,Sepik River,Oceania PNG New Guinea
+river-fly,Fly River,Papua New Guinea,53140100201,Fly River,Oceania PNG
+river-waikato,Waikato,New Zealand,57108000051,Waikato River,Oceania Aotearoa
+river-fitzroy,Fitzroy,"Queensland, Australia",56341000051,Fitzroy River,Oceania Rockhampton
+river-ord,Ord River,Western Australia,56238800011,Ord River,Oceania Kimberley
+river-burdekin,Burdekin,Australia,56321000091,Burdekin River,Oceania
+river-clarence,Clarence River,New Zealand,57205400081,Clarence River,Oceania Waiau Toa Aotearoa
+river-murrumbidgee,Murrumbidgee,"New South Wales, Australia",56429000161,Murrumbidgee River,Oceania
+river-ramu,Ramu River,Papua New Guinea,53190200361,Ramu River,Oceania PNG
+river-daly,Daly River,"Northern Territory, Australia",56252300111,Daly River,Oceania
+river-victoria,Victoria River,"Northern Territory, Australia",56243000241,Victoria River,Oceania
+river-mitchell,Mitchell River,"Queensland, Australia",56298800091,Mitchell River,Oceania
+river-clutha,Clutha,New Zealand,57208000031,Clutha River,Oceania Mata Au Aotearoa
+river-waitaki,Waitaki,New Zealand,57206000061,Waitaki River,Oceania Aotearoa
+river-danube,Danube,Austria,22797000021,Danube,Europe Donau Vienna Wien
+river-rhine,Rhine,Germany,23261000271,Rhine,Europe Rhein Duisburg
+river-elbe,Elbe,Germany,23281000311,Elbe,Europe Labe Hamburg
+river-seine,Seine,France,23240100061,La Seine,Europe Rouen
+river-rhone,Rhone,France,21602300901,Rhone,Europe Rhone Rhône
+river-loire,Loire,France,23221000081,La Loire,Europe Nantes
+river-douro,Douro,Portugal,23180100151,Rio Douro,Europe Duero
+river-tagus,Tagus,Spain,23160900351,Tagus,Europe Tajo Tejo
+river-dnieper,Dnieper,Belarus,22570000061,Dnieper,Europe Dnipro Dniepr
+river-volga,Volga,Russia,28311700031,Volga,Europe
+river-thames,Thames,United Kingdom,23303800311,River Thames,Europe England Reading
+river-oder,Oder,Germany / Poland,24222100071,Oder,Europe Odra
+river-drava,Drava,Slovenia,22780500401,Drava,Europe Drau Maribor
+river-garonne,Garonne,France,23214400021,La Garonne,Europe
+river-moselle,Moselle,France,23262000391,La Moselle,Europe Mosel Metz
+river-meuse,Meuse,Netherlands,23250801261,Meuse,Europe Maas
+river-daugava,Daugava,Latvia,24280300031,Daugava,Europe Western Dvina
+river-mississippi,Mississippi,"Louisiana, US",74210000421,Mississippi River,North America USA United States
+river-missouri,Missouri,"Montana, US",74299900071,Missouri River,North America USA United States
+river-colorado,Colorado,"Arizona / California, US",77231000111,Colorado River,North America USA United States
+river-rio-grande,Rio Grande,Mexico / United States,75215100191,Rio Grande,North America Rio Bravo
+river-yukon,Yukon,Canada,81295000041,Yukon River,North America Yukon Territory
+river-columbia,Columbia,Canada / United States,78265000191,Columbia River,North America British Columbia Washington
+river-ohio,Ohio River,"Kentucky / Indiana, US",74267300251,Ohio River,North America Louisville New Albany USA United States
+river-arkansas,Arkansas,"Kansas, US",74249300091,Arkansas River,North America USA United States
+river-saint-lawrence,Saint Lawrence,"Quebec, Canada",72530900031,Saint Lawrence River,North America St Lawrence Saint Laurent Montreal Montréal
+river-fraser,Fraser,Canada,78325000071,Fraser River,North America British Columbia
+river-mackenzie,Mackenzie,Canada,82235000091,Mackenzie,North America Northwest Territories
+river-nelson,Nelson,Canada,71211000101,Nelson River,North America Manitoba
+river-athabasca,Athabasca,Canada,82287000081,Athabasca River,North America Alberta
+river-saskatchewan,Saskatchewan,Canada,71230900041,Saskatchewan River,North America Saskatchewan
+river-hudson,Hudson River,"New York, US",73140800071,Hudson River,North America USA United States
+river-sacramento,Sacramento River,"California, US",77449300121,Sacramento River,North America USA United States
+river-tennessee,Tennessee,"Tennessee, US",74262300121,Tennessee River,North America USA United States
+river-brazos,Brazos,"Texas, US",75165000641,Brazos River,North America USA United States
+river-james,James River,"South Dakota, US",74295400161,James River,North America Mitchell USA United States
+river-snake,Snake River,Canada,82212200011,Snake River,North America Northern Canada
+river-susquehanna,Susquehanna,"Pennsylvania, US",73160100121,Susquehanna River,North America USA United States
+river-red,Red River,"Texas / Oklahoma, US",74227700071,Red River,North America Red River of the South USA United States
+river-churchill,Churchill River,"Labrador, Canada",72340100121,Churchill River,North America Newfoundland Labrador

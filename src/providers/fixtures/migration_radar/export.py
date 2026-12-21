@@ -1,66 +1,145 @@
-"""Generate fixtures from Aloft CSV v1.0 daily archives and NOAA ETOPO 2022."""
+"""Freeze Aloft ecological profiles and corresponding NOAA ETOPO 2022 relief."""
+
 import csv
 from datetime import datetime, timezone
-from math import isfinite
+import hashlib
+import math
 from pathlib import Path
 import struct
 import sys
+import unicodedata
 import zlib
 
-SITES = ("deeis", "frbor", "nldhl", "bewid")
-NIGHT = (2, 4)
+NIGHTS = (2, 4)
 BINS = range(800, 2800, 200)
-TIMES = range(0, 12 * 3600, 15 * 60)
-raw, topo, out = map(Path, sys.argv[1:])
+TIMES = range(0, 43200, 900)
+MISSING = 65535
+COUNTRY = dict(de="Germany", fr="France", nl="Netherlands", be="Belgium",
+               pt="Portugal", ct="Spain", cz="Czechia", bg="Bulgaria",
+               pl="Poland", se="Sweden", fi="Finland")
+
+
+def groups():
+    lines = Path(__file__).with_name("sites.txt").read_text(encoding="utf-8").splitlines()
+    records = iter(line for line in lines if line.strip() and not line.startswith("#"))
+    for bounds in records:
+        yield tuple(map(int, bounds.split())), [next(records).split(" ", 1) for _ in range(4)]
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
 
 def num(v):
-    v = v.strip()
-    return float(v) if v not in ("", "NA") else float("nan")
+    return float(v) if v.strip() not in ("", "NA") else float("nan")
 
-dataset = bytearray()
-for d in NIGHT:
+
+def scans(raw, site, d, metadata, hashes):
     start = datetime(2016, 10, d, 18, tzinfo=timezone.utc)
-    for site in SITES:
-        scans = {}
-        for day in (d, d + 1):
-            with (raw / f"{site}-{day:02}.csv").open() as f:
-                for row in csv.DictReader(f):
-                    assert row.get("height_reference", "sea") == "sea"
-                    assert abs(num(row["rcs"]) - 11) < 1e-9
-                    seconds = int((datetime.fromisoformat(row["datetime"]) - start).total_seconds())
-                    height = int(row["height"])
-                    if not 0 <= seconds < 12 * 3600 or height not in BINS:
-                        continue
-                    scan = scans.setdefault(seconds, {})
-                    assert height not in scan
-                    scan[height] = row
-        for time in TIMES:
-            second = min(scans, key=lambda s: (abs(s - time), s))
-            exists = abs(second - time) <= 450
-            dataset.extend(struct.pack("<H", second if exists else 65535))
-            for h in BINS:
-                row = scans[second].get(h) if exists else None
-                if row is None:
-                    dataset.extend(struct.pack("<HHH", 65535, 65535, 65535))
-                    continue
-                density, speed, bearing = (num(row[k]) for k in ("dens", "ff", "dd"))
-                # The angular coverage flag applies to the velocity fit, not to density.
-                valid_motion = row["gap"].strip() == "FALSE" and density > 0 and isfinite(speed) and isfinite(bearing)
-                dd = round(bearing * 10) % 3600 if valid_motion else 65535
-                ff = round(speed * 100) if valid_motion else 65535
-                dens = round(density * 10) if isfinite(density) and density >= 0 else 65535
-                assert 0 <= dens <= 65535 and 0 <= ff <= 65535
-                dataset.extend(struct.pack("<HHH", dens, ff, dd))
-(out / "observations.z").write_bytes(zlib.compress(dataset, 9))
-with topo.open() as f:
-    r = csv.reader(f)
-    assert next(r) == ["latitude", "longitude", "z"]
-    next(r)
-    points = [(float(a), float(b), round(float(z))) for a,b,z in r]
-    lat = sorted({p[0] for p in points})
-    lon = sorted({p[1] for p in points})
-    assert len(points) == len(lat)*len(lon)
-    assert [(a,b) for a,b,_ in points] == [(a,b) for a in lat for b in lon]
-    print("ETOPO bounds", len(lon), len(lat), lon[0], lon[-1], lat[0], lat[-1])
-    top = [h for _,_,h in points]
-    (out / "relief.z").write_bytes(zlib.compress(struct.pack(f"<{len(top)}h", *top), 9))
+    result = {}
+    for day in (d, d + 1):
+        src = raw / f"{site}-{day:02}.csv"
+        hashes[f"raw/{src.name}"] = digest(src)
+        with src.open() as f:
+            for row in csv.DictReader(f):
+                assert row.get("height_reference", "sea") == "sea"
+                assert num(row["rcs"]) == 11
+                point = tuple(num(row["radar_" + key]) for key in ("latitude", "longitude", "height"))
+                assert metadata.setdefault(site, point) == point
+                when = datetime.fromisoformat(row["datetime"].replace("Z", "+00:00"))
+                seconds = int((when - start).total_seconds())
+                height = int(row["height"])
+                if 0 <= seconds < 43200 and height in BINS:
+                    profile = result.setdefault(seconds, {})
+                    assert height not in profile
+                    profile[height] = row
+    return result
+
+
+def quantize(v, factor):
+    if not math.isfinite(v) or v < 0:
+        return MISSING
+    result = round(v * factor)
+    assert result < MISSING
+    return result
+
+
+def layer(row):
+    if row is None:
+        return (MISSING,) * 3
+    density, speed, bearing = (num(row[k]) for k in ("dens", "ff", "dd"))
+    # The angular coverage flag applies to the velocity fit, not to density.
+    valid = row["gap"].strip() == "FALSE" and density > 0 and math.isfinite(bearing)
+    ff = quantize(speed, 100) if valid else MISSING
+    dd = round(bearing * 10) % 3600 if ff != MISSING else MISSING
+    return quantize(density, 10), ff, dd
+
+
+def append_profiles(data, profiles):
+    used = 0
+    for t in TIMES:
+        second = min(profiles, key=lambda s: (abs(s - t), s))
+        exists = abs(second - t) <= 450
+        used += int(exists)
+        data.extend(struct.pack("<H", second if exists else MISSING))
+        for h in BINS:
+            row = profiles[second].get(h) if exists else None
+            data.extend(struct.pack("<HHH", *layer(row)))
+    assert used >= 40
+
+
+def elevations(path):
+    with path.open() as f:
+        rows = csv.reader(f)
+        assert next(rows) == ["latitude", "longitude", "z"]
+        next(rows)
+        return {(float(a), float(b)): round(float(z)) for a, b, z in rows}
+
+
+def tile(topography, bounds, dem):
+    w, s, e, n = bounds
+    # Select exact source grid points. The first point is offset by half a cell.
+    lat = sorted({y for y, _ in topography if s <= y < n + 0.01})
+    lon = sorted({x for _, x in topography if w <= x < e + 0.01})
+    heights = [topography[y, x] for y in lat for x in lon]
+    base = len(dem) // 2
+    dem.extend(struct.pack(f"<{len(heights)}h", *heights))
+    return (f"    Area::new({base}, {len(lon)}, {len(lat)}, "
+            f"[{lon[0]:.7f}, {lat[0]:.7f}, {lon[-1]:.7f}, {lat[-1]:.7f}]),")
+
+
+def radar(site, name, point):
+    lat, lon, height = point
+    alias = unicodedata.normalize("NFD", name).encode("ascii", "ignore").decode()
+    return (f'    radar("{site}", "{name}", "{COUNTRY[site[:2]]}", '
+            f'"{alias}", {lat:.7f}, {lon:.7f}), // {height:g} m MSL')
+
+
+def main(raw, topo, out):
+    out.mkdir(exist_ok=True, parents=True)
+    metadata, hashes = {}, {}
+    data, dem = bytearray(), bytearray()
+    for d in NIGHTS:
+        for _, sites in groups():
+            for site, _ in sites:
+                append_profiles(data, scans(raw, site, d, metadata, hashes))
+    topography = elevations(topo)
+    hashes["europe.csv"] = digest(topo)
+    areas, radars = [], []
+    for bounds, sites in groups():
+        areas.append(tile(topography, bounds, dem))
+        for site, name in sites:
+            radars.append(radar(site, name, metadata[site]))
+    assert len(radars) == len(metadata)
+    source = ["// Generated by export.py from sites.txt, Aloft and NOAA ETOPO.",
+              "pub(crate) const PLACES: &[crate::places::Place] = &[", *radars, "];",
+              "const AREAS: &[Area] = &[", *areas, "];", ""]
+    (out / "sites.rs").write_text("\n".join(source), encoding="utf-8")
+    (out / "observations.z").write_bytes(zlib.compress(data, 9))
+    (out / "relief.z").write_bytes(zlib.compress(dem, 9))
+    manifest = "".join(f"{sha}  {path}\n" for path, sha in sorted(hashes.items()))
+    (out / "sha256sums.txt").write_text(manifest)
+
+
+if __name__ == "__main__":
+    main(*map(Path, sys.argv[1:]))

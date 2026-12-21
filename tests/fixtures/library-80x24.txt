@@ -1,4 +1,4 @@
- CHANNEL LIBRARY   112 instruments  /  39 collections                 Esc Close
+ CHANNEL LIBRARY   116 instruments  /  42 collections                 Esc Close
   / ship_
 
   All results   Channels A-Z   Favorites  Left / Right   Filter
@@ -7,20 +7,20 @@
 │ + Shipping           SET 2 │  Ocean  +  Logistics    >    Open in Ocean
 │   HARBOR BASIN        FEED │  OCEAN CARGO RADAR / HARBOR BASIN
 │   OCEAN CARGO RADAR  MIXED │  Lead channel   /   OCEAN CARGO RADAR
-│   GATUN            ARCHIVE │ ┌ PREVIEW ──────────────────────── DEMO PREVIEW ┐
-│   PORT OF LA       ARCHIVE │ │NORTH SEA / SKAGERRAK | KYSTVERKET             │
+│   CANALS           ARCHIVE │ ┌ PREVIEW ──────────────────────── DEMO PREVIEW ┐
+│   CONTAINERS       ARCHIVE │ │ARCHIVE NORTH SEA / SKAGERRAK                  │
 │                            │ │CARGO + TANKER / 11 SHIPS                      │
 │                            │ │11.8 kt / FRIGG W                              │
-│                            │ │▀⢀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀▀▀▀▀▀▀▀▀▀▀▀▀▀│
-│                            │ │▀▐▀⢀▀▐⠺▘▀▀▀▀▀⢀⡴⠚⠦⠆▜⠒⢄⠋▄▄▐▌▄▄▄⠄▄▄▐▌⠤⠤⠤CARGO⠤⠤⠤⠄▀│
-│                            │ │▀▐⡲⠏⠉⠉⠉⠉⠉▀⠉⠉⢹⠋⡹⠻▐⠆⠬⠻⢀⢤⡀⣀⡠⠕⠋⠉⠁⠹⣥▖⢙▌▀▀11.8 kt▀▀▀▀│
-│                            │ │▀▐⠈⣀⡠⠞⠤⠤⠤▄⠤⠤⠤⠤⠦⠴⠥⡧⠴⠤⠬⠈⠉⠆▄▄⡴⢧▌⡂⡈⠳⢄▌⣉⣉⣉⣉⣉⣉⣉⣉⣉⣉⣉⡁▀│
-│                            │ │▀▐⠁⠓⠑⠢▖⣀⣀▄⣀⣀▐⣀⣣⣀⣓⡗⣋⣀▌⣀⣃⣈▚▌⣠▞▐▚⢒⣪▛▌▀▀COURSE▀▀▀▘▀│
-│                            │ │▀▐⠙▄▀▐⠈⢐⣢⡀⠭⠭⠭⠉⠦⣍⡉▌⣉⡭⠟⠁⣀⣀⣉▘⣈▀⠫▛⠭⠥⠂▌▀▀175 deg▀▀▀▀│
-│                            │ │▀⠐⠚▀⠓⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒▀⠒⠚▀⠒▀⠒⠒⠒⠒⠒⠒⠒⠒⠂⣀⣀⣀⣀⣀⢀⣀⣀⣀⣀⣀⡀▀│
+│                            │ │▀⢀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀⣀⣀⣀⣀⣀⣀⣀⣀⣀⢀⣀⣀⣀⣀⡀▀▀▀▀▀▀▀▀▀▀▀▀▀│
+│                            │ │▀▐▀⢀▀▐⠻▘▀▀▀▀▀⢀⡴⠚⠦⠆▜⠒⢄⠋▄▄▐▌▄⠰⣦▗⢀⡀▐▌⠤⠤⠤CARGO⠤⠤⠤⠄▀│
+│                            │ │▀▐⡲⠏⠉⠉⠉⠉⠉▀⠉⠉⢹⠋⡹⠻▐⠆⠬⠻⢀⢤⡀⣀⡠⠕⠋⠉⠁⠹▄⡍⠦▌▀▀11.8 kt▀▀▀▀│
+│                            │ │▀▐⠈⡀⡠⠞⠤⠤⠤▄⠤⠤⠤⠤⠦⠴⠥⡧⠴⠤⠬⠈⠉⠆▄▄⡴▙▌⡂⡈⠳⢄▌⣉⣉⣉⣉⣉⣉⣉⣉⣉⣉⣉⡁▀│
+│                            │ │▀▐⠁▀⣑⠢▖⣀⣀▄⣀⣀▐⣀⣣⣀⣓⡗⣋⣀▌⣀⣃⣈▚▌⣠▞▐▚⢒⣢▛▌▀▀COURSE▀▀▀▘▀│
+│                            │ │▀▐⠙▄▀▐⠈⢐⣢⡀⠭⠭⠭⠉⠦⣍⡉▌⣉⡭⠟⠁⡀⣀⣉▘⣈▀⠫▛⡭⠥⠂▌▀▀175 deg▀▀▀▀│
+│                            │ │▀⠐⠚▀⠓⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒▀⠒▀▀⠒▀⠒⠒⠒⠒⠒⠒⠒▀⠂⣀⣀⣀⣀⣀⢀⣀⣀⣀⣀⣀⡀▀│
 │                            │ │▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▘▀▝▀▀▘▀▝⠇▀│
 └────────────────────────────┘ └───────────────────────────────────────────────┘
+ Tab   2 places    /    Sandettie Lightship   WAVE WATCH
+ Enter Open collection   Tab Places   Esc Close
 
- Enter Open collection   Esc Close
-
-Styled buffer FNV: db47302d4038395c
+Styled buffer FNV: 675d8663fa3f3656

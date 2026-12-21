@@ -1,37 +1,70 @@
 """Extract unaveraged NASA AERONET V3 direct-sun L2.0 point measurements."""
 import csv
 import sys
-from datetime import time
+from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
-SOURCE = (("GSFC", "06:06:2023"), ("Wallops", "06:06:2023"), ("Cape_San_Juan", "22:06:2020"))
+# Each 14-hour UTC window spans a single local daylight session. Keep the
+# original clock format in the fixture, ordered by full UTC date and time.
+SOURCE = (
+    ("GSFC", "2023-06-06T10", 71),
+    ("Wallops", "2023-06-06T10", 105),
+    ("Cape_San_Juan", "2020-06-22T10", 77),
+    ("Ilorin", "2020-01-08T05", 86),
+    ("Kanpur", "2022-11-05T00", 105),
+    ("Beijing", "2019-03-01T22", 48),
+    ("Alta_Floresta", "2019-08-28T09", 42),
+    ("Tamanrasset_INM", "2020-06-16T04", 65),
+    ("Lille", "2022-03-22T05", 80),
+    ("Fowlers_Gap", "2019-12-17T20", 77),
+)
 BANDS = (440, 500, 675, 870, 1020)
 FIELDS = (*[f"AOD_{band}nm" for band in BANDS], "440-870_Angstrom_Exponent")
 
 
+def measurement(text):
+    number = Decimal(text)
+    if not number.is_finite():
+        raise ValueError(text)
+    return "" if number == -999 else text
+
+
+def reports(stream, site, start):
+    product = [next(stream).rstrip() for _ in range(5)]
+    if product[:3] != [
+        "AERONET Data Download (Version 3 Direct Sun)",
+        "AERONET Version 3",
+        "Version 3: AOD Level 2.0",
+    ]:
+        raise ValueError(f"Unexpected product for {site}")
+    rows = {}
+    for row in csv.DictReader(stream):
+        stamp = datetime.strptime(
+            row["Date(dd:mm:yyyy)"] + " " + row["Time(hh:mm:ss)"], "%d:%m:%Y %H:%M:%S"
+        )
+        if not start <= stamp < start + timedelta(hours=14):
+            continue
+        if row["AERONET_Site"] != site or row["Data_Quality_Level"] != "lev20":
+            raise ValueError(f"Unexpected site or quality at {site} {stamp}")
+        if stamp in rows:
+            raise ValueError(f"Duplicate observation at {site} {stamp}")
+        rows[stamp] = [measurement(row[field]) for field in FIELDS]
+    return [(site, stamp.time().isoformat(), *rows[stamp]) for stamp in sorted(rows)]
+
+
 def extract(directory, target):
-    with target.open("w", newline="") as out:
+    rows = []
+    for site, start, count in SOURCE:
+        with (directory / f"{site}.csv").open(newline="", encoding="utf-8") as stream:
+            window = reports(stream, site, datetime.fromisoformat(start))
+        if len(window) != count:
+            raise ValueError(f"{site} expected {count} reports, got {len(window)}")
+        rows.extend(window)
+    with target.open("w", newline="", encoding="ascii") as out:
         writer = csv.writer(out, lineterminator="\n")
         writer.writerow(("site", "time_utc", *FIELDS))
-        for site, day in SOURCE:
-            with (directory / f"{site}.csv").open(newline="") as stream:
-                product = [next(stream).rstrip() for _ in range(5)]
-                assert product[:3] == [
-                    "AERONET Data Download (Version 3 Direct Sun)",
-                    "AERONET Version 3",
-                    "Version 3: AOD Level 2.0",
-                ]
-                seen = set()
-                rows = [row for row in csv.DictReader(stream) if row["Date(dd:mm:yyyy)"] == day]
-                assert rows, (site, day)
-                for row in sorted(rows, key=lambda r: time.fromisoformat(r["Time(hh:mm:ss)"])):
-                    stamp = row["Time(hh:mm:ss)"]
-                    assert row["AERONET_Site"] == site and stamp not in seen
-                    seen.add(stamp)
-                    values = [row[field] for field in FIELDS]
-                    assert all(Decimal(x).is_finite() for x in values)
-                    writer.writerow((site, stamp, *["" if Decimal(x) == -999 else x for x in values]))
+        writer.writerows(rows)
 
 
 if __name__ == "__main__":

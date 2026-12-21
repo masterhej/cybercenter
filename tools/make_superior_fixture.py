@@ -1,68 +1,139 @@
-"""Extract aligned NOAA February ice charts and separate lakewide totals."""
-from zipfile import ZipFile
-from pathlib import Path
-from collections import Counter
-import argparse, csv, struct, zlib
+"""Extract paired NOAA Great Lakes ice charts and published daily percentages."""
 
-p = argparse.ArgumentParser(description=__doc__)
-p.add_argument("source", type=Path)
-p.add_argument("target", type=Path)
-args = p.parse_args()
+import argparse
+import csv
+from decimal import Decimal
+from pathlib import Path
+import struct
+from zipfile import ZipFile
+import zlib
 
 N = 1024
-def grid(data):
-    rows = data.splitlines()
-    assert len(rows) == N and all(len(row.split()) == N for row in rows)
-    return data.split()
+YEARS = (2014, 2024)
+DAYS = range(1, 29)
+# NOAA IDs 1..6, in metadata order. The five keyboard stops are original
+# (column, row) pairs, west to east. Keep Superior's original Feb 19 pin.
+LAKES = {
+    "superior": [(38, 346), (161, 274), (260, 292), (415, 315), (464, 363)],
+    "michigan": [(286, 543), (308, 761), (372, 451), (377, 667), (446, 436)],
+    "huron": [(503, 430), (563, 602), (574, 543), (686, 537), (759, 498)],
+    "erie": [(585, 795), (608, 771), (649, 752), (746, 716), (804, 715)],
+    "ontario": [(804, 634), (850, 654), (942, 589), (993, 585), (1002, 613)],
+    "st-clair": [(592, 738), (597, 728), (601, 733), (607, 738), (614, 739)],
+}
+HEADER = [
+    [b"ncols", b"1024"],
+    [b"nrows", b"1024"],
+    [b"xllcorner", b"-10288021.9553"],
+    [b"yllcorner", b"4675974.1583"],
+    [b"cellsize", b"1800"],
+]
 
-out = args.target
-out.mkdir(parents=True, exist_ok=True)
-with ZipFile(args.source / 'coords.zip') as z:
-    ids = grid(z.read('1024_lake_ids.txt'))
-    lake = [i for i,x in enumerate(ids) if x == b'1']
-    X=[i % N for i in lake]; Y=[i//N for i in lake]
-    x0,x1=max(0,min(X)-10),min(N,max(X)+11)
-    y0,y1=max(0,min(Y)-10),min(N,max(Y)+11)
-    crop=[y*N+x for y in range(y0,y1) for x in range(x0,x1)]
-    lat=grid(z.read('1024_latgrid.txt'))
-    lon=grid(z.read('1024_longrid.txt'))
-    print('dimensions/crop/lake pixels', (x1-x0,y1-y0), (x0,x1,y0,y1), len(lake))
-    print('Superior lat/lon ranges', [(min(float(g[i]) for i in lake),max(float(g[i]) for i in lake)) for g in (lat,lon)])
-    positions = b''.join(struct.pack('<hh', round(float(lat[i])*100),round(float(lon[i])*100)) for i in lake)
-    (out/'coords.z').write_bytes(zlib.compress(positions,9))
-    (out/'mask.z').write_bytes(zlib.compress(bytes(int(ids[i]) for i in crop),9))
-    assert (x0, x1, y0, y1) == (10, 508, 144, 400) and len(lake) == 54277
-table = (args.source / 'sup.txt').read_text().splitlines()
-cols=table[0].split()
-series = {name:vs for name,*vs in (s.split() for s in table[1:] if s.strip())}
-flags = {}
-for y in [2014,2024]:
-    counts=Counter()
-    frames=bytearray()
-    with ZipFile(args.source / f'grid{y}.zip') as z:
-        for d in range(1,29):
-            fn=f'g{y}02{d:02}.ct'
-            file=z.read(fn).split(b'\n',7)
-            header=file[:7]
-            for i,name,val in [(0,b'ncols',b'1024'),(1,b'nrows',b'1024'),(2,b'xllcorner',b'-10288021.9553'),(3,b'yllcorner',b'4675974.1583'),(4,b'cellsize',b'1800')]:
-                assert header[i].split()==[name,val],(fn,header)
-            no=int(header[5].split()[1])
-            src=header[6].decode().split('source',1)[-1].strip()
-            counts[(no,src)]+=1
-            assert src in ('US National Ice Center', 'GLERL Temporal Interpolation'), src
-            flags[y,d] = int(src == 'GLERL Temporal Interpolation')
-            ints=grid(file[7])
-            vals=[int(ints[i]) for i in lake]
-            assert all(0 <= p <= 100 or p in (no,-1) for p in vals),fn
-            count=Counter(vals)
-            numeric=[p for p in vals if p>=0]
-            if d in [18,19,20] or len(numeric)!=len(vals):
-                print('Frame',y,d, 'live cells',len(numeric),'lookup dailypct=',series[f'Feb-{d:02}'][cols.index(str(y))], 'native avg',round(sum(numeric)/len(numeric),3), 'hist',dict(sorted(count.items())))
-            frames.extend(255 if p==no else 254 if p==-1 else p for p in vals)
-    print('headers',y,counts)
-    (out/f'{y}.z').write_bytes(zlib.compress(frames,9))
-with (out/'published.csv').open('w') as f:
-    wr=csv.writer(f,lineterminator='\n')
-    wr.writerow(['day','2014','2024','interp_2014','interp_2024'])
-    for d in range(1,29):
-        wr.writerow([d,*[series[f'Feb-{d:02}'][cols.index(str(y))] for y in (2014,2024)],flags[2014,d],flags[2024,d]])
+
+def grid(data):
+    rows = [line.split() for line in data.splitlines()]
+    assert len(rows) == N and all(len(row) == N for row in rows)
+    return rows
+
+
+def degrees(value):
+    scaled = Decimal(value.decode()) * 100000
+    assert scaled == int(scaled)
+    return int(scaled)
+
+
+def geography(source):
+    with ZipFile(source / "coords.zip") as z:
+        ids = bytes(int(i) for row in grid(z.read("1024_lake_ids.txt")) for i in row)
+        latitude = grid(z.read("1024_latgrid.txt"))
+        longitude = grid(z.read("1024_longrid.txt"))
+    assert set(ids) == set(range(len(LAKES) + 1))
+    assert all(len(set(row)) == 1 for row in latitude)
+    assert all(row == longitude[0] for row in longitude)
+    return ids, [degrees(row[0]) for row in latitude], list(map(degrees, longitude[0]))
+
+
+def crop(lake_id, sites, cells, ids, lat, lon):
+    # Keep the original ten-cell margin, scaled down on tiny Lake St. Clair.
+    x, y = zip(*[(p % N, p // N) for p in cells])
+    pad = min(10, (max(y) - min(y)) // 10)
+    x0, x1 = max(0, min(x) - pad), min(N, max(x) + 1 + pad)
+    y0, y1 = max(0, min(y) - pad), min(N, max(y) + 1 + pad)
+    w, h = x1 - x0, y1 - y0
+    mask = b"".join(ids[j * N + x0:j * N + x1] for j in range(y0, y1))
+    pins = [(j - y0) * w + i - x0 for i, j in sites]
+    assert all(mask[p] == lake_id for p in pins)
+    assert mask.count(lake_id) == len(cells) < 65534
+    axes = lat[y0:y1] + lon[x0:x1]
+    print(lake_id, "crop", x0, y0, w, h, "cells", len(cells))
+    return struct.pack("<HH5I", w, h, *pins) + mask + struct.pack(f"<{w+h}i", *axes)
+
+
+def chart(z, year, day):
+    name = f"g{year}02{day:02}.ct"
+    *header, data = z.read(name).split(b"\n", 7)
+    assert [line.split() for line in header[:5]] == HEADER, name
+    assert header[5].split() in ([b"NODATA_value", b"-99"], [b"NODATA_value", b"-9999"])
+    field, agency = header[6].split(maxsplit=1)
+    agency = agency.strip()
+    assert field == b"source" and agency in (b"US National Ice Center", b"GLERL Temporal Interpolation")
+    return [s for row in grid(data) for s in row], int(agency == b"GLERL Temporal Interpolation")
+
+
+def extract(source, target):
+    ids, lat, lon = geography(source)
+    cells = {lake: [i for i, idx in enumerate(ids) if idx == k] for k, lake in enumerate(LAKES, 1)}
+    frames = {lake: bytearray() for lake in LAKES}
+    flags = {}
+    for year in YEARS:
+        with ZipFile(source / f"grid{year}.zip") as z:
+            for day in DAYS:
+                values, flags[year, day] = chart(z, year, day)
+                for lake, positions in cells.items():
+                    # A missing value or land disagreement must fail, never become zero.
+                    frame = bytes(int(values[p]) for p in positions)
+                    assert max(frame) <= 100, (year, day, lake)
+                    frames[lake].extend(frame)
+    for k, (lake, sites) in enumerate(LAKES.items(), 1):
+        prefix = crop(k, sites, cells[lake], ids, lat, lon)
+        (target / f"{lake}.z").write_bytes(zlib.compress(prefix + frames[lake], 9))
+    return flags
+
+
+def coastwatch(source, year):
+    rows = (source / f"g{year - 1}_{year}_ice.dat").read_text().splitlines()
+    header = next(s.split() for s in rows if s.strip().startswith("Year"))
+    column = header.index("St.Clr")
+    # Day 32 is Feb 1 in both years. Exclude the leap day in 2024.
+    data = [s.split() for s in rows if s.strip().startswith(str(year))]
+    return {int(row[1]) - 31: row[column] for row in data}
+
+
+def daily(source, lake, year):
+    if lake == "st-clair":
+        return coastwatch(source, year)
+    rows = (source / f"{lake[:3]}.txt").read_text().splitlines()
+    column = rows[0].split().index(str(year)) + 1
+    return {int(s[4:6]): s.split()[column] for s in rows if s.startswith("Feb-")}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("target", type=Path)
+    args = parser.parse_args()
+    args.target.mkdir(parents=True, exist_ok=True)
+    flags = extract(args.source, args.target)
+    with (args.target / "published.csv").open("w", newline="") as f:
+        writer = csv.writer(f, lineterminator="\n")
+        writer.writerow(["lake", "day", "2014", "2024", "interp_2014", "interp_2024"])
+        for lake in LAKES:
+            series = [daily(args.source, lake, year) for year in YEARS]
+            for day in DAYS:
+                pair = [values[day] for values in series]
+                assert all(0 <= float(value) <= 100 for value in pair)
+                writer.writerow([lake, day, *pair, *(flags[year, day] for year in YEARS)])
+
+
+if __name__ == "__main__":
+    main()

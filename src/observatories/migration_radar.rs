@@ -35,22 +35,53 @@ const URL: &str = "https://aloftdata.eu/browse/?prefix=ecog-04003/";
 const TAG: u16 = Ctrl::TAG;
 const T: usize = 48;
 const A: usize = 10;
-const NX: usize = 151;
-const NY: usize = 98;
-const W: f32 = -3.997_916_7;
-const E: f32 = 16.002_083;
-const S: f32 = 42.002_083;
-const N: f32 = 54.935_417;
+const GROUP: usize = 4;
+struct Area {
+    base: usize,
+    nx: usize,
+    ny: usize,
+    bounds: [f64; 4],
+}
+impl Area {
+    const fn new(base: usize, nx: usize, ny: usize, bounds: [f64; 4]) -> Self {
+        Self {
+            base,
+            nx,
+            ny,
+            bounds,
+        }
+    }
+    fn elevation(&self, x: usize, y: usize) -> f32 {
+        let i = 2 * (self.base + y * self.nx + x);
+        let b = &asset().dem;
+        f32::from(i16::from_le_bytes([b[i], b[i + 1]]))
+    }
+}
+
+const fn radar(
+    id: &'static str,
+    name: &'static str,
+    country: &'static str,
+    ascii: &'static str,
+    lat: f64,
+    lon: f64,
+) -> crate::places::Place {
+    crate::places::Place::new(
+        id,
+        name,
+        country,
+        "Density and movement / 2-3 and 4-5 Oct 2016",
+        URL,
+    )
+    .aliases(ascii)
+    .coords(lat, lon)
+}
+include!("../providers/fixtures/migration_radar/sites.rs");
+
 const XL: f32 = 0.568;
 const XR: f32 = 0.963;
 const H: f32 = 0.221;
 const NIGHT: [usize; 2] = [2, 4];
-const SITE: [(&str, &str, f32, f32); 4] = [
-    ("EISBERG", "EIS", 49.54066, 12.40278),
-    ("BORDEAUX", "BOR", 44.83139, -0.69167),
-    ("DEN HELDER", "DHL", 52.95334, 4.78997),
-    ("WIDEUMONT", "WID", 49.9143, 5.5056),
-];
 fn series_inks() -> [Ink; 4] {
     let k = inks();
     [k.cool, k.warm, k.violet, k.primary]
@@ -72,8 +103,11 @@ fn asset() -> &'static Asset {
         let dem = crate::asset_codec::inflate_zlib(include_bytes!(
             "../providers/fixtures/migration_radar/relief.z"
         ));
-        assert_eq!(data.len(), 2 * 4 * T * (2 + 6 * A));
-        assert_eq!(dem.len(), 2 * NX * NY);
+        assert_eq!(data.len(), 2 * PLACES.len() * T * (2 + 6 * A));
+        assert_eq!(
+            dem.len(),
+            2 * AREAS.iter().map(|m| m.nx * m.ny).sum::<usize>()
+        );
         Asset { data, dem }
     })
 }
@@ -86,7 +120,7 @@ struct Reading {
 }
 fn reading(n: usize, k: usize, t: usize, a: usize) -> Reading {
     let b = &asset().data;
-    let i = ((n * 4 + k) * T + t) * (2 + 6 * A);
+    let i = ((n * PLACES.len() + k) * T + t) * (2 + 6 * A);
     let read = |j: usize| u16::from_le_bytes([b[j], b[j + 1]]);
     let j = i + 2 + a * 6;
     Reading {
@@ -104,6 +138,7 @@ pub(super) enum Pick {
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
 pub(crate) struct Ctrl {
+    initial: u8,
     n: usize,
     k: usize,
     t: usize,
@@ -114,6 +149,7 @@ pub(crate) struct Ctrl {
 impl Default for Ctrl {
     fn default() -> Self {
         Self {
+            initial: 0,
             n: 1,
             k: 0,
             t: 10,
@@ -124,6 +160,36 @@ impl Default for Ctrl {
     }
 }
 impl Ctrl {
+    // The picker opens a station. Radar and map controls keep the same
+    // comparison group while moving among its four time-aligned profiles.
+    pub(super) fn locate(&mut self, index: usize) {
+        if index < PLACES.len() && index != usize::from(self.initial) {
+            *self = Self {
+                initial: index as u8,
+                k: index % GROUP,
+                ..Self::default()
+            };
+            // Start on an observed layer. Changing peers or slots afterward
+            // always keeps the requested altitude, even across a gap.
+            if reading(self.n, index, self.t, self.a).density == NA {
+                self.a = (0..A)
+                    .find(|&a| reading(self.n, index, self.t, a).density != NA)
+                    .unwrap_or(self.a);
+            }
+        }
+    }
+    fn group(self) -> usize {
+        usize::from(self.initial) / GROUP
+    }
+    fn index(self, k: usize) -> usize {
+        self.group() * GROUP + k
+    }
+    pub(crate) fn place(self) -> usize {
+        self.index(self.k)
+    }
+    fn code(self, k: usize) -> String {
+        PLACES[self.index(k)].id[2..].to_ascii_uppercase()
+    }
     fn current(mut self, tick: u64) -> Self {
         if let Some(start) = self.tour {
             self.t = (self.t + (tick.saturating_sub(start) / 11 % T as u64) as usize) % T;
@@ -205,48 +271,54 @@ fn motion(r: Reading) -> String {
     }
 }
 #[derive(Clone, Copy)]
-struct Table(OrthoCam25);
+struct Table(OrthoCam25, usize);
 impl Table {
-    fn new(c: OrbitCamera) -> Self {
-        Self(display::camera(
-            -0.13 + (c.yaw_off * 0.42).clamp(-0.28, 0.34),
-            (0.91 + c.pitch_off * 0.32).clamp(0.69, 1.10),
-            0.253,
-            0.413,
-            1.,
-            10.,
-        ))
+    fn new(c: OrbitCamera, group: usize) -> Self {
+        Self(
+            display::camera(
+                -0.13 + (c.yaw_off * 0.42).clamp(-0.28, 0.34),
+                (0.91 + c.pitch_off * 0.32).clamp(0.69, 1.10),
+                0.253,
+                0.413,
+                1.,
+                10.,
+            ),
+            group,
+        )
     }
     fn at(self, x: f32, y: f32, h: f32) -> (P, f32) {
         let c = self.0;
         let ((a, b), d, _) = c.project((x, h, y));
         ((c.cx + 0.181 * (a - c.cx), c.cy + 0.285 * (b - c.cy)), d)
     }
-    fn world(k: usize) -> P {
-        let (_, _, lat, lon) = SITE[k];
-        (2. * (lon - W) / (E - W) - 1., 1. - 2. * (lat - S) / (N - S))
+    fn area(self) -> &'static Area {
+        &AREAS[self.1]
+    }
+    fn world(self, k: usize) -> P {
+        let (lat, lon) = PLACES[self.1 * GROUP + k].coordinates.unwrap();
+        let [w, s, e, n] = self.area().bounds.map(|v| v as f32);
+        (
+            2. * (lon as f32 - w) / (e - w) - 1.,
+            1. - 2. * (lat as f32 - s) / (n - s),
+        )
     }
     fn ground(self, k: usize) -> f32 {
-        let (x, y) = Self::world(k);
-        let i = ((1. + x) * 0.5 * (NX - 1) as f32).round() as usize;
-        let j = ((1. - y) * 0.5 * (NY - 1) as f32).round() as usize;
-        zb(i, j) / 12500.
+        let (x, y) = self.world(k);
+        let area = self.area();
+        let i = ((1. + x) * 0.5 * (area.nx - 1) as f32).round() as usize;
+        let j = ((1. - y) * 0.5 * (area.ny - 1) as f32).round() as usize;
+        area.elevation(i, j) / 12500.
     }
     fn site(self, k: usize, h: f32) -> P {
-        let (x, y) = Self::world(k);
+        let (x, y) = self.world(k);
         self.at(x, y, h).0
     }
 }
-fn zb(x: usize, y: usize) -> f32 {
-    let i = 2 * (y * NX + x);
-    let b = &asset().dem;
-    f32::from(i16::from_le_bytes([b[i], b[i + 1]]))
-}
 fn mesh(c: Table, x: usize, y: usize) -> (P, f32) {
     c.at(
-        2. * x as f32 / (NX - 1) as f32 - 1.,
-        1. - 2. * y as f32 / (NY - 1) as f32,
-        zb(x, y) / 12500.,
+        2. * x as f32 / (c.area().nx - 1) as f32 - 1.,
+        1. - 2. * y as f32 / (c.area().ny - 1) as f32,
+        c.area().elevation(x, y) / 12500.,
     )
 }
 fn relief_ink(h: [f32; 4]) -> Ink {
@@ -281,12 +353,12 @@ fn relief(f: &mut PixelFb, c: Table) {
     }
     let coords = |n: usize, end: usize| (n + 2).min(end);
     let mut faces = Vec::new();
-    for y in (0..NY - 1).step_by(2) {
-        for x in (0..NX - 1).step_by(2) {
-            let (a, b) = (coords(x, NX - 1), coords(y, NY - 1));
+    for y in (0..c.area().ny - 1).step_by(2) {
+        for x in (0..c.area().nx - 1).step_by(2) {
+            let (a, b) = (coords(x, c.area().nx - 1), coords(y, c.area().ny - 1));
             let indices = [(x, y), (a, y), (a, b), (x, b)];
             let q = indices.map(|(x, y)| mesh(c, x, y));
-            let ink = relief_ink(indices.map(|(x, y)| zb(x, y)));
+            let ink = relief_ink(indices.map(|(x, y)| c.area().elevation(x, y)));
             faces.push(((q[0].1 + q[2].1) * 0.5, q.map(|(p, _)| p), ink));
         }
     }
@@ -351,7 +423,7 @@ impl Mean {
 }
 
 fn mean(n: usize, k: usize, a: usize, speed: bool) -> Mean {
-    type Profiles = [[[[Mean; A]; 4]; 2]; 2];
+    type Profiles = [[[[Mean; A]; PLACES.len()]; 2]; 2];
     static PROFILES: OnceLock<Profiles> = OnceLock::new();
     PROFILES.get_or_init(|| {
         std::array::from_fn(|v| {
@@ -372,7 +444,7 @@ fn mean(n: usize, k: usize, a: usize, speed: bool) -> Mean {
 }
 
 fn average(c: Ctrl) -> String {
-    let avg = mean(c.n, c.k, c.a, c.speed);
+    let avg = mean(c.n, c.place(), c.a, c.speed);
     let unit = if c.speed { "M/S" } else { "/KM3" };
     avg.value().map_or_else(
         || "NIGHT MEAN N/A".into(),
@@ -391,7 +463,7 @@ fn curtain(f: &mut PixelFb, c: Ctrl) {
         rect(f, (XL, top(n)), (XR, ay(n, 0)), inks().night, 0.91);
         for t in 0..T {
             for a in 0..A {
-                let v = intensity(reading(n, c.k, t, a), c.speed);
+                let v = intensity(reading(n, c.place(), t, a), c.speed);
                 if let Some(v) = v {
                     rect(
                         f,
@@ -434,7 +506,7 @@ fn arrow(f: &mut PixelFb, p: Table, k: usize, r: Reading) {
         return;
     }
     let h = level(p, k);
-    let (x, y) = Table::world(k);
+    let (x, y) = p.world(k);
     let (sn, cs) = pp10(r.bearing).to_radians().sin_cos();
     let d = 0.095 + 0.22 * (f32::from(r.speed) / 3000.).min(1.);
     let u = (x + d * sn, y - d * cs);
@@ -470,7 +542,7 @@ fn overlays(f: &mut PixelFb, p: Table, c: Ctrl) {
         }
     }
     for (k, ink) in series_inks().into_iter().enumerate() {
-        let r = reading(c.n, k, c.t, c.a);
+        let r = reading(c.n, c.index(k), c.t, c.a);
         let h = level(p, k);
         let point = p.site(k, h);
         let (x, y) = px(f, point);
@@ -503,7 +575,7 @@ fn profiles(f: &mut PixelFb, c: Ctrl) {
         for a in 0..A {
             let left = layer_x(k, a);
             let right = layer_x(k, a + 1) - 0.001;
-            if let Some(v) = mean(c.n, k, a, c.speed).value() {
+            if let Some(v) = mean(c.n, c.index(k), a, c.speed).value() {
                 rect(
                     f,
                     (left, 0.868),
@@ -531,7 +603,7 @@ fn native(f: &mut PixelFb, p: Table, c: Ctrl, moving: bool) {
             params: holo::sig_hash(&[
                 u64::from(p.0.sin_y.to_bits()),
                 u64::from(p.0.sin_p.to_bits()),
-                c.k as u64,
+                c.place() as u64,
                 u64::from(c.speed),
             ]),
         },
@@ -589,14 +661,14 @@ fn labels(b: &mut Buffer, r: Rect, p: Table, c: Ctrl) {
     for (k, ink) in series_inks().into_iter().enumerate() {
         let (x, y) = p.site(k, level(p, k));
         let col = Color::Rgb(ink[0], ink[1], ink[2]);
-        name(b, r, (x + 0.014, y - 0.039), SITE[k].1, col);
+        name(b, r, (x + 0.014, y - 0.039), &c.code(k), col);
         let mark = if c.k == k { ">" } else { " " };
-        let vals = [0, 1].map(|n| value(reading(n, k, c.t, c.a), c.speed));
+        let vals = [0, 1].map(|n| value(reading(n, c.index(k), c.t, c.a), c.speed));
         name(
             b,
             r,
             (0.044 + 0.235 * k as f32, 0.815),
-            &format!("{mark}{} {} | {}", SITE[k].1, vals[0], vals[1]),
+            &format!("{mark}{} {} | {}", c.code(k), vals[0], vals[1]),
             col,
         );
     }
@@ -621,7 +693,7 @@ fn compact(b: &mut Buffer, r: Rect, c: Ctrl, z: Reading) {
         b,
         r,
         &[
-            &format!("{} / 2016", SITE[c.k].0),
+            &format!("{} / 2016", PLACES[c.place()].aliases.to_ascii_uppercase()),
             &format!("{h}-{} M MSL", h + 200),
             &receipt(z),
             &motion(z),
@@ -633,18 +705,18 @@ fn compact(b: &mut Buffer, r: Rect, c: Ctrl, z: Reading) {
     );
     let label = if c.speed { "SPEED M/S" } else { "EST/KM3" };
     display::plot(b, area, &format!("{label} / 18-06 UTC"), T, c.t, |i| {
-        measure(reading(c.n, c.k, i, c.a), c.speed)
+        measure(reading(c.n, c.place(), i, c.a), c.speed)
     });
 }
 
 pub(super) fn render(b: &mut Buffer, r: Rect, s: &SceneState) {
     let c = current(s);
-    let z = reading(c.n, c.k, c.t, c.a);
+    let z = reading(c.n, c.place(), c.t, c.a);
     let Some(plot) = Ctrl::canvas(r, s) else {
         return compact(b, r, c, z);
     };
     let q = plot.area;
-    let p = Table::new(s.camera);
+    let p = Table::new(s.camera, c.group());
     display::present(
         b,
         q,
@@ -661,7 +733,7 @@ pub(super) fn render(b: &mut Buffer, r: Rect, s: &SceneState) {
         r,
         &format!(
             "ALOFT   /   OCT 2016   /   {}   /   {}   /   {}",
-            SITE[c.k].0,
+            PLACES[c.place()].name.to_uppercase(),
             stamp(c, z),
             display::mode(c.tour)
         ),
@@ -674,8 +746,8 @@ pub(super) fn render(b: &mut Buffer, r: Rect, s: &SceneState) {
         &format!(
             "{}   /   PAIRED SLOT {}   /   {}",
             average(c),
-            scan_stamp(1 - c.n, reading(1 - c.n, c.k, c.t, c.a).second),
-            value(reading(1 - c.n, c.k, c.t, c.a), c.speed)
+            scan_stamp(1 - c.n, reading(1 - c.n, c.place(), c.t, c.a).second),
+            value(reading(1 - c.n, c.place(), c.t, c.a), c.speed)
         ),
     );
     labels(b, q, p, c);
@@ -716,7 +788,7 @@ fn pick_norm((x, y): P, p: Table) -> Option<Pick> {
     (dist(k) < 0.040_f32.powi(2)).then_some(Pick::Site(k))
 }
 pub(super) fn pick(hit: display::Hit, s: &SceneState) -> Option<Pick> {
-    pick_norm(hit.point, Table::new(s.camera))
+    pick_norm(hit.point, Table::new(s.camera, current(s).group()))
 }
 #[cfg(test)]
 mod tests {
@@ -750,7 +822,7 @@ mod tests {
     }
     #[test]
     fn available_slot_means_keep_zeros_and_skip_missing_vectors() {
-        let p = Table::new(OrbitCamera::default());
+        let p = Table::new(OrbitCamera::default(), 0);
         let d = mean(0, 2, 0, false);
         assert!(d.count > 0 && d.count < T);
         assert!(mean(0, 0, 1, true).count < mean(0, 0, 1, false).count);
@@ -766,8 +838,65 @@ mod tests {
     }
 
     #[test]
+    fn every_site_is_selectable_on_its_own_relief() {
+        assert_eq!(PLACES.len(), AREAS.len() * GROUP);
+        for i in 0..PLACES.len() {
+            let mut c = Ctrl::default();
+            c.locate(i);
+            assert_eq!(c.place(), i);
+            assert_ne!(reading(c.n, c.place(), c.t, c.a).density, NA);
+            let p = Table::new(OrbitCamera::default(), c.group());
+            let (x, y) = p.world(c.k);
+            assert!(x.abs() < 1. && y.abs() < 1.);
+            assert_eq!(
+                pick_norm(p.site(c.k, level(p, c.k)), p),
+                Some(Pick::Site(c.k))
+            );
+            c.action(WidgetOp::Tab(1), 0);
+            c.locate(i);
+            assert_eq!(c.place(), i / GROUP * GROUP + (i + 1) % GROUP);
+        }
+    }
+
+    #[test]
+    fn tracking_opens_bordeaux_and_peer_controls_preserve_the_view() {
+        let snapshots = std::collections::BTreeMap::new();
+        let mut track = crate::tracking::Tracking::default();
+        track.place = 1;
+        let mut c = current(&SceneState::demo_for_test(&snapshots, &track));
+        assert_eq!(PLACES[c.place()].id, "frbor");
+        assert_eq!(reading(c.n, c.place(), c.t, c.a).density, 560);
+        c.action(WidgetOp::Tab(1), 0);
+        track.observatory = super::super::Control::MigrationRadar(c);
+        assert_eq!(
+            current(&SceneState::demo_for_test(&snapshots, &track)).place(),
+            2
+        );
+    }
+
+    #[test]
+    fn both_nights_have_real_observations_and_vectors_at_each_site() {
+        let mut total = [0; 3];
+        for n in 0..2 {
+            for k in 0..PLACES.len() {
+                let mut covered = 0;
+                for t in 0..T {
+                    covered += usize::from(reading(n, k, t, 0).second != NA);
+                }
+                assert!(covered >= 40);
+                total[0] += covered;
+                for (v, speed) in [false, true].into_iter().enumerate() {
+                    let cells: usize = (0..A).map(|a| mean(n, k, a, speed).count).sum();
+                    assert!(cells > 0);
+                    total[v + 1] += cells;
+                }
+            }
+        }
+        assert_eq!(total, [4599, 44694, 26785]);
+    }
+    #[test]
     fn paired_curtain_picks_same_time_and_altitude() {
-        let p = Table::new(OrbitCamera::default());
+        let p = Table::new(OrbitCamera::default(), 0);
         let mut c = Ctrl::default();
         let x = (tx(10) + tx(11)) * 0.5;
         let y = (ay(0, 1) + ay(0, 2)) * 0.5;

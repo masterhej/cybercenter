@@ -18,7 +18,7 @@ NASA/JPL CNEOS, NASA/JPL SBDB, NASA Exoplanet Archive, NASA PDS, NASA GSFC,
 USNO/IERS, U.S. Treasury, NESO, GDACS, RainViewer, RIPE NCC / RIPEstat,
 Georgia Tech IODA, CISA, FIRST EPSS, The Tor Project, Let's Encrypt, Google
 Trust Services, Cloudflare, mempool.space, OONI, Fintraffic Digitraffic,
-German BfS ODL / EURDEP, University of Oulu / NMDB, Pierre Auger Observatory,
+German BfS ODL, University of Oulu / NMDB, Pierre Auger Observatory,
 Event Horizon Telescope Collaboration, NASA JPL Deep Space Network,
 NASA Wind/WAVES, NASA AERONET, the U.S. Energy Information Administration,
 EarthScope Consortium, Nevada Geodetic Laboratory, USDA NRCS,
@@ -63,7 +63,11 @@ CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 
-The embedded world map uses Natural Earth public-domain coastline, country border, and label data.
+The embedded maps and Places locator use Natural Earth public-domain
+coastlines, borders, labels, land polygons, lakes and river lines.
+https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/
+https://www.naturalearthdata.com/downloads/50m-physical-vectors/
+https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/
 https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-coastline/
 https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-admin-0-countries/
 https://www.naturalearthdata.com/downloads/50m-cultural-vectors/50m-admin-0-countries-2/
@@ -79,9 +83,26 @@ Embedded planetary and geophysical benchmark fixtures:
   (https://pds-geosciences.wustl.edu/missions/mgs/megdr.html).
 - Solar Eclipse Predictions by Fred Espenak, NASA's GSFC
   (https://eclipse.gsfc.nasa.gov/SEcat5/SE2001-2100.html).
+- NOAA Coral Reef Watch. 2019, updated daily. Version 3.1 daily satellite
+  regional virtual station time series, 5 km, 214 regions, January 2023
+  through December 2024. College Park, Maryland, USA. Accessed 2026-12-21.
+  https://coralreefwatch.noaa.gov/product/vs/data.php
+- U.S. Energy Information Administration, U.S. and PADD 1–5 weekly fuel
+  ethanol production and ending stocks, 2024–25.
+  https://www.eia.gov/dnav/pet/PET_PNP_WPRODE_S1_W.htm
+  https://www.eia.gov/dnav/pet/pet_stoc_wstk_a_EPOOXE_sae_mbbl_w.htm
+- U.S. Bureau of Economic Analysis, real GDP and expenditure contributions,
+  Table 2, 2025 Q1 third estimate released June 26, 2025, historical vintage.
+  https://www.bea.gov/sites/default/files/2025-06/gdp1q25-3rd.pdf#page=8
+  See src/providers/fixtures/rd6_rebuilt/README.md for data extraction,
+  rounding and units. The providers do not endorse this application.
 - NOAA Global Drifter Program v2.01 (Elipot et al. 2022,
   doi:10.25921/x46c-3620, CC BY 4.0) & NOAA AOML ERDDAP Real-Time SBD
-  drifters (https://erddap.aoml.noaa.gov/gdp/erddap/).
+  drifters (https://erddap.aoml.noaa.gov/gdp/erddap/info/SBD_RealTime/index.html).
+  The 20–21 December 2026 regional sample uses selected columns from decoded
+  buoy messages. Cybercenter filters and groups reports and derives GPS
+  drift velocities. The raw reports may be inaccurate. No endorsement or
+  warranty is implied. See src/providers/fixtures/drifters/README.md.
 - NASA Marshall Sunspot Database / Royal Greenwich Observatory / USAF SOON /
   NOAA numeric butterfly archive (https://solarscience.msfc.nasa.gov/greenwch.shtml).
 - Cassini UVIS Saturn Ring System Solar Occultations (Jarmak, Becker &
@@ -97,19 +118,31 @@ https://github.com/masterhej/whodis
 Copyright (c) Aleksandr Oreskin / CYBERFRACTURE.COM, distributed under the MIT License.
 Cybercenter optionally bridges the `whodis` v2.6.0 CLI JSON report schema (`schema_version: 6`)
 with a built-in pure-Rust RDAP / RFC 1035 DNS / HTTPS / RFC 9116 security.txt fallback engine.
-- Fintraffic Digitraffic Marine AIS v1 positions and vessel metadata open data
-  (https://www.digitraffic.fi/en/marine/, CC BY 4.0).
-- German Federal Office for Radiation Protection (BfS) ODL / EURDEP ambient
-  gamma open data (https://odlinfo.bfs.de/, dl-de/by-2-0).
+
+Regional observations and recorded samples
+
+- Source © Fintraffic / digitraffic.fi, CC BY 4.0
+  https://www.digitraffic.fi/en/marine-traffic/
+  AIS positions and vessel metadata selected, joined and simplified.
+- Bundesamt für Strahlenschutz (BfS), ODL-Info, ODL brutto 1 h (OpenData),
+  https://www.imis.bfs.de/ogc/opendata/ows, dl-de/by-2-0,
+  https://www.govdata.de/dl-de/by-2-0. Hourly observations filtered,
+  grouped by federal state and summarized. The crystal and film displays
+  are simulations.
 - Norwegian Coastal Administration (Kystverket / Kystdatahuset) public
-  commercial AIS network (https://kystdatahuset.kystverket.no/) and NOAA
-  Office for Coastal Management MarineCadastre historical AIS shipping lanes.
+  commercial AIS network (https://kystdatahuset.kystverket.no/), NLOD.
+  NOAA Office for Coastal Management, historical shipping lanes and AIS
+  Vessel Broadcast Points (2025), Marine Cadastre / U.S. Coast Guard, CC0.
+  Regional selections, track filtering and simplified chart geometry.
 - NOAA NCEI ETOPO 2022 15 Arc-Second Global Relief Model, surface elevation
   (https://www.ncei.noaa.gov/products/etopo-global-relief-model).
+  IHO-IOC GEBCO Gazetteer of Undersea Feature Names, https://www.gebco.net/.
 - NOAA / NSIDC Sea Ice Index Version 4 Arctic and Antarctic sea-ice
   concentration and daily extent records (https://nsidc.org/data/g02135).
-- USGS 2019 M7.1 Ridgecrest finite-fault inversion and ComCat first-week
-  earthquake catalog (https://earthquake.usgs.gov/earthquakes/eventpage/ci38457511).
+- USGS NEIC finite-fault products and first-week ComCat catalogs, including
+  2019 M7.1 Ridgecrest (https://earthquake.usgs.gov/earthquakes/eventpage/ci38457511).
+  Southern California Seismic Network and USGS Hawaiian Volcano Observatory.
+  USGS Geomagnetism Program, selected one-minute magnetic field observations.
 - NASA Kepler Mission Q2 Data Release 25 long-cadence photometry via MAST
   (https://archive.stsci.edu/missions-and-data/kepler).
 - NOAA STAR Delayed-Time Satellite Altimetry / SPURS sea-level anomaly and
@@ -117,20 +150,31 @@ with a built-in pure-Rust RDAP / RFC 1035 DNS / HTTPS / RFC 9116 security.txt fa
 - NASA Wind/WAVES RAD2 dynamic radio spectrogram archive (May 2024 G5 bursts,
   https://solar-radio.gsfc.nasa.gov/wind/).
 - NASA AERONET Version 3 Level 2.0 direct-sun aerosol optical depth archive
-  (https://aeronet.gsfc.nasa.gov/).
+  (https://aeronet.gsfc.nasa.gov/). We thank the AERONET principal investigators
+  and their staff for establishing and maintaining the ten sites used in
+  Aerosol Prism. See src/providers/fixtures/aerosol_prism/README.md for credits.
 - U.S. Energy Information Administration (EIA-930) hourly electricity generation
-  by energy source (April 8, 2024 solar eclipse across ERCOT and CAISO,
-  https://www.eia.gov/electricity/gridmonitor/).
-- NOAA National Data Buoy Center (NDBC) station 46026 (San Francisco) 47-band
-  spectral wave density archive (https://www.ndbc.noaa.gov/station_page.php?station=46026).
+  by energy source (April 8, 2024 solar eclipse across six grid operators,
+  https://www.eia.gov/electricity/gridmonitor/). Eclipse timing, NASA Science,
+  https://science.nasa.gov/eclipses/future-eclipses/eclipse-2024/where-when/
+- NOAA National Data Buoy Center (NDBC), reporting partner stations and
+  operators, DART records, buoy observations and 46-bin wave-density spectra.
+  https://www.ndbc.noaa.gov/  Station credits in src/providers/fixtures/coastal/.
 - 2018 Kilauea Volcano Temporary Deployment (Network 5L, EarthScope Consortium /
   NSF NGF, doi:10.7914/SN/5L_2018, channels 5L.FIS8 & 5L.HLE7) and USGS catalog
-  event hv70432927.
+  event hv70432927. Alaska Volcano Observatory, Network AV,
+  doi:10.7914/SN/AV, selected infrasound via EarthScope Consortium NSF NGF.
 - Nevada Geodetic Laboratory daily final IGS20 North America GPS solutions
-  (Blewitt, Hammond & Kreemer 2018, doi:10.1029/2018EO104623; Dragert et al. 2001,
-  doi:10.1126/science.1060152; GSC PGC-WCDA & UW/UNAVCO stations NANO/ALBH/SEDR/NEAH).
+  © 2025 The University of Nevada, Reno. Nevada Bureau of Mines and Geology,
+  University of Nevada, Reno, CC BY 4.0. https://geodesy.unr.edu/Disclaimer.php
+  https://nbmg.unr.edu/Copyright.html  Selected, centered and rescaled series.
+  Blewitt, Hammond & Kreemer 2018, doi:10.1029/2018EO104623. Dragert et al.
+  2001, doi:10.1126/science.1060152. GSC PGC-WCDA & UW/UNAVCO stations
+  NANO/ALBH/SEDR/NEAH. Hudnut et al. 2006, SCIGN USGS GPS Network, UNAVCO,
+  doi:10.7283/T5FX77Q4 (CSN1) and doi:10.7283/T53N21N0 (CLAR).
+  Station operators and RINEX credits in src/providers/fixtures/cascadia_gps/README.md.
 - USDA NRCS National Water and Climate Center SNOTEL daily WY2022–WY2023 records
-  (stations 428/652/462/846) and USGS 3DEP Sierra Nevada elevation archive.
+  (56 stations in 14 regions) and USGS 3DEP regional elevations.
 - JWST NIRISS/SOSS WASP-39b transmission spectrum (Feinstein et al., Nature 614,
   670–675, doi:10.5281/zenodo.7709712, CC BY 4.0) and Hubble WFC3 G141
   (Wakeford et al., AJ 155, 29, doi:10.3847/1538-3881/aa9e4e; figure repo MIT notice).
@@ -139,25 +183,39 @@ with a built-in pure-Rust RDAP / RFC 1035 DNS / HTTPS / RFC 9116 security.txt fa
 
 Additional embedded historical data and adaptations
 
-The channel guide in docs/observatories.md links the data notes in
+The location directory in docs/places.md and the channel guide in
+docs/observatories.md link the data notes in
 src/providers/fixtures for each extract. The notes identify source versions,
 selection windows, processing and applicable credits. The CC BY 4.0 terms
 are at https://creativecommons.org/licenses/by/4.0/.
 
 - Panama Canal Authority, Gatun Lake history and monthly operations
   summaries, January–August 2024, with NOAA NCEI ETOPO reference relief.
-- Port of Los Angeles, historical TEU statistics by calendar month, 2019–2025.
-  Four categories of monthly throughput and their year-over-year changes.
+- Great Lakes St. Lawrence Seaway Development Corporation and St. Lawrence
+  Seaway Management Corporation, monthly traffic. USDA Agricultural Marketing
+  Service, monthly grain barge movements, with USACE, USGS and NOAA water data.
+  © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data
+  (2021) processed by ESA WorldCover consortium. Adapted water coverage from
+  Zanaga et al., ESA WorldCover 10 m 2021 v200, doi:10.5281/zenodo.7254221,
+  CC BY 4.0. See src/providers/fixtures/gatun_replay/README.md.
+- Région Bretagne, Trafic aux écluses 2009–2026, updated 27 November 2026,
+  https://www.data.gouv.fr/datasets/trafic-aux-ecluses-2009-2026
+  Système d’Information sur l’Eau, Données aux stations hydrométriques
+  (PHyC as of 12 May 2026), selected lock traffic and water levels,
+  https://www.data.gouv.fr/datasets/donnees-aux-stations-hydrometriques
+  Licence Ouverte 2.0 for both,
+  https://www.data.gouv.fr/pages/legal/licences/etalab-2-0
 - Fintraffic / Digitraffic railway traffic, CC BY 4.0
-  (https://www.digitraffic.fi/en/railway-traffic/). Selected IC 945 GPS
-  observations at ten-second intervals, stop times and station metadata.
+  (https://www.digitraffic.fi/en/railway-traffic/). Selected GPS observations
+  for ten services over three days, stop times and station metadata.
 - U.S. Department of Transportation BTS / U.S. Customs and Border Protection,
   Border Crossing/Entry Data, dataset keg4-3bc2.
-- NOAA NOS CO-OPS, Lake Erie storm observations and Hawaiian gauge residuals
+- NOAA NOS CO-OPS, Great Lakes storm observations and Pacific gauge residuals
   from the NOAA NCEI July 2025 Kamchatka archive. ETOPO 2022, source
   elevation, doi:10.25921/fd45-gt74.
-- NOAA National Geodetic Survey, 2015 Dry Tortugas topobathymetric lidar
-  (InPort 48173), classified point samples and Garden Key cell summaries.
+- NOAA National Geodetic Survey via Digital Coast, topobathymetric lidar
+  in FL, MD, MA and RI, including Dry Tortugas (InPort 48173). Selected
+  classified points and cell summaries. See the tortugas_cutaway data notes.
 - NOAA GLERL, Daily Great Lakes Ice Concentration, 1973 Onward, Version 1
   (NSIDC, doi:10.7265/krkb-f591), U.S. National Ice Center charts and
   GLERL lakewide statistics.
@@ -167,15 +225,22 @@ are at https://creativecommons.org/licenses/by/4.0/.
   (doi:10.15138/wkgj-f215, CC0) and South Pole ozonesondes (CC0,
   Johnson et al., doi:10.5194/acp-23-3133-2023). NASA GSFC Ozone Watch
   daily Antarctic ozone-hole area at the selected UTC launch dates.
+  NOAA GML, ozonesonde profiles from seven additional launch stations, CC0.
+  See src/providers/fixtures/polar_soundings/README.md for investigator
+  contacts and GML guidance for scientific publication.
 - EPICA Dome C via NOAA WDS Paleoclimatology. Jouzel et al. isotope
   and temperature series, doi:10.25921/8t7e-z147. Parrenin et al. and
   Loulergue et al. EDC3 modeled ice and air ages, doi:10.25921/stvw-0679.
+  Vostok, Petit et al. 2001, doi:10.25921/kcry-ae86. Additional AICC2012
+  ice and gas chronologies, Bazin et al. 2013, doi:10.25921/msps-9989.
 - Eva Boergens, Henryk Dobslaw and Robert Dill, GFZ Data Services,
   GFZ GravIS terrestrial water storage (doi:10.5880/GFZ.GRAVIS_06_L3_TWS
-  and doi:10.5880/COST-G.GRAVIS_02_L3_TWS, CC BY 4.0). Three basin subsets,
+  and doi:10.5880/COST-G.GRAVIS_02_L3_TWS, CC BY 4.0). 100 basin subsets,
   converted dates, rounded series and triangulated regional outlines.
 - NOAA NCEI U.S. Climate Reference Network Hourly02 soil and rain records.
-  USGS 3DEP elevations and daily Merced discharge at 11264500 and 11266500.
+  Diamond et al., doi:10.1175/BAMS-D-12-00170.1 and Bell et al.,
+  doi:10.1175/JHM-D-12-0146.1. USGS 3DEP elevations and daily discharge
+  from 33 pairs of USGS gauges for the 2022 and 2023 river replays.
 - Van Eaton et al., Lightning and volcanic plume data from the climactic
   eruption of Hunga Volcano, Tonga, in January 2022, doi:10.5281/zenodo.7379584,
   CC BY 4.0. Adapted to five-minute detection grids with selected plume
@@ -192,9 +257,124 @@ are at https://creativecommons.org/licenses/by/4.0/.
   EarthScope Consortium's NSF NGF archive (NSF award 2435260).
 - NASA Mars 2020 Perseverance MEDA instrument team, NASA PDS Atmospheres
   Node, derived pressure and calibrated local air temperatures.
+- Grid Pulse uses National Energy System Operator (NESO) Carbon Intensity
+  API data, https://carbonintensity.org.uk/, CC BY 4.0
+  https://creativecommons.org/licenses/by/4.0/. Cybercenter selects
+  forecast half-hours and groups consumption shares.
+- Energinet, Energi Data Service CO2EmisProg, https://www.energidataservice.dk/,
+  CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Cybercenter
+  aggregates complete six-sample intervals to 30-minute mean forecasts.
 - U.S. Energy Information Administration, EIA-930 Hourly Electric Grid
-  Monitor, ERCOT battery, solar generation and demand for two weeks in 2025.
+  Monitor, battery, solar and demand for twelve authorities over two weeks in 2025.
 - Thomas McCauley (2014), Dimuon event information derived from the
   Run2010B public Mu dataset, CMS, CERN Open Data record 700,
   doi:10.7483/OPENDATA.CMS.CB8H.MFFA, CC0-1.0. Binned educational spectra
   and selected pair records.
+
+River, lake and coastal measurements
+
+The station collections adapt selected data and metadata for compact charts
+and offline previews. Processing includes timestamp conversion to UTC, unit
+conversion where applicable, gap and quality screening, and calculation of
+summaries. See docs/location-sources.md for coverage and limitations.
+CC BY 4.0 refers to https://creativecommons.org/licenses/by/4.0/.
+
+- U.S. Geological Survey Water Data, https://api.waterdata.usgs.gov/.
+- Contains information licenced under the Data Server End-use Licence of
+  Environment and Climate Change Canada. Includes National Hydrometric
+  Program partners. https://eccc-msc.github.io/open-data/en/licence/
+- German Federal Waterways and Shipping Administration (WSV), PEGELONLINE,
+  DL-DE-Zero-2.0, https://pegelonline.wsv.de/webservice/ueberblick
+- Federal Office for the Environment (FOEN), Hydrological observations,
+  https://api.data-platform.cloud.bafu.admin.ch/en/dataproduct-water-observations
+  Open use. Must provide the source.
+  https://api.data-platform.cloud.bafu.admin.ch/en/lizenz-und-quelle
+- Rijkswaterstaat (Netherlands), Waterdata, selected water levels and
+  discharges. CC0, https://rijkswaterstaatdata.nl/onze-data/waterdata/
+- Hub'Eau / Service Central Vigicrues, PHyC and contributing producers,
+  extracted 21 December 2026, Licence Ouverte Etalab,
+  https://hubeau.eaufrance.fr/page/api-hydrometrie
+- This uses Environment Agency flood and river level data from the
+  real-time data API (Beta). Open Government Licence v3.0,
+  https://environment.data.gov.uk/flood-monitoring/doc/reference
+- © The State of Queensland (Department of Local Government, Water and
+  Volunteers) 2025, Water Monitoring Information Portal, CC BY 4.0,
+  https://water-monitoring.information.qld.gov.au/
+- Swedish Meteorological and Hydrological Institute (SMHI), hydrological
+  observations, CC BY 4.0, https://opendata.smhi.se/hydroobs/api
+- Contains Irish Public Sector Information licensed under a Creative Commons
+  Attribution 4.0 International (CC BY 4.0) licence (source https://waterlevel.ie
+  - provided by the Office of Public Works.) https://waterlevel.ie/#disclaimer_license
+- Czech Hydrometeorological Institute (ČHMÚ), hydrological observations,
+  CC BY 4.0, https://opendata.chmi.cz/hydrology/
+- Contains data sourced from Hawke's Bay Regional Council, licensed under
+  CC BY 4.0, https://www.hbrc.govt.nz/our-council/open-data/time-series-data/
+- NOAA NOS CO-OPS observed water levels and tidal predictions,
+  https://api.tidesandcurrents.noaa.gov/api/prod/
+- Norwegian Mapping Authority, Hydrographic Service (Kartverket), observed
+  and predicted water levels, CC BY 4.0, https://vannstand.kartverket.no/tideapi_en.html
+- Queensland Government, Coastal Data System, storm tide data, CC BY 4.0,
+  https://www.data.qld.gov.au/dataset/coastal-data-system-near-real-time-storm-tide-data
+- Surface Water Ocean Topography (SWOT), NASA/CNES, NASA/JPL PO.DAAC.
+  Level 2 Lake and River Single-Pass Vector Data Products, Version D,
+  doi:10.5067/SWOT-LAKESP-D and doi:10.5067/SWOT-RIVERSP-D via Hydrocron.
+  Elizabeth H. Altenau et al. (2025), SWOT River Database (SWORD) v17b,
+  doi:10.5281/zenodo.15299138, CC BY 4.0. Selected metadata, projected,
+  quantized and simplified centerlines.
+
+Port Container Flow, 2019–2025
+
+The archive selects, translates and reformats monthly and quarterly figures.
+Scope, exclusions and checks are in src/providers/fixtures/port_flow/README.md.
+
+- Port of Los Angeles, Northwest Seaport Alliance, Port Houston, Georgia
+  Ports Authority, Virginia Port Authority and Maryland Port Administration.
+- New Zealand Ministry of Transport, FIGS Containers, adapted under CC BY 4.0,
+  https://mot-analytics.gitlab.io/insights-and-analytics/figs/containers/figs-dashboard/main.html
+- Taiwan International Ports Corporation, Ltd., dataset 8368, 7 Dec 2026,
+  https://data.gov.tw/en/datasets/8368 under the Open Government Data License
+  v1.0, https://data.gov.tw/license
+- Programa de Desarrollo Logístico, Ministerio de Transportes y
+  Telecomunicaciones, Chile, Observatorio Logístico P048, SIELP reports,
+  7 Dec 2026. Selected state terminal totals, https://www.observatoriologistico.cl/
+- City of Yokohama, Port and Harbor Bureau. Adapted foreign trade aggregates
+  from Yokohama Port Statistics Open Data (2019–2024), CC BY 4.0,
+  https://www.city.yokohama.lg.jp/city-info/yokohamashi/yokohamako/kkihon/tokei/ypopendata/index.html
+  Provisional 2025 numerical figures under section 3 of the city's site policy,
+  https://www.city.yokohama.lg.jp/aboutweb/sitepolicy.html
+- Japan's Ministry of Land, Infrastructure, Transport and Tourism, Port Survey
+  on e-Stat, monthly international flows, https://www.mlit.go.jp/k-toukei/kouwan.html
+- Source: Statistical Office of the Republic of Slovenia (SURS), SiStat table
+  2219407S. Cybercenter converted monthly container counts to TEU using
+  Eurostat size factors. https://pxweb.stat.si/SiStatData/pxweb/en/Data/-/2219407S.px
+- Contains information from the Maritime and Port Authority of Singapore,
+  Container Throughput, Monthly, accessed 21 December 2026,
+  https://data.gov.sg/datasets/d_da030f7028200d19ffcbe4a2d71af39c/view,
+  under the Singapore Open Data Licence 1.0, https://data.gov.sg/open-data-licence
+- Container Throughput of Hong Kong Port, Transport and Logistics Bureau
+  via DATA.GOV.HK. Intellectual property rights in the data remain with
+  the Government of the Hong Kong SAR and the relevant organisations.
+  https://data.gov.hk/en-data/dataset/hk-tlb-tlb-mpb/resource/342f3752-d2d0-41f2-9083-c924f9915777
+  https://data.gov.hk/en/terms-and-conditions
+- Source: Statistics Finland, StatFin 12iy, Carriage of containers by
+  sea by port, monthly (foreign traffic including transit), 2019–2025.
+  Selected and reformatted import and export TEU from the 14 December
+  2026 release, CC BY 4.0.
+  https://pxdata.stat.fi/PxWeb/pxweb/en/StatFin/StatFin__uvliik/12iy.px/
+  https://stat.fi/en/about-us/get-to-know-statistics-finland/legislation/terms-of-use
+- Source: Eurostat, maritime container statistics by reporting port,
+  © European Union.
+  Accessed 21 December 2026. Cybercenter derives loaded volumes and
+  combines two pairs of ports before their 2022 mergers. Eurostat bears
+  no responsibility for this adaptation.
+  https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2020/default/table?lang=en
+  https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2022/default/table?lang=en
+  https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2024/default/table?lang=en
+  https://ec.europa.eu/eurostat/databrowser/view/mar_go_qm_c2026/default/table?lang=en
+  https://ec.europa.eu/eurostat/help/copyright-notice
+- Selected harbor and locality coordinates from GeoNames,
+  https://www.geonames.org/export/, CC BY 4.0,
+  https://creativecommons.org/licenses/by/4.0/.
+- Approximate reference points from U.S. NGA World Port Index, Pub. 150
+  (https://msi.nga.mil/Publications/WPI, archived copy via
+  https://www.spatialworkflow.io/world-port-index-zero-values/) and port authorities.

@@ -61,7 +61,7 @@ fn catalog_metadata_wires_the_entire_viewer() {
         assert_eq!(keymap::widget_keys(kind), instrument.keys);
         assert!(instrument.keys.tab.is_some() && instrument.keys.item.is_some());
         let mut ctrl = Control::Empty;
-        (instrument.action)(&mut ctrl, WidgetOp::Tab(1), 120);
+        (instrument.action)(&mut ctrl, WidgetOp::Tab(1), 120, 0);
         assert_ne!(ctrl, Control::Empty, "{kind:?}");
     }
 }
@@ -138,7 +138,7 @@ fn every_view_key_changes_the_text_readout() {
     for (kind, instrument) in instruments() {
         let mut track = Tracking::default();
         let original = text(kind, &track);
-        (instrument.action)(&mut track.observatory, WidgetOp::View, 0);
+        (instrument.action)(&mut track.observatory, WidgetOp::View, 0, track.place);
         let changed = text(kind, &track);
         assert!(changed.is_ascii(), "{kind:?}");
         assert!(
@@ -228,7 +228,7 @@ fn graphic_modes_change_the_picture_and_accept_cell_picks_at_an_offset() {
             assert!(baseline != turned, "orbit {kind:?}");
             assert!(probe_hits(instrument, r, &sc), "{kind:?}");
         }
-        (instrument.action)(&mut track.observatory, WidgetOp::View, 120);
+        (instrument.action)(&mut track.observatory, WidgetOp::View, 120, track.place);
         let sc = SceneState::demo_for_test(&snapshots, &track);
         let changed = blocks(&frame(kind, r, &sc, GpuCaps::default()));
         assert!(baseline != changed, "view {kind:?}");

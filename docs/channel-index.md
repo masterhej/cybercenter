@@ -2,7 +2,7 @@
 
 # Channel index
 
-The [Library](channel-library.md) has 112 channels in 39 collections across 10 topics. Press `/` and enter a name or configuration key to open it.
+The [Library](channel-library.md) has 116 channels in 42 collections across 10 topics. Press `/` and enter a name or configuration key to open it. Use [Places](places.md) to find a gauge, port, route or region.
 
 ## Topics and collections
 
@@ -10,19 +10,20 @@ Each row is one path through the directory. Bold marks the default channel for t
 
 | Topic | Collection | Channels in display order |
 | --- | --- | --- |
-| Weather & Climate | Forecast & storms | **WEATHER** · WEATHER RADAR · RADIOSONDE · HUNGA LIGHTNING REPLAY · NIGHT MIGRATION RADAR |
+| Weather & Climate | Forecast & storms | **WEATHER** · WEATHER RADAR · RADIOSONDE · SOIL PULSE · HUNGA LIGHTNING REPLAY · NIGHT MIGRATION RADAR |
 | Weather & Climate | Air quality | **AIR QUALITY** · AEROSOL PRISM |
-| Weather & Climate | Water & ice | **RIVER GAUGE** · POLAR ICE · SIERRA SNOWPACK REPLAY · LAKE ERIE STORM REPLAY · LAKE SUPERIOR ICE · SOIL PULSE |
-| Weather & Climate | Climate records | **CARBON HELIX** · EL NINO THERMAL REPLAY · DOME C ICE CORE · POLAR OZONE SOUNDINGS · GRAVITY WATER ATLAS |
+| Weather & Climate | Water & ice | **RIVER GAUGES & LAKES** · POLAR ICE · SNOWPACK REPLAY · GREAT LAKES STORM REPLAY · GREAT LAKES ICE · SWOT WATER LEVELS |
+| Weather & Climate | Climate records | **CARBON HELIX** · EL NINO THERMAL REPLAY · POLAR ICE CORES · OZONE SOUNDINGS · GRAVITY WATER ATLAS · CORAL THERMAL MEMORY |
 | Ocean | Shipping | **OCEAN CARGO RADAR** · HARBOR BASIN |
-| Ocean | Ports & canals | **PANAMA CANAL REPLAY** · PORT OF LA CONTAINER FLOW |
-| Ocean | Tides & waves | **COASTAL SIGNAL** · WAVE WATCH · WAVE SPECTRUM REPLAY · PACIFIC HARBOR REPLAY · LAKE ERIE STORM REPLAY |
-| Ocean | Currents & ice | **OCEAN DRIFTERS** · POLAR ICE · LAKE SUPERIOR ICE · EL NINO THERMAL REPLAY |
-| Ocean | Seafloor & hazards | **SEAFLOOR CANYON ATLAS** · SEISMOLOGY · DART TSUNAMI · PACIFIC HARBOR REPLAY · TORTUGAS LIDAR CUTAWAY |
-| Earth & Physics | Geohazards | **SEISMOLOGY** · DART TSUNAMI · RIDGECREST RUPTURE REPLAY · KILAUEA PRESSURE REPLAY · CASCADIA GPS REPLAY · HUNGA LIGHTNING REPLAY |
-| Earth & Physics | Earth observation | **EARTH L1 EPIC** · MAGNETOMETERS · EARTH ROTATION · GAMMA LAB · NIGHT MIGRATION RADAR |
-| Earth & Physics | Terrain & water | **RIVER GAUGE** · SEAFLOOR CANYON ATLAS · SIERRA SNOWPACK REPLAY · TORTUGAS LIDAR CUTAWAY · YOSEMITE RIVER REPLAY |
-| Earth & Physics | Rivers & basins | **GRAVITY WATER ATLAS** · RIVER GAUGE · SOIL PULSE · YOSEMITE RIVER REPLAY |
+| Ocean | Ports & canals | **CANALS & LOCKS REPLAY** · PORT CONTAINER FLOW |
+| Ocean | Tides & waves | **COASTAL SIGNAL** · WAVE WATCH · WAVE SPECTRUM REPLAY · PACIFIC HARBOR REPLAY · GREAT LAKES STORM REPLAY |
+| Ocean | Currents & ice | **OCEAN DRIFTERS** · POLAR ICE · GREAT LAKES ICE · EL NINO THERMAL REPLAY |
+| Ocean | Reefs & ocean heat | **CORAL THERMAL MEMORY** · EL NINO THERMAL REPLAY |
+| Ocean | Seafloor & hazards | **SEAFLOOR CANYON ATLAS** · SEISMOLOGY · DART TSUNAMI · PACIFIC HARBOR REPLAY · COASTAL LIDAR CUTAWAY |
+| Earth & Physics | Geohazards | **SEISMOLOGY** · DART TSUNAMI · EARTHQUAKE RUPTURE REPLAY · VOLCANO INFRASOUND · GPS DISPLACEMENT REPLAY · HUNGA LIGHTNING REPLAY |
+| Earth & Physics | Earth observation | **EARTH L1 EPIC** · MAGNETOMETERS · EARTH ROTATION · GAMMA LAB · NIGHT MIGRATION RADAR · SWOT WATER LEVELS |
+| Earth & Physics | Terrain & water | **RIVER GAUGES & LAKES** · SEAFLOOR CANYON ATLAS · SNOWPACK REPLAY · COASTAL LIDAR CUTAWAY · RIVER VALLEY REPLAY |
+| Earth & Physics | Rivers & basins | **GRAVITY WATER ATLAS** · RIVER GAUGES & LAKES · SOIL PULSE · RIVER VALLEY REPLAY · SWOT WATER LEVELS |
 | Earth & Physics | Particles & radiation | **COLLISION SPECTRUM** · COSMIC IMPACT · GAMMA LAB |
 | Space | Orbit & missions | **ORBITAL OBJECTS** · EARTH L1 EPIC · NASA DSN NOW · GLOBAL TRACKING · MARS IMPACT REPLAY · JEZERO WEATHER |
 | Space | Sun & eclipses | **SOLAR ACTIVITY** · SOLAR ECLIPSE · SOLAR BUTTERFLY · ECLIPSE GRID REPLAY |
@@ -31,11 +32,13 @@ Each row is one path through the directory. Bold marks the default channel for t
 | Space | Exoplanets | **EXOPLANET ATLAS** · KEPLER TRANSIT LAB · WASP-39B TRANSMISSION |
 | Space | Deep space | **SUPERNOVA COLOR REPLAY** · EHT VLBI ARRAY · COSMIC IMPACT |
 | Logistics | Shipping | **OCEAN CARGO RADAR** · HARBOR BASIN |
-| Logistics | Ports & canals | **PANAMA CANAL REPLAY** · PORT OF LA CONTAINER FLOW |
+| Logistics | Ports & canals | **CANALS & LOCKS REPLAY** · PORT CONTAINER FLOW |
 | Logistics | Aviation | **AIR TRAFFIC** · GLOBAL TRACKING |
 | Logistics | Land & rail | **PASSENGER RAIL REPLAY** · BORDER CROSSINGS |
-| Energy & Markets | Power grid | **GRID PULSE** · GRID HUM ENF · ECLIPSE GRID REPLAY · TEXAS BATTERY CLOCK |
-| Energy & Markets | Markets | **MARKET TAPE** · YIELD CURVE · MEMPOOL QUARRY |
+| Logistics | Freight & supply | **PORT CONTAINER FLOW** · BORDER CROSSINGS · ETHANOL FLOW AND STOCK |
+| Energy & Markets | Power grid | **GRID PULSE** · GRID HUM ENF · ECLIPSE GRID REPLAY · REGIONAL BATTERY CLOCK |
+| Energy & Markets | Production & GDP | **REAL GDP EXPENDITURE** · ETHANOL FLOW AND STOCK |
+| Energy & Markets | Markets | **MARKET TAPE** · YIELD CURVE · MEMPOOL QUARRY · REAL GDP EXPENDITURE |
 | Network & Security | Local networks | **LAN REEF** · SOCKET MATRIX · TRANSFERS |
 | Network & Security | Internet infrastructure | **BGP STORM** · PATH PRISM · TOR MESH · OONI PRESSURE · CLOCK ORRERY |
 | Network & Security | Domains & trust | **WHODIS DOMAIN INTEL** · PATH PRISM · CT FRONTIER |
@@ -45,7 +48,7 @@ Each row is one path through the directory. Bold marks the default channel for t
 | Systems & Ops | Logs & tracing | **EVENT STREAM** · TRACE LAB · LOG RADAR |
 | Systems & Ops | Services & releases | **STATUS DECK** · RELEASE RADAR |
 | Systems & Ops | Probes & alerts | **WORLD PULSE** · CLOCK ORRERY · CUSTOM PROBE |
-| Audio & Radio | Audio | **AUDIO ANALYZER** · GRID HUM ENF · KILAUEA PRESSURE REPLAY |
+| Audio & Radio | Audio | **AUDIO ANALYZER** · GRID HUM ENF · VOLCANO INFRASOUND |
 | Audio & Radio | Radio | **RF FOUNDRY** · HF ABSORPTION · EHT VLBI ARRAY · NASA DSN NOW · SOLAR RADIO REPLAY |
 | Visuals & Terminal | Visualizers | **STARFIELD** · WIREFRAME · MATRIX · PLASMA · OPSEC MAINFRAME |
 | Visuals & Terminal | Code & streams | **CODE RAIN** · HEX DUMP · CIPHER STREAM |
@@ -67,25 +70,28 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | AURORAL OVAL | `auroral_oval` | FEED | Space / Space weather |
 | BANNERS | `banners` | VISUAL | Visuals & Terminal / Text art |
 | BGP STORM | `bgp_storm` | FEED | Network & Security / Internet infrastructure |
-| BORDER CROSSINGS | `border_replay` | ARCHIVE | Logistics / Land & rail |
+| BORDER CROSSINGS | `border_replay` | ARCHIVE | Logistics / Land & rail<br>Logistics / Freight & supply |
+| CANALS & LOCKS REPLAY | `gatun_replay` | ARCHIVE | Ocean / Ports & canals<br>Logistics / Ports & canals |
 | CARBON HELIX | `carbon_helix` | ARCHIVE | Weather & Climate / Climate records |
-| CASCADIA GPS REPLAY | `cascadia_gps` | ARCHIVE | Earth & Physics / Geohazards |
 | CIPHER STREAM | `passwords` | VISUAL | Visuals & Terminal / Code & streams |
 | CLOCK ORRERY | `clock_orrery` | FEED | Network & Security / Internet infrastructure<br>Systems & Ops / Probes & alerts |
 | CNEOS BOLIDES | `fireball_archive` | FEED | Space / Solar system |
+| COASTAL LIDAR CUTAWAY | `tortugas_cutaway` | ARCHIVE | Ocean / Seafloor & hazards<br>Earth & Physics / Terrain & water |
 | COASTAL SIGNAL | `coastal` | FEED | Ocean / Tides & waves |
 | CODE RAIN | `code` | VISUAL | Visuals & Terminal / Code & streams |
 | COLLISION SPECTRUM | `collision` | ARCHIVE | Earth & Physics / Particles & radiation |
+| CORAL THERMAL MEMORY | `coral_thermal_memory` | ARCHIVE | Ocean / Reefs & ocean heat<br>Weather & Climate / Climate records |
 | COSMIC IMPACT | `cosmic_impact` | FEED + ARCHIVE | Space / Deep space<br>Earth & Physics / Particles & radiation |
 | CT FRONTIER | `ct_frontier` | FEED | Network & Security / Domains & trust |
 | CUSTOM PROBE | `probe` | FEED | Systems & Ops / Probes & alerts |
 | DART TSUNAMI | `dart_tsunami` | FEED + ARCHIVE | Ocean / Seafloor & hazards<br>Earth & Physics / Geohazards |
-| DOME C ICE CORE | `ice_core` | ARCHIVE | Weather & Climate / Climate records |
 | EARTH L1 EPIC | `earth_contact_sheet` | FEED | Earth & Physics / Earth observation<br>Space / Orbit & missions |
 | EARTH ROTATION | `earth_rotation` | FEED | Earth & Physics / Earth observation |
+| EARTHQUAKE RUPTURE REPLAY | `ridgecrest` | ARCHIVE | Earth & Physics / Geohazards |
 | ECLIPSE GRID REPLAY | `grid_eclipse` | ARCHIVE | Space / Sun & eclipses<br>Energy & Markets / Power grid |
 | EHT VLBI ARRAY | `eht_array` | ARCHIVE | Space / Deep space<br>Audio & Radio / Radio |
-| EL NINO THERMAL REPLAY | `enso_replay` | ARCHIVE | Weather & Climate / Climate records<br>Ocean / Currents & ice |
+| EL NINO THERMAL REPLAY | `enso_replay` | ARCHIVE | Weather & Climate / Climate records<br>Ocean / Currents & ice<br>Ocean / Reefs & ocean heat |
+| ETHANOL FLOW AND STOCK | `ethanol_flow_stock` | ARCHIVE | Energy & Markets / Production & GDP<br>Logistics / Freight & supply |
 | EVENT STREAM | `logs` | LOCAL | Systems & Ops / Logs & tracing<br>Visuals & Terminal / Terminal tools |
 | EXOPLANET ATLAS | `exoplanet_atlas` | FEED | Space / Exoplanets |
 | FILE INDEX | `files` | LOCAL | Systems & Ops / Host<br>Visuals & Terminal / Terminal tools |
@@ -93,7 +99,10 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | GAMMA LAB | `gamma_lab` | FEED | Earth & Physics / Earth observation<br>Earth & Physics / Particles & radiation |
 | GLOBAL THREATS | `global_threats` | FEED | Network & Security / Threats |
 | GLOBAL TRACKING | `globe` | FEED | Space / Orbit & missions<br>Logistics / Aviation |
+| GPS DISPLACEMENT REPLAY | `cascadia_gps` | ARCHIVE | Earth & Physics / Geohazards |
 | GRAVITY WATER ATLAS | `gravis` | ARCHIVE | Earth & Physics / Rivers & basins<br>Weather & Climate / Climate records |
+| GREAT LAKES ICE | `superior_ice` | ARCHIVE | Weather & Climate / Water & ice<br>Ocean / Currents & ice |
+| GREAT LAKES STORM REPLAY | `erie_replay` | ARCHIVE | Weather & Climate / Water & ice<br>Ocean / Tides & waves |
 | GRID HUM ENF | `grid_hum` | LOCAL | Energy & Markets / Power grid<br>Audio & Radio / Audio |
 | GRID PULSE | `grid_pulse` | FEED | Energy & Markets / Power grid |
 | HARBOR BASIN | `harbor_clockwork` | FEED | Ocean / Shipping<br>Logistics / Shipping |
@@ -102,9 +111,6 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | HUNGA LIGHTNING REPLAY | `hunga_lightning` | ARCHIVE | Earth & Physics / Geohazards<br>Weather & Climate / Forecast & storms |
 | JEZERO WEATHER | `mars_weather` | ARCHIVE | Space / Orbit & missions |
 | KEPLER TRANSIT LAB | `transit_lab` | ARCHIVE | Space / Exoplanets |
-| KILAUEA PRESSURE REPLAY | `kilauea_pressure` | ARCHIVE | Earth & Physics / Geohazards<br>Audio & Radio / Audio |
-| LAKE ERIE STORM REPLAY | `erie_replay` | ARCHIVE | Weather & Climate / Water & ice<br>Ocean / Tides & waves |
-| LAKE SUPERIOR ICE | `superior_ice` | ARCHIVE | Weather & Climate / Water & ice<br>Ocean / Currents & ice |
 | LAN REEF | `lan_reef` | LOCAL | Network & Security / Local networks |
 | LOG RADAR | `log_radar` | LOCAL | Systems & Ops / Logs & tracing |
 | LUNAR PHASE | `moon` | FEED | Space / Solar system |
@@ -123,29 +129,31 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | OONI PRESSURE | `ooni_pressure` | FEED | Network & Security / Internet infrastructure |
 | OPSEC MAINFRAME | `opsec` | VISUAL | Visuals & Terminal / Visualizers |
 | ORBITAL OBJECTS | `satellites` | FEED | Space / Orbit & missions |
+| OZONE SOUNDINGS | `polar_soundings` | ARCHIVE | Weather & Climate / Climate records |
 | PACIFIC HARBOR REPLAY | `pacific_harbor` | ARCHIVE | Ocean / Tides & waves<br>Ocean / Seafloor & hazards |
-| PANAMA CANAL REPLAY | `gatun_replay` | ARCHIVE | Ocean / Ports & canals<br>Logistics / Ports & canals |
 | PASSENGER RAIL REPLAY | `rail_replay` | ARCHIVE | Logistics / Land & rail |
 | PATCH GRAVITY | `patch_gravity` | FEED | Network & Security / Threats |
 | PATH PRISM | `path_prism` | FEED | Network & Security / Internet infrastructure<br>Network & Security / Domains & trust |
 | PLASMA | `plasma` | VISUAL | Visuals & Terminal / Visualizers |
 | POD FORGE | `pod_forge` | LOCAL | Systems & Ops / Fleet & containers |
 | POLAR ICE | `polar_ice` | ARCHIVE | Weather & Climate / Water & ice<br>Ocean / Currents & ice |
-| POLAR OZONE SOUNDINGS | `polar_soundings` | ARCHIVE | Weather & Climate / Climate records |
-| PORT OF LA CONTAINER FLOW | `port_flow` | ARCHIVE | Ocean / Ports & canals<br>Logistics / Ports & canals |
+| POLAR ICE CORES | `ice_core` | ARCHIVE | Weather & Climate / Climate records |
+| PORT CONTAINER FLOW | `port_flow` | ARCHIVE | Ocean / Ports & canals<br>Logistics / Ports & canals<br>Logistics / Freight & supply |
 | PROCESS TREE | `trees` | LOCAL | Systems & Ops / Host<br>Visuals & Terminal / Terminal tools |
 | RADIOSONDE | `sounding_desk` | FEED | Weather & Climate / Forecast & storms |
 | RANDOMART | `randomart` | VISUAL | Visuals & Terminal / Text art |
+| REAL GDP EXPENDITURE | `real_gdp_expenditure` | ARCHIVE | Energy & Markets / Production & GDP<br>Energy & Markets / Markets |
+| REGIONAL BATTERY CLOCK | `battery_clock` | ARCHIVE | Energy & Markets / Power grid |
 | RELEASE RADAR | `release_radar` | FEED | Systems & Ops / Services & releases |
 | RF FOUNDRY | `rf_foundry` | LOCAL | Audio & Radio / Radio |
-| RIDGECREST RUPTURE REPLAY | `ridgecrest` | ARCHIVE | Earth & Physics / Geohazards |
-| RIVER GAUGE | `river_gauge` | FEED | Weather & Climate / Water & ice<br>Earth & Physics / Terrain & water<br>Earth & Physics / Rivers & basins |
+| RIVER GAUGES & LAKES | `river_gauge` | FEED | Weather & Climate / Water & ice<br>Earth & Physics / Terrain & water<br>Earth & Physics / Rivers & basins |
+| RIVER VALLEY REPLAY | `merced` | ARCHIVE | Earth & Physics / Rivers & basins<br>Earth & Physics / Terrain & water |
 | SATURN RINGS | `saturn_occultation` | ARCHIVE | Space / Solar system |
 | SEAFLOOR CANYON ATLAS | `canyon_relief` | ARCHIVE | Ocean / Seafloor & hazards<br>Earth & Physics / Terrain & water |
 | SEISMOLOGY | `seismology` | FEED | Ocean / Seafloor & hazards<br>Earth & Physics / Geohazards |
-| SIERRA SNOWPACK REPLAY | `sierra_snow` | ARCHIVE | Weather & Climate / Water & ice<br>Earth & Physics / Terrain & water |
+| SNOWPACK REPLAY | `sierra_snow` | ARCHIVE | Weather & Climate / Water & ice<br>Earth & Physics / Terrain & water |
 | SOCKET MATRIX | `socket_matrix` | LOCAL | Network & Security / Local networks |
-| SOIL PULSE | `soil_pulse` | ARCHIVE | Earth & Physics / Rivers & basins<br>Weather & Climate / Water & ice |
+| SOIL PULSE | `soil_pulse` | ARCHIVE | Earth & Physics / Rivers & basins<br>Weather & Climate / Forecast & storms |
 | SOLAR ACTIVITY | `solar` | FEED | Space / Sun & eclipses<br>Space / Space weather |
 | SOLAR BUTTERFLY | `solar_butterfly` | ARCHIVE | Space / Sun & eclipses |
 | SOLAR ECLIPSE | `eclipse_shadow` | ARCHIVE | Space / Sun & eclipses |
@@ -154,12 +162,12 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | STATUS DECK | `status_deck` | FEED | Systems & Ops / Services & releases |
 | SUBSURFACE LAB | `subsurface_lab` | ARCHIVE | Space / Solar system |
 | SUPERNOVA COLOR REPLAY | `supernova` | ARCHIVE | Space / Deep space |
+| SWOT WATER LEVELS | `swot_water` | ARCHIVE | Weather & Climate / Water & ice<br>Earth & Physics / Rivers & basins<br>Earth & Physics / Earth observation |
 | SYSTEM TELEMETRY | `system` | LOCAL | Systems & Ops / Host |
-| TEXAS BATTERY CLOCK | `battery_clock` | ARCHIVE | Energy & Markets / Power grid |
 | TOR MESH | `tor_mesh` | FEED | Network & Security / Internet infrastructure |
-| TORTUGAS LIDAR CUTAWAY | `tortugas_cutaway` | ARCHIVE | Ocean / Seafloor & hazards<br>Earth & Physics / Terrain & water |
 | TRACE LAB | `trace_lab` | LOCAL | Systems & Ops / Logs & tracing |
 | TRANSFERS | `transfers` | LOCAL | Network & Security / Local networks<br>Systems & Ops / Host |
+| VOLCANO INFRASOUND | `kilauea_pressure` | ARCHIVE | Earth & Physics / Geohazards<br>Audio & Radio / Audio |
 | WASP-39B TRANSMISSION | `wasp39` | ARCHIVE | Space / Exoplanets |
 | WAVE SPECTRUM REPLAY | `wave_spectrum` | ARCHIVE | Ocean / Tides & waves |
 | WAVE WATCH | `wave_watch` | FEED | Ocean / Tides & waves |
@@ -169,4 +177,3 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | WIREFRAME | `wireframe` | VISUAL | Visuals & Terminal / Visualizers |
 | WORLD PULSE | `pulse_log` | LOCAL | Systems & Ops / Probes & alerts |
 | YIELD CURVE | `yield_curve` | FEED | Energy & Markets / Markets |
-| YOSEMITE RIVER REPLAY | `merced` | ARCHIVE | Earth & Physics / Rivers & basins<br>Earth & Physics / Terrain & water |

@@ -552,10 +552,7 @@ pub(super) fn inspector_rows(
     data: &dyn SnapshotLookup,
     width: u16,
 ) -> Vec<String> {
-    wrap_inspector_lines(
-        source_lines(state.widget().kind, data, state.clock()),
-        width,
-    )
+    wrap_inspector_lines(widget_source_lines(state, data), width)
 }
 
 pub(super) fn inspector(
@@ -625,6 +622,7 @@ pub(super) fn help(frame: &mut Frame, state: &ViewState) -> Rect {
         ("H", "Home"),
         ("\\", "Toggle directory"),
         ("/", "Search library"),
+        ("p", "Places and stations"),
         ("*", "Toggle favorite"),
         ("Shift+Arrows", "Reorder widget slot"),
         ("Tab / S-Tab", "Next / prev channel"),

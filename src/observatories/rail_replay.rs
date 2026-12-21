@@ -1,4 +1,4 @@
-//! Three completed IC 945 runs: Digitraffic GPS and independent station logs.
+//! Three completed runs per passenger service: Digitraffic GPS and independent station logs.
 use std::sync::OnceLock;
 
 use crate::{
@@ -20,7 +20,7 @@ pub(super) const BANDS: (u16, u16) = (3, 1);
 pub(super) const KEYS: crate::keymap::WidgetKeys =
     super::keys("Run", "Time", "Offset", "Stops", Some("Log"));
 pub(super) const SOURCES: &[&str] = &[
-    "FINTRAFFIC / DIGITRAFFIC / IC 945 ARCHIVE / CC BY 4.0",
+    "FINTRAFFIC / DIGITRAFFIC / PASSENGER RAIL ARCHIVE / CC BY 4.0",
     URL,
     "Actual station logs and GPS samples are separate. Downsampled fixes. Missing fixes are not filled.",
 ];
@@ -33,17 +33,86 @@ impl Ctrl {
 
 const URL: &str = "https://www.digitraffic.fi/en/railway-traffic/";
 const DAYS: [&str; 3] = ["2026-12-17", "2026-12-18", "2026-12-19"];
-const NAMES: [&str; 7] = [
-    "Helsinki",
-    "Pasila",
-    "Leppävaara",
-    "Karjaa",
-    "Salo",
-    "Kupittaa",
-    "Turku",
+const fn service(
+    id: &'static str,
+    name: &'static str,
+    region: &'static str,
+    aliases: &'static str,
+) -> crate::places::Place {
+    crate::places::Place::new(
+        id,
+        name,
+        region,
+        "GPS speed and stop logs / 17-19 Dec 2026",
+        URL,
+    )
+    .aliases(aliases)
+}
+
+// Each route opens at its central commercial stop. Use its Digitraffic station
+// coordinates so routes sharing a terminus have distinct map targets.
+pub(crate) const PLACES: &[crate::places::Place] = &[
+    service(
+        "945",
+        "Helsinki to Turku",
+        "Finland",
+        "IC 945 Pasila Leppävaara Leppavaara Karjaa Salo Kupittaa",
+    ).coords(60.068724, 23.66126), // Karjaa
+    service(
+        "21",
+        "Helsinki to Oulu",
+        "Finland",
+        "IC 21 S 21 Pasila Tikkurila Tampere Seinäjoki Seinajoki Kauhava Kokkola Ylivieska",
+    ).coords(62.792016, 22.844217), // Seinäjoki
+    service(
+        "401",
+        "Oulu to Haparanda",
+        "Finland / Sweden",
+        "IC 401 Kemi Tornio-Itäinen Tornio Haaparanta pohjoinen",
+    ).coords(65.850823, 24.18508), // Tornio-Itäinen
+    service(
+        "150",
+        "Jyväskylä to Helsinki",
+        "Finland",
+        "IC 150 Jyvaskyla Jämsä Jamsa Orivesi Tampere Tikkurila Pasila",
+    ).coords(61.498236, 23.773454), // Tampere
+    service(
+        "723",
+        "Pieksämäki to Joensuu",
+        "Finland",
+        "HDM 723 Pieksamaki Varkaus Heinävesi Heinavesi Vihtari Viinijärvi Viinijarvi",
+    ).coords(62.380739, 29.029282), // Vihtari
+    service(
+        "2",
+        "Imatra to Helsinki",
+        "Finland",
+        "S 2 IC 2 Lappeenranta Kouvola Lahti Tikkurila Pasila",
+    ).coords(60.97647, 25.657397), // Lahti
+    service(
+        "1661",
+        "Lahti to Kouvola",
+        "Finland",
+        "HL 1661 Line O Villähde Villahde Nastola Uusikylä Uusikyla Kausala Koria",
+    ).coords(60.927722, 25.993966), // Uusikylä
+    service(
+        "461",
+        "Tampere to Pori",
+        "Finland",
+        "IC 461 Tesoma Nokia Karkku Vammala Kokemäki Kokemaki Harjavalta",
+    ).coords(61.349519, 22.887664), // Vammala
+    service(
+        "910",
+        "Tampere to Turku",
+        "Finland",
+        "IC 910 Toijala Humppila Loimaa",
+    ).coords(60.919507, 23.362536), // Humppila
+    service(
+        "8039",
+        "Helsinki to Leppävaara",
+        "Finland",
+        "HL 8039 Line A Leppavaara Pasila Ilmala Huopalahti Valimo Pitäjänmäki Pitajanmaki Mäkkylä Makkyla",
+    ).coords(60.222028, 24.87583), // Valimo
 ];
-const CODES: [&str; 7] = ["HKI", "PSL", "LPV", "KR", "SLO", "KUT", "TKU"];
-const SPAN: u16 = 7680;
 const TAG: u16 = Ctrl::TAG;
 const GPS_RADIUS: u16 = 7;
 fn colors() -> [Ink; 3] {
@@ -78,59 +147,110 @@ impl Stop {
 }
 #[derive(Default)]
 struct Trip {
+    kind: &'static str,
     fixes: Vec<Fix>,
     stops: Vec<Stop>,
 }
+struct Station {
+    code: &'static str,
+    name: &'static str,
+    point: Pt,
+}
+
+#[derive(Default)]
 struct Archive {
     trips: [Trip; 3],
-    stations: [Pt; 7],
+    stations: Vec<Station>,
+    start: u32,
+    span: u16,
+    speed: u8,
+    early: i32,
+    late: i32,
+    bounds: [f32; 4],
+}
+impl Archive {
+    fn measure(&mut self) {
+        let mut bounds = [180_f32, 90_f32, -180_f32, -90_f32];
+        let positions = self.trips.iter().flat_map(|t| &t.fixes);
+        self.speed = positions
+            .clone()
+            .map(|f| f.kmh)
+            .max()
+            .unwrap()
+            .next_multiple_of(20);
+        for (x, y) in positions
+            .map(|f| (f.lon, f.lat))
+            .chain(self.stations.iter().map(|s| s.point))
+        {
+            bounds[0] = bounds[0].min(x);
+            bounds[1] = bounds[1].min(y);
+            bounds[2] = bounds[2].max(x);
+            bounds[3] = bounds[3].max(y);
+        }
+        self.bounds = bounds;
+        let deltas = self.trips.iter().flat_map(|t| &t.stops).map(|s| s.delta());
+        self.early = -60 * ((-deltas.clone().min().unwrap() + 59) / 60).max(2);
+        self.late = 60 * ((deltas.max().unwrap() + 59) / 60).max(3);
+    }
+}
+
+fn service_index(number: &str) -> usize {
+    PLACES.iter().position(|p| p.id == number).unwrap()
 }
 fn day_index(s: &str) -> usize {
     DAYS.iter().position(|&d| d == s).unwrap()
 }
-fn archive() -> &'static Archive {
-    static DATA: OnceLock<Archive> = OnceLock::new();
-    DATA.get_or_init(|| {
-        let mut trips: [Trip; 3] = std::array::from_fn(|_| Trip::default());
-        for line in archive_text!("rail_replay/fixes.csv").lines().skip(1) {
-            let f: Vec<_> = line.split(',').collect();
-            trips[day_index(f[0])].fixes.push(Fix {
-                t: f[1].parse().unwrap(),
-                lon: f[2].parse().unwrap(),
-                lat: f[3].parse().unwrap(),
-                kmh: f[4].parse().unwrap(),
-                link: f[5] == "1",
-            });
-        }
-        for line in archive_text!("rail_replay/stops.csv").lines().skip(1) {
-            let s: Vec<_> = line.split(',').collect();
-            trips[day_index(s[0])].stops.push(Stop {
-                station: s[1].parse().unwrap(),
-                arrival: s[2] == "A",
-                planned: s[3].parse().unwrap(),
-                actual: s[4].parse().unwrap(),
-            });
-        }
-        let mut stations = [(0., 0.); 7];
-        for (i, line) in archive_text!("rail_replay/stations.csv")
-            .lines()
-            .skip(1)
-            .enumerate()
-        {
-            let s: Vec<_> = line.split(',').collect();
-            assert_eq!(s[0], CODES[i]);
-            stations[i] = (s[1].parse().unwrap(), s[2].parse().unwrap());
-        }
-        assert!(
-            trips
-                .iter()
-                .all(|t| t.stops.len() == 12 && !t.fixes.is_empty())
-        );
-        Archive { trips, stations }
-    })
+fn stations(data: &mut [Archive]) {
+    for line in archive_labels!("rail_replay/stations.csv").lines().skip(1) {
+        let [number, start, minutes, code, name, lon, lat] = fields(line);
+        let a = &mut data[service_index(number)];
+        let (h, m) = start.split_once(':').unwrap();
+        a.start = h.parse::<u32>().unwrap() * 3600 + m.parse::<u32>().unwrap() * 60;
+        a.span = minutes.parse::<u16>().unwrap() * 60;
+        a.stations.push(Station {
+            code,
+            name,
+            point: (lon.parse().unwrap(), lat.parse().unwrap()),
+        });
+    }
 }
-fn trip(day: usize) -> &'static Trip {
-    &archive().trips[day]
+fn fields<const N: usize>(line: &str) -> [&str; N] {
+    let mut row = line.split(',');
+    std::array::from_fn(|_| row.next().unwrap())
+}
+fn archive() -> &'static [Archive; PLACES.len()] {
+    static DATA: OnceLock<[Archive; PLACES.len()]> = OnceLock::new();
+    DATA.get_or_init(|| {
+        let mut data = std::array::from_fn(|_| Archive::default());
+        stations(&mut data);
+        for line in archive_text!("rail_replay/fixes.csv").lines().skip(1) {
+            let [number, date, t, lon, lat, kmh, link] = fields(line);
+            data[service_index(number)].trips[day_index(date)]
+                .fixes
+                .push(Fix {
+                    t: t.parse().unwrap(),
+                    lon: lon.parse().unwrap(),
+                    lat: lat.parse().unwrap(),
+                    kmh: kmh.parse().unwrap(),
+                    link: link == "1",
+                });
+        }
+        for line in archive_labels!("rail_replay/stops.csv").lines().skip(1) {
+            let [number, date, kind, station, event, planned, actual] = fields(line);
+            let trip = &mut data[service_index(number)].trips[day_index(date)];
+            trip.kind = kind;
+            trip.stops.push(Stop {
+                station: station.parse().unwrap(),
+                arrival: event == "A",
+                planned: planned.parse().unwrap(),
+                actual: actual.parse().unwrap(),
+            });
+        }
+        for a in &mut data {
+            a.measure();
+        }
+        data
+    })
 }
 fn first_event(station: usize) -> usize {
     station.saturating_mul(2).saturating_sub(1)
@@ -145,6 +265,7 @@ pub(super) enum Pick {
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
 pub(crate) struct Ctrl {
+    service: u8,
     day: usize,
     time: u16,
     inspected: Option<usize>,
@@ -154,6 +275,7 @@ pub(crate) struct Ctrl {
 impl Default for Ctrl {
     fn default() -> Self {
         Self {
+            service: 0,
             day: 2,
             time: 4082,
             inspected: Some(5),
@@ -163,16 +285,45 @@ impl Default for Ctrl {
     }
 }
 impl Ctrl {
+    pub(super) fn locate(&mut self, index: usize) {
+        if index < PLACES.len() && index != usize::from(self.service) {
+            *self = Self {
+                service: index as u8,
+                ..Self::default()
+            };
+            self.set(Pick::Stop(self.middle()), 0);
+        }
+    }
+    fn middle(self) -> usize {
+        first_event(self.data().stations.len() / 2)
+    }
+    fn last(self) -> usize {
+        self.trip(self.day).stops.len() - 1
+    }
+    fn data(self) -> &'static Archive {
+        &archive()[usize::from(self.service)]
+    }
+    fn trip(self, day: usize) -> &'static Trip {
+        &self.data().trips[day]
+    }
+    fn train(self) -> String {
+        format!(
+            "{} {}",
+            self.trip(self.day).kind,
+            PLACES[usize::from(self.service)].id
+        )
+    }
     fn resolved(mut self, tick: u64) -> Self {
         if let Some(t) = self.tour {
-            let d = (tick.saturating_sub(t) / 3) % (u64::from(SPAN) + 1);
-            self.time = ((u64::from(self.time) + d * 10) % (u64::from(SPAN) + 1)) as u16;
+            let d = (tick.saturating_sub(t) / 3) % (u64::from(self.data().span) + 1);
+            self.time =
+                ((u64::from(self.time) + d * 10) % (u64::from(self.data().span) + 1)) as u16;
             self.inspected = None;
         }
         self
     }
     fn stop(self) -> (Stop, bool) {
-        let rows = &trip(self.day).stops;
+        let rows = &self.trip(self.day).stops;
         if let Some(i) = self.inspected {
             return (rows[i], true);
         }
@@ -185,17 +336,17 @@ impl Ctrl {
     }
     fn delays(self) -> String {
         let i = self.log_index();
-        let [a, b, c] = [0, 1, 2].map(|d| offset(trip(d).stops[i].delta()));
+        let [a, b, c] = [0, 1, 2].map(|d| offset(self.trip(d).stops[i].delta()));
         let s = self.stop().0;
         format!(
             "{} {}   /   DEC 17 {a}   18 {b}   19 {c}",
-            CODES[s.station],
+            self.data().stations[s.station].code,
             s.description()
         )
     }
 
     fn fix(self) -> Option<Fix> {
-        let rows = &trip(self.day).fixes;
+        let rows = &self.trip(self.day).fixes;
         let j = rows.partition_point(|s| s.t < self.time);
         [j.checked_sub(1).and_then(|i| rows.get(i)), rows.get(j)]
             .into_iter()
@@ -203,9 +354,9 @@ impl Ctrl {
             .copied()
             .min_by_key(|s| s.t.abs_diff(self.time))
             .filter(|s| {
-                let logs = &trip(self.day).stops;
+                let logs = &self.trip(self.day).stops;
                 self.time >= logs[0].actual
-                    && self.time <= logs[11].actual
+                    && self.time <= logs[self.last()].actual
                     && s.t.abs_diff(self.time) <= GPS_RADIUS
             })
     }
@@ -215,13 +366,13 @@ impl Ctrl {
         match p {
             Pick::Log(day, i) => {
                 self.day = day;
-                self.time = trip(day).stops[i].actual;
+                self.time = self.trip(day).stops[i].actual;
                 self.inspected = Some(i);
             }
             Pick::Day(day) => {
                 self.day = day;
                 if let Some(i) = self.inspected {
-                    self.time = trip(day).stops[i].actual;
+                    self.time = self.trip(day).stops[i].actual;
                 }
             }
             Pick::Time(time) => {
@@ -229,7 +380,7 @@ impl Ctrl {
                 self.inspected = None;
             }
             Pick::Stop(i) => {
-                self.time = trip(self.day).stops[i].actual;
+                self.time = self.trip(self.day).stops[i].actual;
                 self.inspected = Some(i);
             }
         }
@@ -245,26 +396,30 @@ impl Ctrl {
                     self.resolved(tick)
                         .time
                         .saturating_add_signed(i16::from(d) * 10)
-                        .min(SPAN),
+                        .min(self.data().span),
                 ),
                 tick,
             ),
             WidgetOp::Zoom(d) => {
                 let c = self.resolved(tick);
                 let current = c.inspected.unwrap_or_else(|| {
-                    trip(c.day)
+                    c.trip(c.day)
                         .stops
                         .partition_point(|s| s.actual <= c.time)
                         .saturating_sub(1)
                 });
                 self.set(
-                    Pick::Stop(current.saturating_add_signed(d.into()).min(11)),
+                    Pick::Stop(current.saturating_add_signed(d.into()).min(self.last())),
                     tick,
                 );
             }
             WidgetOp::View => self.compare = !self.compare,
             WidgetOp::Verb => self.set(
-                Pick::Stop(if self.inspected == Some(11) { 5 } else { 11 }),
+                Pick::Stop(if self.inspected == Some(self.last()) {
+                    self.middle()
+                } else {
+                    self.last()
+                }),
                 tick,
             ),
             WidgetOp::Tour => {
@@ -274,10 +429,24 @@ impl Ctrl {
             _ => {}
         }
     }
-}
-fn wall(t: u16) -> String {
-    let s = u32::from(t) + 6 * 3600 + 35 * 60;
-    format!("{:02}:{:02}:{:02}", s / 3600, s / 60 % 60, s % 60)
+    fn time_ticks(self) -> impl Iterator<Item = u16> {
+        let minutes = self.data().span / 60;
+        let start = (self.data().start / 60) as u16;
+        let step = [5, 10, 15, 20, 30, 60]
+            .into_iter()
+            .find(|n| *n * 6 >= minutes)
+            .unwrap();
+        // Keep the first clock stamp and align remaining ticks to UTC.
+        std::iter::once(0).chain(
+            (minutes / 7..=minutes * 9 / 10)
+                .filter(move |m| (start + m).is_multiple_of(step))
+                .map(|m| m * 60),
+        )
+    }
+    fn wall(self, t: u16) -> String {
+        let s = u32::from(t) + self.data().start;
+        format!("{:02}:{:02}:{:02}", s / 3600, s / 60 % 60, s % 60)
+    }
 }
 fn offset(s: i32) -> String {
     let a = s.unsigned_abs();
@@ -298,32 +467,65 @@ const SELECT: Pane = Pane(0.743, 0.883, 0.95, 0.948);
 // The height coordinate is reported speed. In the offset view the
 // same fixes lie on a north-up geographic plane.
 #[derive(Clone, Copy)]
-struct Route(Option<Stage>);
+struct Route {
+    stage: Option<Stage>,
+    center: Pt,
+    longitude_scale: f32,
+    scale: Pt,
+    turn: bool,
+    speed: u8,
+}
 impl Route {
-    fn new(c: Ctrl, cam: OrbitCamera) -> Self {
-        Self((!c.compare).then(|| {
+    fn new(c: Ctrl, cam: OrbitCamera, area: Rect) -> Self {
+        let stage = (!c.compare).then(|| {
             Stage::fit(
                 (-0.07 + cam.yaw_off * 0.42).clamp(-0.54, 0.54),
                 0.57 + cam.pitch_off * 0.42,
                 stage25d::Box3D::new(-1., 1., 0., 0.23, -0.31, 0.31),
                 [MAP.0, MAP.1, MAP.2, MAP.3],
             )
-        }))
+        });
+        let [west, south, east, north] = c.data().bounds;
+        let center = ((west + east) * 0.5, (south + north) * 0.5);
+        let cos = center.1.to_radians().cos();
+        let (dx, dy) = ((east - west) * cos, north - south);
+        // Keep the geographic map north up. For long north-south journeys,
+        // rotate the speed relief a quarter turn so the corridor stays legible.
+        let turn = !c.compare && dy > dx;
+        let (width, height) = if turn { (dy, dx) } else { (dx, dy) };
+        let aspect = if c.compare {
+            let (w, h) = display::pixels(area);
+            w.max(1) as f32 * (MAP.2 - MAP.0) / (h.max(1) as f32 * (MAP.3 - MAP.1))
+        } else {
+            2. / 0.62
+        };
+        let scale = 0.91 / (width / aspect).max(height);
+        Self {
+            stage,
+            center,
+            longitude_scale: cos,
+            scale: (scale / aspect, scale),
+            turn,
+            speed: c.data().speed,
+        }
     }
     fn key(self) -> u64 {
-        self.0.map_or(0, Stage::key)
+        self.stage.map_or(0, Stage::key)
     }
     fn at(self, u: f32, v: f32, h: f32) -> Pt {
-        self.0.map_or_else(
+        self.stage.map_or_else(
             || MAP.pt(u, v),
             |s| s.at(2. * u - 1., 0.23 * h, 0.62 * (v - 0.5)),
         )
     }
     fn geo(self, lon: f32, lat: f32, kmh: u8) -> Pt {
+        let x = (lon - self.center.0) * self.longitude_scale;
+        let y = self.center.1 - lat;
+        let (u, v) = if self.turn { (-y, x) } else { (x, y) };
         self.at(
-            (lon - 22.16) / 2.89,
-            (60.49 - lat) / 0.47,
-            f32::from(kmh) / 180.,
+            0.5 + u * self.scale.0,
+            0.5 + v * self.scale.1,
+            f32::from(kmh) / f32::from(self.speed),
         )
     }
     fn fix(self, f: Fix) -> Pt {
@@ -333,17 +535,20 @@ impl Route {
         self.geo(f.lon, f.lat, 0)
     }
 }
-fn gps_u(t: u16) -> f32 {
-    f32::from(t) / f32::from(SPAN)
-}
-fn station_u(i: usize) -> f32 {
-    (i as f32 + 0.5) / 7.
-}
-fn delay_y(delta: i32) -> f32 {
-    (540 - delta) as f32 / 720.
-}
-fn speed_y(kmh: u8) -> f32 {
-    1. - f32::from(kmh) / 180.
+impl Ctrl {
+    fn gps_u(self, t: u16) -> f32 {
+        f32::from(t) / f32::from(self.data().span)
+    }
+    fn station_u(self, i: usize) -> f32 {
+        (i as f32 + 0.5) / self.data().stations.len() as f32
+    }
+    fn delay_y(self, delta: i32) -> f32 {
+        let a = self.data();
+        (a.late - delta) as f32 / (a.late - a.early) as f32
+    }
+    fn speed_y(self, kmh: u8) -> f32 {
+        1. - f32::from(kmh) / f32::from(self.data().speed)
+    }
 }
 fn dot(f: &mut PixelFb, p: Pt, r: f32, color: Ink, alpha: f32) {
     let (x, y) = px(f, p);
@@ -373,7 +578,7 @@ fn grid(f: &mut PixelFb, p: Pane, num: usize, lines: usize) {
         line(f, p.pt(0., v), p.pt(1., v), inks().cool, 0.21);
     }
 }
-fn map(f: &mut PixelFb, day: usize, route: Route) {
+fn map(f: &mut PixelFb, c: Ctrl, route: Route) {
     let k = inks();
     let at = |u, v| route.at(u, v, 0.);
     display::quad(
@@ -390,11 +595,11 @@ fn map(f: &mut PixelFb, day: usize, route: Route) {
         let v = i as f32 / 5.;
         line(f, at(0., v), at(1., v), k.cool, 0.24);
     }
-    for pair in trip(day).fixes.windows(2) {
+    for pair in c.trip(c.day).fixes.windows(2) {
         let [a, b] = [pair[0], pair[1]];
         if b.link {
             let ink = tint(b.kmh);
-            if route.0.is_some() {
+            if route.stage.is_some() {
                 display::quad(
                     f,
                     [route.floor(a), route.floor(b), route.fix(b), route.fix(a)],
@@ -409,30 +614,31 @@ fn map(f: &mut PixelFb, day: usize, route: Route) {
             dot(f, route.fix(b), 1.6, k.violet, 0.75);
         }
     }
-    for &(x, y) in &archive().stations {
+    for station in &c.data().stations {
+        let (x, y) = station.point;
         dot(f, route.geo(x, y, 0), 3.8, k.cool, 0.91);
     }
 }
-fn stage(f: &mut PixelFb) {
+fn stage(f: &mut PixelFb, c: Ctrl) {
     fill(f, STAGE, inks().bed, 0.78);
     line(
         f,
-        STAGE.pt(station_u(0), 0.47),
-        STAGE.pt(station_u(6), 0.47),
+        STAGE.pt(c.station_u(0), 0.47),
+        STAGE.pt(c.station_u(c.data().stations.len() - 1), 0.47),
         inks().cool,
         0.55,
     );
-    for i in 0..7 {
-        let u = station_u(i);
+    for i in 0..c.data().stations.len() {
+        let u = c.station_u(i);
         line(f, STAGE.pt(u, 0.14), STAGE.pt(u, 0.85), inks().cool, 0.30);
         dot(f, STAGE.pt(u, 0.47), 4., inks().cool, 0.85);
     }
 }
-fn speed_plot(f: &mut PixelFb, day: usize) {
+fn speed_plot(f: &mut PixelFb, c: Ctrl) {
     grid(f, PLOT, 16, 4);
     let mut prev = None;
-    for a in &trip(day).fixes {
-        let p = PLOT.pt(gps_u(a.t), speed_y(a.kmh));
+    for a in &c.trip(c.day).fixes {
+        let p = PLOT.pt(c.gps_u(a.t), c.speed_y(a.kmh));
         if let Some(b) = prev.filter(|_| a.link) {
             line(f, b, p, tint(a.kmh), 0.91);
         } else {
@@ -440,33 +646,33 @@ fn speed_plot(f: &mut PixelFb, day: usize) {
         }
         prev = Some(p);
     }
-    for a in &trip(day).stops {
-        let u = gps_u(a.actual);
+    for a in &c.trip(c.day).stops {
+        let u = c.gps_u(a.actual);
         line(f, PLOT.pt(u, 0.88), PLOT.pt(u, 1.), inks().violet, 0.86);
     }
 }
-fn log_u(day: usize, s: Stop) -> f32 {
-    station_u(s.station) + (day as f32 - 1.) * 0.027 + if s.arrival { -0.010 } else { 0.010 }
+fn log_u(c: Ctrl, day: usize, s: Stop) -> f32 {
+    c.station_u(s.station) + (day as f32 - 1.) * 0.027 + if s.arrival { -0.010 } else { 0.010 }
 }
-fn log_pt(day: usize, s: Stop) -> Pt {
-    PLOT.pt(log_u(day, s), delay_y(s.delta()))
+fn log_pt(c: Ctrl, day: usize, s: Stop) -> Pt {
+    PLOT.pt(log_u(c, day, s), c.delay_y(s.delta()))
 }
 
-fn delay_plot(f: &mut PixelFb, active: usize) {
-    grid(f, PLOT, 7, 4);
+fn delay_plot(f: &mut PixelFb, c: Ctrl) {
+    grid(f, PLOT, c.data().stations.len(), 4);
     line(
         f,
-        PLOT.pt(0., delay_y(0)),
-        PLOT.pt(1., delay_y(0)),
+        PLOT.pt(0., c.delay_y(0)),
+        PLOT.pt(1., c.delay_y(0)),
         inks().cool,
         0.65,
     );
     for (day, ink) in colors().into_iter().enumerate() {
-        for s in &trip(day).stops {
-            let u = log_u(day, *s);
-            let opacity = if day == active { 1. } else { 0.56 };
-            let t = PLOT.pt(u, delay_y(s.delta()));
-            line(f, PLOT.pt(u, delay_y(0)), t, ink, 0.28 * opacity);
+        for s in &c.trip(day).stops {
+            let u = log_u(c, day, *s);
+            let opacity = if day == c.day { 1. } else { 0.56 };
+            let t = PLOT.pt(u, c.delay_y(s.delta()));
+            line(f, PLOT.pt(u, c.delay_y(0)), t, ink, 0.28 * opacity);
             dot(f, t, if s.arrival { 3.3 } else { 2. }, ink, opacity);
         }
     }
@@ -478,17 +684,17 @@ fn draw(f: &mut PixelFb, c: Ctrl, route: Route, moving: bool) {
         w: f.w as u16,
         h: f.h as u16,
         pal_hash: display::palette_hash(),
-        params: crate::holo::sig_hash(&[c.day as u64, route.key()]),
+        params: crate::holo::sig_hash(&[c.service.into(), c.day as u64, route.key()]),
     };
     cache::get_or_render(f, key, moving, |f| {
         f.fill_bg(color_rgb(pal.night_bg));
         fill(f, RAIL, inks().panel, 0.85);
-        map(f, c.day, route);
-        stage(f);
+        map(f, c, route);
+        stage(f, c);
         if c.compare {
-            delay_plot(f, c.day);
+            delay_plot(f, c);
         } else {
-            speed_plot(f, c.day);
+            speed_plot(f, c);
         }
         for (i, ink) in colors().into_iter().enumerate() {
             let (x, y) = SELECT.pt(i as f32 / 3., 0.);
@@ -505,7 +711,7 @@ fn draw(f: &mut PixelFb, c: Ctrl, route: Route, moving: bool) {
     let (s, _) = c.stop();
     dot(
         f,
-        STAGE.pt(station_u(s.station), 0.47),
+        STAGE.pt(c.station_u(s.station), 0.47),
         8.,
         inks().primary,
         1.,
@@ -518,17 +724,17 @@ fn draw(f: &mut PixelFb, c: Ctrl, route: Route, moving: bool) {
         dot(f, (x, y), 8., inks().primary, 1.);
     }
     if c.compare {
-        let u = station_u(s.station);
+        let u = c.station_u(s.station);
         line(f, PLOT.pt(u, 0.), PLOT.pt(u, 1.), inks().primary, 0.54);
-        let t = log_pt(c.day, s);
+        let t = log_pt(c, c.day, s);
         dot(f, t, 5.8, inks().primary, 0.91);
     } else {
-        let u = gps_u(c.time);
+        let u = c.gps_u(c.time);
         line(f, PLOT.pt(u, 0.), PLOT.pt(u, 1.), inks().primary, 0.84);
         if let Some(a) = c.fix() {
             dot(
                 f,
-                PLOT.pt(gps_u(a.t), speed_y(a.kmh)),
+                PLOT.pt(c.gps_u(a.t), c.speed_y(a.kmh)),
                 5.,
                 inks().primary,
                 0.95,
@@ -542,26 +748,25 @@ fn readouts(c: Ctrl) -> [String; 6] {
         || ("GPS GAP / NO FIX".into(), "+/-7s window".into()),
         |f| {
             (
-                format!("GPS {:>3} km/h @{}", f.kmh, wall(f.t)),
+                format!("GPS {:>3} km/h @{}", f.kmh, c.wall(f.t)),
                 format!("{:.3}N {:.3}E", f.lat, f.lon),
             )
         },
     );
     [
-        format!("{} {}", NAMES[s.station], s.description()),
-        format!("PLAN   {} UTC", wall(s.planned)),
+        format!("{} {}", c.data().stations[s.station].name, s.description()),
+        format!("PLAN   {} UTC", c.wall(s.planned)),
         if known {
-            format!("LOG    {} {}", wall(s.actual), offset(s.delta()))
+            format!("LOG    {} {}", c.wall(s.actual), offset(s.delta()))
         } else {
             "LOG    NOT YET AT CURSOR".into()
         },
         fix,
         coords,
-        format!("CURSOR {} UTC", wall(c.time)),
+        format!("CURSOR {} UTC", c.wall(c.time)),
     ]
 }
-fn labels(buf: &mut Buffer, a: Rect, c: Ctrl) {
-    let x = 0.743;
+fn map_labels(buf: &mut Buffer, a: Rect, c: Ctrl, route: Route) {
     label(
         buf,
         a,
@@ -574,23 +779,53 @@ fn labels(buf: &mut Buffer, a: Rect, c: Ctrl) {
         bold(TEAL),
     );
     if c.compare {
-        label(buf, a, (0.032, 0.146), "60.49", fg(MUTED));
-        label(buf, a, (0.032, 0.454), "60.02", fg(MUTED));
+        let radius = 0.5 / route.scale.1;
+        for (v, lat) in [(0., route.center.1 + radius), (1., route.center.1 - radius)] {
+            label(
+                buf,
+                a,
+                (0.032, MAP.pt(0., v).1),
+                &format!("{lat:.2}"),
+                fg(MUTED),
+            );
+        }
         label(buf, a, (0.095, 0.447), "WEST", fg(MUTED));
         label(buf, a, (0.65, 0.447), "EAST", fg(MUTED));
     } else {
-        label(buf, a, (0.095, 0.147), "TURKU", fg(MUTED));
-        label(buf, a, (0.595, 0.147), "HELSINKI", fg(MUTED));
+        let start = c.data().stations.first().unwrap();
+        let end = c.data().stations.last().unwrap();
+        let ordered = if route.turn {
+            start.point.1 < end.point.1
+        } else {
+            start.point.0 < end.point.0
+        };
+        let (left, right) = if ordered { (start, end) } else { (end, start) };
+        let endpoint = |s: &Station| {
+            if s.name.chars().count() <= 10 {
+                s.name.to_uppercase()
+            } else {
+                s.code.to_string()
+            }
+        };
+        label(buf, a, (0.095, 0.147), &endpoint(left), fg(MUTED));
+        let right = endpoint(right);
+        let x = 0.697 - right.chars().count() as f32 / f32::from(a.width.max(1));
+        label(buf, a, (x, 0.147), &right, fg(MUTED));
     }
-    for (i, s) in CODES.iter().enumerate() {
+    for (i, s) in c.data().stations.iter().enumerate() {
         label(
             buf,
             a,
-            (STAGE.pt(station_u(i), 0.).0 - 0.013, 0.604),
-            s,
+            (STAGE.pt(c.station_u(i), 0.).0 - 0.013, 0.604),
+            s.code,
             bold(if c.stop().0.station == i { MINT } else { MUTED }),
         );
     }
+}
+
+fn labels(buf: &mut Buffer, a: Rect, c: Ctrl, route: Route) {
+    let x = 0.743;
+    map_labels(buf, a, c, route);
     let heading = if c.compare {
         "02 / STATION OFFSET [MIN]   17 / 18 / 19 DEC"
     } else {
@@ -598,33 +833,52 @@ fn labels(buf: &mut Buffer, a: Rect, c: Ctrl) {
     };
     label(buf, a, (0.091, 0.671), heading, bold(TEAL));
     if c.compare {
-        for (d, s) in [(540, "+9"), (0, " 0"), (-180, "-3")] {
-            label(buf, a, (0.052, PLOT.pt(0., delay_y(d)).1), s, fg(MUTED));
-        }
-        for (i, s) in CODES.iter().enumerate() {
+        for d in [c.data().late, 0, c.data().early] {
             label(
                 buf,
                 a,
-                (PLOT.pt(station_u(i), 0.).0 - 0.013, 0.934),
-                s,
+                (0.052, PLOT.pt(0., c.delay_y(d)).1),
+                &format!("{:+}", d / 60),
+                fg(MUTED),
+            );
+        }
+        for (i, s) in c.data().stations.iter().enumerate() {
+            label(
+                buf,
+                a,
+                (PLOT.pt(c.station_u(i), 0.).0 - 0.013, 0.934),
+                s.code,
                 fg(MUTED),
             );
         }
     } else {
-        for (v, s) in [(180, "180"), (90, " 90"), (0, "  0")] {
-            label(buf, a, (0.052, PLOT.pt(0., speed_y(v)).1), s, fg(MUTED));
+        let cap = c.data().speed;
+        for v in [cap, cap / 2, 0] {
+            label(
+                buf,
+                a,
+                (0.052, PLOT.pt(0., c.speed_y(v)).1),
+                &format!("{v:3}"),
+                fg(MUTED),
+            );
         }
-        for (u, s) in [
-            (0., "06:35"),
-            (0.195, "07:00"),
-            (0.43, "07:30"),
-            (0.664, "08:00"),
-            (0.898, "08:30"),
-        ] {
-            label(buf, a, (PLOT.pt(u, 0.).0, 0.934), s, fg(MUTED));
+        for t in c.time_ticks() {
+            label(
+                buf,
+                a,
+                (PLOT.pt(c.gps_u(t), 0.).0, 0.934),
+                &c.wall(t)[..5],
+                fg(MUTED),
+            );
         }
     }
-    label(buf, a, (x, 0.11), "IC 945 / STOP LOG", bold(TEAL));
+    label(
+        buf,
+        a,
+        (x, 0.11),
+        &format!("{} / STOP LOG", c.train()),
+        bold(TEAL),
+    );
     for (i, s) in readouts(c).iter().enumerate() {
         label(
             buf,
@@ -649,46 +903,56 @@ fn labels(buf: &mut Buffer, a: Rect, c: Ctrl) {
         );
     }
 }
+fn compact_log<const N: usize>(buf: &mut Buffer, area: Rect, c: Ctrl) {
+    let stops = &c.trip(c.day).stops;
+    let labels: [_; N] = std::array::from_fn(|i| {
+        let s = stops[i];
+        format!(
+            "{}{}",
+            c.data().stations[s.station].code.replace('Ä', "A"),
+            if s.arrival { "-A" } else { "-D" }
+        )
+    });
+    display::categories(
+        buf,
+        area,
+        "STOP LOG / OFFSET [S] / A ARRIVAL / D DEPARTURE",
+        &labels,
+        c.log_index(),
+        |i| Some(stops[i].delta() as f32),
+    )
+}
 fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
     let s = readouts(c);
     let area = display::readout(
         buf,
         r,
         &[
-            &format!("IC 945 / {}", DAYS[c.day]),
-            &s[0].replace('ä', "a"),
+            &format!("{} / {}", c.train(), DAYS[c.day]),
+            &s[0].replace('ä', "a").replace('Ä', "A"),
             &s[2],
             &s[1],
             &s[3],
             &s[4],
             &s[5],
-            &c.delays(),
+            &c.delays().replace('Ä', "A"),
         ],
     );
     if c.compare {
-        let stops = &trip(c.day).stops;
-        let labels: [_; 12] = std::array::from_fn(|i| {
-            let s = stops[i];
-            format!(
-                "{}{}",
-                CODES[s.station],
-                if s.arrival { "-A" } else { "-D" }
-            )
-        });
-        display::categories(
-            buf,
-            area,
-            "STOP LOG / OFFSET [S] / A ARRIVAL / D DEPARTURE",
-            &labels,
-            c.log_index(),
-            |i| Some(stops[i].delta() as f32),
-        );
+        match c.trip(c.day).stops.len() {
+            8 => compact_log::<8>(buf, area, c),
+            10 => compact_log::<10>(buf, area, c),
+            12 => compact_log::<12>(buf, area, c),
+            14 => compact_log::<14>(buf, area, c),
+            16 => compact_log::<16>(buf, area, c),
+            _ => unreachable!(),
+        }
     } else {
         display::plot(
             buf,
             area,
-            "GPS km/h / 06:35 UTC",
-            usize::from(SPAN) / 10 + 1,
+            &format!("GPS km/h / {} UTC", &c.wall(0)[..5]),
+            usize::from(c.data().span) / 10 + 1,
             usize::from(c.time) / 10,
             |i| {
                 Ctrl {
@@ -707,7 +971,7 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         return compact(buf, r, c);
     };
     let a = plot.area;
-    let route = Route::new(c, st.camera);
+    let route = Route::new(c, st.camera, a);
     display::present(buf, a, TAG, (c, route.key()), |f| {
         draw(f, c, route, st.camera.moving())
     });
@@ -721,8 +985,8 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
             [0.735, 0.075, 0.963, 0.85],
             &[
                 ("KM/H", &speed),
-                ("PLAN UTC", &wall(c.stop().0.planned)),
-                ("TIME UTC", &wall(c.time)),
+                ("PLAN UTC", &c.wall(c.stop().0.planned)),
+                ("TIME UTC", &c.wall(c.time)),
             ],
         );
         return compact(buf, r, c);
@@ -730,28 +994,32 @@ pub(super) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     display::header(
         buf,
         r,
-        "FINTRAFFIC   /   IC 945   /   HELSINKI TO TURKU   /   DEC 2026",
+        &format!(
+            "FINTRAFFIC   /   {}   /   {}   /   DEC 2026",
+            c.train(),
+            PLACES[usize::from(c.service)].name.to_uppercase()
+        ),
         &format!(
             "{}   {} UTC   /   {}   /   {}",
             DAYS[c.day],
-            wall(c.time),
-            NAMES[c.stop().0.station],
+            c.wall(c.time),
+            c.data().stations[c.stop().0.station].name,
             display::mode(c.tour)
         ),
         &c.delays(),
     );
-    labels(buf, a, c);
+    labels(buf, a, c, route);
     display::footer(
         buf,
         r,
         "STOP LOG OFFSET IN MM:SS   /   NEAREST GPS FIX WITHIN 7 S   /   DIGITRAFFIC CC BY 4.0",
     );
 }
-fn log_pick(p: Pt, aspect: f32) -> Option<Pick> {
+fn log_pick(c: Ctrl, p: Pt, aspect: f32) -> Option<Pick> {
     (0..3)
         .flat_map(|day| {
-            trip(day).stops.iter().enumerate().map(move |(i, s)| {
-                let (x, y) = log_pt(day, *s);
+            c.trip(day).stops.iter().enumerate().map(move |(i, s)| {
+                let (x, y) = log_pt(c, day, *s);
                 (Pick::Log(day, i), ((x - p.0) * aspect).hypot(y - p.1))
             })
         })
@@ -764,17 +1032,21 @@ fn pick_norm(c: Ctrl, route: Route, p: Pt, aspect: f32) -> Option<Pick> {
         return Some(Pick::Day((u * 3.) as usize));
     }
     if let Some((u, _)) = STAGE.hit(p) {
-        return Some(Pick::Stop(first_event((u * 7.) as usize)));
+        return Some(Pick::Stop(first_event(
+            (u * c.data().stations.len() as f32) as usize,
+        )));
     }
     if let Some((u, _)) = PLOT.hit(p) {
         return Some(if c.compare {
-            log_pick(p, aspect).unwrap_or_else(|| Pick::Stop(first_event((u * 7.) as usize)))
+            log_pick(c, p, aspect).unwrap_or_else(|| {
+                Pick::Stop(first_event((u * c.data().stations.len() as f32) as usize))
+            })
         } else {
-            Pick::Time((u * f32::from(SPAN)).round() as u16)
+            Pick::Time((u * f32::from(c.data().span)).round() as u16)
         });
     }
     MAP.hit(p)?;
-    trip(c.day)
+    c.trip(c.day)
         .fixes
         .iter()
         .map(|f| {
@@ -790,7 +1062,7 @@ pub(super) fn pick(hit: display::Hit, st: &SceneState) -> Option<Pick> {
     let h = f32::from(hit.area.height);
     let p = hit.point;
     let c = Ctrl::read(st).resolved(st.tick);
-    pick_norm(c, Route::new(c, st.camera), p, 0.5 * w / h)
+    pick_norm(c, Route::new(c, st.camera, hit.area), p, 0.5 * w / h)
 }
 
 #[cfg(test)]
@@ -799,10 +1071,10 @@ mod tests {
     #[test]
     fn official_stop_log_survives_a_real_terminal_gps_gap() {
         assert_eq!(
-            archive().trips.each_ref().map(|t| t.fixes.len()),
+            archive()[0].trips.each_ref().map(|t| t.fixes.len()),
             [717, 676, 743]
         );
-        for t in &archive().trips {
+        for t in &archive()[0].trips {
             assert!(t.fixes.windows(2).all(|a| a[1].t > a[0].t));
             assert!(
                 t.fixes
@@ -812,13 +1084,79 @@ mod tests {
         }
         let mut c = Ctrl::default();
         assert_eq!(c.stop().0.delta(), 482);
-        assert_eq!(wall(c.time), "07:43:02");
+        assert_eq!(c.wall(c.time), "07:43:02");
+        assert_eq!(
+            c.time_ticks().collect::<Vec<_>>(),
+            [0, 1500, 3300, 5100, 6900]
+        );
         c.set(Pick::Day(1), 0);
         c.set(Pick::Stop(11), 0);
         assert_eq!(c.stop().0.delta(), 12);
-        assert_eq!(wall(c.time), "08:39:12");
-        assert_eq!(trip(1).fixes.last().unwrap().t + 59, c.time);
+        assert_eq!(c.wall(c.time), "08:39:12");
+        assert_eq!(c.trip(1).fixes.last().unwrap().t + 59, c.time);
         assert!(c.fix().is_none());
+    }
+
+    #[test]
+    fn tracking_selects_oulu_and_retains_daily_train_types() {
+        let snapshots = std::collections::BTreeMap::new();
+        let mut track = crate::tracking::Tracking::default();
+        track.place = 1;
+        let mut c = Ctrl::read(&SceneState::demo_for_test(&snapshots, &track));
+        assert_eq!(c.train(), "S 21");
+        c.action(WidgetOp::Tab(1), 0);
+        c.action(WidgetOp::Verb, 0);
+        track.observatory = super::super::Control::RailReplay(c);
+        let c = Ctrl::read(&SceneState::demo_for_test(&snapshots, &track));
+        assert_eq!(c.train(), "IC 21");
+        assert_eq!(c.wall(c.time), "10:08:00");
+        assert_eq!(c.data().stations[c.stop().0.station].name, "Oulu");
+    }
+
+    fn verify_trip(c: Ctrl, area: Rect) {
+        let route = Route::new(c, Default::default(), area);
+        let trip = c.trip(c.day);
+        assert_eq!(trip.stops.len(), 2 * c.data().stations.len() - 2);
+        assert!(trip.fixes.windows(2).all(|f| f[0].t < f[1].t));
+        for &fix in &trip.fixes {
+            assert!(MAP.hit(route.fix(fix)).is_some());
+            assert!((0.0..=1.0).contains(&c.speed_y(fix.kmh)));
+        }
+        for (i, &stop) in trip.stops.iter().enumerate() {
+            assert!(stop.actual <= c.data().span);
+            let p = STAGE.pt(c.station_u(stop.station), 0.5);
+            assert_eq!(
+                pick_norm(c, route, p, 1.5),
+                Some(Pick::Stop(first_event(stop.station)))
+            );
+            assert_eq!(
+                log_pick(c, log_pt(c, c.day, stop), 1.5),
+                Some(Pick::Log(c.day, i))
+            );
+        }
+    }
+
+    #[test]
+    fn route_scales_and_picks_fit_all_runs() {
+        let area = Rect::new(0, 0, 120, 40);
+        let mut c = Ctrl::default();
+        for (service, place) in PLACES.iter().enumerate() {
+            c.locate(service);
+            assert_eq!(c.log_index(), c.middle());
+            let (lat, lon) = place.coordinates.unwrap();
+            assert_eq!(
+                (lon as f32, lat as f32),
+                c.data().stations[c.stop().0.station].point
+            );
+            for day in 0..3 {
+                c.set(Pick::Day(day), 0);
+                for compare in [false, true] {
+                    c.compare = compare;
+                    verify_trip(c, area);
+                    compact(&mut Buffer::empty(area), area, c);
+                }
+            }
+        }
     }
 
     #[test]
@@ -826,8 +1164,8 @@ mod tests {
         let mut c = Ctrl::default();
         let p = pick_norm(
             c,
-            Route::new(c, Default::default()),
-            STAGE.pt(station_u(6), 0.4),
+            Route::new(c, Default::default(), Rect::new(0, 0, 120, 40)),
+            STAGE.pt(c.station_u(6), 0.4),
             1.5,
         )
         .unwrap();
@@ -837,23 +1175,28 @@ mod tests {
         c.action(WidgetOp::Tour, 10);
         assert_eq!(c.resolved(13).time, c.time + 10);
         assert_eq!(
-            pick_norm(c, Route::new(c, Default::default()), PLOT.pt(0.5, 0.5), 1.5),
-            Some(Pick::Time(SPAN / 2))
+            pick_norm(
+                c,
+                Route::new(c, Default::default(), Rect::new(0, 0, 120, 40)),
+                PLOT.pt(0.5, 0.5),
+                1.5
+            ),
+            Some(Pick::Time(c.data().span / 2))
         );
         c.action(WidgetOp::View, 13);
         assert_eq!(
             pick_norm(
                 c,
-                Route::new(c, Default::default()),
-                PLOT.pt(station_u(3), 0.91),
+                Route::new(c, Default::default(), Rect::new(0, 0, 120, 40)),
+                PLOT.pt(c.station_u(3), 0.91),
                 1.5
             ),
             Some(Pick::Stop(5))
         );
-        let f = trip(c.day).fixes[40];
-        let route = Route::new(c, OrbitCamera::default());
+        let f = c.trip(c.day).fixes[40];
+        let route = Route::new(c, OrbitCamera::default(), Rect::new(0, 0, 120, 40));
         for day in 0..3 {
-            let p = log_pt(day, trip(day).stops[6]);
+            let p = log_pt(c, day, c.trip(day).stops[6]);
             assert_eq!(pick_norm(c, route, p, 1.5), Some(Pick::Log(day, 6)));
         }
         assert!(matches!(

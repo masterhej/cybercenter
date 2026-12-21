@@ -46,7 +46,7 @@
  ┃▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀┃
  ┃ BIOLOGICAL RADAR ESTIMATES   /   NO SPECIES IDS OR TRACKS   /   BLANKS = UNAVAILABLE                                                                       ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
- 6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ◆ NIGHT MIGRATION RADAR  A/D Radar  W/S 15 min  V Measure  T Tour  F Night  +/- Layer  E Back  R Replace  Esc Back                       ▸ RUN  /  MINT · FULL
+ 6 channels ─p  Eisberg   1/48──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ ◆ NIGHT MIGRATION RADAR  p Places  A/D Radar  W/S 15 min  V Measure  T Tour  F Night  +/- Layer  E Back  R Replace  Esc Back             ▸ RUN  /  MINT · FULL
 
-Styled buffer FNV: ccb2bbfaa3a35860
+Styled buffer FNV: 837ed7ae1f1a595c

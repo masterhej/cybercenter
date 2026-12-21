@@ -129,8 +129,15 @@ fn render_w4(buf: &mut Buffer, r: Rect, kind: Kind, st: &SceneState) {
     }
 }
 
-pub(crate) fn pick_click(kind: Kind, r: Rect, col: u16, row_y: u16) -> Option<ExtClick> {
+pub(crate) fn pick_click(
+    kind: Kind,
+    r: Rect,
+    col: u16,
+    row_y: u16,
+    scene: &SceneState,
+) -> Option<ExtClick> {
     match kind {
+        Kind::GammaLab => crate::gamma_view::pick_click(r, col, row_y, scene),
         Kind::SocketMatrix => crate::sockets_view::pick_click(r, col, row_y),
         Kind::PathPrism => crate::net_recon_view::pick_click(r, col, row_y),
         Kind::PodForge => crate::pod_forge_view::pick_click(r, col, row_y),
@@ -160,7 +167,6 @@ fn pick_click_w4(kind: Kind, r: Rect, col: u16, row_y: u16) -> Option<ExtClick> 
         Kind::CosmicImpact => crate::cosmic_view::pick_click(r, col, row_y),
         Kind::HarborClockwork => crate::harbor_view::pick_click(r, col, row_y),
         Kind::GridHum => crate::grid_hum_view::pick_click(r, col, row_y),
-        Kind::GammaLab => crate::gamma_view::pick_click(r, col, row_y),
         Kind::RfFoundry => crate::rf_view::pick_click(r, col, row_y),
         Kind::DsnNow => crate::dsn_view::pick_click(r, col, row_y),
         Kind::FleetRack => crate::fleet_view::pick_click(r, col, row_y),
@@ -168,8 +174,13 @@ fn pick_click_w4(kind: Kind, r: Rect, col: u16, row_y: u16) -> Option<ExtClick> 
     }
 }
 
-pub(crate) fn item_count(kind: Kind, snaps: &dyn SnapshotLookup) -> usize {
+pub(crate) fn item_count(
+    kind: Kind,
+    snaps: &dyn SnapshotLookup,
+    tracking: Option<&crate::tracking::Tracking>,
+) -> usize {
     match kind {
+        Kind::GammaLab => crate::gamma_view::item_count(snaps, tracking.map_or(0, |t| t.place)),
         Kind::SocketMatrix => crate::sockets_view::item_count(snaps),
         Kind::PathPrism => crate::net_recon_view::item_count(snaps),
         Kind::PodForge => crate::pod_forge_view::item_count(snaps),
@@ -198,7 +209,6 @@ fn item_count_w4(kind: Kind, snaps: &dyn SnapshotLookup) -> usize {
         Kind::EhtArray => crate::eht_view::item_count(),
         Kind::CosmicImpact => crate::cosmic_view::item_count(snaps),
         Kind::HarborClockwork => crate::harbor_view::item_count(snaps),
-        Kind::GammaLab => crate::gamma_view::item_count(snaps),
         Kind::RfFoundry => crate::rf_view::item_count(snaps),
         Kind::DsnNow => crate::dsn_view::item_count(snaps),
         Kind::FleetRack => crate::fleet_view::item_count(snaps),
@@ -306,8 +316,8 @@ fn source_guide_w4(kind: Kind) -> Option<(&'static str, &'static str)> {
             "Oulu/NMDB multi-rigidity neutron monitor count rates paired with a 19-tank Pierre Auger 25 ns air-shower Cherenkov cascade.",
         ),
         Kind::HarborClockwork => (
-            "https://meri.digitraffic.fi/api/ais/v1/locations",
-            "Fintraffic AIS positions and vessel metadata. The quay timeline uses sample visits only in demo mode.",
+            "https://www.digitraffic.fi/en/marine-traffic/ | https://kystdatahuset.kystverket.no/",
+            "Fintraffic and Kystverket AIS. Only the Southern Finland demo includes example quay visits.",
         ),
         Kind::GridHum => (
             "local://audio-capture (pure-Rust Goertzel 50/60 Hz ENF)",
@@ -315,7 +325,7 @@ fn source_guide_w4(kind: Kind) -> Option<(&'static str, &'static str)> {
         ),
         Kind::GammaLab => (
             "https://odlinfo.bfs.de | https://www.imis.bfs.de/ogc/opendata/ows",
-            "German Federal Office for Radiation Protection (BfS) ODL / EURDEP ambient gamma dose-rate stations (μSv/h).",
+            "Hourly ambient gamma dose rate (μSv/h). Bundesamt für Strahlenschutz (BfS), ODL-Info, dl-de/by-2-0. Grouped by state.",
         ),
         Kind::RfFoundry => (
             "tcp://127.0.0.1:1234 (CYBERCENTER_RTL_TCP)",

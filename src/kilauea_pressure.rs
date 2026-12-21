@@ -1,4 +1,4 @@
-//! Synchronized recorded pressure at Fissure 8 and near Kilauea's summit.
+//! Synchronized pressure spectra from pairs of EarthScope infrasound stations.
 use crate::{
     asset_codec::{inflate_zlib, inflate_zlib_str},
     holo::{
@@ -11,6 +11,7 @@ use crate::{
     input::OrbitCamera,
     keymap::WidgetOp,
     palette::Palette,
+    places::Place,
     scenes::SceneState,
     theme::{self, bold, fg, row, write},
 };
@@ -22,10 +23,103 @@ const TAG: u16 = 1011;
 const WINDOWS: usize = 96;
 const BANDS: usize = 116;
 const PULSE: usize = 34;
+// Each 16-minute excerpt starts 335 seconds before its reference marker.
 const EVENT: f32 = 335.0 / 960.0;
 const CATALOG: &str = "USGS CATALOG / INDEPENDENT";
 const EVENT_STAMP: &str = "hv70432927 21:42:35 UTC";
-const SITES: [&str; 2] = ["FIS8", "HLE7"];
+pub(crate) const PLACES: &[Place] = &[
+    Place::new(
+        "kilauea",
+        "Kilauea",
+        "Hawaii, USA",
+        "5L FIS8 + HLE7 / Infrasound / 2018-07-16",
+        URL,
+    )
+    .coords(19.44206, -155.10179)
+    .aliases("Kīlauea Fissure 8 summit"),
+    Place::new(
+        "shishaldin",
+        "Shishaldin",
+        "Alaska, USA",
+        "AV SSLS + SSLN / Infrasound / 2023-09-25",
+        "https://avo.alaska.edu/eruption/shishaldin-2023-07",
+    )
+    .coords(54.76037, -163.99789)
+    .aliases("Unimak Aleutian Islands"),
+    Place::new(
+        "great-sitkin",
+        "Great Sitkin",
+        "Alaska, USA",
+        "AV ADKI + GSMY / Infrasound / 2021-05-26",
+        "https://avo.alaska.edu/eruption/great-sitkin-2021-05",
+    )
+    .coords(51.95248, -176.35034)
+    .aliases("Adak Middle Yoke Creek Aleutian Islands"),
+    Place::new(
+        "pavlof",
+        "Pavlof",
+        "Alaska, USA",
+        "AV HAG + PV6A / Infrasound / 2022-02-24",
+        "https://doi.org/10.1016/j.jvolgeores.2025.108465",
+    )
+    .coords(55.41194, -161.93796)
+    .aliases("Hague Alaska Peninsula"),
+];
+
+struct Record {
+    sites: [&'static str; 2],
+    pair: &'static str,
+    network: &'static str,
+    date: &'static str,
+    start: usize,
+    catalog: &'static str,
+    stamp: &'static str,
+}
+impl Record {
+    fn clock(&self, offset: usize) -> String {
+        let t = self.start + offset;
+        format!("{:02}:{:02}:{:02}", t / 3600, t / 60 % 60, t % 60)
+    }
+}
+const RECORDS: [Record; PLACES.len()] = [
+    Record {
+        sites: ["FIS8", "HLE7"],
+        pair: "FIS8 FISSURE 8  /  HLE7 SUMMIT",
+        network: "5L",
+        date: "2018-07-16",
+        start: 21 * 3600 + 37 * 60,
+        catalog: CATALOG,
+        stamp: EVENT_STAMP,
+    },
+    Record {
+        sites: ["SSLS", "SSLN"],
+        pair: "SSLS SOUTH  /  SSLN NORTH",
+        network: "AV",
+        date: "2023-09-25",
+        start: 13 * 3600 + 34 * 60 + 25,
+        catalog: "AVO REPORT / APPROXIMATE",
+        stamp: "MAIN SIGNAL 13:40 UTC",
+    },
+    Record {
+        sites: ["ADKI", "GSMY"],
+        pair: "ADKI ADAK  /  GSMY MIDDLE YOKE",
+        network: "AV",
+        date: "2021-05-26",
+        start: 4 * 3600 + 58 * 60 + 25,
+        catalog: "AVO REPORT / APPROXIMATE",
+        stamp: "EXPLOSION 05:04 UTC",
+    },
+    Record {
+        sites: ["HAG", "PV6A"],
+        pair: "HAG HAGUE  /  PV6A NORTH 6A",
+        network: "AV",
+        date: "2022-02-24",
+        start: 17 * 3600 + 44 * 60 + 25,
+        catalog: "TAN ET AL. / APPROXIMATE",
+        stamp: "VENT SWITCHING 17:50 UTC",
+    },
+];
+
 type Readings = [[Option<f64>; WINDOWS]; 2];
 
 struct Archive {
@@ -40,47 +134,49 @@ impl Archive {
     }
 }
 
-fn archive() -> &'static Archive {
-    static DATA: OnceLock<Archive> = OnceLock::new();
-    DATA.get_or_init(|| {
+fn archive(place: usize) -> &'static Archive {
+    static DATA: OnceLock<Vec<Archive>> = OnceLock::new();
+    &DATA.get_or_init(|| {
         let raw = inflate_zlib(include_bytes!(concat!(
             env!("OUT_DIR"),
             "/pressure-db10.i16le.zlib"
         )));
-        assert_eq!(raw.len(), 2 * WINDOWS * BANDS * 2);
-        let db10 = raw
-            .as_chunks::<2>()
-            .0
-            .iter()
-            .copied()
-            .map(i16::from_le_bytes)
-            .collect();
+        let bytes = 2 * WINDOWS * BANDS * 2;
+        assert_eq!(raw.len(), RECORDS.len() * bytes);
         let csv = inflate_zlib_str(include_bytes!(concat!(env!("OUT_DIR"), "/rms.csv.zlib")));
-        Archive {
-            db10,
-            rms: parse_rms(&csv),
-        }
-    })
+        let mut rows = csv.lines().skip(1);
+        let data = raw
+            .chunks_exact(bytes)
+            .zip(&RECORDS)
+            .map(|(chunk, record)| Archive {
+                db10: chunk
+                    .as_chunks::<2>()
+                    .0
+                    .iter()
+                    .copied()
+                    .map(i16::from_le_bytes)
+                    .collect(),
+                rms: parse_rms(&mut rows, record),
+            })
+            .collect();
+        assert_eq!(rows.next(), None);
+        data
+    })[place]
 }
 
 // The CSV integrates unrounded powers. Keep all nine decimal places independently.
-fn parse_rms(csv: &str) -> Readings {
+fn parse_rms<'a>(rows: &mut impl Iterator<Item = &'a str>, record: &Record) -> Readings {
     let mut values = [[None; WINDOWS]; 2];
-    let mut rows = [0; 2];
-    for line in csv.lines().skip(1) {
-        let (site, rest) = line.split_once(',').unwrap();
-        let (stamp, pa) = rest.split_once(',').unwrap();
-        let i = SITES.iter().position(|name| *name == site).unwrap();
-        let j = rows[i];
-        assert_eq!(stamp, clock(j * 10));
-        values[i][j] = (!pa.is_empty()).then(|| pa.parse().unwrap());
-        rows[i] += 1;
+    for (site, series) in record.sites.into_iter().zip(&mut values) {
+        for (i, value) in series.iter_mut().enumerate() {
+            let (name, rest) = rows.next().unwrap().split_once(',').unwrap();
+            let (stamp, pa) = rest.split_once(',').unwrap();
+            assert_eq!(name, site);
+            assert_eq!(stamp, record.clock(i * 10));
+            *value = (!pa.is_empty()).then(|| pa.parse().unwrap());
+        }
     }
-    assert_eq!(rows, [WINDOWS; 2]);
     values
-}
-fn clock(offset: usize) -> String {
-    format!("21:{:02}:{:02}", 37 + offset / 60, offset % 60)
 }
 fn hz(i: usize) -> f32 {
     (i + 5) as f32 * 0.1
@@ -104,6 +200,7 @@ pub(crate) enum Pick {
 }
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Ctrl {
+    place: usize,
     site: usize,
     sample: usize,
     band: usize,
@@ -113,6 +210,7 @@ pub(crate) struct Ctrl {
 impl Default for Ctrl {
     fn default() -> Self {
         Self {
+            place: 0,
             site: 1,
             sample: PULSE,
             band: 1,
@@ -122,6 +220,19 @@ impl Default for Ctrl {
     }
 }
 impl Ctrl {
+    fn record(self) -> &'static Record {
+        &RECORDS[self.place]
+    }
+    fn archive(self) -> &'static Archive {
+        archive(self.place)
+    }
+    fn title(self) -> String {
+        format!(
+            "{} PRESSURE REPLAY / EARTHSCOPE {}",
+            PLACES[self.place].name.to_ascii_uppercase(),
+            self.record().network
+        )
+    }
     fn resolved(self, tick: u64) -> Self {
         self.tour.map_or(self, |t| Self {
             sample: (self.sample + ((tick.saturating_sub(t) / 10) % WINDOWS as u64) as usize)
@@ -326,7 +437,8 @@ fn angles(cam: OrbitCamera) -> (i16, i16) {
 
 fn params(c: Ctrl, cam: OrbitCamera) -> u64 {
     let (yaw, pitch) = angles(cam);
-    (u64::from(yaw as u16) << 16)
+    ((c.place as u64) << 32)
+        | (u64::from(yaw as u16) << 16)
         | (u64::from(pitch as u16) << 8)
         | ((c.site as u64) << 1)
         | u64::from(c.detail)
@@ -394,7 +506,7 @@ impl Stage {
         };
         // The highlighted crest is drawn last. A rear ridge can be closer to
         // the center of the same character, especially at grazing angles.
-        if let Some(crest) = self.crest(archive(), c, c.sample, c.band)
+        if let Some(crest) = self.crest(c.archive(), c, c.sample, c.band)
             && project(crest.top) == cell
         {
             return Some(Pick::Cell(c.site, c.sample, c.band));
@@ -407,7 +519,7 @@ impl Stage {
 
     // Only run the native-bin search on clicks. Front ridges win ties.
     fn pick(self, c: Ctrl, p: Pt, a: Rect) -> Option<Pick> {
-        let data = archive();
+        let data = c.archive();
         let mut best = None;
         let mut dist = 0.5;
         for b in 0..BANDS {
@@ -544,7 +656,7 @@ fn marker(f: &mut PixelFb, point: Pt, site: usize, ink: Ink, gain: f32) {
 
 fn reticle(f: &mut PixelFb, stage: Stage, c: Ctrl, k: Inks) {
     let (u, v) = (axis(c.sample, WINDOWS), axis(c.band, BANDS));
-    let data = archive();
+    let data = c.archive();
     let base = stage.point(u, v, 0.);
     line(
         f,
@@ -618,7 +730,7 @@ fn panes(f: &mut PixelFb, c: Ctrl, k: Inks) {
 }
 
 fn traces(f: &mut PixelFb, c: Ctrl, k: Inks) {
-    let data = archive();
+    let data = c.archive();
     let u = axis(c.sample, WINDOWS);
     let tune = freq_axis(hz(c.band));
     line(
@@ -678,7 +790,7 @@ fn draw(f: &mut PixelFb, c: Ctrl, cam: OrbitCamera) {
     };
     cache::get_or_render(f, key, cam.moving(), |f| {
         f.fill_bg(k.night);
-        terrain(f, stage, c, k, archive());
+        terrain(f, stage, c, k, c.archive());
         panes(f, c, k);
         stage25d::draw_chamber_frame(f, k.grid, k.ramp[2]);
     });
@@ -687,10 +799,10 @@ fn draw(f: &mut PixelFb, c: Ctrl, cam: OrbitCamera) {
 }
 
 fn pa(c: Ctrl, site: usize) -> String {
-    archive().rms[site][c.sample].map_or_else(|| "NO DATA".into(), |a| format!("{a:.9} Pa"))
+    c.archive().rms[site][c.sample].map_or_else(|| "NO DATA".into(), |a| format!("{a:.9} Pa"))
 }
 fn db(c: Ctrl, site: usize) -> String {
-    archive()
+    c.archive()
         .power(site, c.sample, c.band)
         .map_or_else(|| "NO DATA".into(), |x| format!("{x:+.1} dB"))
 }
@@ -707,13 +819,14 @@ const STAMP_POS: Pt = (0.357, 0.668);
 
 fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
     let p = theme::pal();
+    let rec = c.record();
     let title = bold(p.secondary);
     let dim = fg(p.muted);
     let (lo, hi) = c.scale();
     label(buf, r, (0.024, 0.021), "01 / ACOUSTIC RELIEF", title);
-    label(buf, r, CATALOG_POS, CATALOG, bold(p.warn));
+    label(buf, r, CATALOG_POS, rec.catalog, bold(p.warn));
     label(buf, r, (0.710, 0.103), "02 / 10s PSD SLICE", title);
-    for (i, site) in SITES.into_iter().enumerate() {
+    for (i, site) in rec.sites.into_iter().enumerate() {
         let style = if i == c.site { bold(p.text) } else { dim };
         label(buf, r, TABS.pt(0.14 + i as f32 * 0.5, 0.37), site, style);
     }
@@ -726,7 +839,7 @@ fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
     }
     label(buf, r, (0.70, 0.488), "Hz", dim);
     label(buf, r, (0.026, 0.668), "03 / 10s LOG RMS Pa", title);
-    label(buf, r, STAMP_POS, EVENT_STAMP, bold(p.warn));
+    label(buf, r, STAMP_POS, rec.stamp, bold(p.warn));
     for a in [0.1, 1., 10.] {
         let y = TRACE.pt(0., rms_y(a)).1;
         label(buf, r, (0.012, y - 0.012), &format!("{a}"), dim);
@@ -736,12 +849,12 @@ fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
         label(
             buf,
             r,
-            (x - 2. / f32::from(r.width), 0.957),
-            &clock(d)[..5],
+            (x - 4. / f32::from(r.width), 0.957),
+            &rec.clock(d),
             dim,
         );
     }
-    let site = SITES[c.site];
+    let site = rec.sites[c.site];
     for (y, s, style) in [
         (0.627, scale_label(c), dim),
         (0.685, format!("{site} / {:.1} Hz", hz(c.band)), title),
@@ -778,17 +891,21 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
 }
 
 fn state(st: &SceneState) -> Ctrl {
-    st.tracking
-        .map(|t| t.kilauea_pressure)
-        .unwrap_or_default()
-        .resolved(st.tick)
+    let mut c = st.tracking.map(|t| t.kilauea_pressure).unwrap_or_default();
+    let place = crate::places::index(st);
+    if place < RECORDS.len() {
+        c.place = place;
+    }
+    c.resolved(st.tick)
 }
 
 const KEYS: &str = "A/D Time  W/S Hz  F Station  V dB Scale  T Tour";
 fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
     let p = theme::pal();
-    let site = SITES[c.site];
-    let stamp = clock(c.sample * 10);
+    let rec = c.record();
+    let site = rec.sites[c.site];
+    let stamp = rec.clock(c.sample * 10);
+    let date = rec.date;
     let freq = format!("{:.1} Hz", hz(c.band));
     let power = db(c, c.site);
     let pressure = pa(c, c.site);
@@ -800,43 +917,47 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
             power,
             format!("RMS {pressure}"),
             "dB re 1 Pa^2/Hz".into(),
-            "2018-07-16 UTC / 10s".into(),
+            format!("{date} UTC / 10s"),
             scale_label(c),
-            CATALOG.into(),
-            EVENT_STAMP.into(),
+            rec.catalog.into(),
+            rec.stamp.into(),
         ]
     } else if r.width < 58 {
         vec![
-            format!("KILAUEA / {site} / {}", lock(c)),
-            format!("2018-07-16 {stamp} UTC / 10s"),
+            format!(
+                "{} / {site} / {}",
+                PLACES[c.place].name.to_ascii_uppercase(),
+                lock(c)
+            ),
+            format!("{date} {stamp} UTC / 10s"),
             format!("{freq} / {power}"),
             "dB re 1 Pa^2/Hz".into(),
             format!("RMS {pressure}"),
             scale_label(c),
-            CATALOG.into(),
-            EVENT_STAMP.into(),
-            format!("{} RMS {}", SITES[peer], pa(c, peer)),
+            rec.catalog.into(),
+            rec.stamp.into(),
+            format!("{} RMS {}", rec.sites[peer], pa(c, peer)),
             "A/D Time  W/S Hz  F Station".into(),
             "V dB Scale  T Tour".into(),
         ]
     } else {
         vec![
-            format!("KILAUEA PRESSURE REPLAY / EARTHSCOPE 5L / {}", lock(c)),
-            format!("2018-07-16 {stamp} UTC / 10s / {site}"),
+            format!("{} / {}", c.title(), lock(c)),
+            format!("{date} {stamp} UTC / 10s / {site}"),
             format!("{freq} / {power} re 1 Pa^2/Hz"),
             format!(
                 "{site} RMS {pressure} / {} RMS {}",
-                SITES[peer],
+                rec.sites[peer],
                 pa(c, peer)
             ),
-            format!("{CATALOG} / {EVENT_STAMP}"),
+            format!("{} / {}", rec.catalog, rec.stamp),
             format!("0.5-12.0 Hz / {}", scale_label(c)),
             KEYS.into(),
         ]
     };
     let mut y = 0;
     for s in rows {
-        let style = if s == CATALOG || s.contains("hv70432927") {
+        let style = if s == rec.catalog || s.contains(rec.stamp) {
             bold(p.warn)
         } else {
             fg(p.text)
@@ -856,12 +977,13 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         return;
     }
     let c = state(st);
+    let rec = c.record();
     if let Some((info, area)) = holo::grid::compact(r, st, canvas(r)) {
         compact(buf, info, c);
         panel(buf, area, c, st.camera);
         let pal = theme::pal();
         for i in [c.site, 1 - c.site] {
-            let site = SITES[i];
+            let site = rec.sites[i];
             let l = TABS.pt(i as f32 / 2., 0.).0;
             let r = TABS.pt((i + 1) as f32 / 2., 0.).0;
             holo::grid::tag(
@@ -872,7 +994,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
                 if i == c.site { pal.primary } else { pal.muted },
             );
         }
-        let rms = archive().rms[c.site][c.sample]
+        let rms = c.archive().rms[c.site][c.sample]
             .map_or_else(|| "NO DATA".to_owned(), |n| format!("{n:.3} Pa"));
         holo::grid::legend(buf, area, [RAIL.0, 0.65, RAIL.2, RAIL.3], &[("RMS", &rms)]);
         return;
@@ -886,16 +1008,17 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     write(
         buf,
         row(r, 0),
-        " KILAUEA PRESSURE REPLAY / EARTHSCOPE 5L    FIS8 FISSURE 8  /  HLE7 SUMMIT",
+        &format!(" {}    {}", c.title(), rec.pair),
         bold(p.secondary),
     );
     write(
         buf,
         row(r, 1),
         &format!(
-            " 2018-07-16 {} UTC / 10s / {} / {}    0.5 Hz FRONT  >  12.0 Hz REAR",
-            clock(c.sample * 10),
-            SITES[c.site],
+            " {} {} UTC / 10s / {} / {}    0.5 Hz FRONT  >  12.0 Hz REAR",
+            rec.date,
+            rec.clock(c.sample * 10),
+            rec.sites[c.site],
             lock(c)
         ),
         fg(p.muted),
@@ -904,11 +1027,13 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         buf,
         row(r, 2),
         &format!(
-            " {:.1} Hz {} {} re 1 Pa^2/Hz   RMS  FIS8 {}  HLE7 {}",
+            " {:.1} Hz {} {} re 1 Pa^2/Hz   RMS  {} {}  {} {}",
             hz(c.band),
-            SITES[c.site],
+            rec.sites[c.site],
             db(c, c.site),
+            rec.sites[0],
             pa(c, 0),
+            rec.sites[1],
             pa(c, 1)
         ),
         bold(p.primary),
@@ -933,8 +1058,9 @@ fn pick_at(a: Rect, x: u16, y: u16, c: Ctrl, cam: OrbitCamera) -> Option<Pick> {
         axis(x.into(), a.width.into()),
         axis(y.into(), a.height.into()),
     );
+    let rec = c.record();
     let event = Pick::Time(index(EVENT, WINDOWS));
-    if on_label(a, x, y, CATALOG_POS, CATALOG) || on_label(a, x, y, STAMP_POS, EVENT_STAMP) {
+    if on_label(a, x, y, CATALOG_POS, rec.catalog) || on_label(a, x, y, STAMP_POS, rec.stamp) {
         return Some(event);
     }
     if let Some((u, _)) = TABS.hit(p) {
@@ -972,7 +1098,7 @@ mod tests {
 
     #[test]
     fn native_archive_and_window_starts_are_exact() {
-        let data = archive();
+        let data = archive(0);
         assert_eq!(URL, "https://doi.org/10.7914/SN/5L_2018");
         assert_eq!(data.db10.len(), 2 * 96 * 116);
         assert!(!data.db10.contains(&i16::MIN));
@@ -980,7 +1106,7 @@ mod tests {
         assert_eq!((hz(0), hz(BANDS - 1)), (0.5, 12.));
         assert_eq!(data.power(0, 0, 0), Some(-2.7));
         assert_eq!(data.power(1, 95, 115), Some(-48.4));
-        assert_eq!(clock(PULSE * 10), "21:42:40");
+        assert_eq!(RECORDS[0].clock(PULSE * 10), "21:42:40");
         assert_eq!(data.power(1, PULSE, 1), Some(29.2));
         assert_eq!(data.rms[0][PULSE], Some(0.938832597));
         assert_eq!(data.rms[1][PULSE], Some(17.426875603));
@@ -991,10 +1117,49 @@ mod tests {
     }
 
     #[test]
+    fn alaska_records_follow_place_in_both_renderers_and_reference_picks() {
+        let snapshots = std::collections::BTreeMap::new();
+        let mut keys = std::collections::HashSet::new();
+        keys.insert(params(Ctrl::default(), OrbitCamera::default()));
+        for (place, name, rms, db, time) in [
+            (1, "SHISHALDIN", 1.825633488, 5.3, "13:40:15"),
+            (2, "GREAT SITKIN", 5.739200165, 20.6, "05:04:15"),
+            (3, "PAVLOF", 0.054844135, -39.3, "17:50:15"),
+        ] {
+            let mut tracking = crate::tracking::Tracking::default();
+            tracking.place = place;
+            tracking.kilauea_pressure.action(WidgetOp::Tab(1), 0);
+            let mut st = SceneState::demo_for_test(&snapshots, &tracking);
+            let c = state(&st);
+            assert!(keys.insert(params(c, st.camera)));
+            assert_eq!(c.archive().rms[1][35], Some(rms));
+            assert_eq!(c.archive().power(1, 35, 1), Some(db));
+            assert!(!c.archive().db10.contains(&i16::MIN));
+            assert!(c.archive().rms.iter().flatten().all(Option::is_some));
+            let r = Rect::new(0, 0, 88, 25);
+            for ascii in [true, false] {
+                st.ascii = ascii;
+                holo::begin_frame(Default::default(), ascii, false, false);
+                let mut buf = Buffer::empty(r);
+                render(&mut buf, r, &st);
+                let output = text(&buf);
+                for value in [name, time, c.record().date, c.record().stamp, &pa(c, 1)] {
+                    assert!(output.contains(value), "{value}");
+                }
+            }
+            let (x, y) = cell(canvas(r).unwrap(), STAMP_POS);
+            assert_eq!(pick(r, x, y, &st), Some(Pick::Time(33)));
+        }
+        assert_eq!(RECORDS[2].clock(0), "04:58:25");
+        assert_eq!(RECORDS[2].clock(335), "05:04:00");
+        assert_eq!(keys.len(), PLACES.len());
+    }
+
+    #[test]
     fn sentinel_breaks_both_adjacent_segments_without_erasing_zero() {
         let mut data = Archive {
-            db10: archive().db10.clone(),
-            rms: archive().rms,
+            db10: archive(0).db10.clone(),
+            rms: archive(0).rms,
         };
         data.db10[2 * BANDS] = i16::MIN;
         data.db10[3 * BANDS] = 0;
@@ -1049,8 +1214,8 @@ mod tests {
         let tracking = crate::tracking::Tracking::default();
         let st = SceneState::demo_for_test(&snapshots, &tracking);
         assert_eq!(EVENT, axis(33, WINDOWS));
-        assert_eq!(clock(335), "21:42:35");
-        assert_eq!(clock(index(EVENT, WINDOWS) * 10), "21:42:30");
+        assert_eq!(RECORDS[0].clock(335), "21:42:35");
+        assert_eq!(RECORDS[0].clock(index(EVENT, WINDOWS) * 10), "21:42:30");
         for w in [88, 99, 120, 256] {
             let r = Rect::new(4, 5, w, 30);
             let a = canvas(r).unwrap();
@@ -1141,7 +1306,7 @@ mod tests {
         let c = state(&st);
         let r = Rect::new(3, 4, 260, 85);
         let a = canvas(r).unwrap();
-        let crest = |stage: Stage| stage.crest(archive(), c, c.sample, c.band).unwrap();
+        let crest = |stage: Stage| stage.crest(archive(0), c, c.sample, c.band).unwrap();
         let home = crest(Stage::new(st.camera)).top;
         for (yaw_off, pitch_off) in [(0.83, 0.), (0., 0.36), (-2., -1.), (2., 2.)] {
             st.camera = OrbitCamera {

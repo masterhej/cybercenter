@@ -10,9 +10,9 @@ mod coastal;
 pub mod containers;
 pub mod cosmic;
 pub mod ct_logs;
-mod dart;
+pub(crate) mod dart;
 mod drap;
-mod drifters;
+pub(crate) mod drifters;
 pub mod dsn;
 mod earth_epic;
 mod earth_rotation;
@@ -21,7 +21,7 @@ mod fireballs;
 pub mod fleet;
 mod flights;
 pub mod gamma;
-mod grid;
+pub(crate) mod grid;
 pub mod harbor;
 #[cfg_attr(
     not(test),
@@ -34,7 +34,7 @@ mod http;
 pub mod kev;
 pub mod lan;
 pub mod log_radar;
-mod magnetometer;
+pub(crate) mod magnetometer;
 pub mod mempool;
 pub mod net_recon;
 pub mod ocean_ais;
@@ -50,11 +50,11 @@ mod wave;
 pub mod whodis;
 pub(crate) use grid::PERIOD as GRID_PERIOD;
 mod radar;
-mod river;
+pub(crate) mod river;
 mod satellites;
 mod seismology;
 mod solar;
-mod sounding;
+pub(crate) mod sounding;
 mod stocks;
 mod threats;
 mod weather;
@@ -259,6 +259,8 @@ fn write_cache(file: impl Write, entry: &FeedEntry) -> io::Result<()> {
 #[derive(Clone, PartialEq, Eq)]
 struct Binding {
     instance: String,
+    // A shared upstream observation may cover several independent views.
+    place: usize,
     key: String,
     provider: &'static str,
     interval: u64,
@@ -351,6 +353,7 @@ pub struct FeedManager {
     publish_all: bool,
     dirty_entries: HashSet<String>,
     active_instances: Option<HashSet<String>>,
+    provider_selection: HashMap<String, Option<&'static str>>,
     cache_dir: Option<PathBuf>,
     cache_writes: u8,
 }
@@ -387,6 +390,7 @@ impl FeedManager {
             publish_all: true,
             dirty_entries: HashSet::new(),
             active_instances: None,
+            provider_selection: HashMap::new(),
             cache_dir,
             cache_writes: 0,
         }
@@ -396,6 +400,22 @@ impl FeedManager {
     /// cached entries for all widgets on the dashboard.
     pub fn set_active_instances(&mut self, ids: impl IntoIterator<Item = String>) {
         self.active_instances = Some(ids.into_iter().collect());
+        self.provider_selection.clear();
+    }
+
+    /// Narrow a multi-feed widget to one receiver, or suspend both for
+    /// an offline replay. Keep cached reports available on a return visit.
+    pub(crate) fn select_provider(&mut self, id: &str, provider: Option<&'static str>) {
+        self.provider_selection.insert(id.to_owned(), provider);
+    }
+
+    #[cfg(test)]
+    pub(crate) fn active_providers(&self, id: &str) -> Vec<&'static str> {
+        self.bindings
+            .iter()
+            .filter(|b| b.instance == id && self.is_binding_active(b))
+            .map(|b| b.provider)
+            .collect()
     }
 
     #[cfg(test)]
@@ -409,6 +429,10 @@ impl FeedManager {
         self.active_instances
             .as_ref()
             .is_none_or(|active| active.contains(&binding.instance))
+            && self
+                .provider_selection
+                .get(&binding.instance)
+                .is_none_or(|&provider| provider == Some(binding.provider))
     }
 
     /// Configure only widgets on the currently visible dashboard.
@@ -635,6 +659,9 @@ impl FeedManager {
                 }
                 let mut snapshot = entry.snapshot.clone()?;
                 snapshot.id = format!("{}:{}", binding.instance, binding.provider);
+                if binding.provider == "drifters" {
+                    drifters::bind_sector(&mut snapshot, binding.place);
+                }
                 Some(snapshot)
             })
             .collect()
@@ -1027,6 +1054,7 @@ fn bindings_for(widget: &Widget, credentials: &Credentials) -> Vec<Binding> {
         .iter()
         .map(|&provider| Binding {
             instance: widget.id.clone(),
+            place: config.provider_place,
             key: format!(
                 "{provider}:{}",
                 signature(&config, widget.probe.as_ref(), provider)
@@ -1141,13 +1169,13 @@ fn fetch(agent: &ureq::Agent, job: &Job) -> Result<Acquired, FeedError> {
         "exoplanets" => exoplanets::fetch(agent),
         "fireballs" => fireballs::fetch(agent),
         "flyby" => close_approaches::fetch(agent),
-        "magnetometer" => magnetometer::fetch(agent),
-        "dart" => dart::fetch(agent).map(|arr| {
+        "magnetometer" => magnetometer::fetch_at(agent, job.config.provider_place),
+        "dart" => dart::fetch_at(agent, job.config.provider_place).map(|arr| {
             let mut s = snapshot("dart", "NOAA NDBC DART", now());
             s.dart = Some(arr);
             acquired(s)
         }),
-        "sounding" => sounding::fetch(agent).map(|cat| {
+        "sounding" => sounding::fetch_at(agent, job.config.provider_place).map(|cat| {
             let mut s = snapshot("sounding", "IEM RAOB 00Z/12Z", now());
             s.sounding = Some(cat);
             acquired(s)
@@ -1158,7 +1186,7 @@ fn fetch(agent: &ureq::Agent, job: &Job) -> Result<Acquired, FeedError> {
             acquired(s)
         }),
         "coastal" => coastal::fetch(agent, coastal::station(&job.config)),
-        "grid" => grid::fetch(agent),
+        "grid" => grid::fetch_at(agent, job.config.provider_place),
         "river" => river::fetch(agent, river::station(&job.config)),
         "air" => air::fetch(agent, &job.config.cities),
         "service-status" => service_status::fetch(agent, &job.config),
@@ -1170,6 +1198,15 @@ fn fetch(agent: &ureq::Agent, job: &Job) -> Result<Acquired, FeedError> {
             crate::probe::fetch(agent, &spec)
                 .map(acquired)
                 .map_err(FeedError::new)
+        }
+        "harbor" => {
+            let index = job.config.provider_place;
+            let mut s = snapshot("harbor", harbor::source_at(index), now());
+            let capture = harbor::fetch_live_at(agent, index);
+            s.ext = Some(Arc::new(crate::model::ExtPayload::Harbor(Arc::new(
+                capture,
+            ))));
+            Ok(acquired(s))
         }
         other => fetch_ext(agent, other),
     }
@@ -1256,6 +1293,13 @@ fn fetch_ocean_ais(agent: &ureq::Agent, provider: &str) -> Result<Acquired, Feed
 fn fetch_ext(agent: &ureq::Agent, provider: &str) -> Result<Acquired, FeedError> {
     if matches!(provider, "ocean_ais" | "baltic_ais") {
         return fetch_ocean_ais(agent, provider);
+    }
+    if provider == "gamma_lab" {
+        let data = gamma::fetch_live(agent)
+            .ok_or_else(|| FeedError::new("BfS hourly station observations unavailable"))?;
+        let mut s = snapshot(provider, "BfS ODL / 1h gamma", data.last_observed());
+        s.ext = Some(Arc::new(crate::model::ExtPayload::Gamma(Arc::new(data))));
+        return Ok(acquired(s));
     }
     if let Some(res) = fetch_ext_w2(provider)
         .or_else(|| fetch_ext_w3(agent, provider))
@@ -1345,14 +1389,6 @@ fn fetch_ext_w4(agent: &ureq::Agent, provider: &str) -> Option<Acquired> {
             "NMDB OULU + PIERRE AUGER",
             ExtPayload::Cosmic(Arc::new(cosmic::fetch_live(agent))),
         ),
-        "harbor" => (
-            "FINTRAFFIC BALTIC AIS",
-            ExtPayload::Harbor(Arc::new(harbor::fetch_live(agent))),
-        ),
-        "gamma_lab" => (
-            "BfS ODL / EURDEP GAMMA",
-            ExtPayload::Gamma(Arc::new(gamma::fetch_live(agent))),
-        ),
         "rf_foundry" => (
             "SDR rtl_tcp / WIDEBAND I/Q",
             ExtPayload::RfFoundry(Arc::new(rf_sdr::collect_live())),
@@ -1390,6 +1426,10 @@ pub(crate) fn demo_ext(key: &str, snap: &mut Snapshot) {
         .or_else(|| demo_ext_w3(key))
         .or_else(|| demo_ext_w4(key))
     {
+        if let crate::model::ExtPayload::Gamma(gamma) = &*p {
+            snap.observed = gamma.last_observed();
+            snap.source = "BfS ODL / 1h gamma / archive".into();
+        }
         snap.ext = Some(p);
     }
 }
@@ -1398,7 +1438,7 @@ fn demo_ext_w4(key: &str) -> Option<Arc<crate::model::ExtPayload>> {
     use crate::model::ExtPayload;
     Some(match key {
         "cosmic_impact" => cached_demo!(Cosmic, cosmic::demo_cosmic()),
-        "harbor" => cached_demo!(Harbor, harbor::demo_harbor()),
+        "harbor" => cached_demo!(Harbor, harbor::demo_harbor_at(0)),
         "gamma_lab" => cached_demo!(Gamma, gamma::demo_gamma()),
         "rf_foundry" => cached_demo!(RfFoundry, rf_sdr::demo_rf_foundry()),
         "dsn_now" => cached_demo!(Dsn, dsn::demo_dsn()),
@@ -1454,6 +1494,7 @@ fn interval(
         }
         "weather" | "air" => config.refresh.weather.max(900),
         "radar" => config.refresh.radar.max(600),
+        "coastal" if coastal::station(config).contains('-') => 600,
         "coastal" => 360,
         "grid" => 600,
         "river" => 600,
@@ -1703,6 +1744,12 @@ fn acquired(snapshot: Snapshot) -> Acquired {
     }
 }
 
+fn place_signature(kind: Kind, config: &Config) -> String {
+    crate::places::list(kind)
+        .get(config.provider_place)
+        .map_or_else(String::new, |p| p.id.into())
+}
+
 fn signature(config: &Config, probe: Option<&crate::probe::ProbeSpec>, id: &str) -> String {
     match id {
         "stocks" => format!("{:?}", config.symbols),
@@ -1714,6 +1761,13 @@ fn signature(config: &Config, probe: Option<&crate::probe::ProbeSpec>, id: &str)
         "coastal" => coastal::station(config).into(),
         "river" => river::station(config).into(),
         "wave" => wave::station(config).into(),
+        "grid" if config.provider_place > 0 => place_signature(Kind::GridPulse, config),
+        "harbor" => place_signature(Kind::HarborClockwork, config),
+        "magnetometer" => place_signature(Kind::Magnetometer, config),
+        "sounding" => place_signature(Kind::SoundingDesk, config),
+        "dart" => place_signature(Kind::DartTsunami, config),
+        // The old cache held four tracks weighted toward the Atlantic.
+        "drifters" => "sbd-global-v1".into(),
         "releases" => crate::config::release_repositories(&config.release_repos).join(","),
         "service-status" => {
             let ids = crate::config::status_targets(&config.status_services);
@@ -1792,6 +1846,35 @@ fn interpolate(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn places_share_only_matching_station_or_array_jobs() {
+        use crate::places;
+        let creds = Credentials::default();
+        for kind in [
+            Kind::RiverGauge,
+            Kind::WaveWatch,
+            Kind::Coastal,
+            Kind::HarborClockwork,
+            Kind::Magnetometer,
+            Kind::SoundingDesk,
+            Kind::DartTsunami,
+            Kind::GridPulse,
+        ] {
+            let mut keys = std::collections::HashSet::new();
+            for (index, place) in places::list(kind).iter().enumerate() {
+                let mut widget = Widget::new(kind, &Config::default());
+                places::Choice { kind, index }.apply(&mut widget);
+                let a = bindings_for(&widget, &creds);
+                assert_eq!(a.len(), 1, "{kind:?}");
+                assert!(keys.insert(a[0].key.clone()), "{kind:?} {}", place.id);
+                widget.id = crate::config::new_id();
+                let b = bindings_for(&widget, &creds);
+                assert_eq!(a[0].key, b[0].key);
+                assert_ne!(a[0].instance, b[0].instance);
+            }
+        }
+    }
+
     #[test]
     fn status_decks_keep_default_cache_key_and_separate_custom_sets() {
         let mut config = crate::config::Config::default();

@@ -19,8 +19,8 @@ use data::{N, bins, captures, edges};
 use ratatui::{buffer::Buffer, layout::Rect, style::Style};
 use stage25d::lerp_rgb;
 
-#[allow(dead_code)] // Station link for the scene host.
-pub(crate) const URL: &str = "https://www.ndbc.noaa.gov/station_page.php?station=46026";
+mod places;
+pub(crate) use places::PLACES;
 const TAG: u16 = 1007;
 type Pt = (f32, f32);
 type Ink = [u8; 3];
@@ -81,6 +81,7 @@ pub(crate) enum Pick {
 }
 #[derive(Clone, Copy, Debug)]
 pub(crate) struct Ctrl {
+    station: usize,
     capture: usize,
     index: usize,
     bin: usize,
@@ -90,8 +91,9 @@ pub(crate) struct Ctrl {
 }
 impl Default for Ctrl {
     fn default() -> Self {
-        let (i, j) = Self::reference(1);
+        let (i, j) = Self::reference(0, 1);
         Self {
+            station: 0,
             capture: 1,
             index: i,
             bin: j,
@@ -102,13 +104,41 @@ impl Default for Ctrl {
     }
 }
 impl Ctrl {
+    pub(crate) fn station(&self) -> &str {
+        PLACES[self.station].id
+    }
+
+    pub(crate) fn select_station(&mut self, id: &str) {
+        if let Some(i) = PLACES.iter().position(|place| place.id == id)
+            && self.station != i
+        {
+            self.station = i;
+            self.tour = None;
+            (self.index, self.bin) = Self::reference(i, self.capture);
+        }
+    }
+
+    pub(crate) fn url(self) -> String {
+        PLACES[self.station].url.to_owned()
+    }
+
+    fn strength(self, value: f32) -> f32 {
+        let scale = self.cap().ceiling;
+        if self.linear {
+            value / scale
+        } else {
+            value.ln_1p() / scale.ln_1p()
+        }
+    }
+
     pub(crate) fn is_3d(self) -> bool {
         !self.flat
     }
 
     fn params(self, cam: OrbitCamera) -> u64 {
         let angles = if self.is_3d() { cam_key(cam) } else { 0 };
-        (angles << 3)
+        (angles << 16)
+            | ((self.station as u64) << 3)
             | ((self.flat as u64) << 2)
             | ((self.linear as u64) << 1)
             | self.capture as u64
@@ -118,14 +148,14 @@ impl Ctrl {
         f32::from(self.frame().minute) / f32::from(self.cap().span)
     }
 
-    fn cap(self) -> &'static data::Capture {
-        &captures()[self.capture]
+    fn cap(&self) -> &data::Capture {
+        &captures(self.station)[self.capture]
     }
-    fn frame(self) -> &'static data::Frame {
+    fn frame(&self) -> &data::Frame {
         &self.cap().frames[self.index]
     }
-    fn reference(i: usize) -> (usize, usize) {
-        let c = &captures()[i];
+    fn reference(station: usize, i: usize) -> (usize, usize) {
+        let c = &captures(station)[i];
         (c.reference, c.frames[c.reference].peak_bin().unwrap_or(0))
     }
     fn resolved(self, tick: u64) -> Self {
@@ -142,7 +172,7 @@ impl Ctrl {
         match pick {
             Pick::Capture(i) => {
                 self.capture = i.min(1);
-                (self.index, self.bin) = Self::reference(self.capture);
+                (self.index, self.bin) = Self::reference(self.station, self.capture);
             }
             Pick::Bin(i) => self.bin = i.min(N - 1),
             Pick::Sample(i, bin) => {
@@ -261,7 +291,6 @@ const TIME: Pane = Pane(0.083, 0.456, 0.704, 0.503);
 const PLOT: Pane = Pane(0.083, 0.636, 0.704, 0.884);
 const RAIL: Pane = Pane(0.73, 0.05, 0.984, 0.95);
 const CHIPS: Pane = Pane(0.745, 0.848, 0.969, 0.927);
-const MAX_DENSITY: f32 = 90.;
 
 fn hz_u(hz: f32) -> f32 {
     let e = edges();
@@ -270,13 +299,6 @@ fn hz_u(hz: f32) -> f32 {
 fn u_hz(u: f32) -> f32 {
     let e = edges();
     e[0] * (e[N] / e[0]).powf(u)
-}
-fn strength(v: f32, linear: bool) -> f32 {
-    if linear {
-        v / MAX_DENSITY
-    } else {
-        v.ln_1p() / MAX_DENSITY.ln_1p()
-    }
 }
 fn readout(c: Ctrl) -> Vec<String> {
     let f = c.frame();
@@ -377,7 +399,7 @@ impl Stage {
                 continue;
             };
             let u = hz_u(bins()[i]);
-            let z = strength(value, c.linear);
+            let z = c.strength(value);
             let base = self.pt(u, t, 0.);
             let top = self.pt(u, t, z);
             if let Some((foot, tip, h)) = previous {
@@ -409,7 +431,7 @@ impl Stage {
         let u = hz_u(bins()[c.bin]);
         let t = c.time();
         if let Some(d) = c.frame().density[c.bin] {
-            let z = strength(d, c.linear);
+            let z = c.strength(d);
             let top = self.pt(u, t, z);
             line(
                 f,
@@ -453,7 +475,7 @@ fn wall(f: &mut PixelFb, c: Ctrl, k: Inks) {
             };
             let (l, t) = MAP.pt(left / span, 1. - hz_u(edges()[j + 1]));
             let (r, b) = MAP.pt(right / span, 1. - hz_u(edges()[j]));
-            fill(f, Pane(l, t, r, b), k.heat(strength(v, c.linear)), 1.);
+            fill(f, Pane(l, t, r, b), k.heat(c.strength(v)), 1.);
         }
     }
     for period in [3., 5., 10., 20.] {
@@ -527,7 +549,7 @@ fn slice(f: &mut PixelFb, c: Ctrl, k: Inks) {
             previous = None;
             continue;
         };
-        let z = strength(v, c.linear);
+        let z = c.strength(v);
         let (x, y) = PLOT.pt(hz_u(edges()[i]), 1. - z);
         let (x2, y2) = PLOT.pt(hz_u(edges()[i + 1]), 1.);
         fill(
@@ -546,7 +568,7 @@ fn slice(f: &mut PixelFb, c: Ctrl, k: Inks) {
     let u = hz_u(bins()[c.bin]);
     line(f, PLOT.pt(u, 0.), PLOT.pt(u, 1.), k.active, 0.48);
     if let Some(d) = frame.density[c.bin] {
-        beacon(f, PLOT.pt(u, 1. - strength(d, c.linear)), k.active);
+        beacon(f, PLOT.pt(u, 1. - c.strength(d)), k.active);
     }
 }
 
@@ -655,11 +677,24 @@ fn labels(buf: &mut Buffer, r: Rect, c: Ctrl) {
             fg(p.muted),
         );
     }
-    for (v, text) in [(0., "90"), (1., "0")] {
+    let max = c.cap().ceiling.to_string();
+    for (v, text) in [(0., max.as_str()), (1., "0")] {
         label(buf, r, (0.036, PLOT.pt(0., v).1), text, fg(p.muted));
     }
-    label(buf, r, (0.75, 0.079), "NDBC 46026", bold(p.secondary));
-    label(buf, r, (0.75, 0.206), "0 .. 90 m^2/Hz", fg(p.muted));
+    label(
+        buf,
+        r,
+        (0.75, 0.079),
+        &format!("NDBC {}", c.station()),
+        bold(p.secondary),
+    );
+    label(
+        buf,
+        r,
+        (0.75, 0.206),
+        &format!("0 .. {max} m^2/Hz"),
+        fg(p.muted),
+    );
     for (i, s) in readout(c).iter().enumerate() {
         label(
             buf,
@@ -692,10 +727,63 @@ fn panel(buf: &mut Buffer, a: Rect, c: Ctrl, cam: OrbitCamera) {
     holo::grid::present(buf, a, sig, |f| draw(f, c, cam));
 }
 
+// In text-only mode sample each column at its UTC midpoint. Blank
+// columns are gaps. Each row shows the strongest bin in that frequency
+// range, without integrating the measured density across dissimilar bins.
+fn text_map(buf: &mut Buffer, r: Rect, c: Ctrl) {
+    let p = theme::pal();
+    let cap = c.cap();
+    let width = r.width - 7;
+    let rows = usize::from(r.height - 11).min(N);
+    let frames: Vec<_> = (0..width)
+        .map(|x| {
+            let t = (f32::from(x) + 0.5) / f32::from(width);
+            cap.frame_at(t * f32::from(cap.span))
+                .map(|i| &cap.frames[i])
+        })
+        .collect();
+    let title = format!(
+        "Hz     {} / +{}h / peak per band",
+        cap.first_date,
+        cap.span / 60
+    );
+    write(buf, row(r, 8), &title, fg(p.muted));
+    for i in 0..rows {
+        let lo = (rows - i - 1) * N / rows;
+        let hi = (rows - i) * N / rows;
+        let line = row(r, i as u16 + 9);
+        let color = if (lo..hi).contains(&c.bin) {
+            bold(p.warn)
+        } else {
+            fg(p.secondary)
+        };
+        let mut text = format!("{:.3}  ", bins()[lo]);
+        for frame in &frames {
+            let value =
+                frame.and_then(|f| f.density[lo..hi].iter().flatten().copied().reduce(f32::max));
+            text.push(value.map_or(' ', |v| {
+                let intensity = (c.strength(v) * 9.).ceil() as usize;
+                b".:-=+*ox#@"[intensity.min(9)] as char
+            }));
+        }
+        write(buf, line, &text, color);
+    }
+    let x = 7 + (c.time() * f32::from(width)) as u16;
+    write(
+        buf,
+        Rect::new(r.x + x, r.y + 9 + rows as u16, 1, 1),
+        "^",
+        bold(p.warn),
+    );
+}
+
 fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
     let p = theme::pal();
     for (i, s) in readout(c).iter().enumerate() {
         write(buf, row(r, i as u16 + 2), s, receipt_style(s, p));
+    }
+    if r.width >= 40 && r.height >= 16 {
+        text_map(buf, r, c);
     }
 }
 
@@ -705,7 +793,11 @@ fn tile(buf: &mut Buffer, info: Rect, area: Rect, c: Ctrl, cam: OrbitCamera) {
         buf,
         info,
         [
-            &format!("{} UTC", c.frame().utc.format("%Y-%m-%d %H:%M")),
+            &format!(
+                "{} / {}Z",
+                c.station(),
+                c.frame().utc.format("%Y-%m-%d %H:%M")
+            ),
             &format!("{}  {}", values[0], values[1]),
             &values[3],
         ],
@@ -720,7 +812,7 @@ fn tile(buf: &mut Buffer, info: Rect, area: Rect, c: Ctrl, cam: OrbitCamera) {
         &[
             ("TOTAL", &meters(summary.and_then(|s| s.total_m))),
             ("WIND", &meters(summary.and_then(|s| s.wind_m))),
-            ("NDBC", "46026"),
+            ("NDBC", c.station()),
         ],
     );
 }
@@ -737,13 +829,22 @@ pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, state: &SceneState, ctrl: Ctr
     write(
         buf,
         row(r, 0),
-        " WAVE SPECTRUM REPLAY / NOAA 46026",
+        &format!(
+            " NDBC {} / {} / WAVE SPECTRUM REPLAY",
+            c.station(),
+            PLACES[c.station].name
+        ),
         bold(p.secondary),
     );
     let stamp = c.frame().utc.format("%Y-%m-%d %H:%M");
     let capture = if c.capture == 0 { "WIND" } else { "SWELL" };
     let lock = if c.tour.is_some() { "TOUR" } else { "LOCK" };
-    let view = if c.flat { "2D" } else { "3D" };
+    let plot = canvas(r).filter(|_| holo::grid::supports_plot(state));
+    let view = match (plot.is_some(), c.flat) {
+        (false, _) => "TEXT",
+        (true, true) => "2D",
+        (true, false) => "3D",
+    };
     let gain = if c.linear { "LINEAR" } else { "LOG" };
     write(
         buf,
@@ -751,7 +852,7 @@ pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, state: &SceneState, ctrl: Ctr
         &format!(" {stamp} UTC / {capture} [{lock}] / {view} {gain}"),
         fg(p.muted),
     );
-    if let Some(a) = canvas(r).filter(|_| holo::grid::supports_plot(state)) {
+    if let Some(a) = plot {
         panel(buf, a, c, state.camera);
         labels(buf, a, c);
     } else {
@@ -826,6 +927,28 @@ mod tests {
     use crate::holo::kitty;
 
     #[test]
+    fn station_switch_updates_url_plot_signature_and_reference_without_resetting_view() {
+        let mut c = Ctrl::default();
+        let mut keys = std::collections::HashSet::new();
+        c.action(WidgetOp::View, 0);
+        for station in PLACES {
+            c.select_station(station.id);
+            assert_eq!(c.station(), station.id);
+            assert_eq!(c.url(), station.url);
+            assert!(c.linear);
+            for _ in 0..2 {
+                assert!(keys.insert(c.params(OrbitCamera::default())));
+                assert_eq!(c.index, c.cap().reference);
+                assert_eq!(Some(c.bin), c.frame().peak_bin());
+                c.action(WidgetOp::Tab(1), 0);
+            }
+            c.action(WidgetOp::Tour, 0);
+        }
+        c.select_station("unknown");
+        assert_eq!(c.station(), PLACES.last().unwrap().id);
+    }
+
+    #[test]
     fn sample_and_slice_picks_share_render_coordinates() {
         let mut c = Ctrl::default();
         let u = f32::from(c.frame().minute) / f32::from(c.cap().span);
@@ -858,7 +981,7 @@ mod tests {
         assert!(c.is_3d() && !c.linear);
         c.action(WidgetOp::Tab(1), 0);
         assert_eq!(c.capture, 0);
-        let (index, bin) = Ctrl::reference(0);
+        let (index, bin) = Ctrl::reference(0, 0);
         assert_eq!((c.index, c.bin), (index, bin));
         c.action(WidgetOp::Item(-1), 0);
         c.action(WidgetOp::Zoom(1), 0);
@@ -982,6 +1105,32 @@ mod tests {
                 );
             });
         }
+    }
+
+    #[test]
+    fn text_map_and_grid_follow_the_station_and_preserve_no_summary() {
+        let snapshots = std::collections::BTreeMap::new();
+        let tracking = crate::tracking::Tracking::default();
+        let mut state = SceneState::demo_for_test(&snapshots, &tracking);
+        let mut c = Ctrl::default();
+        c.select_station("46035");
+        state.ascii = true;
+        let r = Rect::new(1, 1, 90, 28);
+        let mut buf = Buffer::empty(r);
+        render_with_ctrl(&mut buf, r, &state, c);
+        let s = text(&buf);
+        assert!(s.is_ascii());
+        assert!(s.contains("46035 / Central Bering Sea"));
+        assert!(s.contains("peak per band"));
+        assert!(s.contains("SWELL 7.2 m / 16.0s"));
+        assert!(s.contains('^'));
+        c.index = c
+            .cap()
+            .frames
+            .iter()
+            .position(|f| f.summary.is_none())
+            .unwrap();
+        assert!(readout(c).contains(&"NO EXACT SUMMARY".to_owned()));
     }
 
     #[test]

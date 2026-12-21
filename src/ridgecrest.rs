@@ -1,4 +1,4 @@
-//! Archived USGS Ridgecrest finite-fault model and independent first-week earthquake catalog.
+//! Archived USGS finite-fault models and independent first-week earthquake catalogs.
 use std::sync::OnceLock;
 
 use crate::{
@@ -7,7 +7,7 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty, stage25d,
+        stage25d,
     },
     keymap::WidgetOp,
     scenes::SceneState,
@@ -15,24 +15,19 @@ use crate::{
 };
 use ratatui::{buffer::Buffer, layout::Rect, style::Style};
 
-pub(crate) const URL: &str =
-    "https://earthquake.usgs.gov/earthquakes/eventpage/us38457511/finite-fault";
+mod archive;
+use archive::Archive;
+pub(crate) use archive::PLACES;
+pub(crate) const URL: &str = PLACES[0].url;
 const GRID_ZLIB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/grid.csv.zlib"));
 const RATE_ZLIB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/moment.csv.zlib"));
 const CATALOG_ZLIB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/catalog.csv.zlib"));
 
-fn catalog_csv() -> &'static str {
-    static CATALOG: OnceLock<String> = OnceLock::new();
-    CATALOG
-        .get_or_init(|| crate::asset_codec::inflate_zlib_str(CATALOG_ZLIB))
-        .as_str()
-}
 const COLS: usize = 28;
 const ROWS: usize = 12;
 const MAX: usize = 41;
 const TAG: u16 = 1003;
 const NSTEPS: usize = 250;
-const ORIGIN_MS: i64 = 1_562_383_193_040;
 const DAY: i64 = 86_400_000;
 #[derive(Clone, Copy)]
 struct Inks {
@@ -78,7 +73,7 @@ impl Inks {
 type Ink = [u8; 3];
 type Pt = (f32, f32);
 
-#[derive(Debug)]
+#[derive(Debug, serde::Deserialize)]
 struct Cell {
     lat: f32,
     lon: f32,
@@ -88,23 +83,16 @@ struct Cell {
     onset: f32,
     rise: f32,
 }
-#[derive(Debug)]
+#[derive(Debug, serde::Deserialize)]
 struct Quake {
-    id: &'static str,
+    id: String,
     time: i64,
     lon: f32,
     lat: f32,
     depth: f32,
     mag: f32,
 }
-struct Archive {
-    cells: Vec<Cell>,
-    rate: Vec<f32>,
-    quakes: Vec<Quake>,
-    max_quake: usize,
-    counts: [u16; 28],
-}
-fn archive() -> &'static Archive {
+fn ridgecrest() -> &'static Archive {
     static CACHE: OnceLock<Archive> = OnceLock::new();
     CACHE.get_or_init(|| {
         let grid_csv = crate::asset_codec::inflate_zlib_str(GRID_ZLIB);
@@ -132,13 +120,13 @@ fn archive() -> &'static Archive {
             .map(|line| line.split_once(',').unwrap().1.parse().unwrap())
             .collect();
         drop(rate_csv);
-        let quakes: Vec<_> = catalog_csv()
+        let quakes: Vec<_> = crate::asset_codec::inflate_zlib_str(CATALOG_ZLIB)
             .lines()
             .skip(1)
             .map(|line| {
                 let v: Vec<_> = line.split(',').collect();
                 Quake {
-                    id: v[0],
+                    id: v[0].to_owned(),
                     time: v[1].parse().unwrap(),
                     lon: v[2].parse().unwrap(),
                     lat: v[3].parse().unwrap(),
@@ -149,23 +137,7 @@ fn archive() -> &'static Archive {
             .collect();
         assert_eq!(cells.len(), COLS * ROWS);
         assert_eq!(rate.len(), NSTEPS + 1);
-        let max_quake = quakes
-            .iter()
-            .enumerate()
-            .max_by(|(_, a), (_, b)| a.mag.total_cmp(&b.mag))
-            .unwrap()
-            .0;
-        let mut counts = [0_u16; 28];
-        for q in &quakes {
-            counts[(q.time / (DAY / 4)).clamp(0, 27) as usize] += 1;
-        }
-        Archive {
-            counts,
-            cells,
-            rate,
-            quakes,
-            max_quake,
-        }
+        Archive::ridgecrest(cells, rate, quakes)
     })
 }
 
@@ -178,6 +150,7 @@ pub(crate) enum Pick {
 }
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub(crate) struct Ctrl {
+    place: u8,
     catalog: bool,
     alternate: bool,
     frame: usize,
@@ -189,6 +162,7 @@ pub(crate) struct Ctrl {
 impl Default for Ctrl {
     fn default() -> Self {
         Self {
+            place: 0,
             catalog: false,
             alternate: false,
             frame: 53,
@@ -199,15 +173,37 @@ impl Default for Ctrl {
         }
     }
 }
-fn n_until(day: usize) -> usize {
-    archive()
-        .quakes
-        .partition_point(|q| q.time <= day as i64 * DAY + 1000)
-}
-fn quake_day(q: &Quake) -> usize {
-    ((q.time - 1001).max(0) / DAY + 1).min(7) as usize
-}
 impl Ctrl {
+    fn archive(self) -> &'static Archive {
+        archive::get(usize::from(self.place))
+    }
+    fn name(self) -> String {
+        PLACES[usize::from(self.place)].name.to_ascii_uppercase()
+    }
+    pub(crate) fn locate(&mut self, index: usize) {
+        let index = if index < PLACES.len() { index } else { 0 };
+        if usize::from(self.place) == index {
+            return;
+        }
+        *self = Self::default();
+        if index > 0 {
+            self.place = index as u8;
+            let a = self.archive();
+            self.frame = a.rate.iter().position(|&v| v == 1.).unwrap();
+            self.cell = a.max_cell;
+            self.event = a.max_quake;
+        }
+    }
+    fn time(self) -> f32 {
+        self.archive().seconds(self.frame)
+    }
+    fn time_label(self) -> String {
+        if self.archive().spec.interval == 10 {
+            format!("{:.2}", self.time())
+        } else {
+            format!("{:.1}", self.time())
+        }
+    }
     pub(crate) fn is_3d(self) -> bool {
         !self.catalog
     }
@@ -216,10 +212,12 @@ impl Ctrl {
             let elapsed = tick.saturating_sub(start);
             if self.catalog {
                 self.day = 1 + (self.day - 1 + (elapsed / 70 % 7) as usize) % 7;
-                self.event = self.event.min(n_until(self.day) - 1);
+                self.event = self.event.min(self.archive().n_until(self.day) - 1);
             } else {
-                self.frame =
-                    (self.frame + (elapsed / 3 % (NSTEPS as u64 + 1)) as usize) % (NSTEPS + 1);
+                let a = self.archive();
+                let frames = a.rate.len();
+                let jump = (200 / a.spec.interval).max(1);
+                self.frame = (self.frame + (elapsed / 3 % frames as u64) as usize * jump) % frames;
             }
         }
         self
@@ -228,12 +226,12 @@ impl Ctrl {
         *self = self.resolved(tick);
         self.tour = None;
         match pick {
-            Pick::Cell(i) => self.cell = i,
-            Pick::Time(i) => self.frame = i,
-            Pick::Event(i) => self.event = i,
+            Pick::Cell(i) => self.cell = i.min(self.archive().cells.len() - 1),
+            Pick::Time(i) => self.frame = i.min(self.archive().steps()),
+            Pick::Event(i) => self.event = i.min(self.archive().n_until(self.day) - 1),
             Pick::Day(i) => {
-                self.day = i;
-                self.event = self.event.min(n_until(i) - 1);
+                self.day = i.clamp(1, 7);
+                self.event = self.event.min(self.archive().n_until(self.day) - 1);
             }
         }
     }
@@ -250,32 +248,37 @@ impl Ctrl {
                 tick,
             ),
             WidgetOp::Item(d) => {
+                let a = self.archive();
                 self.frame = self
                     .frame
-                    .saturating_add_signed(isize::from(d) * 5)
-                    .min(NSTEPS);
+                    .saturating_add_signed(isize::from(d) * (1000 / a.spec.interval) as isize)
+                    .min(a.steps());
             }
             WidgetOp::Zoom(d) if self.catalog => {
                 self.event = self
                     .event
                     .saturating_add_signed(d.into())
-                    .min(n_until(self.day) - 1);
+                    .min(self.archive().n_until(self.day) - 1);
             }
             WidgetOp::Zoom(d) => {
                 self.cell = self
                     .cell
                     .saturating_add_signed(d.into())
-                    .min(COLS * ROWS - 1)
+                    .min(self.archive().cells.len() - 1)
             }
             WidgetOp::View => self.alternate = !self.alternate,
             WidgetOp::Tour if !was_touring => self.tour = Some(tick),
             WidgetOp::Verb if self.catalog => {
-                self.event = archive().max_quake;
-                self.day = self.day.max(quake_day(&archive().quakes[self.event]));
+                let a = self.archive();
+                self.event = a.max_quake;
+                self.day = self.day.max(a.quake_day(&a.quakes[self.event]));
             }
             WidgetOp::Verb => {
-                self.cell = MAX;
-                self.frame = (archive().cells[MAX].onset * 5.).round() as usize;
+                let a = self.archive();
+                self.cell = a.max_cell;
+                // First published moment sample at or beyond onset.
+                let onset = (a.cells[self.cell].onset * 10_000.).round() as usize;
+                self.frame = onset.div_ceil(a.spec.interval * 10).min(a.steps());
             }
             _ => {}
         }
@@ -328,13 +331,13 @@ fn plane_cam(u: f32, v: f32, cam: crate::input::OrbitCamera) -> Pt {
     let (o, bu, bv) = plane_basis(cam);
     (o.0 + bu.0 * u + bv.0 * v, o.1 + bu.1 * u + bv.1 * v)
 }
-fn cell_quad(i: usize, inset: f32, cam: crate::input::OrbitCamera) -> [Pt; 4] {
-    let c = (i % COLS) as f32;
-    let r = (i / COLS) as f32;
-    let l = (c + inset) / COLS as f32;
-    let t = (r + inset) / ROWS as f32;
-    let rr = (c + 1. - inset) / COLS as f32;
-    let b = (r + 1. - inset) / ROWS as f32;
+fn cell_quad(a: &Archive, i: usize, inset: f32, cam: crate::input::OrbitCamera) -> [Pt; 4] {
+    let c = (i % a.spec.cols) as f32;
+    let r = (i / a.spec.cols) as f32;
+    let l = (c + inset) / a.spec.cols as f32;
+    let t = (r + inset) / a.spec.rows as f32;
+    let rr = (c + 1. - inset) / a.spec.cols as f32;
+    let b = (r + 1. - inset) / a.spec.rows as f32;
     [
         plane_cam(l, t, cam),
         plane_cam(rr, t, cam),
@@ -342,7 +345,7 @@ fn cell_quad(i: usize, inset: f32, cam: crate::input::OrbitCamera) -> [Pt; 4] {
         plane_cam(l, b, cam),
     ]
 }
-fn plane_pick_cam((x, y): Pt, cam: crate::input::OrbitCamera) -> Option<usize> {
+fn plane_pick_cam(a: &Archive, (x, y): Pt, cam: crate::input::OrbitCamera) -> Option<usize> {
     let (o, bu, bv) = plane_basis(cam);
     let (x, y) = (x - o.0, y - o.1);
     let det = bu.0 * bv.1 - bu.1 * bv.0;
@@ -351,8 +354,9 @@ fn plane_pick_cam((x, y): Pt, cam: crate::input::OrbitCamera) -> Option<usize> {
     }
     let u = (x * bv.1 - y * bv.0) / det;
     let v = (bu.0 * y - bu.1 * x) / det;
-    ((0. ..1.).contains(&u) && (0. ..1.).contains(&v))
-        .then_some((v * ROWS as f32) as usize * COLS + (u * COLS as f32) as usize)
+    ((0. ..1.).contains(&u) && (0. ..1.).contains(&v)).then_some(
+        (v * a.spec.rows as f32) as usize * a.spec.cols + (u * a.spec.cols as f32) as usize,
+    )
 }
 fn pixels(f: &PixelFb, p: Pt) -> Pt {
     (p.0 * f.w as f32, p.1 * f.h as f32)
@@ -401,7 +405,7 @@ fn band(f: &mut PixelFb, p: Pane, steps: usize, k: Inks) {
         line(f, p.pt(0., v), p.pt(1., v), k.cyan, 0.24);
     }
 }
-fn model_static(f: &mut PixelFb, k: Inks, cam: crate::input::OrbitCamera) {
+fn model_static(f: &mut PixelFb, model: &Archive, k: Inks, cam: crate::input::OrbitCamera) {
     let [a, b, c, d] = [
         plane_cam(0., 0., cam),
         plane_cam(1., 0., cam),
@@ -420,9 +424,23 @@ fn model_static(f: &mut PixelFb, k: Inks, cam: crate::input::OrbitCamera) {
         line(f, (x - 0.018, y), (x, y), k.cyan, 0.44);
     }
     band(f, PLOT, 10, k);
+    // Keep each screen column's peak when 10 ms samples crowd together.
+    // The time cursor always reads the full series.
+    let pixels = ((PLOT.2 - PLOT.0) * f.w as f32).ceil() as usize;
+    let stride = if model.spec.interval == 10 {
+        model.rate.len().div_ceil(pixels.max(1))
+    } else {
+        1
+    };
     let mut last = None;
-    for (i, value) in archive().rate.iter().enumerate() {
-        let u = i as f32 / NSTEPS as f32;
+    for (bucket, samples) in model.rate.chunks(stride).enumerate() {
+        let (offset, value) = samples
+            .iter()
+            .enumerate()
+            .max_by(|(_, a), (_, b)| a.total_cmp(b))
+            .unwrap();
+        let i = bucket * stride + offset;
+        let u = i as f32 / model.steps() as f32;
         let t = PLOT.pt(u, 1. - value * 0.91);
         line(f, t, PLOT.pt(u, 1.), k.amber, 0.15 + value * 0.33);
         if let Some(p) = last {
@@ -432,48 +450,51 @@ fn model_static(f: &mut PixelFb, k: Inks, cam: crate::input::OrbitCamera) {
     }
 }
 fn model_now(f: &mut PixelFb, c: Ctrl, k: Inks, cam: crate::input::OrbitCamera) {
-    let time = c.frame as f32 / 5.;
-    for (i, s) in archive().cells.iter().enumerate() {
+    let a = c.archive();
+    let time = c.time();
+    for (i, s) in a.cells.iter().enumerate() {
         let ready = s.onset <= time + 0.0001;
         let ink = if !ready {
             k.pending
         } else if c.alternate {
-            blend(k.amber, k.violet, (s.onset / 38.).sqrt())
+            blend(k.amber, k.violet, (s.onset / a.max_onset).sqrt())
         } else {
-            heat(k, (s.slip / 2.53).sqrt())
+            heat(k, (s.slip / a.max_slip).sqrt())
         };
-        let q = cell_quad(i, 0.045, cam);
+        let q = cell_quad(a, i, 0.045, cam);
         quad(f, q, ink, if ready { 0.91 } else { 0.45 });
         if ready {
             line(f, q[0], q[1], ink, 0.75);
         }
     }
-    frame(f, cell_quad(c.cell, 0.04, cam), k.cyan, 1.);
-    let when = archive().cells[c.cell].onset / 50.;
+    frame(f, cell_quad(a, c.cell, 0.04, cam), k.cyan, 1.);
+    let when = a.cells[c.cell].onset / a.duration();
     line(f, PLOT.pt(when, 0.), PLOT.pt(when, 1.), k.violet, 0.67);
-    let u = c.frame as f32 / NSTEPS as f32;
+    let u = c.frame as f32 / a.steps() as f32;
     line(f, PLOT.pt(u, 0.), PLOT.pt(u, 1.), k.cyan, 0.91);
-    let (x, y) = pixels(f, PLOT.pt(u, 1. - archive().rate[c.frame] * 0.91));
+    let (x, y) = pixels(f, PLOT.pt(u, 1. - a.rate[c.frame] * 0.91));
     f.ring_aa(x, y, 4., k.cyan, 1.1, 3., 1., false);
 }
-fn map_xy(q: &Quake) -> Pt {
-    MAP.pt((q.lon + 118.45) / 1.4, (36.5 - q.lat) / 1.4)
+fn map_xy(a: &Archive, lon: f32, lat: f32) -> Pt {
+    let [w, e, s, n] = a.spec.bounds;
+    MAP.pt((lon - w) / (e - w), (n - lat) / (n - s))
 }
-fn quake_color(q: &Quake, alt: bool, k: Inks) -> Ink {
+fn fraction([low, high]: [f32; 2], v: f32) -> f32 {
+    ((v - low) / (high - low)).clamp(0., 1.)
+}
+fn quake_color(a: &Archive, q: &Quake, alt: bool, k: Inks) -> Ink {
     if alt {
-        blend(k.cyan, k.amber, (q.mag - 2.5) / 3.)
+        blend(k.cyan, k.amber, fraction(a.magnitudes, q.mag))
     } else {
-        blend(k.cyan, k.rose, (q.depth + 1.32) / 31.)
+        blend(k.cyan, k.rose, fraction(a.depths, q.depth))
     }
 }
-fn mainshock_location() -> Pt {
-    MAP.pt((-117.599_33 + 118.45) / 1.4, (36.5 - 35.7695) / 1.4)
-}
 fn catalog_static(f: &mut PixelFb, c: Ctrl, k: Inks) {
+    let a = c.archive();
     band(f, MAP, 7, k);
     band(f, PLOT, 7, k);
     // 6 h bins (four per day) for the whole pinned window, dimmed beyond the selected day.
-    let counts = archive().counts;
+    let counts = a.counts;
     let peak = f32::from(*counts.iter().max().unwrap());
     for (i, n) in counts.into_iter().enumerate() {
         let u = (i as f32 + 0.13) / 28.;
@@ -486,26 +507,27 @@ fn catalog_static(f: &mut PixelFb, c: Ctrl, k: Inks) {
             if i < c.day * 4 { 0.64 } else { 0.18 },
         );
     }
-    for q in &archive().quakes[..n_until(c.day)] {
-        let (x, y) = pixels(f, map_xy(q));
-        let strength = ((q.mag - 2.5) / 3.).clamp(0., 1.);
+    for q in &a.quakes[..a.n_until(c.day)] {
+        let (x, y) = pixels(f, map_xy(a, q.lon, q.lat));
+        let strength = fraction(a.magnitudes, q.mag);
         f.ring_aa(
             x,
             y,
             1.15 + strength * 2.2,
-            quake_color(q, c.alternate, k),
+            quake_color(a, q, c.alternate, k),
             0.9,
             2.,
             0.43 + strength * 0.52,
             false,
         );
     }
-    let (x, y) = pixels(f, mainshock_location());
+    let (x, y) = pixels(f, map_xy(a, a.spec.main[0], a.spec.main[1]));
     f.ring_aa(x, y, 7., k.amber, 1.1, 3., 0.95, false);
 }
 fn catalog_now(f: &mut PixelFb, c: Ctrl, k: Inks) {
-    let q = &archive().quakes[c.event];
-    let p = map_xy(q);
+    let a = c.archive();
+    let q = &a.quakes[c.event];
+    let p = map_xy(a, q.lon, q.lat);
     for (a, b) in [
         ((p.0 - 0.024, p.1), (p.0 + 0.024, p.1)),
         ((p.0, p.1 - 0.029), (p.0, p.1 + 0.029)),
@@ -527,11 +549,14 @@ fn draw(f: &mut PixelFb, c: Ctrl, cam: crate::input::OrbitCamera) {
         w: f.w as u16,
         h: f.h as u16,
         pal_hash: holo::palette_hash(pal),
-        params: if c.catalog {
-            1 + c.day as u64 * 2 + c.alternate as u64
-        } else {
-            cam_key(cam) << 8
-        },
+        params: holo::sig_hash(&[
+            u64::from(c.place),
+            if c.catalog {
+                1 + c.day as u64 * 2 + c.alternate as u64
+            } else {
+                cam_key(cam) << 8
+            },
+        ]),
     };
     cache::get_or_render(f, key, false, |f| {
         f.fill_bg(color_rgb(pal.night_bg));
@@ -543,7 +568,7 @@ fn draw(f: &mut PixelFb, c: Ctrl, cam: crate::input::OrbitCamera) {
         if c.catalog {
             catalog_static(f, c, k);
         } else {
-            model_static(f, k, cam);
+            model_static(f, c.archive(), k, cam);
         }
         stage25d::draw_chamber_frame(f, color_rgb(pal.edge), color_rgb(pal.primary));
     });
@@ -580,33 +605,48 @@ fn spectrum(f: &mut PixelFb, c: Ctrl, k: Inks) {
     }
 }
 
-fn datetime(q: &Quake) -> String {
-    sgp4::chrono::DateTime::from_timestamp_millis(ORIGIN_MS + q.time)
+fn datetime(a: &Archive, q: &Quake) -> String {
+    sgp4::chrono::DateTime::from_timestamp_millis(a.spec.origin + q.time)
         .unwrap()
         .format("%m-%d %H:%M:%S UTC")
         .to_string()
 }
+fn latitude(v: f32) -> String {
+    format!("{:.3}{}", v.abs(), if v < 0. { "S" } else { "N" })
+}
+fn longitude(v: f32) -> String {
+    format!("{:.3}{}", v.abs(), if v < 0. { "W" } else { "E" })
+}
 fn reading(c: Ctrl) -> [String; 5] {
+    let data = c.archive();
     if c.catalog {
-        let q = &archive().quakes[c.event];
+        let q = &data.quakes[c.event];
         [
             format!("{} / M{:.2}", q.id, q.mag),
-            datetime(q),
+            datetime(data, q),
             format!("DEPTH  {:+.2} km", q.depth),
-            format!("{:.3}N {:.3}W", q.lat, -q.lon),
-            format!("{} EVENTS / DAY {}", n_until(c.day), c.day),
+            format!("{} {}", latitude(q.lat), longitude(q.lon)),
+            format!("{} EVENTS / DAY {}", data.n_until(c.day), c.day),
         ]
     } else {
-        let a = &archive().cells[c.cell];
+        let a = &data.cells[c.cell];
         [
-            format!("PATCH {:02}/{:02}", c.cell % COLS + 1, c.cell / COLS + 1),
+            format!(
+                "PATCH {:02}/{:02}",
+                c.cell % data.spec.cols + 1,
+                c.cell / data.spec.cols + 1
+            ),
             format!("FINAL SLIP  {:.3} m", a.slip),
             format!("DEPTH       {:.3} km", a.depth),
-            format!("ONSET {:>4.1}s / RISE {:.1}s", a.onset, a.rise),
+            if data.spec.interval == 10 {
+                format!("ONSET {:.2}s / RISE {:.1}s", a.onset, a.rise)
+            } else {
+                format!("ONSET {:>4.1}s / RISE {:.1}s", a.onset, a.rise)
+            },
             format!(
                 "RAKE {:.1}deg / {}",
                 a.rake,
-                if a.onset <= c.frame as f32 / 5. + 0.0001 {
+                if a.onset <= c.time() + 0.0001 {
                     "STARTED"
                 } else {
                     "PENDING"
@@ -640,29 +680,39 @@ fn catalog_labels(buf: &mut Buffer, a: Rect, c: Ctrl, start: f32) {
         "01 / LAT-LON GRID  [N UP; STRETCHED]",
         bold(TEAL),
     );
-    label(buf, a, (0.085, 0.143), "36.5", fg(MUTED));
-    label(buf, a, (0.085, 0.654), "35.1", fg(MUTED));
-    label(buf, a, (0.125, 0.678), "118.45 W", fg(MUTED));
-    label(buf, a, (0.589, 0.678), "117.05 W", fg(MUTED));
+    let data = c.archive();
+    let [w, e, s, n] = data.spec.bounds;
+    label(buf, a, (0.052, 0.143), &format!("{n}"), fg(MUTED));
+    label(buf, a, (0.052, 0.654), &format!("{s}"), fg(MUTED));
+    label(buf, a, (0.125, 0.678), &longitude(w), fg(MUTED));
+    label(buf, a, (0.579, 0.678), &longitude(e), fg(MUTED));
     label(
         buf,
         a,
         (0.086, 0.722),
         &format!(
             "02 / EARTHQUAKES PER 6 HOURS  /  PEAK BIN: {}",
-            archive().counts.iter().max().unwrap()
+            data.counts.iter().max().unwrap()
         ),
         bold(TEAL),
     );
     label(buf, a, (start, 0.082), "COMCAT / WINDOW", bold(TEAL));
     let (scale_lbl, range_lbl) = if c.alternate {
-        ("COLOR: MAGNITUDE", "M2.5  -  M5.5")
+        let [a, b] = data.magnitudes;
+        ("COLOR: MAGNITUDE", format!("M{a:.1}  -  M{b:.1}"))
     } else {
-        ("COLOR: DEPTH", "-1.3  -  29.7 km")
+        let [a, b] = data.depths;
+        ("COLOR: DEPTH", format!("{a:.1}  -  {b:.1} km"))
     };
     label(buf, a, (start, 0.719), scale_lbl, fg(MUTED));
-    label(buf, a, (start, 0.804), range_lbl, fg(MUTED));
-    label(buf, a, (start, 0.882), "GOLD RING: M7.1", fg(MUTED));
+    label(buf, a, (start, 0.804), &range_lbl, fg(MUTED));
+    label(
+        buf,
+        a,
+        (start, 0.882),
+        &format!("GOLD RING: M{:.1}", data.spec.magnitude),
+        fg(MUTED),
+    );
     for i in 0..=7 {
         label(
             buf,
@@ -682,15 +732,24 @@ fn model_labels(buf: &mut Buffer, a: Rect, c: Ctrl, cam: crate::input::OrbitCame
         "01 / INCLINED MODEL PLANE  [SCHEMATIC]",
         bold(TEAL),
     );
-    label(buf, a, (0.079, 0.113), "NW / SHALLOW EDGE", fg(MUTED));
-    label(buf, a, (0.588, 0.243), "SE", fg(MUTED));
-    for (i, t) in ["0", "7", "13", "20", "27"].iter().enumerate() {
+    let data = c.archive();
+    let (left, right) = data.compass();
+    label(
+        buf,
+        a,
+        (0.079, 0.113),
+        &format!("{left} / SHALLOW EDGE"),
+        fg(MUTED),
+    );
+    label(buf, a, (0.588, 0.243), right, fg(MUTED));
+    for i in 0..=4 {
+        let t = format!("{:.0}", data.spec.width * i as f32 / 4.);
         let (x, y) = plane_cam(0., i as f32 / 4., cam);
         label(
             buf,
             a,
             ((x - 0.045).max(0.01), y.clamp(0.05, 0.68)),
-            t,
+            &t,
             fg(MUTED),
         );
     }
@@ -706,32 +765,32 @@ fn model_labels(buf: &mut Buffer, a: Rect, c: Ctrl, cam: crate::input::OrbitCame
         buf,
         a,
         (start, 0.082),
-        &format!("MODEL T+{:>4.1} s", c.frame as f32 / 5.),
+        &format!("MODEL T+{} s", c.time_label()),
         bold(TEAL),
     );
     let (scale_lbl, range_lbl) = if c.alternate {
-        ("COLOR: MODEL ONSET", "0  -  38 s")
+        ("COLOR: MODEL ONSET", format!("0  -  {} s", data.max_onset))
     } else {
-        ("COLOR: FINAL SLIP", "0  -  2.53 m")
+        ("COLOR: FINAL SLIP", format!("0  -  {:.2} m", data.max_slip))
     };
     label(buf, a, (start, 0.715), scale_lbl, fg(MUTED));
-    label(buf, a, (start, 0.804), range_lbl, fg(MUTED));
+    label(buf, a, (start, 0.804), &range_lbl, fg(MUTED));
     label(buf, a, (start, 0.881), "DIM: NOT YET STARTED", fg(MUTED));
     for i in 0..=5 {
         label(
             buf,
             a,
             (PLOT.pt(i as f32 / 5., 0.).0, 0.934),
-            &format!("{}s", i * 10),
+            &format!("{}s", data.duration() * i as f32 / 5.),
             fg(MUTED),
         );
     }
-    let patch = &archive().cells[c.cell];
+    let patch = &data.cells[c.cell];
     label(
         buf,
         a,
         (start, 0.666),
-        &format!("{:.3}N {:.3}W", patch.lat, -patch.lon),
+        &format!("{} {}", latitude(patch.lat), longitude(patch.lon)),
         fg(MUTED),
     );
 }
@@ -759,11 +818,15 @@ fn labels(buf: &mut Buffer, a: Rect, c: Ctrl, cam: crate::input::OrbitCamera) {
 }
 fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
     let head = if c.catalog {
-        format!(" DAY {} / {} EARTHQUAKES", c.day, n_until(c.day))
+        format!(
+            " DAY {} / {} EARTHQUAKES",
+            c.day,
+            c.archive().n_until(c.day)
+        )
     } else {
         format!(
-            " MODEL T+{:.1}s / FINAL SLIP, NOT FIELD OFFSET",
-            c.frame as f32 / 5.
+            " MODEL T+{}s / FINAL SLIP, NOT FIELD OFFSET",
+            c.time_label()
         )
     };
     if r.height > 3 {
@@ -783,19 +846,19 @@ fn compact(buf: &mut Buffer, r: Rect, c: Ctrl) {
 fn tile_labels(buf: &mut Buffer, area: Rect, c: Ctrl) {
     let rail = [0.714, 0.065, 0.968, 0.74];
     if c.catalog {
-        let q = &archive().quakes[c.event];
+        let q = &c.archive().quakes[c.event];
         holo::grid::legend(
             buf,
             area,
             rail,
             &[
                 ("DEPTH km", &format!("{:+.2}", q.depth)),
-                ("LAT", &format!("{:.3}N", q.lat)),
-                ("LON", &format!("{:.3}W", -q.lon)),
+                ("LAT", &latitude(q.lat)),
+                ("LON", &longitude(q.lon)),
             ],
         );
     } else {
-        let cell = &archive().cells[c.cell];
+        let cell = &c.archive().cells[c.cell];
         holo::grid::legend(
             buf,
             area,
@@ -819,11 +882,14 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     write(
         buf,
         row(r, 0),
-        " RIDGECREST RUPTURE REPLAY / USGS",
+        &format!(" {} RUPTURE REPLAY / USGS", c.name()),
         bold(TEAL),
     );
+    let date = sgp4::chrono::DateTime::from_timestamp_millis(c.archive().spec.origin)
+        .unwrap()
+        .date_naive();
     let mode = if c.catalog {
-        "FIRST WEEK / HISTORICAL CATALOG"
+        "FIRST WEEK / COMCAT M2.5+ / COVERAGE VARIES"
     } else {
         "FINITE FAULT / MODELED SUBSURFACE SLIP"
     };
@@ -831,15 +897,14 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     write(
         buf,
         row(r, 1),
-        &format!(" 2019-07-06 / {mode} / [{lock}]"),
+        &format!(" {date} UTC / {mode} / [{lock}]"),
         fg(MUTED),
     );
     let cam = st.camera;
-    if let Some(plot) =
-        holo::grid::Plot::instrument(r, st, canvas(r)).filter(|_| st.tiled || kitty::is_active())
-    {
+    if let Some(plot) = holo::grid::Plot::instrument(r, st, canvas(r)) {
         let sig = holo::sig_hash(&[
             u64::from(TAG),
+            u64::from(c.place),
             c.catalog as u64,
             c.alternate as u64,
             c.frame as u64,
@@ -856,9 +921,13 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
             let title = if c.catalog {
                 lines[4].clone()
             } else {
-                format!("MODEL T+{:.1}s", c.frame as f32 / 5.)
+                format!("MODEL T+{}s", c.time_label())
             };
-            return holo::grid::readings(buf, info, [&title, &lines[0], &lines[1]]);
+            return holo::grid::readings(
+                buf,
+                info,
+                [&format!("{title} / {}", c.name()), &lines[0], &lines[1]],
+            );
         }
         labels(buf, plot.area, c, cam);
     } else {
@@ -882,18 +951,18 @@ fn pick_normal(c: Ctrl, p: Pt, aspect: f32, cam: crate::input::OrbitCamera) -> O
         return Some(if c.catalog {
             Pick::Day((u * 7.).floor() as usize + 1)
         } else {
-            Pick::Time((u * NSTEPS as f32).round() as usize)
+            Pick::Time((u * c.archive().steps() as f32).round() as usize)
         });
     }
     if !c.catalog {
-        return plane_pick_cam(p, cam).map(Pick::Cell);
+        return plane_pick_cam(c.archive(), p, cam).map(Pick::Cell);
     }
     MAP.hit(p)?;
-    archive().quakes[..n_until(c.day)]
+    c.archive().quakes[..c.archive().n_until(c.day)]
         .iter()
         .enumerate()
         .map(|(i, q)| {
-            let (x, y) = map_xy(q);
+            let (x, y) = map_xy(c.archive(), q.lon, q.lat);
             (i, ((x - p.0) * aspect).hypot(y - p.1))
         })
         .min_by(|a, b| a.1.total_cmp(&b.1))
@@ -902,7 +971,7 @@ fn pick_normal(c: Ctrl, p: Pt, aspect: f32, cam: crate::input::OrbitCamera) -> O
 }
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
     let a = holo::grid::bounds(r, st, canvas(r))?;
-    if (!st.tiled && !kitty::runtime_caps().enabled()) || !a.contains((x, y).into()) {
+    if !a.contains((x, y).into()) {
         return None;
     }
     let w = f32::from(a.width);
@@ -929,7 +998,7 @@ mod tests {
 
     #[test]
     fn archive_keeps_model_and_catalog_distinct() {
-        let a = archive();
+        let a = ridgecrest();
         assert_eq!(
             (a.cells.len(), a.rate.len(), a.quakes.len()),
             (336, 251, 1800)
@@ -959,6 +1028,7 @@ mod tests {
             for i in 0..COLS * ROWS {
                 assert_eq!(
                     plane_pick_cam(
+                        ridgecrest(),
                         plane_cam(
                             ((i % COLS) as f32 + 0.5) / COLS as f32,
                             ((i / COLS) as f32 + 0.5) / ROWS as f32,
@@ -985,10 +1055,120 @@ mod tests {
             pick_normal(c, PLOT.pt(0.58, 0.25), 1.5, cam),
             Some(Pick::Day(5))
         );
-        let q = &archive().quakes[c.event];
+        let q = &ridgecrest().quakes[c.event];
         assert_eq!(
-            pick_normal(c, map_xy(q), 1.5, cam),
+            pick_normal(c, map_xy(c.archive(), q.lon, q.lat), 1.5, cam),
             Some(Pick::Event(c.event))
         );
+    }
+
+    #[test]
+    fn local_model_dimensions_and_catalog_windows_agree() {
+        let mut counts = [0; 3];
+        for (i, p) in PLACES.iter().enumerate() {
+            let a = archive::get(i);
+            let m = &a.spec;
+            let [w, e, s, n] = m.bounds;
+            let (lat, lon) = p.coordinates.unwrap();
+            assert_eq!(m.main, [lon as f32, lat as f32]);
+            assert_eq!(a.cells.len(), m.rows * m.cols);
+            assert_eq!(a.n_until(7), a.quakes.len());
+            assert!(a.n_until(1) > 0);
+            assert!(a.quakes.windows(2).all(|q| q[0].time <= q[1].time));
+            assert!(a.rate.iter().all(|v| (0.0..=1.).contains(v)));
+            assert!(a.rate.contains(&1.));
+            for q in &a.quakes {
+                assert!((w..=e).contains(&q.lon) && (s..=n).contains(&q.lat));
+                assert!(q.time > 0 && q.mag >= 2.5);
+            }
+            counts[0] += a.cells.len();
+            counts[1] += a.rate.len();
+            counts[2] += a.quakes.len();
+        }
+        assert_eq!(counts, [8739, 76402, 5288]);
+    }
+
+    #[test]
+    fn model_and_catalog_controls_never_reuse_another_locations_indices() {
+        let mut c = Ctrl::default();
+        for i in 0..PLACES.len() {
+            c.locate(i);
+            let a = c.archive();
+            assert_eq!(c.frame, a.rate.iter().position(|&v| v == 1.).unwrap());
+            assert_eq!(c.cell, a.max_cell);
+            c.action(WidgetOp::Verb, 0);
+            assert!(a.cells[c.cell].onset <= c.time() + 0.0001);
+            assert!(c.time() - a.cells[c.cell].onset < a.seconds(1));
+            c.action(WidgetOp::Tab(1), 0);
+            c.set(Pick::Day(1), 0);
+            c.action(WidgetOp::Verb, 0);
+            assert_eq!(c.event, a.max_quake);
+            assert!(c.event < a.n_until(c.day));
+            c.action(WidgetOp::Tour, 5);
+            let live = c;
+            c.locate(i);
+            assert_eq!(c, live);
+            for t in 0..7 {
+                let current = c.resolved(5 + t * 70);
+                assert!(current.event < a.n_until(current.day));
+            }
+        }
+        c.locate(usize::MAX);
+        assert_eq!(c, Ctrl::default());
+    }
+
+    #[test]
+    fn all_rupture_grids_invert_and_clock_picks_respect_native_intervals() {
+        let mut cam = crate::input::OrbitCamera::default();
+        cam.drag(19, -6);
+        let mut c = Ctrl::default();
+        for i in 0..PLACES.len() {
+            c.locate(i);
+            let a = c.archive();
+            for (j, cell) in a.cells.iter().enumerate() {
+                assert!(cell.onset <= a.duration());
+                let u = ((j % a.spec.cols) as f32 + 0.5) / a.spec.cols as f32;
+                let v = ((j / a.spec.cols) as f32 + 0.5) / a.spec.rows as f32;
+                assert_eq!(
+                    pick_normal(c, plane_cam(u, v, cam), 1.5, cam),
+                    Some(Pick::Cell(j))
+                );
+            }
+            let u = c.frame as f32 / a.steps() as f32;
+            assert_eq!(
+                pick_normal(c, PLOT.pt(u, 0.4), 1.5, cam),
+                Some(Pick::Time(c.frame))
+            );
+        }
+    }
+
+    #[test]
+    fn representative_archives_render_both_views_at_all_sizes() {
+        let snapshots = std::collections::BTreeMap::new();
+        let mut tracking = crate::tracking::Tracking::default();
+        for i in [0, 7, 12, 17, 23] {
+            tracking.ridgecrest.locate(i);
+            for _ in 0..2 {
+                let c = tracking.ridgecrest;
+                let mut sc = SceneState::demo_for_test(&snapshots, &tracking);
+                for (width, height, ascii, tiled) in [
+                    (80, 20, true, false),
+                    (54, 13, false, true),
+                    (98, 32, false, false),
+                ] {
+                    sc.ascii = ascii;
+                    sc.tiled = tiled;
+                    let r = Rect::new(3, 3, width, height);
+                    holo::begin_frame(Default::default(), ascii, false, false);
+                    let mut buf = Buffer::empty(r);
+                    render(&mut buf, r, &sc);
+                    let text: String = buf.content.iter().map(|cell| cell.symbol()).collect();
+                    assert!(text.contains(&c.name()), "{} {r:?}", c.name());
+                    assert!(text.contains(&reading(c)[0]));
+                }
+                tracking.ridgecrest.action(WidgetOp::Tab(1), 0);
+            }
+        }
+        holo::begin_frame(Default::default(), false, false, false);
     }
 }
