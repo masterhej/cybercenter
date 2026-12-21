@@ -13,7 +13,7 @@ command -v python3 >/dev/null 2>&1 || { echo "release-macos: python3 is required
 command -v shasum >/dev/null 2>&1 || { echo "release-macos: shasum is required" >&2; exit 1; }
 command -v file >/dev/null 2>&1 || { echo "release-macos: file is required" >&2; exit 1; }
 
-cargo test --all-targets
+cargo test --locked --all-targets
 cargo build --locked --release
 
 binary=target/release/cybercenter

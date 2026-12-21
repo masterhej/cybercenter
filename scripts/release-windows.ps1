@@ -22,7 +22,7 @@ if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) {
 }
 
 $Target = 'x86_64-pc-windows-msvc'
-Invoke-Checked cargo @('test', '--all-targets', '--target', $Target)
+Invoke-Checked cargo @('test', '--locked', '--all-targets', '--target', $Target)
 Invoke-Checked cargo @('build', '--locked', '--release', '--target', $Target)
 
 $Binary = Join-Path $Root "target\$Target\release\cybercenter.exe"
