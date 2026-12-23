@@ -120,11 +120,11 @@ exactly. The commands intentionally replace the corresponding sample files.
 
 ```sh
 url=https://meri.digitraffic.fi/api/ais/v1
-curl -fsS --compressed -H 'Digitraffic-User: Cybercenter/1.15' "$url/locations" -o target/ais/first.json
-curl -fsS --compressed -H 'Digitraffic-User: Cybercenter/1.15' "$url/vessels" -o target/ais/vessels.json
+curl -fsS --compressed -H 'Digitraffic-User: Cybercenter/1.16.0' "$url/locations" -o target/ais/first.json
+curl -fsS --compressed -H 'Digitraffic-User: Cybercenter/1.16.0' "$url/vessels" -o target/ais/vessels.json
 curl -fsS --compressed https://kystdatahuset.kystverket.no/ws/api/ais/realtime/geojson -o target/ais/kyst.json
 sleep 90
-curl -fsS --compressed -H 'Digitraffic-User: Cybercenter/1.15' "$url/locations" -o target/ais/second.json
+curl -fsS --compressed -H 'Digitraffic-User: Cybercenter/1.16.0' "$url/locations" -o target/ais/second.json
 python tools/make_shipping_ais.py target/ais --only fintraffic
 python tools/make_shipping_ais.py target/ais --only norway
 ```

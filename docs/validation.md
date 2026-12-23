@@ -1,4 +1,16 @@
-# Validation Record — Cybercenter v1.9.0
+# Cybercenter validation
+
+## v1.16.0 · December 23, 2026
+
+The Linux display audit covered 172 channels in grid and fullscreen, five themes, 5,049 control frames and all 9,304 geographic choices. Each of the 160 graphical instruments sent a visible plot at 64×20 and 80×24 in fullscreen. The remaining 12 channels use terminal characters. The [display audit](grid-graphics.md#catalog-display-audit) describes the image and fallback checks.
+
+The standard Linux suite passed 1,391 Rust tests and seven offline archive tests. It checks formatting, Clippy, complexity, rendered screens and the generated directories. The longer [catalog checks](grid-graphics.md#maintaining-a-channel) run separately. They use offline records and simulated provider states. These checks do not establish live service availability.
+
+For platform builds and downloads, see the [v1.16.0 release](https://github.com/masterhej/cybercenter/releases/tag/v1.16.0).
+
+---
+
+## Historical validation · v1.9.0
 
 Validated across **Linux (`x86_64` / `aarch64`)**, **macOS (`aarch64`, Apple M4)**, and **Windows 11 (`x86_64`, MSVC)** on 2026-12-18 with Rust 1.99.0 (`edition = "2024"`), licensed under **GNU AGPL-3.0-or-later**.
 

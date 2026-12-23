@@ -4,7 +4,7 @@
 
 <p><strong>A native HiDPI terminal control wall for Linux, macOS and Windows.</strong><br>
 Keep CPU and GPU usage, your forecast and storm radar on one screen. Open any panel full screen, or switch to flight paths, satellite orbits and the rings of Saturn.<br>
-Choose from <strong>172 channels</strong> across 12 topics and 58 collections. One Rust binary includes the HOLOCORE v3 engine with Kitty graphics and a Braille fallback.<br>
+Choose from <strong>172 channels</strong> across 12 topics and 58 collections. Explore <strong>9,304 places</strong> in 93 channels. One Rust binary includes the HOLOCORE v3 engine with Kitty graphics and a Braille fallback.<br>
 By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com"><strong>CYBERFRACTURE.COM</strong></a>.</p>
 
 <p>
@@ -33,17 +33,32 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
   <sub>Recorded in demo mode at normal speed &nbsp;·&nbsp; <em>Kuiperwave (Kuiper Conflict)</em> by CYBER FRACTURE &nbsp;·&nbsp; <a href="docs/cybercenter-showcase.mp4">Repository copy</a></sub>
 </p>
 
-<p><a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp; <a href="docs/shot-control-wall.png">Home screenshot</a> &nbsp;·&nbsp; <a href="#find-a-channel">Find a channel</a> &nbsp;·&nbsp; <a href="docs/channel-index.md">All 172 channels</a> &nbsp;·&nbsp; <a href="docs/places.md">Browse places</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
+<p><a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp; <a href="#new-in-v1160">New in v1.16.0</a> &nbsp;·&nbsp; <a href="docs/shot-control-wall.png">Home screenshot</a> &nbsp;·&nbsp; <a href="#find-a-channel">Find a channel</a> &nbsp;·&nbsp; <a href="docs/channel-index.md">All 172 channels</a> &nbsp;·&nbsp; <a href="docs/places.md">Browse places</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
 
 </div>
 
 ---
 
+## New in v1.16.0
+
+[**Download v1.16.0**](https://github.com/masterhej/cybercenter/releases/tag/v1.16.0) · [All 172 channels](docs/channel-index.md) · [Places directory](docs/places.md) · [Display checks](docs/grid-graphics.md#catalog-display-audit)
+
+**56 new channels** bring country comparisons, ocean surveys, stellar spectra and field observations to the Library. The 48-hour Weather view puts temperature, rain, wind and cloud layers on a shared timeline. Small fullscreen windows now keep the compact plot visible, and `Z` shows the selected channel’s shortcuts even in a narrow split.
+
+[![The Global Atlas desk showing temperature, national accounts, water use, sea level, energy and transport](docs/shot-global-atlas.png)](docs/global-atlas.md)
+
+Download either preset and run its command from the download directory. Use `[` and `]` to switch desks. Each preset uses its own configuration, so exploring it leaves Home alone.
+
+| Preset | What to try | Launch offline |
+| --- | --- | --- |
+| [Global Atlas](https://github.com/masterhej/cybercenter/releases/download/v1.16.0/global-atlas.toml) · 4 desks | Open **Ocean, stars and climate** to explore a Pacific survey and infrared spectra. | `cybercenter --demo --config global-atlas.toml` |
+| [Field Records](https://github.com/masterhej/cybercenter/releases/download/v1.16.0/field-records.toml) · 6 desks | Open **Field instruments** to follow a wave from a buoy to a coastal gauge. | `cybercenter --demo --config field-records.toml` |
+
 ## Quick Start
 
-Run `cybercenter --version` to check the installed release. Start `cybercenter --demo` to explore offline. Press `/` and type `ship` to open Shipping. Use `--ascii` on minimal terminals, `Z` for controls and `Q` `Q` to quit.
+Run `cybercenter --demo` for an offline tour or `cybercenter` for your usual dashboard. Press `H` for Home. Use `WASD` to highlight **System Telemetry** or **Weather Radar** and press `Enter` to engage it. Press `Enter` again for fullscreen and `Esc` to return. Press `Z` for the selected channel’s controls and `Q` twice to quit.
 
-Press `p` to open [Places](#find-a-place). Search for `Lake Erie`, press `F2` to explore nearby instruments and use `F3` to collect them on a new desk.
+Use `/` to [search channels](#find-a-channel) or `p` to [choose a place](#find-a-place). Press `X` to check the source and observation time. If your terminal has trouble with graphics, try `cybercenter --ascii`.
 
 > [!IMPORTANT]
 > Upgrading from an unversioned, v1 or v2 installed config? The first normal launch saves a backup as `config.toml.bak` and **replaces all old dashboards, per-widget settings and channel enablement** with the new defaults. Global preferences carry over. Version 3 configs keep their desks. To try the Library separately, pass `--config config.example.toml`. Saved edits go to the selected file. See [how upgrades work](docs/channel-library.md#configuration-and-upgrades).
@@ -62,18 +77,18 @@ curl -fsSL https://raw.githubusercontent.com/masterhej/cybercenter/main/install.
 irm https://raw.githubusercontent.com/masterhej/cybercenter/main/install.ps1 | iex
 ```
 
-- **Windows portable ZIP (no install):** extract [cybercenter-x86_64-pc-windows-msvc.zip](https://github.com/masterhej/cybercenter/releases/download/v1.15.0/cybercenter-x86_64-pc-windows-msvc.zip) and run `.\cybercenter.exe --demo`.
+- **Windows portable ZIP (no install):** extract [cybercenter-x86_64-pc-windows-msvc.zip](https://github.com/masterhej/cybercenter/releases/download/v1.16.0/cybercenter-x86_64-pc-windows-msvc.zip) and run `.\cybercenter.exe --demo`.
 - **Native Linux Distro Packages (`x86_64` & `aarch64` — swap `x86_64`/`amd64` for `aarch64`/`arm64` on ARM64):**
 
 ```bash
 # Arch Linux (.pkg.tar.zst)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.15.0/cybercenter-1.15.0-1-x86_64.pkg.tar.zst && sudo pacman -U cybercenter-1.15.0-1-x86_64.pkg.tar.zst
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.16.0/cybercenter-1.16.0-1-x86_64.pkg.tar.zst && sudo pacman -U cybercenter-1.16.0-1-x86_64.pkg.tar.zst
 
 # Debian / Ubuntu (.deb)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.15.0/cybercenter_1.15.0_amd64.deb && sudo apt install ./cybercenter_1.15.0_amd64.deb
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.16.0/cybercenter_1.16.0_amd64.deb && sudo apt install ./cybercenter_1.16.0_amd64.deb
 
 # Alpine Linux (.apk — compatible with apk 2.x and 3.x)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.15.0/cybercenter-1.15.0-r0-x86_64.apk && sudo apk add --allow-untrusted ./cybercenter-1.15.0-r0-x86_64.apk
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.16.0/cybercenter-1.16.0-r0-x86_64.apk && sudo apk add --allow-untrusted ./cybercenter-1.16.0-r0-x86_64.apk
 ```
 
 ### Build from Source (Rust 1.99+, Linux, macOS & Windows)
@@ -81,7 +96,7 @@ curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.15.0/cyb
 ```bash
 git clone https://github.com/masterhej/cybercenter.git
 cd cybercenter
-cargo build --release
+cargo build --locked --release
 ./target/release/cybercenter
 ```
 
@@ -445,7 +460,7 @@ python3 scripts/pty_check.py target/release/cybercenter --strace  # PTY lifecycl
 powershell -ExecutionPolicy Bypass -File scripts/release-windows.ps1 # Native Windows x64 .exe + .zip release package
 ```
 
-See [docs/validation.md](docs/validation.md) for the v1.9.0 multi-OS verification results and [docs/hollywood-checklist.md](docs/hollywood-checklist.md) for attribution boundaries.
+See the [validation record](docs/validation.md) and [catalog display checks](docs/grid-graphics.md#maintaining-a-channel) for the longer theme, control and location sweeps. The [attribution checklist](docs/hollywood-checklist.md) covers visual references.
 
 ---
 
