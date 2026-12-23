@@ -2722,6 +2722,17 @@ thread_local! {
         std::cell::RefCell::new(DemoCache::default());
 }
 
+fn river_recording(widget: &Widget, mut snap: Snapshot) -> Option<Snapshot> {
+    use crate::providers::river;
+    let id = widget.river_station.as_deref()?;
+    if let Some(recording) = river::archive(id) {
+        return Some(recording);
+    }
+    snap.source = river::agency(id).into();
+    snap.error = Some(format!("No archived samples for station {id}"));
+    Some(snap)
+}
+
 // Start recordings with a fresh snapshot. Otherwise the default station's
 // generated observations and timestamps can survive a location change.
 fn place_demo(key: &str, widget: &Widget) -> Option<Snapshot> {
@@ -2735,13 +2746,14 @@ fn place_demo(key: &str, widget: &Widget) -> Option<Snapshot> {
     match key {
         "coastal" => crate::coastal_view::demo_for(&mut snap, widget),
         "wave" => crate::wave_view::demo(&mut snap, widget),
-        "river" => {
-            let id = widget.river_station.as_deref()?;
-            if let Some(recording) = providers::river::archive(id) {
-                return Some(recording);
-            }
-            snap.source = providers::river::agency(id).into();
-            snap.error = Some(format!("No archived samples for station {id}"));
+        "river" => return river_recording(widget, snap),
+        "gamma_lab" if index() == providers::gamma::HK => {
+            let sample = providers::gamma::recorded_for(index());
+            snap.observed = sample.last_observed();
+            snap.source = "HKO / provisional 1h gamma / archive".into();
+            snap.ext = Some(Arc::new(crate::model::ExtPayload::Gamma(Arc::new(
+                sample.clone(),
+            ))));
         }
         "grid" if index() != 0 => providers::grid::demo_at(&mut snap, index()),
         "dart" => providers::dart::demo_at(&mut snap, index()),
@@ -3178,7 +3190,14 @@ fn place_source_lines(
     let default = places::list(kind)[0].url;
     lines.retain(|line| line != p.url && line != default);
     match kind {
-        Kind::GammaLab => gamma_source(lines, data, choice.index, clock),
+        Kind::GammaLab => {
+            gamma_source(lines, data, choice.index, clock);
+            if choice.index == crate::providers::gamma::HK {
+                lines.retain(|s| !s.contains("bfs.de"));
+                lines.push("Government of the Hong Kong SAR / Hong Kong Observatory. Provisional totals. HKT minus 8 hours = UTC.".into());
+                lines.push("https://data.gov.hk/en/terms-and-conditions".into());
+            }
+        }
         Kind::GridPulse if crate::providers::grid::is_danish(choice.index) => {
             lines.retain(|line| !line.contains("carbonintensity.org.uk"));
             lines.push("Energinet Energi Data Service, CC BY 4.0. Each forecast averages six five-minute values.".into());

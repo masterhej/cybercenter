@@ -1,4 +1,14 @@
-# Gamma Lab · BfS ODL
+# Gamma Lab · BfS ODL and Hong Kong Observatory
+
+## Hong Kong
+
+Select `hk` for [Hong Kong Observatory measurements](https://data.gov.hk/en-data/dataset/hk-hko-rss-hourly-ambient-gamma-radiation-level-in-hong-kong). The [hourly CSV](https://data.weather.gov.hk/weatherAPI/hko_data/regional-weather/latest_hourly_rmn.csv) reports provisional total ambient gamma dose rate in μSv/h. The viewer subtracts eight hours from Hong Kong time to display UTC. Use W/S for the station. The network has its own cache key.
+
+The offline `hko.csv` is the full 23 December 2026 15:00 HKT report with line endings normalized. Its twelve station names provide the checked roster. The reader rejects duplicate stations, mixed hours, unknown units and missing or nonfinite readings. The German component breakdown is unavailable for HKO.
+
+Source and copyright owner for the Hong Kong observations is the Government of the Hong Kong Special Administrative Region. Data provided by the Hong Kong Observatory under [DATA.GOV.HK terms](https://data.gov.hk/en/terms-and-conditions). Changes include ordering, time conversion, rendering and network summary statistics.
+
+## Germany
 
 Select **Germany**, any of its 16 federal states, or one of 1,561 individual
 stations. Search by name, international ID or nine-digit BfS code. For

@@ -110,6 +110,7 @@ pub enum HitTarget {
     FlightSearch,
     ToggleTour,
     SelectTrackItem(u16),
+    ForecastHour(u16),
 }
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

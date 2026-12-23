@@ -37,10 +37,14 @@ def keep(row, *fields):
     return {key: row[key] for key in fields if key in row}
 
 
-def read_noaa(path):
+FIRST_JULY = 19
+JULY_PREFIX = "49de0b346bea494912a0d345ab4fe1365de094cba4fa53b920f535214b1650c2"
+
+
+def read_noaa(path, july=False):
     # This is an intentionally truncated, digest-pinned Zstandard stream.
-    if hashlib.sha256(path.read_bytes()).hexdigest() != NOAA_PREFIX:
-        raise ValueError("Expected bytes 0-2999999 of ais-2025-01-15.csv.zst")
+    if hashlib.sha256(path.read_bytes()).hexdigest() != (JULY_PREFIX if july else NOAA_PREFIX):
+        raise ValueError("Check the date, byte range and checksum of this AIS sample")
     raw = subprocess.run(["zstd", "-dc", str(path)], capture_output=True).stdout
     complete = raw.rsplit(b"\n", 1)[0].decode()
     if len(complete) < 9_000_000:
@@ -48,16 +52,16 @@ def read_noaa(path):
     return csv.DictReader(io.StringIO(complete))
 
 
-def cargo(row):
+def cargo(row, day):
     if not (row["vessel_type"] or "").isdigit() or not 70 <= int(row["vessel_type"]) < 90:
         return False
     if not (row["vessel_name"] and row["sog"] and row["cog"]):
         return False
-    return (len(row["mmsi"]) == 9 and row["base_date_time"] <= "2025-01-15 00:20:00"
+    return (len(row["mmsi"]) == 9 and row["base_date_time"] <= day + " 00:20:00"
             and 0 <= float(row["sog"]) < 102.3 and 0 <= float(row["cog"]) < 360)
 
 
-def tracks_in(rows, area):
+def tracks_in(rows, area, day):
     tracks = {}
     for row in rows:
         pos = (float(row["longitude"]), float(row["latitude"]))
@@ -70,7 +74,7 @@ def tracks_in(rows, area):
         track["fixes"][row["base_date_time"]] = [*pos, float(row["sog"]), float(row["cog"])]
     for record in tracks.values():
         fixes = [[time, *fix] for time, fix in sorted(record["fixes"].items())]
-        if len(fixes) >= 6 and fixes[-1][0] >= "2025-01-15 00:17:00":
+        if len(fixes) >= 6 and fixes[-1][0] >= day + " 00:17:00":
             yield {**record, "fixes": fixes}
 
 
@@ -80,18 +84,21 @@ def rank(track):
     return (-sum(f[3] >= 1 for f in fixes), -len(fixes), track["mmsi"])
 
 
-def replay(path, output):
-    rows = list(filter(cargo, read_noaa(path)))
+def replay(path, output, july=False):
+    day = "2025-07-15" if july else "2025-01-15"
+    rows = [r for r in read_noaa(path, july) if cargo(r, day)]
     tracks = []
     for label, feed, bounds in regions("SECTORS"):
         if not feed.startswith("Noaa"):
             continue
-        selected = sorted(tracks_in(rows, bounds), key=rank)[:14]
+        if (int(feed[5:-1]) >= FIRST_JULY) != july:
+            continue
+        selected = sorted(tracks_in(rows, bounds, day), key=rank)[:14]
         if len(selected) < 3:
             raise ValueError(f"Too few complete tracks in {label}")
         print(label, len(selected))
         tracks.extend({"region": int(feed[5:-1]), **t} for t in selected)
-    write(output, "noaa-20250115.json", tracks)
+    write(output, "noaa-" + day.replace("-", "") + ".json", tracks)
 
 
 def finnish(packet, areas, table):
@@ -145,10 +152,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", type=Path, help="download folder (see fixture README)")
     parser.add_argument("--output", type=Path, default=FIXTURES)
-    parser.add_argument("--only", choices=("noaa", "fintraffic", "norway"))
+    parser.add_argument("--only", choices=("noaa", "july", "fintraffic", "norway"))
     args = parser.parse_args()
     if args.only in (None, "noaa"):
         replay(args.inputs / "noaa.zst", args.output)
+    if args.only in (None, "july"):
+        replay(args.inputs / "july.zst", args.output, True)
     if args.only in (None, "fintraffic"):
         fintraffic(args.inputs, args.output)
     if args.only in (None, "norway"):

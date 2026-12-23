@@ -1580,4 +1580,5 @@ pub(crate) const PLACES: &[crate::places::Place] = &[
     site!("DEZ2573", "Sömmerda", "Thüringen, Germany", 51.1600, 11.1100, "160680511, Soemmerda"),
     site!("DEZ2786", "Wurzbach", "Thüringen, Germany", 50.4600, 11.5300, "160751261"),
     site!("DEZ2886", "Wünschensuhl", "Thüringen, Germany", 50.9400, 10.1600, "160630061, Wuenschensuhl"),
+    HONG_KONG,
 ];

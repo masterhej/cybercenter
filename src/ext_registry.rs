@@ -325,7 +325,7 @@ fn source_guide_w4(kind: Kind) -> Option<(&'static str, &'static str)> {
         ),
         Kind::GammaLab => (
             "https://odlinfo.bfs.de | https://www.imis.bfs.de/ogc/opendata/ows",
-            "Hourly ambient gamma dose rate (μSv/h). Bundesamt für Strahlenschutz (BfS), ODL-Info, dl-de/by-2-0. Grouped by state.",
+            "Hourly ambient gamma dose rate (μSv/h). Bundesamt für Strahlenschutz (BfS), ODL-Info, dl-de/by-2-0. Hong Kong Observatory, Government of the Hong Kong SAR, provisional hourly totals.",
         ),
         Kind::RfFoundry => (
             "tcp://127.0.0.1:1234 (CYBERCENTER_RTL_TCP)",

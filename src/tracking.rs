@@ -1549,6 +1549,9 @@ pub struct Tracking {
     pub(crate) tour_disabled: bool,
     pub(crate) zoom: Option<u8>,
     pub(crate) table: bool,
+    pub(crate) hourly: bool,
+    pub(crate) sky: bool,
+    pub(crate) hour: usize,
     pub(crate) radar: bool,
     pub(crate) stock: Option<usize>,
     pub earth: EarthCtrl,
@@ -1740,6 +1743,9 @@ impl Tracking {
         if self.observatory_action(kind, s, tick, op) {
             return;
         }
+        if kind == Kind::Weather && self.weather_action(s, tick, op) {
+            return;
+        }
         if kind == Kind::Stocks {
             self.stock_action(stock_count(s), tick, op);
             return;
@@ -1762,6 +1768,32 @@ impl Tracking {
             }
             _ => {}
         }
+    }
+    fn weather_action(&mut self, s: &Snapshot, tick: u64, op: WidgetOp) -> bool {
+        match op {
+            WidgetOp::Tab(d) => {
+                let n = s
+                    .weather
+                    .get(self.index(s, tick))
+                    .map_or(0, |c| c.hours.len());
+                self.hour = self
+                    .hour
+                    .saturating_add_signed(d.into())
+                    .min(n.saturating_sub(1));
+                self.hourly = true;
+            }
+            WidgetOp::Zoom(_) => {
+                self.sky = !(self.hourly && self.sky);
+                self.hourly = true;
+            }
+            WidgetOp::View => self.hourly = !self.hourly,
+            WidgetOp::Verb => {
+                self.hour = 0;
+                self.hourly = true;
+            }
+            _ => return false,
+        }
+        true
     }
     fn toggle_tour(&mut self, s: &Snapshot, tick: u64) {
         if self.tour_disabled || self.pinned.is_some() {
@@ -1903,6 +1935,32 @@ mod tests {
         s.points.push(tracked);
         assert_eq!(v.selection(&s, 5 * DWELL), (2, true));
     }
+    #[test]
+    fn weather_cursor_opens_the_hourly_view_and_stops_at_the_last_hour() {
+        let s = Snapshot {
+            weather: vec![crate::model::CityWeather {
+                hours: vec![crate::model::ForecastHour::default(); 48],
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        let mut track = Tracking::default();
+        track.action(Kind::Weather, &s, 0, WidgetOp::Tab(1));
+        assert!(track.hourly);
+        assert_eq!(track.hour, 1);
+        track.action(Kind::Weather, &s, 0, WidgetOp::Tab(70));
+        assert_eq!(track.hour, 47);
+        track.action(Kind::Weather, &s, 0, WidgetOp::Zoom(1));
+        assert!(track.hourly && track.sky);
+        assert_eq!(track.hour, 47);
+        track.action(Kind::Weather, &s, 0, WidgetOp::Zoom(-1));
+        assert!(track.hourly && !track.sky);
+        track.action(Kind::Weather, &s, 0, WidgetOp::Verb);
+        assert_eq!(track.hour, 0);
+        track.action(Kind::Weather, &s, 0, WidgetOp::View);
+        assert!(!track.hourly);
+    }
+
     #[test]
     fn zoom_list_and_city_controls() {
         let s = Snapshot {

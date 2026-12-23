@@ -491,6 +491,14 @@ mod tests {
 
 pub const NOAA: &str = "https://coast.noaa.gov/accessais/";
 pub const NOAA_START: i64 = 1_736_899_200;
+const FIRST_JULY: usize = 19;
+fn start_utc(region: usize) -> i64 {
+    if region >= FIRST_JULY {
+        1_752_537_600
+    } else {
+        NOAA_START
+    }
+}
 pub const REPLAY_MINUTES: usize = 21;
 
 #[derive(Deserialize)]
@@ -514,7 +522,7 @@ fn us_fix(text: &str, lon: f32, lat: f32, start: i64) -> Option<(i64, Fix)> {
 }
 
 fn us_vessel(r: &UsRecord, end: i64) -> Option<Vessel> {
-    let start = NOAA_START;
+    let start = start_utc(r.region);
     let fixes: Vec<_> = r
         .fixes
         .iter()
@@ -565,11 +573,17 @@ pub fn noaa(region: usize, minute: usize) -> &'static OceanSnapshot {
     static DATA: OnceLock<BTreeMap<usize, Replay>> = OnceLock::new();
     static EMPTY: OnceLock<Replay> = OnceLock::new();
     let data = DATA.get_or_init(|| {
-        let raw = crate::asset_codec::inflate_zlib(NOAA_ZLIB);
-        let rows: Vec<UsRecord> = serde_json::from_slice(&raw).expect("pinned NOAA slice");
         let mut recordings = BTreeMap::<usize, Replay>::new();
-        for row in rows {
-            recordings.entry(row.region).or_default().rows.push(row);
+        let summer = include_bytes!(concat!(
+            env!("OUT_DIR"),
+            "/ocean_ais/noaa-20250715.json.zlib"
+        ));
+        for bytes in [NOAA_ZLIB, summer] {
+            let raw = crate::asset_codec::inflate_zlib(bytes);
+            let rows: Vec<UsRecord> = serde_json::from_slice(&raw).expect("pinned NOAA slice");
+            for row in rows {
+                recordings.entry(row.region).or_default().rows.push(row);
+            }
         }
         recordings
     });
@@ -578,7 +592,7 @@ pub fn noaa(region: usize, minute: usize) -> &'static OceanSnapshot {
         .unwrap_or_else(|| EMPTY.get_or_init(Replay::default));
     let minute = minute.min(REPLAY_MINUTES - 1);
     replay.frames[minute].get_or_init(|| {
-        let as_of = NOAA_START + minute as i64 * 60;
+        let as_of = start_utc(region) + minute as i64 * 60;
         OceanSnapshot {
             as_of,
             archive: true,
@@ -603,7 +617,7 @@ mod replay_tests {
             assert!(noaa(region, 20).vessels.len() >= 3, "{}", area.place.id);
             for minute in 0..REPLAY_MINUTES {
                 let snap = noaa(region, minute);
-                assert_eq!(snap.as_of, NOAA_START + minute as i64 * 60);
+                assert_eq!(snap.as_of, start_utc(region) + minute as i64 * 60);
                 for v in &snap.vessels {
                     assert!((0..=180).contains(&(snap.as_of - v.reported_at)));
                     assert!(v.trail.iter().flatten().all(|p| area.contains(*p)));
@@ -617,6 +631,7 @@ mod replay_tests {
     #[test]
     fn archive_uses_only_fixes_already_observed_and_has_both_regions() {
         assert_eq!(utc("2025-01-15T00:00:00Z"), Some(NOAA_START));
+        assert_eq!(utc("2025-07-15T00:00:00Z"), Some(start_utc(FIRST_JULY)));
         for region in 0..2 {
             let s = noaa(region, 20);
             assert!(s.vessels.len() >= 8);

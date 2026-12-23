@@ -1,7 +1,7 @@
 use super::{Acquired, FeedError, acquired, get, indexed_locations, snapshot};
 use crate::{
     config::{City, Config},
-    model::{CityWeather, ForecastDay, Point, Snapshot, sanitize},
+    model::{CityWeather, ForecastDay, ForecastHour, Point, Snapshot, sanitize},
 };
 use serde_json::Value;
 
@@ -27,7 +27,7 @@ fn fetch_from(agent: &ureq::Agent, endpoint: &str, config: &Config) -> Result<Ac
         .collect::<Vec<_>>()
         .join(",");
     let url = format!(
-        "{endpoint}?latitude={lat}&longitude={lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&forecast_days=7&wind_speed_unit=ms&timezone=auto"
+        "{endpoint}?latitude={lat}&longitude={lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,wind_speed_10m_max&hourly=temperature_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,uv_index,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility,relative_humidity_2m,dew_point_2m,surface_pressure&forecast_hours=48&forecast_days=7&wind_speed_unit=ms&timezone=auto"
     );
     let (raw, _, _) = get(agent, &url, 128 * 1024)?;
     parse_batch(&raw, cities).map(acquired)
@@ -113,8 +113,49 @@ fn parse(json: &Value, name: &str) -> Result<(CityWeather, u64), FeedError> {
         wind_deg: c["wind_direction_10m"].as_f64(),
         local_time: sanitize(local_time),
         days: forecast(&json["daily"]),
+        hours: hourly(&json["hourly"]),
     };
     Ok((weather, observed))
+}
+
+// Preserve indices even for missing fields, so a hole never shifts a
+// later forecast onto an earlier hour. Local labels come from the provider.
+fn hourly(data: &Value) -> Vec<ForecastHour> {
+    let Some(times) = data["time"].as_array() else {
+        return vec![];
+    };
+    times
+        .iter()
+        .take(48)
+        .enumerate()
+        .map(|(i, stamp)| {
+            let Some(time) = stamp.as_str().filter(|s| {
+                sgp4::chrono::NaiveDateTime::parse_from_str(s, "%Y-%m-%dT%H:%M").is_ok()
+            }) else {
+                return ForecastHour::default();
+            };
+            let read = |key: &str| data[key][i].as_f64();
+            let positive = |key: &str| read(key).filter(|&v| v >= 0.);
+            let percent = |key: &str| positive(key).filter(|&v| v <= 100.);
+            ForecastHour {
+                local_time: time.to_owned(),
+                temperature: read("temperature_2m"),
+                rain_pct: percent("precipitation_probability"),
+                precipitation_mm: positive("precipitation"),
+                wind_ms: positive("wind_speed_10m"),
+                gust_ms: positive("wind_gusts_10m"),
+                uv: positive("uv_index"),
+                sky: crate::model::SkyHour {
+                    clouds: ["cloud_cover_low", "cloud_cover_mid", "cloud_cover_high"].map(percent),
+                    cover: percent("cloud_cover"),
+                    visibility_km: positive("visibility").map(|v| v / 1000.),
+                    humidity: percent("relative_humidity_2m"),
+                    dew_c: read("dew_point_2m"),
+                    pressure: positive("surface_pressure").filter(|&v| v > 0.),
+                },
+            }
+        })
+        .collect()
 }
 
 fn forecast(d: &Value) -> Vec<ForecastDay> {
@@ -148,6 +189,35 @@ mod tests {
             lat,
             lon: 0.0,
         }
+    }
+
+    #[test]
+    fn hours_retain_local_timestamp_and_missing_values_without_shifting() {
+        let data = serde_json::json!({
+            "time":["2026-10-01T23:00","bad","2026-10-02T01:00"],
+            "temperature_2m":[-2.1,5.0,0.0],
+            "wind_speed_10m":[0.0],
+            "cloud_cover_low":[0,5,51],"cloud_cover_high":[102,0,40],"cloud_cover":[77,50,null],
+            "visibility":[12600,2000,-1],"dew_point_2m":[-6.5],"surface_pressure":[970.0,0.0,0.0],
+            "precipitation_probability":[100,1,103],"uv_index":[null,3.1,1.0]
+        });
+        let hours = hourly(&data);
+        assert_eq!(hours.len(), 3);
+        assert_eq!(hours[0].temperature, Some(-2.1));
+        assert_eq!(hours[0].sky.clouds, [Some(0.), None, None]);
+        assert_eq!(hours[0].sky.cover, Some(77.));
+        assert_eq!(hours[0].sky.visibility_km, Some(12.6));
+        assert_eq!(hours[0].sky.dew_c, Some(-6.5));
+        assert_eq!(hours[1].sky.clouds, [None; 3]);
+        assert_eq!(hours[2].sky.clouds, [Some(51.), None, Some(40.)]);
+        assert_eq!(hours[2].sky.pressure, None);
+        assert_eq!(hours[2].sky.visibility_km, None);
+        assert_eq!(hours[0].rain_pct, Some(100.));
+        assert!(hours[1].temperature.is_none());
+        assert_eq!(hours[2].local_time, "2026-10-02T01:00");
+        assert!(hours[2].wind_ms.is_none() && hours[2].rain_pct.is_none());
+        assert_eq!(hours[2].temperature, Some(0.));
+        assert!(hourly(&Value::Null).is_empty());
     }
 
     #[test]
@@ -217,6 +287,8 @@ mod tests {
                     "longitude=0,0,0",
                     "timezone=auto",
                     "forecast_days=7",
+                    "forecast_hours=48",
+                    "hourly=temperature_2m,precipitation_probability,precipitation,wind_speed_10m,wind_gusts_10m,uv_index,cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,visibility,relative_humidity_2m,dew_point_2m,surface_pressure",
                     "wind_speed_unit=ms",
                 ] {
                     assert!(line.contains(q), "{line}");

@@ -102,7 +102,7 @@ def build(raw, dest):
     for group in groups[1:]:
         for feature in sorted(group, key=lambda f: (f["properties"]["name"].lower(), f["properties"]["id"])):
             lines.append(station_row(feature))
-    lines.append("];")
+    lines.extend(["    HONG_KONG,", "];"])
     # The viewer reads exactly the same GeoJSON structure as the live parser.
     compact = {"features": [{"properties": f["properties"]} for f in groups[0]]}
     packed = zlib.compress(json.dumps(compact, ensure_ascii=False, separators=(",", ":")).encode(), 9)

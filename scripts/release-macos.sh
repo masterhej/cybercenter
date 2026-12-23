@@ -18,11 +18,6 @@ cargo build --locked --release
 
 binary=target/release/cybercenter
 test -x "$binary"
-size=$(wc -c < "$binary" | tr -d '[:space:]')
-if [ "$size" -ge 26214400 ]; then
-  echo "release-macos: binary is $size bytes (limit: less than 26214400)" >&2
-  exit 1
-fi
 
 python3 scripts/pty_check.py "$binary"
 

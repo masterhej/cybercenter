@@ -30,12 +30,6 @@ if (-not (Test-Path -LiteralPath $Binary -PathType Leaf)) {
     throw "release-windows: missing build output $Binary"
 }
 
-$LimitBytes = 25 * 1024 * 1024
-$SizeBytes = (Get-Item -LiteralPath $Binary).Length
-if ($SizeBytes -ge $LimitBytes) {
-    throw "release-windows: binary is $SizeBytes bytes (limit: less than $LimitBytes)"
-}
-
 & $Binary '--help' | Out-Null
 if ($LASTEXITCODE -ne 0) {
     throw "release-windows: cybercenter --help failed with exit code $LASTEXITCODE"

@@ -32,6 +32,38 @@ pub fn weather(s: &mut Snapshot, cities: &[City], tick: u64) {
             wind_deg: Some(225.),
             local_time: String::new(),
             days,
+            hours: (0..48)
+                .map(|h| {
+                    let local = date + sgp4::chrono::Duration::hours(h);
+                    let phase = (h as f64 + 3. * i as f64) * std::f64::consts::TAU / 24.;
+                    let wet = (0.5 + 0.48 * (phase * 1.63).sin()).powi(3);
+                    let wind = 3.5 + 1.6 * (phase + 0.7).sin() + wet * 2.;
+                    let temp = t + 4.1 * (phase - 2.1).sin() - wet * 1.5;
+                    let fractions = [
+                        wet.sqrt(),
+                        (0.53 + 0.4 * (phase * 1.4 - 0.65).sin()).powi(2),
+                        (0.55 + 0.43 * (phase * 0.7 + 1.2).cos()).powi(3),
+                    ];
+                    let cover = 1. - fractions.iter().map(|x| 1. - x).product::<f64>();
+                    ForecastHour {
+                        sky: crate::model::SkyHour {
+                            cover: Some(cover * 100.),
+                            clouds: fractions.map(|x| Some(x * 100.)),
+                            humidity: Some(43. + 49. * wet.sqrt()),
+                            dew_c: Some(temp - 11.5 + 9.8 * wet.sqrt()),
+                            visibility_km: Some(26. - 24. * wet),
+                            pressure: Some(1012. + 5. * (phase * 0.51).sin()),
+                        },
+                        local_time: local.format("%Y-%m-%dT%H:00").to_string(),
+                        temperature: Some(temp),
+                        rain_pct: Some(wet * 100.),
+                        precipitation_mm: Some(wet.powi(2) * 3.5),
+                        wind_ms: Some(wind),
+                        gust_ms: Some(wind + 2.4 + (phase * 3.5).sin()),
+                        uv: Some((-phase.cos()).max(0.) * 6.),
+                    }
+                })
+                .collect(),
         });
         s.lines.push(format!("{}  {t:.1}°C", c.name));
     }

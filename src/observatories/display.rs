@@ -280,6 +280,16 @@ pub(super) fn present(
 
 pub(super) use crate::holo::grid::{legend, pixels, tag};
 
+/// Views combining a plot with a rotating globe must include both raw
+/// angles, even when the main plot clamps its pitch before projection.
+pub(super) fn orbit_key(cam: crate::input::OrbitCamera, flat: bool) -> (u32, u32) {
+    if flat {
+        (0, 0)
+    } else {
+        (cam.yaw_off.to_bits(), cam.pitch_off.to_bits())
+    }
+}
+
 pub(super) fn angles(yaw: f32, pitch: f32) -> (f32, f32) {
     let quant = |a: f32| (a * 96.0).round() / 96.0;
     (

@@ -35,6 +35,25 @@ fn instruments() -> impl Iterator<Item = (Kind, &'static Instrument)> {
         .filter_map(|k| get(k).map(|instrument| (k, instrument)))
 }
 
+#[test]
+fn changing_places_during_a_tour_matches_stopping_on_the_visible_sample() {
+    for kind in [
+        Kind::PacificWavefront,
+        Kind::StellarSpectra,
+        Kind::PopulationAtlas,
+        Kind::CountryClimate,
+    ] {
+        let instrument = get(kind).unwrap();
+        let mut playing = Control::Empty;
+        (instrument.action)(&mut playing, WidgetOp::Tour, 10, 0);
+        let mut stopped = playing;
+        (instrument.action)(&mut stopped, WidgetOp::Tour, 190, 0);
+        let moved = playing.retarget(1, 190);
+        assert_eq!(moved.atlas_place(), Some(1));
+        assert_eq!(moved, stopped.retarget(1, 190), "{kind:?}");
+    }
+}
+
 fn frame(kind: Kind, r: Rect, sc: &SceneState, caps: GpuCaps) -> Buffer {
     holo::begin_frame(caps, sc.ascii, sc.reduced_color, false);
     let mut buf = Buffer::empty(r);

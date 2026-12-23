@@ -83,6 +83,21 @@ fn invalid_save_does_not_replace_valid_file() {
     std::fs::remove_file(path).unwrap();
 }
 #[test]
+fn saved_desks_fit_the_full_library_and_enforce_the_slot_limit() {
+    use cybercenter::config::{MAX_DASHBOARD_WIDGETS, Widget};
+    let mut config = Config::default();
+    let mut desk = Dashboard::new(&config);
+    assert_eq!(desk.widgets.len(), Dashboard::default_kinds().len());
+    desk.widgets
+        .resize_with(MAX_DASHBOARD_WIDGETS, || Widget::new(Kind::System, &config));
+    config.dashboards.push(desk);
+    config.validate().unwrap();
+    let extra = Widget::new(Kind::System, &config);
+    config.dashboards[0].widgets.push(extra);
+    assert!(config.validate().unwrap_err().contains("positions"));
+}
+
+#[test]
 fn dashboard_limits_and_unique_ids_are_validated() {
     let mut config = Config::default();
     for _ in 0..99 {
@@ -289,4 +304,76 @@ fn every_shipped_preset_keeps_its_explicit_desks() {
         presets += 1;
     }
     assert!(presets > 0);
+}
+
+#[test]
+fn atlas_example_contains_four_desks_with_one_copy_of_each_viewer() {
+    let config = Config::load(Some(&std::path::PathBuf::from(
+        "examples/global-atlas.toml",
+    )))
+    .unwrap();
+    config.validate().unwrap();
+    assert_eq!(config.dashboards.len(), 4);
+    let mut names = std::collections::HashSet::new();
+    for (d, n) in config.dashboards.iter().zip([6, 6, 3, 6]) {
+        assert_eq!(d.widgets.len(), n);
+        for w in &d.widgets {
+            assert!(names.insert(w.kind));
+        }
+    }
+    assert!(names.contains(&Kind::Weather));
+    assert!(names.contains(&Kind::PopulationAtlas));
+    assert!(names.contains(&Kind::SeaLevelRecord));
+    assert!(names.contains(&Kind::StellarSpectra));
+    assert!(names.contains(&Kind::OceanSections));
+    assert!(names.contains(&Kind::CountryClimate));
+    assert!(names.contains(&Kind::Emissions));
+    assert_eq!(names.len(), 21);
+}
+
+#[test]
+fn field_records_example_covers_six_distinct_desks() {
+    let config = Config::load(Some(&std::path::PathBuf::from(
+        "examples/field-records.toml",
+    )))
+    .unwrap();
+    config.validate().unwrap();
+    assert_eq!(config.dashboards.len(), 6);
+    let mut kinds = std::collections::HashSet::new();
+    for d in config.dashboards {
+        assert_eq!(d.widgets.len(), 6);
+        for w in d.widgets {
+            assert!(kinds.insert(w.kind));
+        }
+    }
+    assert!(kinds.contains(&Kind::PacificWavefront));
+    assert!(kinds.contains(&Kind::PortPartners));
+    assert!(kinds.contains(&Kind::StellarStandards));
+}
+
+#[test]
+fn atlas_search_respects_alternate_paths_and_deduplicates_topic_walls() {
+    use cybercenter::catalog::{Collection, Match, Topic, search};
+    assert_eq!(search("World & Society")[0], Match::Topic(Topic::Society));
+    assert_eq!(
+        search("Heat & sea level")[0],
+        Match::Collection(Collection::LongRecords)
+    );
+    assert_eq!(
+        search("population_atlas")[0],
+        Match::Channel(Kind::PopulationAtlas)
+    );
+    let transport = Match::Channel(Kind::TransportAtlas);
+    for (query, topic, collection) in [
+        ("ocean ports", Topic::Ocean, Collection::Ports),
+        ("logistics aviation", Topic::Logistics, Collection::Aviation),
+        ("world economy", Topic::Society, Collection::Commerce),
+    ] {
+        assert_eq!(transport.path(query, None), (topic, Some(collection)));
+        let on_wall = topic
+            .members()
+            .iter()
+            .filter(|&&k| k == Kind::TransportAtlas);
+        assert_eq!(on_wall.count(), 1);
+    }
 }

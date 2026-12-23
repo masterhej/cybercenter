@@ -1,4 +1,4 @@
-//! BfS hourly ambient gamma readings. The simulated crystal and film illustrate
+//! BfS and HKO hourly ambient gamma readings. The simulated crystal and film illustrate
 //! relative intensity. They are independent of the agency's sensor hardware.
 
 use crate::{
@@ -33,7 +33,7 @@ fn payload(snaps: &dyn SnapshotLookup) -> Option<&GammaSnapshot> {
 
 fn snapshot_for<'a>(st: &SceneState<'a>) -> Option<Group<'a>> {
     let data = if st.demo {
-        gamma::recorded()
+        gamma::recorded_for(crate::places::index(st))
     } else {
         payload(st.snapshots)?
     };
@@ -42,7 +42,8 @@ fn snapshot_for<'a>(st: &SceneState<'a>) -> Option<Group<'a>> {
 
 pub(crate) fn item_count(snaps: &dyn SnapshotLookup, place: usize) -> usize {
     payload(snaps)
-        .unwrap_or_else(|| gamma::recorded())
+        .filter(|s| s.live)
+        .unwrap_or_else(|| gamma::recorded_for(place))
         .group(place)
         .stations
         .len()
@@ -66,7 +67,7 @@ pub(crate) fn pick_click(r: Rect, col: u16, row_y: u16, st: &SceneState) -> Opti
     if !r.contains((col, row_y).into()) {
         return None;
     }
-    if crate::places::index(st) >= gamma::REGIONS && row_y != r.y {
+    if gamma::single_site(crate::places::index(st)) && row_y != r.y {
         return None;
     }
     if row_y < r.y + 2 {
@@ -99,7 +100,8 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
     let place = crate::places::index(st);
     let location = gamma::PLACES.get(place);
     let region = location.map_or("Unknown region", |p| p.name);
-    let site = location.filter(|_| place >= gamma::REGIONS);
+    let site = location.filter(|_| gamma::single_site(place));
+    let hk = place == gamma::HK;
     let failed = st
         .snapshots
         .get("gamma_lab")
@@ -113,7 +115,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         None if failed => "ERROR",
         None => "WAIT",
     };
-    let title = format!(" BfS {status}  {}", site.map_or(region, |p| p.id));
+    let title = if hk {
+        format!(" HKO {status}  Provisional")
+    } else {
+        format!(" BfS {status}  {}", site.map_or(region, |p| p.id))
+    };
     if r.width < 76 {
         let head = row(r, 0);
         theme::fill(buf, head, theme::BAR);
@@ -124,7 +130,19 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         };
         theme::ellipsize(buf, title_area, &title, bold(TEAL));
     } else {
-        ext_ui::draw_header(buf, r, &title, PILLS, c.view % 3, " ODL / 1h / UTC ", MINT);
+        ext_ui::draw_header(
+            buf,
+            r,
+            &title,
+            PILLS,
+            c.view % 3,
+            if hk {
+                " HKO / 1h / UTC "
+            } else {
+                " ODL / 1h / UTC "
+            },
+            MINT,
+        );
     }
     let Some(snap) = snap.filter(|g| !g.stations.is_empty()) else {
         if let Some(site) = site {
@@ -136,7 +154,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         theme::ellipsize(
             buf,
             row(r, 1),
-            &format!(" {region} / no tested hourly readings"),
+            &format!(" {region} / no hourly readings"),
             bold(AMBER),
         );
         return;
@@ -183,7 +201,7 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, s: &GammaStation, c: ExtCtrl, site: bo
         } else {
             "SCAN"
         };
-        theme::trailing(buf, row(r, 1), &format!(" 1h ODL / {mode} "), fg(TEAL))
+        theme::trailing(buf, row(r, 1), &format!(" 1h / {mode} "), fg(TEAL))
     } else {
         row(r, 1)
     };
@@ -192,6 +210,20 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, s: &GammaStation, c: ExtCtrl, site: bo
             buf,
             area,
             &format!(" {:.3} µSv/h  {}", s.total_usvh, s.name),
+            bold(MINT),
+        );
+        return;
+    }
+    if s.hong_kong() {
+        theme::fields(
+            buf,
+            area,
+            &format!(
+                " {:.2} µSv/h | {} | {} | provisional",
+                s.total_usvh,
+                s.name,
+                s.end.format("%Y-%m-%d %H:%MZ")
+            ),
             bold(MINT),
         );
         return;
@@ -207,6 +239,13 @@ fn draw_subbar(buf: &mut Buffer, r: Rect, s: &GammaStation, c: ExtCtrl, site: bo
     theme::fields(buf, area, &line, bold(MINT));
 }
 
+fn station_meta(s: &GammaStation) -> String {
+    if s.hong_kong() {
+        return "Hong Kong Observatory".into();
+    }
+    format!("{} | {}", s.id, elevation(s))
+}
+
 fn elevation(s: &GammaStation) -> String {
     s.altitude_m
         .map_or_else(|| "alt --".into(), |v| format!("alt {v} m"))
@@ -217,6 +256,9 @@ fn part(v: Option<f64>) -> String {
 }
 
 fn parts(s: &GammaStation) -> String {
+    if s.hong_kong() {
+        return "HKO / provisional hourly total".into();
+    }
     format!(
         "Cosmic {} / terrestrial {} µSv/h",
         part(s.cosmic_usvh),
@@ -327,11 +369,10 @@ fn render_holo(
         format!(" Total {:.3} µSv/h | {}", s.total_usvh, parts(s))
     } else {
         format!(
-            " {} | {} | {} | {}",
+            " {} | {} | {}",
             s.end.format("%Y-%m-%d %H:%MZ"),
             parts(s),
-            s.id,
-            elevation(s)
+            station_meta(s)
         )
     };
     theme::fields(buf, ext_ui::caption(r), &txt, fg(TEAL));
@@ -499,7 +540,11 @@ fn draw_rail(buf: &mut Buffer, r: Rect, snap: &Group<'_>, sel: usize) {
         write(
             buf,
             row(r, y + 1),
-            &format!(" {}  {}", s.id, s.end.format("%Y-%m-%d %H:%MZ")),
+            &format!(
+                " {}  {}",
+                if s.hong_kong() { "HKO" } else { &s.id },
+                s.end.format("%Y-%m-%d %H:%MZ")
+            ),
             fg(MUTED),
         );
     }
@@ -520,10 +565,9 @@ fn render_ascii(buf: &mut Buffer, r: Rect, snap: &Group<'_>, sel: usize) {
             buf,
             row(r, 0),
             &format!(
-                " End {} | {} | {}",
+                " End {} | {}",
                 selected.end.format("%Y-%m-%d %H:%MZ"),
-                selected.id,
-                elevation(selected)
+                station_meta(selected)
             ),
             fg(TEAL),
         );
@@ -575,6 +619,35 @@ mod tests {
 
     fn text(buf: &Buffer) -> String {
         buf.content.iter().map(|cell| cell.symbol()).collect()
+    }
+
+    #[test]
+    fn hong_kong_has_a_station_list_without_invented_components() {
+        let track = Choice {
+            kind: Kind::GammaLab,
+            index: gamma::HK,
+        }
+        .tracking();
+        let sources = BTreeMap::new();
+        let mut st = SceneState::demo_for_test(&sources, &track);
+        st.ascii = true;
+        let r = Rect::new(0, 0, 120, 33);
+        let mut buf = Buffer::empty(r);
+        render(&mut buf, r, &st);
+        let out = text(&buf);
+        assert_eq!(item_count(&sources, gamma::HK), 12);
+        for label in [
+            "HKO ARCHIVE",
+            "Provisional",
+            "Ping Chau",
+            "Chek Lap Kok",
+            "07:00Z",
+        ] {
+            assert!(out.contains(label), "{label} {out}");
+        }
+        for label in ["Cosmic", "terrestrial", "BfS", "alt --"] {
+            assert!(!out.contains(label), "{label}");
+        }
     }
 
     #[test]

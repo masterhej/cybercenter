@@ -54,6 +54,7 @@ const INPUTS: &[&str] = &[
 // often choose the same name for their exports (e.g. reported.csv).
 const OBSERVATIONS: &[&str] = &[
     "ocean_ais/noaa-20250115.json",
+    "ocean_ais/noaa-20250715.json",
     "ocean_ais/harbor-capture.json",
     "battery_clock/reported.csv",
     "border_replay/monthly.csv",

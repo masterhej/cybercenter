@@ -1,0 +1,16 @@
+float_hawaii.nc https://data-argo.ifremer.fr/dac/aoml/4903174/profiles/D4903174_215.nc
+float_iceland.nc https://data-argo.ifremer.fr/dac/coriolis/6904088/profiles/D6904088_184.nc
+float_kuroshio.nc https://data-argo.ifremer.fr/dac/jma/2903722/profiles/D2903722_025.nc
+float_indian.nc https://data-argo.ifremer.fr/dac/aoml/5905774/profiles/D5905774_192.nc
+float_bengal.nc https://data-argo.ifremer.fr/dac/incois/5907083/profiles/D5907083_055.nc
+float_gulf.nc https://data-argo.ifremer.fr/dac/aoml/4902915/profiles/D4902915_620.nc
+float_canary.nc https://data-argo.ifremer.fr/dac/coriolis/6904125/profiles/D6904125_070.nc
+float_drake.nc https://data-argo.ifremer.fr/dac/coriolis/2903774/profiles/D2903774_003.nc
+float_equator.nc https://data-argo.ifremer.fr/dac/aoml/5906824/profiles/D5906824_040.nc
+float_samoa.nc https://data-argo.ifremer.fr/dac/aoml/5906749/profiles/D5906749_103.nc
+float_tasman.nc https://data-argo.ifremer.fr/dac/csiro/5905563/profiles/D5905563_038.nc
+float_norway.nc https://data-argo.ifremer.fr/dac/coriolis/6903584/profiles/D6903584_076.nc
+float_cape.nc https://data-argo.ifremer.fr/dac/coriolis/6904206/profiles/D6904206_115.nc
+float_malta.nc https://data-argo.ifremer.fr/dac/coriolis/6903765/profiles/D6903765_249.nc
+float_gulfstream.nc https://data-argo.ifremer.fr/dac/coriolis/3901601/profiles/D3901601_261.nc
+float_peru.nc https://data-argo.ifremer.fr/dac/aoml/2903858/profiles/D2903858_070.nc

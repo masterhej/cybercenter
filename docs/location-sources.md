@@ -1,8 +1,8 @@
 # Finding the right observation
 
-[Places](places.md) is the complete, searchable list of locations, source links and configuration IDs. This guide covers what each instrument actually measures. The [next-stage list](next-stage.md) keeps promising sources separate from the observations in the app.
+[Places](places.md) is the complete, searchable list of locations, source links and configuration IDs. This guide covers what each instrument actually measures. The [source review](source-decisions.md) explains which observations were included and why some combinations would be misleading.
 
-The [source index](feed-survey.csv) brings 2,238 distinct links together. It includes the 903 research references, every source URL in Places, this guide’s external links and the research queue. Filter by channel, topic or host. The two count columns show how many selections use each exact URL. A zero in both columns can mean documentation, an example request or a lead. An agency may publish many URLs. Use the `Listed in` column to find the research links (`Survey`), available selections (`Places`), supporting notes (`Source notes`) or open investigations (`Next stage`).
+The [source index](feed-survey.csv) brings 3,332 distinct links together. It includes the 903 research references, every source URL in Places, the atlas indicator definitions, this guide’s external links and the source review. Filter by channel, topic or host. The two count columns show how many selections use each exact URL. A zero in both columns can mean documentation, an example request or a lead. An agency may publish many URLs. Use the `Listed in` column to find the research links (`Survey`), available selections (`Places`), supporting notes (`Source notes`) or reviewed proposals (`Source review`).
 
 ## Try a place
 
@@ -37,11 +37,60 @@ cybercenter --demo --config examples/water-atlas.toml
 
 ## What the map represents
 
-The 21 December 2026 inventory contains **3,699 choices in 38 channels**. Of these, **2,499** can fetch reports and **1,200** play historical records. A choice is a single selectable view. A group of four gauges counts once, and a lake measured three ways appears in three instruments. The total includes the national and state views and 1,561 station views of the same German measurement network.
+The 23 December 2026 inventory contains **9,304 choices in 93 channels**. Of these, **2,500** can fetch reports and **6,804** play historical records. A choice is a single selectable view. A group of four gauges counts once, and a lake measured three ways appears in three instruments. The total includes the national and state views and 1,561 station views of the same German measurement network.
 
-The map covers 3,654 choices. A pin can be a gauge, an approximate harbor or basin center, or a reference station in a group. Distances are between these reference points. Storm gauges at opposite ends of a lake can be hundreds of kilometers apart. The 38 electricity selections, six US fuel ethanol areas and the nine-gateway comparison across both US land borders each span many locations. These 45 views are searchable without a pin. The executable includes generalized [Natural Earth geography](https://www.naturalearthdata.com/downloads/50m-physical-vectors/). Use the responsible authorities for navigation, hazard warnings and operational decisions.
+The map covers 4,412 choices. Pins mark a gauge, a reference station or an approximate region center. Distances are between those points. Place search also covers 4,892 entries without a pin, including grouped observations, country statistics and spectra. The executable includes generalized [Natural Earth geography](https://www.naturalearthdata.com/downloads/50m-physical-vectors/). Use the responsible authorities for navigation, hazard warnings and operational decisions.
 
 **FEED** means the instrument can request data from the provider. Availability, age, provisional status and missing values depend on each agency. Live requests start only for active instruments. Most named sites have a dated recording so you can preview them offline. Demos can use a labeled simulation or a different historical benchmark. **ARCHIVE** uses recorded material on its own time axis. Opening several panels together does not synchronize different periods.
+
+## World and regional statistics
+
+The [global atlas](global-atlas.md) groups country statistics by subject. Search `India population`, `Kenya basic services` or `Brazil land and food`. The country marker on a globe is a label for a region. It does not identify a station. In Temperature Record, choose Global, Northern Hemisphere or Southern Hemisphere. Sea Level Record shares its 30 station IDs with Coastal Signal.
+
+Search `P16` for a Pacific cross section or `WR 2` for a stellar spectrum. Use `F3` on two entries to compare surveys or targets side by side. Country Climate uses its own 291 named areas plus All land. Its boundaries and coverage can differ from World Bank economies.
+
+## Field records
+
+Use the [field desks](global-atlas.md#field-records) to try these 36 instruments in the order below. The [measurement notes](../src/providers/fixtures/observations/README.md) describe units, gaps, licences and processing. Each channel name links to its selections.
+
+| Instrument | Choices | Reading |
+| --- | ---: | --- |
+| [Wave Compass](places.md#wave-compass) | 27 | 27 Bering Sea spectra. Read the two directions and the concentration of each directional moment at the cursor. |
+| [Fault Geometry](places.md#fault-geometry) | 4 | Separate fault planes for Pazarcık, Kaikōura, Mandalay and Kamchatka. Depth is positive down. |
+| [Radar Displacement](places.md#radar-displacement) | 2 | Two Noto Peninsula radar tracks. Compare the measured line-of-sight displacement with a projected model and its residual. |
+| [Canyon Current](places.md#canyon-current) | 2 | Two Monterey Canyon deployments with hourly turbidity, temperature and current speed. |
+| [Grid Week](places.md#grid-week) | 15 | Great Britain, twelve French regions and Germany, 14–20 July 2025. Inspect MW, interval MWh or share by source. |
+| [Pacific Wavefront](places.md#pacific-wavefront) | 86 | 25 offshore sensors, 60 tide gauges and a recovered recorder during the July 2025 Kamchatka tsunami. |
+| [Potomac Gauges](places.md#potomac-gauges) | 9 | Nine NWPS stations from Williamsport to Lewisetta. Search Little Falls by BRKM2 or USGS 01646500. |
+| [Waterway Levels](places.md#waterway-levels) | 7 | Five Great Lakes channel gauges, Anchorage and Hatteras. Six-minute verified levels and departures in December 2022. |
+| [River Seasons](places.md#river-seasons) | 4 | Fraser and Thames daily readings for April–July 2022 and 2023. Hutt five-minute readings for June 2024 and 2025. |
+| [Lake Seasons](places.md#lake-seasons) | 4 | Six-lake ice cover in two winters, 2013 surface temperatures and 48 winters of Canadian peak weeks. |
+| [Canadian Snow](places.md#canadian-snow) | 33 | Paired snow water equivalent in mm and physical depth in m, October 2021 through September 2023. |
+| [Island Soil](places.md#island-soil) | 11 | Hawaii and Puerto Rico SCAN daily soil moisture in 2025. Sensor depths vary. |
+| [Argo Profiles](places.md#argo-profiles) | 15 | One adjusted float cycle per selection. Read temperature and salinity against pressure. |
+| [Byron Spectra](places.md#byron-spectra) | 33 | Byron Bay scans on the native frequency grid, with energy relative to the peak and two coefficient magnitudes. |
+| [Reef Heat](places.md#reef-heat) | 6 | Six Coral Reef Watch regions from 2020–25, with heat stress and seven-day alert codes. |
+| [Coastal History](places.md#coastal-history) | 364 | PSMSL local monthly records. Anomalies use 1991–2020. Vertical land motion is reported separately where available. |
+| [Migration Seasons](places.md#migration-seasons) | 5 | Five radars with comparable ten-layer coverage on 15 May and 20 August 2020. |
+| [Atlantic Carbon](places.md#atlantic-carbon) | 2 | Terceira and Ascension monthly CO₂ records. Change is measured against the same month one year earlier. |
+| [Weather Diary](places.md#weather-diary) | 18 | Daily station temperatures, precipitation and snow depth where available, 2021–25. |
+| [Upper Winds](places.md#upper-winds) | 3 | Resolute, Sapporo and Hilo. Eastward and northward components on three pressure levels in 2026. |
+| [Smoke Spectra](places.md#smoke-spectra) | 13 | Direct sunlight samples during September 2015 smoke at Palangkaraya. Each scan keeps its reported time. |
+| [Polar Chronology](places.md#polar-chronology) | 3 | SP19 ice ages, gas ages and accumulation by measured depth. Each chronology has its own grid. |
+| [Climate Assessment](places.md#climate-assessment) | 3 | Annual IPCC AR6 comparisons and HadCRUT5 bounds through 2020, relative to 1850–1900. |
+| [Zenith Delay](places.md#zenith-delay) | 19 | JPLM troposphere samples at five-minute intervals, including delay and formal uncertainty. |
+| [Finnish Ports](places.md#finnish-ports) | 9 | Nine ports with all 84 months of foreign container traffic, imports and exports from 2019–25. |
+| [Port Partners](places.md#port-partners) | 815 | Ten reporting ports and overlapping partner areas. Each has at least eight reported total quarters in 2023–25. |
+| [Barge Passages](places.md#barge-passages) | 3 | Loaded and empty barges by direction each week at Locks 27, Olmsted and Lock 1 from 2019–25. |
+| [Rail Recovery](places.md#rail-recovery) | 7 | Finnish train 106, 11–17 December 2026. Minutes recovered at stops with both actual timestamps. |
+| [Border Calendar](places.md#border-calendar) | 112 | US land ports with monthly entry counts, 2019–25. Missing reports remain gaps. |
+| [International Tourism](places.md#international-tourism) | 208 | Arrivals, departures, receipts, spending and shares. Last available year is 2020. |
+| [Pavlof Array](places.md#pavlof-array) | 2 | Six Alaska pressure sensors on 24 February 2022. Select the 16 minutes beginning at 17:28:25 or 17:44:25 UTC. |
+| [Station Motion](places.md#station-motion) | 29 | Five-minute JPLM positions and formal errors for 29 GPS days. Display timestamps are UTC. |
+| [Pacific Magnetics](places.md#pacific-magnetics) | 2 | Honolulu and Guam during storm and quiet intervals, 12 and 14 November 2025. |
+| [Stellar Standards](places.md#stellar-standards) | 13 | CALSPEC optical and infrared reference spectra in Jy. Some regions include model values. |
+| [Crop Harvest](places.md#crop-harvest) | 190 | Eight crops by FAO year, 1990–2024. Keep yield, harvested area and production distinct. |
+| [State Output](places.md#state-output) | 51 | Real output for US states and DC, 1997–2025. Industry series use chained 2017 dollars. |
 
 ## River gauges and lakes
 
@@ -80,7 +129,7 @@ The map covers 3,654 choices. A pin can be a gauge, an approximate harbor or bas
 
 | Instrument | Places | Reading |
 | --- | ---: | --- |
-| [Ocean Cargo Radar](places.md#ocean-cargo-radar) | 27 | Three Norwegian and five Finnish live sectors from Kystverket and Fintraffic. Includes inland Lake Saimaa. The other 19 show NOAA / US Coast Guard AIS on 15 January 2025, including the Mississippi, Gulf ports, Great Lakes, Oʻahu and Puerto Rico. |
+| [Ocean Cargo Radar](places.md#ocean-cargo-radar) | 40 | Three Norwegian and five Finnish live sectors from Kystverket and Fintraffic. Includes inland Lake Saimaa. The other 32 show NOAA / US Coast Guard AIS on 15 January or 15 July 2025, including the Mississippi, Gulf ports, Great Lakes, Oʻahu and Puerto Rico. |
 | [Harbor Basin](places.md#harbor-basin) | 16 | Nine Finnish and seven Norwegian live areas. Each has a recorded AIS sample for preview. Ship positions and reports can be sparse. A vessel destination gives no confirmed arrival time. |
 | [Pacific Harbor Replay](places.md#pacific-harbor-replay) | 23 | Sixty NOAA coastal gauges after the July 2025 Kamchatka earthquake. July 30 UTC, one-minute residuals after removing the fitted tide. The local maximum is specific to the selected site and time window. |
 | [Port Container Flow](places.md#port-container-flow) | 240 | 82 monthly series and 158 quarterly series spanning 2019–2025, with 11,312 reported periods. Compare the same month or quarter in adjacent years. |
@@ -121,7 +170,7 @@ The map covers 3,654 choices. A pin can be a gauge, an approximate harbor or bas
 | [GPS Displacement Replay](places.md#gps-displacement-replay) | 13 | Four Nevada Geodetic Laboratory stations per view. Daily positions and uncertainties from July to October 1999. The 52 sites have 5,335 observed station-days. |
 | [Magnetometers](places.md#magnetometers) | 5 | Trios from 14 USGS observatories. The recorded May 2024 magnetic storm retains the missing Honolulu observations. |
 | [Volcano Infrasound](places.md#volcano-infrasound) | 4 | Paired pressure sensors at Kīlauea, Shishaldin, Great Sitkin and Pavlof. Event dates and amplitude ranges vary. |
-| [Gamma Lab](places.md#gamma-lab) | 1,578 | Germany, 16 federal states and 1,561 individual [BfS stations](../src/providers/fixtures/gamma_lab/README.md). Latest tested one-hour ambient gamma dose rates. State means summarize reporting stations. Individual measurement times can differ. |
+| [Gamma Lab](places.md#gamma-lab) | 1,579 | Germany, 16 federal states and 1,561 individual [BfS stations](../src/providers/fixtures/gamma_lab/README.md). Latest tested one-hour ambient gamma dose rates. State means summarize reporting stations. Individual measurement times can differ. The Hong Kong network has 12 provisional hourly totals from HKO. |
 
 ## Atmosphere, wildlife and energy
 
@@ -145,8 +194,7 @@ Each section of [Places](places.md) links the extract notes and source URLs. The
 
 ```sh
 cargo run --quiet --example catalog -- --write
-cargo run --quiet --example catalog -- --places-json > places.json
-python3 tools/update_feed_survey.py < places.json
+cargo run --quiet --example catalog -- --places-json | python3 tools/update_feed_survey.py
 ```
 
 To add a research link by hand, fill in `Topic`, `Reference` and `Source URL` and put `Survey` in `Listed in`. The [index builder](../tools/update_feed_survey.py) preserves those entries, regenerates the other rows and recalculates usage counts. Pass `--check` to check for changes without writing.

@@ -22,9 +22,27 @@ Use `p` to choose a site or `F3` inside Places to mark several, then press `Ente
 
 Run `cargo test --locked --lib render_every_registered_place -- --ignored --nocapture` to render the complete [directory](places.md). This check opens each site offline, verifies its compact image placement and exercises its 22×5 ASCII fallback. The regular suite also switches from the last site back to the first in each instrument.
 
-## Current Places and archive checks
+## Global atlas
 
-At 80×24 and 132×34 the 116-channel catalog has 104 instruments with graphics and 12 character effects. The default, waiting and error states also produced images for all 104 instruments at 132×34. The charts retain the underlying units in text mode.
+The [four atlas desks](../examples/global-atlas.toml) exercise the shared country, monthly and forecast plots. Ocean Sections keeps the cross section visible in small tiles and adds the globe and pressure profile when space permits. Stellar Spectra reserves a separate strip for the full wavelength range. The globe shares its projection with country picking. In the calendar, each column is a month and each row is a year. The lower timeline stays visible when the plot changes size.
+
+The first atlas render check covered twelve instruments in five themes at 80×24, 132×36 and 160×50 in Command Grid and 110×32 in Cinema. Each ran at its opening view, after the view switch and after changing the selection. All 720 pane checks found a nonblank image contained within the pane. The all-places check also exercised 5,421 selections with compact graphics and small text.
+
+The final pass covered all twenty atlas channels and Weather across the same five themes, four sizes and three control states. All 1,260 checks found a decoded image with visible contrast inside the pane. The checks included the Sky forecast, the upper-ocean view, the climate departure calendar, the expanded spectrum and ranked maps. The map and its click targets use the same projection fitted to the actual pixel dimensions. The directory test covered all 7,161 selections, including small ASCII tiles.
+
+The optimized Linux build cycled through all four example desks in a pseudo-terminal using shared memory, raw image chunks and compressed chunks. Help closed cleanly on the six-tile grid and the three-panel observation desk. A separate resize test put the new science viewers in a six-tile grid. Each mode restored all six tiles after Help closed, showed four tiles at 80×24 and 64×20 and returned to six at 132×34. A font change at fixed terminal dimensions and a switch to 104×70 portrait both produced fresh images at the new cell size. No shared memory images remained after exit.
+
+## Field records
+
+The [six field desks](../examples/field-records.toml) use a shared detail graph and overview strip in the instrument views. The upper panel varies by measurement. On Wave Compass the rays track direction, while Fault Geometry projects the subfault centers and breaks the trace between planes. The locator only appears for records with coordinates. The annual charts use the same globe and ranked map as the other economy channels.
+
+The 23 December check decoded all 36 channels across five palettes at 80×24, 98×32, 130×44 and 160×50 in Command Grid, and at 120×36 in Cinema. All 900 native images had visible contrast and stayed within their pane. The 360 additional ASCII and Braille panels at 100×32 contained readings or chart symbols. The complete directory check rendered all 9,304 selections at 42×11 with native images and 22×5 in ASCII.
+
+The six desks also ran in an isolated pseudo-terminal with shared memory, raw image chunks and compressed chunks. Checks covered forward and backward desk changes, opening and closing help, shrinking to four panels, changing cell dimensions and restoring six panels. All three sessions closed without leftover shared-memory images.
+
+## Earlier Places and archive checks
+
+In the 1.15.0 release, at 80×24 and 132×34 the 116-channel catalog has 104 instruments with graphics and 12 character effects. The default, waiting and error states also produced images for all 104 instruments at 132×34. The charts retain the underlying units in text mode.
 
 The Linux terminal check paged through all 116 channels in Kitty and Ghostty. Each showed all 108 expected image placements at 80×24 and all 115 at 132×34. Some instruments use more than one image. Both also showed content in all 116 panes at 132×34 with native graphics disabled. The separate Places check rendered all 3,699 selections in compact graphics and small text layouts. The historical comparison below uses earlier release catalogs.
 

@@ -378,3 +378,98 @@ Scope, exclusions and checks are in src/providers/fixtures/port_flow/README.md.
 - Approximate reference points from U.S. NGA World Port Index, Pub. 150
   (https://msi.nga.mil/Publications/WPI, archived copy via
   https://www.spatialworkflow.io/world-port-index-zero-values/) and port authorities.
+
+Global atlas
+------------
+
+World Development Indicators, World Bank, 16 December 2026 edition.
+Selected annual series, 1990–2025, adapted under CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/. Cybercenter groups and
+abbreviates series and calculates ranks and medians. Individual credits
+and definitions are in docs/atlas-indicators.md.
+Boundary raster and label points adapted from Natural Earth, public domain.
+
+HadCRUT.5.2.0.0, CRUTEM.5.2.0.0 and HadSST.4.2.0.0 data were obtained
+on 22 December 2026 from the respective Met Office Hadley Centre archives
+https://www.metoffice.gov.uk/hadobs/hadcrut5/
+https://www.metoffice.gov.uk/hadobs/crutem5/
+https://www.metoffice.gov.uk/hadobs/hadsst4/
+© British Crown Copyright, Met Office 2026. Provided under the Open
+Government Licence v3, https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/.
+Cybercenter selected global and hemispheric monthly and annual anomalies
+and constructed a sea-surface band from published total uncertainty.
+HadCRUT and CRUTEM are joint products with the Climatic Research Unit,
+University of East Anglia. See Morice et al. (2021), doi:10.1029/2019JD032361,
+Osborn et al. (2020), doi:10.1029/2019JD032352, Kennedy et al. (2019),
+doi:10.1029/2018JD029867 and Sandford and Rayner (2026), doi:10.1002/joc.70388.
+
+NOAA CO-OPS verified monthly water levels and NOAA SWPC observed and
+smoothed sunspot numbers. The selections exclude inferred gauge months
+and missing solar values. Hourly weather forecasts by Open-Meteo,
+https://open-meteo.com/, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+
+Additional atlas observations
+-----------------------------
+
+CRU-CY v4.10, Climatic Research Unit, University of East Anglia.
+https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/
+Harris, Osborn, Jones and Lister (2020), doi:10.1038/s41597-020-0453-3.
+Cybercenter's separate selected country database (climate.z and climate.inc)
+is available under the Open Database License 1.0,
+https://opendatacommons.org/licenses/odbl/1-0/. Individual contents are
+available under https://opendatacommons.org/licenses/dbcl/1-0/.
+The database and the conversion method are supplied with the source
+tree. See docs/country-climate.md and tools/make_climate.py. The viewer
+calculates departures from 1991-2020 using the selected series.
+
+GO-SHIP Easy Ocean, 2025 update. K. Katsumata, S. G. Purkey, R. Cowley,
+B. M. Sloyan, S. C. Diggs, T. S. Moore II, L. D. Talley and J. H. Swift.
+https://doi.org/10.5281/zenodo.16991635
+Gridded NetCDF data adapted under CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/. Cybercenter sampled
+pressure levels and horizontal grid points, quantized values, masked
+negative oxygen and sorted occupations by median grid date. Data
+collected and shared by the international GO-SHIP program.
+
+Spitzer Atlas of Stellar Spectra, Ardila et al. (2010), ApJS 191, 301.
+https://doi.org/10.26131/IRSA184
+This work uses observations from the Spitzer Space Telescope, operated
+by the Jet Propulsion Laboratory, California Institute of Technology,
+under contract with NASA. Data from NASA/IPAC Infrared Science Archive,
+operated by Caltech under contract with NASA.
+https://irsa.ipac.caltech.edu/data_use_terms.html
+https://creativecommons.org/publicdomain/zero/1.0/
+The wavelength strip and comparison plots are Cybercenter renderings.
+
+Field records and additional annual measures
+-------------------------------------------
+
+Data sources, individual citations, licences and changes are listed in
+src/providers/fixtures/observations/README.md and docs/places.md.
+The upstream data remain subject to the providers' terms.
+
+FAO FAOSTAT Crops and livestock products, UN Tourism via World Development
+Indicators, IPCC WGI Figure 2.11 (Kaufman et al., 2022, CEDA, v20211207),
+Greater Wellington Regional Council, NSW DCCEEW via AODN, Fintraffic
+Digitraffic, Statistics Finland 12iy, GFZ Kp and Bundesnetzagentur SMARD
+are credited under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+Selections are grouped and reformatted. Cybercenter derives comparisons,
+ranks, summaries, relative scales and unit conversions.
+Adapted from Eurostat, European Union. Eurostat bears no responsibility
+for the changes. RTE via ODRÉ, Licence Ouverte. NESO open data.
+Contains Environment Agency information under OGL v3 and information
+from Environment and Climate Change Canada under the Open Government
+Licence – Canada, including CanSWE and the Canadian Ice Service.
+
+Further sources include PSMSL, Nevada Geodetic Laboratory, International
+Argo Program and participating national programmes, STScI CALSPEC,
+SPICEcore, NOAA, NASA AERONET, USGS, JAXA ALOS-2 via the USGS Noto product,
+USDA, US BEA, BTS and CBP, Aloft BALTRAD, and Alaska Volcano Observatory
+network AV via EarthScope Consortium. Full references and data processing
+details accompany the archived observations.
+
+Hong Kong Observatory, Government of the Hong Kong Special Administrative
+Region, provisional hourly ambient gamma radiation levels.
+https://data.gov.hk/en/terms-and-conditions
+The readings are ordered by station, converted to UTC and summarized.
+The US AIS display also includes a 15 July 2025 NOAA OCM extract.

@@ -275,7 +275,7 @@ fn search(kind: Option<Kind>, query: &str) -> Vec<Choice> {
     rows.sort_unstable_by_key(|&(cost, e)| {
         let station = kind.is_none()
             && e.choice.kind == Kind::GammaLab
-            && e.choice.index >= crate::providers::gamma::REGIONS;
+            && crate::providers::gamma::single_site(e.choice.index);
         (cost, station, &e.name, &e.channel, e.choice.index)
     });
     rows.into_iter().map(|(_, e)| e.choice).collect()
@@ -303,7 +303,7 @@ mod tests {
             assert!(matches.iter().all(|c| c.source() == access));
         }
         assert_eq!(cargo("live").len(), 8);
-        assert_eq!(cargo("archive").len(), 19);
+        assert_eq!(cargo("archive").len(), 32);
         assert_eq!(cargo("live norway").len(), 3);
         assert!(cargo("archive norway").is_empty());
     }
@@ -329,7 +329,7 @@ mod tests {
                 .iter()
                 .take(30)
                 .all(|row| row.kind != Kind::GammaLab
-                    || row.index < crate::providers::gamma::REGIONS)
+                    || !crate::providers::gamma::single_site(row.index))
         );
     }
 

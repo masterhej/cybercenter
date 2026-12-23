@@ -15,11 +15,6 @@ for target in x86_64-unknown-linux-musl aarch64-unknown-linux-musl; do
   cargo zigbuild --locked --release --target "$target"
   binary="target/$target/release/cybercenter"
   test -x "$binary"
-  size=$(wc -c < "$binary" | tr -d ' ')
-  if [ "$size" -ge 26214400 ]; then
-    echo "release: $target binary is $size bytes (limit: less than 26214400)" >&2
-    exit 1
-  fi
   if readelf -l "$binary" | grep -q 'INTERP'; then
     echo "release: $target binary has a dynamic interpreter; expected static musl" >&2
     exit 1

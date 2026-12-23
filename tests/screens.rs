@@ -1040,7 +1040,7 @@ fn widget_search_matches_terms_in_feed_descriptions() {
     use cybercenter::scenes::Kind;
     assert_eq!(
         cybercenter::ui::picker_items("USGS river"),
-        vec![Kind::RiverGauge, Kind::Merced]
+        vec![Kind::RiverGauge, Kind::PotomacGauges, Kind::Merced]
     );
     assert_eq!(
         cybercenter::ui::picker_items("US AQI"),
@@ -1048,7 +1048,7 @@ fn widget_search_matches_terms_in_feed_descriptions() {
     );
     assert_eq!(
         cybercenter::ui::picker_items("air pollution"),
-        vec![Kind::AirQuality]
+        vec![Kind::Emissions, Kind::AirQuality]
     );
     assert!(cybercenter::ui::picker_items("noaa tides nonexistent").is_empty());
 }

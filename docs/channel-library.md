@@ -52,13 +52,13 @@ Press `p`. On an instrument with several locations you start within that instrum
 - Press `F3` on several results, even across different searches. `Ctrl+U` clears the search while keeping your selections. `Enter` opens a review where you can inspect each place, remove one with `Delete`, or change the desk name. Press `Enter` again to save an independent Command Grid. `Esc` returns to the selection screen.
 - Try the six [Water Atlas desks](../examples/water-atlas.toml), compare six sites in [Reef Atlas](../examples/reef-atlas.toml) or open all five [ethanol districts](../examples/ethanol-districts.toml) alongside the national series. The [source guide](location-sources.md) explains dates, projection, units, quality flags and coverage.
 
-To see how the same instrument works across collections, find **Coral Thermal Memory** under *Ocean → Reefs & ocean heat* or *Weather & Climate → Climate records*. **Ethanol Flow and Stock** appears under *Logistics → Freight & supply* and *Energy & Markets → Production & GDP*. A change to a Library instrument follows it through both paths. A panel saved in a separate desk keeps its own region.
+To see how the same instrument works across collections, find **Coral Thermal Memory** under *Ocean → Ocean climate & life* or *Weather & Climate → Climate records*. **Ethanol Flow and Stock** appears under *Logistics → Freight & supply* and *Energy & Markets → Production & GDP*. A change to a Library instrument follows it through both paths. A panel saved in a separate desk keeps its own region.
 
 ## Personalize the wall
 
 **Home** starts with Global Tracking, System Telemetry, Weather Radar, Solar Activity, Market Tape and Audio Analyzer. Press `R` on a pane and search for a replacement. Selecting an instrument already on Home swaps the two positions. Shift+Arrow moves a channel. Use Configurations → Home slots to add or remove positions. Home holds one to six distinct channels.
 
-You can keep **99 saved desks** alongside Home. Each has independent widget IDs, settings and a layout. From a generated wall such as Shipping, press `R` and enter a name. `Ctrl+U` clears the suggested name. Enter saves all enabled channels from the wall, including other pages, and opens the slot picker on your copy. Esc at that point keeps the copy unchanged. Esc at the name prompt cancels the save. Saved desks can repeat an instrument with different settings, up to 128 slots.
+You can keep **99 saved desks** alongside Home. Each has independent widget IDs, settings and a layout. From a generated wall such as Shipping, press `R` and enter a name. `Ctrl+U` clears the suggested name. Enter saves all enabled channels from the wall, including other pages, and opens the slot picker on your copy. Esc at that point keeps the copy unchanged. Esc at the name prompt cancels the save. Saved desks can repeat an instrument with different settings, up to 256 slots.
 
 Press `G` to edit the selected instrument. In settings, `/` starts a channel search. Press Enter to keep the filter, Space to toggle availability globally, or `G` to inspect a matching instance on the current desk. `Ctrl+S` saves. The command palette (`Ctrl+K` or `~`) also offers Configurations via Tab.
 
@@ -106,6 +106,12 @@ The [R&D review](rd-review.md) shows how a batch of 44 prototypes was checked fo
 Existing Home configurations acquire missing catalog entries on load. Previously saved widget settings, Home choices and personal desk membership remain intact.
 
 ### Adding an offline archive viewer
+
+For measured series and profiles, use the [field record format](../src/providers/fixtures/observations/README.md#rebuild-and-verify). A row like `RiverSeasons(river_seasons, PLACES => records::SEASONS)` connects its controller, searchable locations, graphics and source notes in one place. Put another comparable station in that group. Choose another group for a different measurement. Preserve the original axis and units, use null for missing samples, and select the shared scale only for comparable quantities. The packer validates shape, coordinates, fields and monotonic axes. Rebuild the data, regenerate the directory and run the compact place tests.
+
+For a new country measure or monthly record, start with the [global atlas](global-atlas.md). Related measurements live under the same instrument's `A/D` control. To add a country measure, update the group and compact label in [the generator](../tools/make_atlas.py), then [rebuild the archives](../src/providers/fixtures/atlas/README.md#rebuild). The generator derives each group's place list from its reported data.
+
+If a group deserves a separate channel, use an existing layout in its catalog entry. For example, `TransportAtlas(transport_atlas, PLACES => world::TRANSIT)` uses the globe and ranked map. `SeaLevelRecord(sea_level_record, PLACES => calendar::SEA)` uses the monthly ridges and calendar. The [dispatcher](../src/observatories/mod.rs) connects the group's data, controls, drawing and click targets. Each channel keeps its own selection. Test a country or station with partial coverage as well as one with a full record.
 
 [Canals & Locks Replay](../src/observatories/gatun_replay.rs) is a working example. One row in [the catalog](../src/catalog.rs) gives it a controller, renderer, controls, click targets and an entry under both parents of **Ports & canals**.
 

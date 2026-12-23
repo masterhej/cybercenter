@@ -18,7 +18,7 @@ use std::{
 };
 
 mod places;
-pub(crate) use places::PLACES;
+pub(crate) use places::{HISTORY, PLACES};
 
 const ARCHIVE: &str = "NOAA CO-OPS / preliminary archive / 2026-12-21";
 const QLD_ARCHIVE: &str = "Queensland Government / Coastal Data System / archive / 2026-12-21";

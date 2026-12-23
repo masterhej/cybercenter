@@ -17,6 +17,14 @@ macro_rules! tide {
     };
 }
 
+pub(crate) const HISTORY: &[Place] = {
+    const fn historical(mut p: Place) -> Place {
+        p.detail = "NOAA CO-OPS / monthly means, m relative to local MSL";
+        p
+    }
+    include!("../providers/fixtures/atlas/stations.inc")
+};
+
 macro_rules! kartverket {
     ($code:literal, $name:literal, $region:literal, $lat:expr, $lon:expr) => {
         Place::new(

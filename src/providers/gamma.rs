@@ -1,12 +1,12 @@
-//! Hourly ambient gamma dose rates from Germany's BfS ODL network.
+//! Hourly ambient gamma dose rates from Germany's BfS ODL network and Hong Kong Observatory.
 //! A single response covers the country. Each state is a contiguous slice.
 use super::http;
 use serde_json::Value;
 use sgp4::chrono::{DateTime, Utc};
 use std::sync::{Arc, LazyLock};
 
-// Country first, then the 16 state groups in official code order. All later
-// places identify exactly one station by its BfS international ID.
+// Country first, then the 16 state groups in official code order. BfS sites follow,
+// then Hong Kong with its own single hourly network response.
 pub(crate) const REGIONS: usize = 17;
 
 macro_rules! site {
@@ -17,7 +17,22 @@ macro_rules! site {
     };
 }
 
+const HK_URL: &str =
+    "https://data.weather.gov.hk/weatherAPI/hko_data/regional-weather/latest_hourly_rmn.csv";
+const HONG_KONG: crate::places::Place = crate::places::Place::new(
+    "hk",
+    "Hong Kong",
+    "China",
+    "Hong Kong Observatory / provisional hourly totals / HKT converted to UTC",
+    HK_URL,
+).aliases("HKO Ping Chau Tap Mun Kat O Yuen Ng Fan Tai Mei Tuk Sha Tau Kok Kwun Tong Sai Wan Ho King's Park Tsim Bei Tsui Cape D'Aguilar Chek Lap Kok");
+
 include!("fixtures/gamma_lab/places.in");
+pub(crate) const HK: usize = PLACES.len() - 1;
+
+pub(crate) fn single_site(place: usize) -> bool {
+    (REGIONS..HK).contains(&place)
+}
 
 #[derive(Debug)]
 pub struct GammaStation {
@@ -29,6 +44,12 @@ pub struct GammaStation {
     pub terrestrial_usvh: Option<f64>,
     pub end: DateTime<Utc>,
     state: usize,
+}
+
+impl GammaStation {
+    pub(crate) fn hong_kong(&self) -> bool {
+        self.state == 0
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -44,6 +65,7 @@ struct Summary {
 pub struct GammaSnapshot {
     pub live: bool,
     stations: Arc<[GammaStation]>,
+    hong_kong: bool,
     groups: [Summary; REGIONS],
     by_id: Arc<[usize]>,
 }
@@ -63,12 +85,19 @@ impl GammaSnapshot {
     }
 
     pub(crate) fn group(&self, place: usize) -> Group<'_> {
-        let stats = self
-            .groups
-            .get(place)
-            .copied()
-            .or_else(|| self.individual(PLACES.get(place)?.id))
-            .unwrap_or_default();
+        let stats = if self.hong_kong {
+            if place == HK {
+                self.groups[0]
+            } else {
+                Summary::default()
+            }
+        } else {
+            self.groups
+                .get(place)
+                .copied()
+                .or_else(|| self.individual(PLACES.get(place)?.id))
+                .unwrap_or_default()
+        };
         Group {
             name: PLACES.get(place).map_or("Unknown region", |p| p.name),
             live: self.live,
@@ -96,7 +125,10 @@ impl GammaSnapshot {
     }
 }
 
-pub fn fetch_live(agent: &ureq::Agent) -> Option<GammaSnapshot> {
+pub fn fetch_live(agent: &ureq::Agent, place: usize) -> Option<GammaSnapshot> {
+    if place == HK {
+        return parse_hko(&http::get_text_bounded(agent, HK_URL, 4096).ok()?);
+    }
     let val = http::get_json_bounded_with_timeout::<Value>(agent, URL, 2 * 1024 * 1024, 9).ok()?;
     parse_bfs_odl(&val)
 }
@@ -181,6 +213,73 @@ pub fn parse_bfs_odl(val: &Value) -> Option<GammaSnapshot> {
     }
     stations.sort_unstable_by(|a, b| a.id.cmp(&b.id).then_with(|| b.end.cmp(&a.end)));
     stations.dedup_by(|a, b| a.id == b.id);
+    Some(aggregate(stations, false))
+}
+
+const HKO_ARCHIVE: &str = include_str!("fixtures/gamma_lab/hko.csv");
+
+fn parse_hko(csv: &str) -> Option<GammaSnapshot> {
+    let mut rows = csv.trim_start_matches('\u{feff}').lines();
+    let mut expected = HKO_ARCHIVE.lines();
+    if rows.next()? != expected.next()? {
+        return None;
+    }
+    let mut stations = Vec::with_capacity(12);
+    for line in rows {
+        stations.push(hko_station(line)?);
+    }
+    stations.sort_unstable_by(|a, b| a.name.cmp(&b.name));
+    if stations.len() != expected.count() || !single_hour(&stations) {
+        return None;
+    }
+    Some(aggregate(stations, true))
+}
+
+fn single_hour(stations: &[GammaStation]) -> bool {
+    stations
+        .windows(2)
+        .all(|s| s[0].name != s[1].name && s[0].end == s[1].end)
+}
+
+fn hko_station(line: &str) -> Option<GammaStation> {
+    let (hour, rest) = line.split_once(',')?;
+    let (name, total) = rest.split_once(',')?;
+    if !HKO_ARCHIVE
+        .lines()
+        .skip(1)
+        .any(|s| s.split(',').nth(1) == Some(name))
+    {
+        return None;
+    }
+    let end = hour_utc(hour)?;
+    let total_usvh = total.parse::<f64>().ok()?;
+    if !total_usvh.is_finite() || total_usvh < 0. {
+        return None;
+    }
+    Some(GammaStation {
+        id: format!("HKO/{name}"),
+        name: name.to_owned(),
+        altitude_m: None,
+        total_usvh,
+        cosmic_usvh: None,
+        terrestrial_usvh: None,
+        end,
+        state: 0,
+    })
+}
+fn hour_utc(hour: &str) -> Option<DateTime<Utc>> {
+    use sgp4::chrono::{Duration, NaiveDateTime};
+    if hour.len() != 10 || !hour.bytes().all(|b| b.is_ascii_digit()) {
+        return None;
+    }
+    let end = NaiveDateTime::parse_from_str(&format!("{hour}00"), "%Y%m%d%H%M")
+        .ok()?
+        .and_utc()
+        - Duration::hours(8);
+    (end.timestamp() >= 0).then_some(end)
+}
+
+fn aggregate(mut stations: Vec<GammaStation>, hong_kong: bool) -> GammaSnapshot {
     // Keep navigation stable when WFS order or measured values change.
     stations.sort_by_cached_key(|s| (s.state, s.name.to_lowercase()));
     let mut by_id: Vec<_> = (0..stations.len()).collect();
@@ -201,12 +300,22 @@ pub fn parse_bfs_odl(val: &Value) -> Option<GammaSnapshot> {
             latest: group.iter().map(|s| s.end.timestamp() as u64).max(),
         }
     });
-    Some(GammaSnapshot {
+    GammaSnapshot {
+        hong_kong,
         live: true,
         stations: stations.into(),
         groups,
         by_id: by_id.into(),
-    })
+    }
+}
+
+pub(crate) fn recorded_for(place: usize) -> &'static GammaSnapshot {
+    static HKO: LazyLock<GammaSnapshot> = LazyLock::new(|| {
+        let mut snapshot = parse_hko(HKO_ARCHIVE).expect("HKO hourly archive");
+        snapshot.live = false;
+        snapshot
+    });
+    if place == HK { &HKO } else { recorded() }
 }
 
 pub(crate) fn recorded() -> &'static GammaSnapshot {
@@ -229,6 +338,30 @@ pub fn demo_gamma() -> GammaSnapshot {
 mod tests {
     use super::*;
     use serde_json::json;
+
+    #[test]
+    fn hong_kong_requires_one_complete_hour_and_never_falls_back_to_germany() {
+        let archive = recorded_for(HK);
+        let g = archive.group(HK);
+        assert_eq!(g.stations.len(), 12);
+        assert_eq!(g.peak_usvh, 0.15);
+        assert_eq!(g.stations[0].end.to_rfc3339(), "2026-12-23T07:00:00+00:00");
+        assert!(
+            g.stations
+                .iter()
+                .all(|s| s.cosmic_usvh.is_none() && s.terrestrial_usvh.is_none())
+        );
+        assert!(archive.group(0).stations.is_empty());
+        assert!(recorded().group(HK).stations.is_empty());
+        for bad in [
+            HKO_ARCHIVE.replacen("15,", "14,", 1),
+            HKO_ARCHIVE.replace("Ping Chau", "Tap Mun"),
+            HKO_ARCHIVE.replace("0.15", "NaN"),
+            HKO_ARCHIVE.replace("microsievert", "millisievert"),
+        ] {
+            assert!(parse_hko(&bad).is_none());
+        }
+    }
 
     fn reading() -> Value {
         json!({"id":"DEZ0824","kenn":"064390021","name":"Bad Schwalbach",
@@ -307,8 +440,8 @@ mod tests {
             1561, 116, 7, 241, 5, 151, 82, 97, 193, 303, 21, 6, 96, 86, 59, 63, 35,
         ];
         assert_eq!(REGIONS, counts.len());
-        assert_eq!(PLACES.len(), REGIONS + counts[0]);
-        for (i, place) in PLACES.iter().enumerate() {
+        assert_eq!(HK, REGIONS + counts[0]);
+        for (i, place) in PLACES[..HK].iter().enumerate() {
             let (lat, lon) = place.coordinates.unwrap();
             assert!(
                 (47.2..=55.2).contains(&lat) && (5.5..=15.5).contains(&lon),

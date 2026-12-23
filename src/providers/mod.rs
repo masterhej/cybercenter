@@ -1208,7 +1208,7 @@ fn fetch(agent: &ureq::Agent, job: &Job) -> Result<Acquired, FeedError> {
             ))));
             Ok(acquired(s))
         }
-        other => fetch_ext(agent, other),
+        other => fetch_ext(agent, other, job.config.provider_place),
     }
 }
 
@@ -1290,14 +1290,19 @@ fn fetch_ocean_ais(agent: &ureq::Agent, provider: &str) -> Result<Acquired, Feed
     Ok(acquired(s))
 }
 
-fn fetch_ext(agent: &ureq::Agent, provider: &str) -> Result<Acquired, FeedError> {
+fn fetch_ext(agent: &ureq::Agent, provider: &str, place: usize) -> Result<Acquired, FeedError> {
     if matches!(provider, "ocean_ais" | "baltic_ais") {
         return fetch_ocean_ais(agent, provider);
     }
     if provider == "gamma_lab" {
-        let data = gamma::fetch_live(agent)
-            .ok_or_else(|| FeedError::new("BfS hourly station observations unavailable"))?;
-        let mut s = snapshot(provider, "BfS ODL / 1h gamma", data.last_observed());
+        let data = gamma::fetch_live(agent, place)
+            .ok_or_else(|| FeedError::new("Hourly gamma observations unavailable"))?;
+        let source = if place == gamma::HK {
+            "HKO / provisional 1h gamma"
+        } else {
+            "BfS ODL / 1h gamma"
+        };
+        let mut s = snapshot(provider, source, data.last_observed());
         s.ext = Some(Arc::new(crate::model::ExtPayload::Gamma(Arc::new(data))));
         return Ok(acquired(s));
     }
@@ -1761,6 +1766,7 @@ fn signature(config: &Config, probe: Option<&crate::probe::ProbeSpec>, id: &str)
         "coastal" => coastal::station(config).into(),
         "river" => river::station(config).into(),
         "wave" => wave::station(config).into(),
+        "gamma_lab" if config.provider_place == gamma::HK => "hk".into(),
         "grid" if config.provider_place > 0 => place_signature(Kind::GridPulse, config),
         "harbor" => place_signature(Kind::HarborClockwork, config),
         "magnetometer" => place_signature(Kind::Magnetometer, config),
@@ -1846,6 +1852,20 @@ fn interpolate(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn gamma_uses_one_request_per_network() {
+        let key = |index| {
+            let kind = Kind::GammaLab;
+            let mut widget = Widget::new(kind, &Config::default());
+            crate::places::Choice { kind, index }.apply(&mut widget);
+            bindings_for(&widget, &Credentials::default())[0]
+                .key
+                .clone()
+        };
+        assert_eq!(key(0), key(gamma::REGIONS));
+        assert_ne!(key(0), key(gamma::HK));
+    }
+
     #[test]
     fn places_share_only_matching_station_or_array_jobs() {
         use crate::places;

@@ -2,52 +2,107 @@
 
 # Places
 
-**3699 selections across 38 channels** include 2499 feed choices and 1200 archive choices. A selection can cover a single station, an array, a route or an entire region. Several instruments can observe the same location.
+**9304 selections across 93 channels** include 2500 feed choices and 6804 archive choices. A selection can cover a station, array, route, region, ocean section or stellar target. Several instruments can observe the same location.
 
 Press `p` on a channel, type a name or ID, and press `Enter` to remember the choice. `Tab` switches between one channel and all places. Search by topic or collection, such as `logistics Bergen`. Add `live` or `archive` to filter. `F2` lists places near the selected pin and restores your search when pressed again. Press `F3` to mark several results, `Ctrl+U` to clear a search and `Enter` to review a new desk. `Esc` cancels. From the [Library](channel-library.md), press `Tab` to search places using the same words.
 
-**FEED** means the instrument can request data from the provider. Its preview runs offline. **ARCHIVE** means the selection uses recorded data. **MIXED** shows access per row. The first row is the starting location. An unconfigured demo can use a separate reference or simulation. Read [coverage, dates and limitations](location-sources.md), [data credits](../NOTICE) and [follow-up leads](next-stage.md).
+**FEED** means the instrument can request data from the provider. Its preview runs offline. **ARCHIVE** means the selection uses recorded data. **MIXED** shows access per row. The first row is the starting location. An unconfigured demo can use a separate reference or simulation. Read [coverage, dates and limitations](location-sources.md), [data credits](../NOTICE) and [source decisions](source-decisions.md).
 
 | Channel | Key | Feed | Archive | Setting |
 | --- | --- | ---: | ---: | --- |
 | [AEROSOL PRISM](#aerosol-prism) | `aerosol_prism` | 0 | 10 | `place` |
+| [ARGO PROFILES](#argo-profiles) | `argo_profiles` | 0 | 15 | `place` |
+| [ATLANTIC CARBON](#atlantic-carbon) | `atlantic_carbon` | 0 | 2 | `place` |
+| [BARGE PASSAGES](#barge-passages) | `barge_passages` | 0 | 3 | `place` |
+| [BASIC SERVICES](#basic-services) | `basic_services` | 0 | 217 | `place` |
+| [BORDER CALENDAR](#border-calendar) | `border_calendar` | 0 | 112 | `place` |
 | [BORDER CROSSINGS](#border-crossings) | `border_replay` | 0 | 18 | `place` |
+| [BYRON SPECTRA](#byron-spectra) | `byron_spectra` | 0 | 33 | `place` |
+| [CANADIAN SNOW](#canadian-snow) | `canadian_snow` | 0 | 33 | `place` |
 | [CANALS & LOCKS REPLAY](#canals--locks-replay) | `gatun_replay` | 0 | 19 | `place` |
+| [CANYON CURRENT](#canyon-current) | `canyon_current` | 0 | 2 | `place` |
 | [CARBON HELIX](#carbon-helix) | `carbon_helix` | 0 | 45 | `place` |
+| [CLIMATE ASSESSMENT](#climate-assessment) | `climate_assessment` | 0 | 3 | `place` |
+| [COASTAL HISTORY](#coastal-history) | `coastal_history` | 0 | 364 | `place` |
 | [COASTAL LIDAR CUTAWAY](#coastal-lidar-cutaway) | `tortugas_cutaway` | 0 | 6 | `place` |
 | [COASTAL SIGNAL](#coastal-signal) | `coastal` | 180 | 0 | `coastal_station` |
 | [CORAL THERMAL MEMORY](#coral-thermal-memory) | `coral_thermal_memory` | 0 | 214 | `place` |
+| [COUNTRY CLIMATE](#country-climate) | `country_climate` | 0 | 292 | `place` |
+| [CROP HARVEST](#crop-harvest) | `crop_harvest` | 0 | 190 | `place` |
 | [DART TSUNAMI](#dart-tsunami) | `dart_tsunami` | 11 | 0 | `place` |
 | [EARTHQUAKE RUPTURE REPLAY](#earthquake-rupture-replay) | `ridgecrest` | 0 | 27 | `place` |
 | [ECLIPSE GRID REPLAY](#eclipse-grid-replay) | `grid_eclipse` | 0 | 6 | `place` |
+| [EDUCATION](#education) | `education` | 0 | 210 | `place` |
+| [EMISSIONS ATLAS](#emissions-atlas) | `emissions` | 0 | 210 | `place` |
+| [EMPLOYMENT](#employment) | `employment` | 0 | 187 | `place` |
+| [ENERGY MIX](#energy-mix) | `energy_mix` | 0 | 214 | `place` |
 | [ETHANOL FLOW AND STOCK](#ethanol-flow-and-stock) | `ethanol_flow_stock` | 0 | 6 | `place` |
-| [GAMMA LAB](#gamma-lab) | `gamma_lab` | 1578 | 0 | `place` |
+| [FAULT GEOMETRY](#fault-geometry) | `fault_geometry` | 0 | 4 | `place` |
+| [FINNISH PORTS](#finnish-ports) | `finnish_ports` | 0 | 9 | `place` |
+| [FISHERIES](#fisheries) | `fisheries` | 0 | 216 | `place` |
+| [FRESHWATER USE](#freshwater-use) | `water_use` | 0 | 186 | `place` |
+| [GAMMA LAB](#gamma-lab) | `gamma_lab` | 1579 | 0 | `place` |
 | [GPS DISPLACEMENT REPLAY](#gps-displacement-replay) | `cascadia_gps` | 0 | 13 | `place` |
 | [GRAVITY WATER ATLAS](#gravity-water-atlas) | `gravis` | 0 | 100 | `place` |
 | [GREAT LAKES ICE](#great-lakes-ice) | `superior_ice` | 0 | 6 | `place` |
 | [GREAT LAKES STORM REPLAY](#great-lakes-storm-replay) | `erie_replay` | 0 | 5 | `place` |
 | [GRID PULSE](#grid-pulse) | `grid_pulse` | 20 | 0 | `place` |
+| [GRID WEEK](#grid-week) | `grid_week` | 0 | 15 | `place` |
 | [HARBOR BASIN](#harbor-basin) | `harbor_clockwork` | 16 | 0 | `place` |
+| [HEALTH ATLAS](#health-atlas) | `health_atlas` | 0 | 217 | `place` |
+| [INTERNATIONAL TOURISM](#international-tourism) | `international_tourism` | 0 | 208 | `place` |
+| [ISLAND SOIL](#island-soil) | `island_soil` | 0 | 11 | `place` |
+| [LAKE SEASONS](#lake-seasons) | `lake_seasons` | 0 | 4 | `place` |
+| [LAND AND FOOD](#land-and-food) | `land_use` | 0 | 216 | `place` |
 | [MAGNETOMETERS](#magnetometers) | `magnetometer` | 5 | 0 | `place` |
+| [MIGRATION SEASONS](#migration-seasons) | `migration_seasons` | 0 | 5 | `place` |
+| [NATIONAL ACCOUNTS](#national-accounts) | `national_accounts` | 0 | 214 | `place` |
 | [NIGHT MIGRATION RADAR](#night-migration-radar) | `migration_radar` | 0 | 48 | `place` |
-| [OCEAN CARGO RADAR](#ocean-cargo-radar) | `ocean_cargo` | 8 | 19 | `place` |
+| [OCEAN CARGO RADAR](#ocean-cargo-radar) | `ocean_cargo` | 8 | 32 | `place` |
 | [OCEAN DRIFTERS](#ocean-drifters) | `ocean_drifters` | 53 | 0 | `place` |
+| [OCEAN SECTIONS](#ocean-sections) | `ocean_sections` | 0 | 47 | `place` |
 | [OZONE SOUNDINGS](#ozone-soundings) | `polar_soundings` | 0 | 8 | `place` |
 | [PACIFIC HARBOR REPLAY](#pacific-harbor-replay) | `pacific_harbor` | 0 | 23 | `place` |
+| [PACIFIC MAGNETICS](#pacific-magnetics) | `pacific_magnetics` | 0 | 2 | `place` |
+| [PACIFIC WAVEFRONT](#pacific-wavefront) | `pacific_wavefront` | 0 | 86 | `place` |
 | [PASSENGER RAIL REPLAY](#passenger-rail-replay) | `rail_replay` | 0 | 10 | `place` |
+| [PAVLOF ARRAY](#pavlof-array) | `pavlof_array` | 0 | 2 | `place` |
+| [POLAR CHRONOLOGY](#polar-chronology) | `polar_chronology` | 0 | 3 | `place` |
 | [POLAR ICE CORES](#polar-ice-cores) | `ice_core` | 0 | 5 | `place` |
+| [POPULATION ATLAS](#population-atlas) | `population_atlas` | 0 | 217 | `place` |
 | [PORT CONTAINER FLOW](#port-container-flow) | `port_flow` | 0 | 240 | `place` |
+| [PORT PARTNERS](#port-partners) | `port_partners` | 0 | 815 | `place` |
+| [POTOMAC GAUGES](#potomac-gauges) | `potomac_gauges` | 0 | 9 | `place` |
+| [RADAR DISPLACEMENT](#radar-displacement) | `radar_displacement` | 0 | 2 | `place` |
 | [RADIOSONDE](#radiosonde) | `sounding_desk` | 15 | 0 | `place` |
+| [RAIL RECOVERY](#rail-recovery) | `rail_recovery` | 0 | 7 | `place` |
+| [REEF HEAT](#reef-heat) | `reef_heat` | 0 | 6 | `place` |
 | [REGIONAL BATTERY CLOCK](#regional-battery-clock) | `battery_clock` | 0 | 12 | `place` |
+| [RESEARCH & INNOVATION](#research--innovation) | `research` | 0 | 209 | `place` |
 | [RIVER GAUGES & LAKES](#river-gauges--lakes) | `river_gauge` | 501 | 0 | `river_station` |
+| [RIVER SEASONS](#river-seasons) | `river_seasons` | 0 | 4 | `place` |
 | [RIVER VALLEY REPLAY](#river-valley-replay) | `merced` | 0 | 33 | `place` |
+| [SEA LEVEL RECORD](#sea-level-record) | `sea_level_record` | 0 | 30 | `place` |
 | [SEAFLOOR CANYON ATLAS](#seafloor-canyon-atlas) | `canyon_relief` | 0 | 18 | `place` |
+| [SMOKE SPECTRA](#smoke-spectra) | `smoke_spectra` | 0 | 13 | `place` |
 | [SNOWPACK REPLAY](#snowpack-replay) | `sierra_snow` | 0 | 14 | `place` |
 | [SOIL PULSE](#soil-pulse) | `soil_pulse` | 0 | 60 | `place` |
+| [STATE OUTPUT](#state-output) | `state_output` | 0 | 51 | `place` |
+| [STATION MOTION](#station-motion) | `station_motion` | 0 | 29 | `place` |
+| [STELLAR SPECTRA](#stellar-spectra) | `stellar_spectra` | 0 | 159 | `place` |
+| [STELLAR STANDARDS](#stellar-standards) | `stellar_standards` | 0 | 13 | `place` |
 | [SWOT WATER LEVELS](#swot-water-levels) | `swot_water` | 0 | 207 | `place` |
+| [TEMPERATURE RECORD](#temperature-record) | `temperature_record` | 0 | 3 | `place` |
+| [TRADE & INVESTMENT](#trade--investment) | `capital_flows` | 0 | 210 | `place` |
+| [TRANSPORT ATLAS](#transport-atlas) | `transport_atlas` | 0 | 208 | `place` |
+| [UPPER WINDS](#upper-winds) | `upper_winds` | 0 | 3 | `place` |
 | [VOLCANO INFRASOUND](#volcano-infrasound) | `kilauea_pressure` | 0 | 4 | `place` |
+| [WATERWAY LEVELS](#waterway-levels) | `waterway_levels` | 0 | 7 | `place` |
+| [WAVE COMPASS](#wave-compass) | `wave_compass` | 0 | 27 | `place` |
 | [WAVE SPECTRUM REPLAY](#wave-spectrum-replay) | `wave_spectrum` | 0 | 24 | `place` |
 | [WAVE WATCH](#wave-watch) | `wave_watch` | 112 | 0 | `wave_station` |
+| [WEATHER DIARY](#weather-diary) | `weather_diary` | 0 | 18 | `place` |
+| [ZENITH DELAY](#zenith-delay) | `zenith_delay` | 0 | 19 | `place` |
 
 ## AEROSOL PRISM
 
@@ -71,6 +126,416 @@ NASA AERONET 3D dispersive optical crystal prism, 5-band AOD pillars & UTC obser
 | Tamanrasset | Algeria | `tamanrasset` | Direct sun AOD / 2020-06-16 UTC |
 | Lille | Hauts-de-France, France | `lille` | Direct sun AOD / 2022-03-22 UTC |
 | Fowlers Gap | New South Wales, Australia | `fowlers-gap` | Direct sun AOD / 2019-12-17–18 UTC |
+
+## ARGO PROFILES
+
+Dive through delayed-mode float profiles in the Pacific, Atlantic and Indian oceans
+
+**ARCHIVE · 15 choices** · `kind = "argo_profiles"` · `place = "4903174-215"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Hawaii](<https://data-argo.ifremer.fr/dac/aoml/4903174/profiles/D4903174_215.nc>) | 2024-08-28 | `4903174-215` | Argo / 4903174_215 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Iceland](<https://data-argo.ifremer.fr/dac/coriolis/6904088/profiles/D6904088_184.nc>) | 2025-09-13 | `6904088-184` | Argo / 6904088_184 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Kuroshio](<https://data-argo.ifremer.fr/dac/jma/2903722/profiles/D2903722_025.nc>) | 2023-08-26 | `2903722-025` | Argo / 2903722_025 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Indian Ocean](<https://data-argo.ifremer.fr/dac/aoml/5905774/profiles/D5905774_192.nc>) | 2024-01-04 | `5905774-192` | Argo / 5905774_192 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Bay of Bengal](<https://data-argo.ifremer.fr/dac/incois/5907083/profiles/D5907083_055.nc>) | 2025-03-12 | `5907083-055` | Argo / 5907083_055 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Canaries](<https://data-argo.ifremer.fr/dac/coriolis/6904125/profiles/D6904125_070.nc>) | 2024-02-01 | `6904125-070` | Argo / 6904125_070 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Drake Passage](<https://data-argo.ifremer.fr/dac/coriolis/2903774/profiles/D2903774_003.nc>) | 2023-02-03 | `2903774-003` | Argo / 2903774_003 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Equatorial Pacific](<https://data-argo.ifremer.fr/dac/aoml/5906824/profiles/D5906824_040.nc>) | 2023-10-25 | `5906824-040` | Argo / 5906824_040 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Samoa](<https://data-argo.ifremer.fr/dac/aoml/5906749/profiles/D5906749_103.nc>) | 2024-05-07 | `5906749-103` | Argo / 5906749_103 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Tasman Sea](<https://data-argo.ifremer.fr/dac/csiro/5905563/profiles/D5905563_038.nc>) | 2025-04-14 | `5905563-038` | Argo / 5905563_038 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Norwegian Sea](<https://data-argo.ifremer.fr/dac/coriolis/6903584/profiles/D6903584_076.nc>) | 2023-05-19 | `6903584-076` | Argo / 6903584_076 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Cape of Good Hope](<https://data-argo.ifremer.fr/dac/coriolis/6904206/profiles/D6904206_115.nc>) | 2025-06-12 | `6904206-115` | Argo / 6904206_115 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Malta](<https://data-argo.ifremer.fr/dac/coriolis/6903765/profiles/D6903765_249.nc>) | 2023-03-10 | `6903765-249` | Argo / 6903765_249 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Gulf Stream](<https://data-argo.ifremer.fr/dac/coriolis/3901601/profiles/D3901601_261.nc>) | 2023-11-06 | `3901601-261` | Argo / 3901601_261 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+| [Peru](<https://data-argo.ifremer.fr/dac/aoml/2903858/profiles/D2903858_070.nc>) | 2025-11-20 | `2903858-070` | Argo / 2903858_070 / Delayed mode / adjusted QC 1 and 2 only / pressure increases downwards / drifting float |
+
+## ATLANTIC CARBON
+
+Check monthly surface CO2 and year-on-year change at two Atlantic islands
+
+**ARCHIVE · 2 choices** · `kind = "atlantic_carbon"` · `place = "azr"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://gml.noaa.gov/aftp/data/trace_gases/co2/flask/surface/co2_surface-flask_ccgg_text.zip>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Terceira | Atlantic | `azr` | NOAA GML / AZR / Surface flasks / monthly dry air CO2. Change requires the same month one year earlier. |
+| Ascension | Atlantic | `asc` | NOAA GML / ASC / Surface flasks / monthly dry air CO2. Change requires the same month one year earlier. |
+
+## BARGE PASSAGES
+
+Compare loaded and empty barge movements upstream and downstream at three US locks
+
+**ARCHIVE · 3 choices** · `kind = "barge_passages"` · `place = "mississippi"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://agtransport.usda.gov/resource/w6ip-grsn.csv?$limit=120000&$where=date%3E%3D%272019-01-01T00%3A00%3A00.000%27%20AND%20date%3C%272026-01-01T00%3A00%3A00.000%27>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Locks 27 | Mississippi River | `mississippi` | USDA AMS / Weekly movements. Down loaded = grain + other loaded. A barge can pass multiple locks. |
+| Olmsted | Ohio River | `ohio` | USDA AMS / Weekly movements. Down loaded = grain + other loaded. A barge can pass multiple locks. |
+| Lock 1 | Arkansas River | `arkansas` | USDA AMS / Weekly movements. Down loaded = grain + other loaded. A barge can pass multiple locks. |
+
+## BASIC SERVICES
+
+See how drinking water, sanitation, electricity, clean cooking and internet access have spread
+
+**ARCHIVE · 217 choices** · `kind = "basic_services"` · `place = "KEN"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [American Samoa](<https://data.worldbank.org/country/ASM>) | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| [Andorra](<https://data.worldbank.org/country/AND>) | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Antigua and Barbuda](<https://data.worldbank.org/country/ATG>) | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Aruba](<https://data.worldbank.org/country/ABW>) | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bermuda](<https://data.worldbank.org/country/BMU>) | North America | `BMU` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [British Virgin Islands](<https://data.worldbank.org/country/VGB>) | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Cayman Islands](<https://data.worldbank.org/country/CYM>) | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Channel Islands](<https://data.worldbank.org/country/CHI>) | Europe & Central Asia | `CHI` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Curacao](<https://data.worldbank.org/country/CUW>) | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominica](<https://data.worldbank.org/country/DMA>) | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Faroe Islands](<https://data.worldbank.org/country/FRO>) | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [French Polynesia](<https://data.worldbank.org/country/PYF>) | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Gibraltar](<https://data.worldbank.org/country/GIB>) | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Greenland](<https://data.worldbank.org/country/GRL>) | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| [Grenada](<https://data.worldbank.org/country/GRD>) | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| [Guam](<https://data.worldbank.org/country/GUM>) | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hong Kong SAR, China](<https://data.worldbank.org/country/HKG>) | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Isle of Man](<https://data.worldbank.org/country/IMN>) | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kiribati](<https://data.worldbank.org/country/KIR>) | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| [Korea, Dem. People's Rep.](<https://data.worldbank.org/country/PRK>) | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Kosovo](<https://data.worldbank.org/country/XKX>) | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Liechtenstein](<https://data.worldbank.org/country/LIE>) | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Macao SAR, China](<https://data.worldbank.org/country/MAC>) | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Marshall Islands](<https://data.worldbank.org/country/MHL>) | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Micronesia, Fed. Sts.](<https://data.worldbank.org/country/FSM>) | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Monaco](<https://data.worldbank.org/country/MCO>) | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Naoero](<https://data.worldbank.org/country/NRU>) | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Caledonia](<https://data.worldbank.org/country/NCL>) | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Northern Mariana Islands](<https://data.worldbank.org/country/MNP>) | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Palau](<https://data.worldbank.org/country/PLW>) | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Samoa](<https://data.worldbank.org/country/WSM>) | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| [San Marino](<https://data.worldbank.org/country/SMR>) | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Seychelles](<https://data.worldbank.org/country/SYC>) | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Sint Maarten (Dutch part)](<https://data.worldbank.org/country/SXM>) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Kitts and Nevis](<https://data.worldbank.org/country/KNA>) | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Martin (French part)](<https://data.worldbank.org/country/MAF>) | Latin America & Caribbean | `MAF` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Tonga](<https://data.worldbank.org/country/TON>) | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Turks and Caicos Islands](<https://data.worldbank.org/country/TCA>) | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| [Tuvalu](<https://data.worldbank.org/country/TUV>) | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [Virgin Islands (U.S.)](<https://data.worldbank.org/country/VIR>) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| [West Bank and Gaza](<https://data.worldbank.org/country/PSE>) | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## BORDER CALENDAR
+
+Check seven full years of monthly inbound traffic and reporting gaps by border port
+
+**ARCHIVE · 112 choices** · `kind = "border_calendar"` · `place = "2304"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.bts.gov/resource/keg4-3bc2.csv?$limit=100000&$where=date%3E%3D%272019-01-01%27%20AND%20date%3C%272026-01-01%27>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Laredo | Texas | `2304` | BTS / CBP 2304 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Alcan | Alaska | `3104` | BTS / CBP 3104 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Alexandria Bay | New York | `0708` | BTS / CBP 0708 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Algonac | Michigan | `3814` | BTS / CBP 3814 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Ambrose | North Dakota | `3410` | BTS / CBP 3410 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Andrade | California | `2502` | BTS / CBP 2502 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Antler | North Dakota | `3413` | BTS / CBP 3413 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Bar Harbor | Maine | `0112` | BTS / CBP 0112 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Baudette | Minnesota | `3424` | BTS / CBP 3424 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Beecher Falls | Vermont | `0206` | BTS / CBP 0206 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Blaine | Washington | `3004` | BTS / CBP 3004 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Boquillas | Texas | `2410` | BTS / CBP 2410 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Boundary | Washington | `3015` | BTS / CBP 3015 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Bridgewater | Maine | `0127` | BTS / CBP 0127 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Brownsville | Texas | `2301` | BTS / CBP 2301 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Buffalo Niagara Falls | New York | `0901` | BTS / CBP 0901 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Calais | Maine | `0115` | BTS / CBP 0115 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Calexico | California | `2503` | BTS / CBP 2503 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Calexico East | California | `2507` | BTS / CBP 2507 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Cape Vincent | New York | `0706` | BTS / CBP 0706 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Carbury | North Dakota | `3421` | BTS / CBP 3421 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Champlain Rouses Point | New York | `0712` | BTS / CBP 0712 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Columbus | New Mexico | `2406` | BTS / CBP 2406 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Cross Border Xpress | California | `2582` | BTS / CBP 2582 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Dalton Cache | Alaska | `3106` | BTS / CBP 3106 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Danville | Washington | `3012` | BTS / CBP 3012 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Del Bonita | Montana | `3322` | BTS / CBP 3322 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Del Rio | Texas | `2302` | BTS / CBP 2302 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Derby Line | Vermont | `0209` | BTS / CBP 0209 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Detroit | Michigan | `3801` | BTS / CBP 3801 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Douglas | Arizona | `2601` | BTS / CBP 2601 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Dunseith | North Dakota | `3422` | BTS / CBP 3422 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Eagle Pass | Texas | `2303` | BTS / CBP 2303 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Eastport | Maine | `0103` | BTS / CBP 0103 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Eastport | Idaho | `3302` | BTS / CBP 3302 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| El Paso | Texas | `2402` | BTS / CBP 2402 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Ferry | Washington | `3013` | BTS / CBP 3013 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Fort Fairfield | Maine | `0107` | BTS / CBP 0107 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Fort Kent | Maine | `0110` | BTS / CBP 0110 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Fortuna | North Dakota | `3417` | BTS / CBP 3417 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Frontier | Washington | `3020` | BTS / CBP 3020 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Grand Portage | Minnesota | `3613` | BTS / CBP 3613 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Hannah | North Dakota | `3408` | BTS / CBP 3408 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Hansboro | North Dakota | `3415` | BTS / CBP 3415 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Hidalgo | Texas | `2305` | BTS / CBP 2305 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Highgate Springs | Vermont | `0212` | BTS / CBP 0212 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Houlton | Maine | `0106` | BTS / CBP 0106 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| International Falls | Minnesota | `3604` | BTS / CBP 3604 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Jackman | Maine | `0104` | BTS / CBP 0104 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Kenneth G Ward | Washington | `3023` | BTS / CBP 3023 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Ketchikan | Alaska | `3102` | BTS / CBP 3102 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Lancaster | Minnesota | `3430` | BTS / CBP 3430 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Laurier | Washington | `3016` | BTS / CBP 3016 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Limestone | Maine | `0118` | BTS / CBP 0118 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Lukeville | Arizona | `2602` | BTS / CBP 2602 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Madawaska | Maine | `0109` | BTS / CBP 0109 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Maida | North Dakota | `3416` | BTS / CBP 3416 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Massena | New York | `0704` | BTS / CBP 0704 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Metaline Falls | Washington | `3025` | BTS / CBP 3025 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Morgan | Montana | `3319` | BTS / CBP 3319 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Naco | Arizona | `2603` | BTS / CBP 2603 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Neche | North Dakota | `3404` | BTS / CBP 3404 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Nighthawk | Washington | `3011` | BTS / CBP 3011 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Nogales | Arizona | `2604` | BTS / CBP 2604 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Noonan | North Dakota | `3420` | BTS / CBP 3420 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Northgate | North Dakota | `3406` | BTS / CBP 3406 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Norton | Vermont | `0211` | BTS / CBP 0211 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Ogdensburg | New York | `0701` | BTS / CBP 0701 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Opheim | Montana | `3317` | BTS / CBP 3317 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Oroville | Washington | `3019` | BTS / CBP 3019 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Otay Mesa | California | `2506` | BTS / CBP 2506 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Pembina | North Dakota | `3401` | BTS / CBP 3401 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Piegan | Montana | `3316` | BTS / CBP 3316 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Pinecreek | Minnesota | `3425` | BTS / CBP 3425 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Point Roberts | Washington | `3017` | BTS / CBP 3017 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Port Angeles | Washington | `3007` | BTS / CBP 3007 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Port Huron | Michigan | `3802` | BTS / CBP 3802 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Portal | North Dakota | `3403` | BTS / CBP 3403 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Porthill | Idaho | `3308` | BTS / CBP 3308 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Presidio | Texas | `2403` | BTS / CBP 2403 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Progreso | Texas | `2309` | BTS / CBP 2309 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Raymond | Montana | `3301` | BTS / CBP 3301 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Richford | Vermont | `0203` | BTS / CBP 0203 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Rio Grande City | Texas | `2307` | BTS / CBP 2307 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Roma | Texas | `2310` | BTS / CBP 2310 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Roosville | Montana | `3318` | BTS / CBP 3318 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Roseau | Minnesota | `3426` | BTS / CBP 3426 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| San Luis | Arizona | `2608` | BTS / CBP 2608 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| San Ysidro | California | `2504` | BTS / CBP 2504 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Santa Teresa | New Mexico | `2408` | BTS / CBP 2408 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Sarles | North Dakota | `3409` | BTS / CBP 3409 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Sasabe | Arizona | `2606` | BTS / CBP 2606 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Sault Sainte Marie | Michigan | `3803` | BTS / CBP 3803 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Scobey | Montana | `3309` | BTS / CBP 3309 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Sherwood | North Dakota | `3414` | BTS / CBP 3414 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Skagway | Alaska | `3103` | BTS / CBP 3103 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| St John | North Dakota | `3405` | BTS / CBP 3405 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Sumas | Washington | `3009` | BTS / CBP 3009 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Sweetgrass | Montana | `3310` | BTS / CBP 3310 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Tecate | California | `2505` | BTS / CBP 2505 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Tornillo | Texas | `2404` | BTS / CBP 2404 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
+| Trout River | New York | `0715` | BTS / CBP 0715 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Turner | Montana | `3306` | BTS / CBP 3306 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Van Buren | Maine | `0108` | BTS / CBP 0108 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Vanceboro | Maine | `0105` | BTS / CBP 0105 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Walhalla | North Dakota | `3407` | BTS / CBP 3407 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Warroad | Minnesota | `3423` | BTS / CBP 3423 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Westhope | North Dakota | `3419` | BTS / CBP 3419 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Whitlash | Montana | `3321` | BTS / CBP 3321 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Wildhorse | Montana | `3323` | BTS / CBP 3323 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Willow Creek | Montana | `3325` | BTS / CBP 3325 / US-Canada Border / Inbound only. An empty month has no published count for that mode. |
+| Ysleta | Texas | `2401` | BTS / CBP 2401 / US-Mexico Border / Inbound only. An empty month has no published count for that mode. |
 
 ## BORDER CROSSINGS
 
@@ -102,6 +567,100 @@ BTS inbound crossings at US ports of entry on both land borders in 2019, 2020 an
 | Arizona and New Mexico | US / Mexico | `arizona-new-mexico` | Monthly inbound crossings / 2019, 2020, 2025 |
 | Western Texas | US / Mexico | `texas-west` | Monthly inbound crossings / 2019, 2020, 2025 |
 | Eagle Pass to Brownsville, Texas | US / Mexico | `texas-lower` | Monthly inbound crossings / 2019, 2020, 2025 |
+
+## BYRON SPECTRA
+
+Inspect the changing relative spectral shape across three Australian buoy deployments
+
+**ARCHIVE · 33 choices** · `kind = "byron_spectra"` · `place = "2024-02-02"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Byron Bay / 2024-02-02][byron_spectra-0] | NSW | `2024-02-02` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-02-09][byron_spectra-0] | NSW | `2024-02-09` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-02-16][byron_spectra-0] | NSW | `2024-02-16` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-02-23][byron_spectra-0] | NSW | `2024-02-23` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-03-01][byron_spectra-0] | NSW | `2024-03-01` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-03-08][byron_spectra-0] | NSW | `2024-03-08` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-03-15][byron_spectra-0] | NSW | `2024-03-15` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-03-22][byron_spectra-0] | NSW | `2024-03-22` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-03-29][byron_spectra-0] | NSW | `2024-03-29` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-04-05][byron_spectra-0] | NSW | `2024-04-05` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-04-12][byron_spectra-0] | NSW | `2024-04-12` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-04-19][byron_spectra-0] | NSW | `2024-04-19` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-04-26][byron_spectra-0] | NSW | `2024-04-26` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-05-03][byron_spectra-0] | NSW | `2024-05-03` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-05-10][byron_spectra-0] | NSW | `2024-05-10` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-05-17][byron_spectra-0] | NSW | `2024-05-17` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-05-24][byron_spectra-0] | NSW | `2024-05-24` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-05-30][byron_spectra-1] | NSW | `2024-05-30` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-06-06][byron_spectra-1] | NSW | `2024-06-06` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-06-13][byron_spectra-1] | NSW | `2024-06-13` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-06-20][byron_spectra-1] | NSW | `2024-06-20` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-06-27][byron_spectra-1] | NSW | `2024-06-27` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-07-04][byron_spectra-1] | NSW | `2024-07-04` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-07-11][byron_spectra-1] | NSW | `2024-07-11` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2024-07-18][byron_spectra-1] | NSW | `2024-07-18` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2025-01-23][byron_spectra-2] | NSW | `2025-01-23` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2025-01-30][byron_spectra-2] | NSW | `2025-01-30` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2025-02-06][byron_spectra-2] | NSW | `2025-02-06` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2025-02-13][byron_spectra-2] | NSW | `2025-02-13` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2025-02-20][byron_spectra-2] | NSW | `2025-02-20` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2025-02-27][byron_spectra-2] | NSW | `2025-02-27` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2025-03-06][byron_spectra-2] | NSW | `2025-03-06` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+| [Byron Bay / 2025-03-13][byron_spectra-2] | NSW | `2025-03-13` | DCCEEW / AODN / Byron Bay / 00 UTC. Energy relative to this scan's peak. No absolute energy or direction inferred. |
+
+[byron_spectra-0]: <https://thredds.aodn.org.au/thredds/fileServer/Department_of_Planning_and_Environment-New_South_Wales/WAVE-BUOYS/DELAYED/WAVE-SPECTRA/BYRON/NSW_20240201_BYRON_DM_WAVE-SPECTRA_END-20240529.nc>
+[byron_spectra-1]: <https://thredds.aodn.org.au/thredds/fileServer/Department_of_Planning_and_Environment-New_South_Wales/WAVE-BUOYS/DELAYED/WAVE-SPECTRA/BYRON/NSW_20240529_BYRON_DM_WAVE-SPECTRA_END-20240723.nc>
+[byron_spectra-2]: <https://thredds.aodn.org.au/thredds/fileServer/Department_of_Planning_and_Environment-New_South_Wales/WAVE-BUOYS/DELAYED/WAVE-SPECTRA/BYRON/NSW_20250122_BYRON_DM_WAVE-SPECTRA_END-20250313.nc>
+
+## CANADIAN SNOW
+
+Compare measured snow depth and stored water over two snow seasons in Canada
+
+**ARCHIVE · 33 choices** · `kind = "canadian_snow"` · `place = "bce-2g03p"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://zenodo.org/records/19075529>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Blackwall Peak-Pillow | Canada | `bce-2g03p` | CanSWE v8 / BCE-2G03P / British Columbia Environment / BCE-2G03P / 1940 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Sunshine Village Pillow | Canada | `ale-05bb803p` | CanSWE v8 / ALE-05BB803P / Alberta Environment / ALE-05BB803P / 2230 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Limestone Ridge Pillow | Canada | `ale-05db802p` | CanSWE v8 / ALE-05DB802P / Alberta Environment / ALE-05DB802P / 1970 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Yellowhead - Pillow | Canada | `bce-1a01p` | CanSWE v8 / BCE-1A01P / British Columbia Environment / BCE-1A01P / 1860 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Mcbride Upper - Pillow | Canada | `bce-1a02p` | CanSWE v8 / BCE-1A02P / British Columbia Environment / BCE-1A02P / 1610 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Barkerville - Pillow | Canada | `bce-1a03p` | CanSWE v8 / BCE-1A03P / British Columbia Environment / BCE-1A03P / 1470 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Longworth Upper | Canada | `bce-1a05p` | CanSWE v8 / BCE-1A05P / British Columbia Environment / BCE-1A05P / 1740 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Hedrick Lake - Pillow | Canada | `bce-1a14p` | CanSWE v8 / BCE-1A14P / British Columbia Environment / BCE-1A14P / 1130 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Dome Mountain - Pillow | Canada | `bce-1a19p` | CanSWE v8 / BCE-1A19P / British Columbia Environment / BCE-1A19P / 1774 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Boss Mountain Mine - Pillow | Canada | `bce-1c20p` | CanSWE v8 / BCE-1C20P / British Columbia Environment / BCE-1C20P / 1460 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Chilliwack River-Pillow | Canada | `bce-1d17p` | CanSWE v8 / BCE-1D17P / British Columbia Environment / BCE-1D17P / 1620 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Mount Cook - Pillow | Canada | `bce-1e02p` | CanSWE v8 / BCE-1E02P / British Columbia Environment / BCE-1E02P / 1570 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Azure River - Pillow | Canada | `bce-1e08p` | CanSWE v8 / BCE-1E08P / British Columbia Environment / BCE-1E08P / 1640 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Kostal Lake-Pillow | Canada | `bce-1e10p` | CanSWE v8 / BCE-1E10P / British Columbia Environment / BCE-1E10P / 1770 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Cook Creek - Pillow | Canada | `bce-1e14p` | CanSWE v8 / BCE-1E14P / British Columbia Environment / BCE-1E14P / 1280 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Enderby | Canada | `bce-1f04p` | CanSWE v8 / BCE-1F04P / British Columbia Environment / BCE-1F04P / 1950 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Celista Mountain - Pillow | Canada | `bce-1f06p` | CanSWE v8 / BCE-1F06P / British Columbia Environment / BCE-1F06P / 1500 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Moyie Mountain - Pillow | Canada | `bce-2c10p` | CanSWE v8 / BCE-2C10P / British Columbia Environment / BCE-2C10P / 1835 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Grano Creek - Pillow | Canada | `bce-2e07p` | CanSWE v8 / BCE-2E07P / British Columbia Environment / BCE-2E07P / 1870 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Silver Star Mountain | Canada | `bce-2f10p` | CanSWE v8 / BCE-2F10P / British Columbia Environment / BCE-2F10P / 1840 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Callaghan | Canada | `bce-3a20p` | CanSWE v8 / BCE-3A20P / British Columbia Environment / BCE-3A20P / 1017 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Jump Creek-Pillow | Canada | `bce-3b23p` | CanSWE v8 / BCE-3B23P / British Columbia Environment / BCE-3B23P / 1160 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Heather Mountain Upper | Canada | `bce-3b24p` | CanSWE v8 / BCE-3B24P / British Columbia Environment / BCE-3B24P / 1190 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Burnt Bridge Creek - Pillow | Canada | `bce-3c08p` | CanSWE v8 / BCE-3C08P / British Columbia Environment / BCE-3C08P / 1330 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Pine Pass-Pillow | Canada | `bce-4a02p` | CanSWE v8 / BCE-4A02P / British Columbia Environment / BCE-4A02P / 1400 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Ware Upper | Canada | `bce-4a03p` | CanSWE v8 / BCE-4A03P / British Columbia Environment / BCE-4A03P / 1565 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Tsaydaychi Lake | Canada | `bce-4a12p` | CanSWE v8 / BCE-4A12P / British Columbia Environment / BCE-4A12P / 1182 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Parsnip Upper | Canada | `bce-4a36p` | CanSWE v8 / BCE-4A36P / British Columbia Environment / BCE-4A36P / 790 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Lu Lake - Pillow | Canada | `bce-4b15p` | CanSWE v8 / BCE-4B15P / British Columbia Environment / BCE-4B15P / 1300 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Shedin Creek-Pillow | Canada | `bce-4b16p` | CanSWE v8 / BCE-4B16P / British Columbia Environment / BCE-4B16P / 1480 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Tsai Creek - Pillow | Canada | `bce-4b17p` | CanSWE v8 / BCE-4B17P / British Columbia Environment / BCE-4B17P / 1360 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Cedar-Kiteen - Pillow | Canada | `bce-4b18p` | CanSWE v8 / BCE-4B18P / British Columbia Environment / BCE-4B18P / 885 m. Dated samples, depths in m. Missing or QC flags left blank. |
+| Sikanni Lake | Canada | `bce-4c01p` | CanSWE v8 / BCE-4C01P / British Columbia Environment / BCE-4C01P / 1387 m. Dated samples, depths in m. Missing or QC flags left blank. |
 
 ## CANALS & LOCKS REPLAY
 
@@ -136,6 +695,21 @@ Water levels and monthly vessel counts or grain tonnage in Panama, North America
 [gatun_replay-2]: <https://agtransport.usda.gov/Barge/Monthly-Grain-and-Fertilizer-Barge-Movements/sthp-khuk>
 [gatun_replay-1]: <https://greatlakes-seaway.com/wp-content/uploads/2025/04/traffic_report_2024_en.pdf>
 [gatun_replay-3]: <https://www.data.gouv.fr/datasets/trafic-aux-ecluses-2009-2026>
+
+## CANYON CURRENT
+
+Study turbidity, temperature and current speed at a Monterey Canyon mooring
+
+**ARCHIVE · 2 choices** · `kind = "canyon_current"` · `place = "ms1A"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://doi.org/10.5066/F7FT8J7Q>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Monterey / MS1 A | 2015 | `ms1A` | USGS CCE15 / Hourly means. Heights above bed. Speed at first bin of 10 m ADCP. No inferred flow direction. |
+| Monterey / MS1 C | 2016 | `ms1C` | USGS CCE15 / Hourly means. Heights above bed. Speed at first bin of 10 m ADCP. No inferred flow direction. |
 
 ## CARBON HELIX
 
@@ -192,6 +766,397 @@ Monthly NOAA flask CO2 observations with four reference stations, 1976-2025 wher
 | [Ketura](<https://gml.noaa.gov/data/dataset.php?item=wis-co2-flask-month>) | Israel | `wis` | Monthly CO2 / 1995-11 to 2025-12 / 345 reports |
 | [Mt. Waliguan](<https://gml.noaa.gov/data/dataset.php?item=wlg-co2-flask-month>) | China | `wlg` | Monthly CO2 / 1990-08 to 2025-12 / 403 reports |
 | [Ny-Alesund](<https://gml.noaa.gov/data/dataset.php?item=zep-co2-flask-month>) | Svalbard, Norway | `zep` | Monthly CO2 / 1994-02 to 2025-10 / 379 reports |
+
+## CLIMATE ASSESSMENT
+
+Compare four published temperature analyses and their shared preindustrial reference
+
+**ARCHIVE · 3 choices** · `kind = "climate_assessment"` · `place = "analyses"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://catalogue.ceda.ac.uk/uuid/b953c9c8b41d4339b2a0a80fdc3cb840/>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Global analyses | Global | `analyses` | IPCC AR6 / 2021 / AR6 WGI Fig 2.11c / 1850-1900 baseline. Shared observations. Bounds apply only to HadCRUT5. |
+| Land and ocean | Global | `components` | IPCC AR6 / 2021 / AR6 WGI Fig 2.11c / 1850-1900 baseline. Shared observations. Bounds apply only to HadCRUT5. |
+| HadCRUT5 interval | Global | `bounds` | IPCC AR6 / 2021 / AR6 WGI Fig 2.11c / 1850-1900 baseline. Shared observations. Bounds apply only to HadCRUT5. |
+
+## COASTAL HISTORY
+
+Explore monthly relative sea level against each gauge’s own 1991–2020 reference
+
+**ARCHIVE · 364 choices** · `kind = "coastal_history"` · `place = "psmsl-202"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Newlyn](<https://psmsl.org/data/obtaining/stations/202.php>) | Local RLR | `psmsl-202` | PSMSL / 202 / NGL uplift -0.81 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 283 months in 1991-2020. Unflagged complete months only. |
+| [Abashiri](<https://psmsl.org/data/obtaining/stations/1104.php>) | Local RLR | `psmsl-1104` | PSMSL / 1104 / NGL uplift +3.52 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Aburatsu](<https://psmsl.org/data/obtaining/stations/814.php>) | Local RLR | `psmsl-814` | PSMSL / 814 / NGL uplift -1.53 +/- 0.46 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Aburatsubo](<https://psmsl.org/data/obtaining/stations/130.php>) | Local RLR | `psmsl-130` | PSMSL / 130 / NGL uplift -1.70 +/- 0.77 mm/yr, separate. Local datum. Anomaly from 275 months in 1991-2020. Unflagged complete months only. |
+| [Akune](<https://psmsl.org/data/obtaining/stations/1265.php>) | Local RLR | `psmsl-1265` | PSMSL / 1265 / NGL uplift -1.00 +/- 0.33 mm/yr, separate. Local datum. Anomaly from 298 months in 1991-2020. Unflagged complete months only. |
+| [Alameda (Naval Air Station)](<https://psmsl.org/data/obtaining/stations/437.php>) | Local RLR | `psmsl-437` | PSMSL / 437 / NGL uplift -0.52 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [Alesund](<https://psmsl.org/data/obtaining/stations/509.php>) | Local RLR | `psmsl-509` | PSMSL / 509 / NGL uplift +2.01 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 344 months in 1991-2020. Unflagged complete months only. |
+| [Alexandroupolis](<https://psmsl.org/data/obtaining/stations/1238.php>) | Local RLR | `psmsl-1238` | PSMSL / 1238 / NGL uplift +0.02 +/- 0.43 mm/yr, separate. Local datum. Anomaly from 332 months in 1991-2020. Unflagged complete months only. |
+| [Alicante 2](<https://psmsl.org/data/obtaining/stations/960.php>) | Local RLR | `psmsl-960` | PSMSL / 960 / NGL uplift -0.52 +/- 0.18 mm/yr, separate. Local datum. Anomaly from 294 months in 1991-2020. Unflagged complete months only. |
+| [Amderma](<https://psmsl.org/data/obtaining/stations/599.php>) | Local RLR | `psmsl-599` | PSMSL / 599 / NGL uplift +1.02 +/- 0.81 mm/yr, separate. Local datum. Anomaly from 344 months in 1991-2020. Unflagged complete months only. |
+| [Amrum (Wittduen)](<https://psmsl.org/data/obtaining/stations/1036.php>) | Local RLR | `psmsl-1036` | PSMSL / 1036 / NGL uplift -0.44 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Andenes](<https://psmsl.org/data/obtaining/stations/425.php>) | Local RLR | `psmsl-425` | PSMSL / 425 / NGL uplift +1.83 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 341 months in 1991-2020. Unflagged complete months only. |
+| [Annapolis (Naval Academy)](<https://psmsl.org/data/obtaining/stations/311.php>) | Local RLR | `psmsl-311` | PSMSL / 311 / NGL uplift -1.93 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 337 months in 1991-2020. Unflagged complete months only. |
+| [Apalachicola](<https://psmsl.org/data/obtaining/stations/1193.php>) | Local RLR | `psmsl-1193` | PSMSL / 1193 / NGL uplift -0.95 +/- 0.63 mm/yr, separate. Local datum. Anomaly from 350 months in 1991-2020. Unflagged complete months only. |
+| [Apra Harbor](<https://psmsl.org/data/obtaining/stations/540.php>) | Local RLR | `psmsl-540` | PSMSL / 540 / NGL uplift +0.40 +/- 0.68 mm/yr, separate. Local datum. Anomaly from 330 months in 1991-2020. Unflagged complete months only. |
+| [Argentia](<https://psmsl.org/data/obtaining/stations/1321.php>) | Local RLR | `psmsl-1321` | PSMSL / 1321 / NGL uplift -1.08 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 338 months in 1991-2020. Unflagged complete months only. |
+| [Asamushi](<https://psmsl.org/data/obtaining/stations/721.php>) | Local RLR | `psmsl-721` | PSMSL / 721 / NGL uplift +4.73 +/- 0.77 mm/yr, separate. Local datum. Anomaly from 272 months in 1991-2020. Unflagged complete months only. |
+| [Astoria (Tongue Point)](<https://psmsl.org/data/obtaining/stations/265.php>) | Local RLR | `psmsl-265` | PSMSL / 265 / NGL uplift +0.68 +/- 0.19 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Atlantic City](<https://psmsl.org/data/obtaining/stations/180.php>) | Local RLR | `psmsl-180` | PSMSL / 180 / NGL uplift -2.00 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 334 months in 1991-2020. Unflagged complete months only. |
+| [Awa Sima](<https://psmsl.org/data/obtaining/stations/1093.php>) | Local RLR | `psmsl-1093` | PSMSL / 1093 / NGL uplift -2.25 +/- 0.35 mm/yr, separate. Local datum. Anomaly from 352 months in 1991-2020. Unflagged complete months only. |
+| [Bakar](<https://psmsl.org/data/obtaining/stations/353.php>) | Local RLR | `psmsl-353` | PSMSL / 353 / NGL uplift -0.65 +/- 0.52 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Balboa](<https://psmsl.org/data/obtaining/stations/163.php>) | Local RLR | `psmsl-163` | PSMSL / 163 / NGL uplift -0.64 +/- 0.56 mm/yr, separate. Local datum. Anomaly from 347 months in 1991-2020. Unflagged complete months only. |
+| [Baltimore](<https://psmsl.org/data/obtaining/stations/148.php>) | Local RLR | `psmsl-148` | PSMSL / 148 / NGL uplift -1.61 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Bamfield](<https://psmsl.org/data/obtaining/stations/1242.php>) | Local RLR | `psmsl-1242` | PSMSL / 1242 / NGL uplift +2.20 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Bar Harbor, Frenchman Bay, Me](<https://psmsl.org/data/obtaining/stations/525.php>) | Local RLR | `psmsl-525` | PSMSL / 525 / NGL uplift +0.00 +/- 0.31 mm/yr, separate. Local datum. Anomaly from 314 months in 1991-2020. Unflagged complete months only. |
+| [Barentsburg](<https://psmsl.org/data/obtaining/stations/541.php>) | Local RLR | `psmsl-541` | PSMSL / 541 / NGL uplift +11.27 +/- 0.87 mm/yr, separate. Local datum. Anomaly from 306 months in 1991-2020. Unflagged complete months only. |
+| [Barseback](<https://psmsl.org/data/obtaining/stations/2109.php>) | Local RLR | `psmsl-2109` | PSMSL / 2109 / NGL uplift +1.00 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 335 months in 1991-2020. Unflagged complete months only. |
+| [Batiscan](<https://psmsl.org/data/obtaining/stations/144.php>) | Local RLR | `psmsl-144` | PSMSL / 144 / NGL uplift +2.74 +/- 0.28 mm/yr, separate. Local datum. Anomaly from 348 months in 1991-2020. Unflagged complete months only. |
+| [Beaufort, North Carolina](<https://psmsl.org/data/obtaining/stations/2295.php>) | Local RLR | `psmsl-2295` | PSMSL / 2295 / NGL uplift -2.23 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Bella Bella](<https://psmsl.org/data/obtaining/stations/984.php>) | Local RLR | `psmsl-984` | PSMSL / 984 / NGL uplift +1.92 +/- 0.52 mm/yr, separate. Local datum. Anomaly from 353 months in 1991-2020. Unflagged complete months only. |
+| [Bergen](<https://psmsl.org/data/obtaining/stations/58.php>) | Local RLR | `psmsl-58` | PSMSL / 58 / NGL uplift +2.01 +/- 0.59 mm/yr, separate. Local datum. Anomaly from 335 months in 1991-2020. Unflagged complete months only. |
+| [Bodo](<https://psmsl.org/data/obtaining/stations/562.php>) | Local RLR | `psmsl-562` | PSMSL / 562 / NGL uplift +6.91 +/- 0.31 mm/yr, separate. Local datum. Anomaly from 334 months in 1991-2020. Unflagged complete months only. |
+| [Borkum (Fischerbalje)](<https://psmsl.org/data/obtaining/stations/1037.php>) | Local RLR | `psmsl-1037` | PSMSL / 1037 / NGL uplift -0.92 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Boston](<https://psmsl.org/data/obtaining/stations/235.php>) | Local RLR | `psmsl-235` | PSMSL / 235 / NGL uplift -0.11 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 349 months in 1991-2020. Unflagged complete months only. |
+| [Boucau](<https://psmsl.org/data/obtaining/stations/1801.php>) | Local RLR | `psmsl-1801` | PSMSL / 1801 / NGL uplift -0.50 +/- 0.18 mm/yr, separate. Local datum. Anomaly from 320 months in 1991-2020. Unflagged complete months only. |
+| [Brest](<https://psmsl.org/data/obtaining/stations/1.php>) | Local RLR | `psmsl-1` | PSMSL / 1 / NGL uplift -1.11 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Bridgeport](<https://psmsl.org/data/obtaining/stations/1068.php>) | Local RLR | `psmsl-1068` | PSMSL / 1068 / NGL uplift -1.16 +/- 0.28 mm/yr, separate. Local datum. Anomaly from 349 months in 1991-2020. Unflagged complete months only. |
+| [Brisbane (West Inner Bar)](<https://psmsl.org/data/obtaining/stations/822.php>) | Local RLR | `psmsl-822` | PSMSL / 822 / NGL uplift -0.20 +/- 0.52 mm/yr, separate. Local datum. Anomaly from 332 months in 1991-2020. Unflagged complete months only. |
+| [Bunbury](<https://psmsl.org/data/obtaining/stations/834.php>) | Local RLR | `psmsl-834` | PSMSL / 834 / NGL uplift -0.47 +/- 0.36 mm/yr, separate. Local datum. Anomaly from 339 months in 1991-2020. Unflagged complete months only. |
+| [Bundaberg, Burnett Heads](<https://psmsl.org/data/obtaining/stations/1154.php>) | Local RLR | `psmsl-1154` | PSMSL / 1154 / NGL uplift -0.56 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 347 months in 1991-2020. Unflagged complete months only. |
+| [Busan](<https://psmsl.org/data/obtaining/stations/955.php>) | Local RLR | `psmsl-955` | PSMSL / 955 / NGL uplift -0.35 +/- 0.62 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Cadiz III](<https://psmsl.org/data/obtaining/stations/985.php>) | Local RLR | `psmsl-985` | PSMSL / 985 / NGL uplift -0.46 +/- 0.19 mm/yr, separate. Local datum. Anomaly from 274 months in 1991-2020. Unflagged complete months only. |
+| [Calais](<https://psmsl.org/data/obtaining/stations/455.php>) | Local RLR | `psmsl-455` | PSMSL / 455 / NGL uplift -0.37 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 278 months in 1991-2020. Unflagged complete months only. |
+| [Cambridge Ii](<https://psmsl.org/data/obtaining/stations/1295.php>) | Local RLR | `psmsl-1295` | PSMSL / 1295 / NGL uplift -2.18 +/- 0.33 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Campbell River](<https://psmsl.org/data/obtaining/stations/1323.php>) | Local RLR | `psmsl-1323` | PSMSL / 1323 / NGL uplift +4.11 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 344 months in 1991-2020. Unflagged complete months only. |
+| [Cape May](<https://psmsl.org/data/obtaining/stations/1153.php>) | Local RLR | `psmsl-1153` | PSMSL / 1153 / NGL uplift -2.00 +/- 0.28 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Carnarvon](<https://psmsl.org/data/obtaining/stations/1115.php>) | Local RLR | `psmsl-1115` | PSMSL / 1115 / NGL uplift -0.50 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 336 months in 1991-2020. Unflagged complete months only. |
+| [Cebu](<https://psmsl.org/data/obtaining/stations/394.php>) | Local RLR | `psmsl-394` | PSMSL / 394 / NGL uplift -0.16 +/- 0.71 mm/yr, separate. Local datum. Anomaly from 278 months in 1991-2020. Unflagged complete months only. |
+| [Cedar Key Ii](<https://psmsl.org/data/obtaining/stations/428.php>) | Local RLR | `psmsl-428` | PSMSL / 428 / NGL uplift -0.57 +/- 0.34 mm/yr, separate. Local datum. Anomaly from 326 months in 1991-2020. Unflagged complete months only. |
+| [Ceuta](<https://psmsl.org/data/obtaining/stations/498.php>) | Local RLR | `psmsl-498` | PSMSL / 498 / NGL uplift -0.61 +/- 0.28 mm/yr, separate. Local datum. Anomaly from 308 months in 1991-2020. Unflagged complete months only. |
+| [Charleston I](<https://psmsl.org/data/obtaining/stations/234.php>) | Local RLR | `psmsl-234` | PSMSL / 234 / NGL uplift -1.61 +/- 0.33 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Charleston Ii](<https://psmsl.org/data/obtaining/stations/1269.php>) | Local RLR | `psmsl-1269` | PSMSL / 1269 / NGL uplift +0.03 +/- 0.16 mm/yr, separate. Local datum. Anomaly from 349 months in 1991-2020. Unflagged complete months only. |
+| [Charlotte Amalie](<https://psmsl.org/data/obtaining/stations/1393.php>) | Local RLR | `psmsl-1393` | PSMSL / 1393 / NGL uplift -0.77 +/- 0.37 mm/yr, separate. Local datum. Anomaly from 332 months in 1991-2020. Unflagged complete months only. |
+| [Charlottetown](<https://psmsl.org/data/obtaining/stations/427.php>) | Local RLR | `psmsl-427` | PSMSL / 427 / NGL uplift -1.27 +/- 0.22 mm/yr, separate. Local datum. Anomaly from 337 months in 1991-2020. Unflagged complete months only. |
+| [Cherbourg](<https://psmsl.org/data/obtaining/stations/467.php>) | Local RLR | `psmsl-467` | PSMSL / 467 / NGL uplift -0.74 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 358 months in 1991-2020. Unflagged complete months only. |
+| [Cherry Point](<https://psmsl.org/data/obtaining/stations/1633.php>) | Local RLR | `psmsl-1633` | PSMSL / 1633 / NGL uplift -0.26 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 351 months in 1991-2020. Unflagged complete months only. |
+| [Chichijima](<https://psmsl.org/data/obtaining/stations/1391.php>) | Local RLR | `psmsl-1391` | PSMSL / 1391 / NGL uplift -1.38 +/- 0.44 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [Christmas Island Ii](<https://psmsl.org/data/obtaining/stations/1371.php>) | Local RLR | `psmsl-1371` | PSMSL / 1371 / NGL uplift -1.10 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 309 months in 1991-2020. Unflagged complete months only. |
+| [Chujado](<https://psmsl.org/data/obtaining/stations/1588.php>) | Local RLR | `psmsl-1588` | PSMSL / 1588 / NGL uplift +0.55 +/- 0.34 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Churchill](<https://psmsl.org/data/obtaining/stations/447.php>) | Local RLR | `psmsl-447` | PSMSL / 447 / NGL uplift +10.42 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 352 months in 1991-2020. Unflagged complete months only. |
+| [Cordova](<https://psmsl.org/data/obtaining/stations/566.php>) | Local RLR | `psmsl-566` | PSMSL / 566 / NGL uplift +3.87 +/- 0.29 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Crescent City](<https://psmsl.org/data/obtaining/stations/378.php>) | Local RLR | `psmsl-378` | PSMSL / 378 / NGL uplift +2.28 +/- 0.28 mm/yr, separate. Local datum. Anomaly from 347 months in 1991-2020. Unflagged complete months only. |
+| [Cuxhaven 2](<https://psmsl.org/data/obtaining/stations/7.php>) | Local RLR | `psmsl-7` | PSMSL / 7 / NGL uplift -0.33 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Dalian](<https://psmsl.org/data/obtaining/stations/723.php>) | Local RLR | `psmsl-723` | PSMSL / 723 / NGL uplift +0.84 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Dauphin Island](<https://psmsl.org/data/obtaining/stations/1156.php>) | Local RLR | `psmsl-1156` | PSMSL / 1156 / NGL uplift -1.68 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 297 months in 1991-2020. Unflagged complete months only. |
+| [Delfzijl](<https://psmsl.org/data/obtaining/stations/24.php>) | Local RLR | `psmsl-24` | PSMSL / 24 / NGL uplift -3.70 +/- 0.34 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Den Helder](<https://psmsl.org/data/obtaining/stations/23.php>) | Local RLR | `psmsl-23` | PSMSL / 23 / NGL uplift -0.66 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Deschaillons](<https://psmsl.org/data/obtaining/stations/201.php>) | Local RLR | `psmsl-201` | PSMSL / 201 / NGL uplift +2.35 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Diamond Harbour](<https://psmsl.org/data/obtaining/stations/543.php>) | Local RLR | `psmsl-543` | PSMSL / 543 / NGL uplift -5.58 +/- 0.38 mm/yr, separate. Local datum. Anomaly from 274 months in 1991-2020. Unflagged complete months only. |
+| [Dubrovnik](<https://psmsl.org/data/obtaining/stations/760.php>) | Local RLR | `psmsl-760` | PSMSL / 760 / NGL uplift -0.13 +/- 0.29 mm/yr, separate. Local datum. Anomaly from 328 months in 1991-2020. Unflagged complete months only. |
+| [Dunkerque](<https://psmsl.org/data/obtaining/stations/468.php>) | Local RLR | `psmsl-468` | PSMSL / 468 / NGL uplift -0.69 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 291 months in 1991-2020. Unflagged complete months only. |
+| [Eastport](<https://psmsl.org/data/obtaining/stations/332.php>) | Local RLR | `psmsl-332` | PSMSL / 332 / NGL uplift -0.53 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 349 months in 1991-2020. Unflagged complete months only. |
+| [Fernandina Beach](<https://psmsl.org/data/obtaining/stations/112.php>) | Local RLR | `psmsl-112` | PSMSL / 112 / NGL uplift -0.69 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 333 months in 1991-2020. Unflagged complete months only. |
+| [Foglo / Degerby](<https://psmsl.org/data/obtaining/stations/249.php>) | Local RLR | `psmsl-249` | PSMSL / 249 / NGL uplift +5.93 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Forsmark](<https://psmsl.org/data/obtaining/stations/2103.php>) | Local RLR | `psmsl-2103` | PSMSL / 2103 / NGL uplift +7.44 +/- 0.45 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Fort Myers](<https://psmsl.org/data/obtaining/stations/1106.php>) | Local RLR | `psmsl-1106` | PSMSL / 1106 / NGL uplift -1.37 +/- 0.36 mm/yr, separate. Local datum. Anomaly from 329 months in 1991-2020. Unflagged complete months only. |
+| [Fort Pulaski](<https://psmsl.org/data/obtaining/stations/395.php>) | Local RLR | `psmsl-395` | PSMSL / 395 / NGL uplift -0.69 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Frederikshavn](<https://psmsl.org/data/obtaining/stations/91.php>) | Local RLR | `psmsl-91` | PSMSL / 91 / NGL uplift +2.45 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 271 months in 1991-2020. Unflagged complete months only. |
+| [Fremantle](<https://psmsl.org/data/obtaining/stations/111.php>) | Local RLR | `psmsl-111` | PSMSL / 111 / NGL uplift -1.62 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 341 months in 1991-2020. Unflagged complete months only. |
+| [Friday Harbor (Ocean. Labs.)](<https://psmsl.org/data/obtaining/stations/384.php>) | Local RLR | `psmsl-384` | PSMSL / 384 / NGL uplift -0.35 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Fukue](<https://psmsl.org/data/obtaining/stations/1101.php>) | Local RLR | `psmsl-1101` | PSMSL / 1101 / NGL uplift -0.40 +/- 0.29 mm/yr, separate. Local datum. Anomaly from 324 months in 1991-2020. Unflagged complete months only. |
+| [Furuogrund](<https://psmsl.org/data/obtaining/stations/203.php>) | Local RLR | `psmsl-203` | PSMSL / 203 / NGL uplift +9.91 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 347 months in 1991-2020. Unflagged complete months only. |
+| [Gadeokdo](<https://psmsl.org/data/obtaining/stations/1445.php>) | Local RLR | `psmsl-1445` | PSMSL / 1445 / NGL uplift -0.35 +/- 0.54 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Galveston Ii, Pier 21, Tx](<https://psmsl.org/data/obtaining/stations/161.php>) | Local RLR | `psmsl-161` | PSMSL / 161 / NGL uplift -3.60 +/- 0.48 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Geomundo](<https://psmsl.org/data/obtaining/stations/1546.php>) | Local RLR | `psmsl-1546` | PSMSL / 1546 / NGL uplift +0.16 +/- 0.41 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Gibara](<https://psmsl.org/data/obtaining/stations/563.php>) | Local RLR | `psmsl-563` | PSMSL / 563 / NGL uplift -0.74 +/- 0.36 mm/yr, separate. Local datum. Anomaly from 345 months in 1991-2020. Unflagged complete months only. |
+| [Gladstone](<https://psmsl.org/data/obtaining/stations/825.php>) | Local RLR | `psmsl-825` | PSMSL / 825 / NGL uplift -0.31 +/- 0.36 mm/yr, separate. Local datum. Anomaly from 300 months in 1991-2020. Unflagged complete months only. |
+| [Goteborg - Torshamnen](<https://psmsl.org/data/obtaining/stations/1236.php>) | Local RLR | `psmsl-1236` | PSMSL / 1236 / NGL uplift +3.12 +/- 0.31 mm/yr, separate. Local datum. Anomaly from 358 months in 1991-2020. Unflagged complete months only. |
+| [Grand Isle](<https://psmsl.org/data/obtaining/stations/526.php>) | Local RLR | `psmsl-526` | PSMSL / 526 / NGL uplift -3.67 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 352 months in 1991-2020. Unflagged complete months only. |
+| [Gunsan (Outer Port)](<https://psmsl.org/data/obtaining/stations/1527.php>) | Local RLR | `psmsl-1527` | PSMSL / 1527 / NGL uplift +0.33 +/- 0.40 mm/yr, separate. Local datum. Anomaly from 358 months in 1991-2020. Unflagged complete months only. |
+| [Hakata](<https://psmsl.org/data/obtaining/stations/1094.php>) | Local RLR | `psmsl-1094` | PSMSL / 1094 / NGL uplift -2.06 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Hakodate I](<https://psmsl.org/data/obtaining/stations/813.php>) | Local RLR | `psmsl-813` | PSMSL / 813 / NGL uplift +5.98 +/- 0.54 mm/yr, separate. Local datum. Anomaly from 358 months in 1991-2020. Unflagged complete months only. |
+| [Haldia](<https://psmsl.org/data/obtaining/stations/1270.php>) | Local RLR | `psmsl-1270` | PSMSL / 1270 / NGL uplift -5.58 +/- 0.39 mm/yr, separate. Local datum. Anomaly from 329 months in 1991-2020. Unflagged complete months only. |
+| [Hamina](<https://psmsl.org/data/obtaining/stations/315.php>) | Local RLR | `psmsl-315` | PSMSL / 315 / NGL uplift +3.03 +/- 0.31 mm/yr, separate. Local datum. Anomaly from 353 months in 1991-2020. Unflagged complete months only. |
+| [Hammerfest](<https://psmsl.org/data/obtaining/stations/758.php>) | Local RLR | `psmsl-758` | PSMSL / 758 / NGL uplift +3.20 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 330 months in 1991-2020. Unflagged complete months only. |
+| [Hanko / Hango](<https://psmsl.org/data/obtaining/stations/71.php>) | Local RLR | `psmsl-71` | PSMSL / 71 / NGL uplift +4.11 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 282 months in 1991-2020. Unflagged complete months only. |
+| [Harlingen](<https://psmsl.org/data/obtaining/stations/25.php>) | Local RLR | `psmsl-25` | PSMSL / 25 / NGL uplift -0.95 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Harstad](<https://psmsl.org/data/obtaining/stations/681.php>) | Local RLR | `psmsl-681` | PSMSL / 681 / NGL uplift +2.99 +/- 0.29 mm/yr, separate. Local datum. Anomaly from 353 months in 1991-2020. Unflagged complete months only. |
+| [Heimsjoen](<https://psmsl.org/data/obtaining/stations/313.php>) | Local RLR | `psmsl-313` | PSMSL / 313 / NGL uplift +2.01 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 338 months in 1991-2020. Unflagged complete months only. |
+| [Helgeroa](<https://psmsl.org/data/obtaining/stations/1113.php>) | Local RLR | `psmsl-1113` | PSMSL / 1113 / NGL uplift +3.89 +/- 0.17 mm/yr, separate. Local datum. Anomaly from 343 months in 1991-2020. Unflagged complete months only. |
+| [Helsinki](<https://psmsl.org/data/obtaining/stations/14.php>) | Local RLR | `psmsl-14` | PSMSL / 14 / NGL uplift +3.60 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Heuksando](<https://psmsl.org/data/obtaining/stations/1489.php>) | Local RLR | `psmsl-1489` | PSMSL / 1489 / NGL uplift +0.58 +/- 0.34 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Hilo,  Hawaii Island](<https://psmsl.org/data/obtaining/stations/300.php>) | Local RLR | `psmsl-300` | PSMSL / 300 / NGL uplift -1.46 +/- 0.46 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Hirosima](<https://psmsl.org/data/obtaining/stations/1028.php>) | Local RLR | `psmsl-1028` | PSMSL / 1028 / NGL uplift -1.09 +/- 0.36 mm/yr, separate. Local datum. Anomaly from 344 months in 1991-2020. Unflagged complete months only. |
+| [Hirtshals](<https://psmsl.org/data/obtaining/stations/89.php>) | Local RLR | `psmsl-89` | PSMSL / 89 / NGL uplift +2.26 +/- 0.15 mm/yr, separate. Local datum. Anomaly from 273 months in 1991-2020. Unflagged complete months only. |
+| [Hoek Van Holland](<https://psmsl.org/data/obtaining/stations/22.php>) | Local RLR | `psmsl-22` | PSMSL / 22 / NGL uplift -1.04 +/- 0.33 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Hondau](<https://psmsl.org/data/obtaining/stations/841.php>) | Local RLR | `psmsl-841` | PSMSL / 841 / NGL uplift -0.05 +/- 0.52 mm/yr, separate. Local datum. Anomaly from 274 months in 1991-2020. Unflagged complete months only. |
+| [Honngu](<https://psmsl.org/data/obtaining/stations/1003.php>) | Local RLR | `psmsl-1003` | PSMSL / 1003 / NGL uplift +0.15 +/- 0.78 mm/yr, separate. Local datum. Anomaly from 274 months in 1991-2020. Unflagged complete months only. |
+| [Honningsvag](<https://psmsl.org/data/obtaining/stations/1267.php>) | Local RLR | `psmsl-1267` | PSMSL / 1267 / NGL uplift +3.20 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 345 months in 1991-2020. Unflagged complete months only. |
+| [Honolulu](<https://psmsl.org/data/obtaining/stations/155.php>) | Local RLR | `psmsl-155` | PSMSL / 155 / NGL uplift -0.43 +/- 0.37 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Hosojima](<https://psmsl.org/data/obtaining/stations/133.php>) | Local RLR | `psmsl-133` | PSMSL / 133 / NGL uplift -1.60 +/- 0.36 mm/yr, separate. Local datum. Anomaly from 276 months in 1991-2020. Unflagged complete months only. |
+| [Ijmuiden](<https://psmsl.org/data/obtaining/stations/32.php>) | Local RLR | `psmsl-32` | PSMSL / 32 / NGL uplift -1.44 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Ilha Fiscal](<https://psmsl.org/data/obtaining/stations/1032.php>) | Local RLR | `psmsl-1032` | PSMSL / 1032 / NGL uplift -0.47 +/- 0.31 mm/yr, separate. Local datum. Anomaly from 344 months in 1991-2020. Unflagged complete months only. |
+| [Incheon](<https://psmsl.org/data/obtaining/stations/956.php>) | Local RLR | `psmsl-956` | PSMSL / 956 / NGL uplift -0.57 +/- 0.56 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Izvestia Tsik (Izvestia Tsik Ostrova)](<https://psmsl.org/data/obtaining/stations/728.php>) | Local RLR | `psmsl-728` | PSMSL / 728 / NGL uplift +1.02 +/- 0.69 mm/yr, separate. Local datum. Anomaly from 303 months in 1991-2020. Unflagged complete months only. |
+| [Jeju](<https://psmsl.org/data/obtaining/stations/1066.php>) | Local RLR | `psmsl-1066` | PSMSL / 1066 / NGL uplift +0.55 +/- 0.36 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Johnston Island](<https://psmsl.org/data/obtaining/stations/598.php>) | Local RLR | `psmsl-598` | PSMSL / 598 / NGL uplift -0.57 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 285 months in 1991-2020. Unflagged complete months only. |
+| [Juneau](<https://psmsl.org/data/obtaining/stations/405.php>) | Local RLR | `psmsl-405` | PSMSL / 405 / NGL uplift +16.65 +/- 0.28 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Kabelvag](<https://psmsl.org/data/obtaining/stations/45.php>) | Local RLR | `psmsl-45` | PSMSL / 45 / NGL uplift +3.81 +/- 0.44 mm/yr, separate. Local datum. Anomaly from 348 months in 1991-2020. Unflagged complete months only. |
+| [Kahului Harbor, Maui Island](<https://psmsl.org/data/obtaining/stations/521.php>) | Local RLR | `psmsl-521` | PSMSL / 521 / NGL uplift -1.03 +/- 0.33 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Kainan](<https://psmsl.org/data/obtaining/stations/701.php>) | Local RLR | `psmsl-701` | PSMSL / 701 / NGL uplift +3.51 +/- 0.36 mm/yr, separate. Local datum. Anomaly from 303 months in 1991-2020. Unflagged complete months only. |
+| [Kalamai](<https://psmsl.org/data/obtaining/stations/411.php>) | Local RLR | `psmsl-411` | PSMSL / 411 / NGL uplift -1.02 +/- 0.65 mm/yr, separate. Local datum. Anomaly from 274 months in 1991-2020. Unflagged complete months only. |
+| [Kalix](<https://psmsl.org/data/obtaining/stations/2101.php>) | Local RLR | `psmsl-2101` | PSMSL / 2101 / NGL uplift +9.51 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 352 months in 1991-2020. Unflagged complete months only. |
+| [Kanmen](<https://psmsl.org/data/obtaining/stations/934.php>) | Local RLR | `psmsl-934` | PSMSL / 934 / NGL uplift +0.44 +/- 0.31 mm/yr, separate. Local datum. Anomaly from 345 months in 1991-2020. Unflagged complete months only. |
+| [Kanton Island-B](<https://psmsl.org/data/obtaining/stations/1329.php>) | Local RLR | `psmsl-1329` | PSMSL / 1329 / NGL uplift -0.57 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 274 months in 1991-2020. Unflagged complete months only. |
+| [Kariya](<https://psmsl.org/data/obtaining/stations/1318.php>) | Local RLR | `psmsl-1318` | PSMSL / 1318 / NGL uplift -0.33 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 275 months in 1991-2020. Unflagged complete months only. |
+| [Kaskinen / Kasko](<https://psmsl.org/data/obtaining/stations/285.php>) | Local RLR | `psmsl-285` | PSMSL / 285 / NGL uplift +9.01 +/- 0.22 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Katakolon](<https://psmsl.org/data/obtaining/stations/1240.php>) | Local RLR | `psmsl-1240` | PSMSL / 1240 / NGL uplift -1.27 +/- 0.41 mm/yr, separate. Local datum. Anomaly from 313 months in 1991-2020. Unflagged complete months only. |
+| [Kemi](<https://psmsl.org/data/obtaining/stations/229.php>) | Local RLR | `psmsl-229` | PSMSL / 229 / NGL uplift +8.99 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Ketchikan](<https://psmsl.org/data/obtaining/stations/225.php>) | Local RLR | `psmsl-225` | PSMSL / 225 / NGL uplift +0.84 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Key West](<https://psmsl.org/data/obtaining/stations/188.php>) | Local RLR | `psmsl-188` | PSMSL / 188 / NGL uplift -1.24 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [Khalkis North](<https://psmsl.org/data/obtaining/stations/1237.php>) | Local RLR | `psmsl-1237` | PSMSL / 1237 / NGL uplift -0.11 +/- 0.44 mm/yr, separate. Local datum. Anomaly from 331 months in 1991-2020. Unflagged complete months only. |
+| [Kiel-Holtenau](<https://psmsl.org/data/obtaining/stations/789.php>) | Local RLR | `psmsl-789` | PSMSL / 789 / NGL uplift +0.08 +/- 0.40 mm/yr, separate. Local datum. Anomaly from 348 months in 1991-2020. Unflagged complete months only. |
+| [Kigiliah](<https://psmsl.org/data/obtaining/stations/642.php>) | Local RLR | `psmsl-642` | PSMSL / 642 / NGL uplift +0.48 +/- 0.41 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [Kiptopeke Beach](<https://psmsl.org/data/obtaining/stations/636.php>) | Local RLR | `psmsl-636` | PSMSL / 636 / NGL uplift -1.83 +/- 0.43 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [Klagshamn](<https://psmsl.org/data/obtaining/stations/330.php>) | Local RLR | `psmsl-330` | PSMSL / 330 / NGL uplift +1.00 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 348 months in 1991-2020. Unflagged complete months only. |
+| [Klaipeda](<https://psmsl.org/data/obtaining/stations/118.php>) | Local RLR | `psmsl-118` | PSMSL / 118 / NGL uplift +0.81 +/- 0.45 mm/yr, separate. Local datum. Anomaly from 298 months in 1991-2020. Unflagged complete months only. |
+| [Ko Lak](<https://psmsl.org/data/obtaining/stations/174.php>) | Local RLR | `psmsl-174` | PSMSL / 174 / NGL uplift -4.06 +/- 0.45 mm/yr, separate. Local datum. Anomaly from 285 months in 1991-2020. Unflagged complete months only. |
+| [Ko Taphao Noi](<https://psmsl.org/data/obtaining/stations/446.php>) | Local RLR | `psmsl-446` | PSMSL / 446 / NGL uplift -1.63 +/- 0.60 mm/yr, separate. Local datum. Anomaly from 306 months in 1991-2020. Unflagged complete months only. |
+| [Kodiak Island,  Womens Bay](<https://psmsl.org/data/obtaining/stations/567.php>) | Local RLR | `psmsl-567` | PSMSL / 567 / NGL uplift +8.45 +/- 0.29 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [Komatsushima](<https://psmsl.org/data/obtaining/stations/809.php>) | Local RLR | `psmsl-809` | PSMSL / 809 / NGL uplift +0.96 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 349 months in 1991-2020. Unflagged complete months only. |
+| [Koserow](<https://psmsl.org/data/obtaining/stations/1448.php>) | Local RLR | `psmsl-1448` | PSMSL / 1448 / NGL uplift +0.28 +/- 0.48 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Kotelnyi (Kotelnyi Ostrov)](<https://psmsl.org/data/obtaining/stations/641.php>) | Local RLR | `psmsl-641` | PSMSL / 641 / NGL uplift +0.48 +/- 0.39 mm/yr, separate. Local datum. Anomaly from 352 months in 1991-2020. Unflagged complete months only. |
+| [Kristiansund](<https://psmsl.org/data/obtaining/stations/682.php>) | Local RLR | `psmsl-682` | PSMSL / 682 / NGL uplift +2.01 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 349 months in 1991-2020. Unflagged complete months only. |
+| [Kuchinotsu](<https://psmsl.org/data/obtaining/stations/1386.php>) | Local RLR | `psmsl-1386` | PSMSL / 1386 / NGL uplift -1.39 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Kungsholmsfort](<https://psmsl.org/data/obtaining/stations/70.php>) | Local RLR | `psmsl-70` | PSMSL / 70 / NGL uplift +1.81 +/- 0.40 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Kungsvik](<https://psmsl.org/data/obtaining/stations/2113.php>) | Local RLR | `psmsl-2113` | PSMSL / 2113 / NGL uplift +4.70 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Kure I](<https://psmsl.org/data/obtaining/stations/1320.php>) | Local RLR | `psmsl-1320` | PSMSL / 1320 / NGL uplift +4.28 +/- 0.50 mm/yr, separate. Local datum. Anomaly from 303 months in 1991-2020. Unflagged complete months only. |
+| [Kure Iv](<https://psmsl.org/data/obtaining/stations/1209.php>) | Local RLR | `psmsl-1209` | PSMSL / 1209 / NGL uplift +0.32 +/- 0.36 mm/yr, separate. Local datum. Anomaly from 352 months in 1991-2020. Unflagged complete months only. |
+| [Kushimoto](<https://psmsl.org/data/obtaining/stations/134.php>) | Local RLR | `psmsl-134` | PSMSL / 134 / NGL uplift -3.30 +/- 0.29 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Kushiro](<https://psmsl.org/data/obtaining/stations/518.php>) | Local RLR | `psmsl-518` | PSMSL / 518 / NGL uplift +2.39 +/- 0.38 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [Kwajalein](<https://psmsl.org/data/obtaining/stations/513.php>) | Local RLR | `psmsl-513` | PSMSL / 513 / NGL uplift -0.31 +/- 0.46 mm/yr, separate. Local datum. Anomaly from 353 months in 1991-2020. Unflagged complete months only. |
+| [La Coruña Ii](<https://psmsl.org/data/obtaining/stations/763.php>) | Local RLR | `psmsl-763` | PSMSL / 763 / NGL uplift -1.01 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 317 months in 1991-2020. Unflagged complete months only. |
+| [La Jolla (Scripps Pier)](<https://psmsl.org/data/obtaining/stations/256.php>) | Local RLR | `psmsl-256` | PSMSL / 256 / NGL uplift -1.20 +/- 0.22 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [La Libertad III](<https://psmsl.org/data/obtaining/stations/2348.php>) | Local RLR | `psmsl-2348` | PSMSL / 2348 / Local datum. Anomaly from 323 months in 1991-2020. Unflagged complete months only. |
+| [La Rochelle-La Pallice](<https://psmsl.org/data/obtaining/stations/466.php>) | Local RLR | `psmsl-466` | PSMSL / 466 / NGL uplift -0.83 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 284 months in 1991-2020. Unflagged complete months only. |
+| [Le Conquet](<https://psmsl.org/data/obtaining/stations/1294.php>) | Local RLR | `psmsl-1294` | PSMSL / 1294 / NGL uplift -0.86 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [Le Havre](<https://psmsl.org/data/obtaining/stations/453.php>) | Local RLR | `psmsl-453` | PSMSL / 453 / NGL uplift -0.74 +/- 0.28 mm/yr, separate. Local datum. Anomaly from 351 months in 1991-2020. Unflagged complete months only. |
+| [Leros](<https://psmsl.org/data/obtaining/stations/1233.php>) | Local RLR | `psmsl-1233` | PSMSL / 1233 / NGL uplift -1.43 +/- 0.58 mm/yr, separate. Local datum. Anomaly from 328 months in 1991-2020. Unflagged complete months only. |
+| [Levkas](<https://psmsl.org/data/obtaining/stations/1239.php>) | Local RLR | `psmsl-1239` | PSMSL / 1239 / NGL uplift -0.83 +/- 0.51 mm/yr, separate. Local datum. Anomaly from 327 months in 1991-2020. Unflagged complete months only. |
+| [Lewes (Breakwater Harbor)](<https://psmsl.org/data/obtaining/stations/224.php>) | Local RLR | `psmsl-224` | PSMSL / 224 / NGL uplift -2.23 +/- 0.28 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [Lewisetta, Virginia](<https://psmsl.org/data/obtaining/stations/2324.php>) | Local RLR | `psmsl-2324` | PSMSL / 2324 / NGL uplift -2.18 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Lime Tree Bay, St Croix](<https://psmsl.org/data/obtaining/stations/1447.php>) | Local RLR | `psmsl-1447` | PSMSL / 1447 / NGL uplift -1.10 +/- 0.34 mm/yr, separate. Local datum. Anomaly from 338 months in 1991-2020. Unflagged complete months only. |
+| [Los Angeles](<https://psmsl.org/data/obtaining/stations/245.php>) | Local RLR | `psmsl-245` | PSMSL / 245 / NGL uplift -0.37 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Lower Escuminac](<https://psmsl.org/data/obtaining/stations/1349.php>) | Local RLR | `psmsl-1349` | PSMSL / 1349 / NGL uplift -0.40 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 345 months in 1991-2020. Unflagged complete months only. |
+| [Maassluis](<https://psmsl.org/data/obtaining/stations/9.php>) | Local RLR | `psmsl-9` | PSMSL / 9 / NGL uplift -0.59 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Mackay](<https://psmsl.org/data/obtaining/stations/564.php>) | Local RLR | `psmsl-564` | PSMSL / 564 / NGL uplift -0.60 +/- 0.35 mm/yr, separate. Local datum. Anomaly from 335 months in 1991-2020. Unflagged complete months only. |
+| [Magueyes Island](<https://psmsl.org/data/obtaining/stations/759.php>) | Local RLR | `psmsl-759` | PSMSL / 759 / NGL uplift -0.36 +/- 0.47 mm/yr, separate. Local datum. Anomaly from 349 months in 1991-2020. Unflagged complete months only. |
+| [Maizuru Ii](<https://psmsl.org/data/obtaining/stations/1387.php>) | Local RLR | `psmsl-1387` | PSMSL / 1387 / NGL uplift -1.95 +/- 0.38 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Malakal-B](<https://psmsl.org/data/obtaining/stations/1252.php>) | Local RLR | `psmsl-1252` | PSMSL / 1252 / NGL uplift -0.17 +/- 1.08 mm/yr, separate. Local datum. Anomaly from 341 months in 1991-2020. Unflagged complete months only. |
+| [Maloy](<https://psmsl.org/data/obtaining/stations/486.php>) | Local RLR | `psmsl-486` | PSMSL / 486 / NGL uplift +2.01 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 336 months in 1991-2020. Unflagged complete months only. |
+| [Mantyluoto](<https://psmsl.org/data/obtaining/stations/172.php>) | Local RLR | `psmsl-172` | PSMSL / 172 / NGL uplift +9.01 +/- 0.19 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Mar Del Plata (Club)](<https://psmsl.org/data/obtaining/stations/819.php>) | Local RLR | `psmsl-819` | PSMSL / 819 / NGL uplift +0.26 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 312 months in 1991-2020. Unflagged complete months only. |
+| [Marviken](<https://psmsl.org/data/obtaining/stations/2104.php>) | Local RLR | `psmsl-2104` | PSMSL / 2104 / NGL uplift +4.86 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 346 months in 1991-2020. Unflagged complete months only. |
+| [Matsuyama Ii](<https://psmsl.org/data/obtaining/stations/1062.php>) | Local RLR | `psmsl-1062` | PSMSL / 1062 / NGL uplift +2.86 +/- 0.29 mm/yr, separate. Local datum. Anomaly from 340 months in 1991-2020. Unflagged complete months only. |
+| [Midway Island](<https://psmsl.org/data/obtaining/stations/523.php>) | Local RLR | `psmsl-523` | PSMSL / 523 / NGL uplift -0.15 +/- 0.33 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Miyako Ii](<https://psmsl.org/data/obtaining/stations/1149.php>) | Local RLR | `psmsl-1149` | PSMSL / 1149 / NGL uplift -2.54 +/- 0.61 mm/yr, separate. Local datum. Anomaly from 304 months in 1991-2020. Unflagged complete months only. |
+| [Mokpo](<https://psmsl.org/data/obtaining/stations/954.php>) | Local RLR | `psmsl-954` | PSMSL / 954 / NGL uplift +0.58 +/- 0.39 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Mokuoloe Island](<https://psmsl.org/data/obtaining/stations/823.php>) | Local RLR | `psmsl-823` | PSMSL / 823 / NGL uplift -0.43 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Montauk](<https://psmsl.org/data/obtaining/stations/519.php>) | Local RLR | `psmsl-519` | PSMSL / 519 / NGL uplift -1.35 +/- 0.17 mm/yr, separate. Local datum. Anomaly from 309 months in 1991-2020. Unflagged complete months only. |
+| [Monterey](<https://psmsl.org/data/obtaining/stations/1352.php>) | Local RLR | `psmsl-1352` | PSMSL / 1352 / NGL uplift -0.25 +/- 0.19 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Montevideo (Punta Lobos)](<https://psmsl.org/data/obtaining/stations/431.php>) | Local RLR | `psmsl-431` | PSMSL / 431 / NGL uplift +0.76 +/- 0.31 mm/yr, separate. Local datum. Anomaly from 332 months in 1991-2020. Unflagged complete months only. |
+| [Mukho](<https://psmsl.org/data/obtaining/stations/1108.php>) | Local RLR | `psmsl-1108` | PSMSL / 1108 / NGL uplift -0.44 +/- 0.59 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Murmansk](<https://psmsl.org/data/obtaining/stations/684.php>) | Local RLR | `psmsl-684` | PSMSL / 684 / NGL uplift +4.21 +/- 0.41 mm/yr, separate. Local datum. Anomaly from 340 months in 1991-2020. Unflagged complete months only. |
+| [Murotomisaki](<https://psmsl.org/data/obtaining/stations/1390.php>) | Local RLR | `psmsl-1390` | PSMSL / 1390 / NGL uplift -2.13 +/- 0.33 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [N. Spit, Humboldt Bay](<https://psmsl.org/data/obtaining/stations/1639.php>) | Local RLR | `psmsl-1639` | PSMSL / 1639 / NGL uplift -0.19 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Nagasaki](<https://psmsl.org/data/obtaining/stations/1100.php>) | Local RLR | `psmsl-1100` | PSMSL / 1100 / NGL uplift -0.81 +/- 0.53 mm/yr, separate. Local datum. Anomaly from 353 months in 1991-2020. Unflagged complete months only. |
+| [Nagoya Ii](<https://psmsl.org/data/obtaining/stations/1488.php>) | Local RLR | `psmsl-1488` | PSMSL / 1488 / NGL uplift +3.72 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Naha](<https://psmsl.org/data/obtaining/stations/1151.php>) | Local RLR | `psmsl-1151` | PSMSL / 1151 / NGL uplift +0.63 +/- 0.47 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Nantucket Island](<https://psmsl.org/data/obtaining/stations/1111.php>) | Local RLR | `psmsl-1111` | PSMSL / 1111 / NGL uplift -1.67 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 351 months in 1991-2020. Unflagged complete months only. |
+| [Naples](<https://psmsl.org/data/obtaining/stations/1107.php>) | Local RLR | `psmsl-1107` | PSMSL / 1107 / NGL uplift -1.24 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 348 months in 1991-2020. Unflagged complete months only. |
+| [Narvik](<https://psmsl.org/data/obtaining/stations/312.php>) | Local RLR | `psmsl-312` | PSMSL / 312 / NGL uplift +2.99 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 343 months in 1991-2020. Unflagged complete months only. |
+| [Nawiliwili Bay, Kauai Island](<https://psmsl.org/data/obtaining/stations/756.php>) | Local RLR | `psmsl-756` | PSMSL / 756 / NGL uplift -0.57 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 350 months in 1991-2020. Unflagged complete months only. |
+| [Neah Bay](<https://psmsl.org/data/obtaining/stations/385.php>) | Local RLR | `psmsl-385` | PSMSL / 385 / NGL uplift +2.20 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Neuville](<https://psmsl.org/data/obtaining/stations/192.php>) | Local RLR | `psmsl-192` | PSMSL / 192 / NGL uplift +2.22 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [New  Westminster](<https://psmsl.org/data/obtaining/stations/1245.php>) | Local RLR | `psmsl-1245` | PSMSL / 1245 / NGL uplift +0.09 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 338 months in 1991-2020. Unflagged complete months only. |
+| [New London](<https://psmsl.org/data/obtaining/stations/429.php>) | Local RLR | `psmsl-429` | PSMSL / 429 / NGL uplift -1.02 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [New York (The Battery)](<https://psmsl.org/data/obtaining/stations/12.php>) | Local RLR | `psmsl-12` | PSMSL / 12 / NGL uplift -1.25 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 350 months in 1991-2020. Unflagged complete months only. |
+| [Newcastle V](<https://psmsl.org/data/obtaining/stations/837.php>) | Local RLR | `psmsl-837` | PSMSL / 837 / NGL uplift -0.77 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 327 months in 1991-2020. Unflagged complete months only. |
+| [Newport](<https://psmsl.org/data/obtaining/stations/351.php>) | Local RLR | `psmsl-351` | PSMSL / 351 / NGL uplift -0.57 +/- 0.33 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Nieuwpoort](<https://psmsl.org/data/obtaining/stations/489.php>) | Local RLR | `psmsl-489` | PSMSL / 489 / NGL uplift -0.97 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Nisinoomote](<https://psmsl.org/data/obtaining/stations/1096.php>) | Local RLR | `psmsl-1096` | PSMSL / 1096 / NGL uplift -1.20 +/- 0.40 mm/yr, separate. Local datum. Anomaly from 337 months in 1991-2020. Unflagged complete months only. |
+| [North Shields](<https://psmsl.org/data/obtaining/stations/95.php>) | Local RLR | `psmsl-95` | PSMSL / 95 / NGL uplift +0.82 +/- 0.34 mm/yr, separate. Local datum. Anomaly from 277 months in 1991-2020. Unflagged complete months only. |
+| [North Sydney](<https://psmsl.org/data/obtaining/stations/1299.php>) | Local RLR | `psmsl-1299` | PSMSL / 1299 / NGL uplift -1.85 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Ny-Alesund](<https://psmsl.org/data/obtaining/stations/1421.php>) | Local RLR | `psmsl-1421` | PSMSL / 1421 / NGL uplift +10.15 +/- 0.47 mm/yr, separate. Local datum. Anomaly from 335 months in 1991-2020. Unflagged complete months only. |
+| [Odomari](<https://psmsl.org/data/obtaining/stations/1097.php>) | Local RLR | `psmsl-1097` | PSMSL / 1097 / NGL uplift -1.25 +/- 0.36 mm/yr, separate. Local datum. Anomaly from 304 months in 1991-2020. Unflagged complete months only. |
+| [Oga](<https://psmsl.org/data/obtaining/stations/1264.php>) | Local RLR | `psmsl-1264` | PSMSL / 1264 / NGL uplift +1.13 +/- 0.48 mm/yr, separate. Local datum. Anomaly from 282 months in 1991-2020. Unflagged complete months only. |
+| [Ogi](<https://psmsl.org/data/obtaining/stations/1344.php>) | Local RLR | `psmsl-1344` | PSMSL / 1344 / NGL uplift +1.97 +/- 0.45 mm/yr, separate. Local datum. Anomaly from 297 months in 1991-2020. Unflagged complete months only. |
+| [Oita Ii](<https://psmsl.org/data/obtaining/stations/1293.php>) | Local RLR | `psmsl-1293` | PSMSL / 1293 / NGL uplift +0.50 +/- 0.31 mm/yr, separate. Local datum. Anomaly from 349 months in 1991-2020. Unflagged complete months only. |
+| [Okada](<https://psmsl.org/data/obtaining/stations/1091.php>) | Local RLR | `psmsl-1091` | PSMSL / 1091 / NGL uplift +1.73 +/- 0.48 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Olands Norra Udde](<https://psmsl.org/data/obtaining/stations/69.php>) | Local RLR | `psmsl-69` | PSMSL / 69 / NGL uplift +3.21 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Omaezaki Ii](<https://psmsl.org/data/obtaining/stations/1263.php>) | Local RLR | `psmsl-1263` | PSMSL / 1263 / NGL uplift -4.11 +/- 0.34 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Oostende](<https://psmsl.org/data/obtaining/stations/413.php>) | Local RLR | `psmsl-413` | PSMSL / 413 / NGL uplift -0.69 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Oscarsborg](<https://psmsl.org/data/obtaining/stations/33.php>) | Local RLR | `psmsl-33` | PSMSL / 33 / NGL uplift +4.70 +/- 0.36 mm/yr, separate. Local datum. Anomaly from 335 months in 1991-2020. Unflagged complete months only. |
+| [Oshoro Ii](<https://psmsl.org/data/obtaining/stations/1027.php>) | Local RLR | `psmsl-1027` | PSMSL / 1027 / NGL uplift +2.45 +/- 0.41 mm/yr, separate. Local datum. Anomaly from 291 months in 1991-2020. Unflagged complete months only. |
+| [Oskarshamn](<https://psmsl.org/data/obtaining/stations/2106.php>) | Local RLR | `psmsl-2106` | PSMSL / 2106 / NGL uplift +2.84 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Oslo](<https://psmsl.org/data/obtaining/stations/62.php>) | Local RLR | `psmsl-62` | PSMSL / 62 / NGL uplift +4.70 +/- 0.47 mm/yr, separate. Local datum. Anomaly from 341 months in 1991-2020. Unflagged complete months only. |
+| [Oulu / Uleaborg](<https://psmsl.org/data/obtaining/stations/79.php>) | Local RLR | `psmsl-79` | PSMSL / 79 / NGL uplift +8.99 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 353 months in 1991-2020. Unflagged complete months only. |
+| [Oura](<https://psmsl.org/data/obtaining/stations/1102.php>) | Local RLR | `psmsl-1102` | PSMSL / 1102 / NGL uplift -1.40 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 300 months in 1991-2020. Unflagged complete months only. |
+| [Owase](<https://psmsl.org/data/obtaining/stations/1146.php>) | Local RLR | `psmsl-1146` | PSMSL / 1146 / NGL uplift +3.29 +/- 0.50 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Pago Pago](<https://psmsl.org/data/obtaining/stations/539.php>) | Local RLR | `psmsl-539` | PSMSL / 539 / NGL uplift -3.84 +/- 0.61 mm/yr, separate. Local datum. Anomaly from 340 months in 1991-2020. Unflagged complete months only. |
+| [Palermo](<https://psmsl.org/data/obtaining/stations/832.php>) | Local RLR | `psmsl-832` | PSMSL / 832 / NGL uplift +1.47 +/- 0.33 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Papeete-B, Fare Ute Point, Soc.Is.](<https://psmsl.org/data/obtaining/stations/1397.php>) | Local RLR | `psmsl-1397` | PSMSL / 1397 / NGL uplift -1.09 +/- 0.29 mm/yr, separate. Local datum. Anomaly from 337 months in 1991-2020. Unflagged complete months only. |
+| [Patricia Bay](<https://psmsl.org/data/obtaining/stations/1152.php>) | Local RLR | `psmsl-1152` | PSMSL / 1152 / NGL uplift +0.76 +/- 0.19 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Penrhyn](<https://psmsl.org/data/obtaining/stations/1450.php>) | Local RLR | `psmsl-1450` | PSMSL / 1450 / NGL uplift -1.09 +/- 0.31 mm/yr, separate. Local datum. Anomaly from 341 months in 1991-2020. Unflagged complete months only. |
+| [Pensacola](<https://psmsl.org/data/obtaining/stations/246.php>) | Local RLR | `psmsl-246` | PSMSL / 246 / NGL uplift -0.95 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 343 months in 1991-2020. Unflagged complete months only. |
+| [Petropavlovsk-Kamchatsky](<https://psmsl.org/data/obtaining/stations/824.php>) | Local RLR | `psmsl-824` | PSMSL / 824 / NGL uplift -4.02 +/- 0.67 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [Philadelphia (Pier 9N)](<https://psmsl.org/data/obtaining/stations/135.php>) | Local RLR | `psmsl-135` | PSMSL / 135 / NGL uplift -1.56 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Pietarsaari  /  Jakobstad](<https://psmsl.org/data/obtaining/stations/194.php>) | Local RLR | `psmsl-194` | PSMSL / 194 / NGL uplift +9.91 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 345 months in 1991-2020. Unflagged complete months only. |
+| [Pohang](<https://psmsl.org/data/obtaining/stations/1324.php>) | Local RLR | `psmsl-1324` | PSMSL / 1324 / NGL uplift -0.21 +/- 0.43 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Point Atkinson](<https://psmsl.org/data/obtaining/stations/193.php>) | Local RLR | `psmsl-193` | PSMSL / 193 / NGL uplift +1.34 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Point Reyes](<https://psmsl.org/data/obtaining/stations/1394.php>) | Local RLR | `psmsl-1394` | PSMSL / 1394 / NGL uplift -1.06 +/- 0.18 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Port Adelaide (Outer Harbor)](<https://psmsl.org/data/obtaining/stations/448.php>) | Local RLR | `psmsl-448` | PSMSL / 448 / NGL uplift -0.46 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 340 months in 1991-2020. Unflagged complete months only. |
+| [Port Angeles, Washington](<https://psmsl.org/data/obtaining/stations/2127.php>) | Local RLR | `psmsl-2127` | PSMSL / 2127 / NGL uplift +0.91 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [Port Aux Basques](<https://psmsl.org/data/obtaining/stations/392.php>) | Local RLR | `psmsl-392` | PSMSL / 392 / NGL uplift -1.90 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 334 months in 1991-2020. Unflagged complete months only. |
+| [Port Chicago, California](<https://psmsl.org/data/obtaining/stations/2330.php>) | Local RLR | `psmsl-2330` | PSMSL / 2330 / NGL uplift -0.71 +/- 0.19 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [Port Hardy](<https://psmsl.org/data/obtaining/stations/1071.php>) | Local RLR | `psmsl-1071` | PSMSL / 1071 / NGL uplift +2.21 +/- 0.33 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Port Hedland](<https://psmsl.org/data/obtaining/stations/189.php>) | Local RLR | `psmsl-189` | PSMSL / 189 / NGL uplift -0.56 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 345 months in 1991-2020. Unflagged complete months only. |
+| [Port Isabel](<https://psmsl.org/data/obtaining/stations/497.php>) | Local RLR | `psmsl-497` | PSMSL / 497 / NGL uplift -1.60 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Port Lincoln](<https://psmsl.org/data/obtaining/stations/230.php>) | Local RLR | `psmsl-230` | PSMSL / 230 / NGL uplift -0.65 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 313 months in 1991-2020. Unflagged complete months only. |
+| [Port Pirie](<https://psmsl.org/data/obtaining/stations/216.php>) | Local RLR | `psmsl-216` | PSMSL / 216 / NGL uplift -0.50 +/- 0.38 mm/yr, separate. Local datum. Anomaly from 307 months in 1991-2020. Unflagged complete months only. |
+| [Port San Luis](<https://psmsl.org/data/obtaining/stations/508.php>) | Local RLR | `psmsl-508` | PSMSL / 508 / NGL uplift +0.43 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Port Townsend](<https://psmsl.org/data/obtaining/stations/1325.php>) | Local RLR | `psmsl-1325` | PSMSL / 1325 / NGL uplift -0.81 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Port Tudy](<https://psmsl.org/data/obtaining/stations/1247.php>) | Local RLR | `psmsl-1247` | PSMSL / 1247 / NGL uplift -0.68 +/- 0.19 mm/yr, separate. Local datum. Anomaly from 351 months in 1991-2020. Unflagged complete months only. |
+| [Portland  (Maine)](<https://psmsl.org/data/obtaining/stations/183.php>) | Local RLR | `psmsl-183` | PSMSL / 183 / NGL uplift +0.21 +/- 0.28 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Portneuf](<https://psmsl.org/data/obtaining/stations/951.php>) | Local RLR | `psmsl-951` | PSMSL / 951 / NGL uplift +2.15 +/- 0.28 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Poti](<https://psmsl.org/data/obtaining/stations/41.php>) | Local RLR | `psmsl-41` | PSMSL / 41 / NGL uplift -0.14 +/- 0.39 mm/yr, separate. Local datum. Anomaly from 335 months in 1991-2020. Unflagged complete months only. |
+| [Preveza](<https://psmsl.org/data/obtaining/stations/410.php>) | Local RLR | `psmsl-410` | PSMSL / 410 / NGL uplift -0.87 +/- 0.59 mm/yr, separate. Local datum. Anomaly from 324 months in 1991-2020. Unflagged complete months only. |
+| [Prince Rupert](<https://psmsl.org/data/obtaining/stations/167.php>) | Local RLR | `psmsl-167` | PSMSL / 167 / NGL uplift +0.56 +/- 0.34 mm/yr, separate. Local datum. Anomaly from 358 months in 1991-2020. Unflagged complete months only. |
+| [Providence (State Pier)](<https://psmsl.org/data/obtaining/stations/430.php>) | Local RLR | `psmsl-430` | PSMSL / 430 / NGL uplift -0.57 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 339 months in 1991-2020. Unflagged complete months only. |
+| [Queen Charlotte City](<https://psmsl.org/data/obtaining/stations/829.php>) | Local RLR | `psmsl-829` | PSMSL / 829 / NGL uplift -0.81 +/- 0.50 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Raahe / Brahestad](<https://psmsl.org/data/obtaining/stations/240.php>) | Local RLR | `psmsl-240` | PSMSL / 240 / NGL uplift +9.45 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 352 months in 1991-2020. Unflagged complete months only. |
+| [Ratan](<https://psmsl.org/data/obtaining/stations/88.php>) | Local RLR | `psmsl-88` | PSMSL / 88 / NGL uplift +10.31 +/- 0.48 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Rauma / Raumo](<https://psmsl.org/data/obtaining/stations/376.php>) | Local RLR | `psmsl-376` | PSMSL / 376 / NGL uplift +6.58 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 358 months in 1991-2020. Unflagged complete months only. |
+| [Reykjavik](<https://psmsl.org/data/obtaining/stations/638.php>) | Local RLR | `psmsl-638` | PSMSL / 638 / NGL uplift +0.84 +/- 0.29 mm/yr, separate. Local datum. Anomaly from 324 months in 1991-2020. Unflagged complete months only. |
+| [Rikitea](<https://psmsl.org/data/obtaining/stations/1253.php>) | Local RLR | `psmsl-1253` | PSMSL / 1253 / NGL uplift -0.69 +/- 0.43 mm/yr, separate. Local datum. Anomaly from 303 months in 1991-2020. Unflagged complete months only. |
+| [Ringhals](<https://psmsl.org/data/obtaining/stations/2111.php>) | Local RLR | `psmsl-2111` | PSMSL / 2111 / NGL uplift +2.77 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Riviere-Au-Renard](<https://psmsl.org/data/obtaining/stations/1213.php>) | Local RLR | `psmsl-1213` | PSMSL / 1213 / NGL uplift -0.40 +/- 0.28 mm/yr, separate. Local datum. Anomaly from 335 months in 1991-2020. Unflagged complete months only. |
+| [Rockport](<https://psmsl.org/data/obtaining/stations/538.php>) | Local RLR | `psmsl-538` | PSMSL / 538 / NGL uplift -1.52 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 345 months in 1991-2020. Unflagged complete months only. |
+| [Rorvik](<https://psmsl.org/data/obtaining/stations/1241.php>) | Local RLR | `psmsl-1241` | PSMSL / 1241 / NGL uplift +3.82 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 345 months in 1991-2020. Unflagged complete months only. |
+| [Roscoff](<https://psmsl.org/data/obtaining/stations/1347.php>) | Local RLR | `psmsl-1347` | PSMSL / 1347 / NGL uplift -1.23 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 350 months in 1991-2020. Unflagged complete months only. |
+| [Rovinj](<https://psmsl.org/data/obtaining/stations/761.php>) | Local RLR | `psmsl-761` | PSMSL / 761 / NGL uplift -0.65 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 323 months in 1991-2020. Unflagged complete months only. |
+| [Saigo](<https://psmsl.org/data/obtaining/stations/1095.php>) | Local RLR | `psmsl-1095` | PSMSL / 1095 / NGL uplift -2.16 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Saint John, N.B.](<https://psmsl.org/data/obtaining/stations/195.php>) | Local RLR | `psmsl-195` | PSMSL / 195 / NGL uplift -0.57 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 298 months in 1991-2020. Unflagged complete months only. |
+| [Sakai](<https://psmsl.org/data/obtaining/stations/811.php>) | Local RLR | `psmsl-811` | PSMSL / 811 / NGL uplift -2.14 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 337 months in 1991-2020. Unflagged complete months only. |
+| [San Diego (Quarantine Station)](<https://psmsl.org/data/obtaining/stations/158.php>) | Local RLR | `psmsl-158` | PSMSL / 158 / NGL uplift -1.52 +/- 0.18 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [San Francisco](<https://psmsl.org/data/obtaining/stations/10.php>) | Local RLR | `psmsl-10` | PSMSL / 10 / NGL uplift -0.55 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 358 months in 1991-2020. Unflagged complete months only. |
+| [San Juan](<https://psmsl.org/data/obtaining/stations/1001.php>) | Local RLR | `psmsl-1001` | PSMSL / 1001 / NGL uplift -0.47 +/- 0.41 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Sandy Hook](<https://psmsl.org/data/obtaining/stations/366.php>) | Local RLR | `psmsl-366` | PSMSL / 366 / NGL uplift -1.35 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 348 months in 1991-2020. Unflagged complete months only. |
+| [Sannikova (Sannikova Proliv)](<https://psmsl.org/data/obtaining/stations/602.php>) | Local RLR | `psmsl-602` | PSMSL / 602 / NGL uplift +0.48 +/- 0.40 mm/yr, separate. Local datum. Anomaly from 340 months in 1991-2020. Unflagged complete months only. |
+| [Santa Cruz](<https://psmsl.org/data/obtaining/stations/1472.php>) | Local RLR | `psmsl-1472` | PSMSL / 1472 / NGL uplift -1.42 +/- 0.39 mm/yr, separate. Local datum. Anomaly from 337 months in 1991-2020. Unflagged complete months only. |
+| [Santa Monica (Municipal Pier)](<https://psmsl.org/data/obtaining/stations/377.php>) | Local RLR | `psmsl-377` | PSMSL / 377 / NGL uplift +0.28 +/- 0.16 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Santander I](<https://psmsl.org/data/obtaining/stations/485.php>) | Local RLR | `psmsl-485` | PSMSL / 485 / NGL uplift -0.80 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 285 months in 1991-2020. Unflagged complete months only. |
+| [Sasebo Ii](<https://psmsl.org/data/obtaining/stations/1147.php>) | Local RLR | `psmsl-1147` | PSMSL / 1147 / NGL uplift -0.33 +/- 0.28 mm/yr, separate. Local datum. Anomaly from 347 months in 1991-2020. Unflagged complete months only. |
+| [Sassnitz](<https://psmsl.org/data/obtaining/stations/397.php>) | Local RLR | `psmsl-397` | PSMSL / 397 / NGL uplift +0.28 +/- 0.29 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Seattle](<https://psmsl.org/data/obtaining/stations/127.php>) | Local RLR | `psmsl-127` | PSMSL / 127 / NGL uplift -1.48 +/- 0.18 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Seldovia](<https://psmsl.org/data/obtaining/stations/1070.php>) | Local RLR | `psmsl-1070` | PSMSL / 1070 / NGL uplift +8.44 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Sembawang](<https://psmsl.org/data/obtaining/stations/724.php>) | Local RLR | `psmsl-724` | PSMSL / 724 / NGL uplift +0.02 +/- 0.46 mm/yr, separate. Local datum. Anomaly from 340 months in 1991-2020. Unflagged complete months only. |
+| [Seogwipo](<https://psmsl.org/data/obtaining/stations/1627.php>) | Local RLR | `psmsl-1627` | PSMSL / 1627 / NGL uplift -0.30 +/- 0.36 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Sept-Iles](<https://psmsl.org/data/obtaining/stations/1322.php>) | Local RLR | `psmsl-1322` | PSMSL / 1322 / NGL uplift +3.69 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 344 months in 1991-2020. Unflagged complete months only. |
+| [Seward](<https://psmsl.org/data/obtaining/stations/266.php>) | Local RLR | `psmsl-266` | PSMSL / 266 / NGL uplift +5.37 +/- 0.35 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Sewells Point, Hampton Roads](<https://psmsl.org/data/obtaining/stations/299.php>) | Local RLR | `psmsl-299` | PSMSL / 299 / NGL uplift -1.77 +/- 0.35 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Shimizu-Minato](<https://psmsl.org/data/obtaining/stations/808.php>) | Local RLR | `psmsl-808` | PSMSL / 808 / NGL uplift -1.79 +/- 0.41 mm/yr, separate. Local datum. Anomaly from 352 months in 1991-2020. Unflagged complete months only. |
+| [Shirahama](<https://psmsl.org/data/obtaining/stations/1150.php>) | Local RLR | `psmsl-1150` | PSMSL / 1150 / NGL uplift +1.89 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 349 months in 1991-2020. Unflagged complete months only. |
+| [Simrishamn](<https://psmsl.org/data/obtaining/stations/2107.php>) | Local RLR | `psmsl-2107` | PSMSL / 2107 / NGL uplift +1.28 +/- 0.22 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Siros](<https://psmsl.org/data/obtaining/stations/1234.php>) | Local RLR | `psmsl-1234` | PSMSL / 1234 / NGL uplift -0.38 +/- 0.79 mm/yr, separate. Local datum. Anomaly from 317 months in 1991-2020. Unflagged complete months only. |
+| [Sitka](<https://psmsl.org/data/obtaining/stations/426.php>) | Local RLR | `psmsl-426` | PSMSL / 426 / NGL uplift +12.16 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Skagway](<https://psmsl.org/data/obtaining/stations/495.php>) | Local RLR | `psmsl-495` | PSMSL / 495 / NGL uplift +18.64 +/- 0.43 mm/yr, separate. Local datum. Anomaly from 340 months in 1991-2020. Unflagged complete months only. |
+| [Smogen](<https://psmsl.org/data/obtaining/stations/179.php>) | Local RLR | `psmsl-179` | PSMSL / 179 / NGL uplift +3.89 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Sokcho](<https://psmsl.org/data/obtaining/stations/1365.php>) | Local RLR | `psmsl-1365` | PSMSL / 1365 / NGL uplift -0.41 +/- 0.43 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Solomon'S Island (Biol. Lab.)](<https://psmsl.org/data/obtaining/stations/412.php>) | Local RLR | `psmsl-412` | PSMSL / 412 / NGL uplift -2.59 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 344 months in 1991-2020. Unflagged complete months only. |
+| [Sopochnaia Karga](<https://psmsl.org/data/obtaining/stations/917.php>) | Local RLR | `psmsl-917` | PSMSL / 917 / NGL uplift +1.42 +/- 0.48 mm/yr, separate. Local datum. Anomaly from 326 months in 1991-2020. Unflagged complete months only. |
+| [South Beach](<https://psmsl.org/data/obtaining/stations/1196.php>) | Local RLR | `psmsl-1196` | PSMSL / 1196 / NGL uplift -0.16 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Spikarna](<https://psmsl.org/data/obtaining/stations/1211.php>) | Local RLR | `psmsl-1211` | PSMSL / 1211 / NGL uplift +9.55 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Split - Gradska Luka](<https://psmsl.org/data/obtaining/stations/352.php>) | Local RLR | `psmsl-352` | PSMSL / 352 / NGL uplift -0.26 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 334 months in 1991-2020. Unflagged complete months only. |
+| [Springmaid Pier](<https://psmsl.org/data/obtaining/stations/1444.php>) | Local RLR | `psmsl-1444` | PSMSL / 1444 / NGL uplift -2.24 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 334 months in 1991-2020. Unflagged complete months only. |
+| [St-Francois](<https://psmsl.org/data/obtaining/stations/999.php>) | Local RLR | `psmsl-999` | PSMSL / 999 / NGL uplift +2.52 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [St-Joseph-De-La-Rive](<https://psmsl.org/data/obtaining/stations/1244.php>) | Local RLR | `psmsl-1244` | PSMSL / 1244 / NGL uplift +2.31 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 344 months in 1991-2020. Unflagged complete months only. |
+| [St. Georges / Esso Pier (Bermuda)](<https://psmsl.org/data/obtaining/stations/368.php>) | Local RLR | `psmsl-368` | PSMSL / 368 / NGL uplift -1.23 +/- 0.19 mm/yr, separate. Local datum. Anomaly from 277 months in 1991-2020. Unflagged complete months only. |
+| [St. John'S, Nfld.](<https://psmsl.org/data/obtaining/stations/393.php>) | Local RLR | `psmsl-393` | PSMSL / 393 / NGL uplift -1.08 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [St. Nazaire](<https://psmsl.org/data/obtaining/stations/457.php>) | Local RLR | `psmsl-457` | PSMSL / 457 / NGL uplift -0.89 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 352 months in 1991-2020. Unflagged complete months only. |
+| [St. Petersburg](<https://psmsl.org/data/obtaining/stations/520.php>) | Local RLR | `psmsl-520` | PSMSL / 520 / NGL uplift -0.82 +/- 0.35 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Stavanger](<https://psmsl.org/data/obtaining/stations/47.php>) | Local RLR | `psmsl-47` | PSMSL / 47 / NGL uplift +1.39 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 343 months in 1991-2020. Unflagged complete months only. |
+| [Stenungsund](<https://psmsl.org/data/obtaining/stations/2112.php>) | Local RLR | `psmsl-2112` | PSMSL / 2112 / NGL uplift +3.63 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 350 months in 1991-2020. Unflagged complete months only. |
+| [Stockholm](<https://psmsl.org/data/obtaining/stations/78.php>) | Local RLR | `psmsl-78` | PSMSL / 78 / NGL uplift +5.56 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Sultan Shoal](<https://psmsl.org/data/obtaining/stations/1248.php>) | Local RLR | `psmsl-1248` | PSMSL / 1248 / NGL uplift +0.02 +/- 0.38 mm/yr, separate. Local datum. Anomaly from 323 months in 1991-2020. Unflagged complete months only. |
+| [Sumoto](<https://psmsl.org/data/obtaining/stations/1098.php>) | Local RLR | `psmsl-1098` | PSMSL / 1098 / NGL uplift -0.23 +/- 0.28 mm/yr, separate. Local datum. Anomaly from 339 months in 1991-2020. Unflagged complete months only. |
+| [Sydney, Fort Denison 2](<https://psmsl.org/data/obtaining/stations/196.php>) | Local RLR | `psmsl-196` | PSMSL / 196 / NGL uplift -1.00 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 330 months in 1991-2020. Unflagged complete months only. |
+| [Tai Po Kau, Tolo Harbour](<https://psmsl.org/data/obtaining/stations/1034.php>) | Local RLR | `psmsl-1034` | PSMSL / 1034 / NGL uplift -0.02 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 287 months in 1991-2020. Unflagged complete months only. |
+| [Tajiri](<https://psmsl.org/data/obtaining/stations/1148.php>) | Local RLR | `psmsl-1148` | PSMSL / 1148 / NGL uplift -3.65 +/- 0.37 mm/yr, separate. Local datum. Anomaly from 279 months in 1991-2020. Unflagged complete months only. |
+| [Tan-Nowa](<https://psmsl.org/data/obtaining/stations/817.php>) | Local RLR | `psmsl-817` | PSMSL / 817 / NGL uplift +0.30 +/- 0.29 mm/yr, separate. Local datum. Anomaly from 347 months in 1991-2020. Unflagged complete months only. |
+| [Tarifa](<https://psmsl.org/data/obtaining/stations/488.php>) | Local RLR | `psmsl-488` | PSMSL / 488 / NGL uplift -0.42 +/- 0.41 mm/yr, separate. Local datum. Anomaly from 284 months in 1991-2020. Unflagged complete months only. |
+| [Thessaloniki](<https://psmsl.org/data/obtaining/stations/373.php>) | Local RLR | `psmsl-373` | PSMSL / 373 / NGL uplift -1.22 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 315 months in 1991-2020. Unflagged complete months only. |
+| [Tofino](<https://psmsl.org/data/obtaining/stations/165.php>) | Local RLR | `psmsl-165` | PSMSL / 165 / NGL uplift +1.98 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 352 months in 1991-2020. Unflagged complete months only. |
+| [Toke Point, Willipa Bay, Wa](<https://psmsl.org/data/obtaining/stations/1354.php>) | Local RLR | `psmsl-1354` | PSMSL / 1354 / NGL uplift +0.25 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 353 months in 1991-2020. Unflagged complete months only. |
+| [Tokuyama Ii](<https://psmsl.org/data/obtaining/stations/1210.php>) | Local RLR | `psmsl-1210` | PSMSL / 1210 / NGL uplift -0.21 +/- 0.33 mm/yr, separate. Local datum. Anomaly from 351 months in 1991-2020. Unflagged complete months only. |
+| [Tokyo III](<https://psmsl.org/data/obtaining/stations/1545.php>) | Local RLR | `psmsl-1545` | PSMSL / 1545 / NGL uplift +2.99 +/- 0.53 mm/yr, separate. Local datum. Anomaly from 336 months in 1991-2020. Unflagged complete months only. |
+| [Tongyeong](<https://psmsl.org/data/obtaining/stations/1446.php>) | Local RLR | `psmsl-1446` | PSMSL / 1446 / NGL uplift -0.14 +/- 0.51 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Tosa Shimizu](<https://psmsl.org/data/obtaining/stations/815.php>) | Local RLR | `psmsl-815` | PSMSL / 815 / NGL uplift -1.53 +/- 0.50 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Townsville I](<https://psmsl.org/data/obtaining/stations/637.php>) | Local RLR | `psmsl-637` | PSMSL / 637 / NGL uplift -0.80 +/- 0.30 mm/yr, separate. Local datum. Anomaly from 337 months in 1991-2020. Unflagged complete months only. |
+| [Toyama](<https://psmsl.org/data/obtaining/stations/1389.php>) | Local RLR | `psmsl-1389` | PSMSL / 1389 / NGL uplift +0.38 +/- 0.31 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Travemunde](<https://psmsl.org/data/obtaining/stations/13.php>) | Local RLR | `psmsl-13` | PSMSL / 13 / NGL uplift -0.10 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Tregde](<https://psmsl.org/data/obtaining/stations/302.php>) | Local RLR | `psmsl-302` | PSMSL / 302 / NGL uplift +2.26 +/- 0.16 mm/yr, separate. Local datum. Anomaly from 327 months in 1991-2020. Unflagged complete months only. |
+| [Trieste](<https://psmsl.org/data/obtaining/stations/154.php>) | Local RLR | `psmsl-154` | PSMSL / 154 / NGL uplift -0.82 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Trois-Rivieres](<https://psmsl.org/data/obtaining/stations/126.php>) | Local RLR | `psmsl-126` | PSMSL / 126 / NGL uplift +3.29 +/- 0.37 mm/yr, separate. Local datum. Anomaly from 358 months in 1991-2020. Unflagged complete months only. |
+| [Tromso](<https://psmsl.org/data/obtaining/stations/680.php>) | Local RLR | `psmsl-680` | PSMSL / 680 / NGL uplift +2.99 +/- 0.25 mm/yr, separate. Local datum. Anomaly from 335 months in 1991-2020. Unflagged complete months only. |
+| [Tuapse](<https://psmsl.org/data/obtaining/stations/215.php>) | Local RLR | `psmsl-215` | PSMSL / 215 / NGL uplift +0.18 +/- 0.37 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Turku / Abo](<https://psmsl.org/data/obtaining/stations/239.php>) | Local RLR | `psmsl-239` | PSMSL / 239 / NGL uplift +5.32 +/- 0.26 mm/yr, separate. Local datum. Anomaly from 358 months in 1991-2020. Unflagged complete months only. |
+| [Uchiura](<https://psmsl.org/data/obtaining/stations/407.php>) | Local RLR | `psmsl-407` | PSMSL / 407 / NGL uplift +1.79 +/- 0.44 mm/yr, separate. Local datum. Anomaly from 346 months in 1991-2020. Unflagged complete months only. |
+| [Ulleung](<https://psmsl.org/data/obtaining/stations/1490.php>) | Local RLR | `psmsl-1490` | PSMSL / 1490 / NGL uplift -0.44 +/- 0.55 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Ulsan](<https://psmsl.org/data/obtaining/stations/997.php>) | Local RLR | `psmsl-997` | PSMSL / 997 / NGL uplift -0.10 +/- 1.39 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Unalaska](<https://psmsl.org/data/obtaining/stations/757.php>) | Local RLR | `psmsl-757` | PSMSL / 757 / NGL uplift +3.92 +/- 0.41 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Uno](<https://psmsl.org/data/obtaining/stations/812.php>) | Local RLR | `psmsl-812` | PSMSL / 812 / NGL uplift -0.29 +/- 0.27 mm/yr, separate. Local datum. Anomaly from 340 months in 1991-2020. Unflagged complete months only. |
+| [Uragami](<https://psmsl.org/data/obtaining/stations/1090.php>) | Local RLR | `psmsl-1090` | PSMSL / 1090 / NGL uplift +0.05 +/- 0.35 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Ust Kara](<https://psmsl.org/data/obtaining/stations/600.php>) | Local RLR | `psmsl-600` | PSMSL / 600 / NGL uplift +1.02 +/- 0.62 mm/yr, separate. Local datum. Anomaly from 273 months in 1991-2020. Unflagged complete months only. |
+| [Uwajima Ii](<https://psmsl.org/data/obtaining/stations/1212.php>) | Local RLR | `psmsl-1212` | PSMSL / 1212 / NGL uplift +1.91 +/- 0.29 mm/yr, separate. Local datum. Anomaly from 342 months in 1991-2020. Unflagged complete months only. |
+| [Vaasa / Vasa](<https://psmsl.org/data/obtaining/stations/57.php>) | Local RLR | `psmsl-57` | PSMSL / 57 / NGL uplift +9.91 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 332 months in 1991-2020. Unflagged complete months only. |
+| [Valdez](<https://psmsl.org/data/obtaining/stations/1353.php>) | Local RLR | `psmsl-1353` | PSMSL / 1353 / NGL uplift +9.88 +/- 0.44 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Vardo](<https://psmsl.org/data/obtaining/stations/524.php>) | Local RLR | `psmsl-524` | PSMSL / 524 / NGL uplift +3.20 +/- 0.41 mm/yr, separate. Local datum. Anomaly from 312 months in 1991-2020. Unflagged complete months only. |
+| [Victor Harbour](<https://psmsl.org/data/obtaining/stations/1069.php>) | Local RLR | `psmsl-1069` | PSMSL / 1069 / NGL uplift -0.73 +/- 0.35 mm/yr, separate. Local datum. Anomaly from 319 months in 1991-2020. Unflagged complete months only. |
+| [Victoria](<https://psmsl.org/data/obtaining/stations/166.php>) | Local RLR | `psmsl-166` | PSMSL / 166 / NGL uplift +0.86 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 359 months in 1991-2020. Unflagged complete months only. |
+| [Vigo](<https://psmsl.org/data/obtaining/stations/483.php>) | Local RLR | `psmsl-483` | PSMSL / 483 / NGL uplift -0.66 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 274 months in 1991-2020. Unflagged complete months only. |
+| [Viken](<https://psmsl.org/data/obtaining/stations/2110.php>) | Local RLR | `psmsl-2110` | PSMSL / 2110 / NGL uplift +1.32 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Visby](<https://psmsl.org/data/obtaining/stations/2105.php>) | Local RLR | `psmsl-2105` | PSMSL / 2105 / NGL uplift +3.77 +/- 0.20 mm/yr, separate. Local datum. Anomaly from 356 months in 1991-2020. Unflagged complete months only. |
+| [Vlissingen](<https://psmsl.org/data/obtaining/stations/20.php>) | Local RLR | `psmsl-20` | PSMSL / 20 / NGL uplift -0.37 +/- 0.24 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Wakayama](<https://psmsl.org/data/obtaining/stations/816.php>) | Local RLR | `psmsl-816` | PSMSL / 816 / NGL uplift +2.29 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 355 months in 1991-2020. Unflagged complete months only. |
+| [Wake Island](<https://psmsl.org/data/obtaining/stations/595.php>) | Local RLR | `psmsl-595` | PSMSL / 595 / NGL uplift +0.50 +/- 0.41 mm/yr, separate. Local datum. Anomaly from 354 months in 1991-2020. Unflagged complete months only. |
+| [Wakkanai](<https://psmsl.org/data/obtaining/stations/1103.php>) | Local RLR | `psmsl-1103` | PSMSL / 1103 / NGL uplift +1.77 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 347 months in 1991-2020. Unflagged complete months only. |
+| [Wando](<https://psmsl.org/data/obtaining/stations/1568.php>) | Local RLR | `psmsl-1568` | PSMSL / 1568 / NGL uplift +0.58 +/- 0.31 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Warnemunde 2](<https://psmsl.org/data/obtaining/stations/11.php>) | Local RLR | `psmsl-11` | PSMSL / 11 / NGL uplift -0.00 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Washington Dc](<https://psmsl.org/data/obtaining/stations/360.php>) | Local RLR | `psmsl-360` | PSMSL / 360 / NGL uplift -0.87 +/- 0.22 mm/yr, separate. Local datum. Anomaly from 343 months in 1991-2020. Unflagged complete months only. |
+| [Weipa](<https://psmsl.org/data/obtaining/stations/1157.php>) | Local RLR | `psmsl-1157` | PSMSL / 1157 / NGL uplift -0.65 +/- 0.71 mm/yr, separate. Local datum. Anomaly from 351 months in 1991-2020. Unflagged complete months only. |
+| [Wellington Harbour](<https://psmsl.org/data/obtaining/stations/221.php>) | Local RLR | `psmsl-221` | PSMSL / 221 / NGL uplift -0.71 +/- 0.41 mm/yr, separate. Local datum. Anomaly from 320 months in 1991-2020. Unflagged complete months only. |
+| [West-Terschelling](<https://psmsl.org/data/obtaining/stations/236.php>) | Local RLR | `psmsl-236` | PSMSL / 236 / NGL uplift -0.95 +/- 0.35 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Wido](<https://psmsl.org/data/obtaining/stations/1628.php>) | Local RLR | `psmsl-1628` | PSMSL / 1628 / NGL uplift +0.45 +/- 0.37 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Wilmington](<https://psmsl.org/data/obtaining/stations/396.php>) | Local RLR | `psmsl-396` | PSMSL / 396 / NGL uplift -1.45 +/- 0.21 mm/yr, separate. Local datum. Anomaly from 357 months in 1991-2020. Unflagged complete months only. |
+| [Wismar 2](<https://psmsl.org/data/obtaining/stations/8.php>) | Local RLR | `psmsl-8` | PSMSL / 8 / NGL uplift -0.34 +/- 0.38 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Woods Hole (Ocean. Inst.)](<https://psmsl.org/data/obtaining/stations/367.php>) | Local RLR | `psmsl-367` | PSMSL / 367 / NGL uplift -1.35 +/- 0.19 mm/yr, separate. Local datum. Anomaly from 345 months in 1991-2020. Unflagged complete months only. |
+| [Yakutat](<https://psmsl.org/data/obtaining/stations/445.php>) | Local RLR | `psmsl-445` | PSMSL / 445 / NGL uplift +3.87 +/- 0.32 mm/yr, separate. Local datum. Anomaly from 358 months in 1991-2020. Unflagged complete months only. |
+| [Yarmouth](<https://psmsl.org/data/obtaining/stations/1158.php>) | Local RLR | `psmsl-1158` | PSMSL / 1158 / NGL uplift -0.81 +/- 0.18 mm/yr, separate. Local datum. Anomaly from 342 months in 1991-2020. Unflagged complete months only. |
+| [Yeosu](<https://psmsl.org/data/obtaining/stations/1155.php>) | Local RLR | `psmsl-1155` | PSMSL / 1155 / NGL uplift -0.14 +/- 0.44 mm/yr, separate. Local datum. Anomaly from 360 months in 1991-2020. Unflagged complete months only. |
+| [Yokosuka](<https://psmsl.org/data/obtaining/stations/722.php>) | Local RLR | `psmsl-722` | PSMSL / 722 / NGL uplift +1.49 +/- 0.44 mm/yr, separate. Local datum. Anomaly from 341 months in 1991-2020. Unflagged complete months only. |
+| [Zeebrugge](<https://psmsl.org/data/obtaining/stations/470.php>) | Local RLR | `psmsl-470` | PSMSL / 470 / NGL uplift -0.46 +/- 0.23 mm/yr, separate. Local datum. Anomaly from 336 months in 1991-2020. Unflagged complete months only. |
+| [Zhapo](<https://psmsl.org/data/obtaining/stations/933.php>) | Local RLR | `psmsl-933` | PSMSL / 933 / NGL uplift -0.32 +/- 0.43 mm/yr, separate. Local datum. Anomaly from 350 months in 1991-2020. Unflagged complete months only. |
 
 ## COASTAL LIDAR CUTAWAY
 
@@ -630,6 +1595,514 @@ Two 12-week calendars and an annual overlay of coral heat or sea temperature in 
 | [Windward Caribbean Islands](<https://coralreefwatch.noaa.gov/product/vs/data/windward_caribbean.txt>) | Caribbean | `windward_caribbean` | NOAA Coral Reef Watch / 2023-24 |
 | [Yucatan Peninsula](<https://coralreefwatch.noaa.gov/product/vs/data/yucatan.txt>) | Gulf of Mexico | `yucatan` | NOAA Coral Reef Watch / 2023-24 |
 
+## COUNTRY CLIMATE
+
+Compare a region's monthly climate with 1991-2020 means and trace changes since 1901
+
+**ARCHIVE · 292 choices** · `kind = "country_climate"` · `place = "CY-USA"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/crucy.2606161920.v4.10/countries/>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| United States | CRU-CY area | `CY-USA` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Actaeon Group | CRU-CY area | `CY-Actaeon_Group` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Afghanistan | CRU-CY area | `CY-Afghanistan` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Albania | CRU-CY area | `CY-Albania` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Aldabra Isl | CRU-CY area | `CY-Aldabra_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Aleutians | CRU-CY area | `CY-Aleutians` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Algeria | CRU-CY area | `CY-Algeria` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Amsterdam Isl | CRU-CY area | `CY-Amsterdam_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Andaman Isl | CRU-CY area | `CY-Andaman_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Andorra | CRU-CY area | `CY-Andorra` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Angola | CRU-CY area | `CY-Angola` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Anguilla | CRU-CY area | `CY-Anguilla` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Antigua and Barbuda | CRU-CY area | `CY-Antigua_and_Barbuda` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Antipodes Isl | CRU-CY area | `CY-Antipodes_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Argentina | CRU-CY area | `CY-Argentina` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Armenia | CRU-CY area | `CY-Armenia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Ascension | CRU-CY area | `CY-Ascension` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Auckland Isl | CRU-CY area | `CY-Auckland_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Australia | CRU-CY area | `CY-Australia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Austria | CRU-CY area | `CY-Austria` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Azerbaijan | CRU-CY area | `CY-Azerbaijan` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Azores | CRU-CY area | `CY-Azores` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Bahamas | CRU-CY area | `CY-Bahamas` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Bahrain | CRU-CY area | `CY-Bahrain` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Banaba | CRU-CY area | `CY-Banaba` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Bangladesh | CRU-CY area | `CY-Bangladesh` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Barbados | CRU-CY area | `CY-Barbados` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Bassas da India | CRU-CY area | `CY-Bassas_da_India` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Belarus | CRU-CY area | `CY-Belarus` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Belgium | CRU-CY area | `CY-Belgium` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Belize | CRU-CY area | `CY-Belize` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Benin | CRU-CY area | `CY-Benin` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Bermuda | CRU-CY area | `CY-Bermuda` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Bhutan | CRU-CY area | `CY-Bhutan` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Bioko | CRU-CY area | `CY-Bioko` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Bolivia | CRU-CY area | `CY-Bolivia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Bonin Isl | CRU-CY area | `CY-Bonin_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Bosnia and Herzegovina | CRU-CY area | `CY-Bosnia-Herzegovinia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Botswana | CRU-CY area | `CY-Botswana` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Brazil | CRU-CY area | `CY-Brazil` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Brunei | CRU-CY area | `CY-Brunei` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Bulgaria | CRU-CY area | `CY-Bulgaria` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Burkina Faso | CRU-CY area | `CY-Burkina_Faso` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Burundi | CRU-CY area | `CY-Burundi` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Cambodia | CRU-CY area | `CY-Cambodia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Cameroon | CRU-CY area | `CY-Cameroon` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Campbell Isl | CRU-CY area | `CY-Campbell_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Canada | CRU-CY area | `CY-Canada` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Canary Isl | CRU-CY area | `CY-Canary_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Cape Verde Isl | CRU-CY area | `CY-Cape_Verde_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Central African Rep | CRU-CY area | `CY-Central_African_Rep` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Chad | CRU-CY area | `CY-Chad` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Chagos Archipelago | CRU-CY area | `CY-Chagos_Archipelago` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Chile | CRU-CY area | `CY-Chile` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| China | CRU-CY area | `CY-China` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Christmas Isl | CRU-CY area | `CY-Christmas_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Chuuk State | CRU-CY area | `CY-Chuuk_State` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Cocos Isl | CRU-CY area | `CY-Cocos_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Colombia | CRU-CY area | `CY-Colombia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Comoros | CRU-CY area | `CY-Comoros` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Congo | CRU-CY area | `CY-Congo` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Cook Isl | CRU-CY area | `CY-Cook_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Costa Rica | CRU-CY area | `CY-Costa_Rica` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Croatia | CRU-CY area | `CY-Croatia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Crozet Isl | CRU-CY area | `CY-Crozet_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Cuba | CRU-CY area | `CY-Cuba` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Curacao Isl | CRU-CY area | `CY-Curacao_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Cyprus | CRU-CY area | `CY-Cyprus` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Czech Republic | CRU-CY area | `CY-Czech_Republic` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| DR Congo | CRU-CY area | `CY-DR_Congo` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Denmark | CRU-CY area | `CY-Denmark` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Djibouti | CRU-CY area | `CY-Djibouti` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Dominica | CRU-CY area | `CY-Dominica` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Dominican Republic | CRU-CY area | `CY-Dominican_Republic` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Ducie Isl | CRU-CY area | `CY-Ducie_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| East Timor | CRU-CY area | `CY-East_Timor` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Easter Isl | CRU-CY area | `CY-Easter_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Ecuador | CRU-CY area | `CY-Ecuador` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Egypt | CRU-CY area | `CY-Egypt` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| El Salvador | CRU-CY area | `CY-El_Salvador` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Equatorial Guinea | CRU-CY area | `CY-Equatorial_Guinea` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Eritrea | CRU-CY area | `CY-Eritrea` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Estonia | CRU-CY area | `CY-Estonia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Ethiopia | CRU-CY area | `CY-Ethiopia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Faeroes | CRU-CY area | `CY-Faeroes` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Falkland Isl | CRU-CY area | `CY-Falkland_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Fernando de Noronha | CRU-CY area | `CY-Fernando_de_Noronha` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Fiji | CRU-CY area | `CY-Fiji` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Finland | CRU-CY area | `CY-Finland` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| France | CRU-CY area | `CY-France` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Franz Joseph Land | CRU-CY area | `CY-Franz_Joseph_Land` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| French Guiana | CRU-CY area | `CY-French_Guiana` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Gabon | CRU-CY area | `CY-Gabon` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Galapagos Isl | CRU-CY area | `CY-Galapagos_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Gambia | CRU-CY area | `CY-Gambia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Georgia | CRU-CY area | `CY-Georgia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Germany | CRU-CY area | `CY-Germany` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Ghana | CRU-CY area | `CY-Ghana` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Gibraltar | CRU-CY area | `CY-Gibraltar` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Gough Isl | CRU-CY area | `CY-Gough_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Grand Cayman | CRU-CY area | `CY-Grand_Cayman` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Greece | CRU-CY area | `CY-Greece` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Greenland | CRU-CY area | `CY-Greenland` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Grenada | CRU-CY area | `CY-Grenada` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Guadalupe | CRU-CY area | `CY-Guadalupe` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Guadeloupe | CRU-CY area | `CY-Guadeloupe` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Guatemala | CRU-CY area | `CY-Guatemala` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Guinea | CRU-CY area | `CY-Guinea` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Guinea-Bissau | CRU-CY area | `CY-Guinea-Bissau` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Guyana | CRU-CY area | `CY-Guyana` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Haiti | CRU-CY area | `CY-Haiti` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Hawaii | CRU-CY area | `CY-Hawaii` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Heard Isl | CRU-CY area | `CY-Heard_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Henderson Isl | CRU-CY area | `CY-Henderson_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Honduras | CRU-CY area | `CY-Honduras` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Hong Kong | CRU-CY area | `CY-Hong_Kong` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Hungary | CRU-CY area | `CY-Hungary` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Iceland | CRU-CY area | `CY-Iceland` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| India | CRU-CY area | `CY-India` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Indonesia | CRU-CY area | `CY-Indonesia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Iran | CRU-CY area | `CY-Iran` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Iraq | CRU-CY area | `CY-Iraq` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Ireland | CRU-CY area | `CY-Ireland` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Isl Glorieuses | CRU-CY area | `CY-Isl_Glorieuses` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Isl Wallis | CRU-CY area | `CY-Isl_Wallis` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Isl da Trindade | CRU-CY area | `CY-Isl_da_Trindade` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Isl de Horn | CRU-CY area | `CY-Isl_de_Horn` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Isl de Providencia | CRU-CY area | `CY-Isl_de_Providencia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Isl de San Andres | CRU-CY area | `CY-Isl_de_San_Andres` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Isl de la Bahia | CRU-CY area | `CY-Isl_de_la_Bahia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Israel | CRU-CY area | `CY-Israel` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Italy | CRU-CY area | `CY-Italy` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Ivory Coast | CRU-CY area | `CY-Ivory_Coast` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Jamaica | CRU-CY area | `CY-Jamaica` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Jan Mayen | CRU-CY area | `CY-Jan_Mayen` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Japan | CRU-CY area | `CY-Japan` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Jordan | CRU-CY area | `CY-Jordan` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Juan Fernandez Isl | CRU-CY area | `CY-Juan_Fernandez_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Kara Sea Isl | CRU-CY area | `CY-Kara_Sea_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Kazakhstan | CRU-CY area | `CY-Kazakhstan` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Kenya | CRU-CY area | `CY-Kenya` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Kerguelen Isl | CRU-CY area | `CY-Kerguelen_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Kiribati | CRU-CY area | `CY-Kiribati` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Komandorskiye Isl | CRU-CY area | `CY-Komandorskiye_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Kosovo | CRU-CY area | `CY-Kosovo` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Kuril Isl | CRU-CY area | `CY-Kuril_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Kuwait | CRU-CY area | `CY-Kuwait` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Kyrgyzstan | CRU-CY area | `CY-Kyrgyzstan` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| La Tortuga Isl | CRU-CY area | `CY-La_Tortuga_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Laccadive Isl | CRU-CY area | `CY-Laccadive_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Laos | CRU-CY area | `CY-Laos` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Latvia | CRU-CY area | `CY-Latvia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Lau Group | CRU-CY area | `CY-Lau_Group` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Lebanon | CRU-CY area | `CY-Lebanon` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Lesotho | CRU-CY area | `CY-Lesotho` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Liberia | CRU-CY area | `CY-Liberia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Libya | CRU-CY area | `CY-Libya` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Liechtenstein | CRU-CY area | `CY-Liechtenstein` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Line Isl | CRU-CY area | `CY-Line_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Lithuania | CRU-CY area | `CY-Lithuania` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Lord Howe Isl | CRU-CY area | `CY-Lord_Howe_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Luxembourg | CRU-CY area | `CY-Luxembourg` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Macau | CRU-CY area | `CY-Macau` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Macedonia | CRU-CY area | `CY-Macedonia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Macquarie Isl | CRU-CY area | `CY-Macquarie_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Madagascar | CRU-CY area | `CY-Madagascar` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Madeira | CRU-CY area | `CY-Madeira` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Malawi | CRU-CY area | `CY-Malawi` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Malaysia | CRU-CY area | `CY-Malaysia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Maldives | CRU-CY area | `CY-Maldives` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Mali | CRU-CY area | `CY-Mali` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Malta | CRU-CY area | `CY-Malta` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Marquesas | CRU-CY area | `CY-Marquesas` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Marshall Isl | CRU-CY area | `CY-Marshall_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Martinique | CRU-CY area | `CY-Martinique` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Mauritania | CRU-CY area | `CY-Mauritania` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Mauritius | CRU-CY area | `CY-Mauritius` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Mexico | CRU-CY area | `CY-Mexico` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Moldova | CRU-CY area | `CY-Moldova` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Monaco | CRU-CY area | `CY-Monaco` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Mongolia | CRU-CY area | `CY-Mongolia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Montenegro | CRU-CY area | `CY-Montenegro` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Montserrat | CRU-CY area | `CY-Montserrat` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Morocco | CRU-CY area | `CY-Morocco` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Mozambique | CRU-CY area | `CY-Mozambique` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Myanmar | CRU-CY area | `CY-Myanmar` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Namibia | CRU-CY area | `CY-Namibia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Nauru | CRU-CY area | `CY-Nauru` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Nepal | CRU-CY area | `CY-Nepal` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Netherlands | CRU-CY area | `CY-Netherlands` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| New Caledonia | CRU-CY area | `CY-New_Caledonia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| New Siberian Isl | CRU-CY area | `CY-New_Siberian_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| New Zealand | CRU-CY area | `CY-New_Zealand` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Nicaragua | CRU-CY area | `CY-Nicaragua` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Nicobar Isl | CRU-CY area | `CY-Nicobar_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Niger | CRU-CY area | `CY-Niger` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Nigeria | CRU-CY area | `CY-Nigeria` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Niue | CRU-CY area | `CY-Niue` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Norfolk Isl | CRU-CY area | `CY-Norfolk_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| North Korea | CRU-CY area | `CY-North_Korea` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Northern Marianas | CRU-CY area | `CY-Northern_Marianas` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Norway | CRU-CY area | `CY-Norway` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Novaya Zemlya | CRU-CY area | `CY-Novaya_Zemlya` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Oman | CRU-CY area | `CY-Oman` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Pakistan | CRU-CY area | `CY-Pakistan` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Palau Isl | CRU-CY area | `CY-Palau_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Panama | CRU-CY area | `CY-Panama` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Papua New Guinea | CRU-CY area | `CY-Papua_New_Guinea` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Paracel Isl | CRU-CY area | `CY-Paracel_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Paraguay | CRU-CY area | `CY-Paraguay` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Peru | CRU-CY area | `CY-Peru` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Philippines | CRU-CY area | `CY-Philippines` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Phoenix Isl | CRU-CY area | `CY-Phoenix_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Pohnpei and Kosrae | CRU-CY area | `CY-Pohnpei_and_Kosrae` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Poland | CRU-CY area | `CY-Poland` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Portugal | CRU-CY area | `CY-Portugal` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Prince Edward Isl | CRU-CY area | `CY-Prince_Edward_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Puerto Rica | CRU-CY area | `CY-Puerto_Rica` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Qatar | CRU-CY area | `CY-Qatar` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Reunion | CRU-CY area | `CY-Reunion` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Rodrigues Isl | CRU-CY area | `CY-Rodrigues_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Romania | CRU-CY area | `CY-Romania` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Russia | CRU-CY area | `CY-Russia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Rwanda | CRU-CY area | `CY-Rwanda` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Ryukyu Isl | CRU-CY area | `CY-Ryukyu_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Samoa | CRU-CY area | `CY-Samoa` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| San Marino | CRU-CY area | `CY-San_Marino` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Sao Tome and Principe | CRU-CY area | `CY-Sao_Tome_and_Principe` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Saudi Arabia | CRU-CY area | `CY-Saudi_Arabia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Senegal | CRU-CY area | `CY-Senegal` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Serbia | CRU-CY area | `CY-Serbia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Severnaya Zemlya | CRU-CY area | `CY-Severnaya_Zemlya` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Seychelles | CRU-CY area | `CY-Seychelles` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Sierra Leone | CRU-CY area | `CY-Sierra_Leone` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Singapore | CRU-CY area | `CY-Singapore` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Slovakia | CRU-CY area | `CY-Slovakia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Slovenia | CRU-CY area | `CY-Slovenia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Society Isl | CRU-CY area | `CY-Society_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Socotra | CRU-CY area | `CY-Socotra` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Solomon Isl | CRU-CY area | `CY-Solomon_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Somalia | CRU-CY area | `CY-Somalia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| South Africa | CRU-CY area | `CY-South_Africa` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| South Georgia | CRU-CY area | `CY-South_Georgia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| South Korea | CRU-CY area | `CY-South_Korea` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| South Sudan | CRU-CY area | `CY-South_Sudan` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Spain | CRU-CY area | `CY-Spain` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Sri Lanka | CRU-CY area | `CY-Sri_Lanka` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| St Croix | CRU-CY area | `CY-St_Croix` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| St Helena | CRU-CY area | `CY-St_Helena` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| St Kitts and Nevis | CRU-CY area | `CY-St_Kitts_and_Nevis` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| St Lucia | CRU-CY area | `CY-St_Lucia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| St Vincent | CRU-CY area | `CY-St_Vincent` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Sudan | CRU-CY area | `CY-Sudan` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Suriname | CRU-CY area | `CY-Suriname` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Svalbard | CRU-CY area | `CY-Svalbard` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Swan Isl | CRU-CY area | `CY-Swan_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Swaziland | CRU-CY area | `CY-Swaziland` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Sweden | CRU-CY area | `CY-Sweden` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Switzerland | CRU-CY area | `CY-Switzerland` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Syria | CRU-CY area | `CY-Syria` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Tajikistan | CRU-CY area | `CY-Tajikistan` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Tanzania | CRU-CY area | `CY-Tanzania` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Thailand | CRU-CY area | `CY-Thailand` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Togo | CRU-CY area | `CY-Togo` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Tokelau Isl | CRU-CY area | `CY-Tokelau_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Tonga | CRU-CY area | `CY-Tonga` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Trinidad and Tobago | CRU-CY area | `CY-Trinidad_and_Tobago` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Tristan da Cunha | CRU-CY area | `CY-Tristan_da_Cunha` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Tromelin Isl | CRU-CY area | `CY-Tromelin_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Tuamotu | CRU-CY area | `CY-Tuamotu` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Tubuai Isl | CRU-CY area | `CY-Tubuai_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Tunisia | CRU-CY area | `CY-Tunisia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Turkey | CRU-CY area | `CY-Turkey` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Turkmenistan | CRU-CY area | `CY-Turkmenistan` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Tuvalu | CRU-CY area | `CY-Tuvalu` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Uganda | CRU-CY area | `CY-Uganda` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Ukraine | CRU-CY area | `CY-Ukraine` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| United Arab Emirates | CRU-CY area | `CY-United_Arab_Emirates` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| United Kingdom | CRU-CY area | `CY-United_Kingdom` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Uruguay | CRU-CY area | `CY-Uruguay` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Uzbekistan | CRU-CY area | `CY-Uzbekistan` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Vanuatu | CRU-CY area | `CY-Vanatu` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Venezuela | CRU-CY area | `CY-Venezuela` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Vietnam | CRU-CY area | `CY-Vietnam` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Virgin Isl | CRU-CY area | `CY-Virgin_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Western Sahara | CRU-CY area | `CY-Western_Sahara` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Wrangel Isl | CRU-CY area | `CY-Wrangel_Isl` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Yap State | CRU-CY area | `CY-Yap_State` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Yemen | CRU-CY area | `CY-Yemen` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Zambia | CRU-CY area | `CY-Zambia` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| Zimbabwe | CRU-CY area | `CY-Zimbabwe` | Land climate / 1901-2025 / CRU-CY 4.10 |
+| All land | Land average | `CY-all` | Land climate / 1901-2025 / CRU-CY 4.10 |
+
+## CROP HARVEST
+
+Compare yield, tonnes and harvested area for eight crops by reporting economy
+
+**ARCHIVE · 190 choices** · `kind = "crop_harvest"` · `place = "IND"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://www.fao.org/faostat/en/#data/QCL>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| India | South Asia | `IND` | FAOSTAT |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | FAOSTAT |
+| Albania | Europe & Central Asia | `ALB` | FAOSTAT |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | FAOSTAT |
+| Angola | Sub-Saharan Africa | `AGO` | FAOSTAT |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | FAOSTAT |
+| Argentina | Latin America & Caribbean | `ARG` | FAOSTAT |
+| Armenia | Europe & Central Asia | `ARM` | FAOSTAT |
+| Australia | East Asia & Pacific | `AUS` | FAOSTAT |
+| Austria | Europe & Central Asia | `AUT` | FAOSTAT |
+| Azerbaijan | Europe & Central Asia | `AZE` | FAOSTAT |
+| Bahamas, The | Latin America & Caribbean | `BHS` | FAOSTAT |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | FAOSTAT |
+| Bangladesh | South Asia | `BGD` | FAOSTAT |
+| Barbados | Latin America & Caribbean | `BRB` | FAOSTAT |
+| Belarus | Europe & Central Asia | `BLR` | FAOSTAT |
+| Belgium | Europe & Central Asia | `BEL` | FAOSTAT |
+| Belize | Latin America & Caribbean | `BLZ` | FAOSTAT |
+| Benin | Sub-Saharan Africa | `BEN` | FAOSTAT |
+| Bhutan | South Asia | `BTN` | FAOSTAT |
+| Bolivia | Latin America & Caribbean | `BOL` | FAOSTAT |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | FAOSTAT |
+| Botswana | Sub-Saharan Africa | `BWA` | FAOSTAT |
+| Brazil | Latin America & Caribbean | `BRA` | FAOSTAT |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | FAOSTAT |
+| Bulgaria | Europe & Central Asia | `BGR` | FAOSTAT |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | FAOSTAT |
+| Burundi | Sub-Saharan Africa | `BDI` | FAOSTAT |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | FAOSTAT |
+| Cambodia | East Asia & Pacific | `KHM` | FAOSTAT |
+| Cameroon | Sub-Saharan Africa | `CMR` | FAOSTAT |
+| Canada | North America | `CAN` | FAOSTAT |
+| Central African Republic | Sub-Saharan Africa | `CAF` | FAOSTAT |
+| Chad | Sub-Saharan Africa | `TCD` | FAOSTAT |
+| Chile | Latin America & Caribbean | `CHL` | FAOSTAT |
+| China | East Asia & Pacific | `CHN` | FAOSTAT |
+| Colombia | Latin America & Caribbean | `COL` | FAOSTAT |
+| Comoros | Sub-Saharan Africa | `COM` | FAOSTAT |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | FAOSTAT |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | FAOSTAT |
+| Costa Rica | Latin America & Caribbean | `CRI` | FAOSTAT |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | FAOSTAT |
+| Croatia | Europe & Central Asia | `HRV` | FAOSTAT |
+| Cuba | Latin America & Caribbean | `CUB` | FAOSTAT |
+| Cyprus | Europe & Central Asia | `CYP` | FAOSTAT |
+| Czechia | Europe & Central Asia | `CZE` | FAOSTAT |
+| Denmark | Europe & Central Asia | `DNK` | FAOSTAT |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | FAOSTAT |
+| Dominica | Latin America & Caribbean | `DMA` | FAOSTAT |
+| Dominican Republic | Latin America & Caribbean | `DOM` | FAOSTAT |
+| Ecuador | Latin America & Caribbean | `ECU` | FAOSTAT |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | FAOSTAT |
+| El Salvador | Latin America & Caribbean | `SLV` | FAOSTAT |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | FAOSTAT |
+| Eritrea | Sub-Saharan Africa | `ERI` | FAOSTAT |
+| Estonia | Europe & Central Asia | `EST` | FAOSTAT |
+| Eswatini | Sub-Saharan Africa | `SWZ` | FAOSTAT |
+| Ethiopia | Sub-Saharan Africa | `ETH` | FAOSTAT |
+| Faroe Islands | Europe & Central Asia | `FRO` | FAOSTAT |
+| Fiji | East Asia & Pacific | `FJI` | FAOSTAT |
+| Finland | Europe & Central Asia | `FIN` | FAOSTAT |
+| France | Europe & Central Asia | `FRA` | FAOSTAT |
+| French Polynesia | East Asia & Pacific | `PYF` | FAOSTAT |
+| Gabon | Sub-Saharan Africa | `GAB` | FAOSTAT |
+| Gambia, The | Sub-Saharan Africa | `GMB` | FAOSTAT |
+| Georgia | Europe & Central Asia | `GEO` | FAOSTAT |
+| Germany | Europe & Central Asia | `DEU` | FAOSTAT |
+| Ghana | Sub-Saharan Africa | `GHA` | FAOSTAT |
+| Greece | Europe & Central Asia | `GRC` | FAOSTAT |
+| Grenada | Latin America & Caribbean | `GRD` | FAOSTAT |
+| Guatemala | Latin America & Caribbean | `GTM` | FAOSTAT |
+| Guinea | Sub-Saharan Africa | `GIN` | FAOSTAT |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | FAOSTAT |
+| Guyana | Latin America & Caribbean | `GUY` | FAOSTAT |
+| Haiti | Latin America & Caribbean | `HTI` | FAOSTAT |
+| Honduras | Latin America & Caribbean | `HND` | FAOSTAT |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | FAOSTAT |
+| Hungary | Europe & Central Asia | `HUN` | FAOSTAT |
+| Iceland | Europe & Central Asia | `ISL` | FAOSTAT |
+| Indonesia | East Asia & Pacific | `IDN` | FAOSTAT |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | FAOSTAT |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | FAOSTAT |
+| Ireland | Europe & Central Asia | `IRL` | FAOSTAT |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | FAOSTAT |
+| Italy | Europe & Central Asia | `ITA` | FAOSTAT |
+| Jamaica | Latin America & Caribbean | `JAM` | FAOSTAT |
+| Japan | East Asia & Pacific | `JPN` | FAOSTAT |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | FAOSTAT |
+| Kazakhstan | Europe & Central Asia | `KAZ` | FAOSTAT |
+| Kenya | Sub-Saharan Africa | `KEN` | FAOSTAT |
+| Korea, Dem. People's Rep. | East Asia & Pacific | `PRK` | FAOSTAT |
+| Korea, Rep. | East Asia & Pacific | `KOR` | FAOSTAT |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | FAOSTAT |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | FAOSTAT |
+| Lao PDR | East Asia & Pacific | `LAO` | FAOSTAT |
+| Latvia | Europe & Central Asia | `LVA` | FAOSTAT |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | FAOSTAT |
+| Lesotho | Sub-Saharan Africa | `LSO` | FAOSTAT |
+| Liberia | Sub-Saharan Africa | `LBR` | FAOSTAT |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | FAOSTAT |
+| Lithuania | Europe & Central Asia | `LTU` | FAOSTAT |
+| Luxembourg | Europe & Central Asia | `LUX` | FAOSTAT |
+| Madagascar | Sub-Saharan Africa | `MDG` | FAOSTAT |
+| Malawi | Sub-Saharan Africa | `MWI` | FAOSTAT |
+| Malaysia | East Asia & Pacific | `MYS` | FAOSTAT |
+| Maldives | South Asia | `MDV` | FAOSTAT |
+| Mali | Sub-Saharan Africa | `MLI` | FAOSTAT |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | FAOSTAT |
+| Mauritania | Sub-Saharan Africa | `MRT` | FAOSTAT |
+| Mauritius | Sub-Saharan Africa | `MUS` | FAOSTAT |
+| Mexico | Latin America & Caribbean | `MEX` | FAOSTAT |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | FAOSTAT |
+| Moldova | Europe & Central Asia | `MDA` | FAOSTAT |
+| Mongolia | East Asia & Pacific | `MNG` | FAOSTAT |
+| Montenegro | Europe & Central Asia | `MNE` | FAOSTAT |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | FAOSTAT |
+| Mozambique | Sub-Saharan Africa | `MOZ` | FAOSTAT |
+| Myanmar | East Asia & Pacific | `MMR` | FAOSTAT |
+| Namibia | Sub-Saharan Africa | `NAM` | FAOSTAT |
+| Nepal | South Asia | `NPL` | FAOSTAT |
+| Netherlands | Europe & Central Asia | `NLD` | FAOSTAT |
+| New Caledonia | East Asia & Pacific | `NCL` | FAOSTAT |
+| New Zealand | East Asia & Pacific | `NZL` | FAOSTAT |
+| Nicaragua | Latin America & Caribbean | `NIC` | FAOSTAT |
+| Niger | Sub-Saharan Africa | `NER` | FAOSTAT |
+| Nigeria | Sub-Saharan Africa | `NGA` | FAOSTAT |
+| North Macedonia | Europe & Central Asia | `MKD` | FAOSTAT |
+| Norway | Europe & Central Asia | `NOR` | FAOSTAT |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | FAOSTAT |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | FAOSTAT |
+| Panama | Latin America & Caribbean | `PAN` | FAOSTAT |
+| Papua New Guinea | East Asia & Pacific | `PNG` | FAOSTAT |
+| Paraguay | Latin America & Caribbean | `PRY` | FAOSTAT |
+| Peru | Latin America & Caribbean | `PER` | FAOSTAT |
+| Philippines | East Asia & Pacific | `PHL` | FAOSTAT |
+| Poland | Europe & Central Asia | `POL` | FAOSTAT |
+| Portugal | Europe & Central Asia | `PRT` | FAOSTAT |
+| Puerto Rico (US) | Latin America & Caribbean | `PRI` | FAOSTAT |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | FAOSTAT |
+| Romania | Europe & Central Asia | `ROU` | FAOSTAT |
+| Russian Federation | Europe & Central Asia | `RUS` | FAOSTAT |
+| Rwanda | Sub-Saharan Africa | `RWA` | FAOSTAT |
+| Samoa | East Asia & Pacific | `WSM` | FAOSTAT |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | FAOSTAT |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | FAOSTAT |
+| Senegal | Sub-Saharan Africa | `SEN` | FAOSTAT |
+| Serbia | Europe & Central Asia | `SRB` | FAOSTAT |
+| Seychelles | Sub-Saharan Africa | `SYC` | FAOSTAT |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | FAOSTAT |
+| Singapore | East Asia & Pacific | `SGP` | FAOSTAT |
+| Slovak Republic | Europe & Central Asia | `SVK` | FAOSTAT |
+| Slovenia | Europe & Central Asia | `SVN` | FAOSTAT |
+| Solomon Islands | East Asia & Pacific | `SLB` | FAOSTAT |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | FAOSTAT |
+| South Africa | Sub-Saharan Africa | `ZAF` | FAOSTAT |
+| South Sudan | Sub-Saharan Africa | `SSD` | FAOSTAT |
+| Spain | Europe & Central Asia | `ESP` | FAOSTAT |
+| Sri Lanka | South Asia | `LKA` | FAOSTAT |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | FAOSTAT |
+| St. Lucia | Latin America & Caribbean | `LCA` | FAOSTAT |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | FAOSTAT |
+| Sudan | Sub-Saharan Africa | `SDN` | FAOSTAT |
+| Suriname | Latin America & Caribbean | `SUR` | FAOSTAT |
+| Sweden | Europe & Central Asia | `SWE` | FAOSTAT |
+| Switzerland | Europe & Central Asia | `CHE` | FAOSTAT |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | FAOSTAT |
+| Tajikistan | Europe & Central Asia | `TJK` | FAOSTAT |
+| Tanzania | Sub-Saharan Africa | `TZA` | FAOSTAT |
+| Thailand | East Asia & Pacific | `THA` | FAOSTAT |
+| Timor-Leste | East Asia & Pacific | `TLS` | FAOSTAT |
+| Togo | Sub-Saharan Africa | `TGO` | FAOSTAT |
+| Tonga | East Asia & Pacific | `TON` | FAOSTAT |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | FAOSTAT |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | FAOSTAT |
+| Turkiye | Europe & Central Asia | `TUR` | FAOSTAT |
+| Turkmenistan | Europe & Central Asia | `TKM` | FAOSTAT |
+| Uganda | Sub-Saharan Africa | `UGA` | FAOSTAT |
+| Ukraine | Europe & Central Asia | `UKR` | FAOSTAT |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | FAOSTAT |
+| United Kingdom | Europe & Central Asia | `GBR` | FAOSTAT |
+| United States | North America | `USA` | FAOSTAT |
+| Uruguay | Latin America & Caribbean | `URY` | FAOSTAT |
+| Uzbekistan | Europe & Central Asia | `UZB` | FAOSTAT |
+| Vanuatu | East Asia & Pacific | `VUT` | FAOSTAT |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | FAOSTAT |
+| Viet Nam | East Asia & Pacific | `VNM` | FAOSTAT |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | FAOSTAT |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | FAOSTAT |
+| Zambia | Sub-Saharan Africa | `ZMB` | FAOSTAT |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | FAOSTAT |
+
 ## DART TSUNAMI
 
 NOAA NDBC/NCEI DART deep-ocean tsunami buoys, 3D abyssal risers & Tohoku 2011 ref
@@ -709,6 +2182,871 @@ EIA 2024 solar eclipse 3D generation-mix prism bank, signed storage wells & hour
 | PJM Interconnection | Mid-Atlantic and Midwest, US | `pjm` | Hourly fuel mix, demand and interchange / Apr 8 vs Apr 1, 2024 |
 | ISO New England | Northeast, US | `isne` | Hourly fuel mix, demand and interchange / Apr 8 vs Apr 1, 2024 |
 
+## EDUCATION
+
+Follow school completion, gross enrollment, pupil ratios and adult literacy
+
+**ARCHIVE · 210 choices** · `kind = "education"` · `place = "IDN"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [American Samoa](<https://data.worldbank.org/country/ASM>) | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| [Andorra](<https://data.worldbank.org/country/AND>) | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Antigua and Barbuda](<https://data.worldbank.org/country/ATG>) | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Aruba](<https://data.worldbank.org/country/ABW>) | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bermuda](<https://data.worldbank.org/country/BMU>) | North America | `BMU` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [British Virgin Islands](<https://data.worldbank.org/country/VGB>) | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Cayman Islands](<https://data.worldbank.org/country/CYM>) | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Curacao](<https://data.worldbank.org/country/CUW>) | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominica](<https://data.worldbank.org/country/DMA>) | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [French Polynesia](<https://data.worldbank.org/country/PYF>) | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Gibraltar](<https://data.worldbank.org/country/GIB>) | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Grenada](<https://data.worldbank.org/country/GRD>) | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| [Guam](<https://data.worldbank.org/country/GUM>) | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hong Kong SAR, China](<https://data.worldbank.org/country/HKG>) | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Kiribati](<https://data.worldbank.org/country/KIR>) | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| [Korea, Dem. People's Rep.](<https://data.worldbank.org/country/PRK>) | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Liechtenstein](<https://data.worldbank.org/country/LIE>) | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Macao SAR, China](<https://data.worldbank.org/country/MAC>) | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Marshall Islands](<https://data.worldbank.org/country/MHL>) | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Micronesia, Fed. Sts.](<https://data.worldbank.org/country/FSM>) | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Monaco](<https://data.worldbank.org/country/MCO>) | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Naoero](<https://data.worldbank.org/country/NRU>) | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Caledonia](<https://data.worldbank.org/country/NCL>) | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Palau](<https://data.worldbank.org/country/PLW>) | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Samoa](<https://data.worldbank.org/country/WSM>) | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| [San Marino](<https://data.worldbank.org/country/SMR>) | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Seychelles](<https://data.worldbank.org/country/SYC>) | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Sint Maarten (Dutch part)](<https://data.worldbank.org/country/SXM>) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Kitts and Nevis](<https://data.worldbank.org/country/KNA>) | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Tonga](<https://data.worldbank.org/country/TON>) | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Turks and Caicos Islands](<https://data.worldbank.org/country/TCA>) | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| [Tuvalu](<https://data.worldbank.org/country/TUV>) | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [Virgin Islands (U.S.)](<https://data.worldbank.org/country/VIR>) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| [West Bank and Gaza](<https://data.worldbank.org/country/PSE>) | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## EMISSIONS ATLAS
+
+Greenhouse gas emissions excluding land use and forestry, plus annual PM2.5 exposure
+
+**ARCHIVE · 210 choices** · `kind = "emissions"` · `place = "CAN"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [American Samoa](<https://data.worldbank.org/country/ASM>) | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| [Andorra](<https://data.worldbank.org/country/AND>) | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Antigua and Barbuda](<https://data.worldbank.org/country/ATG>) | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Aruba](<https://data.worldbank.org/country/ABW>) | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bermuda](<https://data.worldbank.org/country/BMU>) | North America | `BMU` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [British Virgin Islands](<https://data.worldbank.org/country/VGB>) | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Cayman Islands](<https://data.worldbank.org/country/CYM>) | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominica](<https://data.worldbank.org/country/DMA>) | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Faroe Islands](<https://data.worldbank.org/country/FRO>) | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [French Polynesia](<https://data.worldbank.org/country/PYF>) | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Gibraltar](<https://data.worldbank.org/country/GIB>) | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Greenland](<https://data.worldbank.org/country/GRL>) | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| [Grenada](<https://data.worldbank.org/country/GRD>) | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| [Guam](<https://data.worldbank.org/country/GUM>) | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hong Kong SAR, China](<https://data.worldbank.org/country/HKG>) | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Kiribati](<https://data.worldbank.org/country/KIR>) | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| [Korea, Dem. People's Rep.](<https://data.worldbank.org/country/PRK>) | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Macao SAR, China](<https://data.worldbank.org/country/MAC>) | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Marshall Islands](<https://data.worldbank.org/country/MHL>) | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Micronesia, Fed. Sts.](<https://data.worldbank.org/country/FSM>) | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Monaco](<https://data.worldbank.org/country/MCO>) | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Naoero](<https://data.worldbank.org/country/NRU>) | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Caledonia](<https://data.worldbank.org/country/NCL>) | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Northern Mariana Islands](<https://data.worldbank.org/country/MNP>) | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Palau](<https://data.worldbank.org/country/PLW>) | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Samoa](<https://data.worldbank.org/country/WSM>) | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| [San Marino](<https://data.worldbank.org/country/SMR>) | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Seychelles](<https://data.worldbank.org/country/SYC>) | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Kitts and Nevis](<https://data.worldbank.org/country/KNA>) | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Tonga](<https://data.worldbank.org/country/TON>) | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Turks and Caicos Islands](<https://data.worldbank.org/country/TCA>) | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| [Tuvalu](<https://data.worldbank.org/country/TUV>) | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [Virgin Islands (U.S.)](<https://data.worldbank.org/country/VIR>) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| [West Bank and Gaza](<https://data.worldbank.org/country/PSE>) | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## EMPLOYMENT
+
+Compare employment, labor participation and modeled unemployment across economies
+
+**ARCHIVE · 187 choices** · `kind = "employment"` · `place = "ESP"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Channel Islands](<https://data.worldbank.org/country/CHI>) | Europe & Central Asia | `CHI` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [French Polynesia](<https://data.worldbank.org/country/PYF>) | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Guam](<https://data.worldbank.org/country/GUM>) | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hong Kong SAR, China](<https://data.worldbank.org/country/HKG>) | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Korea, Dem. People's Rep.](<https://data.worldbank.org/country/PRK>) | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Macao SAR, China](<https://data.worldbank.org/country/MAC>) | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Caledonia](<https://data.worldbank.org/country/NCL>) | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Samoa](<https://data.worldbank.org/country/WSM>) | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Tonga](<https://data.worldbank.org/country/TON>) | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [Virgin Islands (U.S.)](<https://data.worldbank.org/country/VIR>) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| [West Bank and Gaza](<https://data.worldbank.org/country/PSE>) | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## ENERGY MIX
+
+Compare renewable energy use, sources of electricity and consumption per person
+
+**ARCHIVE · 214 choices** · `kind = "energy_mix"` · `place = "DEU"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [American Samoa](<https://data.worldbank.org/country/ASM>) | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| [Andorra](<https://data.worldbank.org/country/AND>) | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Antigua and Barbuda](<https://data.worldbank.org/country/ATG>) | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Aruba](<https://data.worldbank.org/country/ABW>) | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bermuda](<https://data.worldbank.org/country/BMU>) | North America | `BMU` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [British Virgin Islands](<https://data.worldbank.org/country/VGB>) | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Cayman Islands](<https://data.worldbank.org/country/CYM>) | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Curacao](<https://data.worldbank.org/country/CUW>) | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominica](<https://data.worldbank.org/country/DMA>) | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Faroe Islands](<https://data.worldbank.org/country/FRO>) | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [French Polynesia](<https://data.worldbank.org/country/PYF>) | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Gibraltar](<https://data.worldbank.org/country/GIB>) | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Greenland](<https://data.worldbank.org/country/GRL>) | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| [Grenada](<https://data.worldbank.org/country/GRD>) | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| [Guam](<https://data.worldbank.org/country/GUM>) | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hong Kong SAR, China](<https://data.worldbank.org/country/HKG>) | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Isle of Man](<https://data.worldbank.org/country/IMN>) | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Kiribati](<https://data.worldbank.org/country/KIR>) | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| [Korea, Dem. People's Rep.](<https://data.worldbank.org/country/PRK>) | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Kosovo](<https://data.worldbank.org/country/XKX>) | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Liechtenstein](<https://data.worldbank.org/country/LIE>) | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Macao SAR, China](<https://data.worldbank.org/country/MAC>) | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Marshall Islands](<https://data.worldbank.org/country/MHL>) | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Micronesia, Fed. Sts.](<https://data.worldbank.org/country/FSM>) | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Naoero](<https://data.worldbank.org/country/NRU>) | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Caledonia](<https://data.worldbank.org/country/NCL>) | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Northern Mariana Islands](<https://data.worldbank.org/country/MNP>) | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Palau](<https://data.worldbank.org/country/PLW>) | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Samoa](<https://data.worldbank.org/country/WSM>) | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Seychelles](<https://data.worldbank.org/country/SYC>) | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Sint Maarten (Dutch part)](<https://data.worldbank.org/country/SXM>) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Kitts and Nevis](<https://data.worldbank.org/country/KNA>) | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Martin (French part)](<https://data.worldbank.org/country/MAF>) | Latin America & Caribbean | `MAF` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Tonga](<https://data.worldbank.org/country/TON>) | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Turks and Caicos Islands](<https://data.worldbank.org/country/TCA>) | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| [Tuvalu](<https://data.worldbank.org/country/TUV>) | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [Virgin Islands (U.S.)](<https://data.worldbank.org/country/VIR>) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| [West Bank and Gaza](<https://data.worldbank.org/country/PSE>) | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
 ## ETHANOL FLOW AND STOCK
 
 Weekly fuel ethanol output and ending stocks for the US and five supply districts, 2024 and 2025
@@ -726,15 +3064,474 @@ Weekly fuel ethanol output and ending stocks for the US and five supply district
 | [Rocky Mountain / PADD 4](<https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=W_EPOOXE_YOP_R40_MBBLD>) | United States | `padd4` | EIA / weekly ethanol / 2024-25 |
 | [West Coast / PADD 5](<https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=W_EPOOXE_YOP_R50_MBBLD>) | United States | `padd5` | EIA / weekly ethanol / 2024-25 |
 
+## FAULT GEOMETRY
+
+Rotate four multi-plane rupture models and inspect slip, rake and timing at the modeled centers
+
+**ARCHIVE · 4 choices** · `kind = "fault_geometry"` · `place = "seis"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Pazarcik](<https://earthquake.usgs.gov/product/finite-fault/us6000jllz_1/us/1676951251912/complete_inversion.fsp>) | Türkiye / 2023 | `seis` | USGS finite fault / 3 modeled planes / exact subfault centers. Depth positive down. Horizontal east and north in km. |
+| [Kaikoura](<https://earthquake.usgs.gov/product/finite-fault/us1000778i/us/1539813034137/complete_inversion.fsp>) | New Zealand / 2016 | `kaik` | USGS finite fault / 5 modeled planes / exact subfault centers. Depth positive down. Horizontal east and north in km. |
+| [Mandalay](<https://earthquake.usgs.gov/product/finite-fault/us7000pn9s_1/us/1766012962527/complete_inversion.fsp>) | Myanmar / 2025 | `mand` | USGS finite fault / 4 modeled planes / exact subfault centers. Depth positive down. Horizontal east and north in km. |
+| [Kamchatka](<https://earthquake.usgs.gov/product/finite-fault/us6000qw60_1/us/1763589364802/complete_inversion.fsp>) | Russia / 2025 | `kam` | USGS finite fault / 3 modeled planes / exact subfault centers. Depth positive down. Horizontal east and north in km. |
+
+## FINNISH PORTS
+
+Compare seven years of monthly foreign container traffic at nine Finnish ports
+
+**ARCHIVE · 9 choices** · `kind = "finnish_ports"` · `place = "fihel"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/uvliik/12iy.px>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Helsinki | Finland | `fihel` | Statistics Finland / 12iy / Foreign shipping, includes transit. Published monthly total can differ from imports plus exports by one TEU. |
+| Hanko | Finland | `fihko` | Statistics Finland / 12iy / Foreign shipping, includes transit. Published monthly total can differ from imports plus exports by one TEU. |
+| Kemi | Finland | `fikem` | Statistics Finland / 12iy / Foreign shipping, includes transit. Published monthly total can differ from imports plus exports by one TEU. |
+| Kokkola | Finland | `fikok` | Statistics Finland / 12iy / Foreign shipping, includes transit. Published monthly total can differ from imports plus exports by one TEU. |
+| Haminakotka | Finland | `fiktk` | Statistics Finland / 12iy / Foreign shipping, includes transit. Published monthly total can differ from imports plus exports by one TEU. |
+| Oulu | Finland | `fioul` | Statistics Finland / 12iy / Foreign shipping, includes transit. Published monthly total can differ from imports plus exports by one TEU. |
+| Rauma | Finland | `firau` | Statistics Finland / 12iy / Foreign shipping, includes transit. Published monthly total can differ from imports plus exports by one TEU. |
+| Turku | Finland | `fitku` | Statistics Finland / 12iy / Foreign shipping, includes transit. Published monthly total can differ from imports plus exports by one TEU. |
+| Tornio | Finland | `fitor` | Statistics Finland / 12iy / Foreign shipping, includes transit. Published monthly total can differ from imports plus exports by one TEU. |
+
+## FISHERIES
+
+Compare capture and farmed fisheries production and marine protection by economy
+
+**ARCHIVE · 216 choices** · `kind = "fisheries"` · `place = "NOR"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [American Samoa](<https://data.worldbank.org/country/ASM>) | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| [Andorra](<https://data.worldbank.org/country/AND>) | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Antigua and Barbuda](<https://data.worldbank.org/country/ATG>) | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Aruba](<https://data.worldbank.org/country/ABW>) | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bermuda](<https://data.worldbank.org/country/BMU>) | North America | `BMU` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [British Virgin Islands](<https://data.worldbank.org/country/VGB>) | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Cayman Islands](<https://data.worldbank.org/country/CYM>) | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Channel Islands](<https://data.worldbank.org/country/CHI>) | Europe & Central Asia | `CHI` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Curacao](<https://data.worldbank.org/country/CUW>) | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominica](<https://data.worldbank.org/country/DMA>) | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Faroe Islands](<https://data.worldbank.org/country/FRO>) | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [French Polynesia](<https://data.worldbank.org/country/PYF>) | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Gibraltar](<https://data.worldbank.org/country/GIB>) | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Greenland](<https://data.worldbank.org/country/GRL>) | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| [Grenada](<https://data.worldbank.org/country/GRD>) | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| [Guam](<https://data.worldbank.org/country/GUM>) | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hong Kong SAR, China](<https://data.worldbank.org/country/HKG>) | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Isle of Man](<https://data.worldbank.org/country/IMN>) | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Kiribati](<https://data.worldbank.org/country/KIR>) | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| [Korea, Dem. People's Rep.](<https://data.worldbank.org/country/PRK>) | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Liechtenstein](<https://data.worldbank.org/country/LIE>) | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Macao SAR, China](<https://data.worldbank.org/country/MAC>) | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Marshall Islands](<https://data.worldbank.org/country/MHL>) | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Micronesia, Fed. Sts.](<https://data.worldbank.org/country/FSM>) | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Monaco](<https://data.worldbank.org/country/MCO>) | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Naoero](<https://data.worldbank.org/country/NRU>) | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Caledonia](<https://data.worldbank.org/country/NCL>) | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Northern Mariana Islands](<https://data.worldbank.org/country/MNP>) | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Palau](<https://data.worldbank.org/country/PLW>) | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Samoa](<https://data.worldbank.org/country/WSM>) | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| [San Marino](<https://data.worldbank.org/country/SMR>) | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Seychelles](<https://data.worldbank.org/country/SYC>) | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Sint Maarten (Dutch part)](<https://data.worldbank.org/country/SXM>) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Kitts and Nevis](<https://data.worldbank.org/country/KNA>) | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Martin (French part)](<https://data.worldbank.org/country/MAF>) | Latin America & Caribbean | `MAF` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Tonga](<https://data.worldbank.org/country/TON>) | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Turks and Caicos Islands](<https://data.worldbank.org/country/TCA>) | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| [Tuvalu](<https://data.worldbank.org/country/TUV>) | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [Virgin Islands (U.S.)](<https://data.worldbank.org/country/VIR>) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| [West Bank and Gaza](<https://data.worldbank.org/country/PSE>) | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## FRESHWATER USE
+
+Examine water stress, internal freshwater, productivity and withdrawals by sector
+
+**ARCHIVE · 186 choices** · `kind = "water_use"` · `place = "EGY"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [Andorra](<https://data.worldbank.org/country/AND>) | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Antigua and Barbuda](<https://data.worldbank.org/country/ATG>) | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominica](<https://data.worldbank.org/country/DMA>) | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Grenada](<https://data.worldbank.org/country/GRD>) | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Korea, Dem. People's Rep.](<https://data.worldbank.org/country/PRK>) | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Monaco](<https://data.worldbank.org/country/MCO>) | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Naoero](<https://data.worldbank.org/country/NRU>) | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Seychelles](<https://data.worldbank.org/country/SYC>) | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Kitts and Nevis](<https://data.worldbank.org/country/KNA>) | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [West Bank and Gaza](<https://data.worldbank.org/country/PSE>) | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
 ## GAMMA LAB
 
-Hourly BfS ambient gamma measurements at individual stations, across Germany and in each state
+Hourly ambient gamma from German BfS stations and states or the Hong Kong Observatory network
 
-**FEED · 1578 choices** · `kind = "gamma_lab"` · `place = "de"`
+**FEED · 1579 choices** · `kind = "gamma_lab"` · `place = "de"`
 
 [Source notes and rebuild instructions](../src/providers/fixtures/gamma_lab/README.md) · [Index](#places)
-
-[Source for all locations](<https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json>)
 
 Select the nationwide group, a state or one station. Each reports hourly ambient gamma dose rate.
 
@@ -2318,6 +5115,7 @@ Select the nationwide group, a state or one station. Each reports hourly ambient
 | Sömmerda | Thüringen, Germany | `DEZ2573` |
 | Wurzbach | Thüringen, Germany | `DEZ2786` |
 | Wünschensuhl | Thüringen, Germany | `DEZ2886` |
+| Hong Kong | China | `hk` |
 
 ## GPS DISPLACEMENT REPLAY
 
@@ -2521,6 +5319,34 @@ Great Britain generation mix and regional carbon intensity forecasts in Britain 
 [grid_pulse-0]: <https://carbonintensity.org.uk/>
 [grid_pulse-1]: <https://www.energidataservice.dk/tso-electricity/CO2EmisProg>
 
+## GRID WEEK
+
+Trace the same week of output and storage in Britain, Germany and twelve French regions
+
+**ARCHIVE · 15 choices** · `kind = "grid_week"` · `place = "gb"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Great Britain / output](<https://api.neso.energy/dataset/88313ae5-94e4-4ddc-a790-593554d8c6b9/resource/f93d1835-75bc-43e5-84ad-12472b180a98/download/df_fuel_ckan.csv>) | July 2025 | `gb` | NESO / 14-20 July 2025. Storage is pumped output. Batteries belong to Other, outside these six fuel categories. |
+| [Great Britain / mix](<https://api.carbonintensity.org.uk/generation/2025-07-14T00:00Z/2025-07-21T00:00Z>) | July 2025 | `gb-share` | Carbon Intensity / 14-20 July 2025. Published national shares. Compare reported intervals. Sources classify embedded wind differently. |
+| [Île-de-France][grid_week-2] | July 2025 | `fr-11` | RTE / ODRÉ / France / 14-20 July 2025. Pumping and battery flows follow their reported signs. Zero-only series omitted. |
+| [Centre-Val de Loire][grid_week-2] | July 2025 | `fr-24` | RTE / ODRÉ / France / 14-20 July 2025. Pumping and battery flows follow their reported signs. Zero-only series omitted. |
+| [Bourgogne-Franche-Comté][grid_week-2] | July 2025 | `fr-27` | RTE / ODRÉ / France / 14-20 July 2025. Pumping and battery flows follow their reported signs. Zero-only series omitted. |
+| [Normandie][grid_week-2] | July 2025 | `fr-28` | RTE / ODRÉ / France / 14-20 July 2025. Pumping and battery flows follow their reported signs. Zero-only series omitted. |
+| [Hauts-de-France][grid_week-2] | July 2025 | `fr-32` | RTE / ODRÉ / France / 14-20 July 2025. Pumping and battery flows follow their reported signs. Zero-only series omitted. |
+| [Grand Est][grid_week-2] | July 2025 | `fr-44` | RTE / ODRÉ / France / 14-20 July 2025. Pumping and battery flows follow their reported signs. Zero-only series omitted. |
+| [Pays de la Loire][grid_week-2] | July 2025 | `fr-52` | RTE / ODRÉ / France / 14-20 July 2025. Pumping and battery flows follow their reported signs. Zero-only series omitted. |
+| [Bretagne][grid_week-2] | July 2025 | `fr-53` | RTE / ODRÉ / France / 14-20 July 2025. Pumping and battery flows follow their reported signs. Zero-only series omitted. |
+| [Nouvelle-Aquitaine][grid_week-2] | July 2025 | `fr-75` | RTE / ODRÉ / France / 14-20 July 2025. Pumping and battery flows follow their reported signs. Zero-only series omitted. |
+| [Occitanie][grid_week-2] | July 2025 | `fr-76` | RTE / ODRÉ / France / 14-20 July 2025. Pumping and battery flows follow their reported signs. Zero-only series omitted. |
+| [Auvergne-Rhône-Alpes][grid_week-2] | July 2025 | `fr-84` | RTE / ODRÉ / France / 14-20 July 2025. Pumping and battery flows follow their reported signs. Zero-only series omitted. |
+| [Provence-Alpes-Côte d'Azur][grid_week-2] | July 2025 | `fr-93` | RTE / ODRÉ / France / 14-20 July 2025. Pumping and battery flows follow their reported signs. Zero-only series omitted. |
+| [Germany / output](<https://www.smard.de/home/downloadcenter/download-marktdaten/>) | July 2025 | `de` | Bundesnetzagentur / SMARD / 14-20 July 2025. Energy per 15 minutes. Other pages may report MW or shares. |
+
+[grid_week-2]: <https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-regional-cons-def/exports/json?where=date_heure%20%3E%3D%20date'2025-07-14T00%3A00%3A00Z'%20AND%20date_heure%20%3C%20date'2025-07-21T00%3A00%3A00Z'>
+
 ## HARBOR BASIN
 
 Harbor traffic in Finland and Norway from Fintraffic and Kystverket AIS reports
@@ -2551,6 +5377,721 @@ Harbor traffic in Finland and Norway from Fintraffic and Kystverket AIS reports
 [harbor_clockwork-1]: <https://kystdatahuset.kystverket.no/ws/api/ais/realtime/geojson>
 [harbor_clockwork-0]: <https://www.digitraffic.fi/en/marine-traffic/>
 
+## HEALTH ATLAS
+
+Track life expectancy at birth, infant and child mortality and health spending by economy
+
+**ARCHIVE · 217 choices** · `kind = "health_atlas"` · `place = "JPN"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [American Samoa](<https://data.worldbank.org/country/ASM>) | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| [Andorra](<https://data.worldbank.org/country/AND>) | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Antigua and Barbuda](<https://data.worldbank.org/country/ATG>) | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Aruba](<https://data.worldbank.org/country/ABW>) | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bermuda](<https://data.worldbank.org/country/BMU>) | North America | `BMU` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [British Virgin Islands](<https://data.worldbank.org/country/VGB>) | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Cayman Islands](<https://data.worldbank.org/country/CYM>) | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Channel Islands](<https://data.worldbank.org/country/CHI>) | Europe & Central Asia | `CHI` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Curacao](<https://data.worldbank.org/country/CUW>) | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominica](<https://data.worldbank.org/country/DMA>) | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Faroe Islands](<https://data.worldbank.org/country/FRO>) | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [French Polynesia](<https://data.worldbank.org/country/PYF>) | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Gibraltar](<https://data.worldbank.org/country/GIB>) | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Greenland](<https://data.worldbank.org/country/GRL>) | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| [Grenada](<https://data.worldbank.org/country/GRD>) | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| [Guam](<https://data.worldbank.org/country/GUM>) | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hong Kong SAR, China](<https://data.worldbank.org/country/HKG>) | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Isle of Man](<https://data.worldbank.org/country/IMN>) | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Kiribati](<https://data.worldbank.org/country/KIR>) | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| [Korea, Dem. People's Rep.](<https://data.worldbank.org/country/PRK>) | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Kosovo](<https://data.worldbank.org/country/XKX>) | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Liechtenstein](<https://data.worldbank.org/country/LIE>) | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Macao SAR, China](<https://data.worldbank.org/country/MAC>) | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Marshall Islands](<https://data.worldbank.org/country/MHL>) | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Micronesia, Fed. Sts.](<https://data.worldbank.org/country/FSM>) | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Monaco](<https://data.worldbank.org/country/MCO>) | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Naoero](<https://data.worldbank.org/country/NRU>) | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Caledonia](<https://data.worldbank.org/country/NCL>) | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Northern Mariana Islands](<https://data.worldbank.org/country/MNP>) | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Palau](<https://data.worldbank.org/country/PLW>) | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Samoa](<https://data.worldbank.org/country/WSM>) | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| [San Marino](<https://data.worldbank.org/country/SMR>) | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Seychelles](<https://data.worldbank.org/country/SYC>) | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Sint Maarten (Dutch part)](<https://data.worldbank.org/country/SXM>) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Kitts and Nevis](<https://data.worldbank.org/country/KNA>) | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Martin (French part)](<https://data.worldbank.org/country/MAF>) | Latin America & Caribbean | `MAF` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Tonga](<https://data.worldbank.org/country/TON>) | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Turks and Caicos Islands](<https://data.worldbank.org/country/TCA>) | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| [Tuvalu](<https://data.worldbank.org/country/TUV>) | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [Virgin Islands (U.S.)](<https://data.worldbank.org/country/VIR>) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| [West Bank and Gaza](<https://data.worldbank.org/country/PSE>) | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## INTERNATIONAL TOURISM
+
+Compare historical UN Tourism visits and spending through 2020
+
+**ARCHIVE · 208 choices** · `kind = "international_tourism"` · `place = "FRA"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/ST.INT.ARVL>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| France | Europe & Central Asia | `FRA` | WDI |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | WDI |
+| Albania | Europe & Central Asia | `ALB` | WDI |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | WDI |
+| American Samoa | East Asia & Pacific | `ASM` | WDI |
+| Andorra | Europe & Central Asia | `AND` | WDI |
+| Angola | Sub-Saharan Africa | `AGO` | WDI |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | WDI |
+| Argentina | Latin America & Caribbean | `ARG` | WDI |
+| Armenia | Europe & Central Asia | `ARM` | WDI |
+| Aruba | Latin America & Caribbean | `ABW` | WDI |
+| Australia | East Asia & Pacific | `AUS` | WDI |
+| Austria | Europe & Central Asia | `AUT` | WDI |
+| Azerbaijan | Europe & Central Asia | `AZE` | WDI |
+| Bahamas, The | Latin America & Caribbean | `BHS` | WDI |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | WDI |
+| Bangladesh | South Asia | `BGD` | WDI |
+| Barbados | Latin America & Caribbean | `BRB` | WDI |
+| Belarus | Europe & Central Asia | `BLR` | WDI |
+| Belgium | Europe & Central Asia | `BEL` | WDI |
+| Belize | Latin America & Caribbean | `BLZ` | WDI |
+| Benin | Sub-Saharan Africa | `BEN` | WDI |
+| Bermuda | North America | `BMU` | WDI |
+| Bhutan | South Asia | `BTN` | WDI |
+| Bolivia | Latin America & Caribbean | `BOL` | WDI |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | WDI |
+| Botswana | Sub-Saharan Africa | `BWA` | WDI |
+| Brazil | Latin America & Caribbean | `BRA` | WDI |
+| British Virgin Islands | Latin America & Caribbean | `VGB` | WDI |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | WDI |
+| Bulgaria | Europe & Central Asia | `BGR` | WDI |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | WDI |
+| Burundi | Sub-Saharan Africa | `BDI` | WDI |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | WDI |
+| Cambodia | East Asia & Pacific | `KHM` | WDI |
+| Cameroon | Sub-Saharan Africa | `CMR` | WDI |
+| Canada | North America | `CAN` | WDI |
+| Cayman Islands | Latin America & Caribbean | `CYM` | WDI |
+| Central African Republic | Sub-Saharan Africa | `CAF` | WDI |
+| Chad | Sub-Saharan Africa | `TCD` | WDI |
+| Chile | Latin America & Caribbean | `CHL` | WDI |
+| China | East Asia & Pacific | `CHN` | WDI |
+| Colombia | Latin America & Caribbean | `COL` | WDI |
+| Comoros | Sub-Saharan Africa | `COM` | WDI |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | WDI |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | WDI |
+| Costa Rica | Latin America & Caribbean | `CRI` | WDI |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | WDI |
+| Croatia | Europe & Central Asia | `HRV` | WDI |
+| Cuba | Latin America & Caribbean | `CUB` | WDI |
+| Curacao | Latin America & Caribbean | `CUW` | WDI |
+| Cyprus | Europe & Central Asia | `CYP` | WDI |
+| Czechia | Europe & Central Asia | `CZE` | WDI |
+| Denmark | Europe & Central Asia | `DNK` | WDI |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | WDI |
+| Dominica | Latin America & Caribbean | `DMA` | WDI |
+| Dominican Republic | Latin America & Caribbean | `DOM` | WDI |
+| Ecuador | Latin America & Caribbean | `ECU` | WDI |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | WDI |
+| El Salvador | Latin America & Caribbean | `SLV` | WDI |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | WDI |
+| Eritrea | Sub-Saharan Africa | `ERI` | WDI |
+| Estonia | Europe & Central Asia | `EST` | WDI |
+| Eswatini | Sub-Saharan Africa | `SWZ` | WDI |
+| Ethiopia | Sub-Saharan Africa | `ETH` | WDI |
+| Fiji | East Asia & Pacific | `FJI` | WDI |
+| Finland | Europe & Central Asia | `FIN` | WDI |
+| French Polynesia | East Asia & Pacific | `PYF` | WDI |
+| Gabon | Sub-Saharan Africa | `GAB` | WDI |
+| Gambia, The | Sub-Saharan Africa | `GMB` | WDI |
+| Georgia | Europe & Central Asia | `GEO` | WDI |
+| Germany | Europe & Central Asia | `DEU` | WDI |
+| Ghana | Sub-Saharan Africa | `GHA` | WDI |
+| Greece | Europe & Central Asia | `GRC` | WDI |
+| Grenada | Latin America & Caribbean | `GRD` | WDI |
+| Guam | East Asia & Pacific | `GUM` | WDI |
+| Guatemala | Latin America & Caribbean | `GTM` | WDI |
+| Guinea | Sub-Saharan Africa | `GIN` | WDI |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | WDI |
+| Guyana | Latin America & Caribbean | `GUY` | WDI |
+| Haiti | Latin America & Caribbean | `HTI` | WDI |
+| Honduras | Latin America & Caribbean | `HND` | WDI |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | WDI |
+| Hungary | Europe & Central Asia | `HUN` | WDI |
+| Iceland | Europe & Central Asia | `ISL` | WDI |
+| India | South Asia | `IND` | WDI |
+| Indonesia | East Asia & Pacific | `IDN` | WDI |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | WDI |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | WDI |
+| Ireland | Europe & Central Asia | `IRL` | WDI |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | WDI |
+| Italy | Europe & Central Asia | `ITA` | WDI |
+| Jamaica | Latin America & Caribbean | `JAM` | WDI |
+| Japan | East Asia & Pacific | `JPN` | WDI |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | WDI |
+| Kazakhstan | Europe & Central Asia | `KAZ` | WDI |
+| Kenya | Sub-Saharan Africa | `KEN` | WDI |
+| Kiribati | East Asia & Pacific | `KIR` | WDI |
+| Korea, Rep. | East Asia & Pacific | `KOR` | WDI |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | WDI |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | WDI |
+| Lao PDR | East Asia & Pacific | `LAO` | WDI |
+| Latvia | Europe & Central Asia | `LVA` | WDI |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | WDI |
+| Lesotho | Sub-Saharan Africa | `LSO` | WDI |
+| Liberia | Sub-Saharan Africa | `LBR` | WDI |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | WDI |
+| Liechtenstein | Europe & Central Asia | `LIE` | WDI |
+| Lithuania | Europe & Central Asia | `LTU` | WDI |
+| Luxembourg | Europe & Central Asia | `LUX` | WDI |
+| Macao SAR, China | East Asia & Pacific | `MAC` | WDI |
+| Madagascar | Sub-Saharan Africa | `MDG` | WDI |
+| Malawi | Sub-Saharan Africa | `MWI` | WDI |
+| Malaysia | East Asia & Pacific | `MYS` | WDI |
+| Maldives | South Asia | `MDV` | WDI |
+| Mali | Sub-Saharan Africa | `MLI` | WDI |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | WDI |
+| Marshall Islands | East Asia & Pacific | `MHL` | WDI |
+| Mauritania | Sub-Saharan Africa | `MRT` | WDI |
+| Mauritius | Sub-Saharan Africa | `MUS` | WDI |
+| Mexico | Latin America & Caribbean | `MEX` | WDI |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | WDI |
+| Moldova | Europe & Central Asia | `MDA` | WDI |
+| Monaco | Europe & Central Asia | `MCO` | WDI |
+| Mongolia | East Asia & Pacific | `MNG` | WDI |
+| Montenegro | Europe & Central Asia | `MNE` | WDI |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | WDI |
+| Mozambique | Sub-Saharan Africa | `MOZ` | WDI |
+| Myanmar | East Asia & Pacific | `MMR` | WDI |
+| Namibia | Sub-Saharan Africa | `NAM` | WDI |
+| Naoero | East Asia & Pacific | `NRU` | WDI |
+| Nepal | South Asia | `NPL` | WDI |
+| Netherlands | Europe & Central Asia | `NLD` | WDI |
+| New Caledonia | East Asia & Pacific | `NCL` | WDI |
+| New Zealand | East Asia & Pacific | `NZL` | WDI |
+| Nicaragua | Latin America & Caribbean | `NIC` | WDI |
+| Niger | Sub-Saharan Africa | `NER` | WDI |
+| Nigeria | Sub-Saharan Africa | `NGA` | WDI |
+| North Macedonia | Europe & Central Asia | `MKD` | WDI |
+| Northern Mariana Islands | East Asia & Pacific | `MNP` | WDI |
+| Norway | Europe & Central Asia | `NOR` | WDI |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | WDI |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | WDI |
+| Palau | East Asia & Pacific | `PLW` | WDI |
+| Panama | Latin America & Caribbean | `PAN` | WDI |
+| Papua New Guinea | East Asia & Pacific | `PNG` | WDI |
+| Paraguay | Latin America & Caribbean | `PRY` | WDI |
+| Peru | Latin America & Caribbean | `PER` | WDI |
+| Philippines | East Asia & Pacific | `PHL` | WDI |
+| Poland | Europe & Central Asia | `POL` | WDI |
+| Portugal | Europe & Central Asia | `PRT` | WDI |
+| Puerto Rico (US) | Latin America & Caribbean | `PRI` | WDI |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | WDI |
+| Romania | Europe & Central Asia | `ROU` | WDI |
+| Russian Federation | Europe & Central Asia | `RUS` | WDI |
+| Rwanda | Sub-Saharan Africa | `RWA` | WDI |
+| Samoa | East Asia & Pacific | `WSM` | WDI |
+| San Marino | Europe & Central Asia | `SMR` | WDI |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | WDI |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | WDI |
+| Senegal | Sub-Saharan Africa | `SEN` | WDI |
+| Serbia | Europe & Central Asia | `SRB` | WDI |
+| Seychelles | Sub-Saharan Africa | `SYC` | WDI |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | WDI |
+| Singapore | East Asia & Pacific | `SGP` | WDI |
+| Sint Maarten (Dutch part) | Latin America & Caribbean | `SXM` | WDI |
+| Slovak Republic | Europe & Central Asia | `SVK` | WDI |
+| Slovenia | Europe & Central Asia | `SVN` | WDI |
+| Solomon Islands | East Asia & Pacific | `SLB` | WDI |
+| South Africa | Sub-Saharan Africa | `ZAF` | WDI |
+| South Sudan | Sub-Saharan Africa | `SSD` | WDI |
+| Spain | Europe & Central Asia | `ESP` | WDI |
+| Sri Lanka | South Asia | `LKA` | WDI |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | WDI |
+| St. Lucia | Latin America & Caribbean | `LCA` | WDI |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | WDI |
+| Sudan | Sub-Saharan Africa | `SDN` | WDI |
+| Suriname | Latin America & Caribbean | `SUR` | WDI |
+| Sweden | Europe & Central Asia | `SWE` | WDI |
+| Switzerland | Europe & Central Asia | `CHE` | WDI |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | WDI |
+| Tajikistan | Europe & Central Asia | `TJK` | WDI |
+| Tanzania | Sub-Saharan Africa | `TZA` | WDI |
+| Thailand | East Asia & Pacific | `THA` | WDI |
+| Timor-Leste | East Asia & Pacific | `TLS` | WDI |
+| Togo | Sub-Saharan Africa | `TGO` | WDI |
+| Tonga | East Asia & Pacific | `TON` | WDI |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | WDI |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | WDI |
+| Turkiye | Europe & Central Asia | `TUR` | WDI |
+| Turkmenistan | Europe & Central Asia | `TKM` | WDI |
+| Turks and Caicos Islands | Latin America & Caribbean | `TCA` | WDI |
+| Tuvalu | East Asia & Pacific | `TUV` | WDI |
+| Uganda | Sub-Saharan Africa | `UGA` | WDI |
+| Ukraine | Europe & Central Asia | `UKR` | WDI |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | WDI |
+| United Kingdom | Europe & Central Asia | `GBR` | WDI |
+| United States | North America | `USA` | WDI |
+| Uruguay | Latin America & Caribbean | `URY` | WDI |
+| Uzbekistan | Europe & Central Asia | `UZB` | WDI |
+| Vanuatu | East Asia & Pacific | `VUT` | WDI |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | WDI |
+| Viet Nam | East Asia & Pacific | `VNM` | WDI |
+| Virgin Islands (U.S.) | Latin America & Caribbean | `VIR` | WDI |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | WDI |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | WDI |
+| Zambia | Sub-Saharan Africa | `ZMB` | WDI |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | WDI |
+
+## ISLAND SOIL
+
+Compare island soil moisture at measured depths from two to forty inches
+
+**ARCHIVE · 11 choices** · `kind = "island_soil"` · `place = "scan-2066"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Combate](<https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=2066:PR:SCAN&elements=SMS:-2,SMS:-4,SMS:-8,SMS:-20,SMS:-40&duration=DAILY&beginDate=2025-01-01&endDate=2025-12-31>) | PR | `scan-2066` | USDA NRCS / 2066:PR:SCAN / Daily soil moisture at sensor depth in inches / 2025 local station days. No gap filling. |
+| [Corozal](<https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=2188:PR:SCAN&elements=SMS:-2,SMS:-4,SMS:-8,SMS:-20,SMS:-40&duration=DAILY&beginDate=2025-01-01&endDate=2025-12-31>) | PR | `scan-2188` | USDA NRCS / 2188:PR:SCAN / Daily soil moisture at sensor depth in inches / 2025 local station days. No gap filling. |
+| [Guilarte Forest](<https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=2045:PR:SCAN&elements=SMS:-2,SMS:-4,SMS:-8,SMS:-20,SMS:-40&duration=DAILY&beginDate=2025-01-01&endDate=2025-12-31>) | PR | `scan-2045` | USDA NRCS / 2045:PR:SCAN / Daily soil moisture at sensor depth in inches / 2025 local station days. No gap filling. |
+| [Isabela](<https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=2052:PR:SCAN&elements=SMS:-2,SMS:-4,SMS:-8,SMS:-20,SMS:-40&duration=DAILY&beginDate=2025-01-01&endDate=2025-12-31>) | PR | `scan-2052` | USDA NRCS / 2052:PR:SCAN / Daily soil moisture at sensor depth in inches / 2025 local station days. No gap filling. |
+| [Kukuihaele](<https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=2097:HI:SCAN&elements=SMS:-2,SMS:-4,SMS:-8,SMS:-20,SMS:-40&duration=DAILY&beginDate=2025-01-01&endDate=2025-12-31>) | HI | `scan-2097` | USDA NRCS / 2097:HI:SCAN / Daily soil moisture at sensor depth in inches / 2025 local station days. No gap filling. |
+| [Mana House](<https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=2102:HI:SCAN&elements=SMS:-2,SMS:-4,SMS:-8,SMS:-20,SMS:-40&duration=DAILY&beginDate=2025-01-01&endDate=2025-12-31>) | HI | `scan-2102` | USDA NRCS / 2102:HI:SCAN / Daily soil moisture at sensor depth in inches / 2025 local station days. No gap filling. |
+| [Maricao Forest](<https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=15:PR:SCAN&elements=SMS:-2,SMS:-4,SMS:-8,SMS:-20,SMS:-40&duration=DAILY&beginDate=2025-01-01&endDate=2025-12-31>) | PR | `scan-15` | USDA NRCS / 15:PR:SCAN / Daily soil moisture at sensor depth in inches / 2025 local station days. No gap filling. |
+| [Miradero](<https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=2232:PR:SCAN&elements=SMS:-2,SMS:-4,SMS:-8,SMS:-20,SMS:-40&duration=DAILY&beginDate=2025-01-01&endDate=2025-12-31>) | PR | `scan-2232` | USDA NRCS / 2232:PR:SCAN / Daily soil moisture at sensor depth in inches / 2025 local station days. No gap filling. |
+| [Puuwai Ranch](<https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=2238:HI:SCAN&elements=SMS:-2,SMS:-4,SMS:-8,SMS:-20,SMS:-40&duration=DAILY&beginDate=2025-01-01&endDate=2025-12-31>) | HI | `scan-2238` | USDA NRCS / 2238:HI:SCAN / Daily soil moisture at sensor depth in inches / 2025 local station days. No gap filling. |
+| [Silver Sword](<https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=2101:HI:SCAN&elements=SMS:-2,SMS:-4,SMS:-8,SMS:-20,SMS:-40&duration=DAILY&beginDate=2025-01-01&endDate=2025-12-31>) | HI | `scan-2101` | USDA NRCS / 2101:HI:SCAN / Daily soil moisture at sensor depth in inches / 2025 local station days. No gap filling. |
+| [Waimea Plain](<https://wcc.sc.egov.usda.gov/awdbRestApi/services/v1/data?stationTriplets=2099:HI:SCAN&elements=SMS:-2,SMS:-4,SMS:-8,SMS:-20,SMS:-40&duration=DAILY&beginDate=2025-01-01&endDate=2025-12-31>) | HI | `scan-2099` | USDA NRCS / 2099:HI:SCAN / Daily soil moisture at sensor depth in inches / 2025 local station days. No gap filling. |
+
+## LAKE SEASONS
+
+Read basin peak weeks and compare daily temperatures and ice across six lakes
+
+**ARCHIVE · 4 choices** · `kind = "lake_seasons"` · `place = "basin"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Great Lakes / winter peaks](<https://www.canada.ca/en/environment-climate-change/services/ice-forecasts-observations/latest-conditions/climatology/great-lakes-coverage-graph-1972-2016.html>) | 1972-2020 | `basin` | Canadian Ice Service / Peak week by winter. Published total concentration. Dates identify peak weeks rather than daily extremes. |
+| [Surface temperatures](<https://apps.glerl.noaa.gov/coastwatch/ftp/glsea/avgtemps/2013/glsea-temps2013_1024.dat>) | 2013 | `glsea-2013` | NOAA GLSEA / Lakewide daily surface estimates. Common temperature scale. No overlap with the February replays. |
+| [Six lakes / February 2014][lake_seasons-2] | Great Lakes | `six-2014` | NOAA GLERL / Published lake percentages. Each basin has its own water area. No unweighted basin average. |
+| [Six lakes / February 2024][lake_seasons-2] | Great Lakes | `six-2024` | NOAA GLERL / Published lake percentages. Each basin has its own water area. No unweighted basin average. |
+
+[lake_seasons-2]: <https://doi.org/10.7265/krkb-f591>
+
+## LAND AND FOOD
+
+Follow forest cover, farmland, cereal yields, food and crop production and protected areas
+
+**ARCHIVE · 216 choices** · `kind = "land_use"` · `place = "BRA"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [American Samoa](<https://data.worldbank.org/country/ASM>) | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| [Andorra](<https://data.worldbank.org/country/AND>) | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Antigua and Barbuda](<https://data.worldbank.org/country/ATG>) | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Aruba](<https://data.worldbank.org/country/ABW>) | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bermuda](<https://data.worldbank.org/country/BMU>) | North America | `BMU` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [British Virgin Islands](<https://data.worldbank.org/country/VGB>) | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Cayman Islands](<https://data.worldbank.org/country/CYM>) | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Channel Islands](<https://data.worldbank.org/country/CHI>) | Europe & Central Asia | `CHI` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Curacao](<https://data.worldbank.org/country/CUW>) | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominica](<https://data.worldbank.org/country/DMA>) | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Faroe Islands](<https://data.worldbank.org/country/FRO>) | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [French Polynesia](<https://data.worldbank.org/country/PYF>) | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Gibraltar](<https://data.worldbank.org/country/GIB>) | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Greenland](<https://data.worldbank.org/country/GRL>) | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| [Grenada](<https://data.worldbank.org/country/GRD>) | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| [Guam](<https://data.worldbank.org/country/GUM>) | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hong Kong SAR, China](<https://data.worldbank.org/country/HKG>) | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Isle of Man](<https://data.worldbank.org/country/IMN>) | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Kiribati](<https://data.worldbank.org/country/KIR>) | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| [Korea, Dem. People's Rep.](<https://data.worldbank.org/country/PRK>) | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Liechtenstein](<https://data.worldbank.org/country/LIE>) | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Macao SAR, China](<https://data.worldbank.org/country/MAC>) | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Marshall Islands](<https://data.worldbank.org/country/MHL>) | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Micronesia, Fed. Sts.](<https://data.worldbank.org/country/FSM>) | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Monaco](<https://data.worldbank.org/country/MCO>) | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Naoero](<https://data.worldbank.org/country/NRU>) | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Caledonia](<https://data.worldbank.org/country/NCL>) | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Northern Mariana Islands](<https://data.worldbank.org/country/MNP>) | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Palau](<https://data.worldbank.org/country/PLW>) | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Samoa](<https://data.worldbank.org/country/WSM>) | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| [San Marino](<https://data.worldbank.org/country/SMR>) | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Seychelles](<https://data.worldbank.org/country/SYC>) | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Sint Maarten (Dutch part)](<https://data.worldbank.org/country/SXM>) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Kitts and Nevis](<https://data.worldbank.org/country/KNA>) | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Martin (French part)](<https://data.worldbank.org/country/MAF>) | Latin America & Caribbean | `MAF` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Tonga](<https://data.worldbank.org/country/TON>) | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Turks and Caicos Islands](<https://data.worldbank.org/country/TCA>) | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| [Tuvalu](<https://data.worldbank.org/country/TUV>) | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [Virgin Islands (U.S.)](<https://data.worldbank.org/country/VIR>) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| [West Bank and Gaza](<https://data.worldbank.org/country/PSE>) | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
 ## MAGNETOMETERS
 
 One-minute USGS magnetic field observations in groups of three, with vector paths and changes in nT/min
@@ -2568,6 +6109,247 @@ One-minute USGS magnetic field observations in groups of three, with vector path
 | Sitka / Newport / Fresno | Alaska to California, US | `pacific-coast` | SIT NEW FRN / USGS 1-min XYZ / May 10-11, 2024 demo |
 | Fredericksburg / Stennis / San Juan | Virginia to Puerto Rico, US | `eastern` | FRD BSL SJG / USGS 1-min XYZ / May 10-11, 2024 demo |
 | Shumagin / Honolulu / Guam | Pacific islands, US | `pacific-islands` | SHU HON GUA / USGS 1-min XYZ / May 10-11, 2024 demo lacks HON |
+
+## MIGRATION SEASONS
+
+Compare two days of bird density and radar coverage at five European stations
+
+**ARCHIVE · 5 choices** · `kind = "migration_seasons"` · `place = "bejab"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [BEJAB](<https://aloftdata.s3-eu-west-1.amazonaws.com/baltrad/daily/bejab/2020/bejab_vpts_20200820.csv>) | Europe / 2020 | `bejab` | Aloft / BALTRAD / Two sample days. Mean estimated density requires all ten 200 m layers from 800-2800 m. Coverage counts layers. |
+| [BEWID](<https://aloftdata.s3-eu-west-1.amazonaws.com/baltrad/daily/bewid/2020/bewid_vpts_20200820.csv>) | Europe / 2020 | `bewid` | Aloft / BALTRAD / Two sample days. Mean estimated density requires all ten 200 m layers from 800-2800 m. Coverage counts layers. |
+| [FIVAN](<https://aloftdata.s3-eu-west-1.amazonaws.com/baltrad/daily/fivan/2020/fivan_vpts_20200820.csv>) | Europe / 2020 | `fivan` | Aloft / BALTRAD / Two sample days. Mean estimated density requires all ten 200 m layers from 800-2800 m. Coverage counts layers. |
+| [NLDHL](<https://aloftdata.s3-eu-west-1.amazonaws.com/baltrad/daily/nldhl/2020/nldhl_vpts_20200820.csv>) | Europe / 2020 | `nldhl` | Aloft / BALTRAD / Two sample days. Mean estimated density requires all ten 200 m layers from 800-2800 m. Coverage counts layers. |
+| [FRBOR](<https://aloftdata.s3-eu-west-1.amazonaws.com/baltrad/daily/frbor/2020/frbor_vpts_20200820.csv>) | Europe / 2020 | `frbor` | Aloft / BALTRAD / Two sample days. Mean estimated density requires all ten 200 m layers from 800-2800 m. Coverage counts layers. |
+
+## NATIONAL ACCOUNTS
+
+Compare GDP growth, inflation, trade and the contributions of agriculture, industry and services
+
+**ARCHIVE · 214 choices** · `kind = "national_accounts"` · `place = "USA"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [American Samoa](<https://data.worldbank.org/country/ASM>) | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| [Andorra](<https://data.worldbank.org/country/AND>) | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Antigua and Barbuda](<https://data.worldbank.org/country/ATG>) | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Aruba](<https://data.worldbank.org/country/ABW>) | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bermuda](<https://data.worldbank.org/country/BMU>) | North America | `BMU` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Cayman Islands](<https://data.worldbank.org/country/CYM>) | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Channel Islands](<https://data.worldbank.org/country/CHI>) | Europe & Central Asia | `CHI` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Curacao](<https://data.worldbank.org/country/CUW>) | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominica](<https://data.worldbank.org/country/DMA>) | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Faroe Islands](<https://data.worldbank.org/country/FRO>) | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [French Polynesia](<https://data.worldbank.org/country/PYF>) | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Greenland](<https://data.worldbank.org/country/GRL>) | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| [Grenada](<https://data.worldbank.org/country/GRD>) | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| [Guam](<https://data.worldbank.org/country/GUM>) | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hong Kong SAR, China](<https://data.worldbank.org/country/HKG>) | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Isle of Man](<https://data.worldbank.org/country/IMN>) | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Kiribati](<https://data.worldbank.org/country/KIR>) | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Kosovo](<https://data.worldbank.org/country/XKX>) | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Liechtenstein](<https://data.worldbank.org/country/LIE>) | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Macao SAR, China](<https://data.worldbank.org/country/MAC>) | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Marshall Islands](<https://data.worldbank.org/country/MHL>) | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Micronesia, Fed. Sts.](<https://data.worldbank.org/country/FSM>) | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Monaco](<https://data.worldbank.org/country/MCO>) | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Naoero](<https://data.worldbank.org/country/NRU>) | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Caledonia](<https://data.worldbank.org/country/NCL>) | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Northern Mariana Islands](<https://data.worldbank.org/country/MNP>) | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Palau](<https://data.worldbank.org/country/PLW>) | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Samoa](<https://data.worldbank.org/country/WSM>) | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| [San Marino](<https://data.worldbank.org/country/SMR>) | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Seychelles](<https://data.worldbank.org/country/SYC>) | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Sint Maarten (Dutch part)](<https://data.worldbank.org/country/SXM>) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Kitts and Nevis](<https://data.worldbank.org/country/KNA>) | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Martin (French part)](<https://data.worldbank.org/country/MAF>) | Latin America & Caribbean | `MAF` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Tonga](<https://data.worldbank.org/country/TON>) | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Turks and Caicos Islands](<https://data.worldbank.org/country/TCA>) | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| [Tuvalu](<https://data.worldbank.org/country/TUV>) | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [Virgin Islands (U.S.)](<https://data.worldbank.org/country/VIR>) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| [West Bank and Gaza](<https://data.worldbank.org/country/PSE>) | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
 
 ## NIGHT MIGRATION RADAR
 
@@ -2634,7 +6416,7 @@ Aloft bird migration profiles from European weather radars on two nights in Octo
 
 Live commercial AIS in Norway and Finland, plus recorded US coastal and Great Lakes vessel traffic
 
-**MIXED · 27 choices** · `kind = "ocean_cargo"` · `place = "north-sea"`
+**MIXED · 40 choices** · `kind = "ocean_cargo"` · `place = "north-sea"`
 
 [Source notes and rebuild instructions](../src/providers/fixtures/ocean_ais/README.md) · [Index](#places)
 
@@ -2667,6 +6449,19 @@ Live commercial AIS in Norway and Finland, plus recorded US coastal and Great La
 | [Mobile Bay][ocean_cargo-1] | Alabama · US | `mobile` | **ARCHIVE** · NOAA AIS replay · 2025-01-15 |
 | [Jacksonville][ocean_cargo-1] | Florida · US | `jacksonville` | **ARCHIVE** · NOAA AIS replay · 2025-01-15 |
 | [Corpus Christi][ocean_cargo-1] | Texas · US | `corpus-christi` | **ARCHIVE** · NOAA AIS replay · 2025-01-15 |
+| [Lake Michigan / July][ocean_cargo-1] | Great Lakes · US | `michigan-summer` | **ARCHIVE** · NOAA AIS replay · 2025-07-15 |
+| [Lake Ontario / July][ocean_cargo-1] | US / Canada | `ontario-summer` | **ARCHIVE** · NOAA AIS replay · 2025-07-15 |
+| [Mackinac / July][ocean_cargo-1] | Michigan · US | `mackinac-summer` | **ARCHIVE** · NOAA AIS replay · 2025-07-15 |
+| [Detroit River / July][ocean_cargo-1] | US / Canada | `detroit-summer` | **ARCHIVE** · NOAA AIS replay · 2025-07-15 |
+| [Lake Superior / July][ocean_cargo-1] | Great Lakes · US / Canada | `superior-summer` | **ARCHIVE** · NOAA AIS replay · 2025-07-15 |
+| [Lake Erie / July][ocean_cargo-1] | US / Canada | `erie-summer` | **ARCHIVE** · NOAA AIS replay · 2025-07-15 |
+| [Lake Huron / July][ocean_cargo-1] | US / Canada | `huron-summer` | **ARCHIVE** · NOAA AIS replay · 2025-07-15 |
+| [Calcasieu / July][ocean_cargo-1] | Louisiana · US | `canal-summer` | **ARCHIVE** · NOAA AIS replay · 2025-07-15 |
+| [Mississippi Sound / July][ocean_cargo-1] | Mississippi · US | `anchor-summer` | **ARCHIVE** · NOAA AIS replay · 2025-07-15 |
+| [Port Fourchon / July][ocean_cargo-1] | Louisiana · US | `port-fourchon-summer` | **ARCHIVE** · NOAA AIS replay · 2025-07-15 |
+| [Sabine Pass / July][ocean_cargo-1] | Texas · US | `sabine-summer` | **ARCHIVE** · NOAA AIS replay · 2025-07-15 |
+| [Tampa Bay / July][ocean_cargo-1] | Florida · US | `tampa-summer` | **ARCHIVE** · NOAA AIS replay · 2025-07-15 |
+| [Puerto Rico / July][ocean_cargo-1] | Caribbean · US | `puerto-rico-summer` | **ARCHIVE** · NOAA AIS replay · 2025-07-15 |
 
 [ocean_cargo-1]: <https://coast.noaa.gov/accessais/>
 [ocean_cargo-0]: <https://kystdatahuset.kystverket.no/ws/api/ais/realtime/geojson>
@@ -2738,6 +6533,66 @@ NOAA Global Drifter Program regional tracks, a 3D ocean globe and velocity roses
 | Marshall Islands | North Pacific | `marshalls` | NOAA SBD / four nearest tracks within 1200 km |
 | Emperor Seamounts | North Pacific | `emperors` | NOAA SBD / four nearest tracks within 1200 km |
 
+## OCEAN SECTIONS
+
+Inspect GO-SHIP repeat surveys from the surface to 6500 dbar across five oceans
+
+**ARCHIVE · 47 choices** · `kind = "ocean_sections"` · `place = "P16"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://zenodo.org/records/16991635>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| P16 / Pacific | Pacific Ocean | `P16` | GO-SHIP / 3 surveys by latitude / gridded |
+| 75N / Arctic | Arctic Ocean | `75N` | GO-SHIP / 9 surveys by longitude / gridded |
+| A02 / Atlantic | Atlantic Ocean | `A02` | GO-SHIP / 3 surveys by longitude / gridded |
+| A03 / Atlantic | Atlantic Ocean | `A03` | GO-SHIP / 1 survey by longitude / gridded |
+| A05 / Atlantic | Atlantic Ocean | `A05` | GO-SHIP / 7 surveys by longitude / gridded |
+| A10 / Atlantic | Atlantic Ocean | `A10` | GO-SHIP / 3 surveys by longitude / gridded |
+| A12 / Atlantic | Atlantic Ocean | `A12` | GO-SHIP / 10 surveys by latitude / gridded |
+| A13 / Atlantic | Atlantic Ocean | `A13` | GO-SHIP / 2 surveys by latitude / gridded |
+| A16-A23 / Atlantic | Atlantic Ocean | `A16-A23` | GO-SHIP / 6 surveys by latitude / gridded |
+| A20 / Atlantic | Atlantic Ocean | `A20` | GO-SHIP / 4 surveys by latitude / gridded |
+| A22 / Atlantic | Atlantic Ocean | `A22` | GO-SHIP / 4 surveys by latitude / gridded |
+| A9.5 / Atlantic | Atlantic Ocean | `A9-5` | GO-SHIP / 2 surveys by latitude / gridded |
+| AR07E / Atlantic | Atlantic Ocean | `AR07E` | GO-SHIP / 15 surveys by longitude / gridded |
+| AR07W / Atlantic | Atlantic Ocean | `AR07W` | GO-SHIP / 13 surveys by latitude / gridded |
+| I01 / Indian | Indian Ocean | `I01` | GO-SHIP / 2 surveys by longitude / gridded |
+| I02 / Indian | Indian Ocean | `I02` | GO-SHIP / 2 surveys by longitude / gridded |
+| I03-I04 / Indian | Indian Ocean | `I03-I04` | GO-SHIP / 2 surveys by longitude / gridded |
+| I05 / Indian | Indian Ocean | `I05` | GO-SHIP / 5 surveys by longitude / gridded |
+| I06S / Indian | Indian Ocean | `I06S` | GO-SHIP / 4 surveys by latitude / gridded |
+| I07 / Indian | Indian Ocean | `I07` | GO-SHIP / 2 surveys by latitude / gridded |
+| I08N / Indian | Indian Ocean | `I08N` | GO-SHIP / 2 surveys by latitude / gridded |
+| I08S-I09N / Indian | Indian Ocean | `I08S-I09N` | GO-SHIP / 4 surveys by latitude / gridded |
+| I09S / Indian | Indian Ocean | `I09S` | GO-SHIP / 3 surveys by latitude / gridded |
+| I10 / Indian | Indian Ocean | `I10` | GO-SHIP / 2 surveys by latitude / gridded |
+| IR06-I10 / Indian | Indian Ocean | `IR06-I10` | GO-SHIP / 5 surveys by longitude / gridded |
+| IR06 / Indian | Indian Ocean | `IR06` | GO-SHIP / 3 surveys by latitude / gridded |
+| IR06E / Indian | Indian Ocean | `IR06E` | GO-SHIP / 3 surveys by latitude / gridded |
+| P01 / Pacific | Pacific Ocean | `P01` | GO-SHIP / 5 surveys by longitude / gridded |
+| P02 / Pacific | Pacific Ocean | `P02` | GO-SHIP / 4 surveys by longitude / gridded |
+| P03 / Pacific | Pacific Ocean | `P03` | GO-SHIP / 4 surveys by longitude / gridded |
+| P04 / Pacific | Pacific Ocean | `P04` | GO-SHIP / 2 surveys by longitude / gridded |
+| P06 / Pacific | Pacific Ocean | `P06` | GO-SHIP / 4 surveys by longitude / gridded |
+| P09 / Pacific | Pacific Ocean | `P09` | GO-SHIP / 4 surveys by latitude / gridded |
+| P10 / Pacific | Pacific Ocean | `P10` | GO-SHIP / 4 surveys by latitude / gridded |
+| P11 / Pacific | Pacific Ocean | `P11` | GO-SHIP / 1 survey by latitude / gridded |
+| P13 / Pacific | Pacific Ocean | `P13` | GO-SHIP / 4 surveys by latitude / gridded |
+| P14 / Pacific | Pacific Ocean | `P14` | GO-SHIP / 3 surveys by latitude / gridded |
+| P15 / Pacific | Pacific Ocean | `P15` | GO-SHIP / 4 surveys by latitude / gridded |
+| P17 / Pacific | Pacific Ocean | `P17` | GO-SHIP / 2 surveys by latitude / gridded |
+| P17E / Pacific | Pacific Ocean | `P17E` | GO-SHIP / 2 surveys by latitude / gridded |
+| P18 / Pacific | Pacific Ocean | `P18` | GO-SHIP / 3 surveys by latitude / gridded |
+| P21 / Pacific | Pacific Ocean | `P21` | GO-SHIP / 2 surveys by longitude / gridded |
+| S04I / Southern | Southern Ocean | `S04I` | GO-SHIP / 2 surveys by longitude / gridded |
+| S04P / Southern | Southern Ocean | `S04P` | GO-SHIP / 3 surveys by longitude / gridded |
+| SR01 / Southern | Southern Ocean | `SR01` | GO-SHIP / 16 surveys by latitude / gridded |
+| SR03 / Southern | Southern Ocean | `SR03` | GO-SHIP / 10 surveys by latitude / gridded |
+| SR04 / Southern | Southern Ocean | `SR04` | GO-SHIP / 8 surveys by longitude / gridded |
+
 ## OZONE SOUNDINGS
 
 Paired NOAA balloon profiles with ozone, temperature and partial columns at eight launch sites
@@ -2793,6 +6648,116 @@ One-minute NOAA tide gauge records and relief around Pacific harbors during the 
 | Alaska Peninsula | Alaska, USA | `alaska-peninsula` | 1-min residuals / 30 Jul 2025 UTC / Sand Point, King Cove |
 | Andreanof Islands | Aleutian Islands, Alaska | `andreanof` | 1-min residuals / 30 Jul 2025 UTC / Adak Island, Atka |
 
+## PACIFIC MAGNETICS
+
+Compare simultaneous magnetic disturbances at Honolulu and Guam with a quiet day
+
+**ARCHIVE · 2 choices** · `kind = "pacific_magnetics"` · `place = "2025-11-12"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Storm / 2025-11-12](<https://geomag.usgs.gov/ws/data/?id=GUA&starttime=2025-11-12T00:00:00Z&endtime=2025-11-13T00:00:00Z&elements=H,D,Z&sampling_period=60&format=json>) | Pacific | `2025-11-12` | USGS HON + GUA / Horizontal intensity relative to 00 UTC at each site. Kp is planetary. No local storm rating. |
+| [Quiet / 2025-11-14](<https://geomag.usgs.gov/ws/data/?id=GUA&starttime=2025-11-14T00:00:00Z&endtime=2025-11-15T00:00:00Z&elements=H,D,Z&sampling_period=60&format=json>) | Pacific | `2025-11-14` | USGS HON + GUA / Horizontal intensity relative to 00 UTC at each site. Kp is planetary. No local storm rating. |
+
+## PACIFIC WAVEFRONT
+
+Follow the July 2025 tsunami across 25 offshore buoys and 60 coastal gauges on a common UTC axis
+
+**ARCHIVE · 86 choices** · `kind = "pacific_wavefront"` · `place = "n46407"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [DART 46407](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart46407_20250727to20250803_meter.txt>) | 210 NM W of Coos Bay, OR | `n46407` | NOAA NCEI / 46407 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 21413](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart21413_20250727to20250803_meter.txt>) | 690 NM SE of Tokyo, Japan | `n21413` | NOAA NCEI / 21413 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 21414](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart21414_20250727to20250803_meter.txt>) | 184 NM SW of Adak, AK | `n21414` | NOAA NCEI / 21414 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 21415](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart21415_20250727to20250803_meter.txt>) | 175 NM S of Attu, Alaska | `n21415` | NOAA NCEI / 21415 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 21416](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart21416_20250727to20250803_meter.txt>) | 240 NM SE of Kamchatka Peninsula | `n21416` | NOAA NCEI / 21416 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 21418](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart21418_20250727to20250803_meter.txt>) | 450 NM NE of Tokyo, Japan | `n21418` | NOAA NCEI / 21418 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 21420](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart21420_20250727to20250803_meter.txt>) | 260 NM SEof Miyazaki, Japan | `n21420` | NOAA NCEI / 21420 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 32413](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart32413_20250727to20250803_meter.txt>) | 1000 NM WNW of Lima, Peru | `n32413` | NOAA NCEI / 32413 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 43412](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart43412_20250727to20250803_meter.txt>) | 240 NM SW of Manzanillo, MX | `n43412` | NOAA NCEI / 43412 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 43413](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart43413_20250727to20250803_meter.txt>) | 360 NM SSW of Acapulco, MX | `n43413` | NOAA NCEI / 43413 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 46402](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart46402_20250727to20250803_meter.txt>) | 240 NM S of Dutch Harbor, AK | `n46402` | NOAA NCEI / 46402 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 46403](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart46403_20250727to20250803_meter.txt>) | 230 NM SE of Shumagin Island, AK | `n46403` | NOAA NCEI / 46403 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 46404](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart46404_20250727to20250803_meter.txt>) | 230 NM W of Astoria, OR | `n46404` | NOAA NCEI / 46404 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 46408](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart46408_20250727to20250803_meter.txt>) | NW Pacific on S of AK | `n46408` | NOAA NCEI / 46408 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 46409](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart46409_20250727to20250803_meter.txt>) | 240 NM SE of Kodiak, AK | `n46409` | NOAA NCEI / 46409 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 46410](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart46410_20250727to20250803_meter.txt>) | 330 NM SE of Anchorage, AK | `n46410` | NOAA NCEI / 46410 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 46411](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart46411_20250727to20250803_meter.txt>) | 150 NM W of Mendocino Bay, CA | `n46411` | NOAA NCEI / 46411 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 46413](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart46413_20250727to20250803_meter.txt>) | 243 NM SSEt of Adak Island, AK | `n46413` | NOAA NCEI / 46413 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 46414](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart46414_20250727to20250803_meter.txt>) | 160 NM SE of Chirikof Island, AK | `n46414` | NOAA NCEI / 46414 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 46415](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart46415_20250727to20250803_meter.txt>) | 370 NM SE of Juneau, AK | `n46415` | NOAA NCEI / 46415 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 46416](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart46416_20250727to20250803_meter.txt>) | 442 NM W of Vancouver, BC, Canada | `n46416` | NOAA NCEI / 46416 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 46419](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart46419_20250727to20250803_meter.txt>) | 300 NM WNW of Seattle, WA | `n46419` | NOAA NCEI / 46419 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 51425](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart51425_20250727to20250803_meter.txt>) | 370 NM NW of Apia, Samoa | `n51425` | NOAA NCEI / 51425 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 52402](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart52402_20250727to20250803_meter.txt>) | 790 NM NW of Kwajalein | `n52402` | NOAA NCEI / 52402 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [DART 52405](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/dart52405_20250727to20250803_meter.txt>) | 740 NM W of Agana, Guam | `n52405` | NOAA NCEI / 52405 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Nawiliwili, HI](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c1611400_20250727to20250804_resid.txt>) | Coast | `n1611400` | NOAA NCEI / 1611400 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Honolulu, Hi](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c1612340_20250727to20250804_resid.txt>) | Coast | `n1612340` | NOAA NCEI / 1612340 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Pearl Harbor, HI](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c1612401_20250727to20250804_resid.txt>) | Coast | `n1612401` | NOAA NCEI / 1612401 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Mokuoloe, Hi](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c1612480_20250727to20250804_resid.txt>) | Coast | `n1612480` | NOAA NCEI / 1612480 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Kahului Harbor, Hi](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c1615680_20250727to20250804_resid.txt>) | Coast | `n1615680` | NOAA NCEI / 1615680 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Kawaihae, Hi](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c1617433_20250727to20250804_resid.txt>) | Coast | `n1617433` | NOAA NCEI / 1617433 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Hilo Bay, HI](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c1617760_20250727to20250804_resid.txt>) | Coast | `n1617760` | NOAA NCEI / 1617760 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Sand I., Midway group](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c1619910_20250727to20250804_resid.txt>) | Coast | `n1619910` | NOAA NCEI / 1619910 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Apra Harbor, Guam](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c1630000_20250727to20250804_resid.txt>) | Coast | `n1630000` | NOAA NCEI / 1630000 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Pago Bay (Guam)](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c1631428_20250727to20250804_resid.txt>) | Coast | `n1631428` | NOAA NCEI / 1631428 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Pago Pago, American Samoa](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c1770000_20250727to20250804_resid.txt>) | Coast | `n1770000` | NOAA NCEI / 1770000 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Kwajalein (Marshall I.)](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c1820000_20250727to20250804_resid.txt>) | Coast | `n1820000` | NOAA NCEI / 1820000 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Wake Island (Pacific)](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c1890000_20250727to20250804_resid.txt>) | Coast | `n1890000` | NOAA NCEI / 1890000 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [San Diego, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9410170_20250727to20250804_resid.txt>) | Coast | `n9410170` | NOAA NCEI / 9410170 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [La Jolla, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9410230_20250727to20250804_resid.txt>) | Coast | `n9410230` | NOAA NCEI / 9410230 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Los Angeles, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9410660_20250727to20250804_resid.txt>) | Coast | `n9410660` | NOAA NCEI / 9410660 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Santa Monica, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9410840_20250727to20250804_resid.txt>) | Coast | `n9410840` | NOAA NCEI / 9410840 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Santa Barbara, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9411340_20250727to20250804_resid.txt>) | Coast | `n9411340` | NOAA NCEI / 9411340 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Port San Luis, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9412110_20250727to20250804_resid.txt>) | Coast | `n9412110` | NOAA NCEI / 9412110 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Monterey, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9413450_20250727to20250804_resid.txt>) | Coast | `n9413450` | NOAA NCEI / 9413450 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [San Francisco, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9414290_20250727to20250804_resid.txt>) | Coast | `n9414290` | NOAA NCEI / 9414290 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Redwood City, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9414523_20250727to20250804_resid.txt>) | Coast | `n9414523` | NOAA NCEI / 9414523 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Alameda, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9414750_20250727to20250804_resid.txt>) | Coast | `n9414750` | NOAA NCEI / 9414750 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Richmond, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9414863_20250727to20250804_resid.txt>) | Coast | `n9414863` | NOAA NCEI / 9414863 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Point Reyes, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9415020_20250727to20250804_resid.txt>) | Coast | `n9415020` | NOAA NCEI / 9415020 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Martinez-Amorco Pier, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9415102_20250727to20250804_resid.txt>) | Coast | `n9415102` | NOAA NCEI / 9415102 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Port Chicago, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9415144_20250727to20250804_resid.txt>) | Coast | `n9415144` | NOAA NCEI / 9415144 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Arena Cove, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9416841_20250727to20250804_resid.txt>) | Coast | `n9416841` | NOAA NCEI / 9416841 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [North Spit, (Eureka), CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9418767_20250727to20250804_resid.txt>) | Coast | `n9418767` | NOAA NCEI / 9418767 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Crescent City, CA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9419750_20250727to20250804_resid.txt>) | Coast | `n9419750` | NOAA NCEI / 9419750 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Port Orford, OR](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9431647_20250727to20250804_resid.txt>) | Coast | `n9431647` | NOAA NCEI / 9431647 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Charleston, OR](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9432780_20250727to20250804_resid.txt>) | Coast | `n9432780` | NOAA NCEI / 9432780 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [South Beach (Newport), OR](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9435380_20250727to20250804_resid.txt>) | Coast | `n9435380` | NOAA NCEI / 9435380 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Garibaldi, OR](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9437540_20250727to20250804_resid.txt>) | Coast | `n9437540` | NOAA NCEI / 9437540 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Astoria, OR](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9439040_20250727to20250804_resid.txt>) | Coast | `n9439040` | NOAA NCEI / 9439040 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Cape Disappointment, WA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9440581_20250727to20250804_resid.txt>) | Coast | `n9440581` | NOAA NCEI / 9440581 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Toke Point, WA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9440910_20250727to20250804_resid.txt>) | Coast | `n9440910` | NOAA NCEI / 9440910 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Westport, WA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9441102_20250727to20250804_resid.txt>) | Coast | `n9441102` | NOAA NCEI / 9441102 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [La Push, WA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9442396_20250727to20250804_resid.txt>) | Coast | `n9442396` | NOAA NCEI / 9442396 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Neah Bay, WA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9443090_20250727to20250804_resid.txt>) | Coast | `n9443090` | NOAA NCEI / 9443090 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Port Angeles, WA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9444090_20250727to20250804_resid.txt>) | Coast | `n9444090` | NOAA NCEI / 9444090 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Port Townsend, WA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9444900_20250727to20250804_resid.txt>) | Coast | `n9444900` | NOAA NCEI / 9444900 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Tacoma, WA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9446484_20250727to20250804_resid.txt>) | Coast | `n9446484` | NOAA NCEI / 9446484 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Friday Harbor, WA](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9449880_20250727to20250804_resid.txt>) | Coast | `n9449880` | NOAA NCEI / 9449880 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Ketchikan, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9450460_20250727to20250804_resid.txt>) | Coast | `n9450460` | NOAA NCEI / 9450460 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Port Alexander, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9451054_20250727to20250804_resid.txt>) | Coast | `n9451054` | NOAA NCEI / 9451054 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Sitka, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9451600_20250727to20250804_resid.txt>) | Coast | `n9451600` | NOAA NCEI / 9451600 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Skagway, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9452400_20250727to20250804_resid.txt>) | Coast | `n9452400` | NOAA NCEI / 9452400 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Elfin Cove, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9452634_20250727to20250804_resid.txt>) | Coast | `n9452634` | NOAA NCEI / 9452634 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Yakutat (Yakutat Bay), Alaska](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9453220_20250727to20250804_resid.txt>) | Coast | `n9453220` | NOAA NCEI / 9453220 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Cordova, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9454050_20250727to20250804_resid.txt>) | Coast | `n9454050` | NOAA NCEI / 9454050 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Valdez, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9454240_20250727to20250804_resid.txt>) | Coast | `n9454240` | NOAA NCEI / 9454240 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Seward, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9455090_20250727to20250804_resid.txt>) | Coast | `n9455090` | NOAA NCEI / 9455090 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Seldovia, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9455500_20250727to20250804_resid.txt>) | Coast | `n9455500` | NOAA NCEI / 9455500 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Kodiak Island, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9457292_20250727to20250804_resid.txt>) | Coast | `n9457292` | NOAA NCEI / 9457292 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Alitak, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9457804_20250727to20250804_resid.txt>) | Coast | `n9457804` | NOAA NCEI / 9457804 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Sand Point, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9459450_20250727to20250804_resid.txt>) | Coast | `n9459450` | NOAA NCEI / 9459450 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [King Cove, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9459881_20250727to20250804_resid.txt>) | Coast | `n9459881` | NOAA NCEI / 9459881 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Adak Island, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9461380_20250727to20250804_resid.txt>) | Coast | `n9461380` | NOAA NCEI / 9461380 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [Atka, AK](<https://www.ngdc.noaa.gov/hazard/data/DART/20250729_kamchatka/c9461710_20250727to20250804_resid.txt>) | Coast | `n9461710` | NOAA NCEI / 9461710 / Kamchatka / July 2025. Residual = measured minus fitted tide. Native UTC intervals. Independent station zeros. |
+| [46404 recorder](<https://www.ngdc.noaa.gov/thredds/fileServer/dart_bpr/rawdata/46404/46404_20250524to20251030.nc>) | Recovered | `bpr-46404` | NOAA NCEI BPR / Raw bottom measurements in native units. Compare time, not amplitude, with the processed residual. |
+
 ## PASSENGER RAIL REPLAY
 
 Fintraffic GPS, speeds and scheduled vs recorded station times on ten passenger services
@@ -2816,6 +6781,35 @@ Fintraffic GPS, speeds and scheduled vs recorded station times on ten passenger 
 | Tampere to Turku | Finland | `910` | GPS speed and stop logs / 17-19 Dec 2026 |
 | Helsinki to Leppävaara | Finland | `8039` | GPS speed and stop logs / 17-19 Dec 2026 |
 
+## PAVLOF ARRAY
+
+Compare the pressure pulse at six microphones around Alaska’s Pavlof volcano
+
+**ARCHIVE · 2 choices** · `kind = "pavlof_array"` · `place = "av-20220224"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://doi.org/10.1016/j.jvolgeores.2025.108465>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Pavlof / 17:44 UTC | Alaska | `av-20220224` | AV / EarthScope / 24 Feb 2022 / 10 s RMS windows from 50 Hz pressure. Instrument response removed, 0.5-12 Hz. |
+| Pavlof / 17:28 UTC | Alaska | `av-20220224-pre` | AV / EarthScope / 24 Feb 2022 / 10 s RMS windows from 50 Hz pressure. Instrument response removed, 0.5-12 Hz. |
+
+## POLAR CHRONOLOGY
+
+Trace the different ages of ice and trapped gas down a South Pole ice core
+
+**ARCHIVE · 3 choices** · `kind = "polar_chronology"` · `place = "spi"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Ice age](<https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/sp19age.txt>) | South Pole | `spi` | SPICEcore / SP19 / Native depths in m. Years before 1950, negative values after 1950. Chronologies have different depth grids. |
+| [Gas age](<https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/sp19gasage.txt>) | South Pole | `spg` | SPICEcore / SP19 / Native depths in m. Years before 1950, negative values after 1950. Chronologies have different depth grids. |
+| [Accumulation](<https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/sp19accum.txt>) | South Pole | `spa` | SPICEcore / SP19 / Native depths in m. Years before 1950, negative values after 1950. Chronologies have different depth grids. |
+
 ## POLAR ICE CORES
 
 Antarctic and Greenland ice cores with separate ice and air ages and site-specific climate indicators
@@ -2833,6 +6827,234 @@ Antarctic and Greenland ice cores with separate ice and air ages and site-specif
 | [NorthGRIP][ice_core-2] | Greenland | `ngrip` | AICC2012 / 120 ka / accumulation + thinning |
 
 [ice_core-2]: <https://www.ncei.noaa.gov/access/paleo-search/study/15076>
+
+## POPULATION ATLAS
+
+Compare population, density, urbanization, age groups and fertility across economies since 1990
+
+**ARCHIVE · 217 choices** · `kind = "population_atlas"` · `place = "IND"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [American Samoa](<https://data.worldbank.org/country/ASM>) | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| [Andorra](<https://data.worldbank.org/country/AND>) | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Antigua and Barbuda](<https://data.worldbank.org/country/ATG>) | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Aruba](<https://data.worldbank.org/country/ABW>) | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bermuda](<https://data.worldbank.org/country/BMU>) | North America | `BMU` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [British Virgin Islands](<https://data.worldbank.org/country/VGB>) | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Cayman Islands](<https://data.worldbank.org/country/CYM>) | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Channel Islands](<https://data.worldbank.org/country/CHI>) | Europe & Central Asia | `CHI` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Curacao](<https://data.worldbank.org/country/CUW>) | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominica](<https://data.worldbank.org/country/DMA>) | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Faroe Islands](<https://data.worldbank.org/country/FRO>) | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [French Polynesia](<https://data.worldbank.org/country/PYF>) | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Gibraltar](<https://data.worldbank.org/country/GIB>) | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Greenland](<https://data.worldbank.org/country/GRL>) | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| [Grenada](<https://data.worldbank.org/country/GRD>) | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| [Guam](<https://data.worldbank.org/country/GUM>) | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hong Kong SAR, China](<https://data.worldbank.org/country/HKG>) | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Isle of Man](<https://data.worldbank.org/country/IMN>) | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Kiribati](<https://data.worldbank.org/country/KIR>) | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| [Korea, Dem. People's Rep.](<https://data.worldbank.org/country/PRK>) | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Kosovo](<https://data.worldbank.org/country/XKX>) | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Liechtenstein](<https://data.worldbank.org/country/LIE>) | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Macao SAR, China](<https://data.worldbank.org/country/MAC>) | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Marshall Islands](<https://data.worldbank.org/country/MHL>) | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Micronesia, Fed. Sts.](<https://data.worldbank.org/country/FSM>) | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Monaco](<https://data.worldbank.org/country/MCO>) | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Naoero](<https://data.worldbank.org/country/NRU>) | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Caledonia](<https://data.worldbank.org/country/NCL>) | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Northern Mariana Islands](<https://data.worldbank.org/country/MNP>) | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Palau](<https://data.worldbank.org/country/PLW>) | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Samoa](<https://data.worldbank.org/country/WSM>) | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| [San Marino](<https://data.worldbank.org/country/SMR>) | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Seychelles](<https://data.worldbank.org/country/SYC>) | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Sint Maarten (Dutch part)](<https://data.worldbank.org/country/SXM>) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Kitts and Nevis](<https://data.worldbank.org/country/KNA>) | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Martin (French part)](<https://data.worldbank.org/country/MAF>) | Latin America & Caribbean | `MAF` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Tonga](<https://data.worldbank.org/country/TON>) | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Turks and Caicos Islands](<https://data.worldbank.org/country/TCA>) | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| [Tuvalu](<https://data.worldbank.org/country/TUV>) | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [Virgin Islands (U.S.)](<https://data.worldbank.org/country/VIR>) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| [West Bank and Gaza](<https://data.worldbank.org/country/PSE>) | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
 
 ## PORT CONTAINER FLOW
 
@@ -3092,6 +7314,877 @@ Monthly or quarterly container volumes in TEU, with direction and load status wh
 [port_flow-10]: <https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00600280&tstat=000001135203&cycle=0&tclass1val=0>
 [port_flow-8]: <https://www.observatoriologistico.cl/datos/contenedores-transferidos-en-terminales-estatales-mensualizado>
 
+## PORT PARTNERS
+
+Follow container flows between reporting ports and trading partner areas by quarter
+
+**ARCHIVE · 815 choices** · `kind = "port_partners"` · `place = "nl_0nlrtm-cn_x_hk"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Rotterdam / China (except Hong Kong)][port_partners-0] | NL | `nl_0nlrtm-cn_x_hk` | Eurostat / CN_X_HK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / United Kingdom][port_partners-0] | NL | `nl_0nlrtm-uk` | Eurostat / UK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / United Kingdom: Great Britain and Northern Ireland][port_partners-0] | NL | `nl_0nlrtm-uk_1` | Eurostat / UK_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / United States][port_partners-0] | NL | `nl_0nlrtm-us` | Eurostat / US / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Ireland][port_partners-0] | NL | `nl_0nlrtm-ie` | Eurostat / IE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Singapore][port_partners-0] | NL | `nl_0nlrtm-sg` | Eurostat / SG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / India][port_partners-0] | NL | `nl_0nlrtm-in` | Eurostat / IN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Malaysia][port_partners-0] | NL | `nl_0nlrtm-my` | Eurostat / MY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Norway][port_partners-0] | NL | `nl_0nlrtm-no` | Eurostat / NO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / United States: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-us_9` | Eurostat / US_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / South Africa][port_partners-0] | NL | `nl_0nlrtm-za` | Eurostat / ZA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Japan][port_partners-0] | NL | `nl_0nlrtm-jp` | Eurostat / JP / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / United States: North Atlantic][port_partners-0] | NL | `nl_0nlrtm-us_1` | Eurostat / US_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Brazil][port_partners-0] | NL | `nl_0nlrtm-br` | Eurostat / BR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Spain][port_partners-0] | NL | `nl_0nlrtm-es` | Eurostat / ES / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Portugal][port_partners-0] | NL | `nl_0nlrtm-pt` | Eurostat / PT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / United Kingdom: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-uk_9` | Eurostat / UK_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Poland][port_partners-0] | NL | `nl_0nlrtm-pl` | Eurostat / PL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / South Korea][port_partners-0] | NL | `nl_0nlrtm-kr` | Eurostat / KR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Vietnam][port_partners-0] | NL | `nl_0nlrtm-vn` | Eurostat / VN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Iceland][port_partners-0] | NL | `nl_0nlrtm-is` | Eurostat / IS / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Taiwan][port_partners-0] | NL | `nl_0nlrtm-tw` | Eurostat / TW / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Egypt][port_partners-0] | NL | `nl_0nlrtm-eg` | Eurostat / EG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Finland][port_partners-0] | NL | `nl_0nlrtm-fi` | Eurostat / FI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Sri Lanka][port_partners-0] | NL | `nl_0nlrtm-lk` | Eurostat / LK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Türkiye][port_partners-0] | NL | `nl_0nlrtm-tr` | Eurostat / TR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Morocco][port_partners-0] | NL | `nl_0nlrtm-ma` | Eurostat / MA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Spain: North Atlantic][port_partners-0] | NL | `nl_0nlrtm-es_1` | Eurostat / ES_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Sweden][port_partners-0] | NL | `nl_0nlrtm-se` | Eurostat / SE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / United Arab Emirates][port_partners-0] | NL | `nl_0nlrtm-ae` | Eurostat / AE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Germany][port_partners-0] | NL | `nl_0nlrtm-de` | Eurostat / DE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Germany: North Sea][port_partners-0] | NL | `nl_0nlrtm-de_1` | Eurostat / DE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Egypt: Mediterranean][port_partners-0] | NL | `nl_0nlrtm-eg_1` | Eurostat / EG_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Panama][port_partners-0] | NL | `nl_0nlrtm-pa` | Eurostat / PA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / France][port_partners-0] | NL | `nl_0nlrtm-fr` | Eurostat / FR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Canada][port_partners-0] | NL | `nl_0nlrtm-ca` | Eurostat / CA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Latvia][port_partners-0] | NL | `nl_0nlrtm-lv` | Eurostat / LV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Türkiye: Mediterranean][port_partners-0] | NL | `nl_0nlrtm-tr_2` | Eurostat / TR_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Chile][port_partners-0] | NL | `nl_0nlrtm-cl` | Eurostat / CL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Morocco: Mediterranean][port_partners-0] | NL | `nl_0nlrtm-ma_1` | Eurostat / MA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Israel][port_partners-0] | NL | `nl_0nlrtm-il` | Eurostat / IL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Belgium][port_partners-0] | NL | `nl_0nlrtm-be` | Eurostat / BE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / France: Atlantic / North Sea][port_partners-0] | NL | `nl_0nlrtm-fr_1` | Eurostat / FR_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Mexico][port_partners-0] | NL | `nl_0nlrtm-mx` | Eurostat / MX / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Saudi Arabia][port_partners-0] | NL | `nl_0nlrtm-sa` | Eurostat / SA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Indonesia][port_partners-0] | NL | `nl_0nlrtm-id` | Eurostat / ID / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Dominican Republic][port_partners-0] | NL | `nl_0nlrtm-do` | Eurostat / DO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / United States: South Atlantic][port_partners-0] | NL | `nl_0nlrtm-us_2` | Eurostat / US_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Lithuania][port_partners-0] | NL | `nl_0nlrtm-lt` | Eurostat / LT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / United States: Gulf][port_partners-0] | NL | `nl_0nlrtm-us_3` | Eurostat / US_3 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Sweden: North Sea][port_partners-0] | NL | `nl_0nlrtm-se_2` | Eurostat / SE_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Canada: Atlantic][port_partners-0] | NL | `nl_0nlrtm-ca_1` | Eurostat / CA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Ecuador][port_partners-0] | NL | `nl_0nlrtm-ec` | Eurostat / EC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Australia][port_partners-0] | NL | `nl_0nlrtm-au` | Eurostat / AU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Thailand][port_partners-0] | NL | `nl_0nlrtm-th` | Eurostat / TH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Peru][port_partners-0] | NL | `nl_0nlrtm-pe` | Eurostat / PE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Colombia][port_partners-0] | NL | `nl_0nlrtm-co` | Eurostat / CO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Spain: Mediterranean and South Atlantic][port_partners-0] | NL | `nl_0nlrtm-es_2` | Eurostat / ES_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Russia][port_partners-0] | NL | `nl_0nlrtm-ru` | Eurostat / RU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Pakistan][port_partners-0] | NL | `nl_0nlrtm-pk` | Eurostat / PK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Argentina][port_partners-0] | NL | `nl_0nlrtm-ar` | Eurostat / AR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Oman][port_partners-0] | NL | `nl_0nlrtm-om` | Eurostat / OM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Colombia: North Coast][port_partners-0] | NL | `nl_0nlrtm-co_1` | Eurostat / CO_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Saudi Arabia: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-sa_9` | Eurostat / SA_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Israel: Mediterranean][port_partners-0] | NL | `nl_0nlrtm-il_1` | Eurostat / IL_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Greece][port_partners-0] | NL | `nl_0nlrtm-el` | Eurostat / EL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Estonia][port_partners-0] | NL | `nl_0nlrtm-ee` | Eurostat / EE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Sweden: Baltic Sea][port_partners-0] | NL | `nl_0nlrtm-se_1` | Eurostat / SE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Russia: Baltic Sea (Gulf of Finland only)][port_partners-0] | NL | `nl_0nlrtm-ru_5` | Eurostat / RU_5 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Türkiye: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-tr_9` | Eurostat / TR_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Israel: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-il_9` | Eurostat / IL_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Hong Kong][port_partners-0] | NL | `nl_0nlrtm-hk` | Eurostat / HK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Philippines][port_partners-0] | NL | `nl_0nlrtm-ph` | Eurostat / PH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Mexico: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-mx_9` | Eurostat / MX_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / United States: South Pacific][port_partners-0] | NL | `nl_0nlrtm-us_4` | Eurostat / US_4 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Egypt: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-eg_9` | Eurostat / EG_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Mexico: Atlantic][port_partners-0] | NL | `nl_0nlrtm-mx_1` | Eurostat / MX_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Saudi Arabia: Red Sea][port_partners-0] | NL | `nl_0nlrtm-sa_1` | Eurostat / SA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Denmark][port_partners-0] | NL | `nl_0nlrtm-dk` | Eurostat / DK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Nigeria][port_partners-0] | NL | `nl_0nlrtm-ng` | Eurostat / NG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Costa Rica][port_partners-0] | NL | `nl_0nlrtm-cr` | Eurostat / CR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Mexico: Pacific][port_partners-0] | NL | `nl_0nlrtm-mx_2` | Eurostat / MX_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Algeria][port_partners-0] | NL | `nl_0nlrtm-dz` | Eurostat / DZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Canada: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-ca_9` | Eurostat / CA_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Morocco: West Africa][port_partners-0] | NL | `nl_0nlrtm-ma_2` | Eurostat / MA_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / New Zealand][port_partners-0] | NL | `nl_0nlrtm-nz` | Eurostat / NZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Morocco: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-ma_9` | Eurostat / MA_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Cuba][port_partners-0] | NL | `nl_0nlrtm-cu` | Eurostat / CU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Uruguay][port_partners-0] | NL | `nl_0nlrtm-uy` | Eurostat / UY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Russia: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-ru_9` | Eurostat / RU_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Côte d'Ivoire][port_partners-0] | NL | `nl_0nlrtm-ci` | Eurostat / CI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Bangladesh][port_partners-0] | NL | `nl_0nlrtm-bd` | Eurostat / BD / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Lebanon][port_partners-0] | NL | `nl_0nlrtm-lb` | Eurostat / LB / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Kenya][port_partners-0] | NL | `nl_0nlrtm-ke` | Eurostat / KE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Ghana][port_partners-0] | NL | `nl_0nlrtm-gh` | Eurostat / GH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / France: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-fr_9` | Eurostat / FR_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Colombia: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-co_9` | Eurostat / CO_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Netherlands][port_partners-0] | NL | `nl_0nlrtm-nl` | Eurostat / NL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Kuwait][port_partners-0] | NL | `nl_0nlrtm-kw` | Eurostat / KW / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Faeroe Islands (DK)][port_partners-0] | NL | `nl_0nlrtm-fo` | Eurostat / FO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Italy][port_partners-0] | NL | `nl_0nlrtm-it` | Eurostat / IT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Cambodia][port_partners-0] | NL | `nl_0nlrtm-kh` | Eurostat / KH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Curaçao][port_partners-0] | NL | `nl_0nlrtm-cw` | Eurostat / CW / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Namibia][port_partners-0] | NL | `nl_0nlrtm-na` | Eurostat / NA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Spain: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-es_9` | Eurostat / ES_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Qatar][port_partners-0] | NL | `nl_0nlrtm-qa` | Eurostat / QA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Trinidad and Tobago][port_partners-0] | NL | `nl_0nlrtm-tt` | Eurostat / TT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Jordan][port_partners-0] | NL | `nl_0nlrtm-jo` | Eurostat / JO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Senegal][port_partners-0] | NL | `nl_0nlrtm-sn` | Eurostat / SN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Libya][port_partners-0] | NL | `nl_0nlrtm-ly` | Eurostat / LY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Guinea][port_partners-0] | NL | `nl_0nlrtm-gn` | Eurostat / GN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Iraq][port_partners-0] | NL | `nl_0nlrtm-iq` | Eurostat / IQ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Malta][port_partners-0] | NL | `nl_0nlrtm-mt` | Eurostat / MT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Congo][port_partners-0] | NL | `nl_0nlrtm-cg` | Eurostat / CG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Tanzania][port_partners-0] | NL | `nl_0nlrtm-tz` | Eurostat / TZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Aruba (NL)][port_partners-0] | NL | `nl_0nlrtm-aw` | Eurostat / AW / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / France: Guyane][port_partners-0] | NL | `nl_0nlrtm-fr_3` | Eurostat / FR_3 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Mozambique][port_partners-0] | NL | `nl_0nlrtm-mz` | Eurostat / MZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Angola][port_partners-0] | NL | `nl_0nlrtm-ao` | Eurostat / AO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Guatemala][port_partners-0] | NL | `nl_0nlrtm-gt` | Eurostat / GT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Georgia][port_partners-0] | NL | `nl_0nlrtm-ge` | Eurostat / GE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Mauritania][port_partners-0] | NL | `nl_0nlrtm-mr` | Eurostat / MR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Yemen][port_partners-0] | NL | `nl_0nlrtm-ye` | Eurostat / YE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Bahrain][port_partners-0] | NL | `nl_0nlrtm-bh` | Eurostat / BH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Bahamas][port_partners-0] | NL | `nl_0nlrtm-bs` | Eurostat / BS / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Democratic Republic of the Congo][port_partners-0] | NL | `nl_0nlrtm-cd` | Eurostat / CD / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Gambia, The][port_partners-0] | NL | `nl_0nlrtm-gm` | Eurostat / GM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Tunisia][port_partners-0] | NL | `nl_0nlrtm-tn` | Eurostat / TN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Cameroon][port_partners-0] | NL | `nl_0nlrtm-cm` | Eurostat / CM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Sierra Leone][port_partners-0] | NL | `nl_0nlrtm-sl` | Eurostat / SL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Jamaica][port_partners-0] | NL | `nl_0nlrtm-jm` | Eurostat / JM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Bonaire, Saint Eustatius and Saba][port_partners-0] | NL | `nl_0nlrtm-bq` | Eurostat / BQ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Haiti][port_partners-0] | NL | `nl_0nlrtm-ht` | Eurostat / HT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Kazakhstan][port_partners-0] | NL | `nl_0nlrtm-kz` | Eurostat / KZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Saudi Arabia: Gulf][port_partners-0] | NL | `nl_0nlrtm-sa_2` | Eurostat / SA_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Suriname][port_partners-0] | NL | `nl_0nlrtm-sr` | Eurostat / SR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Liberia][port_partners-0] | NL | `nl_0nlrtm-lr` | Eurostat / LR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Benin][port_partners-0] | NL | `nl_0nlrtm-bj` | Eurostat / BJ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Sint Maarten][port_partners-0] | NL | `nl_0nlrtm-sx` | Eurostat / SX / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Syria][port_partners-0] | NL | `nl_0nlrtm-sy` | Eurostat / SY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Turkmenistan][port_partners-0] | NL | `nl_0nlrtm-tm` | Eurostat / TM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Colombia: West Coast][port_partners-0] | NL | `nl_0nlrtm-co_2` | Eurostat / CO_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Djibouti][port_partners-0] | NL | `nl_0nlrtm-dj` | Eurostat / DJ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Mauritius][port_partners-0] | NL | `nl_0nlrtm-mu` | Eurostat / MU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Togo][port_partners-0] | NL | `nl_0nlrtm-tg` | Eurostat / TG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Guyana][port_partners-0] | NL | `nl_0nlrtm-gy` | Eurostat / GY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Honduras][port_partners-0] | NL | `nl_0nlrtm-hn` | Eurostat / HN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Venezuela][port_partners-0] | NL | `nl_0nlrtm-ve` | Eurostat / VE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / France: Réunion][port_partners-0] | NL | `nl_0nlrtm-fr_5` | Eurostat / FR_5 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / El Salvador][port_partners-0] | NL | `nl_0nlrtm-sv` | Eurostat / SV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Cape Verde][port_partners-0] | NL | `nl_0nlrtm-cv` | Eurostat / CV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Cyprus][port_partners-0] | NL | `nl_0nlrtm-cy` | Eurostat / CY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / French Polynesia (FR)][port_partners-0] | NL | `nl_0nlrtm-pf` | Eurostat / PF / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Nicaragua][port_partners-0] | NL | `nl_0nlrtm-ni` | Eurostat / NI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Gabon][port_partners-0] | NL | `nl_0nlrtm-ga` | Eurostat / GA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Palestine*][port_partners-0] | NL | `nl_0nlrtm-ps` | Eurostat / PS / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / France: Guadeloupe and Martinique][port_partners-0] | NL | `nl_0nlrtm-fr_4` | Eurostat / FR_4 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Sweden: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-se_9` | Eurostat / SE_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Germany: unspecified maritime coastal area][port_partners-0] | NL | `nl_0nlrtm-de_9` | Eurostat / DE_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Albania][port_partners-0] | NL | `nl_0nlrtm-al` | Eurostat / AL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Equatorial Guinea][port_partners-0] | NL | `nl_0nlrtm-gq` | Eurostat / GQ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Myanmar/Burma][port_partners-0] | NL | `nl_0nlrtm-mm` | Eurostat / MM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Sudan][port_partners-0] | NL | `nl_0nlrtm-sd` | Eurostat / SD / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Madagascar][port_partners-0] | NL | `nl_0nlrtm-mg` | Eurostat / MG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Guinea-Bissau][port_partners-0] | NL | `nl_0nlrtm-gw` | Eurostat / GW / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / New Caledonia (FR)][port_partners-0] | NL | `nl_0nlrtm-nc` | Eurostat / NC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Iran][port_partners-0] | NL | `nl_0nlrtm-ir` | Eurostat / IR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / United States: Puerto Rico][port_partners-0] | NL | `nl_0nlrtm-us_7` | Eurostat / US_7 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Papua New Guinea][port_partners-0] | NL | `nl_0nlrtm-pg` | Eurostat / PG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / France: Mediterranean][port_partners-0] | NL | `nl_0nlrtm-fr_2` | Eurostat / FR_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Azerbaijan][port_partners-0] | NL | `nl_0nlrtm-az` | Eurostat / AZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Maldives][port_partners-0] | NL | `nl_0nlrtm-mv` | Eurostat / MV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Somalia][port_partners-0] | NL | `nl_0nlrtm-so` | Eurostat / SO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Canada: West Coast][port_partners-0] | NL | `nl_0nlrtm-ca_3` | Eurostat / CA_3 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / France: Mayotte][port_partners-0] | NL | `nl_0nlrtm-fr_6` | Eurostat / FR_6 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Barbados][port_partners-0] | NL | `nl_0nlrtm-bb` | Eurostat / BB / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Seychelles][port_partners-0] | NL | `nl_0nlrtm-sc` | Eurostat / SC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Canada: Great Lakes, Upper St Lawrence][port_partners-0] | NL | `nl_0nlrtm-ca_2` | Eurostat / CA_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Fiji][port_partners-0] | NL | `nl_0nlrtm-fj` | Eurostat / FJ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Antigua and Barbuda][port_partners-0] | NL | `nl_0nlrtm-ag` | Eurostat / AG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Brunei Darussalam][port_partners-0] | NL | `nl_0nlrtm-bn` | Eurostat / BN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Macao][port_partners-0] | NL | `nl_0nlrtm-mo` | Eurostat / MO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / United States: North Pacific][port_partners-0] | NL | `nl_0nlrtm-us_5` | Eurostat / US_5 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Eritrea][port_partners-0] | NL | `nl_0nlrtm-er` | Eurostat / ER / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Comoros][port_partners-0] | NL | `nl_0nlrtm-km` | Eurostat / KM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Saint Lucia][port_partners-0] | NL | `nl_0nlrtm-lc` | Eurostat / LC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Belize][port_partners-0] | NL | `nl_0nlrtm-bz` | Eurostat / BZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Grenada][port_partners-0] | NL | `nl_0nlrtm-gd` | Eurostat / GD / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Romania][port_partners-0] | NL | `nl_0nlrtm-ro` | Eurostat / RO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Bulgaria][port_partners-0] | NL | `nl_0nlrtm-bg` | Eurostat / BG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / US Virgin Islands (US)][port_partners-0] | NL | `nl_0nlrtm-vi` | Eurostat / VI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Gibraltar (UK)][port_partners-0] | NL | `nl_0nlrtm-gi` | Eurostat / GI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / United States: Great Lakes][port_partners-0] | NL | `nl_0nlrtm-us_6` | Eurostat / US_6 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Saint Kitts and Nevis][port_partners-0] | NL | `nl_0nlrtm-kn` | Eurostat / KN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / British Virgin Islands (UK)][port_partners-0] | NL | `nl_0nlrtm-vg` | Eurostat / VG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Cayman Islands (UK)][port_partners-0] | NL | `nl_0nlrtm-ky` | Eurostat / KY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Montenegro][port_partners-0] | NL | `nl_0nlrtm-me` | Eurostat / ME / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Belarus][port_partners-0] | NL | `nl_0nlrtm-by` | Eurostat / BY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Dominica][port_partners-0] | NL | `nl_0nlrtm-dm` | Eurostat / DM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Guam (US)][port_partners-0] | NL | `nl_0nlrtm-gu` | Eurostat / GU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Bermuda (UK)][port_partners-0] | NL | `nl_0nlrtm-bm` | Eurostat / BM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Saint Vincent and the Grenadines][port_partners-0] | NL | `nl_0nlrtm-vc` | Eurostat / VC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Croatia][port_partners-0] | NL | `nl_0nlrtm-hr` | Eurostat / HR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Timor-Leste][port_partners-0] | NL | `nl_0nlrtm-tl` | Eurostat / TL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Moldova][port_partners-0] | NL | `nl_0nlrtm-md` | Eurostat / MD / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Slovenia][port_partners-0] | NL | `nl_0nlrtm-si` | Eurostat / SI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Ukraine][port_partners-0] | NL | `nl_0nlrtm-ua` | Eurostat / UA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Turks and Caicos Islands (UK)][port_partners-0] | NL | `nl_0nlrtm-tc` | Eurostat / TC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Russia: Barents and White Sea][port_partners-0] | NL | `nl_0nlrtm-ru_4` | Eurostat / RU_4 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Saint-Barthélemy (FR)][port_partners-0] | NL | `nl_0nlrtm-bl` | Eurostat / BL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Wallis and Futuna (FR)][port_partners-0] | NL | `nl_0nlrtm-wf` | Eurostat / WF / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Greenland (DK)][port_partners-0] | NL | `nl_0nlrtm-gl` | Eurostat / GL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / São Tomé and Príncipe][port_partners-0] | NL | `nl_0nlrtm-st` | Eurostat / ST / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Saint Pierre and Miquelon (FR)][port_partners-0] | NL | `nl_0nlrtm-pm` | Eurostat / PM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Samoa][port_partners-0] | NL | `nl_0nlrtm-ws` | Eurostat / WS / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Solomon Islands][port_partners-0] | NL | `nl_0nlrtm-sb` | Eurostat / SB / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Anguilla (UK)][port_partners-0] | NL | `nl_0nlrtm-ai` | Eurostat / AI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Vanuatu][port_partners-0] | NL | `nl_0nlrtm-vu` | Eurostat / VU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / French Southern Territories (FR)][port_partners-0] | NL | `nl_0nlrtm-tf` | Eurostat / TF / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / North Korea][port_partners-0] | NL | `nl_0nlrtm-kp` | Eurostat / KP / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Northern Mariana Islands (US)][port_partners-0] | NL | `nl_0nlrtm-mp` | Eurostat / MP / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Montserrat (UK)][port_partners-0] | NL | `nl_0nlrtm-ms` | Eurostat / MS / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Cook Islands (NZ)][port_partners-0] | NL | `nl_0nlrtm-ck` | Eurostat / CK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Spain: Ceuta][port_partners-0] | NL | `nl_0nlrtm-es_3` | Eurostat / ES_3 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Spain: Melilla][port_partners-0] | NL | `nl_0nlrtm-es_4` | Eurostat / ES_4 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Bosnia and Herzegovina][port_partners-0] | NL | `nl_0nlrtm-ba` | Eurostat / BA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Marshall Islands][port_partners-0] | NL | `nl_0nlrtm-mh` | Eurostat / MH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rotterdam / Tonga][port_partners-0] | NL | `nl_0nlrtm-to` | Eurostat / TO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / China (except Hong Kong)][port_partners-1] | BE | `be_0be003-cn_x_hk` | Eurostat / CN_X_HK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / United States][port_partners-1] | BE | `be_0be003-us` | Eurostat / US / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Türkiye][port_partners-1] | BE | `be_0be003-tr` | Eurostat / TR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / United States: North Atlantic][port_partners-1] | BE | `be_0be003-us_1` | Eurostat / US_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Türkiye: Mediterranean][port_partners-1] | BE | `be_0be003-tr_2` | Eurostat / TR_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / United Kingdom][port_partners-1] | BE | `be_0be003-uk` | Eurostat / UK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Singapore][port_partners-1] | BE | `be_0be003-sg` | Eurostat / SG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / United Kingdom: Great Britain and Northern Ireland][port_partners-1] | BE | `be_0be003-uk_1` | Eurostat / UK_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Canada][port_partners-1] | BE | `be_0be003-ca` | Eurostat / CA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / United States: South Atlantic][port_partners-1] | BE | `be_0be003-us_2` | Eurostat / US_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / India][port_partners-1] | BE | `be_0be003-in` | Eurostat / IN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Canada: Atlantic][port_partners-1] | BE | `be_0be003-ca_1` | Eurostat / CA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Sweden][port_partners-1] | BE | `be_0be003-se` | Eurostat / SE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / United States: Gulf][port_partners-1] | BE | `be_0be003-us_3` | Eurostat / US_3 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Brazil][port_partners-1] | BE | `be_0be003-br` | Eurostat / BR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Finland][port_partners-1] | BE | `be_0be003-fi` | Eurostat / FI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Morocco][port_partners-1] | BE | `be_0be003-ma` | Eurostat / MA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / United Arab Emirates][port_partners-1] | BE | `be_0be003-ae` | Eurostat / AE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Morocco: West Africa][port_partners-1] | BE | `be_0be003-ma_2` | Eurostat / MA_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Spain][port_partners-1] | BE | `be_0be003-es` | Eurostat / ES / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Mexico][port_partners-1] | BE | `be_0be003-mx` | Eurostat / MX / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Ireland][port_partners-1] | BE | `be_0be003-ie` | Eurostat / IE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Egypt][port_partners-1] | BE | `be_0be003-eg` | Eurostat / EG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Egypt: Mediterranean][port_partners-1] | BE | `be_0be003-eg_1` | Eurostat / EG_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Germany][port_partners-1] | BE | `be_0be003-de` | Eurostat / DE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Germany: North Sea][port_partners-1] | BE | `be_0be003-de_1` | Eurostat / DE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Poland][port_partners-1] | BE | `be_0be003-pl` | Eurostat / PL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / France][port_partners-1] | BE | `be_0be003-fr` | Eurostat / FR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Sweden: Baltic Sea][port_partners-1] | BE | `be_0be003-se_1` | Eurostat / SE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Denmark][port_partners-1] | BE | `be_0be003-dk` | Eurostat / DK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Lithuania][port_partners-1] | BE | `be_0be003-lt` | Eurostat / LT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Russia][port_partners-1] | BE | `be_0be003-ru` | Eurostat / RU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Russia: Baltic Sea (Gulf of Finland only)][port_partners-1] | BE | `be_0be003-ru_5` | Eurostat / RU_5 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Greece][port_partners-1] | BE | `be_0be003-el` | Eurostat / EL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / France: Atlantic / North Sea][port_partners-1] | BE | `be_0be003-fr_1` | Eurostat / FR_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Saudi Arabia][port_partners-1] | BE | `be_0be003-sa` | Eurostat / SA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Israel: Mediterranean][port_partners-1] | BE | `be_0be003-il_1` | Eurostat / IL_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Israel][port_partners-1] | BE | `be_0be003-il` | Eurostat / IL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Sweden: North Sea][port_partners-1] | BE | `be_0be003-se_2` | Eurostat / SE_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Spain: Mediterranean and South Atlantic][port_partners-1] | BE | `be_0be003-es_2` | Eurostat / ES_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Saudi Arabia: Red Sea][port_partners-1] | BE | `be_0be003-sa_1` | Eurostat / SA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Netherlands][port_partners-1] | BE | `be_0be003-nl` | Eurostat / NL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Panama][port_partners-1] | BE | `be_0be003-pa` | Eurostat / PA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Côte d'Ivoire][port_partners-1] | BE | `be_0be003-ci` | Eurostat / CI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Mexico: Atlantic][port_partners-1] | BE | `be_0be003-mx_1` | Eurostat / MX_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / South Africa][port_partners-1] | BE | `be_0be003-za` | Eurostat / ZA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Malaysia][port_partners-1] | BE | `be_0be003-my` | Eurostat / MY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Chile][port_partners-1] | BE | `be_0be003-cl` | Eurostat / CL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Ghana][port_partners-1] | BE | `be_0be003-gh` | Eurostat / GH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Mexico: Pacific][port_partners-1] | BE | `be_0be003-mx_2` | Eurostat / MX_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Ecuador][port_partners-1] | BE | `be_0be003-ec` | Eurostat / EC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Latvia][port_partners-1] | BE | `be_0be003-lv` | Eurostat / LV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Spain: North Atlantic][port_partners-1] | BE | `be_0be003-es_1` | Eurostat / ES_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Colombia][port_partners-1] | BE | `be_0be003-co` | Eurostat / CO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Sri Lanka][port_partners-1] | BE | `be_0be003-lk` | Eurostat / LK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Senegal][port_partners-1] | BE | `be_0be003-sn` | Eurostat / SN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Portugal][port_partners-1] | BE | `be_0be003-pt` | Eurostat / PT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Colombia: North Coast][port_partners-1] | BE | `be_0be003-co_1` | Eurostat / CO_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / United States: South Pacific][port_partners-1] | BE | `be_0be003-us_4` | Eurostat / US_4 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Belgium][port_partners-1] | BE | `be_0be003-be` | Eurostat / BE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Vietnam][port_partners-1] | BE | `be_0be003-vn` | Eurostat / VN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / United Kingdom: unspecified maritime coastal area][port_partners-1] | BE | `be_0be003-uk_9` | Eurostat / UK_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Thailand][port_partners-1] | BE | `be_0be003-th` | Eurostat / TH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Togo][port_partners-1] | BE | `be_0be003-tg` | Eurostat / TG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Italy][port_partners-1] | BE | `be_0be003-it` | Eurostat / IT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Nigeria][port_partners-1] | BE | `be_0be003-ng` | Eurostat / NG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / South Korea][port_partners-1] | BE | `be_0be003-kr` | Eurostat / KR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Norway][port_partners-1] | BE | `be_0be003-no` | Eurostat / NO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Costa Rica][port_partners-1] | BE | `be_0be003-cr` | Eurostat / CR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Dominican Republic][port_partners-1] | BE | `be_0be003-do` | Eurostat / DO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Peru][port_partners-1] | BE | `be_0be003-pe` | Eurostat / PE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Australia][port_partners-1] | BE | `be_0be003-au` | Eurostat / AU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Argentina][port_partners-1] | BE | `be_0be003-ar` | Eurostat / AR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Estonia][port_partners-1] | BE | `be_0be003-ee` | Eurostat / EE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Pakistan][port_partners-1] | BE | `be_0be003-pk` | Eurostat / PK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Cameroon][port_partners-1] | BE | `be_0be003-cm` | Eurostat / CM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Malta][port_partners-1] | BE | `be_0be003-mt` | Eurostat / MT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Congo][port_partners-1] | BE | `be_0be003-cg` | Eurostat / CG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Taiwan][port_partners-1] | BE | `be_0be003-tw` | Eurostat / TW / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Uruguay][port_partners-1] | BE | `be_0be003-uy` | Eurostat / UY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Angola][port_partners-1] | BE | `be_0be003-ao` | Eurostat / AO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Hong Kong][port_partners-1] | BE | `be_0be003-hk` | Eurostat / HK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Türkiye: unspecified maritime coastal area][port_partners-1] | BE | `be_0be003-tr_9` | Eurostat / TR_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / New Zealand][port_partners-1] | BE | `be_0be003-nz` | Eurostat / NZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Canada: Great Lakes, Upper St Lawrence][port_partners-1] | BE | `be_0be003-ca_2` | Eurostat / CA_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Bangladesh][port_partners-1] | BE | `be_0be003-bd` | Eurostat / BD / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Guinea][port_partners-1] | BE | `be_0be003-gn` | Eurostat / GN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Jamaica][port_partners-1] | BE | `be_0be003-jm` | Eurostat / JM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Lebanon][port_partners-1] | BE | `be_0be003-lb` | Eurostat / LB / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Mauritius][port_partners-1] | BE | `be_0be003-mu` | Eurostat / MU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Saudi Arabia: Gulf][port_partners-1] | BE | `be_0be003-sa_2` | Eurostat / SA_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Mozambique][port_partners-1] | BE | `be_0be003-mz` | Eurostat / MZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Algeria][port_partners-1] | BE | `be_0be003-dz` | Eurostat / DZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / United States: Puerto Rico][port_partners-1] | BE | `be_0be003-us_7` | Eurostat / US_7 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Indonesia][port_partners-1] | BE | `be_0be003-id` | Eurostat / ID / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Benin][port_partners-1] | BE | `be_0be003-bj` | Eurostat / BJ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / France: Réunion][port_partners-1] | BE | `be_0be003-fr_5` | Eurostat / FR_5 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Japan][port_partners-1] | BE | `be_0be003-jp` | Eurostat / JP / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Bahamas][port_partners-1] | BE | `be_0be003-bs` | Eurostat / BS / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / France: Guadeloupe and Martinique][port_partners-1] | BE | `be_0be003-fr_4` | Eurostat / FR_4 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Iran][port_partners-1] | BE | `be_0be003-ir` | Eurostat / IR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Namibia][port_partners-1] | BE | `be_0be003-na` | Eurostat / NA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Germany: Baltic Sea][port_partners-1] | BE | `be_0be003-de_2` | Eurostat / DE_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Oman][port_partners-1] | BE | `be_0be003-om` | Eurostat / OM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Morocco: Mediterranean][port_partners-1] | BE | `be_0be003-ma_1` | Eurostat / MA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Gambia, The][port_partners-1] | BE | `be_0be003-gm` | Eurostat / GM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Gabon][port_partners-1] | BE | `be_0be003-ga` | Eurostat / GA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Türkiye: Black Sea][port_partners-1] | BE | `be_0be003-tr_1` | Eurostat / TR_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Kenya][port_partners-1] | BE | `be_0be003-ke` | Eurostat / KE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Colombia: West Coast][port_partners-1] | BE | `be_0be003-co_2` | Eurostat / CO_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Cyprus][port_partners-1] | BE | `be_0be003-cy` | Eurostat / CY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Georgia][port_partners-1] | BE | `be_0be003-ge` | Eurostat / GE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Qatar][port_partners-1] | BE | `be_0be003-qa` | Eurostat / QA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Djibouti][port_partners-1] | BE | `be_0be003-dj` | Eurostat / DJ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Bulgaria][port_partners-1] | BE | `be_0be003-bg` | Eurostat / BG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / United States: North Pacific][port_partners-1] | BE | `be_0be003-us_5` | Eurostat / US_5 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Jordan][port_partners-1] | BE | `be_0be003-jo` | Eurostat / JO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Guatemala][port_partners-1] | BE | `be_0be003-gt` | Eurostat / GT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Liberia][port_partners-1] | BE | `be_0be003-lr` | Eurostat / LR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Nicaragua][port_partners-1] | BE | `be_0be003-ni` | Eurostat / NI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Madagascar][port_partners-1] | BE | `be_0be003-mg` | Eurostat / MG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Cambodia][port_partners-1] | BE | `be_0be003-kh` | Eurostat / KH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Philippines][port_partners-1] | BE | `be_0be003-ph` | Eurostat / PH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Bahrain][port_partners-1] | BE | `be_0be003-bh` | Eurostat / BH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Mauritania][port_partners-1] | BE | `be_0be003-mr` | Eurostat / MR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Myanmar/Burma][port_partners-1] | BE | `be_0be003-mm` | Eurostat / MM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Suriname][port_partners-1] | BE | `be_0be003-sr` | Eurostat / SR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Honduras][port_partners-1] | BE | `be_0be003-hn` | Eurostat / HN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / France: Mediterranean][port_partners-1] | BE | `be_0be003-fr_2` | Eurostat / FR_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Sierra Leone][port_partners-1] | BE | `be_0be003-sl` | Eurostat / SL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Germany: unspecified maritime coastal area][port_partners-1] | BE | `be_0be003-de_9` | Eurostat / DE_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Syria][port_partners-1] | BE | `be_0be003-sy` | Eurostat / SY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Democratic Republic of the Congo][port_partners-1] | BE | `be_0be003-cd` | Eurostat / CD / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Libya][port_partners-1] | BE | `be_0be003-ly` | Eurostat / LY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Tunisia][port_partners-1] | BE | `be_0be003-tn` | Eurostat / TN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Romania][port_partners-1] | BE | `be_0be003-ro` | Eurostat / RO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Equatorial Guinea][port_partners-1] | BE | `be_0be003-gq` | Eurostat / GQ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / United States: Great Lakes][port_partners-1] | BE | `be_0be003-us_6` | Eurostat / US_6 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Canada: West Coast][port_partners-1] | BE | `be_0be003-ca_3` | Eurostat / CA_3 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Kuwait][port_partners-1] | BE | `be_0be003-kw` | Eurostat / KW / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / New Caledonia (FR)][port_partners-1] | BE | `be_0be003-nc` | Eurostat / NC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Croatia][port_partners-1] | BE | `be_0be003-hr` | Eurostat / HR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / El Salvador][port_partners-1] | BE | `be_0be003-sv` | Eurostat / SV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Sudan][port_partners-1] | BE | `be_0be003-sd` | Eurostat / SD / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Montenegro][port_partners-1] | BE | `be_0be003-me` | Eurostat / ME / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Albania][port_partners-1] | BE | `be_0be003-al` | Eurostat / AL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Guyana][port_partners-1] | BE | `be_0be003-gy` | Eurostat / GY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Venezuela][port_partners-1] | BE | `be_0be003-ve` | Eurostat / VE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Belize][port_partners-1] | BE | `be_0be003-bz` | Eurostat / BZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Yemen][port_partners-1] | BE | `be_0be003-ye` | Eurostat / YE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Trinidad and Tobago][port_partners-1] | BE | `be_0be003-tt` | Eurostat / TT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Comoros][port_partners-1] | BE | `be_0be003-km` | Eurostat / KM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Russia: Black Sea][port_partners-1] | BE | `be_0be003-ru_1` | Eurostat / RU_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / France: Mayotte][port_partners-1] | BE | `be_0be003-fr_6` | Eurostat / FR_6 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / France: Guyane][port_partners-1] | BE | `be_0be003-fr_3` | Eurostat / FR_3 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Maldives][port_partners-1] | BE | `be_0be003-mv` | Eurostat / MV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Antwerp-Bruges / Haiti][port_partners-1] | BE | `be_0be003-ht` | Eurostat / HT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / China (except Hong Kong)][port_partners-2] | DE | `de_1deham-cn_x_hk` | Eurostat / CN_X_HK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / United States][port_partners-2] | DE | `de_1deham-us` | Eurostat / US / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Singapore][port_partners-2] | DE | `de_1deham-sg` | Eurostat / SG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Poland][port_partners-2] | DE | `de_1deham-pl` | Eurostat / PL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / United States: North Atlantic][port_partners-2] | DE | `de_1deham-us_1` | Eurostat / US_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Sweden][port_partners-2] | DE | `de_1deham-se` | Eurostat / SE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Finland][port_partners-2] | DE | `de_1deham-fi` | Eurostat / FI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Malaysia][port_partners-2] | DE | `de_1deham-my` | Eurostat / MY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / India][port_partners-2] | DE | `de_1deham-in` | Eurostat / IN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / United States: South Atlantic][port_partners-2] | DE | `de_1deham-us_2` | Eurostat / US_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / United Kingdom: Great Britain and Northern Ireland][port_partners-2] | DE | `de_1deham-uk_1` | Eurostat / UK_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / United Kingdom][port_partners-2] | DE | `de_1deham-uk` | Eurostat / UK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Canada][port_partners-2] | DE | `de_1deham-ca` | Eurostat / CA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Canada: Atlantic][port_partners-2] | DE | `de_1deham-ca_1` | Eurostat / CA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Denmark][port_partners-2] | DE | `de_1deham-dk` | Eurostat / DK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Brazil][port_partners-2] | DE | `de_1deham-br` | Eurostat / BR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Sri Lanka][port_partners-2] | DE | `de_1deham-lk` | Eurostat / LK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Türkiye][port_partners-2] | DE | `de_1deham-tr` | Eurostat / TR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Türkiye: Mediterranean][port_partners-2] | DE | `de_1deham-tr_2` | Eurostat / TR_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Sweden: Baltic Sea][port_partners-2] | DE | `de_1deham-se_1` | Eurostat / SE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Morocco][port_partners-2] | DE | `de_1deham-ma` | Eurostat / MA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / South Korea][port_partners-2] | DE | `de_1deham-kr` | Eurostat / KR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Japan][port_partners-2] | DE | `de_1deham-jp` | Eurostat / JP / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Lithuania][port_partners-2] | DE | `de_1deham-lt` | Eurostat / LT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Sweden: North Sea][port_partners-2] | DE | `de_1deham-se_2` | Eurostat / SE_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Taiwan][port_partners-2] | DE | `de_1deham-tw` | Eurostat / TW / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / United Arab Emirates][port_partners-2] | DE | `de_1deham-ae` | Eurostat / AE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Germany][port_partners-2] | DE | `de_1deham-de` | Eurostat / DE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Germany: North Sea][port_partners-2] | DE | `de_1deham-de_1` | Eurostat / DE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Mexico][port_partners-2] | DE | `de_1deham-mx` | Eurostat / MX / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Morocco: Mediterranean][port_partners-2] | DE | `de_1deham-ma_1` | Eurostat / MA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Belgium][port_partners-2] | DE | `de_1deham-be` | Eurostat / BE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Norway][port_partners-2] | DE | `de_1deham-no` | Eurostat / NO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Colombia][port_partners-2] | DE | `de_1deham-co` | Eurostat / CO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Colombia: North Coast][port_partners-2] | DE | `de_1deham-co_1` | Eurostat / CO_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Mexico: Atlantic][port_partners-2] | DE | `de_1deham-mx_1` | Eurostat / MX_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Netherlands][port_partners-2] | DE | `de_1deham-nl` | Eurostat / NL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / United States: South Pacific][port_partners-2] | DE | `de_1deham-us_4` | Eurostat / US_4 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Greece][port_partners-2] | DE | `de_1deham-el` | Eurostat / EL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Vietnam][port_partners-2] | DE | `de_1deham-vn` | Eurostat / VN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Latvia][port_partners-2] | DE | `de_1deham-lv` | Eurostat / LV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Egypt][port_partners-2] | DE | `de_1deham-eg` | Eurostat / EG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Egypt: Mediterranean][port_partners-2] | DE | `de_1deham-eg_1` | Eurostat / EG_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Estonia][port_partners-2] | DE | `de_1deham-ee` | Eurostat / EE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Panama][port_partners-2] | DE | `de_1deham-pa` | Eurostat / PA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Chile][port_partners-2] | DE | `de_1deham-cl` | Eurostat / CL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Israel: Mediterranean][port_partners-2] | DE | `de_1deham-il_1` | Eurostat / IL_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Israel][port_partners-2] | DE | `de_1deham-il` | Eurostat / IL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Spain][port_partners-2] | DE | `de_1deham-es` | Eurostat / ES / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / France][port_partners-2] | DE | `de_1deham-fr` | Eurostat / FR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Mexico: Pacific][port_partners-2] | DE | `de_1deham-mx_2` | Eurostat / MX_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / United States: Gulf][port_partners-2] | DE | `de_1deham-us_3` | Eurostat / US_3 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Dominican Republic][port_partners-2] | DE | `de_1deham-do` | Eurostat / DO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Peru][port_partners-2] | DE | `de_1deham-pe` | Eurostat / PE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / France: Atlantic / North Sea][port_partners-2] | DE | `de_1deham-fr_1` | Eurostat / FR_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Spain: Mediterranean and South Atlantic][port_partners-2] | DE | `de_1deham-es_2` | Eurostat / ES_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Malta][port_partners-2] | DE | `de_1deham-mt` | Eurostat / MT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Argentina][port_partners-2] | DE | `de_1deham-ar` | Eurostat / AR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Ecuador][port_partners-2] | DE | `de_1deham-ec` | Eurostat / EC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Saudi Arabia][port_partners-2] | DE | `de_1deham-sa` | Eurostat / SA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Saudi Arabia: Red Sea][port_partners-2] | DE | `de_1deham-sa_1` | Eurostat / SA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Pakistan][port_partners-2] | DE | `de_1deham-pk` | Eurostat / PK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Hong Kong][port_partners-2] | DE | `de_1deham-hk` | Eurostat / HK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Thailand][port_partners-2] | DE | `de_1deham-th` | Eurostat / TH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Australia][port_partners-2] | DE | `de_1deham-au` | Eurostat / AU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Morocco: West Africa][port_partners-2] | DE | `de_1deham-ma_2` | Eurostat / MA_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / South Africa][port_partners-2] | DE | `de_1deham-za` | Eurostat / ZA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Oman][port_partners-2] | DE | `de_1deham-om` | Eurostat / OM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Uruguay][port_partners-2] | DE | `de_1deham-uy` | Eurostat / UY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Portugal][port_partners-2] | DE | `de_1deham-pt` | Eurostat / PT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Nigeria][port_partners-2] | DE | `de_1deham-ng` | Eurostat / NG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Italy][port_partners-2] | DE | `de_1deham-it` | Eurostat / IT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Costa Rica][port_partners-2] | DE | `de_1deham-cr` | Eurostat / CR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Lebanon][port_partners-2] | DE | `de_1deham-lb` | Eurostat / LB / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Côte d'Ivoire][port_partners-2] | DE | `de_1deham-ci` | Eurostat / CI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Spain: North Atlantic][port_partners-2] | DE | `de_1deham-es_1` | Eurostat / ES_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Ghana][port_partners-2] | DE | `de_1deham-gh` | Eurostat / GH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Colombia: West Coast][port_partners-2] | DE | `de_1deham-co_2` | Eurostat / CO_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Bahrain][port_partners-2] | DE | `de_1deham-bh` | Eurostat / BH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Senegal][port_partners-2] | DE | `de_1deham-sn` | Eurostat / SN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Mauritius][port_partners-2] | DE | `de_1deham-mu` | Eurostat / MU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Bangladesh][port_partners-2] | DE | `de_1deham-bd` | Eurostat / BD / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Togo][port_partners-2] | DE | `de_1deham-tg` | Eurostat / TG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / France: unspecified maritime coastal area][port_partners-2] | DE | `de_1deham-fr_9` | Eurostat / FR_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Cameroon][port_partners-2] | DE | `de_1deham-cm` | Eurostat / CM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Mozambique][port_partners-2] | DE | `de_1deham-mz` | Eurostat / MZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Ireland][port_partners-2] | DE | `de_1deham-ie` | Eurostat / IE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / France: Mediterranean][port_partners-2] | DE | `de_1deham-fr_2` | Eurostat / FR_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Benin][port_partners-2] | DE | `de_1deham-bj` | Eurostat / BJ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Jamaica][port_partners-2] | DE | `de_1deham-jm` | Eurostat / JM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Indonesia][port_partners-2] | DE | `de_1deham-id` | Eurostat / ID / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Angola][port_partners-2] | DE | `de_1deham-ao` | Eurostat / AO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Myanmar/Burma][port_partners-2] | DE | `de_1deham-mm` | Eurostat / MM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Canada: Great Lakes, Upper St Lawrence][port_partners-2] | DE | `de_1deham-ca_2` | Eurostat / CA_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Saudi Arabia: Gulf][port_partners-2] | DE | `de_1deham-sa_2` | Eurostat / SA_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Sierra Leone][port_partners-2] | DE | `de_1deham-sl` | Eurostat / SL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Guinea][port_partners-2] | DE | `de_1deham-gn` | Eurostat / GN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / New Zealand][port_partners-2] | DE | `de_1deham-nz` | Eurostat / NZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Türkiye: Black Sea][port_partners-2] | DE | `de_1deham-tr_1` | Eurostat / TR_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Namibia][port_partners-2] | DE | `de_1deham-na` | Eurostat / NA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Congo][port_partners-2] | DE | `de_1deham-cg` | Eurostat / CG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Djibouti][port_partners-2] | DE | `de_1deham-dj` | Eurostat / DJ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Cambodia][port_partners-2] | DE | `de_1deham-kh` | Eurostat / KH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Madagascar][port_partners-2] | DE | `de_1deham-mg` | Eurostat / MG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Kenya][port_partners-2] | DE | `de_1deham-ke` | Eurostat / KE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Cyprus][port_partners-2] | DE | `de_1deham-cy` | Eurostat / CY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / United States: North Pacific][port_partners-2] | DE | `de_1deham-us_5` | Eurostat / US_5 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Philippines][port_partners-2] | DE | `de_1deham-ph` | Eurostat / PH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Tanzania][port_partners-2] | DE | `de_1deham-tz` | Eurostat / TZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Liberia][port_partners-2] | DE | `de_1deham-lr` | Eurostat / LR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Algeria][port_partners-2] | DE | `de_1deham-dz` | Eurostat / DZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Jordan][port_partners-2] | DE | `de_1deham-jo` | Eurostat / JO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Georgia][port_partners-2] | DE | `de_1deham-ge` | Eurostat / GE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Nicaragua][port_partners-2] | DE | `de_1deham-ni` | Eurostat / NI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Syria][port_partners-2] | DE | `de_1deham-sy` | Eurostat / SY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Honduras][port_partners-2] | DE | `de_1deham-hn` | Eurostat / HN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Tunisia][port_partners-2] | DE | `de_1deham-tn` | Eurostat / TN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Qatar][port_partners-2] | DE | `de_1deham-qa` | Eurostat / QA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Guatemala][port_partners-2] | DE | `de_1deham-gt` | Eurostat / GT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / Equatorial Guinea][port_partners-2] | DE | `de_1deham-gq` | Eurostat / GQ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Hamburg / El Salvador][port_partners-2] | DE | `de_1deham-sv` | Eurostat / SV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / United States][port_partners-3] | DE | `de_1debrv-us` | Eurostat / US / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / China (except Hong Kong)][port_partners-3] | DE | `de_1debrv-cn_x_hk` | Eurostat / CN_X_HK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / United States: North Atlantic][port_partners-3] | DE | `de_1debrv-us_1` | Eurostat / US_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Poland][port_partners-3] | DE | `de_1debrv-pl` | Eurostat / PL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / United States: South Atlantic][port_partners-3] | DE | `de_1debrv-us_2` | Eurostat / US_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Sweden][port_partners-3] | DE | `de_1debrv-se` | Eurostat / SE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Myanmar/Burma][port_partners-3] | DE | `de_1debrv-mm` | Eurostat / MM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Finland][port_partners-3] | DE | `de_1debrv-fi` | Eurostat / FI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Norway][port_partners-3] | DE | `de_1debrv-no` | Eurostat / NO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Mexico][port_partners-3] | DE | `de_1debrv-mx` | Eurostat / MX / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Canada][port_partners-3] | DE | `de_1debrv-ca` | Eurostat / CA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Canada: Atlantic][port_partners-3] | DE | `de_1debrv-ca_1` | Eurostat / CA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Mexico: Atlantic][port_partners-3] | DE | `de_1debrv-mx_1` | Eurostat / MX_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / South Africa][port_partners-3] | DE | `de_1debrv-za` | Eurostat / ZA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Lithuania][port_partners-3] | DE | `de_1debrv-lt` | Eurostat / LT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / United States: Gulf][port_partners-3] | DE | `de_1debrv-us_3` | Eurostat / US_3 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Denmark][port_partners-3] | DE | `de_1debrv-dk` | Eurostat / DK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Sweden: North Sea][port_partners-3] | DE | `de_1debrv-se_2` | Eurostat / SE_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / United Kingdom][port_partners-3] | DE | `de_1debrv-uk` | Eurostat / UK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / United Kingdom: Great Britain and Northern Ireland][port_partners-3] | DE | `de_1debrv-uk_1` | Eurostat / UK_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Morocco][port_partners-3] | DE | `de_1debrv-ma` | Eurostat / MA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Germany][port_partners-3] | DE | `de_1debrv-de` | Eurostat / DE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Germany: North Sea][port_partners-3] | DE | `de_1debrv-de_1` | Eurostat / DE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Türkiye][port_partners-3] | DE | `de_1debrv-tr` | Eurostat / TR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Singapore][port_partners-3] | DE | `de_1debrv-sg` | Eurostat / SG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Netherlands][port_partners-3] | DE | `de_1debrv-nl` | Eurostat / NL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Morocco: West Africa][port_partners-3] | DE | `de_1debrv-ma_2` | Eurostat / MA_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Türkiye: Mediterranean][port_partners-3] | DE | `de_1debrv-tr_2` | Eurostat / TR_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Sweden: Baltic Sea][port_partners-3] | DE | `de_1debrv-se_1` | Eurostat / SE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Belgium][port_partners-3] | DE | `de_1debrv-be` | Eurostat / BE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Oman][port_partners-3] | DE | `de_1debrv-om` | Eurostat / OM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Latvia][port_partners-3] | DE | `de_1debrv-lv` | Eurostat / LV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Spain][port_partners-3] | DE | `de_1debrv-es` | Eurostat / ES / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Spain: Mediterranean and South Atlantic][port_partners-3] | DE | `de_1debrv-es_2` | Eurostat / ES_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / India][port_partners-3] | DE | `de_1debrv-in` | Eurostat / IN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Egypt][port_partners-3] | DE | `de_1debrv-eg` | Eurostat / EG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Egypt: Mediterranean][port_partners-3] | DE | `de_1debrv-eg_1` | Eurostat / EG_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / South Korea][port_partners-3] | DE | `de_1debrv-kr` | Eurostat / KR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Cuba][port_partners-3] | DE | `de_1debrv-cu` | Eurostat / CU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Brazil][port_partners-3] | DE | `de_1debrv-br` | Eurostat / BR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Estonia][port_partners-3] | DE | `de_1debrv-ee` | Eurostat / EE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Israel: Mediterranean][port_partners-3] | DE | `de_1debrv-il_1` | Eurostat / IL_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Israel][port_partners-3] | DE | `de_1debrv-il` | Eurostat / IL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Portugal][port_partners-3] | DE | `de_1debrv-pt` | Eurostat / PT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / United Arab Emirates][port_partners-3] | DE | `de_1debrv-ae` | Eurostat / AE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Iceland][port_partners-3] | DE | `de_1debrv-is` | Eurostat / IS / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / France][port_partners-3] | DE | `de_1debrv-fr` | Eurostat / FR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / France: Atlantic / North Sea][port_partners-3] | DE | `de_1debrv-fr_1` | Eurostat / FR_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Greece][port_partners-3] | DE | `de_1debrv-el` | Eurostat / EL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Saudi Arabia][port_partners-3] | DE | `de_1debrv-sa` | Eurostat / SA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Saudi Arabia: Red Sea][port_partners-3] | DE | `de_1debrv-sa_1` | Eurostat / SA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Costa Rica][port_partners-3] | DE | `de_1debrv-cr` | Eurostat / CR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Türkiye: unspecified maritime coastal area][port_partners-3] | DE | `de_1debrv-tr_9` | Eurostat / TR_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Colombia][port_partners-3] | DE | `de_1debrv-co` | Eurostat / CO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Colombia: North Coast][port_partners-3] | DE | `de_1debrv-co_1` | Eurostat / CO_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Sri Lanka][port_partners-3] | DE | `de_1debrv-lk` | Eurostat / LK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Argentina][port_partners-3] | DE | `de_1debrv-ar` | Eurostat / AR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Bahamas][port_partners-3] | DE | `de_1debrv-bs` | Eurostat / BS / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Pakistan][port_partners-3] | DE | `de_1debrv-pk` | Eurostat / PK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Italy][port_partners-3] | DE | `de_1debrv-it` | Eurostat / IT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Uruguay][port_partners-3] | DE | `de_1debrv-uy` | Eurostat / UY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Ecuador][port_partners-3] | DE | `de_1debrv-ec` | Eurostat / EC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Russia: Baltic Sea (Gulf of Finland only)][port_partners-3] | DE | `de_1debrv-ru_5` | Eurostat / RU_5 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Russia][port_partners-3] | DE | `de_1debrv-ru` | Eurostat / RU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Bahrain][port_partners-3] | DE | `de_1debrv-bh` | Eurostat / BH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Panama][port_partners-3] | DE | `de_1debrv-pa` | Eurostat / PA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Faeroe Islands (DK)][port_partners-3] | DE | `de_1debrv-fo` | Eurostat / FO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Ireland][port_partners-3] | DE | `de_1debrv-ie` | Eurostat / IE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Vietnam][port_partners-3] | DE | `de_1debrv-vn` | Eurostat / VN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Thailand][port_partners-3] | DE | `de_1debrv-th` | Eurostat / TH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Peru][port_partners-3] | DE | `de_1debrv-pe` | Eurostat / PE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Malta][port_partners-3] | DE | `de_1debrv-mt` | Eurostat / MT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Bremerhaven / Chile][port_partners-3] | DE | `de_1debrv-cl` | Eurostat / CL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / China (except Hong Kong)][port_partners-4] | ES | `es_2esbcn-cn_x_hk` | Eurostat / CN_X_HK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Spain][port_partners-4] | ES | `es_2esbcn-es` | Eurostat / ES / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Spain: Mediterranean and South Atlantic][port_partners-4] | ES | `es_2esbcn-es_2` | Eurostat / ES_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Algeria][port_partners-4] | ES | `es_2esbcn-dz` | Eurostat / DZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / United States][port_partners-4] | ES | `es_2esbcn-us` | Eurostat / US / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Türkiye][port_partners-4] | ES | `es_2esbcn-tr` | Eurostat / TR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Morocco][port_partners-4] | ES | `es_2esbcn-ma` | Eurostat / MA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Italy][port_partners-4] | ES | `es_2esbcn-it` | Eurostat / IT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Türkiye: Mediterranean][port_partners-4] | ES | `es_2esbcn-tr_2` | Eurostat / TR_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Morocco: West Africa][port_partners-4] | ES | `es_2esbcn-ma_2` | Eurostat / MA_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Brazil][port_partners-4] | ES | `es_2esbcn-br` | Eurostat / BR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / India][port_partners-4] | ES | `es_2esbcn-in` | Eurostat / IN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Saudi Arabia][port_partners-4] | ES | `es_2esbcn-sa` | Eurostat / SA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / France][port_partners-4] | ES | `es_2esbcn-fr` | Eurostat / FR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Mexico][port_partners-4] | ES | `es_2esbcn-mx` | Eurostat / MX / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / United States: Gulf][port_partners-4] | ES | `es_2esbcn-us_3` | Eurostat / US_3 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / France: Mediterranean][port_partners-4] | ES | `es_2esbcn-fr_2` | Eurostat / FR_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Egypt][port_partners-4] | ES | `es_2esbcn-eg` | Eurostat / EG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Egypt: Mediterranean][port_partners-4] | ES | `es_2esbcn-eg_1` | Eurostat / EG_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / United States: North Atlantic][port_partners-4] | ES | `es_2esbcn-us_1` | Eurostat / US_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / United Arab Emirates][port_partners-4] | ES | `es_2esbcn-ae` | Eurostat / AE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / South Korea][port_partners-4] | ES | `es_2esbcn-kr` | Eurostat / KR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Singapore][port_partners-4] | ES | `es_2esbcn-sg` | Eurostat / SG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Netherlands][port_partners-4] | ES | `es_2esbcn-nl` | Eurostat / NL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Saudi Arabia: Gulf][port_partners-4] | ES | `es_2esbcn-sa_2` | Eurostat / SA_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / United States: South Atlantic][port_partners-4] | ES | `es_2esbcn-us_2` | Eurostat / US_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Vietnam][port_partners-4] | ES | `es_2esbcn-vn` | Eurostat / VN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Canada][port_partners-4] | ES | `es_2esbcn-ca` | Eurostat / CA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Mexico: Atlantic][port_partners-4] | ES | `es_2esbcn-mx_1` | Eurostat / MX_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Canada: Atlantic][port_partners-4] | ES | `es_2esbcn-ca_1` | Eurostat / CA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Greece][port_partners-4] | ES | `es_2esbcn-el` | Eurostat / EL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Israel: Mediterranean][port_partners-4] | ES | `es_2esbcn-il_1` | Eurostat / IL_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Israel][port_partners-4] | ES | `es_2esbcn-il` | Eurostat / IL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Saudi Arabia: Red Sea][port_partners-4] | ES | `es_2esbcn-sa_1` | Eurostat / SA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Malaysia][port_partners-4] | ES | `es_2esbcn-my` | Eurostat / MY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Japan][port_partners-4] | ES | `es_2esbcn-jp` | Eurostat / JP / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Mexico: Pacific][port_partners-4] | ES | `es_2esbcn-mx_2` | Eurostat / MX_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Indonesia][port_partners-4] | ES | `es_2esbcn-id` | Eurostat / ID / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Thailand][port_partners-4] | ES | `es_2esbcn-th` | Eurostat / TH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Argentina][port_partners-4] | ES | `es_2esbcn-ar` | Eurostat / AR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Chile][port_partners-4] | ES | `es_2esbcn-cl` | Eurostat / CL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Morocco: Mediterranean][port_partners-4] | ES | `es_2esbcn-ma_1` | Eurostat / MA_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Bangladesh][port_partners-4] | ES | `es_2esbcn-bd` | Eurostat / BD / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Pakistan][port_partners-4] | ES | `es_2esbcn-pk` | Eurostat / PK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Jordan][port_partners-4] | ES | `es_2esbcn-jo` | Eurostat / JO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Tunisia][port_partners-4] | ES | `es_2esbcn-tn` | Eurostat / TN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / South Africa][port_partners-4] | ES | `es_2esbcn-za` | Eurostat / ZA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Colombia][port_partners-4] | ES | `es_2esbcn-co` | Eurostat / CO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Philippines][port_partners-4] | ES | `es_2esbcn-ph` | Eurostat / PH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Colombia: North Coast][port_partners-4] | ES | `es_2esbcn-co_1` | Eurostat / CO_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Taiwan][port_partners-4] | ES | `es_2esbcn-tw` | Eurostat / TW / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Cuba][port_partners-4] | ES | `es_2esbcn-cu` | Eurostat / CU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / United States: South Pacific][port_partners-4] | ES | `es_2esbcn-us_4` | Eurostat / US_4 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Dominican Republic][port_partners-4] | ES | `es_2esbcn-do` | Eurostat / DO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Peru][port_partners-4] | ES | `es_2esbcn-pe` | Eurostat / PE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Côte d'Ivoire][port_partners-4] | ES | `es_2esbcn-ci` | Eurostat / CI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Sri Lanka][port_partners-4] | ES | `es_2esbcn-lk` | Eurostat / LK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Cambodia][port_partners-4] | ES | `es_2esbcn-kh` | Eurostat / KH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Australia][port_partners-4] | ES | `es_2esbcn-au` | Eurostat / AU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Kuwait][port_partners-4] | ES | `es_2esbcn-kw` | Eurostat / KW / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Hong Kong][port_partners-4] | ES | `es_2esbcn-hk` | Eurostat / HK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Romania][port_partners-4] | ES | `es_2esbcn-ro` | Eurostat / RO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Qatar][port_partners-4] | ES | `es_2esbcn-qa` | Eurostat / QA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Libya][port_partners-4] | ES | `es_2esbcn-ly` | Eurostat / LY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Ecuador][port_partners-4] | ES | `es_2esbcn-ec` | Eurostat / EC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Georgia][port_partners-4] | ES | `es_2esbcn-ge` | Eurostat / GE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / New Zealand][port_partners-4] | ES | `es_2esbcn-nz` | Eurostat / NZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Uruguay][port_partners-4] | ES | `es_2esbcn-uy` | Eurostat / UY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Ghana][port_partners-4] | ES | `es_2esbcn-gh` | Eurostat / GH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Oman][port_partners-4] | ES | `es_2esbcn-om` | Eurostat / OM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Nigeria][port_partners-4] | ES | `es_2esbcn-ng` | Eurostat / NG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / United Kingdom][port_partners-4] | ES | `es_2esbcn-uk` | Eurostat / UK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / United Kingdom: Great Britain and Northern Ireland][port_partners-4] | ES | `es_2esbcn-uk_1` | Eurostat / UK_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Slovenia][port_partners-4] | ES | `es_2esbcn-si` | Eurostat / SI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Türkiye: Black Sea][port_partners-4] | ES | `es_2esbcn-tr_1` | Eurostat / TR_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Türkiye: unspecified maritime coastal area][port_partners-4] | ES | `es_2esbcn-tr_9` | Eurostat / TR_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Bulgaria][port_partners-4] | ES | `es_2esbcn-bg` | Eurostat / BG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Senegal][port_partners-4] | ES | `es_2esbcn-sn` | Eurostat / SN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Lebanon][port_partners-4] | ES | `es_2esbcn-lb` | Eurostat / LB / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Costa Rica][port_partners-4] | ES | `es_2esbcn-cr` | Eurostat / CR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Portugal][port_partners-4] | ES | `es_2esbcn-pt` | Eurostat / PT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / France: Guadeloupe and Martinique][port_partners-4] | ES | `es_2esbcn-fr_4` | Eurostat / FR_4 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Cyprus][port_partners-4] | ES | `es_2esbcn-cy` | Eurostat / CY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Guatemala][port_partners-4] | ES | `es_2esbcn-gt` | Eurostat / GT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Panama][port_partners-4] | ES | `es_2esbcn-pa` | Eurostat / PA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Albania][port_partners-4] | ES | `es_2esbcn-al` | Eurostat / AL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Yemen][port_partners-4] | ES | `es_2esbcn-ye` | Eurostat / YE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / United States: Puerto Rico][port_partners-4] | ES | `es_2esbcn-us_7` | Eurostat / US_7 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Kenya][port_partners-4] | ES | `es_2esbcn-ke` | Eurostat / KE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Egypt: unspecified maritime coastal area][port_partners-4] | ES | `es_2esbcn-eg_9` | Eurostat / EG_9 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Malta][port_partners-4] | ES | `es_2esbcn-mt` | Eurostat / MT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Djibouti][port_partners-4] | ES | `es_2esbcn-dj` | Eurostat / DJ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Venezuela][port_partners-4] | ES | `es_2esbcn-ve` | Eurostat / VE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Croatia][port_partners-4] | ES | `es_2esbcn-hr` | Eurostat / HR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Spain: North Atlantic][port_partners-4] | ES | `es_2esbcn-es_1` | Eurostat / ES_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Belgium][port_partners-4] | ES | `es_2esbcn-be` | Eurostat / BE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Myanmar/Burma][port_partners-4] | ES | `es_2esbcn-mm` | Eurostat / MM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Iraq][port_partners-4] | ES | `es_2esbcn-iq` | Eurostat / IQ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Bahamas][port_partners-4] | ES | `es_2esbcn-bs` | Eurostat / BS / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Bahrain][port_partners-4] | ES | `es_2esbcn-bh` | Eurostat / BH / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Honduras][port_partners-4] | ES | `es_2esbcn-hn` | Eurostat / HN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Colombia: West Coast][port_partners-4] | ES | `es_2esbcn-co_2` | Eurostat / CO_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Tanzania][port_partners-4] | ES | `es_2esbcn-tz` | Eurostat / TZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Somalia][port_partners-4] | ES | `es_2esbcn-so` | Eurostat / SO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Guinea][port_partners-4] | ES | `es_2esbcn-gn` | Eurostat / GN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Cameroon][port_partners-4] | ES | `es_2esbcn-cm` | Eurostat / CM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Togo][port_partners-4] | ES | `es_2esbcn-tg` | Eurostat / TG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Jamaica][port_partners-4] | ES | `es_2esbcn-jm` | Eurostat / JM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Germany][port_partners-4] | ES | `es_2esbcn-de` | Eurostat / DE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / France: Réunion][port_partners-4] | ES | `es_2esbcn-fr_5` | Eurostat / FR_5 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Germany: North Sea][port_partners-4] | ES | `es_2esbcn-de_1` | Eurostat / DE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Angola][port_partners-4] | ES | `es_2esbcn-ao` | Eurostat / AO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Benin][port_partners-4] | ES | `es_2esbcn-bj` | Eurostat / BJ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / United States: North Pacific][port_partners-4] | ES | `es_2esbcn-us_5` | Eurostat / US_5 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Syria][port_partners-4] | ES | `es_2esbcn-sy` | Eurostat / SY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Russia][port_partners-4] | ES | `es_2esbcn-ru` | Eurostat / RU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Canada: West Coast][port_partners-4] | ES | `es_2esbcn-ca_3` | Eurostat / CA_3 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Mauritania][port_partners-4] | ES | `es_2esbcn-mr` | Eurostat / MR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Madagascar][port_partners-4] | ES | `es_2esbcn-mg` | Eurostat / MG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Russia: Black Sea][port_partners-4] | ES | `es_2esbcn-ru_1` | Eurostat / RU_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Gambia, The][port_partners-4] | ES | `es_2esbcn-gm` | Eurostat / GM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / El Salvador][port_partners-4] | ES | `es_2esbcn-sv` | Eurostat / SV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Mozambique][port_partners-4] | ES | `es_2esbcn-mz` | Eurostat / MZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Montenegro][port_partners-4] | ES | `es_2esbcn-me` | Eurostat / ME / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Canada: Great Lakes, Upper St Lawrence][port_partners-4] | ES | `es_2esbcn-ca_2` | Eurostat / CA_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Mauritius][port_partners-4] | ES | `es_2esbcn-mu` | Eurostat / MU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Finland][port_partners-4] | ES | `es_2esbcn-fi` | Eurostat / FI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Democratic Republic of the Congo][port_partners-4] | ES | `es_2esbcn-cd` | Eurostat / CD / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Poland][port_partners-4] | ES | `es_2esbcn-pl` | Eurostat / PL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Egypt: Red Sea][port_partners-4] | ES | `es_2esbcn-eg_2` | Eurostat / EG_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Cape Verde][port_partners-4] | ES | `es_2esbcn-cv` | Eurostat / CV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Gabon][port_partners-4] | ES | `es_2esbcn-ga` | Eurostat / GA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Congo][port_partners-4] | ES | `es_2esbcn-cg` | Eurostat / CG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Guyana][port_partners-4] | ES | `es_2esbcn-gy` | Eurostat / GY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Sudan][port_partners-4] | ES | `es_2esbcn-sd` | Eurostat / SD / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Trinidad and Tobago][port_partners-4] | ES | `es_2esbcn-tt` | Eurostat / TT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Nicaragua][port_partners-4] | ES | `es_2esbcn-ni` | Eurostat / NI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / United States: Great Lakes][port_partners-4] | ES | `es_2esbcn-us_6` | Eurostat / US_6 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Sweden][port_partners-4] | ES | `es_2esbcn-se` | Eurostat / SE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Sierra Leone][port_partners-4] | ES | `es_2esbcn-sl` | Eurostat / SL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Liberia][port_partners-4] | ES | `es_2esbcn-lr` | Eurostat / LR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Equatorial Guinea][port_partners-4] | ES | `es_2esbcn-gq` | Eurostat / GQ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Barbados][port_partners-4] | ES | `es_2esbcn-bb` | Eurostat / BB / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Ukraine][port_partners-4] | ES | `es_2esbcn-ua` | Eurostat / UA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / France: Guyane][port_partners-4] | ES | `es_2esbcn-fr_3` | Eurostat / FR_3 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Lithuania][port_partners-4] | ES | `es_2esbcn-lt` | Eurostat / LT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Haiti][port_partners-4] | ES | `es_2esbcn-ht` | Eurostat / HT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / French Polynesia (FR)][port_partners-4] | ES | `es_2esbcn-pf` | Eurostat / PF / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Norway][port_partners-4] | ES | `es_2esbcn-no` | Eurostat / NO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Sweden: North Sea][port_partners-4] | ES | `es_2esbcn-se_2` | Eurostat / SE_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Aruba (NL)][port_partners-4] | ES | `es_2esbcn-aw` | Eurostat / AW / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / France: Mayotte][port_partners-4] | ES | `es_2esbcn-fr_6` | Eurostat / FR_6 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Latvia][port_partners-4] | ES | `es_2esbcn-lv` | Eurostat / LV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Namibia][port_partners-4] | ES | `es_2esbcn-na` | Eurostat / NA / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / New Caledonia (FR)][port_partners-4] | ES | `es_2esbcn-nc` | Eurostat / NC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / France: Atlantic / North Sea][port_partners-4] | ES | `es_2esbcn-fr_1` | Eurostat / FR_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Sweden: Baltic Sea][port_partners-4] | ES | `es_2esbcn-se_1` | Eurostat / SE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Estonia][port_partners-4] | ES | `es_2esbcn-ee` | Eurostat / EE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Ireland][port_partners-4] | ES | `es_2esbcn-ie` | Eurostat / IE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Belize][port_partners-4] | ES | `es_2esbcn-bz` | Eurostat / BZ / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Seychelles][port_partners-4] | ES | `es_2esbcn-sc` | Eurostat / SC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Suriname][port_partners-4] | ES | `es_2esbcn-sr` | Eurostat / SR / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Maldives][port_partners-4] | ES | `es_2esbcn-mv` | Eurostat / MV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Denmark][port_partners-4] | ES | `es_2esbcn-dk` | Eurostat / DK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Comoros][port_partners-4] | ES | `es_2esbcn-km` | Eurostat / KM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Curaçao][port_partners-4] | ES | `es_2esbcn-cw` | Eurostat / CW / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Russia: Baltic Sea (Gulf of Finland only)][port_partners-4] | ES | `es_2esbcn-ru_5` | Eurostat / RU_5 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Guinea-Bissau][port_partners-4] | ES | `es_2esbcn-gw` | Eurostat / GW / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Saint Lucia][port_partners-4] | ES | `es_2esbcn-lc` | Eurostat / LC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Antigua and Barbuda][port_partners-4] | ES | `es_2esbcn-ag` | Eurostat / AG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Russia: Asia][port_partners-4] | ES | `es_2esbcn-ru_3` | Eurostat / RU_3 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Papua New Guinea][port_partners-4] | ES | `es_2esbcn-pg` | Eurostat / PG / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Grenada][port_partners-4] | ES | `es_2esbcn-gd` | Eurostat / GD / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Turks and Caicos Islands (UK)][port_partners-4] | ES | `es_2esbcn-tc` | Eurostat / TC / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Dominica][port_partners-4] | ES | `es_2esbcn-dm` | Eurostat / DM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Sint Maarten][port_partners-4] | ES | `es_2esbcn-sx` | Eurostat / SX / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Timor-Leste][port_partners-4] | ES | `es_2esbcn-tl` | Eurostat / TL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Saint Martin (FR)][port_partners-4] | ES | `es_2esbcn-mf` | Eurostat / MF / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Cayman Islands (UK)][port_partners-4] | ES | `es_2esbcn-ky` | Eurostat / KY / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Macao][port_partners-4] | ES | `es_2esbcn-mo` | Eurostat / MO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Saint Kitts and Nevis][port_partners-4] | ES | `es_2esbcn-kn` | Eurostat / KN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Bermuda (UK)][port_partners-4] | ES | `es_2esbcn-bm` | Eurostat / BM / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / São Tomé and Príncipe][port_partners-4] | ES | `es_2esbcn-st` | Eurostat / ST / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / US Virgin Islands (US)][port_partners-4] | ES | `es_2esbcn-vi` | Eurostat / VI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Barcelona / Brunei Darussalam][port_partners-4] | ES | `es_2esbcn-bn` | Eurostat / BN / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Germany: North Sea][port_partners-5] | FI | `fi_0fihel-de_1` | Eurostat / DE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Germany][port_partners-5] | FI | `fi_0fihel-de` | Eurostat / DE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Netherlands][port_partners-5] | FI | `fi_0fihel-nl` | Eurostat / NL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Belgium][port_partners-5] | FI | `fi_0fihel-be` | Eurostat / BE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Poland][port_partners-5] | FI | `fi_0fihel-pl` | Eurostat / PL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Lithuania][port_partners-5] | FI | `fi_0fihel-lt` | Eurostat / LT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / United Kingdom: Great Britain and Northern Ireland][port_partners-5] | FI | `fi_0fihel-uk_1` | Eurostat / UK_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / United Kingdom][port_partners-5] | FI | `fi_0fihel-uk` | Eurostat / UK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Latvia][port_partners-5] | FI | `fi_0fihel-lv` | Eurostat / LV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Estonia][port_partners-5] | FI | `fi_0fihel-ee` | Eurostat / EE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Finland][port_partners-5] | FI | `fi_0fihel-fi` | Eurostat / FI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Portugal][port_partners-5] | FI | `fi_0fihel-pt` | Eurostat / PT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Ireland][port_partners-5] | FI | `fi_0fihel-ie` | Eurostat / IE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Sweden][port_partners-5] | FI | `fi_0fihel-se` | Eurostat / SE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Sweden: North Sea][port_partners-5] | FI | `fi_0fihel-se_2` | Eurostat / SE_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Helsinki / Norway][port_partners-5] | FI | `fi_0fihel-no` | Eurostat / NO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / Germany: North Sea][port_partners-6] | FI | `fi_0fi002-de_1` | Eurostat / DE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / Germany][port_partners-6] | FI | `fi_0fi002-de` | Eurostat / DE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / Netherlands][port_partners-6] | FI | `fi_0fi002-nl` | Eurostat / NL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / Poland][port_partners-6] | FI | `fi_0fi002-pl` | Eurostat / PL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / Belgium][port_partners-6] | FI | `fi_0fi002-be` | Eurostat / BE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / Lithuania][port_partners-6] | FI | `fi_0fi002-lt` | Eurostat / LT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / United Kingdom: Great Britain and Northern Ireland][port_partners-6] | FI | `fi_0fi002-uk_1` | Eurostat / UK_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / United Kingdom][port_partners-6] | FI | `fi_0fi002-uk` | Eurostat / UK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / Russia][port_partners-6] | FI | `fi_0fi002-ru` | Eurostat / RU / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / Russia: Baltic Sea (Gulf of Finland only)][port_partners-6] | FI | `fi_0fi002-ru_5` | Eurostat / RU_5 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / Finland][port_partners-6] | FI | `fi_0fi002-fi` | Eurostat / FI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / Sweden][port_partners-6] | FI | `fi_0fi002-se` | Eurostat / SE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / Latvia][port_partners-6] | FI | `fi_0fi002-lv` | Eurostat / LV / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / Estonia][port_partners-6] | FI | `fi_0fi002-ee` | Eurostat / EE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [HaminaKotka / Sweden: North Sea][port_partners-6] | FI | `fi_0fi002-se_2` | Eurostat / SE_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / Germany: North Sea][port_partners-7] | FI | `fi_0firau-de_1` | Eurostat / DE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / Germany][port_partners-7] | FI | `fi_0firau-de` | Eurostat / DE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / Belgium][port_partners-7] | FI | `fi_0firau-be` | Eurostat / BE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / Lithuania][port_partners-7] | FI | `fi_0firau-lt` | Eurostat / LT / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / Poland][port_partners-7] | FI | `fi_0firau-pl` | Eurostat / PL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / Netherlands][port_partners-7] | FI | `fi_0firau-nl` | Eurostat / NL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / Estonia][port_partners-7] | FI | `fi_0firau-ee` | Eurostat / EE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / Finland][port_partners-7] | FI | `fi_0firau-fi` | Eurostat / FI / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / United Kingdom: Great Britain and Northern Ireland][port_partners-7] | FI | `fi_0firau-uk_1` | Eurostat / UK_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / United Kingdom][port_partners-7] | FI | `fi_0firau-uk` | Eurostat / UK / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / Sweden][port_partners-7] | FI | `fi_0firau-se` | Eurostat / SE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / Sweden: Baltic Sea][port_partners-7] | FI | `fi_0firau-se_1` | Eurostat / SE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / United States: South Atlantic][port_partners-7] | FI | `fi_0firau-us_2` | Eurostat / US_2 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Rauma / United States][port_partners-7] | FI | `fi_0firau-us` | Eurostat / US / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Turku / Norway](<https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2026?lang=en&rep_mar=FI_0FITKU&cargo=TOTAL>) | FI | `fi_0fitku-no` | Eurostat / NO / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Tornio / Netherlands][port_partners-9] | FI | `fi_0fitor-nl` | Eurostat / NL / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Tornio / Germany: North Sea][port_partners-9] | FI | `fi_0fitor-de_1` | Eurostat / DE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Tornio / Germany][port_partners-9] | FI | `fi_0fitor-de` | Eurostat / DE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Tornio / Sweden: Baltic Sea][port_partners-9] | FI | `fi_0fitor-se_1` | Eurostat / SE_1 / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+| [Tornio / Sweden][port_partners-9] | FI | `fi_0fitor-se` | Eurostat / SE / Partner area, not a named port. 2023-25, total containers include empty TEU. Missing quarters left blank. |
+
+[port_partners-1]: <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2026?lang=en&rep_mar=BE_0BE003&cargo=TOTAL>
+[port_partners-3]: <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2026?lang=en&rep_mar=DE_1DEBRV&cargo=TOTAL>
+[port_partners-2]: <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2026?lang=en&rep_mar=DE_1DEHAM&cargo=TOTAL>
+[port_partners-4]: <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2026?lang=en&rep_mar=ES_2ESBCN&cargo=TOTAL>
+[port_partners-6]: <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2026?lang=en&rep_mar=FI_0FI002&cargo=TOTAL>
+[port_partners-5]: <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2026?lang=en&rep_mar=FI_0FIHEL&cargo=TOTAL>
+[port_partners-7]: <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2026?lang=en&rep_mar=FI_0FIRAU&cargo=TOTAL>
+[port_partners-9]: <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2026?lang=en&rep_mar=FI_0FITOR&cargo=TOTAL>
+[port_partners-0]: <https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2026?lang=en&rep_mar=NL_0NLRTM&cargo=TOTAL>
+
+## POTOMAC GAUGES
+
+Follow nine gauges from Williamsport through Washington into the tidal Potomac
+
+**ARCHIVE · 9 choices** · `kind = "potomac_gauges"` · `place = "wllm2"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Williamsport](<https://api.water.noaa.gov/nwps/v1/gauges/WLLM2>) | MD | `wllm2` | NOAA NWPS / WLLM2 / Potomac River / Nov-Dec 2026 / hourly UTC except Williamsport at 11 UTC. Local zeros differ. Observations only. |
+| [Shepherdstown](<https://api.water.noaa.gov/nwps/v1/gauges/SHEW2>) | WV | `shew2` | NOAA NWPS / SHEW2 / Potomac River / Nov-Dec 2026 / hourly UTC except Williamsport at 11 UTC. Local zeros differ. Observations only. |
+| [Harpers Ferry](<https://api.water.noaa.gov/nwps/v1/gauges/HFEW2>) | WV | `hfew2` | NOAA NWPS / HFEW2 / Potomac River / Nov-Dec 2026 / hourly UTC except Williamsport at 11 UTC. Local zeros differ. Observations only. |
+| [Point of Rocks](<https://api.water.noaa.gov/nwps/v1/gauges/PORM2>) | MD | `porm2` | NOAA NWPS / PORM2 / Potomac River / Nov-Dec 2026 / hourly UTC except Williamsport at 11 UTC. Local zeros differ. Observations only. |
+| [Edwards Ferry](<https://api.water.noaa.gov/nwps/v1/gauges/EDFM2>) | MD | `edfm2` | NOAA NWPS / EDFM2 / Potomac River / Nov-Dec 2026 / hourly UTC except Williamsport at 11 UTC. Local zeros differ. Observations only. |
+| [Little Falls](<https://api.water.noaa.gov/nwps/v1/gauges/BRKM2>) | MD | `brkm2` | NOAA NWPS / BRKM2 / Potomac River / Nov-Dec 2026 / hourly UTC except Williamsport at 11 UTC. Local zeros differ. Observations only. |
+| [Georgetown / Wisconsin Ave](<https://api.water.noaa.gov/nwps/v1/gauges/GTND2>) | DC | `gtnd2` | NOAA NWPS / GTND2 / Potomac River / Nov-Dec 2026 / hourly UTC except Williamsport at 11 UTC. Local zeros differ. Observations only. |
+| [Alexandria](<https://api.water.noaa.gov/nwps/v1/gauges/AXTV2>) | VA | `axtv2` | NOAA NWPS / AXTV2 / Potomac River / Nov-Dec 2026 / hourly UTC except Williamsport at 11 UTC. Local zeros differ. Observations only. |
+| [Lewisetta (IN MLLW)](<https://api.water.noaa.gov/nwps/v1/gauges/LWTV2>) | VA | `lwtv2` | NOAA NWPS / LWTV2 / Potomac River / Nov-Dec 2026 / hourly UTC except Williamsport at 11 UTC. Local zeros differ. Observations only. |
+
+## RADAR DISPLACEMENT
+
+Compare modeled motion against two satellite lines of sight on the Noto Peninsula
+
+**ARCHIVE · 2 choices** · `kind = "radar_displacement"` · `place = "p026"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://earthquake.usgs.gov/product/finite-fault/us6000m0xl_1/us/1704922177476/resampled_interferograms.zip>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Noto / p026 | Japan | `p026` | USGS / 20230606-20240102 / ALOS-2 / toward satellite negative. Bilinear USGS model projected onto look vector. No ramp removed. |
+| Noto / p127 | Japan | `p127` | USGS / 20231206-20240103 / ALOS-2 / toward satellite negative. Bilinear USGS model projected onto look vector. No ramp removed. |
+
 ## RADIOSONDE
 
 North American and Caribbean 00Z/12Z radiosonde profiles, wind hodograph and 3D wind spiral
@@ -3120,6 +8213,41 @@ North American and Caribbean 00Z/12Z radiosonde profiles, wind hodograph and 3D 
 | Southcentral Alaska | Alaska, US | `alaska` | PANC PADQ / 00Z + 12Z |
 | Greater Antilles | Puerto Rico and Dominican Republic | `caribbean` | TJSJ MDSD / 00Z + 12Z |
 
+## RAIL RECOVERY
+
+Check minutes lost and regained during each stop on seven runs of train 106
+
+**ARCHIVE · 7 choices** · `kind = "rail_recovery"` · `place = "2026-12-17"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Train 106 / 2026-12-17](<https://rata.digitraffic.fi/api/v1/trains/2026-12-17/106>) | Finland | `2026-12-17` | Fintraffic / CC BY 4.0 / Train 106 / stopping points in travel order. Positive recovery = minutes regained at a stop. |
+| [Train 106 / 2026-12-16](<https://rata.digitraffic.fi/api/v1/trains/2026-12-16/106>) | Finland | `2026-12-16` | Fintraffic / CC BY 4.0 / Train 106 / stopping points in travel order. Positive recovery = minutes regained at a stop. |
+| [Train 106 / 2026-12-15](<https://rata.digitraffic.fi/api/v1/trains/2026-12-15/106>) | Finland | `2026-12-15` | Fintraffic / CC BY 4.0 / Train 106 / stopping points in travel order. Positive recovery = minutes regained at a stop. |
+| [Train 106 / 2026-12-14](<https://rata.digitraffic.fi/api/v1/trains/2026-12-14/106>) | Finland | `2026-12-14` | Fintraffic / CC BY 4.0 / Train 106 / stopping points in travel order. Positive recovery = minutes regained at a stop. |
+| [Train 106 / 2026-12-13](<https://rata.digitraffic.fi/api/v1/trains/2026-12-13/106>) | Finland | `2026-12-13` | Fintraffic / CC BY 4.0 / Train 106 / stopping points in travel order. Positive recovery = minutes regained at a stop. |
+| [Train 106 / 2026-12-12](<https://rata.digitraffic.fi/api/v1/trains/2026-12-12/106>) | Finland | `2026-12-12` | Fintraffic / CC BY 4.0 / Train 106 / stopping points in travel order. Positive recovery = minutes regained at a stop. |
+| [Train 106 / 2026-12-11](<https://rata.digitraffic.fi/api/v1/trains/2026-12-11/106>) | Finland | `2026-12-11` | Fintraffic / CC BY 4.0 / Train 106 / stopping points in travel order. Positive recovery = minutes regained at a stop. |
+
+## REEF HEAT
+
+Read observed heat stress and alert codes for six Pacific, Caribbean and Atlantic reef regions
+
+**ARCHIVE · 6 choices** · `kind = "reef_heat"` · `place = "gbr_central"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Central GBR](<https://coralreefwatch.noaa.gov/product/vs/data/gbr_central.txt>) | Regional | `gbr_central` | NOAA Coral Reef Watch / Seven-day maximum code 0 none, 1 watch, 2 warning, 3-7 alert levels 1-5. Satellite heat stress, no coral counts. |
+| [Northern GBR](<https://coralreefwatch.noaa.gov/product/vs/data/gbr_northern.txt>) | Regional | `gbr_northern` | NOAA Coral Reef Watch / Seven-day maximum code 0 none, 1 watch, 2 warning, 3-7 alert levels 1-5. Satellite heat stress, no coral counts. |
+| [Southern GBR](<https://coralreefwatch.noaa.gov/product/vs/data/gbr_southern.txt>) | Regional | `gbr_southern` | NOAA Coral Reef Watch / Seven-day maximum code 0 none, 1 watch, 2 warning, 3-7 alert levels 1-5. Satellite heat stress, no coral counts. |
+| [Main Hawaiian Islands](<https://coralreefwatch.noaa.gov/product/vs/data/hawaii.txt>) | Regional | `hawaii` | NOAA Coral Reef Watch / Seven-day maximum code 0 none, 1 watch, 2 warning, 3-7 alert levels 1-5. Satellite heat stress, no coral counts. |
+| [Puerto Rico](<https://coralreefwatch.noaa.gov/product/vs/data/puerto_rico.txt>) | Regional | `puerto_rico` | NOAA Coral Reef Watch / Seven-day maximum code 0 none, 1 watch, 2 warning, 3-7 alert levels 1-5. Satellite heat stress, no coral counts. |
+| [Florida Keys](<https://coralreefwatch.noaa.gov/product/vs/data/florida_keys.txt>) | Regional | `florida_keys` | NOAA Coral Reef Watch / Seven-day maximum code 0 none, 1 watch, 2 warning, 3-7 alert levels 1-5. Satellite heat stress, no coral counts. |
+
 ## REGIONAL BATTERY CLOCK
 
 EIA hourly battery output, solar generation and demand for 12 US grid regions over two weeks in 2025
@@ -3144,6 +8272,226 @@ EIA hourly battery output, solar generation and demand for 12 US grid regions ov
 | Southern Company | Southeast, US | `soco` | Battery, solar and demand (MW) / Jul 14-20 and Dec 15-21, 2025 |
 | Duke Energy Progress East | Carolinas, US | `cple` | Battery, solar and demand (MW) / Jul 14-20 and Dec 15-21, 2025 |
 | ISO New England | Northeast, US | `isne` | Battery, solar and demand (MW) / Jul 14-20 and Dec 15-21, 2025 |
+
+## RESEARCH & INNOVATION
+
+Track R&D spending, researchers, articles, patents and high-tech exports
+
+**ARCHIVE · 209 choices** · `kind = "research"` · `place = "KOR"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [American Samoa](<https://data.worldbank.org/country/ASM>) | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| [Andorra](<https://data.worldbank.org/country/AND>) | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Antigua and Barbuda](<https://data.worldbank.org/country/ATG>) | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Aruba](<https://data.worldbank.org/country/ABW>) | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bermuda](<https://data.worldbank.org/country/BMU>) | North America | `BMU` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Cayman Islands](<https://data.worldbank.org/country/CYM>) | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominica](<https://data.worldbank.org/country/DMA>) | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Faroe Islands](<https://data.worldbank.org/country/FRO>) | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [French Polynesia](<https://data.worldbank.org/country/PYF>) | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Greenland](<https://data.worldbank.org/country/GRL>) | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| [Grenada](<https://data.worldbank.org/country/GRD>) | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| [Guam](<https://data.worldbank.org/country/GUM>) | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hong Kong SAR, China](<https://data.worldbank.org/country/HKG>) | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Kiribati](<https://data.worldbank.org/country/KIR>) | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| [Korea, Dem. People's Rep.](<https://data.worldbank.org/country/PRK>) | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| [Kosovo](<https://data.worldbank.org/country/XKX>) | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Liechtenstein](<https://data.worldbank.org/country/LIE>) | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Macao SAR, China](<https://data.worldbank.org/country/MAC>) | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Marshall Islands](<https://data.worldbank.org/country/MHL>) | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Micronesia, Fed. Sts.](<https://data.worldbank.org/country/FSM>) | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Monaco](<https://data.worldbank.org/country/MCO>) | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Naoero](<https://data.worldbank.org/country/NRU>) | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Caledonia](<https://data.worldbank.org/country/NCL>) | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Palau](<https://data.worldbank.org/country/PLW>) | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Samoa](<https://data.worldbank.org/country/WSM>) | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| [San Marino](<https://data.worldbank.org/country/SMR>) | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Seychelles](<https://data.worldbank.org/country/SYC>) | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Kitts and Nevis](<https://data.worldbank.org/country/KNA>) | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Tonga](<https://data.worldbank.org/country/TON>) | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Turks and Caicos Islands](<https://data.worldbank.org/country/TCA>) | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| [Tuvalu](<https://data.worldbank.org/country/TUV>) | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [Virgin Islands (U.S.)](<https://data.worldbank.org/country/VIR>) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| [West Bank and Gaza](<https://data.worldbank.org/country/PSE>) | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
 
 ## RIVER GAUGES & LAKES
 
@@ -3661,6 +9009,21 @@ River flow, stage or lake elevation at selected gauges in the Americas, Europe a
 [river_gauge-437]: <https://waterinfo.rws.nl/publiek/waterhoogte>
 [river_gauge-365]: <https://www.hbrc.govt.nz/our-council/open-data/time-series-data/>
 
+## RIVER SEASONS
+
+Compare discharge across matched seasons on the Fraser, Thames and Hutt rivers
+
+**ARCHIVE · 4 choices** · `kind = "river_seasons"` · `place = "hope"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Fraser at Hope](<https://api.weather.gc.ca/collections/hydrometric-daily-mean/items?f=json&STATION_NUMBER=08MF005&datetime=2022-04-01%2F2023-07-31&limit=500>) | British Columbia | `hope` | ECCC / 08MF005 / April to July daily discharge / separate years. Estimated or ice-affected readings are gaps. |
+| [Thames at Kingston](<https://environment.data.gov.uk/hydrology/id/measures/8496ce69-482c-406a-a2f0-ac418ef8f099-flow-m-86400-m3s-qualified/readings.json?mineq-date=2022-04-01&maxeq-date=2023-07-31&_view=full>) | England | `kingston` | Environment Agency / April to July daily discharge / separate years. Estimated or ice-affected readings are gaps. |
+| [Hutt River at Taita Gorge](<https://hilltop.gw.govt.nz/Data.hts?Service=Hilltop&Request=GetData&Site=Hutt%20River%20at%20Taita%20Gorge&Measurement=Flow&From=2025-06-01&To=2025-07-01>) | New Zealand | `hutt-taita` | Greater Wellington / CC BY 4.0 / June discharge every 5 minutes / Hilltop local clock. Each year shown separately. Provisional. |
+| [Hutt River at Birchville](<https://hilltop.gw.govt.nz/Data.hts?Service=Hilltop&Request=GetData&Site=Hutt%20River%20at%20Birchville&Measurement=Flow&From=2025-06-01&To=2025-07-01>) | New Zealand | `hutt-birchville` | Greater Wellington / CC BY 4.0 / June discharge every 5 minutes / Hilltop local clock. Each year shown separately. Provisional. |
+
 ## RIVER VALLEY REPLAY
 
 USGS terrain and paired discharge measurements along US rivers and streams, April-July 2022 and 2023
@@ -3705,6 +9068,47 @@ USGS terrain and paired discharge measurements along US rivers and streams, Apri
 | [Wisconsin River](<https://waterdata.usgs.gov/monitoring-location/USGS-05407000/>) | Wisconsin | `wisconsin` | Daily mean cfs / Apr-Jul 2022 and 2023 |
 | [Yellowstone River](<https://waterdata.usgs.gov/monitoring-location/USGS-06192500/>) | Montana | `yellowstone` | Daily mean cfs / Apr-Jul 2022 and 2023 |
 
+## SEA LEVEL RECORD
+
+Explore monthly mean sea level, high water and low water relative to each local tide gauge datum
+
+**ARCHIVE · 30 choices** · `kind = "sea_level_record"` · `place = "9414290"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [San Francisco](<https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290>) | California, US | `9414290` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Nawiliwili](<https://tidesandcurrents.noaa.gov/stationhome.html?id=1611400>) | Hawaii, US | `1611400` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Honolulu](<https://tidesandcurrents.noaa.gov/stationhome.html?id=1612340>) | Hawaii, US | `1612340` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Hilo Bay](<https://tidesandcurrents.noaa.gov/stationhome.html?id=1617760>) | Hawaii, US | `1617760` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Apra Harbor](<https://tidesandcurrents.noaa.gov/stationhome.html?id=1630000>) | Guam | `1630000` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Pago Pago](<https://tidesandcurrents.noaa.gov/stationhome.html?id=1770000>) | American Samoa | `1770000` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Eastport](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8410140>) | Maine, US | `8410140` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Portland](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8418150>) | Maine, US | `8418150` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Boston](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8443970>) | Massachusetts, US | `8443970` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Woods Hole](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8447930>) | Massachusetts, US | `8447930` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Newport](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8452660>) | Rhode Island, US | `8452660` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [New York, The Battery](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8518750>) | New York, US | `8518750` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Atlantic City](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8534720>) | New Jersey, US | `8534720` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Baltimore](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8574680>) | Maryland, US | `8574680` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Sewells Point](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8638610>) | Virginia, US | `8638610` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Charleston](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8665530>) | South Carolina, US | `8665530` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Key West](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8724580>) | Florida, US | `8724580` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [St. Petersburg](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8726520>) | Florida, US | `8726520` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Pensacola](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8729840>) | Florida, US | `8729840` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Grand Isle](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8761724>) | Louisiana, US | `8761724` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Galveston Pier 21](<https://tidesandcurrents.noaa.gov/stationhome.html?id=8771450>) | Texas, US | `8771450` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [San Diego](<https://tidesandcurrents.noaa.gov/stationhome.html?id=9410170>) | California, US | `9410170` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Los Angeles](<https://tidesandcurrents.noaa.gov/stationhome.html?id=9410660>) | California, US | `9410660` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Crescent City](<https://tidesandcurrents.noaa.gov/stationhome.html?id=9419750>) | California, US | `9419750` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Astoria](<https://tidesandcurrents.noaa.gov/stationhome.html?id=9439040>) | Oregon, US | `9439040` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Seattle](<https://tidesandcurrents.noaa.gov/stationhome.html?id=9447130>) | Washington, US | `9447130` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Ketchikan](<https://tidesandcurrents.noaa.gov/stationhome.html?id=9450460>) | Alaska, US | `9450460` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Juneau](<https://tidesandcurrents.noaa.gov/stationhome.html?id=9452210>) | Alaska, US | `9452210` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [Anchorage](<https://tidesandcurrents.noaa.gov/stationhome.html?id=9455920>) | Alaska, US | `9455920` | NOAA CO-OPS / monthly means, m relative to local MSL |
+| [San Juan, La Puntilla](<https://tidesandcurrents.noaa.gov/stationhome.html?id=9755371>) | Puerto Rico, US | `9755371` | NOAA CO-OPS / monthly means, m relative to local MSL |
+
 ## SEAFLOOR CANYON ATLAS
 
 NOAA ETOPO 2022 relief and linked transects across submarine canyons around the world
@@ -3735,6 +9139,32 @@ NOAA ETOPO 2022 relief and linked transects across submarine canyons around the 
 | Biobio Canyon | Chile | `biobio` | ETOPO 2022 / elevation relative to EGM2008 (m) |
 | Sao Francisco Canyon | Brazil | `sao-francisco` | ETOPO 2022 / elevation relative to EGM2008 (m) |
 | Drygalski Canyon | Southern Ocean, Antarctica | `drygalski` | ETOPO 2022 / elevation relative to EGM2008 (m) |
+
+## SMOKE SPECTRA
+
+Inspect high optical depths during September 2015 at Palangkaraya
+
+**ARCHIVE · 13 choices** · `kind = "smoke_spectra"` · `place = "2015-09-01"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://aeronet.gsfc.nasa.gov/cgi-bin/print_web_data_v3?site=Palangkaraya&year=2015&month=9&day=1&year2=2015&month2=9&day2=14&AOD20=1&AVG=10&if_no_html=1>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Palangkaraya / 2015-09-01 | Indonesia | `2015-09-01` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
+| Palangkaraya / 2015-09-02 | Indonesia | `2015-09-02` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
+| Palangkaraya / 2015-09-04 | Indonesia | `2015-09-04` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
+| Palangkaraya / 2015-09-05 | Indonesia | `2015-09-05` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
+| Palangkaraya / 2015-09-06 | Indonesia | `2015-09-06` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
+| Palangkaraya / 2015-09-07 | Indonesia | `2015-09-07` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
+| Palangkaraya / 2015-09-08 | Indonesia | `2015-09-08` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
+| Palangkaraya / 2015-09-09 | Indonesia | `2015-09-09` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
+| Palangkaraya / 2015-09-10 | Indonesia | `2015-09-10` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
+| Palangkaraya / 2015-09-11 | Indonesia | `2015-09-11` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
+| Palangkaraya / 2015-09-12 | Indonesia | `2015-09-12` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
+| Palangkaraya / 2015-09-13 | Indonesia | `2015-09-13` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
+| Palangkaraya / 2015-09-14 | Indonesia | `2015-09-14` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
 
 ## SNOWPACK REPLAY
 
@@ -3833,6 +9263,313 @@ Compare storms at paired NOAA stations using hourly rain, soil moisture and temp
 | [Kingston 1 W](<https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2023/CRNH0203-2023-RI_Kingston_1_W.txt>) | Rhode Island, USA | `uscrn-54797` | 96h rain & soil from 2023-05-19 / vs Millbrook, NY |
 | [Old Town 2 W](<https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2023/CRNH0203-2023-ME_Old_Town_2_W.txt>) | Maine, USA | `uscrn-94644` | 96h rain & soil from 2023-05-20 / vs Durham, NH |
 | [Durham 2 N](<https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2023/CRNH0203-2023-NH_Durham_2_N.txt>) | New Hampshire, USA | `uscrn-54794` | 96h rain & soil from 2023-05-19 / vs Old Town, ME |
+
+## STATE OUTPUT
+
+Compare real state GDP and five industry series across the US and DC
+
+**ARCHIVE · 51 choices** · `kind = "state_output"` · `place = "01000"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://apps.bea.gov/regional/zip/SAGDP.zip>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Alabama | United States | `01000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Alaska | United States | `02000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Arizona | United States | `04000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Arkansas | United States | `05000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| California | United States | `06000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Colorado | United States | `08000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Connecticut | United States | `09000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Delaware | United States | `10000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| District of Columbia | United States | `11000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Florida | United States | `12000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Georgia | United States | `13000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Hawaii | United States | `15000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Idaho | United States | `16000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Illinois | United States | `17000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Indiana | United States | `18000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Iowa | United States | `19000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Kansas | United States | `20000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Kentucky | United States | `21000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Louisiana | United States | `22000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Maine | United States | `23000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Maryland | United States | `24000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Massachusetts | United States | `25000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Michigan | United States | `26000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Minnesota | United States | `27000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Mississippi | United States | `28000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Missouri | United States | `29000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Montana | United States | `30000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Nebraska | United States | `31000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Nevada | United States | `32000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| New Hampshire | United States | `33000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| New Jersey | United States | `34000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| New Mexico | United States | `35000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| New York | United States | `36000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| North Carolina | United States | `37000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| North Dakota | United States | `38000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Ohio | United States | `39000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Oklahoma | United States | `40000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Oregon | United States | `41000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Pennsylvania | United States | `42000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Rhode Island | United States | `44000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| South Carolina | United States | `45000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| South Dakota | United States | `46000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Tennessee | United States | `47000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Texas | United States | `48000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Utah | United States | `49000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Vermont | United States | `50000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Virginia | United States | `51000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Washington | United States | `53000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| West Virginia | United States | `54000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Wisconsin | United States | `55000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+| Wyoming | United States | `56000` | BEA SAGDP9 / Sep 2026 / Real value added by industry. Millions of chained 2017 USD. Components are nonadditive. |
+
+## STATION MOTION
+
+Scrub five-minute position offsets and their uncertainties at JPLM
+
+**ARCHIVE · 29 choices** · `kind = "station_motion"` · `place = "jplm-296"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://geodesy.unr.edu/gps_timeseries/IGS20/rapids_5min/kenv/JPLM/JPLM.2026.kenv.zip>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| JPLM / GPS day 296 | California | `jplm-296` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 297 | California | `jplm-297` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 298 | California | `jplm-298` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 299 | California | `jplm-299` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 300 | California | `jplm-300` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 301 | California | `jplm-301` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 302 | California | `jplm-302` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 303 | California | `jplm-303` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 304 | California | `jplm-304` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 319 | California | `jplm-319` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 320 | California | `jplm-320` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 321 | California | `jplm-321` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 322 | California | `jplm-322` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 323 | California | `jplm-323` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 324 | California | `jplm-324` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 325 | California | `jplm-325` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 326 | California | `jplm-326` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 327 | California | `jplm-327` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 328 | California | `jplm-328` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 329 | California | `jplm-329` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 330 | California | `jplm-330` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 331 | California | `jplm-331` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 340 | California | `jplm-340` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 341 | California | `jplm-341` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 342 | California | `jplm-342` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 343 | California | `jplm-343` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 344 | California | `jplm-344` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 345 | California | `jplm-345` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+| JPLM / GPS day 346 | California | `jplm-346` | NGL IGS20 rapid / 5 min position minus daily mean. UTC = GPS time minus 18 s. Formal sigmas are separate. |
+
+## STELLAR SPECTRA
+
+Inspect Spitzer infrared spectra, measured flux and uncertainty for 159 stellar targets
+
+**ARCHIVE · 159 choices** · `kind = "stellar_spectra"` · `place = "WR2"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [WR 2](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR2_matched.tbl>) | WN2 | `WR2` | Spitzer IRS / 2004-09-29 / mid-infrared |
+| [WR 1](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR1_matched.tbl>) | WN4 | `WR1` | Spitzer IRS / 2004-10-04 / mid-infrared |
+| [WR 138](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR138_matched.tbl>) | WN5+B | `WR138` | Spitzer IRS / 2004-10-02 / mid-infrared |
+| [WR 134](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR134_matched.tbl>) | WN6 | `WR134` | Spitzer IRS / 2004-10-02 / mid-infrared |
+| [WR 115](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR115_matched.tbl>) | WN6+OB? | `WR115` | Spitzer IRS / 2004-10-01 / mid-infrared |
+| [WR 145](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR145_matched.tbl>) | WN7/WCE+? | `WR145` | Spitzer IRS / 2006-06-20 to 2008-08-06 / mid-infrared |
+| [HD 269227](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD269227_matched.tbl>) | WN9h | `HD269227` | Spitzer IRS / 2008-11-12 / mid-infrared |
+| [HD 269858](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD269858_matched.tbl>) | Ofpe/WN9 | `HD269858` | Spitzer IRS / 2008-11-12 / mid-infrared |
+| [HD 152386](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD152386_matched.tbl>) | O6Ifpe/WN | `HD152386` | Spitzer IRS / 2008-10-03 / mid-infrared |
+| [2MASS J05455192-6714259](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/2MASSJ0545-6714_matched.tbl>) | WN11h | `2MASSJ0545-6714` | Spitzer IRS / 2008-11-12 / mid-infrared |
+| [WR 144](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR144_matched.tbl>) | WC4 | `WR144` | Spitzer IRS / 2006-06-20 to 2008-08-06 / mid-infrared |
+| [WR 111](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR111_matched.tbl>) | WC5 | `WR111` | Spitzer IRS / 2008-11-04 / mid-infrared |
+| [WR 23](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR23_matched.tbl>) | WC6 | `WR23` | Spitzer IRS / 2006-03-20 to 2008-08-16 / mid-infrared |
+| [WR 135](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR135_matched.tbl>) | WC8 | `WR135` | Spitzer IRS / 2006-06-20 to 2008-06-06 / mid-infrared |
+| [WR 53](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR53_matched.tbl>) | WC8d | `WR53` | Spitzer IRS / 2004-07-14 to 2008-08-10 / mid-infrared |
+| [WR 103](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR103_matched.tbl>) | WC9d+? | `WR103` | Spitzer IRS / 2004-03-27 to 2008-10-02 / mid-infrared |
+| [Brey 3a](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/Brey3a_matched.tbl>) | WC9+O8V | `Brey3a` | Spitzer IRS / 2008-11-12 / mid-infrared |
+| [WR 142](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR142_matched.tbl>) | WO2 | `WR142` | Spitzer IRS / 2005-06-06 / mid-infrared |
+| [WR 93b](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR93b_matched.tbl>) | WO3 | `WR93b` | Spitzer IRS / 2006-04-25 / mid-infrared |
+| [WR 30a](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/WR30a_matched.tbl>) | WO4+O5.5 | `WR30a` | Spitzer IRS / 2009-02-22 / mid-infrared |
+| [HD 190429](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD190429_matched.tbl>) | O4If+ | `HD190429` | Spitzer IRS / 2004-06-26 to 2004-10-23 / mid-infrared |
+| [HD 14947](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD14947_matched.tbl>) | O5If+ | `HD14947` | Spitzer IRS / 2008-10-18 / mid-infrared |
+| [HD 210839](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD210839_matched.tbl>) | O6I(n)fp | `HD210839` | Spitzer IRS / 2008-12-05 / mid-infrared |
+| [HD 108](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD108_matched.tbl>) | O6f?pe | `HD108` | Spitzer IRS / 2008-10-18 / mid-infrared |
+| [HD 192639](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD192639_matched.tbl>) | O7Ib(f) | `HD192639` | Spitzer IRS / 2008-06-06 / mid-infrared |
+| [HD 154368](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD154368_matched.tbl>) | O9Iab | `HD154368` | Spitzer IRS / 2008-10-05 / mid-infrared |
+| [HD 209975](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD209975_matched.tbl>) | O9.5Ib | `HD209975` | Spitzer IRS / 2008-09-10 / mid-infrared |
+| [HD 152424](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD152424_matched.tbl>) | OC9.7Ia | `HD152424` | Spitzer IRS / 2008-10-18 / mid-infrared |
+| [V1429 Aql](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/V1429Aql_matched.tbl>) | B\[e\]Ia | `V1429Aql` | Spitzer IRS / 2008-11-06 / mid-infrared |
+| [HD 14143](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD14143_matched.tbl>) | B0Ia | `HD14143` | Spitzer IRS / 2008-10-19 / mid-infrared |
+| [HD 326823](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD326823_matched.tbl>) | B1.5Ie | `HD326823` | Spitzer IRS / 2008-10-18 / mid-infrared |
+| [V433 Sct](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/V433Sct_matched.tbl>) | B1.5Ia | `V433Sct` | Spitzer IRS / 2008-11-08 / mid-infrared |
+| [HD 14134](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD14134_matched.tbl>) | B3Ia | `HD14134` | Spitzer IRS / 2008-10-19 / mid-infrared |
+| [Cyg OB2 No.12](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/NAMEVICYG12_matched.tbl>) | B5Ie | `NAMEVICYG12` | Spitzer IRS / 2004-10-23 to 2008-08-06 / mid-infrared |
+| [HD 183143](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD183143_matched.tbl>) | B7Ia | `HD183143` | Spitzer IRS / 2008-06-06 / mid-infrared |
+| [HD 116119](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD116119_matched.tbl>) | B9.5Ia | `HD116119` | Spitzer IRS / 2009-04-01 / mid-infrared |
+| [HD 13476](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD13476_matched.tbl>) | A1Ia | `HD13476` | Spitzer IRS / 2008-10-18 / mid-infrared |
+| [HD 160529](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD160529_matched.tbl>) | A2Ia | `HD160529` | Spitzer IRS / 2008-10-18 / mid-infrared |
+| [HD 14433](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD14433_matched.tbl>) | A2Ia | `HD14433` | Spitzer IRS / 2008-10-19 / mid-infrared |
+| [HD 90772](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD90772_matched.tbl>) | A9Ia | `HD90772` | Spitzer IRS / 2008-08-16 / mid-infrared |
+| [HD 127297](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD127297_matched.tbl>) | F5Ib | `HD127297` | Spitzer IRS / 2008-10-01 / mid-infrared |
+| [HD 133683](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD133683_matched.tbl>) | F5Ib | `HD133683` | Spitzer IRS / 2008-10-12 / mid-infrared |
+| [HD 52973](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD52973_matched.tbl>) | G0Ib | `HD52973` | Spitzer IRS / 2008-11-11 / mid-infrared |
+| [HD 187929](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD187929_matched.tbl>) | G1Ib | `HD187929` | Spitzer IRS / 2008-06-07 / mid-infrared |
+| [HD 49396](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD49396_matched.tbl>) | G2Ib | `HD49396` | Spitzer IRS / 2008-12-09 / mid-infrared |
+| [HD 45829](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD45829_matched.tbl>) | K2Iab | `HD45829` | Spitzer IRS / 2008-12-07 / mid-infrared |
+| [NGC 7419 #435](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/NGC7419_435_matched.tbl>) | M2Iab | `NGC7419_435` | Spitzer IRS / 2008-10-19 / mid-infrared |
+| [RSGC 2 #2](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/RSG_Davies_2_matched.tbl>) | M3Iab | `RSG_Davies_2` | Spitzer IRS / 2008-11-07 / mid-infrared |
+| [NGC 7419 #139](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/NGC7419_139_matched.tbl>) | M3.5Iab | `NGC7419_139` | Spitzer IRS / 2008-10-19 / mid-infrared |
+| [RSGC 2 #5](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/RSG_Davies_5_matched.tbl>) | M4Iab | `RSG_Davies_5` | Spitzer IRS / 2008-11-07 / mid-infrared |
+| [BD+23 1138](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/BD+231138_matched.tbl>) | M5Ia | `BD-plus-231138` | Spitzer IRS / 2008-11-16 / mid-infrared |
+| [HD 53244](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD53244_matched.tbl>) | B5II | `HD53244` | Spitzer IRS / 2008-11-30 / mid-infrared |
+| [HD 47306](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD47306_matched.tbl>) | A0II | `HD47306` | Spitzer IRS / 2008-12-09 / mid-infrared |
+| [HD 74272](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD74272_matched.tbl>) | A5II | `HD74272` | Spitzer IRS / 2009-01-06 / mid-infrared |
+| [HD 571](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD571_matched.tbl>) | F0II | `HD571` | Spitzer IRS / 2008-08-12 / mid-infrared |
+| [HD 203156](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD203156_matched.tbl>) | F1II | `HD203156` | Spitzer IRS / 2008-11-30 / mid-infrared |
+| [HD 142941](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD142941_matched.tbl>) | F8II | `HD142941` | Spitzer IRS / 2008-10-18 / mid-infrared |
+| [HD 114988](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD114988_matched.tbl>) | G0II | `HD114988` | Spitzer IRS / 2009-01-24 / mid-infrared |
+| [HD 150331](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD150331_matched.tbl>) | G1II | `HD150331` | Spitzer IRS / 2008-10-18 / mid-infrared |
+| [HD 9900](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD9900_matched.tbl>) | K0II | `HD9900` | Spitzer IRS / 2008-10-18 / mid-infrared |
+| [HD 170053](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD170053_matched.tbl>) | K2II | `HD170053` | Spitzer IRS / 2008-11-06 / mid-infrared |
+| [HD 24912](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD24912_matched.tbl>) | O7.5III(n)((f)) | `HD24912` | Spitzer IRS / 2008-10-20 / mid-infrared |
+| [HD 36861](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD36861_matched.tbl>) | O8III | `HD36861` | Spitzer IRS / 2008-11-16 / mid-infrared |
+| [HD 205021](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD205021_matched.tbl>) | B1IIIev | `HD205021` | Spitzer IRS / 2008-09-10 / mid-infrared |
+| [HD 198001](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD198001_matched.tbl>) | A0III | `HD198001` | Spitzer IRS / 2004-10-23 / mid-infrared |
+| [HD 186688](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD186688_matched.tbl>) | F2III | `HD186688` | Spitzer IRS / 2008-11-06 / mid-infrared |
+| [HD 182989](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD182989_matched.tbl>) | F5III | `HD182989` | Spitzer IRS / 2008-10-06 / mid-infrared |
+| [HD 55052](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD55052_matched.tbl>) | F5III | `HD55052` | Spitzer IRS / 2008-04-28 / mid-infrared |
+| [HD 189005](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD189005_matched.tbl>) | G8III | `HD189005` | Spitzer IRS / 2008-11-08 / mid-infrared |
+| [HD 68312](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD68312_matched.tbl>) | G9III | `HD68312` | Spitzer IRS / 2008-11-30 / mid-infrared |
+| [HD 181597](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD181597_matched.tbl>) | K0III | `HD181597` | Spitzer IRS / 2005-05-25 to 2008-12-11 / mid-infrared |
+| [HD 59239](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD59239_matched.tbl>) | K1III | `HD59239` | Spitzer IRS / 2004-01-06 to 2005-04-24 / mid-infrared |
+| [HD 50160](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD50160_matched.tbl>) | K2III | `HD50160` | Spitzer IRS / 2004-10-24 to 2004-11-15 / mid-infrared |
+| [HD 172651](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD172651_matched.tbl>) | K3III | `HD172651` | Spitzer IRS / 2006-04-21 / mid-infrared |
+| [HD 15508](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD15508_matched.tbl>) | K4III | `HD15508` | Spitzer IRS / 2004-06-06 to 2004-06-07 / mid-infrared |
+| [HD 19241](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD19241_matched.tbl>) | K5III | `HD19241` | Spitzer IRS / 2004-09-30 to 2005-01-12 / mid-infrared |
+| [HD 107893](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD107893_matched.tbl>) | M0III | `HD107893` | Spitzer IRS / 2007-08-05 / mid-infrared |
+| [HD 206503](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD206503_matched.tbl>) | M1III | `HD206503` | Spitzer IRS / 2007-06-09 / mid-infrared |
+| [HD 189246](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD189246_matched.tbl>) | M2III | `HD189246` | Spitzer IRS / 2007-10-13 / mid-infrared |
+| [HD 223306](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD223306_matched.tbl>) | M3III | `HD223306` | Spitzer IRS / 2007-06-19 / mid-infrared |
+| [V836 Oph](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/V836Oph_matched.tbl>) | M4III | `V836Oph` | Spitzer IRS / 2008-10-17 / mid-infrared |
+| [HD 46396](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD46396_matched.tbl>) | M4III | `HD46396` | Spitzer IRS / 2007-06-16 / mid-infrared |
+| [HD 74584](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD74584_matched.tbl>) | M5III | `HD74584` | Spitzer IRS / 2007-06-16 / mid-infrared |
+| [HD 8680](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD8680_matched.tbl>) | M6III | `HD8680` | Spitzer IRS / 2007-08-04 / mid-infrared |
+| [HD 11415](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD11415_matched.tbl>) | B3IVp | `HD11415` | Spitzer IRS / 2008-11-07 / mid-infrared |
+| [HD 210049](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD210049_matched.tbl>) | A1.5IVn | `HD210049` | Spitzer IRS / 2004-11-12 to 2004-11-15 / mid-infrared |
+| [HD 8538](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD8538_matched.tbl>) | A5IVv | `HD8538` | Spitzer IRS / 2007-10-06 / mid-infrared |
+| [HD 101132](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD101132_matched.tbl>) | A9IV | `HD101132` | Spitzer IRS / 2007-06-17 / mid-infrared |
+| [HD 211336](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD211336_matched.tbl>) | F0IV | `HD211336` | Spitzer IRS / 2007-07-26 / mid-infrared |
+| [HD 210210](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD210210_matched.tbl>) | F1IV | `HD210210` | Spitzer IRS / 2005-07-05 / mid-infrared |
+| [HD 131495](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD131495_matched.tbl>) | F2IV | `HD131495` | Spitzer IRS / 2005-07-01 / mid-infrared |
+| [HD 172748](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD172748_matched.tbl>) | F2.5IV | `HD172748` | Spitzer IRS / 2008-11-06 / mid-infrared |
+| [HD 142860](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD142860_matched.tbl>) | F5IV | `HD142860` | Spitzer IRS / 2006-03-18 / mid-infrared |
+| [HD 127243](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD127243_matched.tbl>) | G0IV | `HD127243` | Spitzer IRS / 2008-06-08 / mid-infrared |
+| [HD 62644](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD62644_matched.tbl>) | G6IV | `HD62644` | Spitzer IRS / 2008-12-09 / mid-infrared |
+| [HD 121146](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD121146_matched.tbl>) | K0IV | `HD121146` | Spitzer IRS / 2008-07-06 / mid-infrared |
+| [HD 222803](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD222803_matched.tbl>) | K1IV | `HD222803` | Spitzer IRS / 2008-11-29 / mid-infrared |
+| [HD 46150](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD46150_matched.tbl>) | O5V((f)) | `HD46150` | Spitzer IRS / 2008-11-05 / mid-infrared |
+| [HD 149757](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD149757_matched.tbl>) | O9.5V | `HD149757` | Spitzer IRS / 2008-09-10 / mid-infrared |
+| [HD 27396](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD27396_matched.tbl>) | B3V | `HD27396` | Spitzer IRS / 2008-11-05 / mid-infrared |
+| [HD 45813](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD45813_matched.tbl>) | B5V | `HD45813` | Spitzer IRS / 2008-12-09 / mid-infrared |
+| [HD 2884](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD2884_matched.tbl>) | B9V | `HD2884` | Spitzer IRS / 2007-06-16 / mid-infrared |
+| [HD 213558](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD213558_matched.tbl>) | A0V | `HD213558` | Spitzer IRS / 2003-12-15 to 2008-12-14 / mid-infrared |
+| [HD 109787](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD109787_matched.tbl>) | A2V | `HD109787` | Spitzer IRS / 2004-02-05 to 2004-07-17 / mid-infrared |
+| [HD 20888](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD20888_matched.tbl>) | A3V | `HD20888` | Spitzer IRS / 2005-05-30 to 2005-08-06 / mid-infrared |
+| [HD 73210](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD73210_matched.tbl>) | A5V | `HD73210` | Spitzer IRS / 2005-11-15 / mid-infrared |
+| [HD 27290](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD27290_matched.tbl>) | F0V | `HD27290` | Spitzer IRS / 2004-01-05 to 2008-12-09 / mid-infrared |
+| [HD 88923](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD88923_matched.tbl>) | F2V | `HD88923` | Spitzer IRS / 2008-12-10 / mid-infrared |
+| [HD 164259](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD164259_matched.tbl>) | F2V | `HD164259` | Spitzer IRS / 2005-10-11 / mid-infrared |
+| [HD 151900](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD151900_matched.tbl>) | F3V | `HD151900` | Spitzer IRS / 2007-09-01 / mid-infrared |
+| [HD 134083](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD134083_matched.tbl>) | F5V | `HD134083` | Spitzer IRS / 2006-03-10 / mid-infrared |
+| [HD 210302](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD210302_matched.tbl>) | F6V | `HD210302` | Spitzer IRS / 2005-11-23 / mid-infrared |
+| [HD 106516](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD106516_matched.tbl>) | F6V | `HD106516` | Spitzer IRS / 2009-02-21 / mid-infrared |
+| [HD 68146](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD68146_matched.tbl>) | F7V | `HD68146` | Spitzer IRS / 2005-12-16 / mid-infrared |
+| [HD 132254](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD132254_matched.tbl>) | F8V | `HD132254` | Spitzer IRS / 2006-01-17 / mid-infrared |
+| [HD 35863](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD35863_matched.tbl>) | F8V | `HD35863` | Spitzer IRS / 2008-12-01 / mid-infrared |
+| [HD 114710](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD114710_matched.tbl>) | G0V | `HD114710` | Spitzer IRS / 2006-01-17 / mid-infrared |
+| [HD 168009](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD168009_matched.tbl>) | G1V | `HD168009` | Spitzer IRS / 2006-04-26 / mid-infrared |
+| [HD 134060](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD134060_matched.tbl>) | G2V | `HD134060` | Spitzer IRS / 2006-03-22 / mid-infrared |
+| [HD 126053](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD126053_matched.tbl>) | G5V | `HD126053` | Spitzer IRS / 2006-03-09 / mid-infrared |
+| [HD 128987](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD128987_matched.tbl>) | G6Vk | `HD128987` | Spitzer IRS / 2006-03-19 / mid-infrared |
+| [HD 111395](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD111395_matched.tbl>) | G7V | `HD111395` | Spitzer IRS / 2006-01-31 / mid-infrared |
+| [HD 14412](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD14412_matched.tbl>) | G8V | `HD14412` | Spitzer IRS / 2006-01-27 / mid-infrared |
+| [HD 182488](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD182488_matched.tbl>) | G9V | `HD182488` | Spitzer IRS / 2005-10-14 / mid-infrared |
+| [HD 128165](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD128165_matched.tbl>) | K0V | `HD128165` | Spitzer IRS / 2006-01-17 / mid-infrared |
+| [HD 149661](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD149661_matched.tbl>) | K1V | `HD149661` | Spitzer IRS / 2006-04-16 / mid-infrared |
+| [HD 154577](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD154577_matched.tbl>) | K2V | `HD154577` | Spitzer IRS / 2006-04-22 / mid-infrared |
+| [HD 192310](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD192310_matched.tbl>) | K3V | `HD192310` | Spitzer IRS / 2005-10-20 / mid-infrared |
+| [HD 131977](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD131977_matched.tbl>) | K4V | `HD131977` | Spitzer IRS / 2006-03-19 / mid-infrared |
+| [HD 122064](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD122064_matched.tbl>) | K5V | `HD122064` | Spitzer IRS / 2005-12-20 / mid-infrared |
+| [HD 151288](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD151288_matched.tbl>) | K7V | `HD151288` | Spitzer IRS / 2006-03-20 / mid-infrared |
+| [HD 85512](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD85512_matched.tbl>) | M0V | `HD85512` | Spitzer IRS / 2006-06-24 / mid-infrared |
+| [HD 28343](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD28343_matched.tbl>) | M0.5V | `HD28343` | Spitzer IRS / 2005-10-11 / mid-infrared |
+| [HD 42581](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD42581_matched.tbl>) | M1V | `HD42581` | Spitzer IRS / 2004-03-24 / mid-infrared |
+| [HD 191849](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD191849_matched.tbl>) | M1.5V | `HD191849` | Spitzer IRS / 2005-10-20 / mid-infrared |
+| [HD 180617](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/HD180617_matched.tbl>) | M2.5V | `HD180617` | Spitzer IRS / 2004-04-19 / mid-infrared |
+| [GJ 687](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/GJ687_matched.tbl>) | M3V | `GJ687` | Spitzer IRS / 2004-03-05 / mid-infrared |
+| [GJ 849](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/GJ849_matched.tbl>) | M3.5V | `GJ849` | Spitzer IRS / 2004-06-07 / mid-infrared |
+| [GJ 65 AB](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/GJ65AB_matched.tbl>) | M5.5V | `GJ65AB` | Spitzer IRS / 2005-07-10 / mid-infrared |
+| [DX Cnc](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/DXCnc_matched.tbl>) | M6.5V | `DXCnc` | Spitzer IRS / 2004-04-20 / mid-infrared |
+| [V1298 Aql](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/V1298Aql_matched.tbl>) | M8V | `V1298Aql` | Spitzer IRS / 2005-10-11 / mid-infrared |
+| [DY Psc](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/DYPsc_matched.tbl>) | M9.5V | `DYPsc` | Spitzer IRS / 2004-01-04 / mid-infrared |
+| [2MASS J07464256+2000321 AB](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/2MASSJ0746+2000AB_matched.tbl>) | L0.5 | `2MASSJ0746-plus-2000AB` | Spitzer IRS / 2004-03-27 / mid-infrared |
+| [MM UMa](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/MMUMa_matched.tbl>) | L1 | `MMUMa` | Spitzer IRS / 2004-04-18 / mid-infrared |
+| [Kelu-1 AB](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/NAMEKelu-1AB_matched.tbl>) | L2 | `NAMEKelu-1AB` | Spitzer IRS / 2005-02-15 / mid-infrared |
+| [2MASS J00361617+1821104](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/2MASSJ0036+1821_matched.tbl>) | L3.5 | `2MASSJ0036-plus-1821` | Spitzer IRS / 2004-01-06 / mid-infrared |
+| [2MASS J22244381-0158521](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/2MASSJ2224-0158_matched.tbl>) | L4.5 | `2MASSJ2224-0158` | Spitzer IRS / 2004-11-13 / mid-infrared |
+| [2MASS J12392727+5515371](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/2MASSJ1239+5515_matched.tbl>) | L5 | `2MASSJ1239-plus-5515` | Spitzer IRS / 2004-04-18 / mid-infrared |
+| [2MASS J15150083+4847416](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/2MASSJ1515+4847_matched.tbl>) | L6.5 | `2MASSJ1515-plus-4847` | Spitzer IRS / 2005-03-19 / mid-infrared |
+| [2MASS J04234858-0414035 AB](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/2MASSJ0423-0414AB_matched.tbl>) | L7.5 | `2MASSJ0423-0414AB` | Spitzer IRS / 2005-09-12 / mid-infrared |
+| [2MASS J02550357-4700509](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/2MASSJ0255-4700_matched.tbl>) | L8 | `2MASSJ0255-4700` | Spitzer IRS / 2004-01-07 / mid-infrared |
+| [GJ 337 CD](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/GJ337CD_matched.tbl>) | T0 | `GJ337CD` | Spitzer IRS / 2005-04-23 / mid-infrared |
+| [2MASS J12545393-0122474](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/2MASSJ1254-0122_matched.tbl>) | T2 | `2MASSJ1254-0122` | Spitzer IRS / 2004-02-04 / mid-infrared |
+| [CI Ind](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/CIInd_matched.tbl>) | T2.5 | `CIInd` | Spitzer IRS / 2005-05-31 / mid-infrared |
+| [2MASS J05591914-1404488](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/2MASSJ0559-1404_matched.tbl>) | T4.5 | `2MASSJ0559-1404` | Spitzer IRS / 2004-03-23 to 2005-03-17 / mid-infrared |
+| [2MASS J15031961+2525196](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/2MASSJ1503+2525_matched.tbl>) | T5.5 | `2MASSJ1503-plus-2525` | Spitzer IRS / 2005-07-06 / mid-infrared |
+| [2MASS J12255432-2739466 AB](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/2MASSJ1225-2739AB_matched.tbl>) | T6 | `2MASSJ1225-2739AB` | Spitzer IRS / 2005-06-30 / mid-infrared |
+| [2MASS J12373919+6526148](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/2MASSJ1237+6526_matched.tbl>) | T6.5 | `2MASSJ1237-plus-6526` | Spitzer IRS / 2004-03-03 / mid-infrared |
+| [GJ 570D](<https://irsa.ipac.caltech.edu/data/SPITZER/SASS/spectra/GJ570D_matched.tbl>) | T7.5 | `GJ570D` | Spitzer IRS / 2005-02-15 / mid-infrared |
+
+## STELLAR STANDARDS
+
+Read CALSPEC reference spectra and uncertainties on their original wavelength grids
+
+**ARCHIVE · 13 choices** · `kind = "stellar_standards"` · `place = "alpha-lyr-optical"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Vega / Optical][stellar_standards-0] | CALSPEC | `alpha-lyr-optical` | STScI / CALSPEC / Reference spectrum includes model extensions. Native sampling. DATAQUAL = 1. Color represents wavelength. |
+| [Vega / Infrared][stellar_standards-0] | CALSPEC | `alpha-lyr-infrared` | STScI / CALSPEC / Reference spectrum includes model extensions. Native sampling. DATAQUAL = 1. Color represents wavelength. |
+| [Sirius / Optical][stellar_standards-1] | CALSPEC | `sirius-optical` | STScI / CALSPEC / Reference spectrum includes model extensions. Native sampling. DATAQUAL = 1. Color represents wavelength. |
+| [Sirius / Infrared][stellar_standards-1] | CALSPEC | `sirius-infrared` | STScI / CALSPEC / Reference spectrum includes model extensions. Native sampling. DATAQUAL = 1. Color represents wavelength. |
+| [18 Sco / Optical][stellar_standards-2] | CALSPEC | `18sco-optical` | STScI / CALSPEC / Reference spectrum includes model extensions. Native sampling. DATAQUAL = 1. Color represents wavelength. |
+| [18 Sco / Infrared][stellar_standards-2] | CALSPEC | `18sco-infrared` | STScI / CALSPEC / Reference spectrum includes model extensions. Native sampling. DATAQUAL = 1. Color represents wavelength. |
+| [G191-B2B / Optical][stellar_standards-3] | CALSPEC | `g191b2b-optical` | STScI / CALSPEC / Reference spectrum includes model extensions. Native sampling. DATAQUAL = 1. Color represents wavelength. |
+| [G191-B2B / Infrared][stellar_standards-3] | CALSPEC | `g191b2b-infrared` | STScI / CALSPEC / Reference spectrum includes model extensions. Native sampling. DATAQUAL = 1. Color represents wavelength. |
+| [GD 153 / Optical][stellar_standards-4] | CALSPEC | `gd153-optical` | STScI / CALSPEC / Reference spectrum includes model extensions. Native sampling. DATAQUAL = 1. Color represents wavelength. |
+| [GD 153 / Infrared][stellar_standards-4] | CALSPEC | `gd153-infrared` | STScI / CALSPEC / Reference spectrum includes model extensions. Native sampling. DATAQUAL = 1. Color represents wavelength. |
+| [GD 71 / Optical][stellar_standards-5] | CALSPEC | `gd71-optical` | STScI / CALSPEC / Reference spectrum includes model extensions. Native sampling. DATAQUAL = 1. Color represents wavelength. |
+| [GD 71 / Infrared][stellar_standards-5] | CALSPEC | `gd71-infrared` | STScI / CALSPEC / Reference spectrum includes model extensions. Native sampling. DATAQUAL = 1. Color represents wavelength. |
+| [Sun / Optical](<https://ssb.stsci.edu/trds/calspec/sun_reference_stis_002.fits>) | CALSPEC | `sun-reference-optical` | STScI / CALSPEC / Reference spectrum includes model extensions. Native sampling. DATAQUAL = 1. Color represents wavelength. |
+
+[stellar_standards-2]: <https://ssb.stsci.edu/trds/calspec/18sco_stis_006.fits>
+[stellar_standards-0]: <https://ssb.stsci.edu/trds/calspec/alpha_lyr_stis_012.fits>
+[stellar_standards-3]: <https://ssb.stsci.edu/trds/calspec/g191b2b_stiswfcnic_004.fits>
+[stellar_standards-4]: <https://ssb.stsci.edu/trds/calspec/gd153_stiswfcnic_004.fits>
+[stellar_standards-5]: <https://ssb.stsci.edu/trds/calspec/gd71_stiswfcnic_004.fits>
+[stellar_standards-1]: <https://ssb.stsci.edu/trds/calspec/sirius_stis_005.fits>
 
 ## SWOT WATER LEVELS
 
@@ -4052,6 +9789,476 @@ Water surface heights and uncertainty from individual SWOT satellite passes over
 | [Red River](<https://soto.podaac.earthdatacloud.nasa.gov/hydrocron/v1/timeseries?feature=Reach&feature_id=74227700071&start_time=2023-07-01T00:00:00Z&end_time=2026-12-20T00:00:00Z&output=csv&fields=reach_id,time_str,wse,wse_u,width,width_u,reach_q,reach_q_b,ice_clim_f,ice_dyn_f,partial_f,n_good_nod,obs_frac_n,p_n_nodes,p_length,p_width,p_lon,p_lat,river_name,collection_shortname,crid,sword_version,cycle_id,pass_id&collection_name=SWOT_L2_HR_RiverSP_D>) | Texas / Oklahoma, US | `river-red` | 31 passes / 2023-07 to 2026-11 |
 | [Churchill River](<https://soto.podaac.earthdatacloud.nasa.gov/hydrocron/v1/timeseries?feature=Reach&feature_id=72340100121&start_time=2023-07-01T00:00:00Z&end_time=2026-12-20T00:00:00Z&output=csv&fields=reach_id,time_str,wse,wse_u,width,width_u,reach_q,reach_q_b,ice_clim_f,ice_dyn_f,partial_f,n_good_nod,obs_frac_n,p_n_nodes,p_length,p_width,p_lon,p_lat,river_name,collection_shortname,crid,sword_version,cycle_id,pass_id&collection_name=SWOT_L2_HR_RiverSP_D>) | Labrador, Canada | `river-churchill` | 39 passes / 2023-07 to 2026-10 |
 
+## TEMPERATURE RECORD
+
+Read global or hemispheric temperature anomalies and uncertainty by year and month from 1850
+
+**ARCHIVE · 3 choices** · `kind = "temperature_record"` · `place = "global"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://www.metoffice.gov.uk/hadobs/hadcrut5/>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Global | Earth | `global` | Met Office / surface temperature anomalies, 1850-2025 |
+| Northern Hemisphere | Earth | `north` | Met Office / surface temperature anomalies, 1850-2025 |
+| Southern Hemisphere | Earth | `south` | Met Office / surface temperature anomalies, 1850-2025 |
+
+## TRADE & INVESTMENT
+
+Compare international balances, direct investment, consumption and savings as shares of GDP
+
+**ARCHIVE · 210 choices** · `kind = "capital_flows"` · `place = "JPN"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [American Samoa](<https://data.worldbank.org/country/ASM>) | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| [Andorra](<https://data.worldbank.org/country/AND>) | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Antigua and Barbuda](<https://data.worldbank.org/country/ATG>) | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Aruba](<https://data.worldbank.org/country/ABW>) | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bermuda](<https://data.worldbank.org/country/BMU>) | North America | `BMU` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Cayman Islands](<https://data.worldbank.org/country/CYM>) | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Curacao](<https://data.worldbank.org/country/CUW>) | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominica](<https://data.worldbank.org/country/DMA>) | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Faroe Islands](<https://data.worldbank.org/country/FRO>) | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [French Polynesia](<https://data.worldbank.org/country/PYF>) | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Greenland](<https://data.worldbank.org/country/GRL>) | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| [Grenada](<https://data.worldbank.org/country/GRD>) | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| [Guam](<https://data.worldbank.org/country/GUM>) | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hong Kong SAR, China](<https://data.worldbank.org/country/HKG>) | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Kiribati](<https://data.worldbank.org/country/KIR>) | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Kosovo](<https://data.worldbank.org/country/XKX>) | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Liechtenstein](<https://data.worldbank.org/country/LIE>) | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Macao SAR, China](<https://data.worldbank.org/country/MAC>) | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Marshall Islands](<https://data.worldbank.org/country/MHL>) | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Micronesia, Fed. Sts.](<https://data.worldbank.org/country/FSM>) | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Naoero](<https://data.worldbank.org/country/NRU>) | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Caledonia](<https://data.worldbank.org/country/NCL>) | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Northern Mariana Islands](<https://data.worldbank.org/country/MNP>) | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Palau](<https://data.worldbank.org/country/PLW>) | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Samoa](<https://data.worldbank.org/country/WSM>) | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| [San Marino](<https://data.worldbank.org/country/SMR>) | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Seychelles](<https://data.worldbank.org/country/SYC>) | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Sint Maarten (Dutch part)](<https://data.worldbank.org/country/SXM>) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Kitts and Nevis](<https://data.worldbank.org/country/KNA>) | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Tonga](<https://data.worldbank.org/country/TON>) | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Turks and Caicos Islands](<https://data.worldbank.org/country/TCA>) | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| [Tuvalu](<https://data.worldbank.org/country/TUV>) | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [Virgin Islands (U.S.)](<https://data.worldbank.org/country/VIR>) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| [West Bank and Gaza](<https://data.worldbank.org/country/PSE>) | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## TRANSPORT ATLAS
+
+Compare air travel, port container volumes, rail networks and freight by economy
+
+**ARCHIVE · 208 choices** · `kind = "transport_atlas"` · `place = "AUS"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Australia](<https://data.worldbank.org/country/AUS>) | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| [Afghanistan](<https://data.worldbank.org/country/AFG>) | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| [Albania](<https://data.worldbank.org/country/ALB>) | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| [Algeria](<https://data.worldbank.org/country/DZA>) | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| [American Samoa](<https://data.worldbank.org/country/ASM>) | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| [Angola](<https://data.worldbank.org/country/AGO>) | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| [Antigua and Barbuda](<https://data.worldbank.org/country/ATG>) | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| [Argentina](<https://data.worldbank.org/country/ARG>) | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| [Armenia](<https://data.worldbank.org/country/ARM>) | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| [Aruba](<https://data.worldbank.org/country/ABW>) | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| [Austria](<https://data.worldbank.org/country/AUT>) | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| [Azerbaijan](<https://data.worldbank.org/country/AZE>) | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| [Bahamas, The](<https://data.worldbank.org/country/BHS>) | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| [Bahrain](<https://data.worldbank.org/country/BHR>) | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| [Bangladesh](<https://data.worldbank.org/country/BGD>) | South Asia | `BGD` | World Bank / annual indicators |
+| [Barbados](<https://data.worldbank.org/country/BRB>) | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| [Belarus](<https://data.worldbank.org/country/BLR>) | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| [Belgium](<https://data.worldbank.org/country/BEL>) | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| [Belize](<https://data.worldbank.org/country/BLZ>) | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| [Benin](<https://data.worldbank.org/country/BEN>) | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| [Bermuda](<https://data.worldbank.org/country/BMU>) | North America | `BMU` | World Bank / annual indicators |
+| [Bhutan](<https://data.worldbank.org/country/BTN>) | South Asia | `BTN` | World Bank / annual indicators |
+| [Bolivia](<https://data.worldbank.org/country/BOL>) | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| [Bosnia and Herzegovina](<https://data.worldbank.org/country/BIH>) | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| [Botswana](<https://data.worldbank.org/country/BWA>) | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| [Brazil](<https://data.worldbank.org/country/BRA>) | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| [British Virgin Islands](<https://data.worldbank.org/country/VGB>) | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| [Brunei Darussalam](<https://data.worldbank.org/country/BRN>) | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| [Bulgaria](<https://data.worldbank.org/country/BGR>) | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| [Burkina Faso](<https://data.worldbank.org/country/BFA>) | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| [Burundi](<https://data.worldbank.org/country/BDI>) | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| [Cabo Verde](<https://data.worldbank.org/country/CPV>) | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| [Cambodia](<https://data.worldbank.org/country/KHM>) | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| [Cameroon](<https://data.worldbank.org/country/CMR>) | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| [Canada](<https://data.worldbank.org/country/CAN>) | North America | `CAN` | World Bank / annual indicators |
+| [Cayman Islands](<https://data.worldbank.org/country/CYM>) | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| [Central African Republic](<https://data.worldbank.org/country/CAF>) | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| [Chad](<https://data.worldbank.org/country/TCD>) | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| [Chile](<https://data.worldbank.org/country/CHL>) | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| [China](<https://data.worldbank.org/country/CHN>) | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| [Colombia](<https://data.worldbank.org/country/COL>) | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| [Comoros](<https://data.worldbank.org/country/COM>) | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| [Congo, Dem. Rep.](<https://data.worldbank.org/country/COD>) | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| [Congo, Rep.](<https://data.worldbank.org/country/COG>) | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| [Costa Rica](<https://data.worldbank.org/country/CRI>) | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| [Cote d'Ivoire](<https://data.worldbank.org/country/CIV>) | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| [Croatia](<https://data.worldbank.org/country/HRV>) | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| [Cuba](<https://data.worldbank.org/country/CUB>) | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| [Curacao](<https://data.worldbank.org/country/CUW>) | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| [Cyprus](<https://data.worldbank.org/country/CYP>) | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| [Czechia](<https://data.worldbank.org/country/CZE>) | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| [Denmark](<https://data.worldbank.org/country/DNK>) | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| [Djibouti](<https://data.worldbank.org/country/DJI>) | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| [Dominica](<https://data.worldbank.org/country/DMA>) | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| [Dominican Republic](<https://data.worldbank.org/country/DOM>) | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| [Ecuador](<https://data.worldbank.org/country/ECU>) | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| [Egypt, Arab Rep.](<https://data.worldbank.org/country/EGY>) | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| [El Salvador](<https://data.worldbank.org/country/SLV>) | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| [Equatorial Guinea](<https://data.worldbank.org/country/GNQ>) | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| [Eritrea](<https://data.worldbank.org/country/ERI>) | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| [Estonia](<https://data.worldbank.org/country/EST>) | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| [Eswatini](<https://data.worldbank.org/country/SWZ>) | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| [Ethiopia](<https://data.worldbank.org/country/ETH>) | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| [Faroe Islands](<https://data.worldbank.org/country/FRO>) | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| [Fiji](<https://data.worldbank.org/country/FJI>) | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| [Finland](<https://data.worldbank.org/country/FIN>) | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| [France](<https://data.worldbank.org/country/FRA>) | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| [French Polynesia](<https://data.worldbank.org/country/PYF>) | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| [Gabon](<https://data.worldbank.org/country/GAB>) | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| [Gambia, The](<https://data.worldbank.org/country/GMB>) | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| [Georgia](<https://data.worldbank.org/country/GEO>) | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| [Germany](<https://data.worldbank.org/country/DEU>) | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| [Ghana](<https://data.worldbank.org/country/GHA>) | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| [Gibraltar](<https://data.worldbank.org/country/GIB>) | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| [Greece](<https://data.worldbank.org/country/GRC>) | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| [Greenland](<https://data.worldbank.org/country/GRL>) | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| [Grenada](<https://data.worldbank.org/country/GRD>) | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| [Guam](<https://data.worldbank.org/country/GUM>) | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| [Guatemala](<https://data.worldbank.org/country/GTM>) | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| [Guinea](<https://data.worldbank.org/country/GIN>) | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| [Guinea-Bissau](<https://data.worldbank.org/country/GNB>) | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| [Guyana](<https://data.worldbank.org/country/GUY>) | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| [Haiti](<https://data.worldbank.org/country/HTI>) | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| [Honduras](<https://data.worldbank.org/country/HND>) | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| [Hong Kong SAR, China](<https://data.worldbank.org/country/HKG>) | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| [Hungary](<https://data.worldbank.org/country/HUN>) | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| [Iceland](<https://data.worldbank.org/country/ISL>) | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| [India](<https://data.worldbank.org/country/IND>) | South Asia | `IND` | World Bank / annual indicators |
+| [Indonesia](<https://data.worldbank.org/country/IDN>) | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| [Iran, Islamic Rep.](<https://data.worldbank.org/country/IRN>) | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| [Iraq](<https://data.worldbank.org/country/IRQ>) | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| [Ireland](<https://data.worldbank.org/country/IRL>) | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| [Israel](<https://data.worldbank.org/country/ISR>) | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| [Italy](<https://data.worldbank.org/country/ITA>) | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| [Jamaica](<https://data.worldbank.org/country/JAM>) | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| [Japan](<https://data.worldbank.org/country/JPN>) | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| [Jordan](<https://data.worldbank.org/country/JOR>) | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| [Kazakhstan](<https://data.worldbank.org/country/KAZ>) | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| [Kenya](<https://data.worldbank.org/country/KEN>) | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| [Kiribati](<https://data.worldbank.org/country/KIR>) | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| [Korea, Dem. People's Rep.](<https://data.worldbank.org/country/PRK>) | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| [Korea, Rep.](<https://data.worldbank.org/country/KOR>) | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| [Kuwait](<https://data.worldbank.org/country/KWT>) | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| [Kyrgyz Republic](<https://data.worldbank.org/country/KGZ>) | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| [Lao PDR](<https://data.worldbank.org/country/LAO>) | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| [Latvia](<https://data.worldbank.org/country/LVA>) | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| [Lebanon](<https://data.worldbank.org/country/LBN>) | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| [Lesotho](<https://data.worldbank.org/country/LSO>) | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| [Liberia](<https://data.worldbank.org/country/LBR>) | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| [Libya](<https://data.worldbank.org/country/LBY>) | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| [Liechtenstein](<https://data.worldbank.org/country/LIE>) | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| [Lithuania](<https://data.worldbank.org/country/LTU>) | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| [Luxembourg](<https://data.worldbank.org/country/LUX>) | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| [Macao SAR, China](<https://data.worldbank.org/country/MAC>) | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| [Madagascar](<https://data.worldbank.org/country/MDG>) | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| [Malawi](<https://data.worldbank.org/country/MWI>) | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| [Malaysia](<https://data.worldbank.org/country/MYS>) | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| [Maldives](<https://data.worldbank.org/country/MDV>) | South Asia | `MDV` | World Bank / annual indicators |
+| [Mali](<https://data.worldbank.org/country/MLI>) | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| [Malta](<https://data.worldbank.org/country/MLT>) | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| [Marshall Islands](<https://data.worldbank.org/country/MHL>) | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| [Mauritania](<https://data.worldbank.org/country/MRT>) | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| [Mauritius](<https://data.worldbank.org/country/MUS>) | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| [Mexico](<https://data.worldbank.org/country/MEX>) | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| [Micronesia, Fed. Sts.](<https://data.worldbank.org/country/FSM>) | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| [Moldova](<https://data.worldbank.org/country/MDA>) | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| [Monaco](<https://data.worldbank.org/country/MCO>) | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| [Mongolia](<https://data.worldbank.org/country/MNG>) | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| [Montenegro](<https://data.worldbank.org/country/MNE>) | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| [Morocco](<https://data.worldbank.org/country/MAR>) | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| [Mozambique](<https://data.worldbank.org/country/MOZ>) | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| [Myanmar](<https://data.worldbank.org/country/MMR>) | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| [Namibia](<https://data.worldbank.org/country/NAM>) | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| [Naoero](<https://data.worldbank.org/country/NRU>) | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| [Nepal](<https://data.worldbank.org/country/NPL>) | South Asia | `NPL` | World Bank / annual indicators |
+| [Netherlands](<https://data.worldbank.org/country/NLD>) | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| [New Caledonia](<https://data.worldbank.org/country/NCL>) | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| [New Zealand](<https://data.worldbank.org/country/NZL>) | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| [Nicaragua](<https://data.worldbank.org/country/NIC>) | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| [Niger](<https://data.worldbank.org/country/NER>) | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| [Nigeria](<https://data.worldbank.org/country/NGA>) | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| [North Macedonia](<https://data.worldbank.org/country/MKD>) | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| [Northern Mariana Islands](<https://data.worldbank.org/country/MNP>) | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| [Norway](<https://data.worldbank.org/country/NOR>) | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| [Oman](<https://data.worldbank.org/country/OMN>) | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| [Pakistan](<https://data.worldbank.org/country/PAK>) | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| [Palau](<https://data.worldbank.org/country/PLW>) | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| [Panama](<https://data.worldbank.org/country/PAN>) | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| [Papua New Guinea](<https://data.worldbank.org/country/PNG>) | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| [Paraguay](<https://data.worldbank.org/country/PRY>) | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| [Peru](<https://data.worldbank.org/country/PER>) | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| [Philippines](<https://data.worldbank.org/country/PHL>) | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| [Poland](<https://data.worldbank.org/country/POL>) | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| [Portugal](<https://data.worldbank.org/country/PRT>) | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| [Puerto Rico (US)](<https://data.worldbank.org/country/PRI>) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| [Qatar](<https://data.worldbank.org/country/QAT>) | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| [Romania](<https://data.worldbank.org/country/ROU>) | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| [Russian Federation](<https://data.worldbank.org/country/RUS>) | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| [Rwanda](<https://data.worldbank.org/country/RWA>) | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| [Samoa](<https://data.worldbank.org/country/WSM>) | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| [Sao Tome and Principe](<https://data.worldbank.org/country/STP>) | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| [Saudi Arabia](<https://data.worldbank.org/country/SAU>) | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| [Senegal](<https://data.worldbank.org/country/SEN>) | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| [Serbia](<https://data.worldbank.org/country/SRB>) | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| [Seychelles](<https://data.worldbank.org/country/SYC>) | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| [Sierra Leone](<https://data.worldbank.org/country/SLE>) | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| [Singapore](<https://data.worldbank.org/country/SGP>) | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| [Sint Maarten (Dutch part)](<https://data.worldbank.org/country/SXM>) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| [Slovak Republic](<https://data.worldbank.org/country/SVK>) | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| [Slovenia](<https://data.worldbank.org/country/SVN>) | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| [Solomon Islands](<https://data.worldbank.org/country/SLB>) | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| [Somalia, Fed. Rep.](<https://data.worldbank.org/country/SOM>) | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| [South Africa](<https://data.worldbank.org/country/ZAF>) | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| [South Sudan](<https://data.worldbank.org/country/SSD>) | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| [Spain](<https://data.worldbank.org/country/ESP>) | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| [Sri Lanka](<https://data.worldbank.org/country/LKA>) | South Asia | `LKA` | World Bank / annual indicators |
+| [St. Kitts and Nevis](<https://data.worldbank.org/country/KNA>) | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| [St. Lucia](<https://data.worldbank.org/country/LCA>) | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| [St. Vincent and the Grenadines](<https://data.worldbank.org/country/VCT>) | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| [Sudan](<https://data.worldbank.org/country/SDN>) | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| [Suriname](<https://data.worldbank.org/country/SUR>) | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| [Sweden](<https://data.worldbank.org/country/SWE>) | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| [Switzerland](<https://data.worldbank.org/country/CHE>) | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| [Syrian Arab Republic](<https://data.worldbank.org/country/SYR>) | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| [Tajikistan](<https://data.worldbank.org/country/TJK>) | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| [Tanzania](<https://data.worldbank.org/country/TZA>) | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| [Thailand](<https://data.worldbank.org/country/THA>) | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| [Timor-Leste](<https://data.worldbank.org/country/TLS>) | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| [Togo](<https://data.worldbank.org/country/TGO>) | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| [Tonga](<https://data.worldbank.org/country/TON>) | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| [Trinidad and Tobago](<https://data.worldbank.org/country/TTO>) | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| [Tunisia](<https://data.worldbank.org/country/TUN>) | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| [Turkiye](<https://data.worldbank.org/country/TUR>) | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| [Turkmenistan](<https://data.worldbank.org/country/TKM>) | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| [Tuvalu](<https://data.worldbank.org/country/TUV>) | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| [Uganda](<https://data.worldbank.org/country/UGA>) | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| [Ukraine](<https://data.worldbank.org/country/UKR>) | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| [United Arab Emirates](<https://data.worldbank.org/country/ARE>) | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| [United Kingdom](<https://data.worldbank.org/country/GBR>) | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| [United States](<https://data.worldbank.org/country/USA>) | North America | `USA` | World Bank / annual indicators |
+| [Uruguay](<https://data.worldbank.org/country/URY>) | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| [Uzbekistan](<https://data.worldbank.org/country/UZB>) | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| [Vanuatu](<https://data.worldbank.org/country/VUT>) | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| [Venezuela, RB](<https://data.worldbank.org/country/VEN>) | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| [Viet Nam](<https://data.worldbank.org/country/VNM>) | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## UPPER WINDS
+
+Follow the seasonal shift of upper winds at three pressure levels
+
+**ARCHIVE · 3 choices** · `kind = "upper_winds"` · `place = "cam00071924"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Resolute](<https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-y2d/CAM00071924-data-beg2026.txt.zip>) | 00 UTC | `cam00071924` | NOAA IGRA / CAM00071924 / Jan-Nov 2026 soundings. Positive components toward east or north. Exact reported pressure levels only. |
+| [Sapporo](<https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-y2d/JAM00047412-data-beg2026.txt.zip>) | 00 UTC | `jam00047412` | NOAA IGRA / JAM00047412 / Jan-Nov 2026 soundings. Positive components toward east or north. Exact reported pressure levels only. |
+| [Hilo](<https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-y2d/USM00091285-data-beg2026.txt.zip>) | 00 UTC | `usm00091285` | NOAA IGRA / USM00091285 / Jan-Nov 2026 soundings. Positive components toward east or north. Exact reported pressure levels only. |
+
 ## VOLCANO INFRASOUND
 
 Paired pressure spectra and ten-second amplitude measurements from Hawaii and Alaska
@@ -4066,6 +10273,64 @@ Paired pressure spectra and ten-second amplitude measurements from Hawaii and Al
 | [Shishaldin](<https://avo.alaska.edu/eruption/shishaldin-2023-07>) | Alaska, USA | `shishaldin` | AV SSLS + SSLN / Infrasound / 2023-09-25 |
 | [Great Sitkin](<https://avo.alaska.edu/eruption/great-sitkin-2021-05>) | Alaska, USA | `great-sitkin` | AV ADKI + GSMY / Infrasound / 2021-05-26 |
 | [Pavlof](<https://doi.org/10.1016/j.jvolgeores.2025.108465>) | Alaska, USA | `pavlof` | AV HAG + PV6A / Infrasound / 2022-02-24 |
+
+## WATERWAY LEVELS
+
+Trace the December 2022 storm through the Great Lakes waterways and compare tidal ranges
+
+**ARCHIVE · 7 choices** · `kind = "waterway_levels"` · `place = "9014098"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Fort Gratiot](<https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=cybercenter&begin_date=20221222&end_date=20221225&units=metric&time_zone=gmt&format=csv&station=9014098&datum=IGLD>) | IGLD 1985 | `9014098` | NOAA CO-OPS / 9014098 / IGLD 1985 / Great Lakes / Verified 6 min UTC. Departure relative to first sample. |
+| [Algonac](<https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=cybercenter&begin_date=20221222&end_date=20221225&units=metric&time_zone=gmt&format=csv&station=9014070&datum=IGLD>) | IGLD 1985 | `9014070` | NOAA CO-OPS / 9014070 / IGLD 1985 / Great Lakes / Verified 6 min UTC. Departure relative to first sample. |
+| [St Clair Shores](<https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=cybercenter&begin_date=20221222&end_date=20221225&units=metric&time_zone=gmt&format=csv&station=9034052&datum=IGLD>) | IGLD 1985 | `9034052` | NOAA CO-OPS / 9034052 / IGLD 1985 / Great Lakes / Verified 6 min UTC. Departure relative to first sample. |
+| [Windmill Point](<https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=cybercenter&begin_date=20221222&end_date=20221225&units=metric&time_zone=gmt&format=csv&station=9044049&datum=IGLD>) | IGLD 1985 | `9044049` | NOAA CO-OPS / 9044049 / IGLD 1985 / Great Lakes / Verified 6 min UTC. Departure relative to first sample. |
+| [Gibraltar](<https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=cybercenter&begin_date=20221222&end_date=20221225&units=metric&time_zone=gmt&format=csv&station=9044020&datum=IGLD>) | IGLD 1985 | `9044020` | NOAA CO-OPS / 9044020 / IGLD 1985 / Great Lakes / Verified 6 min UTC. Departure relative to first sample. |
+| [Anchorage](<https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=cybercenter&begin_date=20221222&end_date=20221225&units=metric&time_zone=gmt&format=csv&station=9455920&datum=MLLW>) | MLLW | `9455920` | NOAA CO-OPS / 9455920 / MLLW / local tidal datum / Verified 6 min UTC. Departure relative to first sample. |
+| [USCG Station Hatteras](<https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=cybercenter&begin_date=20221222&end_date=20221225&units=metric&time_zone=gmt&format=csv&station=8654467&datum=MLLW>) | MLLW | `8654467` | NOAA CO-OPS / 8654467 / MLLW / local tidal datum / Verified 6 min UTC. Departure relative to first sample. |
+
+## WAVE COMPASS
+
+Read wave density, mean and principal directions across measured frequency bins
+
+**ARCHIVE · 27 choices** · `kind = "wave_compass"` · `place = "ndbc-202410041240"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://www.ndbc.noaa.gov/data/historical/swden/46035w2024.txt.gz>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Bering / 2024-10-04 12:40 | UTC | `ndbc-202410041240` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-11-27 00:40 | UTC | `ndbc-202411270040` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-10-22 08:40 | UTC | `ndbc-202410220840` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-10-31 04:40 | UTC | `ndbc-202410310440` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-10-20 23:40 | UTC | `ndbc-202410202340` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-10-11 10:10 | UTC | `ndbc-202410111010` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-08-27 03:40 | UTC | `ndbc-202408270340` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-11-07 00:10 | UTC | `ndbc-202411070010` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-11-12 15:10 | UTC | `ndbc-202411121510` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-08-21 09:10 | UTC | `ndbc-202408210910` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-09-28 22:40 | UTC | `ndbc-202409282240` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-08-18 00:10 | UTC | `ndbc-202408180010` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-11-23 21:10 | UTC | `ndbc-202411232110` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-09-21 23:10 | UTC | `ndbc-202409212310` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-06-26 00:10 | UTC | `ndbc-202406260010` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-06-03 13:10 | UTC | `ndbc-202406031310` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-07-03 16:10 | UTC | `ndbc-202407031610` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-09-03 02:10 | UTC | `ndbc-202409030210` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-07-19 23:10 | UTC | `ndbc-202407192310` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-06-15 23:10 | UTC | `ndbc-202406152310` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-08-07 00:40 | UTC | `ndbc-202408070040` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-07-13 23:40 | UTC | `ndbc-202407132340` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-09-13 10:40 | UTC | `ndbc-202409131040` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-06-02 23:40 | UTC | `ndbc-202406022340` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-08-02 04:10 | UTC | `ndbc-202408020410` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-06-17 02:10 | UTC | `ndbc-202406170210` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
+| Bering / 2024-07-28 23:40 | UTC | `ndbc-202407282340` | NOAA NDBC / NDBC 46035 / North up, degrees clockwise. Mean and principal directions at selected frequency. R1/R2 in hundredths. |
 
 ## WAVE SPECTRUM REPLAY
 
@@ -4224,3 +10489,64 @@ NOAA buoy wave height, dominant period, and direction
 | [Sevenstones Lightship](<https://www.ndbc.noaa.gov/station_page.php?station=62107>) | Celtic Sea, UK | `62107` | NDBC / significant wave height, m / last 24 hourly bins |
 | [F3 Light Vessel](<https://www.ndbc.noaa.gov/station_page.php?station=62170>) | Dover Strait | `62170` | NDBC / significant wave height, m / last 24 hourly bins |
 | [Sandettie Lightship](<https://www.ndbc.noaa.gov/station_page.php?station=62304>) | Dover Strait | `62304` | NDBC / significant wave height, m / last 24 hourly bins |
+
+## WEATHER DIARY
+
+Scrub five years of daily highs, lows, precipitation and snow at US stations
+
+**ARCHIVE · 18 choices** · `kind = "weather_diary"` · `place = "usw00023234"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [San Francisco Intl](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00023234.dly>) | CA / US | `usw00023234` | NOAA GHCN-D / USW00023234 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [New York Central Park](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00094728.dly>) | NY / US | `usw00094728` | NOAA GHCN-D / USW00094728 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Chicago O'Hare Intl](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00094846.dly>) | IL / US | `usw00094846` | NOAA GHCN-D / USW00094846 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Los Angeles Intl](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00023174.dly>) | CA / US | `usw00023174` | NOAA GHCN-D / USW00023174 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Anchorage Ted Stevens Intl](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00026451.dly>) | AK / US | `usw00026451` | NOAA GHCN-D / USW00026451 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Seattle Tacoma Airport](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00024233.dly>) | WA / US | `usw00024233` | NOAA GHCN-D / USW00024233 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Hilo Intl 87](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00021504.dly>) | HI / US | `usw00021504` | NOAA GHCN-D / USW00021504 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Miami Intl](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00012839.dly>) | FL / US | `usw00012839` | NOAA GHCN-D / USW00012839 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Denver Intl](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00003017.dly>) | CO / US | `usw00003017` | NOAA GHCN-D / USW00003017 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Charlotte Douglas Airport](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00013881.dly>) | NC / US | `usw00013881` | NOAA GHCN-D / USW00013881 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Honolulu Intl](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00022521.dly>) | HI / US | `usw00022521` | NOAA GHCN-D / USW00022521 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Phoenix Airport](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00023183.dly>) | AZ / US | `usw00023183` | NOAA GHCN-D / USW00023183 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Houston Intercontinental Airport](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00012960.dly>) | TX / US | `usw00012960` | NOAA GHCN-D / USW00012960 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Billings Intl](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00024033.dly>) | MT / US | `usw00024033` | NOAA GHCN-D / USW00024033 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Juneau Airport](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00025309.dly>) | AK / US | `usw00025309` | NOAA GHCN-D / USW00025309 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Oklahoma Cy Will Rogers World](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00013967.dly>) | OK / US | `usw00013967` | NOAA GHCN-D / USW00013967 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Birmingham Airport](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00013876.dly>) | AL / US | `usw00013876` | NOAA GHCN-D / USW00013876 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+| [Boston](<https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/USW00014739.dly>) | MA / US | `usw00014739` | NOAA GHCN-D / USW00014739 / Local station days / 2021-25 / raw, no station-move adjustments. Trace or flagged days omitted. |
+
+## ZENITH DELAY
+
+Inspect five-minute atmospheric delays, integrated water vapor and temperature
+
+**ARCHIVE · 19 choices** · `kind = "zenith_delay"` · `place = "trop-014"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://geodesy.unr.edu/gps_timeseries/IGS20/trop/JPLM/JPLM.2026.trop.zip>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| JPLM / 2026-01-14 | California | `trop-014` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-01-28 | California | `trop-028` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-03-25 | California | `trop-084` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-04-08 | California | `trop-098` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-04-22 | California | `trop-112` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-05-06 | California | `trop-126` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-05-20 | California | `trop-140` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-06-03 | California | `trop-154` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-06-17 | California | `trop-168` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-07-01 | California | `trop-182` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-07-15 | California | `trop-196` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-07-29 | California | `trop-210` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-08-12 | California | `trop-224` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-08-26 | California | `trop-238` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-09-09 | California | `trop-252` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-09-23 | California | `trop-266` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-10-07 | California | `trop-280` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-10-21 | California | `trop-294` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |
+| JPLM / 2026-11-04 | California | `trop-308` | NGL / SINEX TRO / Native five-minute epochs, seconds of day. Atmospheric delay, independent of station displacement. |

@@ -206,7 +206,7 @@ fn current_index(kind: Kind, t: &Tracking) -> usize {
             archive::Control::CarbonHelix(c) => c.place(),
             archive::Control::MigrationRadar(c) => c.place(),
             archive::Control::SoilPulse(c) => c.place(),
-            _ => t.place,
+            other => other.atlas_place().unwrap_or(t.place),
         },
     }
 }

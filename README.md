@@ -4,7 +4,7 @@
 
 <p><strong>A native HiDPI terminal control wall for Linux, macOS and Windows.</strong><br>
 Keep CPU and GPU usage, your forecast and storm radar on one screen. Open any panel full screen, or switch to flight paths, satellite orbits and the rings of Saturn.<br>
-Choose from <strong>116 channels</strong> across 10 topics and 42 collections. One Rust binary includes the HOLOCORE v3 engine with Kitty graphics and a Braille fallback.<br>
+Choose from <strong>172 channels</strong> across 12 topics and 58 collections. One Rust binary includes the HOLOCORE v3 engine with Kitty graphics and a Braille fallback.<br>
 By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com"><strong>CYBERFRACTURE.COM</strong></a>.</p>
 
 <p>
@@ -15,7 +15,7 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
 
 <p>
   <a href="https://github.com/masterhej/cybercenter/releases"><img src="https://img.shields.io/github/downloads/masterhej/cybercenter/total?label=Downloads&amp;color=2dd4bf" alt="Total Downloads"></a>
-  <img src="https://img.shields.io/badge/Channels-116_Built--In-10b981" alt="116 Built-In Channels">
+  <img src="https://img.shields.io/badge/Channels-172_Built--In-10b981" alt="172 Built-In Channels">
   <img src="https://img.shields.io/badge/Rust-1.99%2B-f97316?logo=rust&amp;logoColor=white" alt="Rust 1.99+">
   <img src="https://img.shields.io/badge/Linux-x86__64%20%7C%20aarch64-22c55e?logo=linux&amp;logoColor=white" alt="Linux x86_64 and aarch64">
   <img src="https://img.shields.io/badge/macOS-Apple_Silicon-64748b?logo=apple&amp;logoColor=white" alt="macOS Apple Silicon">
@@ -33,7 +33,7 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
   <sub>Recorded in demo mode at normal speed &nbsp;·&nbsp; <em>Kuiperwave (Kuiper Conflict)</em> by CYBER FRACTURE &nbsp;·&nbsp; <a href="docs/cybercenter-showcase.mp4">Repository copy</a></sub>
 </p>
 
-<p><a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp; <a href="docs/shot-control-wall.png">Home screenshot</a> &nbsp;·&nbsp; <a href="#find-a-channel">Find a channel</a> &nbsp;·&nbsp; <a href="docs/channel-index.md">All 116 channels</a> &nbsp;·&nbsp; <a href="docs/places.md">Browse places</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
+<p><a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp; <a href="docs/shot-control-wall.png">Home screenshot</a> &nbsp;·&nbsp; <a href="#find-a-channel">Find a channel</a> &nbsp;·&nbsp; <a href="docs/channel-index.md">All 172 channels</a> &nbsp;·&nbsp; <a href="docs/places.md">Browse places</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
 
 </div>
 
@@ -103,6 +103,8 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 
 | Desk Config | What It Opens |
 | --- | --- |
+| [`examples/field-records.toml`](examples/field-records.toml) | Six desks of measurements, from wave direction and fault geometry to power generation and trade |
+| [`examples/global-atlas.toml`](examples/global-atlas.toml) | Four desks of country statistics, climate, ocean surveys, stellar spectra and weather |
 | [`examples/water-atlas.toml`](examples/water-atlas.toml) | Six desks covering Lake Erie, world rivers, the Rhine, monthly and quarterly port traffic and ocean drifters. Switch with `[` and `]`. |
 | [`examples/rd6-rebuilt-archives.toml`](examples/rd6-rebuilt-archives.toml) | Press `]` to move from Coral Thermal Memory to Ethanol Flow and Stock, then Real GDP Expenditure. [Controls and data notes](docs/observatories.md#coral-fuel-and-gdp) |
 | [`examples/reef-atlas.toml`](examples/reef-atlas.toml) | Compare six coral regions on one date. Press `]` to zoom in on the Great Barrier Reef and the Coral Sea. |
@@ -124,7 +126,7 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 | [`examples/solar-butterfly-desk.toml`](examples/solar-butterfly-desk.toml) | NASA Marshall **Solar Butterfly** 140-year sunspot spectrogram & 3D Solar Magnetic Dynamo |
 | [`examples/saturn-occultation-desk.toml`](examples/saturn-occultation-desk.toml) | Cassini UVIS **Saturn Rings** 3D optical-depth ring system & EUV occultation laser |
 | [`examples/subsurface-lab.toml`](examples/subsurface-lab.toml) | Mars Perseverance **RIMFAX Jezero GPR** 3D trench & **Apollo 15/17** lunar thermal boreholes |
-| [`examples/ocean-cargo.toml`](examples/ocean-cargo.toml) | **Ocean Cargo Radar** with eight live AIS sectors and 19 US replays |
+| [`examples/ocean-cargo.toml`](examples/ocean-cargo.toml) | **Ocean Cargo Radar** with eight live AIS sectors and 32 US replays |
 | [`examples/canyon-relief.toml`](examples/canyon-relief.toml) | **Seafloor Canyon Atlas** with 18 NOAA ETOPO terrain windows |
 | [`examples/polar-ice-desk.toml`](examples/polar-ice-desk.toml) | NOAA/NSIDC **Polar Ice Observatory** (paired Arctic & Antarctic 25 km concentration + seasonal extent bands) |
 | [`examples/ridgecrest.toml`](examples/ridgecrest.toml) | **Earthquake Rupture Replay** with 27 USGS finite-fault models and first-week catalogs |
@@ -165,6 +167,20 @@ Try `ports` for **Canals & Locks Replay** and **Port Container Flow**, available
 
 See the [complete channel index](docs/channel-index.md) and the [Library guide](docs/channel-library.md) for navigation, upgrades and how to add channels.
 
+### Explore the global atlas
+
+Open `World & Society` to compare 134 annual indicators, including jobs, education and trade. Search `Country Climate` for 125 years of monthly records, `Ocean Sections` to follow a survey across the Pacific, or `Stellar Spectra` to explore Spitzer’s infrared observations. The [four example desks](examples/global-atlas.toml) cover twenty atlas channels and Weather. See the [atlas guide](docs/global-atlas.md) for controls and coverage.
+
+[![Stellar spectra, Pacific oxygen, country climate, cloud layers, trade and education in one grid](docs/shot-atlas-observations.png)](docs/global-atlas.md)
+
+### Follow a measurement
+
+Open **Rivers, Lakes & Coasts** and try **Pacific Wavefront**. Select an offshore buoy with `p`, move along the record with `A/D`, then choose a coastal gauge. The cursor follows the same event time to the nearest sample. Press `V` to align the measured level, fitted tide and residual. Use `X` for the station and processing notes.
+
+The [six field desks](examples/field-records.toml) bring together 36 channels. Try `cybercenter --demo --config examples/field-records.toml` from the checkout and switch desks with `[` and `]`. Selecting a place saves it in the active configuration. Use a copy for edits. See the [field guide](docs/global-atlas.md#field-records) for the controls and data coverage.
+
+[![Wave Compass, Fault Geometry, Radar Displacement, Canyon Current, Grid Week and Pacific Wavefront](docs/shot-field-records.png)](docs/shot-field-records.png)
+
 ## Find a place
 
 Press lowercase **`p`** on a wall or inside an instrument. **Tab** switches between one channel and all places. Search for a name, station ID or topic. Try `Rhine`, `ports Rotterdam` or `shipping Bergen`. Add `live` or `archive` to filter. The preview uses local data. **Enter** saves the location and **Esc** backs out.
@@ -177,9 +193,9 @@ Press lowercase **`p`** on a wall or inside an instrument. **Tab** switches betw
 2. Mark each place you want with **F3**. Use `Ctrl+U` to clear the search and keep your marks.
 3. Press **Enter** to review the desk, give it a name and press **Enter** to save. You can compare several sites on the same channel. Your Home layout stays intact.
 
-The [Places directory](docs/places.md) has **3,699 selections in 38 channels**. A selection can be a station, an array or an entire region. Search `Puerto Rico coral` for the reef calendars, `Iowa ethanol` for the Midwest supply district or `Fiji drifters` for buoy tracks across the date line.
+The [Places directory](docs/places.md) has **9,304 selections in 93 channels**. A selection can be a station, an array or an entire region. Search `Puerto Rico coral` for the reef calendars, `Iowa ethanol` for the Midwest supply district or `Fiji drifters` for buoy tracks across the date line.
 
-Browse [all locations and sources](docs/places.md) and [coverage and data quality](docs/location-sources.md). The [source index](docs/feed-survey.csv) connects 2,238 links to the channels that use them. The [research queue](docs/next-stage.md) lists potential additions.
+Browse [all locations and sources](docs/places.md) and [coverage and data quality](docs/location-sources.md). The [source index](docs/feed-survey.csv) connects 3,332 links to the channels that use them. The [source review](docs/source-decisions.md) explains the decisions for all 64 proposals.
 
 ## High-Resolution Gallery (HOLOCORE v3 GPU)
 
@@ -205,18 +221,30 @@ Browse [all locations and sources](docs/places.md) and [coverage and data qualit
 | **Real-Time Audio DSP Deck** | Native PipeWire/PulseAudio (Linux), Core Audio (macOS), and WASAPI (Windows) capture driving a 7-mode analyzer (`Waveform`, `512-pt FFT`, `L×R XY Phase Goniometer`, `64-Band HDR Waterfall`, `360° Polar Radar`, `Dual VU+RTA`, `3D Wave Terrain`) plus cross-channel audio reactivity. |
 | **Two-Stage WASD Focus & Pluggable Top Bar** | Left-hand `WASD` + arrow navigation with clean `Mainframe → Widget → Fullscreen` engagement (`E`/`Enter`, `Esc`), click-to-lock target tracking across every touring channel, and a flush 1-row HOLOCORE Top Bar with an optional vendor-neutral local **Usage HUD** (off by default; bring your own JSON snapshot or local script). |
 | **BLACK BOX DVR · SYNAPSE LENS · Optical Post-FX** | `Ctrl+R` opens an in-memory 32 MiB byte-accounted **Chrono-DVR** ring to scrub/replay snapshots and export compressed `CCR1` cassettes; **SYNAPSE LENS** links clicked/selected IPs, ASNs, prefixes, PIDs, domains, and MMSIs across panes (`Shift+Y` OSC-52 copies safe read-only commands); opt-in **P31 CRT Phosphor Afterglow** (`Shift+P`) & **2.5× Optical Focus Loupe** (`Shift+L`). |
-| **One Native Binary, Zero Bloat** | Single stripped static Linux `musl`, native macOS ARM64 Mach-O, or native Windows x64 PE executable with all 116 channels and their embedded archives — zero runtime dependencies, zero telemetry, private `0600`/user-ACL credential storage, and custom desks with 1–128 slots. |
+| **One Native Binary, Zero Bloat** | Single stripped static Linux `musl`, native macOS ARM64 Mach-O, or native Windows x64 PE executable with all 172 channels and their embedded archives — zero runtime dependencies, zero telemetry, private `0600`/user-ACL credential storage, and custom desks with 1–256 slots. |
 
 ---
 
-## All 116 Built-In Channels
+## All 172 Built-In Channels
 
-All 116 channels are available on first launch. Home starts with six. The [directory index](docs/channel-index.md) lists every topic, collection and shared path. The tables below describe the instruments by area of interest.
+All 172 channels are available on first launch. Home starts with six. The [directory index](docs/channel-index.md) lists every topic, collection and shared path. The tables below describe the instruments by area of interest.
 
-### Interactive archive viewers *(25)*
+### Interactive archive viewers *(81)*
 
 | Area | Channels |
 | --- | --- |
+| People & services | [Population Atlas, Basic Services, Health Atlas](docs/global-atlas.md#compare-economies) |
+| Work & education | [Employment, Education, Research & Innovation](docs/global-atlas.md#compare-economies) |
+| Land & resources | [Land and Food, Freshwater Use, Energy Mix, Fisheries, Emissions Atlas](docs/global-atlas.md#compare-economies) |
+| Economy & transport | [National Accounts, Trade & Investment, Transport Atlas](docs/global-atlas.md#compare-economies) |
+| Ocean and space observations | [Ocean Sections, Stellar Spectra](docs/global-atlas.md#explore-ocean-sections-and-stellar-spectra) |
+| Monthly records | [Temperature Record, Country Climate, Sea Level Record, Sunspot Cycle](docs/global-atlas.md#read-a-monthly-record) |
+| Field instruments | [Wave Compass, Fault Geometry, Radar Displacement, Canyon Current, Grid Week, Pacific Wavefront](docs/global-atlas.md#field-records) |
+| Lakes and rivers | [Potomac Gauges, Waterway Levels, River Seasons, Lake Seasons, Canadian Snow, Island Soil](docs/global-atlas.md#field-records) |
+| Oceans and life | [Argo Profiles, Byron Spectra, Reef Heat, Coastal History, Migration Seasons, Atlantic Carbon](docs/global-atlas.md#field-records) |
+| Weather and climate | [Weather Diary, Upper Winds, Smoke Spectra, Polar Chronology, Climate Assessment, Zenith Delay](docs/global-atlas.md#field-records) |
+| Transport and travel | [Finnish Ports, Port Partners, Barge Passages, Rail Recovery, Border Calendar, International Tourism](docs/global-atlas.md#field-records) |
+| Geophysics and production | [Pavlof Array, Station Motion, Pacific Magnetics, Stellar Standards, Crop Harvest, State Output](docs/global-atlas.md#field-records) |
 | Coral, fuel and GDP | [Coral Thermal Memory, Ethanol Flow and Stock, Real GDP Expenditure](docs/observatories.md#coral-fuel-and-gdp) |
 | Transport and electricity | [Canals & Locks Replay, Port Container Flow, Passenger Rail Replay, Border Crossings, Regional Battery Clock](docs/observatories.md#transport-and-electricity) |
 | Water, terrain and ice | [SWOT Water Levels, Pacific Harbor Replay, Great Lakes Storm Replay, Great Lakes Ice, Coastal Lidar Cutaway, River Valley Replay, Gravity Water Atlas, Soil Pulse](docs/observatories.md#water-terrain-and-ice) |
@@ -234,7 +262,7 @@ All 116 channels are available on first launch. Home starts with six. The [direc
 | **Ocean Drifters** | Choose among 53 regions, from Cape Hatteras to the Tasman Sea. One NOAA AOML Iridium SBD download supplies the nearest qualifying buoy tracks for every panel. Switch between **Current Tracks**, **3D Ocean Globe** and **Velocity Roses**. Cycle through the buoys with `F` to reach the **2012 North Atlantic** reference. There, `V` compares the drifters with NOAA satellite altimetry. |
 | **Weather Radar** | Live tropical cyclones & Doppler precipitation (RainViewer tiles decoded in pure Rust + NOAA NHC + NASA EONET + GDACS + Open-Meteo). Edge-to-edge **2D Radar** across 6 projections (`Mercator`, `Equirect`, `Ortho 3D`, `Azimuthal`, `Mollweide`, `Sinusoidal`) and drag-orbit **3D Globe** with Coriolis spiral rainbands, forecast cones, landmarks, and Orbital Hurricane PIP. |
 | **Seismology** | 5 categories (`ALL`, `QUAKES`, `VOLCANO`, `SUBSEA`, `PLATES`) combining USGS earthquakes, NASA EONET, USGS HANS, GDACS, and 1,582 embedded **PB2002** tectonic plate boundaries (`SUB`/`DIV`/`TRF`) on a drag-orbit 3D globe with P/S-wave shockwaves, 3D volcanic caldera cones, abyssal ROV sonar vents, and category-specific Orbital PIPs. |
-| **Weather** | Open-Meteo current conditions, humidity, wind, WMO codes, and 7-day GPU forecast cards across configurable cities. |
+| **Weather** | Current conditions and seven-day forecast cards. Press `V` for a [48-hour forecast](docs/global-atlas.md#follow-the-next-48-hours) with temperature, precipitation, wind, gusts and UV. Use `+/-` for cloud layers, humidity, visibility, dew point and pressure. |
 | **Coastal Signal** | Observed and predicted water levels at 180 NOAA, Norwegian and Queensland gauges. The Australian prediction series stops at the last published time. |
 | **Wave Watch** | Significant wave height, dominant period and incoming direction from 112 NOAA NDBC reporting buoys. |
 | **River Gauges & Lakes** | A day of water level or discharge at 501 stations across [12 networks](docs/location-sources.md#river-gauges-and-lakes). Each gauge identifies its units, including lake elevations, rated flow and missing measurements. |
@@ -242,9 +270,9 @@ All 116 channels are available on first launch. Home starts with six. The [direc
 | **Grid Pulse** | Great Britain generation mix and carbon intensity, 17 regional consumption forecasts from NESO, and intensity forecasts for the two Danish electricity zones from Energinet. |
 | **Subsurface Lab** | Dual-world (`F` toggle) subsurface observatory: Mars 2020 Perseverance **RIMFAX Sol 909 Jezero Crater** 3D cutaway GPR trench + rover radar cone & **Apollo 15/17 1973** lunar borehole thermal shafts. |
 | **Harbor Basin** | Commercial AIS coverage in 16 areas across Finland and Norway. Inspect ship positions and headings or switch to the modeled Kelvin wakes. The default demo includes illustrative quay visits. |
-| **Gamma Lab** | BfS hourly ambient gamma dose rates (`μSv/h`). Choose Germany, any of its 16 states or a named monitoring station. Compare the reported components and explore crystal and film simulations. |
+| **Gamma Lab** | Hourly ambient gamma dose rates (μSv/h). Choose Germany, its 16 states or 1,561 BfS stations, or select Hong Kong for 12 provisional totals from the Hong Kong Observatory. |
 | **Grid Hum ENF** | Zero-network pure-Rust Goertzel **50/60 Hz Electrical Network Frequency** resonator (live mic/audio or synthetic grid load; `F` switches 50/60 Hz) with phasor synchroscope spiral & inertia pendulum. |
-| **Ocean Cargo Radar** | Eight live sectors using Norwegian Kystverket and Finnish Fintraffic AIS. Nineteen US sector replays use January 2025 NOAA records. Inspect tracks over the shipping lanes or open the roster. |
+| **Ocean Cargo Radar** | Eight live sectors using Norwegian Kystverket and Finnish Fintraffic AIS. 32 US sector replays use January and July 2025 NOAA records. Inspect tracks over the shipping lanes or open the roster. |
 | **Seafloor Canyon Atlas** | Explore 18 submarine canyons on 3D terrain from NOAA ETOPO 2022 and read elevations along a transect. |
 | **Polar Ice** | **NOAA/NSIDC Sea Ice Index v4** paired oblique Arctic & Antarctic 25 km concentration plates, 15% ice threshold & pole-hole hatching, seasonal daily extent vs 1981–2010 10th–90th percentile bands, and Sep-16 / anomaly comparison. |
 | **Earthquake Rupture Replay** | Explore 27 USGS single-plane slip models in 3D, with source-time histories and first-week earthquake catalogs. Ridgecrest opens first. |
@@ -408,7 +436,9 @@ Cybercenter runs live with **zero API keys** and degrades gracefully if any upst
 Follow [Adding a channel](docs/channel-library.md#adding-a-channel) or [Adding a location](docs/channel-library.md#adding-a-location). Regenerate both directories with `cargo run --quiet --example catalog -- --write`. The `--places-json` option exports the full inventory.
 
 ```bash
-./scripts/check.sh                                                # Format, Clippy (-D warnings), all tests, Lizard CCN <= 10
+./scripts/check.sh                                                # Format, Clippy (-D warnings), Rust tests, Lizard CCN <= 10
+python3 -B -m unittest discover -s tools/observations             # Offline archive checks with Python 3.10+
+cargo test --locked --lib render_every_registered_place -- --ignored --nocapture  # All places in compact graphics and text
 python3 scripts/pty_check.py target/release/cybercenter --strace  # PTY lifecycle, signals, RSS/CPU & zero-network demo check
 ./scripts/release.sh && ./scripts/package-linux.sh                # Static Linux musl (x86_64 + aarch64) + .pkg.tar.zst / .deb / .apk
 ./scripts/release-macos.sh                                        # Native macOS Mach-O release package

@@ -214,8 +214,12 @@ impl App {
         if changed && !self.save_candidate(candidate) {
             return false;
         }
+        let mut tracking = choice.tracking();
+        if let Some(previous) = self.view.tracking.get(&id) {
+            tracking.observatory = previous.observatory.retarget(choice.index, self.view.tick);
+        }
         self.view.clear_widget_state(&id);
-        self.view.tracking.insert(id.clone(), choice.tracking());
+        self.view.tracking.insert(id.clone(), tracking);
         self.view.ops.focus = None;
         self.view.notice.clear();
         // An instrument can move without changing TOML. Applying its saved

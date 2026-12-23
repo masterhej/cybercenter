@@ -33,6 +33,7 @@ pub enum MouseAction {
     OpenFlightSearch,
     ToggleTour,
     SelectTrackItem(usize),
+    SelectForecastHour(usize),
     ScrollChannel(i8),
     ScrollPane { index: usize, delta: i8 },
     DragPane { index: usize, dx: i16, dy: i16 },
@@ -146,6 +147,7 @@ fn click_action(target: HitTarget) -> MouseAction {
         HitTarget::FlightSearch => MouseAction::OpenFlightSearch,
         HitTarget::ToggleTour => MouseAction::ToggleTour,
         HitTarget::SelectTrackItem(idx) => MouseAction::SelectTrackItem(usize::from(idx)),
+        HitTarget::ForecastHour(hour) => MouseAction::SelectForecastHour(usize::from(hour)),
     }
 }
 

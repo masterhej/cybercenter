@@ -47,6 +47,6 @@
  ┃W/S/Click City   T Lock/Tour                                                                                                                                ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
  6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
- ◆ WEATHER  W/S City  T Tour  E Back  R Replace  Esc Back                                                          ▸ RUN  /  MINT · FULL  /  30 FPS  /  ROTATE
+ ◆ WEATHER  A/D Hour  W/S City  V 48h  T Tour  F Now  +/- Sky  E Back  R Replace  Esc Back                         ▸ RUN  /  MINT · FULL  /  30 FPS  /  ROTATE
 
-Styled buffer FNV: ca7fb6c30409daae
+Styled buffer FNV: dc17003a28035cb4

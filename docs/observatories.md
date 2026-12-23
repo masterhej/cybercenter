@@ -34,6 +34,16 @@ cybercenter --demo --config examples/migration-radar.toml
 cybercenter --demo --config examples/water-atlas.toml
 ```
 
+## Global atlas
+
+[Explore the global atlas](global-atlas.md) across four desks. Compare economies on a globe, switch from a monthly relief plot to a calendar, trace water masses across an ocean or measure a peak in a stellar spectrum. The [source notes](../src/providers/fixtures/atlas/README.md) explain geographic coverage, units, dated releases and data gaps.
+
+## Field records
+
+Open [Field Records](../examples/field-records.toml) for six desks of observations and statistics. [The field guide](global-atlas.md#field-records) walks through the controls. [The coverage table](location-sources.md#field-records) links every selection to its data and time window.
+
+[![Compass and spectra, earthquake geometry, radar, a mooring, power and coastal measurements](shot-field-records.png)](shot-field-records.png)
+
 ## Coral, fuel and GDP
 
 Open the [three-viewer preset](../examples/rd6-rebuilt-archives.toml) and move between desks with `[` and `]`. The [source notes](../src/providers/fixtures/rd6_rebuilt/README.md) explain the dates and the correction to the GDP table.

@@ -556,12 +556,7 @@ fn register_track_hits(kind: Kind, inner: Rect, scene: &scenes::SceneState<'_>, 
             let pill = crate::global_threats::tour_pill_rect(inner);
             ((!pill.is_empty()).then_some(pill), Vec::new())
         }
-        Kind::Weather => scene
-            .snapshots
-            .get("weather")
-            .map_or((None, Vec::new()), |s| {
-                crate::weather_view::interactive_rects(inner, s)
-            }),
+        Kind::Weather => return register_weather_hits(inner, scene, hits),
         Kind::Stocks => scene
             .snapshots
             .get("stocks")
@@ -578,6 +573,28 @@ fn register_track_hits(kind: Kind, inner: Rect, scene: &scenes::SceneState<'_>, 
     for (rect, idx) in items {
         if !rect.is_empty() {
             hits.push(rect, HitTarget::SelectTrackItem(idx));
+        }
+    }
+}
+
+fn register_weather_hits(inner: Rect, scene: &SceneState, hits: &mut HitMap) {
+    let Some(s) = scene.snapshots.get("weather") else {
+        return;
+    };
+    let pill = crate::weather_view::tour_pill_rect(inner, s.weather.len());
+    if !pill.is_empty() {
+        hits.push(pill, HitTarget::ToggleTour);
+    }
+    if let Some(track) = scene.tracking
+        && let Some(city) = s.weather.get(track.index(s, scene.tick))
+        && let Some(forecast) = crate::observatories::forecast::Hours::new(city, track)
+    {
+        for (rect, hour) in forecast.hits(inner, scene) {
+            hits.push(rect, HitTarget::ForecastHour(hour));
+        }
+    } else {
+        for (rect, city) in crate::weather_view::city_rects(inner, s.weather.len()) {
+            hits.push(rect, HitTarget::SelectTrackItem(city));
         }
     }
 }

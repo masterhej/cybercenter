@@ -16,7 +16,8 @@ pub const HOME_KINDS: &[Kind] = &[
     Kind::Scope,
 ];
 
-pub const MAX_DASHBOARD_WIDGETS: usize = 128;
+// A saved copy of the complete Library must fit, including on legacy desks.
+pub const MAX_DASHBOARD_WIDGETS: usize = PANELS.len().next_power_of_two();
 pub const MAX_SAVED_DESKS: usize = 99;
 pub(crate) const COASTAL_DEFAULT_STATION: &str = "9414290";
 pub(crate) const RELEASE_MAX_REPOS: usize = 12;
@@ -1364,7 +1365,9 @@ impl Dashboard {
         if self.is_catalog() {
             self.validate_catalog()?;
         } else if !(1..=MAX_DASHBOARD_WIDGETS).contains(&self.widgets.len()) {
-            return Err("each dashboard requires 1–128 positions".into());
+            return Err(format!(
+                "each dashboard requires 1–{MAX_DASHBOARD_WIDGETS} positions"
+            ));
         }
         for widget in &self.widgets {
             valid_id(&widget.id, ids)?;

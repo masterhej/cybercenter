@@ -21,6 +21,6 @@
  ┃W/S/Click City   T Lock/Tour                                                ┃
  ┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
  6 channels ─────────────────────────────────────────────── < PgUp  1/3  PgDn >
- ◆ WEATHER  W/S City  T Tour  E Back  R Replace  Esc Back                 ▸ RUN
+ ◆ WEATHER  A/D Hour  W/S City  V 48h  T Tour  F Now  +/- Sky  E Back     ▸ RUN
 
-Styled buffer FNV: 136347d461d61bc7
+Styled buffer FNV: 962b086855af31b9

@@ -1,0 +1,361 @@
+"""Index the supplied 22 December 2026 research atlas without republishing it.
+
+python3 tools/triage_atlas.py path/to/cybercenter-global-data-atlas.md
+Add --rows for TSV suitable for sorting and filtering by destination. This
+is an offline routing index, not evidence of verified source permissions.
+"""
+
+import argparse
+import collections
+import csv
+import html
+import re
+import sys
+from pathlib import Path
+
+# Use chapter headings and the editor's own counts. An inserted correction
+# must not silently shift the identity of a numbered entry in another chapter.
+WATER = "# Inland water, oceans"
+SOCIETY = "# Society, economics"
+SCIENCE = "# Specialist scientific observation"
+SECTIONS = [
+    (
+        "Supplement",
+        "Supplemental digital/scientific sources",
+        "### 3. Complementary expansion candidates",
+        WATER,
+        r"^(DIG|SCI)-",
+        "Reference",
+    ),
+    (
+        "Water",
+        "Water and oceans",
+        WATER,
+        "## Water measurement and integration crosswalk",
+        r"^[A-Z0-9-]+\. .*http",
+        "Ocean / Rivers & basins",
+    ),
+    (
+        "Atmosphere",
+        "Atmosphere and natural space science",
+        "# Atmosphere, climate",
+        "## Atmosphere, vertical/spectral fields",
+        r"^\|? ?[A-Z-]+\d*-?[A-Z]*\d+",
+        "Weather & Climate",
+    ),
+    (
+        "Earth",
+        "Earth and biosphere",
+        "# Earth, geology",
+        SOCIETY,
+        r"^\| E[A-Z-]*\d+ ",
+        "Earth & Physics",
+    ),
+    (
+        "Society",
+        "Society and economics",
+        SOCIETY,
+        "## Statistical crosswalk and source-priority guide",
+        r"^\| ([A-Z0-9-]+\d+|\d+[. |])",
+        "World & Society",
+    ),
+    (
+        "Civic",
+        "Civic places and aggregate mobility",
+        "# Regional localization, public civic places",
+        SCIENCE,
+        r"^(\d+\. |- CC-)",
+        "Place context",
+    ),
+    (
+        "Science",
+        "Specialist natural science and public research metadata",
+        SCIENCE,
+        "# Geographic authority directory",
+        r"^\| [A-Z0-9-]+\d+",
+        "Reference",
+    ),
+]
+
+
+def inventory(lines):
+    """Read the candidate totals without counting the appended audits twice."""
+    heading = lines.index("## Catalogue scale")
+    start = next(
+        i
+        for i in range(heading, len(lines))
+        if lines[i].startswith("| Catalogue area |")
+    )
+    counts = {}
+    for row in lines[start + 2 :]:
+        if not row.startswith("|"):
+            break
+        name, *_, count = row.strip("|").replace("**", "").split("|")
+        counts[name.strip()] = int(count.replace(",", ""))
+    total = counts.pop("Total")
+    if sum(counts.values()) != total or counts.keys() != {s[1] for s in SECTIONS}:
+        raise ValueError("Review the chapter list and headline candidate totals")
+    return counts
+
+
+def boundaries(lines):
+    titles = [(n, t) for n, t in enumerate(lines, 1) if t.startswith("#")]
+
+    def locate(prefix):
+        matches = [n for n, t in titles if t.startswith(prefix)]
+        if len(matches) != 1:
+            raise ValueError(f"Expected exactly one heading starting with {prefix!r}")
+        return matches[0]
+
+    return locate
+
+
+# Anchors identify the selected product family or measured variable. Other
+# national editions of a series stay in research until independently checked.
+SELECTED = {
+    "ATM-11": "Weather / hourly",
+    "ATM-14": "Weather Diary",
+    "ATM-23": "Upper Winds",
+    "ATM-24": "Upper Winds",
+    "ATM-199": "Smoke Spectra",
+    "ATM-CAN004": "Climate Assessment",
+    "WAT-05": "River Seasons",
+    "W3-063": "Lake Seasons",
+    "W3-064": "Lake Seasons / Great Lakes Ice",
+    "WAT-41": "Argo Profiles",
+    "WAT-46": "Wave Spectrum Replay / Wave Compass",
+    "WAT-51": "Coastal History",
+    "WAT-60": "Coral Thermal Memory / Reef Heat",
+    "121": "International Tourism",
+    "122": "International Tourism",
+    "ATM-CAN008": "Temperature Record",
+    "ATM-CAN030": "Temperature Record",
+    "ATM-CAN031": "Temperature Record",
+    "WAT-37": "Freshwater Use",
+    "E62": "Land and Food / Crop Harvest",
+    "CIV-35": "Transport Atlas",
+    "CIV-39": "Transport Atlas",
+    "WAT-49": "Sea Level Record / Waterway Levels",
+    "SPC-01": "Sunspot Cycle",
+    "DIG-01": "Basic Services",
+    "DIG-02": "Basic Services",
+    "ATM-CAL031": "Country Climate",
+    "W4-030": "Ocean Sections",
+    "WAT-62": "Fisheries",
+    "E120": "Emissions Atlas",
+    "SCI-C-A26": "Stellar Spectra",
+}
+for label, ids in [
+    ("Population Atlas", [1, 2, 3, 5, 9, 10]),
+    ("Health Atlas", [8, 73, 75, 78, 79]),
+    ("National Accounts", [13, 14, 15, 17, 18]),
+    ("Energy Mix", [65, 67, 68, 71]),
+    ("Basic Services", [69, 70, 81, 82, 95, 96, 97]),
+    ("Employment", [26, 27, 28, 29, 32]),
+    ("Trade & Investment", [24, 47, 48, 51]),
+    ("Education", [84, 85, 86, 87, 88, 89]),
+    ("Research & Innovation", [91, 92]),
+]:
+    SELECTED.update({f"SOC-{i:02}": label for i in ids})
+
+# Match the description with hosts stripped. Retain more than one potential
+# destination, including for discovery portals.
+ROUTES = [
+    (
+        r"tide gauge|sea.level|tidal|tides\b|coastal water levels?",
+        "Tides & waves / Sea Level Record",
+    ),
+    (
+        r"sunspot|space weather|solar cycle|geomagnetic|solar wind|aurora|solar radio",
+        "Space weather",
+    ),
+    (
+        r"stellar|galax|astronom|star cluster|brown dwarf|supernova|infrared spectra",
+        "Deep space",
+    ),
+    (
+        r"\bship(ping|s)?\b|freight|container port|railway|\btransit\b|transport|aviation",
+        "Logistics",
+    ),
+    (
+        r"hydrometr|streamflow|discharge|groundwater|river |reservoir|lakes?\b",
+        "Rivers & basins",
+    ),
+    (r"wave spectrum|ocean wave|sea.state|buoy", "Tides & waves"),
+    (r"exoplanet|extrasolar|transit spectrum", "Exoplanets"),
+    (r"asteroid|lunar|martian|meteorite|planetary surface", "Solar system"),
+    (r"salinity|hydrographic|ocean profile|\bargo\b|water.column", "Currents & ice"),
+    (
+        r"coral|reef|sea surface temp|ocean heat|aqua[ -]?culture|fisher(y|ies)|fishstat",
+        "Ocean climate & life",
+    ),
+    (r"snow|glacier|sea ice|ice sheet|ice cover", "Water & ice"),
+    (
+        r"air quality|aerosol|ozone|pollutant|emissions|greenhouse gas|PM2\.5|\bGHG\b",
+        "Air quality",
+    ),
+    (
+        r"temperature|precipitation|rainfall|climatolog|weather|visibility|cloud cover|dew point",
+        "Weather & Climate",
+    ),
+    (r"earthquake|volcan|seismic", "Geohazards"),
+    (
+        r"crop|forest|agricultur|land use|land cover|freshwater|electricity|renewable",
+        "Land & resources",
+    ),
+    (
+        r"internet use|population|fertility|mortalit|life expectanc|sanitation|drinking water|health|broadband|mobile subscriptions|immuni[sz]ation",
+        "People & services",
+    ),
+    (
+        r"gdp|national accounts|inflation|consumer price|exports|trade|direct investment|current.account|gross savings",
+        "Economy & transport",
+    ),
+    (
+        r"employment|labou?r force|literacy|educati|school|pupil|research(er density| spending)|patent applications",
+        "Work & education",
+    ),
+]
+MATCHERS = [(re.compile(r, re.IGNORECASE), t) for r, t in ROUTES]
+CATALOG = re.compile(
+    r"catalog(?:ue)?|directory|portal|bibliograph|metadata|registry|repository|data discovery|gazetteer",
+    re.IGNORECASE,
+)
+EXISTING = {
+    "ATM-130": "Temperature Record",
+    "ATM-15": "Soil Pulse",
+    "E80": "River Valley Replay + Snowpack Replay",
+    "WAT-06": "River Gauges & Lakes",
+    "WAT-07": "River Gauges & Lakes",
+    "W3-021": "River Gauges & Lakes",
+    "WAT-01": "River Gauges & Lakes",
+    "WAT-02": "River Valley Replay",
+    "WAT-04": "River Gauges & Lakes",
+    "W3-017": "River Gauges & Lakes",
+    "WAT-45": "Wave Watch",
+    "SPC-02": "Solar Activity",
+    "SPC-06": "Solar Activity",
+    "WAT-26": "SWOT Water Levels",
+    "WAT-53": "Polar Ice",
+    "SPC-04": "Auroral Oval",
+    "SCI-02": "Collision Spectrum",
+}
+
+
+def anchor(area, no, line, limits):
+    head = line.lstrip("|- ").split("|")[0].strip()
+    if area == "Water" and no < limits["water"]:
+        return "WAT-" + head.split(".", 1)[0].zfill(2)
+    if area == "Civic" and no < limits["civic3"]:
+        return "CIV-" + head.split(".", 1)[0].zfill(2)
+    if area == "Civic" and line[0].isdigit():
+        # Two expansions restart at 1, then three add a printed CC identifier.
+        if match := re.search(r"\bCC-[ABC]\d+\b", line):
+            return match.group()
+        batch = "III" if no < limits["civic4"] else "IV"
+        return f"CIV-{batch}-" + head.split(".", 1)[0].zfill(2)
+    if area == "Society" and no < limits["society"]:
+        return "SOC-" + head.split(".", 1)[0]
+    return head.split()[0].rstrip(".")
+
+
+def links(line):
+    # Keep query strings and fragment identifiers. Some product pages use
+    # them to distinguish measurements on the same publisher's website.
+    found = []
+    for raw in re.findall(r'https?://[^\s<>"|]+', line):
+        url = html.unescape(raw).rstrip(".,;]*")
+        while url.endswith(")") and url.count(")") > url.count("("):
+            url = url[:-1]
+        if url not in found:
+            found.append(url)
+    return found
+
+
+def decide(code, text, fallback):
+    if code in SELECTED:
+        return "selected family", SELECTED[code]
+    if code in EXISTING:
+        return "existing coverage", EXISTING[code]
+    routes = [target for pattern, target in MATCHERS if pattern.search(text)]
+    if CATALOG.search(text):
+        return "discovery only", " + ".join(routes) or fallback
+    if routes:
+        return "topic overlap", " + ".join(routes)
+    return "no clear fit", fallback
+
+
+def records(path):
+    lines = path.read_text(encoding="utf-8").splitlines()
+    counts = inventory(lines)
+    locate = boundaries(lines)
+    limits = {
+        "water": locate("## Regional water and ocean coverage"),
+        "civic3": locate("## Civic places, recreation, accessibility"),
+        "civic4": locate("## Civic places and public-life statistics"),
+        "society": locate("## Civic, culture and sustainability expansion"),
+    }
+    index = Path(__file__).resolve().parents[1] / "docs/feed-survey.csv"
+    with index.open(encoding="utf-8", newline="") as source:
+        existing = {r["Source URL"] for r in csv.DictReader(source)}
+    seen = set()
+    for area, label, opening, stop, pattern, fallback in SECTIONS:
+        start, end, expected = locate(opening), locate(stop), counts[label]
+        rows = []
+        for n in range(start, end):
+            line = lines[n - 1]
+            if not re.match(pattern, line):
+                continue
+            code = anchor(area, n, line, limits)
+            if code in seen:
+                raise ValueError(f"Repeated atlas identifier {code} at line {n}")
+            seen.add(code)
+            name = re.sub(r"\[([^\]]+)\]\(https?://[^)]*\)", r"\1", line)
+            name = (
+                re.sub(r"https?://\S+", "", name).replace("*", "").strip("- |").strip()
+            )
+            status, target = decide(code, name, fallback)
+            name = name[:150].strip()
+            urls = links(line)
+            overlap = [u for u in urls if u in existing]
+            rows.append(
+                (area, status, target, n, code, name, " ".join(urls), " ".join(overlap))
+            )
+        if len(rows) != expected:
+            raise ValueError(f"{area} expected {expected} rows, found {len(rows)}")
+        yield from rows
+    if missing := (SELECTED.keys() | EXISTING.keys()) - seen:
+        raise ValueError(f"Unmatched triage references: {sorted(missing)}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("atlas", type=Path)
+    parser.add_argument("--rows", action="store_true")
+    args = parser.parse_args()
+    rows = list(records(args.atlas))
+    writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
+    if args.rows:
+        writer.writerow(
+            [
+                "section",
+                "decision",
+                "route",
+                "line",
+                "source_id",
+                "excerpt",
+                "links",
+                "in_source_index",
+            ]
+        )
+        writer.writerows(sorted(rows, key=lambda r: (r[1], r[2], r[3])))
+    else:
+        counts = collections.Counter((r[0], r[1]) for r in rows)
+        actions = sorted({r[1] for r in rows})
+        writer.writerow(["section", *actions, "total"])
+        for area, *_ in SECTIONS:
+            expected = sum(counts[area, a] for a in actions)
+            writer.writerow([area, *[counts[area, a] for a in actions], expected])
+        writer.writerow(
+            ["Total", *[sum(r[1] == a for r in rows) for a in actions], len(rows)]
+        )

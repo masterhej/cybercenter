@@ -192,6 +192,20 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, state: &SceneState, s: &Snapshot
         write(buf, pill, tag, st);
     }
     theme::right(buf, head, &pos, fg(MUTED));
+    if let Some(forecast) = crate::observatories::forecast::Hours::new(c, &track) {
+        return forecast.render(buf, r, state);
+    }
+    if track.hourly && r.width >= 42 {
+        theme::ellipsize(
+            buf,
+            Rect {
+                width: r.width.saturating_sub(right_reserved),
+                ..head
+            },
+            &format!(" Hourly unavailable / {}", c.city),
+            bold(AMBER),
+        );
+    }
     let wide = r.width >= 96 && r.height >= 20 && s.weather.len() > 1;
     if !wide && state.tiled && holo::grid::fits(r, state) {
         let body = Rect::new(r.x, r.y + 1, r.width, r.height - 1);
@@ -233,16 +247,10 @@ pub(crate) fn tour_pill_rect(r: Rect, count: usize) -> Rect {
     Rect::new(x, r.y, 6, 1)
 }
 
-pub(crate) fn interactive_rects(r: Rect, s: &Snapshot) -> (Option<Rect>, Vec<(Rect, u16)>) {
-    let count = s.weather.len();
-    if count == 0 || r.is_empty() {
-        return (None, Vec::new());
-    }
-    let pill = tour_pill_rect(r, count);
-    let tour = (!pill.is_empty()).then_some(pill);
+pub(crate) fn city_rects(r: Rect, count: usize) -> Vec<(Rect, u16)> {
     let wide = r.width >= 96 && r.height >= 20 && count > 1;
     if !wide {
-        return (tour, Vec::new());
+        return Vec::new();
     }
     let current_h = conditions_height(r.height, wide).min(r.height.saturating_sub(1));
     let left_w = (u32::from(r.width) * 48 / 100) as u16;
@@ -253,14 +261,14 @@ pub(crate) fn interactive_rects(r: Rect, s: &Snapshot) -> (Option<Rect>, Vec<(Re
         current_h,
     );
     if right.width < 28 || right.height < 3 {
-        return (tour, Vec::new());
+        return Vec::new();
     }
     let rows = right.height.saturating_sub(1) as usize;
     let mut hits = Vec::with_capacity(rows.min(count));
     for idx in 0..rows.min(count) {
         hits.push((row(right, 1 + idx as u16), idx as u16));
     }
-    (tour, hits)
+    hits
 }
 
 fn conditions_height(height: u16, wide: bool) -> u16 {

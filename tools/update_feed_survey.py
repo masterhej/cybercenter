@@ -85,19 +85,27 @@ def host(link):
 def render(catalog):
     surveyed = curated()
     locations = place_index(catalog)
-    future = named_links(DOCS / "next-stage.md")
+    review = named_links(DOCS / "source-decisions.md")
     guide = named_links(DOCS / "location-sources.md")
+    atlas = ROOT / "src/providers/fixtures/atlas"
+    guide.update(named_links(DOCS / "global-atlas.md"))
+    guide.update(named_links(DOCS / "country-climate.md"))
+    guide.update(named_links(atlas / "README.md"))
+    guide.update(named_links(atlas.parent / "observations" / "README.md"))
+    for link, (_, name) in named_links(DOCS / "atlas-indicators.md").items():
+        if link.startswith("https://data.worldbank.org/indicator/"):
+            guide[link] = ("World Development Indicators", name)
     notes = set(guide)
     for readme in (ROOT / "src/providers/fixtures").glob("*/README.md"):
         text = readme.read_text(encoding="utf-8")
         notes.update(html.unescape(u) for u in re.findall(r'https://[^\s)>\x60"\]]+', text))
     records = []
-    for link in surveyed.keys() | locations.keys() | future.keys() | guide.keys():
+    for link in surveyed.keys() | locations.keys() | review.keys() | guide.keys():
         choices = locations.get(link, [])
         title = surveyed.get(link) or (describe(choices) if choices else None)
-        topic, label = title or future.get(link) or guide[link]
+        topic, label = title or review.get(link) or guide[link]
         places = [("Survey", surveyed), ("Places", locations), ("Source notes", notes),
-                  ("Next stage", future)]
+                  ("Source review", review)]
         listed = JOIN.join(name for name, refs in places if link in refs)
         channels = unique(p["channel"] for p in choices)
         feed = sum(p["access"] == "FEED" for p in choices)

@@ -128,13 +128,13 @@ const WIDGET_KEY_TABLE: &[(Kind, WidgetKeys)] = &[
     (
         Kind::Weather,
         WidgetKeys {
-            tab: None,
+            tab: Some("Hour"),
             item: Some("City"),
             orbit: false,
-            view: None,
+            view: Some("48h"),
             tour: Some("Tour"),
-            verb: None,
-            zoom: None,
+            verb: Some("Now"),
+            zoom: Some("Sky"),
         },
     ),
     (

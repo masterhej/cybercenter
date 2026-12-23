@@ -1,52 +1,52 @@
- CHANNEL LIBRARY   116 instruments  /  42 collections                                                                                                 Esc Close
+ CHANNEL LIBRARY   172 instruments  /  58 collections                                                                                                 Esc Close
   / Search channels, topics, collections or keywords
 
   Explore   Channels A-Z   Favorites  Left / Right   Filter
 
-┌ RESULTS ───────────────────────────── 1 / 54 ┐  WEATHER & CLIMATE
-│ + Weather & Climate                 TOPIC 20 │  20 channels   /   4 on overview
-│    Forecast & storms                       6 │  WEATHER / AIR QUALITY / RIVER GAUGES & LAKES / CARBON HELIX
-│    Air quality                             2 │  Lead channel   /   WEATHER
+┌ RESULTS ───────────────────────────── 1 / 74 ┐  WEATHER & CLIMATE
+│ + Weather & Climate                 TOPIC 33 │  33 channels   /   6 on overview
+│    Forecast & storms                       6 │  WEATHER / WEATHER DIARY / AIR QUALITY / RIVER GAUGES & LAKES / CARBON HELIX / TEMPERATURE RECORD
+│    Weather stations                        6 │  Lead channel   /   WEATHER
+│    Air quality                             6 │
 │    Water & ice                             6 │
-│    Climate records                         6 │
-│ + Ocean                             TOPIC 18 │ ┌ PREVIEW ────────────────────────────────────────────────────────────────────────────────────── DEMO PREVIEW ┐
-│    Shipping                                2 │ │ San Francisco                                                                                  [TOUR] 1 / 3 │
-│    Ports & canals                          2 │ │                                                      ALL STATIONS                        TEMP    WIND    RH │
-│    Tides & waves                           5 │ │         ⡄ ⠸  ⡠  18.0°C  Partly cloudy               ▸ San Francisco    ~* Partly clou  18.0°C    4 m/s  62% │
-│    Currents & ice                          4 │ │     ⡴⠊⠉⠉⠙⣔⠉⠉⢦⠁  Feels 17°   RH 62%                    London           ☼  Clear        19.4°C    5 m/s  62% │
-│    Reefs & ocean heat                      2 │ │  ⡤⠒⠒⠃ ⠈⠉⠁⢿⣊⣉⡞⡌⠉ Wind 4.2 m/s SW                       Tokyo            ~~ Overcast     20.8°C    6 m/s  62% │
-│    Seafloor & hazards                      5 │ │ ⠘⣄⣀⣀⣀⣀⣀⣀⣊⣀⣠⣀⣠⠗                                                                                              │
-│ + Earth & Physics                   TOPIC 21 │ │           ⠈                                                                                                 │
-│    Geohazards                              6 │ │                                                                                                             │
-│    Earth observation                       6 │ │                                                                                                             │
-│    Terrain & water                         5 │ │ 7-DAY FORECAST                                                                               HIGH / LOW °C  │
-│    Rivers & basins                         5 │ │SUN            MON             TUE            WED             THU            FRI             SAT             │
-│    Particles & radiation                   3 │ │     ⢀⠤⢦⡼⢤⠂          ⡀⣰⡀⡀           ⢀⠤⠤⡀            ⡠⠤⢄            ⢀⠤⠤⡀            ⡠⠤⢄             ⡠⠴⣤⠧⡔     │
-│ + Space                             TOPIC 26 │ │   ⢰⠊⠁⠈⡩⢯⢿⡍         ⠤⣞⠁⢙⡦⠄        ⢰⠊⠁  ⠉⢙⡄        ⡖⠉  ⠈⠉⣣        ⢰⠊⠁  ⠉⢙⡄        ⡖⠉  ⠈⠉⣣         ⡖⠉ ⢉⠽⡽⣯⠁    │
-│    Orbit & missions                        6 │ │   ⠈⠉⠉⠉⠉⠉⠉           ⠊⢳⠋⠂         ⠈⠉⠉⠉⠉⠉⠉         ⠉⡟⢉⠏⢉⠏⠁        ⠈⢹⠋⡹⠉⡹⠉         ⠉⠉⠩⣯⠍⠉⠁         ⠉⠉⠉⠉⠉⠉⠁     │
-│    Sun & eclipses                          4 │ │21/14°         24/16°          20/13°         18/12°          22/15°         23/16°          19/13°          │
-│    Space weather                           5 │ │15% rain       2% rain         24% rain       82% rain        65% rain       90% rain        8% rain         │
-│    Solar system                            6 │ │7 m/s          10 m/s          6 m/s          4 m/s           8 m/s          9 m/s           5 m/s           │
-│    Exoplanets                              3 │ │Partly cloudy  Clear           Overcast       Rain            Showers        Thunderstorm    Mostly clear    │
-│    Deep space                              3 │ │DAILY TEMPERATURE   HIGH / LOW °C                                                                            │
-│ + Logistics                          TOPIC 9 │ │                      ⣀⠠⣀                                                                                    │
-│    Shipping                                2 │ │                 ⢀⡠⠔⠒⠉   ⠉⠒⢄⡀                                              ⢀⣀⣀⣀⡠⠤⠤⠔⠒⠒⠐⠢⣀                     │
-│    Ports & canals                          2 │ │             ⣀⠤⠒⠉⠁          ⠈⠒⠤⣀                                    ⣀⠤⠂⠒⠉⠉⠉⠁            ⠑⠢⣀                  │
-│    Aviation                                2 │ │        ⢀⡠⠔⠊⠉                   ⠉⠒⢄⡀                             ⣀⠔⠊                       ⠑⠢⢄               │
-│    Land & rail                             2 │ │        ⠁                          ⠈⠑⠢⢄⡀                      ⣀⠴⠉                             ⠉⠢⢄            │
-│    Freight & supply                        3 │ │                                       ⠈⠉⠒⠒⠤⢄⣀             ⣀⠔⠊                                   ⠉⠢⢄         │
-│ + Energy & Markets                   TOPIC 9 │ │                                              ⠉⠑⠒⠤⠤⣀⡀   ⡠⠔⠉                                         ⠑⠄       │
-│    Power grid                              4 │ │⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠈⠉⠐⠉⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄│
-│    Production & GDP                        2 │ │                                                                                                             │
-│    Markets                                 4 │ │                       ⢀                                                                                     │
-│ + Network & Security                TOPIC 13 │ │                ⣀⣀⠤⠔⠒⠊⠉ ⠉⠑⠒⠤⣀                                           ⣀⣀⣀⣀⣀⡠⠤⠤⠤⠤⠔⠒⠒⠐⠢⢄⡀                    │
-│    Local networks                          3 │ │         ⢀⣀⠤⠤⠒⠊⠉             ⠉⠑⠒⠤⢄⡀                               ⣀⠤⠒⠊⠁⠉                ⠈⠉⠒⠤⣀⡀               │
-│    Internet infrastructure                 5 │ │        ⠁⠁                        ⠈⠉⠒⠢⠤⡀⣀                    ⢀⡠⠴⠊⠉                           ⠈⠑⠢⢄⣀           │
-│    Domains & trust                         3 │ │                                         ⠉⠉⠑⠒⠒⠤⠤⢄⣀⣀     ⢀⣀⠤⠒⠉⠁                                    ⠉⠒⠤⡀       │
-│    Threats                                 3 │ │                                                   ⠉⠉⠑⠐⠊⠁                                                    │
-│ + Systems & Ops                     TOPIC 14 │ │W/S/Click City   T Lock/Tour                                                                                 │
+│    Climate records                         6 │ ┌ PREVIEW ────────────────────────────────────────────────────────────────────────────────────── DEMO PREVIEW ┐
+│    Heat & sea level                        6 │ │ San Francisco                                                                                  [TOUR] 1 / 3 │
+│ + Ocean                             TOPIC 29 │ │                                                      ALL STATIONS                        TEMP    WIND    RH │
+│    Shipping                                2 │ │         ⡄ ⠸  ⡠  18.0°C  Partly cloudy               ▸ San Francisco    ~* Partly clou  18.0°C    4 m/s  62% │
+│    Ports & canals                          6 │ │     ⡴⠊⠉⠉⠙⣔⠉⠉⢦⠁  Feels 17°   RH 62%                    London           ☼  Clear        19.4°C    5 m/s  62% │
+│    Tides & waves                           6 │ │  ⡤⠒⠒⠃ ⠈⠉⠁⢿⣊⣉⡞⡌⠉ Wind 4.2 m/s SW                       Tokyo            ~~ Overcast     20.8°C    6 m/s  62% │
+│    Currents & ice                          6 │ │ ⠘⣄⣀⣀⣀⣀⣀⣀⣊⣀⣠⣀⣠⠗                                                                                              │
+│    Ocean climate & life                    6 │ │           ⠈                                                                                                 │
+│    Seafloor & hazards                      6 │ │                                                                                                             │
+│ + Rivers, Lakes & Coasts            TOPIC 26 │ │                                                                                                             │
+│    River networks                          5 │ │ 7-DAY FORECAST                                                                               HIGH / LOW °C  │
+│    Snow & soil                             4 │ │SUN            MON             TUE            WED             THU            FRI             SAT             │
+│    Lakes & channels                        5 │ │     ⢀⠤⢦⡼⢤⠂          ⡀⣰⡀⡀           ⢀⠤⠤⡀            ⡠⠤⢄            ⢀⠤⠤⡀            ⡠⠤⢄             ⡠⠴⣤⠧⡔     │
+│    Coastal records                         3 │ │   ⢰⠊⠁⠈⡩⢯⢿⡍         ⠤⣞⠁⢙⡦⠄        ⢰⠊⠁  ⠉⢙⡄        ⡖⠉  ⠈⠉⣣        ⢰⠊⠁  ⠉⢙⡄        ⡖⠉  ⠈⠉⣣         ⡖⠉ ⢉⠽⡽⣯⠁    │
+│    Ocean instruments                       5 │ │   ⠈⠉⠉⠉⠉⠉⠉           ⠊⢳⠋⠂         ⠈⠉⠉⠉⠉⠉⠉         ⠉⡟⢉⠏⢉⠏⠁        ⠈⢹⠋⡹⠉⡹⠉         ⠉⠉⠩⣯⠍⠉⠁         ⠉⠉⠉⠉⠉⠉⠁     │
+│    Wave observations                       6 │ │21/14°         24/16°          20/13°         18/12°          22/15°         23/16°          19/13°          │
+│ + Earth & Physics                   TOPIC 28 │ │15% rain       2% rain         24% rain       82% rain        65% rain       90% rain        8% rain         │
+│    Crust & field                           6 │ │7 m/s          10 m/s          6 m/s          4 m/s           8 m/s          9 m/s           5 m/s           │
+│    Geohazards                              6 │ │Partly cloudy  Clear           Overcast       Rain            Showers        Thunderstorm    Mostly clear    │
+│    Earth observation                       6 │ │DAILY TEMPERATURE   HIGH / LOW °C                                                                            │
+│    Terrain & water                         6 │ │                      ⣀⠠⣀                                                                                    │
+│    Rivers & basins                         6 │ │                 ⢀⡠⠔⠒⠉   ⠉⠒⢄⡀                                              ⢀⣀⣀⣀⡠⠤⠤⠔⠒⠒⠐⠢⣀                     │
+│    Particles & radiation                   3 │ │             ⣀⠤⠒⠉⠁          ⠈⠒⠤⣀                                    ⣀⠤⠂⠒⠉⠉⠉⠁            ⠑⠢⣀                  │
+│ + Space                             TOPIC 29 │ │        ⢀⡠⠔⠊⠉                   ⠉⠒⢄⡀                             ⣀⠔⠊                       ⠑⠢⢄               │
+│    Orbit & missions                        6 │ │        ⠁                          ⠈⠑⠢⢄⡀                      ⣀⠴⠉                             ⠉⠢⢄            │
+│    Sun & eclipses                          6 │ │                                       ⠈⠉⠒⠒⠤⢄⣀             ⣀⠔⠊                                   ⠉⠢⢄         │
+│    Space weather                           6 │ │                                              ⠉⠑⠒⠤⠤⣀⡀   ⡠⠔⠉                                         ⠑⠄       │
+│    Solar system                            6 │ │⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠈⠉⠐⠉⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄ ⠄│
+│    Exoplanets                              3 │ │                                                                                                             │
+│    Deep space                              5 │ │                       ⢀                                                                                     │
+│ + Logistics                         TOPIC 16 │ │                ⣀⣀⠤⠔⠒⠊⠉ ⠉⠑⠒⠤⣀                                           ⣀⣀⣀⣀⣀⡠⠤⠤⠤⠤⠔⠒⠒⠐⠢⢄⡀                    │
+│    Shipping                                2 │ │         ⢀⣀⠤⠤⠒⠊⠉             ⠉⠑⠒⠤⢄⡀                               ⣀⠤⠒⠊⠁⠉                ⠈⠉⠒⠤⣀⡀               │
+│    Ports & canals                          6 │ │        ⠁⠁                        ⠈⠉⠒⠢⠤⡀⣀                    ⢀⡠⠴⠊⠉                           ⠈⠑⠢⢄⣀           │
+│    Aviation                                4 │ │                                         ⠉⠉⠑⠒⠒⠤⠤⢄⣀⣀     ⢀⣀⠤⠒⠉⠁                                    ⠉⠒⠤⡀       │
+│    Land & rail                             5 │ │                                                   ⠉⠉⠑⠐⠊⠁                                                    │
+│    Freight & supply                        5 │ │W/S/Click City   T Lock/Tour                                                                                 │
 └──────────────────────────────────────────────┘ └─────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 
  Enter Open overview   Tab Places   Esc Close                                                                                   Up/Down Select   PgUp/Dn Scroll
 
-Styled buffer FNV: 95044f65de5df2e1
+Styled buffer FNV: b4ceca35d3b040de

@@ -20,7 +20,7 @@
  │▖▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▐⠄▜▀▜▘▛▘▛▐▘▛▘▛▐▘⢉⡠⠾⡗⠖⠾⠉⠉⠙⠒⠦⠤⠤⣄▟⡀▛▌▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⣠▌▝▀▜⠏⠇▛▘▝⣠│
  │ OSTERN  PASSENGER  0.1kt                                                   │
  └────────────────────────────────────────────────────────────────────────────┘
- 2 channels ─p  North Sea / Skagerrak   1/27────────────────────────────────────
+ 2 channels ─p  North Sea / Skagerrak   1/40────────────────────────────────────
  WASD Move  E Engage  / Library  p Places  \ Directory  * Favorite        ▸ RUN
 
-Styled buffer FNV: fb64640bfffa372d
+Styled buffer FNV: 9a1ce008b6978754

@@ -36,9 +36,10 @@ def inputs(source, start, code, download):
 def extract(data_file, xml, code, start, rate):
     size = rate * STEP
     result = np.full((COUNT * size,), np.nan)
-    # Pavlof samples are 8 ms into each 20 ms interval on both channels.
+    # Pavlof samples are 8 ms into each 20 ms interval across the array.
     # Keep native times within half-open windows. Reject any phase change.
-    phase_ns = 8_000_000 if code in ("AV.HAG..BDF", "AV.PV6A..BDF") else 0
+    phase_ns = 8_000_000 if code in ("AV.HAG..BDF", "AV.PV6A..BDF", "AV.PN7A..BDF",
+                            "AV.PS1A..BDF", "AV.PS4A..BDF", "AV.PVV..BDF") else 0
     for tr in read(str(data_file)):
         assert tr.id == code and tr.stats.sampling_rate == rate
         q, r = divmod(tr.stats.starttime.ns - start.ns, 1_000_000_000 // rate)

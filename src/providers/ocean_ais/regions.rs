@@ -34,6 +34,7 @@ impl Area {
         let (detail, url) = match feed {
             Fintraffic => ("Live AIS · Fintraffic", crate::providers::baltic_ais::URL),
             Kystverket => ("Live AIS · Kystverket", super::URL),
+            Noaa(n) if n >= super::FIRST_JULY => ("NOAA AIS replay · 2025-07-15", super::NOAA),
             Noaa(_) => ("NOAA AIS replay · 2025-01-15", super::NOAA),
         };
         let [west, south, east, north] = bounds;
@@ -65,7 +66,7 @@ pub(crate) const fn places<const N: usize>(areas: &[Area]) -> [Place; N] {
 }
 
 // Keep the first six sectors in their legacy order, including the two
-// annual traffic rasters. Noaa(n) is the replay index in noaa-20250115.json.
+// annual traffic rasters. Noaa(n) is a stable ID shared by the dated captures.
 #[rustfmt::skip]
 pub(crate) const SECTORS: &[Area] = &[
     Area::new("north-sea", "North Sea / Skagerrak", "Norway", "Oslofjord Kristiansand Stavanger", Kystverket, [-4., 53., 13., 61.]),
@@ -95,6 +96,19 @@ pub(crate) const SECTORS: &[Area] = &[
     Area::new("mobile", "Mobile Bay", "Alabama · US", "Gulf of Mexico", Noaa(16), [-88.6, 29.55, -87.3, 30.9]),
     Area::new("jacksonville", "Jacksonville", "Florida · US", "St Johns River", Noaa(17), [-82., 29.7, -80., 31.]),
     Area::new("corpus-christi", "Corpus Christi", "Texas · US", "Gulf of Mexico", Noaa(18), [-98., 26.8, -96., 28.3]),
+    Area::new("michigan-summer", "Lake Michigan / July", "Great Lakes · US", "Chicago Green Bay summer Wisconsin", Noaa(19), [-88.25, 41.55, -84.7, 46.1]),
+    Area::new("ontario-summer", "Lake Ontario / July", "US / Canada", "Great Lakes Toronto Rochester summer", Noaa(20), [-80., 43.1, -75.8, 44.3]),
+    Area::new("mackinac-summer", "Mackinac / July", "Michigan · US", "Huron straits Mackinaw summer", Noaa(21), [-85.9, 45.3, -83.4, 46.48]),
+    Area::new("detroit-summer", "Detroit River / July", "US / Canada", "Detroit St Clair Windsor summer", Noaa(22), [-83.38, 41.87, -82.3, 43.13]),
+    Area::new("superior-summer", "Lake Superior / July", "Great Lakes · US / Canada", "Duluth Michigan Ontario summer", Noaa(23), [-92.5, 46.5, -84.5, 49.]),
+    Area::new("erie-summer", "Lake Erie / July", "US / Canada", "Ohio Ontario Great Lakes", Noaa(24), [-83.6, 41.2, -78.8, 42.9]),
+    Area::new("huron-summer", "Lake Huron / July", "US / Canada", "Saginaw Georgian Bay summer", Noaa(25), [-84.5, 43.1, -79.7, 46.5]),
+    Area::new("canal-summer", "Calcasieu / July", "Louisiana · US", "Cameron Lake Charles Gulf of Mexico", Noaa(26), [-93.55, 29.4, -93.12, 30.3]),
+    Area::new("anchor-summer", "Mississippi Sound / July", "Mississippi · US", "Pascagoula Gulfport", Noaa(27), [-89.6, 29.3, -88.45, 30.59]),
+    Area::new("port-fourchon-summer", "Port Fourchon / July", "Louisiana · US", "Grand Isle offshore oil Gulf of Mexico", Noaa(28), [-91.5, 27.3, -89.95, 29.54]),
+    Area::new("sabine-summer", "Sabine Pass / July", "Texas · US", "Port Arthur Beaumont summer Gulf of Mexico", Noaa(29), [-94.3, 29.12, -93.6, 30.15]),
+    Area::new("tampa-summer", "Tampa Bay / July", "Florida · US", "Gulf of Mexico Tampa", Noaa(30), [-83.4, 27.1, -82.2, 28.]),
+    Area::new("puerto-rico-summer", "Puerto Rico / July", "Caribbean · US", "San Juan summer", Noaa(31), [-67.6, 17.6, -65.2, 18.9]),
 ];
 
 #[rustfmt::skip]

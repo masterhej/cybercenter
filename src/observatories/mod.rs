@@ -1,9 +1,13 @@
-//! Offline, interactive instruments. A catalog entry with a module name
+//! Interactive instruments and shared plots. A catalog entry with a module name
 //! supplies both the Library metadata and the typed dispatch below.
 //! Only the active instrument occupies space in each widget's tracking state.
 
 mod comparison;
 mod display;
+pub(crate) mod forecast;
+mod history;
+mod sections;
+mod spectra;
 #[cfg(test)]
 mod tests;
 use crate::{
@@ -69,15 +73,87 @@ macro_rules! locations {
     };
 }
 
+mod calendar;
+mod records;
+mod world;
+
+// A family provides a single layout, controller and hit test. Each dataset
+// still owns its catalog identity, saved places, cache tag and source card.
+macro_rules! instrument_module {
+    ($module:ident) => {
+        mod $module;
+    };
+    ($module:ident => $family:ident::$group:ident) => {
+        mod $module {
+            use super::{Buffer, Rect, SceneState, WidgetOp, display, $family as family};
+            pub(super) const GROUP: family::Group = family::$group;
+            pub(super) const PLACES: &[crate::places::Place] = GROUP.places;
+            pub(super) const SOURCES: &[&str] = GROUP.sources;
+            pub(super) const BANDS: (u16, u16) = (3, 1);
+            pub(super) const KEYS: crate::keymap::WidgetKeys = family::KEYS;
+
+            #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+            pub(crate) struct Ctrl(pub(crate) family::State);
+            impl Ctrl {
+                pub(super) fn locate(&mut self, index: usize) {
+                    self.0.locate(GROUP, index);
+                }
+                pub(super) fn is_3d(self) -> bool {
+                    !self.0.flat
+                }
+                pub(super) fn action(&mut self, op: WidgetOp, tick: u64) {
+                    self.0.action(GROUP, op, tick);
+                }
+                pub(super) fn set(&mut self, hit: family::State, _tick: u64) {
+                    self.0 = hit;
+                }
+            }
+            pub(super) fn render(b: &mut Buffer, r: Rect, st: &SceneState) {
+                let state = Ctrl::read(st).0;
+                state.render(GROUP, b, r, st, Ctrl::canvas(r, st), Ctrl::TAG);
+            }
+            pub(super) fn pick(hit: display::Hit, st: &SceneState) -> Option<family::State> {
+                Ctrl::read(st).0.pick(GROUP, hit, st)
+            }
+        }
+    };
+}
+
 macro_rules! instruments {
-    ($($kind:ident => $module:ident $([$sites:ident])?,)+) => {
-        $(mod $module;)+
+    ($($kind:ident => $module:ident $([$sites:ident])? $(=> $family:ident::$group:ident)?,)+) => {
+        $(instrument_module!($module $(=> $family::$group)?);)+
 
         #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
         pub(crate) enum Control {
             #[default]
             Empty,
             $($kind($module::Ctrl),)+
+        }
+
+        impl Control {
+            // Preserve the selected measurement when comparing places within
+            // a family. Standalone replay controllers continue to reset.
+            pub(crate) fn retarget(self, index: usize, tick: u64) -> Self {
+                match self {
+                    $($(Self::$kind(mut c) => {
+                        // A playing controller stores the starting sample. Stop it
+                        // through its normal action to commit the visible sample.
+                        if c.0.tour.is_some() {
+                            c.action(WidgetOp::Tour, tick);
+                        }
+                        let group: $family::Group = $module::GROUP;
+                        c.0.retarget(group, index);
+                        Self::$kind(c)
+                    },)?)+
+                    _ => Self::Empty,
+                }
+            }
+            pub(crate) fn atlas_place(self) -> Option<usize> {
+                match self {
+                    $($(Self::$kind(c) => Some($family::State::place(c.0)),)?)+
+                    _ => None,
+                }
+            }
         }
 
         $(

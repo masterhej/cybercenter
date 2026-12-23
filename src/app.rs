@@ -1429,6 +1429,14 @@ impl App {
             MouseAction::SelectTrackItem(idx) => {
                 self.view.select_track_item(&self.snapshots, idx);
             }
+            MouseAction::SelectForecastHour(hour) => {
+                let id = self.view.widget().id.clone();
+                if let Some(track) = self.view.tracking.get_mut(&id)
+                    && track.hourly
+                {
+                    track.hour = hour;
+                }
+            }
             MouseAction::SelectOpsecTab(tab) => {
                 let id = self.view.widget().id.clone();
                 self.view.opsec_ctrls.entry(id).or_default().mode =
@@ -3592,6 +3600,26 @@ mod tests {
         let (candidate, _) = settings.candidate().unwrap();
         assert_eq!(candidate.top_bar.style, crate::config::TopBarStyle::Dual);
         let _ = std::fs::remove_file(a.path);
+    }
+
+    #[test]
+    fn selecting_a_forecast_hour_never_pins_a_city() {
+        let mut a = app();
+        a.view.selected = a
+            .view
+            .widgets()
+            .iter()
+            .position(|w| w.kind == Kind::Weather)
+            .unwrap();
+        let id = a.view.widget().id.clone();
+        a.view.tracking.entry(id.clone()).or_default().hourly = true;
+        a.apply_mouse_action(MouseAction::SelectForecastHour(42));
+        let track = &a.view.tracking[&id];
+        assert_eq!(track.hour, 42);
+        assert!(!track.tour_disabled);
+        a.view.tracking.get_mut(&id).unwrap().hourly = false;
+        a.apply_mouse_action(MouseAction::SelectForecastHour(1));
+        assert_eq!(a.view.tracking[&id].hour, 42);
     }
 
     #[test]

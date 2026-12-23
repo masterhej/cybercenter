@@ -67,7 +67,7 @@ the United States. See the [NOAA AIS FAQ, appropriate use](https://coast.noaa.go
 This derived sample is for historical visualization. It is not a current
 vessel inventory or a complete survey.
 
-The 19 sectors cover Southern California, New York Bight, Puget Sound /
+The 19 January sectors cover Southern California, New York Bight, Puget Sound /
 Juan de Fuca, San Francisco Bay, the lower Columbia, Galveston / Sabine Pass,
 the lower Mississippi, Chesapeake Bay, Savannah / Charleston, Florida Straits,
 Lake Superior, Oʻahu, Puerto Rico, Lakes Huron / Erie, Delaware River / Bay,
@@ -84,6 +84,8 @@ already received within three minutes. An empty first minute is possible.
 A gap over three minutes breaks a trail. The sample favors motion and cannot
 estimate class shares, counts or traffic density.
 
+The 13 sectors in `noaa-20250715.json` use the same filters for 15 July 2025. The sample contains 1,806 fixes across 146 regional tracks for 132 distinct MMSIs. A vessel can appear in overlapping sectors. The summer charts cover all five Great Lakes, Mackinac, Detroit River, Calcasieu, Mississippi Sound, Port Fourchon, Sabine Pass, Tampa Bay and Puerto Rico. The January IDs are unchanged. July uses bytes 0–7,999,999 of the source file, SHA-256 `49de0b346bea494912a0d345ab4fe1365de094cba4fa53b920f535214b1650c2`.
+
 ## Reproduction
 
 Run these commands from the repository root with Python 3, the `zstd` CLI,
@@ -94,7 +96,9 @@ are SHA-256 pinned by the exporters.
 ```sh
 mkdir -p target/ais
 curl -fsS --range 0-2999999 https://noaaocm.blob.core.windows.net/ais/csv2/csv2025/ais-2025-01-15.csv.zst -o target/ais/noaa.zst
+curl -fsS --range 0-7999999 https://noaaocm.blob.core.windows.net/ais/csv2/csv2025/ais-2025-07-15.csv.zst -o target/ais/july.zst
 python tools/make_shipping_ais.py target/ais --only noaa
+python tools/make_shipping_ais.py target/ais --only july
 for layer in land lakes rivers_lake_centerlines
 do
   curl -fsS "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_${layer}.zip" -o "target/ais/ne_10m_${layer}.zip"

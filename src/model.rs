@@ -66,6 +66,30 @@ pub struct ForecastDay {
 }
 
 #[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct SkyHour {
+    /// Low, middle and high cloud percentages can overlap.
+    pub clouds: [Option<f64>; 3],
+    pub cover: Option<f64>,
+    pub humidity: Option<f64>,
+    pub dew_c: Option<f64>,
+    pub visibility_km: Option<f64>,
+    pub pressure: Option<f64>,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
+pub struct ForecastHour {
+    #[serde(default)]
+    pub sky: SkyHour,
+    pub local_time: String,
+    pub temperature: Option<f64>,
+    pub rain_pct: Option<f64>,
+    pub precipitation_mm: Option<f64>,
+    pub wind_ms: Option<f64>,
+    pub gust_ms: Option<f64>,
+    pub uv: Option<f64>,
+}
+
+#[derive(Clone, Debug, Default, Serialize, Deserialize)]
 pub struct CityWeather {
     pub city: String,
     pub temperature: f64,
@@ -76,6 +100,8 @@ pub struct CityWeather {
     pub wind_deg: Option<f64>,
     pub local_time: String,
     pub days: Vec<ForecastDay>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub hours: Vec<ForecastHour>,
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

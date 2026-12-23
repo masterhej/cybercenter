@@ -2,7 +2,7 @@
  ┌ DIRECTORY ───────── \ ┐ ┏━━ ▸ [1] GLOBAL TRACKING ──────────────────────────────────────────────────────── [DEMO] ━━┓ ┌ [2] SYSTEM TELEMETRY ──────── DEMO ┐
  │                       │ ┃⢰⠒⠂▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀⢀⣀⣀⡀▖▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀⠐⠒⡆┃ │ CPU                          31.3% │
  │▸Home                H │ │⠈▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⠒▀⠉⠉⠉⣉⣉▀⣒⣦⣄⣀⡀▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⠁│ │ 100 ⠁ ⠁ ⠁⠁⠁ ⠁ ⠁ ⠁ ⠁⠁⠁ ⠁⠈⠁ ⠁ ⠉ ⠁ ⠁⠈ │
- │ Favorites      ┌ [Tab] COMMANDS | CONFIGURATIONS ────────────────────────────────────────────────────────────────────────────── 7 matches ┐⠁   ⠈    ⠈    ⠈ │
+ │ Favorites      ┌ [Tab] COMMANDS | CONFIGURATIONS ───────────────────────────────────────────────────────────────────────────── 13 matches ┐⠁   ⠈    ⠈    ⠈ │
  │ All channels   │                                                                                                                          │⠁⠄ ⠄⠈⡤⠤⠒⠒⠤⢄⣀⣀⡀⠈ │
  │ Search library │  ~ channel▏                                                                                                              │⠒⠒⠒⠒⠊ ⠅⠅⠅⠅⢐ ⢕⠈⠒ │
  │ Saved desks    │                                                                                                                          │⠤⠤⠔⠒⠒⠒⠒⠒⠢⠤⠤⠤⠤⠒⠢ │
@@ -10,34 +10,34 @@
  │ TOPICS ────────│   Favorite channel                                                                                                    *  │···  39%  V:50% │
  │ Weather & Clima│   Add all missing channels to desk                                                                                       │↓1.5M/s ↑425K/s │
  │ Ocean          │ ▸ Inspect channel source                                                                                              X  │ R31M/s W5.7M/s │
- │ Earth & Physics│   Next channel page                                                                                                PgDn  │      Load 2.82 │
- │ Space          │   Previous channel page                                                                                            PgUp  │                │
- │ Logistics      │   SOLAR RADIO REPLAY                                                                                            Channel  │                │
- │ Energy & Market│                                                                                                                          │────────────────┘
- │ Network & Secur│                                                                                                                          │
- │ Systems & Ops  │                                                                                                                          │────────── DEMO ┐
- │ Audio & Radio  │                                                                                                                          │E           6/6 │
- │ Visuals & Termi│                                                                                                                          │t   Ortho 3D    │
- │                │                                                                                                                          │⠊⢉⣙⡣            │
- │ ON THE WALL ───│                                                                                                                          │⠞⠛⠁             │
- │ [1] GLOBAL TRAC│                                                                                                                          │  ⠁             │
- │ [2] SYSTEM TELE│                                                                                                                          │⠅⠄⠁             │
- │ [3] WEATHER RAD│                                                                                                                          │⠅⠁⠁             │
- │ [4] SOLAR ACTIV│                                                                                                                          │⠤⠔⠊             │
- │ [5] MARKET TAPE│                                                                                                                          │⠁ ⠁             │
- │ [6] AUDIO ANALY│                                                                                                                          │ C4        ⠄    │
- │                │                                                                                                                          │  ⠁ ⠰  ⠄⠄⠄⠄⠅⠅⠅⠅⠄│
- │ IN FOCUS ──────│                                                                                                                          │⠅ ⠅⠅⠅⠅⠑⠒⢢⠅⠅⠅⠅⠅⠅⠅│
- │ GLOBAL TRACKING│                                                                                                                          │5KT · 944MB     │
- │                │                                                                                                                          │────────────────┘
- │ Orbital, air an│                                                                                                                          │
- │ network overlay│                                                                                                                          │────────── DEMO ┐
- │                │                                                                                                                          │Waterfall       │
- │ FEED           │                                                                                                                          │  PK -3.5 dBFS  │
- │ Orbit & mission│                                                                                                                          │▀▝▀▗⣄▀▀▘▘▀▗▖▀⠉⢹ │
- │ Aviation       │                                                                                                                          │▄⢀⣠⡞⠹⢤▄▄⢀⢀▟⠙▙⣦▄ │
- │                │                                                                                                                          │▄⠾▀⠁▀⠈▐⣄⡞▀⠁▀⠉▝⣦ │
- │                │                                                                                                                          │⠋▝▀▀▀▀▀⠈⠁▀▀▀▀⣀▝ │
+ │ Rivers, Lakes &│   Next channel page                                                                                                PgDn  │      Load 2.82 │
+ │ Earth & Physics│   Previous channel page                                                                                            PgUp  │                │
+ │ Space          │   Lakes & channels                                                                                           Collection  │                │
+ │ Logistics      │   WATERWAY LEVELS                                                                                               Channel  │────────────────┘
+ │ Energy & Market│   GREAT LAKES STORM REPLAY                                                                                      Channel  │
+ │ World & Society│   GREAT LAKES ICE                                                                                               Channel  │────────── DEMO ┐
+ │ Network & Secur│   SWOT WATER LEVELS                                                                                             Channel  │E           6/6 │
+ │ Systems & Ops  │   LAKE SEASONS                                                                                                  Channel  │t   Ortho 3D    │
+ │ Audio & Radio  │   SOLAR RADIO REPLAY                                                                                            Channel  │⠊⢉⣙⡣            │
+ │ Visuals & Termi│                                                                                                                          │⠞⠛⠁             │
+ │                │                                                                                                                          │  ⠁             │
+ │ ON THE WALL ───│                                                                                                                          │⠅⠄⠁             │
+ │ [1] GLOBAL TRAC│                                                                                                                          │⠅⠁⠁             │
+ │ [2] SYSTEM TELE│                                                                                                                          │⠤⠔⠊             │
+ │ [3] WEATHER RAD│                                                                                                                          │⠁ ⠁             │
+ │ [4] SOLAR ACTIV│                                                                                                                          │ C4        ⠄    │
+ │ [5] MARKET TAPE│                                                                                                                          │  ⠁ ⠰  ⠄⠄⠄⠄⠅⠅⠅⠅⠄│
+ │ [6] AUDIO ANALY│                                                                                                                          │⠅ ⠅⠅⠅⠅⠑⠒⢢⠅⠅⠅⠅⠅⠅⠅│
+ │                │                                                                                                                          │5KT · 944MB     │
+ │ IN FOCUS ──────│                                                                                                                          │────────────────┘
+ │ GLOBAL TRACKING│                                                                                                                          │
+ │                │                                                                                                                          │────────── DEMO ┐
+ │ Orbital, air an│                                                                                                                          │Waterfall       │
+ │ network overlay│                                                                                                                          │  PK -3.5 dBFS  │
+ │                │                                                                                                                          │▀▝▀▗⣄▀▀▘▘▀▗▖▀⠉⢹ │
+ │ FEED           │                                                                                                                          │▄⢀⣠⡞⠹⢤▄▄⢀⢀▟⠙▙⣦▄ │
+ │ Orbit & mission│                                                                                                                          │▄⠾▀⠁▀⠈▐⣄⡞▀⠁▀⠉▝⣦ │
+ │ Aviation       │                                                                                                                          │⠋▝▀▀▀▀▀⠈⠁▀▀▀▀⣀▝ │
  │                │                                                                                                                          │  RMS -9.8 dBFS │
  │                │                                                                                                                          │  PK -4.8 dBFS  │
  │                │                                                                                                                          │⣀⢀⡀▙▀▀▀▘▘▀▀▘⢀⡀⣀ │
@@ -49,4 +49,4 @@
  6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  WASD Move  E Full  / Library  p Places  \ Directory  * Favorite  H Home  R Replace  G Config  V Layout  C Theme  ~ Cmds  Z Help  QQ Quit                 ▸ RUN
 
-Styled buffer FNV: 01128c7735b00135
+Styled buffer FNV: d78e75cb3c8954bb
