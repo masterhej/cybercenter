@@ -1,8 +1,10 @@
 # Cybercenter validation
 
-## Atlas Explorer checkout · December 23, 2026
+## v1.17.0 · Atlas Explorer · December 23, 2026
 
 The Linux check passed 1,400 Rust tests and 11 offline importer tests. The [catalog audit](grid-graphics.md#catalog-display-audit) covers 200 channels in five themes, 6,057 control frames and 15,719 place selections. The [preset](../examples/atlas-explorer.toml) uses 30 distinct instruments across five desks. All eight new archive files matched a rebuild with the 180 recorded input hashes. The fixture tests exercise the city clock, changes of civil time, polar night, detector timing, measured wavelengths, missing observations and source qualifiers.
+
+See the [v1.17.0 release](https://github.com/masterhej/cybercenter/releases/tag/v1.17.0) for downloads and platform checks.
 
 ## v1.16.0 · December 23, 2026
 

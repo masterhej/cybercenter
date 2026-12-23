@@ -41,30 +41,29 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
 
 ## Atlas Explorer
 
-**In this checkout** the Library adds 28 channels. Try `/` → `Cities & Daily Life` for daylight, household services, travel and income. Find **Freight Modes** through Shipping or Freight & supply. Either path keeps your selection. The six Home slots stay as you left them.
+[**Download v1.17.0**](https://github.com/masterhej/cybercenter/releases/tag/v1.17.0) · [All 200 channels](docs/channel-index.md) · [Places directory](docs/places.md) · [Display checks](docs/grid-graphics.md#catalog-display-audit)
+
+**28 new channels** bring local daylight, groundwater, glaciers, rail travel, atomic spectra and gravitational waves to the Library. Open **Cities & Daily Life** for household services, travel and income. Find **Freight Modes** through Shipping or Freight & supply. Both paths keep your selection. Your Home layout stays the same.
 
 [![Six new channels in the Atlas Explorer grid](docs/shot-atlas-explorer.png)](docs/global-atlas.md#explore-the-five-new-desks)
 
-Launch the [five-desk preset](examples/atlas-explorer.toml) from the source tree. Use `[` and `]` to move between desks, `p` to change place or target, and `V` inside an instrument to change views. Daylight follows the local clock of your selected city. The other new instruments draw on embedded recordings. [Read the guide and source decisions](docs/global-atlas.md).
+Download the [five-desk preset](https://github.com/masterhej/cybercenter/releases/download/v1.17.0/atlas-explorer.toml) and run this command from the download directory.
 
 ```sh
-cargo run --locked --bin cybercenter -- --config examples/atlas-explorer.toml
+cybercenter --config atlas-explorer.toml
 ```
 
-## New in v1.16.0
+Use `[` and `]` to change desks, `p` to select a city or target, and `V` inside an instrument to change views. Daylight follows the local clock of your selected city. The other 27 new channels use embedded historical data. [Read the guide and source decisions](docs/global-atlas.md).
 
-[**Download v1.16.0**](https://github.com/masterhej/cybercenter/releases/tag/v1.16.0) · [Current channel directory](docs/channel-index.md) · [Places directory](docs/places.md) · [Display checks](docs/grid-graphics.md#catalog-display-audit)
+### Offline presets
 
-**56 new channels** bring country comparisons, ocean surveys, stellar spectra and field observations to the Library. The 48-hour Weather view puts temperature, rain, wind and cloud layers on a shared timeline. Small fullscreen windows now keep the compact plot visible, and `Z` shows the selected channel’s shortcuts even in a narrow split.
-
-[![The Global Atlas desk showing temperature, national accounts, water use, sea level, energy and transport](docs/shot-global-atlas.png)](docs/global-atlas.md)
-
-Download either preset and run its command from the download directory. Use `[` and `]` to switch desks. Each preset uses its own configuration, so exploring it leaves Home alone.
+Save a preset and run its command from the same directory. Each preset has its own configuration. Demo mode uses a fixed starting date for Daylight.
 
 | Preset | What to try | Launch offline |
 | --- | --- | --- |
-| [Global Atlas](https://github.com/masterhej/cybercenter/releases/download/v1.16.0/global-atlas.toml) · 4 desks | Open **Ocean, stars and climate** to explore a Pacific survey and infrared spectra. | `cybercenter --demo --config global-atlas.toml` |
-| [Field Records](https://github.com/masterhej/cybercenter/releases/download/v1.16.0/field-records.toml) · 6 desks | Open **Field instruments** to follow a wave from a buoy to a coastal gauge. | `cybercenter --demo --config field-records.toml` |
+| [Atlas Explorer](https://github.com/masterhej/cybercenter/releases/download/v1.17.0/atlas-explorer.toml) · 5 desks | Open **Across the atlas** to compare the two detectors in Merger Waves or view a year of daylight. | `cybercenter --demo --config atlas-explorer.toml` |
+| [Global Atlas](https://github.com/masterhej/cybercenter/releases/download/v1.17.0/global-atlas.toml) · 4 desks | Open **Ocean, stars and climate** to explore a Pacific survey and infrared spectra. | `cybercenter --demo --config global-atlas.toml` |
+| [Field Records](https://github.com/masterhej/cybercenter/releases/download/v1.17.0/field-records.toml) · 6 desks | Open **Field instruments** to follow a wave from a buoy to a coastal gauge. | `cybercenter --demo --config field-records.toml` |
 
 ## Quick Start
 
@@ -89,18 +88,18 @@ curl -fsSL https://raw.githubusercontent.com/masterhej/cybercenter/main/install.
 irm https://raw.githubusercontent.com/masterhej/cybercenter/main/install.ps1 | iex
 ```
 
-- **Windows portable ZIP (no install):** extract [cybercenter-x86_64-pc-windows-msvc.zip](https://github.com/masterhej/cybercenter/releases/download/v1.16.0/cybercenter-x86_64-pc-windows-msvc.zip) and run `.\cybercenter.exe --demo`.
+- **Windows portable ZIP (no install):** extract [cybercenter-x86_64-pc-windows-msvc.zip](https://github.com/masterhej/cybercenter/releases/download/v1.17.0/cybercenter-x86_64-pc-windows-msvc.zip) and run `.\cybercenter.exe --demo`.
 - **Native Linux Distro Packages (`x86_64` & `aarch64` — swap `x86_64`/`amd64` for `aarch64`/`arm64` on ARM64):**
 
 ```bash
 # Arch Linux (.pkg.tar.zst)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.16.0/cybercenter-1.16.0-1-x86_64.pkg.tar.zst && sudo pacman -U cybercenter-1.16.0-1-x86_64.pkg.tar.zst
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.17.0/cybercenter-1.17.0-1-x86_64.pkg.tar.zst && sudo pacman -U cybercenter-1.17.0-1-x86_64.pkg.tar.zst
 
 # Debian / Ubuntu (.deb)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.16.0/cybercenter_1.16.0_amd64.deb && sudo apt install ./cybercenter_1.16.0_amd64.deb
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.17.0/cybercenter_1.17.0_amd64.deb && sudo apt install ./cybercenter_1.17.0_amd64.deb
 
 # Alpine Linux (.apk — compatible with apk 2.x and 3.x)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.16.0/cybercenter-1.16.0-r0-x86_64.apk && sudo apk add --allow-untrusted ./cybercenter-1.16.0-r0-x86_64.apk
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.17.0/cybercenter-1.17.0-r0-x86_64.apk && sudo apk add --allow-untrusted ./cybercenter-1.17.0-r0-x86_64.apk
 ```
 
 ### Build from Source (Rust 1.99+, Linux, macOS & Windows)
