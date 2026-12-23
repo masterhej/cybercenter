@@ -6,7 +6,7 @@ use ratatui::{buffer::Buffer, layout::Rect};
 use std::f32::consts::{PI, TAU};
 
 /// Most extension views have a self-contained sample to allow previews
-/// without a provider. In live tiles, wait for their typed measurements
+/// without a provider. In live panes, wait for their typed measurements
 /// instead of drawing the sample under a WAIT or ERROR badge.
 pub(crate) fn extension(buf: &mut Buffer, r: Rect, kind: Kind, st: &SceneState) -> bool {
     let Some(key) = crate::ext_registry::source_key(kind) else {
@@ -45,7 +45,8 @@ pub(crate) fn extension(buf: &mut Buffer, r: Rect, kind: Kind, st: &SceneState) 
     {
         theme::fields(buf, theme::row(r, 1), detail, theme::fg(theme::MUTED));
     }
-    if let Some(area) = super::below(r, st, lines) {
+    if r.height > lines {
+        let area = Rect::new(r.x, r.y + lines, r.width, r.height - lines);
         let offset = key.bytes().fold(0u64, |v, byte| v + u64::from(byte));
         receiver(
             buf,
@@ -59,7 +60,7 @@ pub(crate) fn extension(buf: &mut Buffer, r: Rect, kind: Kind, st: &SceneState) 
 }
 
 pub(crate) fn feed(buf: &mut Buffer, inner: Rect, state: &SceneState, kind: Kind, source: &str) {
-    if !state.tiled {
+    if !state.tiled && !matches!(source, "WAIT" | "ERROR" | "CACHED") {
         return;
     }
     // The origin describes the whole snapshot. A cached status line can
@@ -87,6 +88,14 @@ pub(crate) fn feed(buf: &mut Buffer, inner: Rect, state: &SceneState, kind: Kind
         .map_or(area.y, |y| y + 1);
     let plot = Rect::new(area.x, top, area.width, area.bottom() - top);
     receiver(buf, plot, state.tick, failed, Guide::for_kind(kind));
+}
+
+pub(crate) fn local(buf: &mut Buffer, area: Rect, state: &SceneState, kind: Kind, label: &str) {
+    theme::fields(buf, theme::row(area, 0), label, theme::fg(theme::MUTED));
+    if area.height > 1 {
+        let plot = Rect::new(area.x, area.y + 1, area.width, area.height - 1);
+        receiver(buf, plot, state.tick, false, Guide::for_kind(kind));
+    }
 }
 
 /// The only moving mark is a scan around an empty ring. It does not
@@ -127,11 +136,10 @@ impl Guide {
             | ClockOrrery => Self::Orbits,
             Coastal | WaveWatch | RiverGauge | DartTsunami | OceanDrifters | RfFoundry
             | LogRadar | LanReef => Self::Echo,
-            System | StatusDeck | ReleaseRadar | Probe | SocketMatrix | PodForge | FleetRack => {
-                Self::Chip
-            }
-            Stocks | YieldCurve | GridPulse | Magnetometer | SoundingDesk | TraceLab | GammaLab
-            | MempoolQuarry => Self::Scale,
+            System | Trees | StatusDeck | ReleaseRadar | Probe | SocketMatrix | PodForge
+            | FleetRack => Self::Chip,
+            Stocks | Transfers | Logs | YieldCurve | GridPulse | Magnetometer | SoundingDesk
+            | TraceLab | GammaLab | MempoolQuarry => Self::Scale,
             _ => Self::Dial,
         }
     }

@@ -7,16 +7,77 @@ use crate::{
 };
 use ratatui::{buffer::Buffer, layout::Rect, style::Color};
 
+// The three SWPC products can arrive independently. A cached status
+// line does not, by itself, justify rendering an observation.
+pub(crate) fn has_reading(s: &Snapshot) -> bool {
+    s.histories.values().any(|v| !v.is_empty())
+        || s.solar_kp.as_ref().is_some_and(|p| !p.is_empty())
+        || s.solar_wind.is_some()
+        || s.lines.iter().any(|line| line.starts_with("FLARE  "))
+}
+
 pub(crate) fn render(buf: &mut Buffer, r: Rect, state: &SceneState, s: &Snapshot) {
     if r.is_empty() {
         return;
     }
-    let top_h = (r.height / 2).clamp(4, 15).min(r.height);
+    let history = |key: &str| s.histories.get(key).is_some_and(|v| !v.is_empty());
+    let flux = history("xray");
+    let kp = history("kp") || s.solar_kp.as_ref().is_some_and(|p| !p.is_empty());
+    let top_h = if flux || kp {
+        (r.height / 2).clamp(4, 15).min(r.height)
+    } else {
+        r.height
+    };
+    overview(buf, Rect { height: top_h, ..r }, state, s);
+    let h = r.height - top_h;
+    if h < 2 {
+        return;
+    }
+    let body = Rect::new(r.x, r.y + top_h, r.width, h);
+    charts(buf, body, s, state, flux, kp);
+}
+
+fn charts(buf: &mut Buffer, body: Rect, s: &Snapshot, state: &SceneState, flux: bool, kp: bool) {
+    let h = body.height;
+    let draw =
+        |buf: &mut Buffer, area, key| chart(buf, area, s, key, state.ascii, state.reduced_color);
+    if !flux || !kp {
+        draw(buf, body, if flux { "xray" } else { "kp" });
+    } else if body.width >= 72 && h >= 5 {
+        let half = body.width / 2;
+        draw(
+            buf,
+            Rect {
+                width: half - 1,
+                ..body
+            },
+            "xray",
+        );
+        draw(
+            buf,
+            Rect::new(body.x + half, body.y, body.width - half, h),
+            "kp",
+        );
+    } else {
+        let h1 = if h >= 7 { h.div_ceil(2) } else { h };
+        draw(buf, Rect { height: h1, ..body }, "xray");
+        if h > h1 {
+            draw(
+                buf,
+                Rect::new(body.x, body.y + h1, body.width, h - h1),
+                "kp",
+            );
+        }
+    }
+}
+
+fn overview(buf: &mut Buffer, r: Rect, state: &SceneState, s: &Snapshot) {
+    let top_h = r.height;
     let w = (r.width * 2 / 5).max(1);
     let image = Rect::new(r.x, r.y, w, top_h);
     disc(buf, image, state);
     let readout = Rect::new(r.x + w + 1, r.y, r.width.saturating_sub(w + 1), top_h);
-    if readout.width >= 66 && readout.height >= 12 {
+    if readout.width >= 66 && readout.height >= 12 && s.solar_wind.is_some() {
         let metrics_w = 34;
         metrics(
             buf,
@@ -34,55 +95,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, state: &SceneState, s: &Snapshot
             readout.height,
         );
         crate::solar_wind_view::render(buf, scope, state, s);
+    } else if s.histories.is_empty() && s.solar_wind.is_some() && readout.width >= 12 && top_h >= 6
+    {
+        crate::solar_wind_view::render(buf, readout, state, s);
     } else {
         metrics(buf, readout, state, s);
-    }
-    let h = r.height - top_h;
-    if h < 2 {
-        return;
-    }
-    let body = Rect::new(r.x, r.y + top_h, r.width, h);
-    if r.width >= 72 && h >= 5 {
-        let half = body.width / 2;
-        chart(
-            buf,
-            Rect {
-                width: half - 1,
-                ..body
-            },
-            s,
-            "xray",
-            state.ascii,
-            state.reduced_color,
-        );
-        chart(
-            buf,
-            Rect::new(body.x + half, body.y, body.width - half, h),
-            s,
-            "kp",
-            state.ascii,
-            state.reduced_color,
-        );
-    } else {
-        let h1 = if h >= 7 { h.div_ceil(2) } else { h };
-        chart(
-            buf,
-            Rect { height: h1, ..body },
-            s,
-            "xray",
-            state.ascii,
-            state.reduced_color,
-        );
-        if h > h1 {
-            chart(
-                buf,
-                Rect::new(body.x, body.y + h1, body.width, h - h1),
-                s,
-                "kp",
-                state.ascii,
-                state.reduced_color,
-            );
-        }
     }
 }
 
@@ -329,7 +346,7 @@ fn draw_kp_column(
 
 fn chart(buf: &mut Buffer, r: Rect, s: &Snapshot, key: &str, ascii: bool, reduced_color: bool) {
     let flux = key == "xray";
-    if !flux && let Some(periods) = &s.solar_kp {
+    if !flux && let Some(periods) = s.solar_kp.as_ref().filter(|p| !p.is_empty()) {
         kp_timeline(buf, r, periods, crate::model::now());
         return;
     }

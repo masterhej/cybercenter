@@ -5,6 +5,62 @@
 use crate::scenes::Kind;
 use crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 
+// Shared with the Manual channel.
+pub(crate) const MOVE_HELP: &[(&str, &str)] = &[
+    ("WASD / ↑↓←→", "Move focus or widget"),
+    ("E / Enter", "Engage / Fullscreen"),
+    ("Esc", "Exit mode or overlay"),
+    ("Backspace", "Previous wall"),
+    ("H", "Home"),
+    ("\\", "Toggle directory"),
+    ("/", "Search library"),
+    ("p", "Places and stations"),
+    ("*", "Toggle favorite"),
+    ("Shift+Arrows", "Reorder widget slot"),
+    ("Tab / S-Tab", "Next / prev channel"),
+    ("PgUp / PgDn", "Prev / next page"),
+    ("1–6", "Focus numbered pane"),
+    ("Mouse", "Click, 2x full, drag"),
+];
+pub(crate) const DESK_HELP: &[(&str, &str)] = &[
+    ("R", "Replace or save desk"),
+    ("G", "Config (this widget)"),
+    ("V", "Mainframe layout"),
+    ("T", "Mainframe rotation"),
+    ("C", "Cycle phosphor theme"),
+    ("X", "Inspect data source"),
+    ("~ / Ctrl+K", "Commands & Config"),
+    ("Space", "Pause / resume motion"),
+    ("[ / ] / F1–12", "Switch dashboard"),
+    ("Z / ?", "Keyboard shortcuts"),
+    ("QQ / Ctrl+Q", "Quit safely"),
+];
+
+pub(crate) const QUICK_HELP: &[(&str, &str)] = &[
+    ("WASD", "Move focus"),
+    ("Enter", "Engage / full"),
+    ("Esc", "Back"),
+    ("Tab", "Next channel"),
+    ("PgUp/Dn", "Page"),
+    ("R", "Replace"),
+    ("G", "Settings"),
+    ("Space", "Pause"),
+    ("X", "Inspector"),
+    ("Z", "Help"),
+    ("QQ", "Quit"),
+    ("/", "Library"),
+    ("p", "Places"),
+    ("*", "Favorite"),
+    ("H", "Home"),
+    ("1-6", "Focus pane"),
+    ("V", "Layout"),
+    ("T", "Auto-rotate"),
+    ("C", "Theme"),
+    ("~", "Commands"),
+    ("[ / ]", "Dashboard"),
+    ("Backsp", "Previous wall"),
+];
+
 /// Cardinal navigation direction shared by arrow keys and WASD outside text inputs.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Hash)]
 pub enum Dir {
@@ -1179,7 +1235,7 @@ pub fn widget_help_rows(kind: Kind) -> Vec<(&'static str, String)> {
 pub(crate) fn help_from_keys(spec: WidgetKeys) -> Vec<(&'static str, String)> {
     let mut rows = Vec::new();
     if spec.orbit {
-        rows.push(("WASD / ↑↓←→", "Orbit 3D camera yaw & pitch".into()));
+        rows.push(("WASD / ↑↓←→", "Orbit 3D camera".into()));
     } else {
         if let Some(tab) = spec.tab {
             rows.push(("A/D  ←/→", format!("Switch {}", tab.to_lowercase())));
@@ -1201,7 +1257,7 @@ pub(crate) fn help_from_keys(spec: WidgetKeys) -> Vec<(&'static str, String)> {
         rows.push(("+ / −", format!("Adjust {}", zoom.to_lowercase())));
     }
     if rows.is_empty() {
-        rows.push(("Display only", "Enter/E toggles fullscreen".into()));
+        rows.push(("E / Enter", "Toggle fullscreen".into()));
     }
     rows
 }

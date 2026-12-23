@@ -147,7 +147,7 @@ fn log_meters<'a>(
     visible: impl Fn(usize) -> &'a ThreatIp,
 ) -> Rect {
     use crate::holo::grid;
-    if !st.tiled || st.global_threat_ctrl.view != super::GlobalThreatView::Log {
+    if !grid::graphical(st) || st.global_threat_ctrl.view != super::GlobalThreatView::Log {
         return r;
     }
     let width = (r.width / 4).clamp(5, 18);

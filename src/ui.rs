@@ -1771,7 +1771,8 @@ fn find_map_pick(
     col: u16,
     row_y: u16,
 ) -> MapPick {
-    let sc = scene(state, widget, data);
+    let mut sc = scene(state, widget, data);
+    fit_pane(&mut sc, widget.kind, inner);
     match widget.kind {
         Kind::WeatherRadar => {
             let report = data.get("radar").and_then(|s| s.radar.as_deref());
@@ -2432,6 +2433,12 @@ fn ready_demo_sources<'a>(
     let mut keys = widget_source_keys(widget.kind, state.mode);
     keys.sort_unstable();
     let tick = widget_tick(state, widget);
+    // These two tables and System should agree on task and device activity.
+    // A real system snapshot can be present during a mode switch.
+    if matches!(widget.kind, Kind::Trees | Kind::Transfers) {
+        let host = instance_demo_shared("system", widget, state.seed, tick);
+        return ReadySources::Shared([Some(("system", host)), None, None]);
+    }
     if snapshots.is_empty() {
         return ReadySources::Shared(keys.map(|key| {
             let key = key?;
@@ -2820,6 +2827,32 @@ fn observer_city<'a>(state: &'a ViewState, widget: &'a Widget) -> (&'a str, f64,
         None => ("San Francisco", 37.77, -122.42),
     }
 }
+/// Use the drawable rectangle for both rendering and picking. On terminals
+/// wide enough for exact values, preserve the text-only archive receipts,
+/// time series and vessel roster. Shorter splits need the compact plot.
+fn fit_pane(sc: &mut SceneState, kind: Kind, inner: Rect) {
+    sc.tiled |= use_compact_plot(sc, kind, inner);
+}
+
+fn use_compact_plot(sc: &SceneState, kind: Kind, inner: Rect) -> bool {
+    if inner.width < 64 || inner.height < 8 {
+        return true;
+    }
+    let detail = kind.info().size.graphics;
+    if sc.ascii || sc.reduced_color {
+        return detail.is_none()
+            || (inner.height >= 16
+                && kind != Kind::OceanCargo
+                && crate::observatories::get(kind).is_none());
+    }
+    // The drifter comparison has a separate canvas from the live map.
+    if kind == Kind::OceanDrifters && sc.tracking.is_some_and(|t| t.drifter.spurs.is_some()) {
+        return true;
+    }
+    let (width, height) = detail.unwrap_or((64, 16));
+    inner.width < width || inner.height < height
+}
+
 fn scene<'a>(
     state: &'a ViewState,
     widget: &'a Widget,
@@ -4162,9 +4195,12 @@ mod tests {
         }
 
         view.mode = Mode::Demo;
-        for index in 0..3 {
-            assert!(!instance_snapshots(&view, index, &sources).contains_key("system"));
+        for index in 0..2 {
+            let data = instance_snapshots(&view, index, &sources);
+            assert_ne!(data["system"].source, "test host metrics");
+            assert!(data["system"].host.is_some());
         }
+        assert!(!instance_snapshots(&view, 2, &sources).contains_key("system"));
 
         view.mode = Mode::Default;
         assert!(!instance_snapshots(&view, 0, &BTreeMap::new()).contains_key("system"));

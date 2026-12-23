@@ -432,6 +432,33 @@ fn deterministic_screen_fixtures() {
     }
 }
 #[test]
+fn help_keeps_channel_controls_on_small_screens() {
+    use cybercenter::scenes::Kind;
+    for (w, h) in [(40, 12), (64, 20), (80, 24), (132, 34)] {
+        let mut state = view();
+        state.selected = state.config.dashboards[0].index_of(Kind::Flights).unwrap();
+        state.nav.screen_area = ratatui::layout::Rect::new(0, 0, w, h);
+        state.screen = Screen::Help;
+        let mut term = Terminal::new(TestBackend::new(w, h)).unwrap();
+        term.draw(|f| draw(f, &state, &BTreeMap::new())).unwrap();
+        let buf = term.backend().buffer();
+        let text: String = buf.content.iter().map(|c| c.symbol()).collect();
+        for label in ["AIR TRAFFIC", "Select flight", "Adjust zoom", "Esc Back"] {
+            assert!(text.contains(label), "{label} missing at {w}×{h}");
+        }
+        if w >= 64 {
+            assert!(text.contains("MOVE & FOCUS") && text.contains("DASHBOARD"));
+        }
+        if w >= 80 {
+            assert!(text.contains("Inspect data source") && text.contains("Quit safely"));
+        }
+        if w >= 132 {
+            assert!(text.contains("SOURCE STATUS") && text.contains("CACHED"));
+        }
+    }
+}
+
+#[test]
 fn all_screens_tolerate_tiny_terminals() {
     for (width, height) in [
         (0, 0),

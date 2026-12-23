@@ -999,7 +999,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         holo::grid::legend(buf, area, [RAIL.0, 0.65, RAIL.2, RAIL.3], &[("RMS", &rms)]);
         return;
     }
-    let Some(a) = canvas(r).filter(|_| holo::grid::supports_plot(st)) else {
+    let Some(a) = canvas(r).filter(|_| holo::grid::graphical(st)) else {
         compact(buf, r, c);
         return;
     };

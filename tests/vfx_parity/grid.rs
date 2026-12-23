@@ -211,13 +211,35 @@ fn page(kinds: &[Kind], layout: DeskLayout, (w, h): (u16, u16), mode: Mode) -> V
 }
 
 fn sweep(size: (u16, u16), layout: DeskLayout, mode: Mode, output: Output) {
+    sweep_pages(size, layout, mode, output, false);
+}
+
+fn sweep_pages(size: (u16, u16), layout: DeskLayout, mode: Mode, output: Output, full: bool) {
+    sweep_theme(size, layout, mode, output, full, ThemeId::PhosphorMint);
+}
+
+fn sweep_theme(
+    size: (u16, u16),
+    layout: DeskLayout,
+    mode: Mode,
+    output: Output,
+    full: bool,
+    theme: ThemeId,
+) {
     let mut start = 0;
     while start < PANELS.len() {
         let kinds: Vec<_> = PANELS.iter().copied().cycle().skip(start).take(6).collect();
         let mut state = page(&kinds, layout, size, mode);
+        state.config.theme = theme;
+        if full {
+            state.screen = Screen::Fullscreen;
+        }
         state.ascii = output == Output::Ascii;
         state.reduced_color = output == Output::Monochrome;
         let panes = render_page(&state, &BTreeMap::new(), output);
+        if full || layout == DeskLayout::Cinema {
+            assert_eq!(panes.len(), 1);
+        }
         for (idx, (kind, _)) in panes.iter().enumerate() {
             assert_eq!(
                 *kind, kinds[idx],
@@ -225,6 +247,70 @@ fn sweep(size: (u16, u16), layout: DeskLayout, mode: Mode, output: Output) {
             );
         }
         start += panes.len();
+    }
+}
+
+#[test]
+#[ignore = "decode the entire catalog in every palette at grid and fullscreen sizes"]
+fn every_theme_keeps_the_catalog_visible() {
+    for theme in ThemeId::ALL {
+        for (size, full) in [((132, 34), false), ((112, 32), true)] {
+            println!("{theme:?} {size:?} full={full}");
+            sweep_theme(
+                size,
+                DeskLayout::CommandGrid,
+                Mode::Demo,
+                Output::Kitty,
+                full,
+                theme,
+            );
+        }
+    }
+}
+
+#[test]
+fn single_panes_keep_their_plot_across_the_detail_breakpoint() {
+    sweep((64, 20), DeskLayout::Cinema, Mode::Demo, Output::Kitty);
+    for size in [(16, 5), (80, 24), (132, 34)] {
+        sweep_pages(
+            size,
+            DeskLayout::ControlDesk,
+            Mode::Demo,
+            Output::Kitty,
+            true,
+        );
+    }
+}
+
+#[test]
+fn fullscreen_keeps_projections_in_terminal_cells() {
+    for output in [Output::Unicode, Output::Ascii, Output::Monochrome] {
+        sweep_pages((64, 20), DeskLayout::ControlDesk, Mode::Demo, output, true);
+    }
+}
+
+#[test]
+fn fullscreen_waiting_and_failed_feeds_keep_their_instruments() {
+    for &kind in PANELS {
+        if kind.source_key().is_none()
+            && !matches!(
+                kind,
+                Kind::Scope | Kind::Trees | Kind::Logs | Kind::Transfers
+            )
+        {
+            continue;
+        }
+        let mut state = page(
+            &[kind, Kind::Matrix],
+            DeskLayout::ControlDesk,
+            (112, 32),
+            Mode::Live,
+        );
+        state.screen = Screen::Fullscreen;
+        for data in [BTreeMap::new(), failed_sources(&state, true)] {
+            let panes = render_page(&state, &data, Output::Kitty);
+            assert_eq!(panes[0].0, kind);
+        }
     }
 }
 
@@ -357,6 +443,59 @@ fn core_sparks_and_fft_have_visible_traces_even_in_short_rows() {
         for active in [false, true] {
             quiet.signals.audio.active = active;
             render_page(&quiet, &BTreeMap::new(), Output::Kitty);
+        }
+    }
+}
+
+#[test]
+fn wide_text_panels_use_their_right_and_lower_regions() {
+    for (width, height) in [(80, 24), (112, 32)] {
+        check_text_panels(width, height);
+    }
+}
+
+fn check_text_panels(width: u16, height: u16) {
+    use Kind::*;
+    for kind in [Code, Hex, Logs, Files, Trees, Manuals, Transfers, PulseLog] {
+        let mut state = page(
+            &[kind, Matrix],
+            DeskLayout::Cinema,
+            (width, height),
+            Mode::Demo,
+        );
+        state.screen = Screen::Fullscreen;
+        set_runtime_caps(GpuCaps::default());
+        let mut term = Terminal::new(TestBackend::new(width, height)).unwrap();
+        let mut hits = HitMap::default();
+        term.draw(|f| draw_with_fx(f, &state, &BTreeMap::new(), &mut hits, None))
+            .unwrap();
+        let inner = hits.focused_inner.unwrap();
+        let buf = term.backend().buffer();
+        if matches!(kind, Manuals | Code | Logs) {
+            assert!(
+                inner.positions().all(|p| buf[p].symbol() != "…"),
+                "clipped entry in {kind:?} at {width}×{height}"
+            );
+        }
+        for r in [
+            Rect::new(
+                inner.x + inner.width * 2 / 3,
+                inner.y,
+                inner.width / 3,
+                inner.height,
+            ),
+            Rect::new(
+                inner.x,
+                inner.y + inner.height * 2 / 3,
+                inner.width,
+                inner.height / 3,
+            ),
+        ] {
+            let count = r
+                .positions()
+                .filter(|p| !buf[*p].symbol().trim().is_empty())
+                .count();
+            assert!(count >= 20, "{kind:?} left {r:?} empty");
         }
     }
 }

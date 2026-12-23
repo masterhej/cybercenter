@@ -839,7 +839,7 @@ pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, state: &SceneState, ctrl: Ctr
     let stamp = c.frame().utc.format("%Y-%m-%d %H:%M");
     let capture = if c.capture == 0 { "WIND" } else { "SWELL" };
     let lock = if c.tour.is_some() { "TOUR" } else { "LOCK" };
-    let plot = canvas(r).filter(|_| holo::grid::supports_plot(state));
+    let plot = canvas(r).filter(|_| holo::grid::graphical(state));
     let view = match (plot.is_some(), c.flat) {
         (false, _) => "TEXT",
         (true, true) => "2D",
@@ -908,7 +908,7 @@ fn pick_plot(a: Rect, col: u16, row_y: u16, ctrl: Ctrl, tick: u64) -> Option<Pic
 }
 
 pub fn pick(r: Rect, col: u16, row_y: u16, state: &SceneState) -> Option<Pick> {
-    if !holo::grid::supports_plot(state) {
+    if !holo::grid::graphical(state) {
         return None;
     }
     let ctrl = state.tracking.map(|t| t.wave_spectrum).unwrap_or_default();

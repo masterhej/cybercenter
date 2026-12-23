@@ -3,16 +3,16 @@
  │                       │ ┃⢰⠒⠂▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀⢀⣀⣀⡀▖▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀⠐⠒⡆┃ │ CPU                          31.3% │
  │▸Home                H │ │⠈▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⠒▀⠉⠉⠉⣉⣉▀⣒⣦⣄⣀⡀▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⠁│ │ 100 ⠁ ⠁ ⠁⠁⠁ ⠁ ⠁ ⠁ ⠁⠁⠁ ⠁⠈⠁ ⠁ ⠉ ⠁ ⠁⠈ │
  │ Favorites      ┌ [Tab] COMMANDS | CONFIGURATIONS ─────────────────────────────────────────────────────────────────────────────────────────┐⠁   ⠈    ⠈    ⠈ │
- │ All channels   │ SECTIONS                     MARKET TAPE                                                                                 │⠁⠄ ⠄⠈⡤⠤⠒⠒⠤⢄⣀⣀⡀⠈ │
- │ Search library │ Settings index               Shared channel  /  Markets                                                                  │⠒⠒⠒⠒⠊ ⠅⠅⠅⠅⢐ ⢕⠈⠒ │
- │ Saved desks    │ Home slots                                                                                                               │⠤⠤⠔⠒⠒⠒⠒⠒⠢⠤⠤⠤⠤⠒⠢ │
- │                │ Channels                     ▸ Channel                  MARKET TAPE                                                      │······    43.3% │
- │ TOPICS ────────│ Display                        Custom title                                                                              │···  39%  V:50% │
- │ Weather & Clima│ Feeds & Refresh                Accent color             cyan                                                             │↓1.5M/s ↑425K/s │
- │ Ocean          │ Dashboards                     Animation                On                                                               │ R31M/s W5.7M/s │
- │ Rivers, Lakes &│ Rotation                       Animation speed          1                                                                │      Load 2.82 │
- │ Earth & Physics│ Finnhub                        Symbols (CSV)            AAPL, MSFT, NVDA, GOOGL, AMZN, META, TSLA, SPY                   │                │
- │ Space          │ OpenSky                        Refresh seconds          30                                                               │                │
+ │ All channels   │ SECTIONS                     MARKET TAPE                                                                                 │⠁   ⠈    ⠈    ⠈ │
+ │ Search library │ Settings index               Shared channel  /  Markets                                                                  │⠁⠄ ⠄⠈⡠⠤⠒⠒⠤⢄⠄⢀⠄⠈ │
+ │ Saved desks    │ Home slots                                                                                                               │⣀⣀⣀⡠⠔⠁⠅⠅ ⠅⢐⠉⠁⠙⢆ │
+ │                │ Channels                     ▸ Channel                  MARKET TAPE                                                      │⠅⢕⢐⢐⠈⠅⠅⠅ ⠅⢐⢕ ⢕⢕ │
+ │ TOPICS ────────│ Display                        Custom title                                                                              │⠔⠒⠒⠒⠉⠉⠉⠑⠒⠒⠢⠔⠒⠒⠒ │
+ │ Weather & Clima│ Feeds & Refresh                Accent color             cyan                                                             │······    43.3% │
+ │ Ocean          │ Dashboards                     Animation                On                                                               │···  39%  V:50% │
+ │ Rivers, Lakes &│ Rotation                       Animation speed          1                                                                │↓1.5M/s ↑425K/s │
+ │ Earth & Physics│ Finnhub                        Symbols (CSV)            AAPL, MSFT, NVDA, GOOGL, AMZN, META, TSLA, SPY                   │ R31M/s W5.7M/s │
+ │ Space          │ OpenSky                        Refresh seconds          30                                                               │      Load 2.82 │
  │ Logistics      │ Top Bar                        Finnhub provider →                                                                        │────────────────┘
  │ Energy & Market│ MARKET TAPE                                                                                                              │
  │ World & Society│                                                                                                                          │────────── DEMO ┐
@@ -49,4 +49,4 @@
  6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  WASD Move  E Full  / Library  p Places  \ Directory  * Favorite  H Home  R Replace  G Config  V Layout  C Theme  ~ Cmds  Z Help  QQ Quit                 ▸ RUN
 
-Styled buffer FNV: 6dd4fa27742683cd
+Styled buffer FNV: 5390ce6e7ecb0b8f

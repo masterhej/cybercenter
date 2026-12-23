@@ -12,7 +12,7 @@ pub fn render(
     signals: &SignalBus,
     clock: u64,
     ascii: bool,
-    tiled: bool,
+    plots: bool,
 ) {
     if area.is_empty() {
         return;
@@ -29,7 +29,7 @@ pub fn render(
         render_fullscreen(buf, inner, signals, clock, ascii);
         return;
     }
-    let start = summary(buf, inner, signals, clock, ascii, tiled);
+    let start = summary(buf, inner, signals, clock, ascii, plots);
     let log_area = Rect::new(
         inner.x,
         inner.y + start,
@@ -45,10 +45,12 @@ fn summary(
     signals: &SignalBus,
     clock: u64,
     ascii: bool,
-    tiled: bool,
+    plots: bool,
 ) -> u16 {
-    if tiled && inner.height >= 4 {
-        let bars = (inner.height * 2 / 5).clamp(1, 7);
+    if plots && inner.height >= 4 {
+        let available = inner.height - 2;
+        let events = (signals.pulses.len() as u16).max(1);
+        let bars = available - events.min(available.div_ceil(2));
         let band = Rect::new(inner.x, inner.y + 2, inner.width, bars);
         if signals.pulses.is_empty() && signals.audio.spectrum.iter().any(|&level| level > 0.) {
             draw_meters(buf, row(inner, 1), signals, ascii);
@@ -65,7 +67,7 @@ fn summary(
 
 /// Ages come from the pulse bus. The unchanged quiet baseline is also
 /// useful when an idle microphone has no audio spectrum to display.
-fn timeline(buf: &mut Buffer, axis: Rect, band: Rect, bus: &SignalBus, clock: u64) {
+pub(crate) fn timeline(buf: &mut Buffer, axis: Rect, band: Rect, bus: &SignalBus, clock: u64) {
     let events = bus.pulses.iter_recent(64);
     let window = bus
         .pulses
@@ -139,7 +141,7 @@ fn draw_divider(buf: &mut Buffer, x: u16, y: u16, height: u16, ascii: bool) {
 }
 
 fn draw_signal_console(buf: &mut Buffer, r: Rect, signals: &SignalBus, ascii: bool) {
-    let spec_h = (r.height / 3).clamp(6, 12);
+    let spec_h = r.height.saturating_sub(13).max(6);
     let spec_head = row(r, 0);
     theme::fill(buf, spec_head, BAR);
     write(buf, spec_head, " LIVE SPECTRUM (64-BAND FFT)", bold(TEAL));
@@ -272,7 +274,16 @@ fn draw_event_console(buf: &mut Buffer, r: Rect, signals: &SignalBus, clock: u64
     write(buf, row(r, 1), "SEV  SRC    EVENT", fg(MUTED));
     theme::right(buf, row(r, 1), "AGE", fg(MUTED));
     let footer_h = u16::from(r.height >= 12) * 3;
-    let list_h = r.height.saturating_sub(2 + footer_h);
+    let available = r.height.saturating_sub(2 + footer_h);
+    let rows = (signals.pulses.len() as u16).max(1);
+    let spare = available.saturating_sub(rows);
+    let list_h = if spare >= 5 && !ascii {
+        let plot = Rect::new(r.x, r.y + 3 + rows, r.width, spare - 2);
+        timeline(buf, row(r, 2 + rows), plot, signals, clock);
+        rows
+    } else {
+        available
+    };
     draw_events(
         buf,
         Rect::new(r.x, r.y + 2, r.width, list_h),

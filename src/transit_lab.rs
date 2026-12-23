@@ -7,7 +7,7 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty, stage25d,
+        stage25d,
     },
     keymap::WidgetOp,
     scenes::SceneState,
@@ -584,9 +584,7 @@ fn reading_labels(buf: &mut Buffer, a: Rect, c: Ctrl, event: usize) {
     label(buf, a, 0.71, 0.937, "GAPS: NO CADENCE", fg(MUTED));
 }
 fn gpu(buf: &mut Buffer, r: Rect, st: &SceneState, c: Ctrl, event: usize) -> bool {
-    let Some(plot) =
-        holo::grid::Plot::instrument(r, st, area(r)).filter(|_| st.tiled || kitty::is_active())
-    else {
+    let Some(plot) = holo::grid::Plot::instrument(r, st, area(r)) else {
         return false;
     };
     let sig = holo::sig_hash(&[
@@ -677,7 +675,7 @@ fn pick_at(c: Ctrl, p: Pt) -> Option<Pick> {
 }
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
     let a = holo::grid::bounds(r, st, area(r))?;
-    if (!st.tiled && !kitty::runtime_caps().enabled()) || !a.contains((x, y).into()) {
+    if !a.contains((x, y).into()) {
         return None;
     }
     let p = (

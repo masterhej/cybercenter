@@ -1,5 +1,4 @@
 mod streams;
-use std::collections::BTreeMap;
 
 use ratatui::{
     buffer::Buffer,
@@ -56,7 +55,8 @@ impl Kind {
 }
 
 pub struct SceneState<'a> {
-    /// A channel sharing the wall with peers, including a narrow last page.
+    /// Allow compact plots on a wall, in a preview, or when the terminal
+    /// cannot show the full native layout.
     pub tiled: bool,
     pub tick: u64,
     pub clock: u64,
@@ -142,8 +142,7 @@ pub fn render(buf: &mut Buffer, rect: Rect, kind: Kind, state: &SceneState) {
     }
     match kind {
         Kind::Globe => globe(buf, rect, state),
-        Kind::Satellites => satellite_board(buf, rect, state),
-        Kind::Flights => flight_board(buf, rect, state),
+        Kind::Satellites | Kind::Flights => tracking_board(buf, rect, kind, state),
         Kind::Threats => threat_board(buf, rect, state),
         Kind::GlobalThreats => global_threat_board(buf, rect, state),
         Kind::System => host_board(buf, rect, state),
@@ -165,11 +164,9 @@ pub fn render(buf: &mut Buffer, rect: Rect, kind: Kind, state: &SceneState) {
         Kind::Passwords => streams::cipher(buf, rect, state),
         Kind::Randomart => streams::randomart(buf, rect, state),
         Kind::Banners => streams::banners(buf, rect, state),
-        Kind::Trees => trees(buf, rect, state),
-        Kind::Manuals if state.tiled => streams::manual(buf, rect),
-        Kind::Manuals => manuals(buf, rect),
+        Kind::Trees | Kind::Transfers => host_table(buf, rect, state, kind),
+        Kind::Manuals => streams::manual(buf, rect, state.ascii),
         Kind::Files => files(buf, rect, state),
-        Kind::Transfers => transfers(buf, rect, state),
         Kind::Ascii => streams::ship(buf, rect, state),
         Kind::Starfield => {
             crate::starfield::render(buf, rect, state, state.starfield_mode, state.starfield_salt)
@@ -260,7 +257,14 @@ fn radar_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
 fn pulse_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     let fallback = crate::signals::SignalBus::default();
     let bus = state.signals.unwrap_or(&fallback);
-    crate::pulse_view::render(buf, rect, bus, state.clock, state.ascii, state.tiled);
+    crate::pulse_view::render(
+        buf,
+        rect,
+        bus,
+        state.clock,
+        state.ascii,
+        crate::holo::grid::graphical(state),
+    );
 }
 
 fn probe_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
@@ -268,10 +272,7 @@ fn probe_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
         return;
     };
     let area = below(rect, top);
-    if state.tiled
-        && snapshot.values.is_empty()
-        && snapshot.histories.get("probe").is_none_or(Vec::is_empty)
-    {
+    if snapshot.values.is_empty() && snapshot.histories.get("probe").is_none_or(Vec::is_empty) {
         return empty_feed(buf, area, state, "AWAITING PROBE");
     }
     crate::probe_view::render(buf, area, state.probe, snapshot, state.ascii);
@@ -304,29 +305,6 @@ fn hash(mut x: u64) -> u64 {
     x ^= x >> 27;
     x = x.wrapping_mul(0x94d049bb133111eb);
     x ^ (x >> 31)
-}
-
-fn system_host<'a>(state: &SceneState<'a>) -> Option<&'a crate::metrics::Host> {
-    state.snapshots.get("system")?.host.as_deref()
-}
-
-fn format_bytes(bytes: u64) -> String {
-    const UNITS: &[&str] = &["B", "KiB", "MiB", "GiB", "TiB"];
-    let mut value = bytes as f64;
-    let mut unit = 0;
-    while value >= 1024.0 && unit + 1 < UNITS.len() {
-        value /= 1024.0;
-        unit += 1;
-    }
-    if unit == 0 {
-        format!("{bytes} B")
-    } else {
-        format!("{value:.1} {}", UNITS[unit])
-    }
-}
-
-fn format_rate(rate: f64) -> String {
-    format!("{}/s", format_bytes(rate.max(0.0) as u64))
 }
 
 fn log_clock(clock: u64) -> String {
@@ -383,73 +361,16 @@ fn show_track_map(rect: Rect, kind: Kind, snapshot: &Snapshot, table: bool, tile
             }))
 }
 
-fn tile_list(
-    buf: &mut Buffer,
-    area: Rect,
-    kind: Kind,
-    state: &SceneState,
-    snapshot: &Snapshot,
-) -> bool {
-    use crate::theme::{self, bold, fg, row, write};
-    let Some((list, map)) = crate::maps::list_layout(area, state) else {
-        return false;
+fn tracking_board(buf: &mut Buffer, rect: Rect, kind: Kind, state: &SceneState) {
+    let key = kind.source_key().expect("tracking feed");
+    let Some((snapshot, top)) = observed_feed(buf, rect, state, key) else {
+        return;
     };
-    let pal = theme::pal();
-    let orbital = kind == Kind::Satellites;
-    let (source, label, unit) = if orbital {
-        ("OBJECTS", "OBJECT", "KM")
-    } else {
-        ("AIRCRAFT", "CALLSIGN", "M/S")
-    };
-    let count = snapshot.points.len();
-    write(
-        buf,
-        row(area, 0),
-        &format!(" {count} {source}"),
-        bold(pal.secondary),
-    );
-    if count == 0 {
-        write(buf, row(list, 0), "NO TARGETS", fg(pal.muted));
-        return false;
-    }
-    let track = state.tracking.cloned().unwrap_or_default();
-    let (first, locked) = track.selection(snapshot, state.tick);
-    draw_list_tour_pill(buf, area, 0, locked, state);
-    let head = theme::trailing(buf, row(list, 0), unit, fg(pal.muted));
-    theme::ellipsize(buf, head, label, fg(pal.muted));
-    for i in 0..count.min(usize::from(list.height - 1)) {
-        let p = &snapshot.points[(i + first) % count];
-        let line = row(list, i as u16 + 1);
-        let style = if i == 0 {
-            bold(pal.primary)
-        } else {
-            fg(pal.text)
-        };
-        let value = if orbital {
-            format!("{:.1}", p.value)
-        } else {
-            crate::maps::speed(p)
-        };
-        let key = theme::trailing(buf, line, &value, style);
-        theme::ellipsize(buf, key, &p.label, style);
-    }
-    crate::maps::list_map(buf, map, kind, state, snapshot);
-    true
-}
-
-fn track_panel(
-    buf: &mut Buffer,
-    rect: Rect,
-    top: usize,
-    kind: Kind,
-    state: &SceneState,
-    snapshot: &Snapshot,
-    track: &crate::tracking::Tracking,
-) -> bool {
     let area = below(rect, top);
     if area.is_empty() {
-        return true;
+        return;
     }
+    let track = state.tracking.cloned().unwrap_or_default();
     if track.radar {
         let idx = track.index(snapshot, state.tick);
         let obs = crate::pass_radar::Observer {
@@ -458,83 +379,140 @@ fn track_panel(
             lon: state.observer.2,
         };
         crate::pass_radar::render(buf, area, &snapshot.points, idx, obs, state.ascii);
-        return true;
-    }
-    if show_track_map(rect, kind, snapshot, track.table, state.tiled) {
+    } else if show_track_map(rect, kind, snapshot, track.table, state.tiled) {
         crate::maps::render(buf, area, kind, state, snapshot);
-        return true;
-    }
-    track.table && tile_list(buf, area, kind, state, snapshot)
-}
-
-fn satellite_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    let Some((snapshot, top)) = observed_feed(buf, rect, state, "satellites") else {
-        return;
-    };
-
-    let track = state.tracking.cloned().unwrap_or_default();
-    if track_panel(buf, rect, top, Kind::Satellites, state, snapshot, &track) {
-        return;
-    }
-    let count = snapshot.points.len();
-    let compact = rect.width < 50;
-    let title = if compact {
-        format!("{count} OBJECTS")
     } else {
-        format!("ORBITAL OBJECTS / {count} TRACKED")
-    };
-    put(buf, rect, 1, top, &title, ink(state, Color::Cyan));
-    let header = if compact {
-        "OBJECT        ALT KM"
-    } else {
-        "OBJECT                 LAT      LON     ALT KM"
-    };
-    put(buf, rect, 1, top + 1, header, ink(state, Color::White));
-    let rows = (rect.height as usize).saturating_sub(top + 3);
-    let (offset, locked) = track.selection(snapshot, state.tick);
-    draw_list_tour_pill(buf, rect, top, locked, state);
-    for row in 0..rows.min(count) {
-        let point = &snapshot.points[(offset + row) % count];
-        let line = satellite_row(point, rect.width);
-        let col = if row == 0 { Color::Green } else { Color::Cyan };
-        put(buf, rect, 1, top + 2 + row, &line, ink(state, col));
-    }
-    if count == 0 {
-        put(
-            buf,
-            rect,
-            1,
-            top + 2,
-            "NO OBJECTS MATCH SELECTION",
-            ink(state, Color::DarkGray),
-        );
-    }
-    satellite_track(buf, rect, state, snapshot, top);
-    list_hint(buf, rect, state, track.table);
-}
-
-fn satellite_row(point: &crate::model::Point, width: u16) -> String {
-    if width < 50 {
-        let name_width = (width as usize).saturating_sub(11).min(12);
-        let label = clipped_label(&point.label, name_width);
-        format!("{label:<name_width$} {:>8.1}", point.value)
-    } else {
-        let label = clipped_label(&point.label, 20);
-        format!(
-            "{label:<20} {:>7.2}  {:>7.2}  {:>8.1}",
-            point.lat, point.lon, point.value
-        )
+        track_list(buf, area, kind, state, snapshot, &track);
     }
 }
 
-fn satellite_track(
+/// The title, column headers and optional bottom legend are never selectable.
+fn track_list_layout(
+    area: Rect,
+    kind: Kind,
+    state: &SceneState,
+    table: bool,
+) -> (Rect, Option<Rect>) {
+    if table && let Some((list, map)) = crate::maps::list_layout(area, state) {
+        return (list, Some(map));
+    }
+    let mut list = below(area, 1);
+    let legend = kind == Kind::Satellites || (table && area.width >= 28);
+    if legend && area.height >= 5 {
+        list.height -= 1;
+    }
+    (list, None)
+}
+
+fn track_list(
     buf: &mut Buffer,
-    rect: Rect,
+    area: Rect,
+    kind: Kind,
     state: &SceneState,
     snapshot: &Snapshot,
-    top: usize,
+    track: &crate::tracking::Tracking,
 ) {
-    if rect.width < 20 || rect.height as usize <= top + 4 {
+    use crate::theme::{self, bold, fg, row, write};
+    let (list, map) = track_list_layout(area, kind, state, track.table);
+    let orbital = kind == Kind::Satellites;
+    let count = snapshot.points.len();
+    let pal = theme::pal();
+    let heading = match (area.width >= 50, orbital) {
+        (true, true) => format!(" ORBITAL OBJECTS / {count} TRACKED"),
+        (true, false) => format!(" AIRCRAFT / {count} IN RESPONSE"),
+        (false, true) => format!(" {count} OBJECTS"),
+        (false, false) => format!(" {count} AIRCRAFT"),
+    };
+    write(buf, row(area, 0), &heading, bold(pal.secondary));
+    if count == 0 {
+        let notice = if orbital {
+            "NO OBJECTS MATCH SELECTION"
+        } else {
+            "NO AIRCRAFT IN RESPONSE"
+        };
+        theme::ellipsize(buf, row(list, 0), notice, fg(pal.muted));
+        return;
+    }
+    let (first, locked) = track.selection(snapshot, state.tick);
+    draw_list_tour_pill(buf, area, 0, locked, state);
+    track_columns(buf, row(list, 0), orbital);
+    let body = below(list, 1);
+    for i in 0..count.min(usize::from(body.height)) {
+        let p = &snapshot.points[(first + i) % count];
+        let style = if i == 0 {
+            bold(pal.primary)
+        } else {
+            fg(pal.text)
+        };
+        draw_track_row(buf, row(body, i as u16), p, orbital, style);
+    }
+    if let Some(map) = map {
+        crate::maps::list_map(buf, map, kind, state, snapshot);
+    } else if track.table && area.width >= 28 {
+        list_hint(buf, area, state);
+    } else if orbital {
+        satellite_track(buf, area, state, snapshot);
+    }
+}
+
+fn track_columns(buf: &mut Buffer, line: Rect, orbital: bool) {
+    use crate::theme::{self, MUTED, fg};
+    let label = if orbital { "OBJECT" } else { "CALLSIGN" };
+    let unit = if orbital { "ALT KM" } else { "SPEED M/S" };
+    let unit = if line.width >= 24 {
+        unit
+    } else if orbital {
+        "KM"
+    } else {
+        "M/S"
+    };
+    let head = theme::trailing(buf, line, unit, fg(MUTED));
+    let name = if line.width >= 50 {
+        track_coordinates(buf, head, "LAT", "LON", fg(MUTED))
+    } else {
+        head
+    };
+    theme::ellipsize(buf, name, label, fg(MUTED));
+}
+
+fn track_coordinates(buf: &mut Buffer, head: Rect, lat: &str, lon: &str, style: Style) -> Rect {
+    if head.width < 39 {
+        return head;
+    }
+    let coords = Rect::new(head.x + 20, head.y, 18, head.height);
+    crate::theme::write(buf, coords, &format!("{lat:>7}  {lon:>7}"), style);
+    Rect { width: 19, ..head }
+}
+
+fn draw_track_row(
+    buf: &mut Buffer,
+    line: Rect,
+    p: &crate::model::Point,
+    orbital: bool,
+    style: Style,
+) {
+    let value = if orbital {
+        format!("{:.1}", p.value)
+    } else {
+        crate::maps::speed(p)
+    };
+    let head = crate::theme::trailing(buf, line, &value, style);
+    let name = if line.width >= 50 {
+        track_coordinates(
+            buf,
+            head,
+            &format!("{:.2}", p.lat),
+            &format!("{:.2}", p.lon),
+            style,
+        )
+    } else {
+        head
+    };
+    crate::theme::ellipsize(buf, name, &p.label, style);
+}
+
+fn satellite_track(buf: &mut Buffer, rect: Rect, state: &SceneState, snapshot: &Snapshot) {
+    if rect.width < 20 || rect.height < 5 {
         return;
     }
     let y = rect.height as usize - 1;
@@ -558,55 +536,6 @@ fn satellite_track(
             ink(state, Color::Yellow),
         );
     }
-}
-
-fn flight_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    let Some((snapshot, top)) = observed_feed(buf, rect, state, "flights") else {
-        return;
-    };
-
-    let track = state.tracking.cloned().unwrap_or_default();
-    if track_panel(buf, rect, top, Kind::Flights, state, snapshot, &track) {
-        return;
-    }
-    let compact = rect.width < 50;
-    let title = if compact {
-        format!("{} AIRCRAFT", snapshot.points.len())
-    } else {
-        format!("AIRCRAFT / {} IN RESPONSE", snapshot.points.len())
-    };
-    put(buf, rect, 1, top, &title, ink(state, Color::Yellow));
-    let header = if compact {
-        "CALLSIGN       M/S"
-    } else {
-        "CALLSIGN              LAT      LON     SPEED M/S"
-    };
-    put(buf, rect, 1, top + 1, header, ink(state, Color::White));
-    let rows = (rect.height as usize).saturating_sub(top + 2);
-    if snapshot.points.is_empty() {
-        put(
-            buf,
-            rect,
-            1,
-            top + 2,
-            "NO AIRCRAFT IN RESPONSE",
-            ink(state, Color::DarkGray),
-        );
-        return;
-    }
-    let (offset, locked) = track.selection(snapshot, state.tick);
-    draw_list_tour_pill(buf, rect, top, locked, state);
-    for row in 0..rows.min(snapshot.points.len()) {
-        let point = &snapshot.points[(offset + row) % snapshot.points.len()];
-        let line = flight_row(point, rect.width);
-        let col = if row == 0 {
-            Color::Green
-        } else {
-            Color::Yellow
-        };
-        put(buf, rect, 1, top + 2 + row, &line, ink(state, col));
-    }
-    list_hint(buf, rect, state, track.table);
 }
 
 fn list_tour_pill(rect: Rect, top: usize) -> Option<Rect> {
@@ -670,26 +599,21 @@ pub(crate) fn tracked_list_hits(
         return ((!pill.is_empty()).then_some(pill), Vec::new());
     }
     let tour = list_tour_pill(rect, top);
-    let (width, pad) = match crate::maps::list_layout(below(rect, top), state) {
-        Some((list, _)) => (list.width, 2),
-        None => (rect.width, if kind == Kind::Satellites { 3 } else { 2 }),
-    };
-    let rows = (rect.height as usize).saturating_sub(top + pad);
+    let (list, _) = track_list_layout(below(rect, top), kind, state, track.table);
+    let body = below(list, 1);
     let offset = track.index(snapshot, state.tick);
     let count = snapshot.points.len();
-    let mut hits = Vec::with_capacity(rows.min(count));
-    for r in 0..rows.min(count) {
-        let y = rect.y + (top + 2 + r) as u16;
-        if y < rect.bottom() {
-            let idx = (offset + r) % count;
-            hits.push((Rect::new(rect.x, y, width, 1), idx as u16));
-        }
-    }
+    let hits = (0..usize::from(body.height).min(count))
+        .map(|i| {
+            let idx = (offset + i) % count;
+            (crate::theme::row(body, i as u16), idx as u16)
+        })
+        .collect();
     (tour, hits)
 }
 
-fn list_hint(buf: &mut Buffer, r: Rect, state: &SceneState, enabled: bool) {
-    if enabled && r.width >= 28 && r.height >= 5 {
+fn list_hint(buf: &mut Buffer, r: Rect, state: &SceneState) {
+    if r.height >= 5 {
         let line = crate::theme::row(r, r.height - 1);
         for x in line.left()..line.right() {
             buf[(x, line.y)].set_char(' ');
@@ -702,22 +626,6 @@ fn list_hint(buf: &mut Buffer, r: Rect, state: &SceneState, enabled: bool) {
             "W/S/Click Pick   V Map   T Lock/Tour",
             ink(state, Color::DarkGray),
         );
-    }
-}
-
-fn flight_row(point: &crate::model::Point, width: u16) -> String {
-    if width < 50 {
-        let name_width = (width as usize).saturating_sub(11).min(12);
-        let label = clipped_label(&point.label, name_width);
-        format!("{label:<name_width$} {:>8}", crate::maps::speed(point))
-    } else {
-        let label = clipped_label(&point.label, 20);
-        format!(
-            "{label:<20} {:>7.2}  {:>7.2}  {:>9}",
-            point.lat,
-            point.lon,
-            crate::maps::speed(point)
-        )
     }
 }
 
@@ -873,7 +781,9 @@ fn render_feed_view(
 ) {
     let area = below(rect, start);
     match kind {
-        Kind::Solar => crate::solar_view::render(buf, area, state, snap),
+        Kind::Solar if snap.error.is_none() || crate::solar_view::has_reading(snap) => {
+            crate::solar_view::render(buf, area, state, snap);
+        }
         Kind::Weather if !snap.weather.is_empty() => {
             crate::weather_view::render(buf, area, state, snap);
         }
@@ -920,54 +830,8 @@ fn host_board(buf: &mut Buffer, rect: Rect, state: &SceneState) {
 }
 
 fn empty_feed(buf: &mut Buffer, rect: Rect, state: &SceneState, label: &str) {
-    if state.tiled {
-        let offset = usize::from(label == "SOURCE UNAVAILABLE");
-        put(buf, rect, 1, offset, label, ink(state, Color::Cyan));
-        return;
-    }
-    let cy = rect.height as usize / 2;
-    put(
-        buf,
-        rect,
-        1,
-        cy.saturating_sub(1),
-        label,
-        ink(state, Color::DarkGray),
-    );
-    let width = rect.width.saturating_sub(3) as usize;
-    let scan = (state.tick / 3) as usize % width.max(1);
-    for x in 0..width {
-        let mark = if state.ascii {
-            if x == scan {
-                "*"
-            } else if x % 3 == 0 {
-                "."
-            } else {
-                "-"
-            }
-        } else if x == scan {
-            "◆"
-        } else if x % 3 == 0 {
-            "·"
-        } else {
-            "─"
-        };
-        put(
-            buf,
-            rect,
-            x + 1,
-            cy + 1,
-            mark,
-            ink(
-                state,
-                if x == scan {
-                    Color::Cyan
-                } else {
-                    Color::DarkGray
-                },
-            ),
-        );
-    }
+    let offset = usize::from(label == "SOURCE UNAVAILABLE");
+    put(buf, rect, 1, offset, label, ink(state, Color::Cyan));
 }
 
 fn logs(buf: &mut Buffer, rect: Rect, state: &SceneState) {
@@ -983,40 +847,33 @@ fn logs(buf: &mut Buffer, rect: Rect, state: &SceneState) {
         "LINK NOMINAL",
         "FRAME DECODED",
         "HANDSHAKE COMPLETE",
-        "EACCES permission denied",
-        "ETIMEDOUT connection timed out",
+        "EACCES access denied",
+        "ETIMEDOUT no reply",
         "EPIPE broken pipe",
-        "ENOENT no such file or directory",
+        "ENOENT missing path",
     ];
-    for y in 0..rect.height as usize {
-        let n = hash(state.seed ^ (state.tick / 12 + y as u64));
-        let clock = format!("{:02}:{:02}:{:02}", (n / 3600) % 24, (n / 60) % 60, n % 60);
-        let event = EVENTS[n as usize % EVENTS.len()];
-        let accent = if event.starts_with('E') {
-            Color::Yellow
-        } else {
-            Color::Green
-        };
-        if state.tiled {
+    let count = (rect.width.saturating_add(3) / 31).clamp(1, 4);
+    crate::theme::columns(buf, rect, count, state.ascii, |buf, col, lane| {
+        for y in 0..col.height {
+            let index = u64::from(lane) * u64::from(col.height) + u64::from(y);
+            let n = hash(state.seed ^ (state.tick / 12).wrapping_sub(index));
+            let clock = log_clock(state.clock.saturating_sub(index));
+            let event = EVENTS[n as usize % EVENTS.len()];
+            let accent = if event.starts_with('E') {
+                Color::Yellow
+            } else {
+                Color::Green
+            };
             streams::log_row(
                 buf,
-                crate::theme::row(rect, y as u16),
+                crate::theme::row(col, y),
                 &clock,
                 event,
                 ink(state, accent),
                 state.ascii,
             );
-        } else {
-            put(
-                buf,
-                rect,
-                0,
-                y,
-                &format!("{clock}  {event}"),
-                ink(state, accent),
-            );
         }
-    }
+    });
 }
 
 struct LiveLog {
@@ -1029,38 +886,49 @@ struct LiveLog {
 fn live_logs(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     let rows = live_log_rows(state);
     if rows.is_empty() {
-        put(
+        crate::holo::grid::standby::local(
             buf,
             rect,
-            1,
-            0,
+            state,
+            Kind::Logs,
             "Awaiting live event telemetry",
-            ink(state, Color::DarkGray),
         );
         return;
     }
-    for (y, row) in rows.iter().take(rect.height as usize).enumerate() {
-        let line = format!("{:<4} {}", row.tag, row.text);
-        let clock = log_clock(row.clock);
-        if state.tiled {
+    let count = rows
+        .len()
+        .div_ceil(usize::from(rect.height))
+        .min(usize::from((rect.width / 64).max(1))) as u16;
+    crate::theme::columns(buf, rect, count, state.ascii, |buf, col, lane| {
+        let start = usize::from(lane) * usize::from(col.height);
+        for (y, event) in rows
+            .iter()
+            .skip(start)
+            .take(usize::from(col.height))
+            .enumerate()
+        {
+            let line = format!("{:<4} {}", event.tag, event.text);
             streams::log_row(
                 buf,
-                crate::theme::row(rect, y as u16),
-                &clock,
+                crate::theme::row(col, y as u16),
+                &log_clock(event.clock),
                 &line,
-                ink(state, row.color),
+                ink(state, event.color),
                 state.ascii,
             );
-        } else {
-            put(
-                buf,
-                rect,
-                0,
-                y,
-                &format!("{clock} {line}"),
-                ink(state, row.color),
-            );
         }
+    });
+    let spare = below(rect, rows.len());
+    if spare.height >= 5
+        && let Some(bus) = state.signals
+    {
+        crate::pulse_view::timeline(
+            buf,
+            crate::theme::row(spare, 1),
+            below(spare, 2),
+            bus,
+            state.clock,
+        );
     }
 }
 
@@ -1117,238 +985,127 @@ fn pulse_log(event: &crate::signals::PulseEvent) -> LiveLog {
     }
 }
 
-fn trees(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    if !state.demo {
-        live_trees(buf, rect, state);
-        return;
-    }
-    const ROWS: &[&str] = &[
-        "root",
-        "├─ kernel",
-        "│  ├─ scheduler",
-        "│  └─ memory",
-        "├─ network",
-        "│  ├─ orbital",
-        "│  ├─ aviation",
-        "│  └─ telemetry",
-        "└─ display",
-        "   ├─ compositor",
-        "   └─ animation",
-    ];
-    let short: &[&str] = &[
-        "root",
-        "├─ kernel",
-        "├─ network",
-        "│  ├─ orbital",
-        "│  └─ telemetry",
-        "└─ display",
-    ];
-    let nodes = if rect.height >= ROWS.len() as u16 {
-        ROWS
-    } else {
-        short
-    };
-    let focus = ((state.tick / 12) as usize) % nodes.len().min(rect.height as usize);
-    for (i, line) in nodes.iter().enumerate().take(rect.height as usize) {
-        let r = crate::theme::row(rect, i as u16);
-        if i == focus {
-            crate::theme::fill(buf, r, crate::theme::BAR);
+fn host_table(buf: &mut Buffer, rect: Rect, state: &SceneState, kind: Kind) {
+    let host = state
+        .snapshots
+        .get("system")
+        .and_then(|s| s.host.as_deref());
+    if let Some(host) = host {
+        match kind {
+            Kind::Trees if !host.tasks.is_empty() => {
+                return crate::telemetry::tables::tree(buf, rect, state, host);
+            }
+            Kind::Transfers if crate::telemetry::tables::transfers(buf, rect, state, host) => {
+                return;
+            }
+            _ => {}
         }
-        let col = if i == focus {
-            Color::Yellow
-        } else {
-            Color::Green
-        };
-        let (stem, node) = line.split_at(line.find(|c: char| c.is_ascii_alphabetic()).unwrap_or(0));
-        put(buf, rect, 1, i, stem, ink(state, Color::Cyan));
-        put(
-            buf,
-            rect,
-            1 + stem.chars().count(),
-            i,
-            node,
-            ink(state, col),
-        );
     }
+    let label = if kind == Kind::Trees {
+        "Awaiting live process telemetry"
+    } else {
+        "Awaiting live transfer telemetry"
+    };
+    crate::holo::grid::standby::local(buf, rect, state, kind, label);
 }
 
-fn live_trees(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    let Some(tasks) = live_tasks(state) else {
+fn files(buf: &mut Buffer, rect: Rect, state: &SceneState) {
+    if !state.demo && crate::dvr::in_replay() {
         put(
             buf,
             rect,
             1,
             0,
-            "Awaiting live process telemetry",
-            ink(state, Color::DarkGray),
+            "LIVE-ONLY  [BLACK BOX REPLAY ACTIVE — CWD NOT RECORDED]",
+            ink(state, Color::Yellow),
         );
         return;
+    }
+    let count = (rect.width / 48).clamp(1, 4);
+    let entries = if state.demo {
+        demo_files(state, usize::from(rect.height) * usize::from(count))
+    } else {
+        cached_cwd_entries()
     };
-    put(
-        buf,
-        rect,
-        1,
-        0,
-        "TREE     PID     CPU%       RSS S COMMAND",
-        ink(state, Color::White),
-    );
-    let rows = rect.height.saturating_sub(1) as usize;
-    for (row, (index, depth)) in task_tree_order(tasks).into_iter().take(rows).enumerate() {
-        let task = &tasks[index];
+    if entries.is_empty() {
         put(
             buf,
             rect,
             1,
-            row + 1,
-            &task_row(task, depth),
-            ink(state, task_color(task)),
+            0,
+            "No visible entries in current working directory",
+            ink(state, Color::DarkGray),
         );
+        return;
     }
-}
-
-fn live_tasks<'a>(state: &SceneState<'a>) -> Option<&'a [crate::metrics::Task]> {
-    let tasks = system_host(state)?.tasks.as_slice();
-    (!tasks.is_empty()).then_some(tasks)
-}
-
-fn task_tree_order(tasks: &[crate::metrics::Task]) -> Vec<(usize, usize)> {
-    let positions: BTreeMap<u32, usize> = tasks
+    let peak = entries
         .iter()
-        .enumerate()
-        .map(|(index, task)| (task.pid, index))
-        .collect();
-    let mut children: BTreeMap<u32, Vec<usize>> = BTreeMap::new();
-    let mut roots = Vec::new();
-    for (index, task) in tasks.iter().enumerate() {
-        if task.ppid != task.pid && positions.contains_key(&task.ppid) {
-            children.entry(task.ppid).or_default().push(index);
-        } else {
-            roots.push(index);
+        .map(|entry| entry.size)
+        .max()
+        .unwrap_or(1)
+        .max(1);
+    let n = entries
+        .len()
+        .div_ceil(usize::from(rect.height.saturating_sub(1).max(1)))
+        .min(count.into());
+    crate::theme::columns(buf, rect, n as u16, state.ascii, |buf, col, lane| {
+        let start = usize::from(lane) * usize::from(col.height - 1);
+        file_table(buf, col, &entries[start..], peak, state.ascii);
+    });
+}
+
+fn demo_files(state: &SceneState, count: usize) -> Vec<FileEntry> {
+    let tick = (state.tick / 60) as usize;
+    PANELS
+        .iter()
+        .cycle()
+        .skip(tick % PANELS.len())
+        .take(count.min(PANELS.len()))
+        .map(|&kind| {
+            let key = kind.config_key();
+            FileEntry {
+                kind: "FILE",
+                size: 1024 + hash(state.seed ^ kind as u64) % 0xffffff,
+                name: format!("{key}.dat"),
+            }
+        })
+        .collect()
+}
+
+fn file_table(buf: &mut Buffer, r: Rect, entries: &[FileEntry], peak: u64, ascii: bool) {
+    use crate::theme::{self, AMBER, TEAL, TEXT, bold, fg};
+    let wide = r.width >= 32;
+    let title = if wide { "TYPE   NAME" } else { "NAME" };
+    streams::header(buf, r, title, "SIZE");
+    let entries = &entries[..entries.len().min(usize::from(r.height.saturating_sub(1)))];
+    let longest = entries
+        .iter()
+        .map(|e| ratatui::text::Span::raw(&e.name).width())
+        .max()
+        .unwrap_or(0)
+        .clamp(14, usize::from(u16::MAX - 1)) as u16;
+    for (i, entry) in entries.iter().enumerate() {
+        let line = theme::row(r, i as u16 + 1);
+        let ink = if entry.kind == "DIR" { AMBER } else { TEAL };
+        let label = crate::telemetry::bytes(Some(entry.size));
+        let mut name = theme::trailing(buf, line, &label, fg(TEXT));
+        if wide {
+            theme::write(buf, name, entry.kind, bold(ink));
+            name.x += 7;
+            name.width = (name.width - 7).min(line.width - 17);
         }
-    }
-    sort_task_indices(&mut roots, tasks);
-    for child in children.values_mut() {
-        sort_task_indices(child, tasks);
-    }
-    let mut out = Vec::with_capacity(tasks.len());
-    for index in roots {
-        walk_task_tree(index, 0, tasks, &children, &mut out);
-    }
-    out
-}
-
-fn sort_task_indices(indices: &mut [usize], tasks: &[crate::metrics::Task]) {
-    indices.sort_by(|&a, &b| compare_tasks(&tasks[a], &tasks[b]));
-}
-
-fn compare_tasks(a: &crate::metrics::Task, b: &crate::metrics::Task) -> std::cmp::Ordering {
-    b.cpu
-        .unwrap_or(-1.0)
-        .total_cmp(&a.cpu.unwrap_or(-1.0))
-        .then_with(|| b.rss.cmp(&a.rss))
-        .then_with(|| a.pid.cmp(&b.pid))
-}
-
-fn walk_task_tree(
-    index: usize,
-    depth: usize,
-    tasks: &[crate::metrics::Task],
-    children: &BTreeMap<u32, Vec<usize>>,
-    out: &mut Vec<(usize, usize)>,
-) {
-    out.push((index, depth));
-    if depth >= 6 {
-        return;
-    }
-    if let Some(child) = children.get(&tasks[index].pid) {
-        for &index in child {
-            walk_task_tree(index, depth + 1, tasks, children, out);
+        if name.width >= 25 {
+            let width = (name.width / 3).max(name.width.saturating_sub(longest + 1));
+            name.width -= width + 1;
+            let bar = Rect::new(name.right() + 1, line.y, width, 1);
+            crate::telemetry::gauge(buf, bar, Some(entry.size as f64 / peak as f64), ink, ascii);
         }
-    }
-}
-
-fn task_row(task: &crate::metrics::Task, depth: usize) -> String {
-    let indent = "  ".repeat(depth.min(6));
-    format!(
-        "{indent}├─ {:<6} {:>5.1} {:>9} {} {}",
-        task.pid,
-        task.cpu.unwrap_or(0.0),
-        format_bytes(task.rss.unwrap_or(0)),
-        task.state,
-        clipped_label(&task_command(task), 44)
-    )
-}
-
-fn task_command(task: &crate::metrics::Task) -> String {
-    if task.cmdline.is_empty() {
-        task.name.clone()
-    } else {
-        task.cmdline.clone()
-    }
-}
-
-fn task_color(task: &crate::metrics::Task) -> Color {
-    if task.cpu.unwrap_or(0.0) >= 50.0 {
-        Color::Magenta
-    } else if task.state == 'R' {
-        Color::Green
-    } else {
-        Color::Cyan
-    }
-}
-
-fn manuals(buf: &mut Buffer, rect: Rect) {
-    const ROWS: &[&str] = &[
-        "CYBERCENTER(1)",
-        "",
-        "NAVIGATION",
-        "  WASD / Arrows    move highlight / widget",
-        "  E / Enter        engage / fullscreen",
-        "  Esc              step back one level",
-        "  Tab / Shift-Tab  next / prev channel",
-        "  PgUp / PgDn      prev / next page",
-        "  R / G            replace / config",
-        "  T / Space        rotate / pause motion",
-        "  X / ~ / Z        inspect / cmds / help",
-        "  QQ / Ctrl-Q      quit",
-        "",
-        "DATA",
-        "  Source and age are shown in",
-        "  the inspector (X) for each feed.",
-    ];
-    for (y, line) in ROWS.iter().enumerate().take(rect.height as usize) {
-        put(buf, rect, 1, y, line, Color::White);
-    }
-}
-
-fn files(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    if !state.demo {
-        live_files(buf, rect, state);
-        return;
-    }
-    const NAMES: &[&str] = &[
-        "/var/log/telemetry.log",
-        "/srv/orbit/ephemeris.dat",
-        "/proc/net/route",
-        "/sys/class/thermal",
-        "/srv/maps/geodesic.idx",
-        "/var/cache/feeds",
-        "/etc/control/config.toml",
-    ];
-    for y in 0..rect.height as usize {
-        let name = NAMES[(y + (state.tick / 60) as usize) % NAMES.len()];
-        let id = format!("{:06X}", hash(state.seed ^ y as u64) & 0xffffff);
-        put(buf, rect, 0, y, &id, ink(state, Color::DarkGray));
-        let start = if rect.width < 26 {
-            name.rfind('/').unwrap_or(0)
-        } else {
-            0
-        };
-        let path = &name[start..];
-        put(buf, rect, 8, y, path, ink(state, Color::Cyan));
-        if let Some((dir, file)) = path.rsplit_once('/') {
-            put(buf, rect, 9 + dir.len(), y, file, ink(state, Color::Green));
-        }
+        theme::ellipsize(
+            buf,
+            name,
+            &crate::model::sanitize(&entry.name),
+            fg(if wide { TEXT } else { ink }),
+        );
     }
 }
 
@@ -1366,58 +1123,6 @@ struct DirCache {
 
 thread_local! {
     static CWD_FILES: std::cell::RefCell<Option<DirCache>> = const { std::cell::RefCell::new(None) };
-}
-
-fn live_files(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    if crate::dvr::in_replay() {
-        put(
-            buf,
-            rect,
-            1,
-            0,
-            "LIVE-ONLY  [BLACK BOX REPLAY ACTIVE — CWD NOT RECORDED]",
-            ink(state, Color::Yellow),
-        );
-        return;
-    }
-    let entries = cached_cwd_entries();
-    if entries.is_empty() {
-        put(
-            buf,
-            rect,
-            1,
-            0,
-            "No visible entries in current working directory",
-            ink(state, Color::DarkGray),
-        );
-        return;
-    }
-    put(
-        buf,
-        rect,
-        1,
-        0,
-        "TYPE   SIZE      NAME",
-        ink(state, Color::White),
-    );
-    for (row, entry) in entries
-        .iter()
-        .take(rect.height.saturating_sub(1) as usize)
-        .enumerate()
-    {
-        let line = format!(
-            "{:<5}  {:>8}  {}",
-            entry.kind,
-            format_bytes(entry.size),
-            crate::model::sanitize(&entry.name)
-        );
-        let color = if entry.kind == "DIR" {
-            Color::Yellow
-        } else {
-            Color::Cyan
-        };
-        put(buf, rect, 1, row + 1, &line, ink(state, color));
-    }
 }
 
 fn cached_cwd_entries() -> Vec<FileEntry> {
@@ -1500,128 +1205,11 @@ fn file_sort(a: &FileEntry, b: &FileEntry) -> std::cmp::Ordering {
         .then_with(|| a.name.cmp(&b.name))
 }
 
-fn transfers(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    if !state.demo {
-        live_transfers(buf, rect, state);
-        return;
-    }
-    const LABELS: &[&str] = &["UPLINK", "DOWNLINK", "MESH", "ARCHIVE", "SYNC"];
-    for y in 0..rect.height.min(10) as usize {
-        let label = LABELS[y % LABELS.len()];
-        let value =
-            ((state.tick / (3 + y as u64) + hash(state.seed ^ y as u64) % 60) % 100) as usize;
-        streams::transfer(
-            buf,
-            crate::theme::row(rect, y as u16),
-            label,
-            value as u16,
-            state.ascii,
-        );
-    }
-}
-
-struct TransferRow {
-    label: String,
-    rate: f64,
-}
-
-fn live_transfers(buf: &mut Buffer, rect: Rect, state: &SceneState) {
-    let rows = system_host(state).map_or_else(Vec::new, transfer_rows);
-    if rows.is_empty() {
-        put(
-            buf,
-            rect,
-            1,
-            0,
-            "Awaiting live transfer telemetry",
-            ink(state, Color::DarkGray),
-        );
-        return;
-    }
-    put(
-        buf,
-        rect,
-        1,
-        0,
-        "CHANNEL         LIVE THROUGHPUT",
-        ink(state, Color::White),
-    );
-    let max = rows.iter().map(|row| row.rate).fold(0.0_f64, f64::max);
-    for (y, row) in rows
-        .iter()
-        .take(rect.height.saturating_sub(1) as usize)
-        .enumerate()
-    {
-        put(
-            buf,
-            rect,
-            1,
-            y + 1,
-            &transfer_line(row, max, rect.width, state.ascii),
-            ink(state, transfer_color(row, max)),
-        );
-    }
-}
-
-fn transfer_rows(host: &crate::metrics::Host) -> Vec<TransferRow> {
-    let mut rows = Vec::new();
-    if let Some(interfaces) = &host.interfaces {
-        push_transfer_rows(&mut rows, "NET", interfaces, "RX", "TX");
-    }
-    if let Some(disks) = &host.disks {
-        push_transfer_rows(&mut rows, "DSK", disks, "R", "W");
-    }
-    rows
-}
-
-fn push_transfer_rows(
-    rows: &mut Vec<TransferRow>,
-    prefix: &str,
-    devices: &[crate::metrics::Device],
-    incoming: &str,
-    outgoing: &str,
-) {
-    for device in devices.iter().take(8) {
-        rows.push(TransferRow {
-            label: format!("{prefix} {} {incoming}", device.name),
-            rate: device.rate.incoming.unwrap_or(0.0),
-        });
-        rows.push(TransferRow {
-            label: format!("{prefix} {} {outgoing}", device.name),
-            rate: device.rate.outgoing.unwrap_or(0.0),
-        });
-    }
-}
-
-fn transfer_line(row: &TransferRow, max: f64, width: u16, ascii: bool) -> String {
-    let bar_width = usize::from(width.saturating_sub(34)).clamp(4, 40);
-    let filled = if max > 0.0 {
-        ((row.rate / max * bar_width as f64).round() as usize).min(bar_width)
-    } else {
-        0
-    };
-    let (filled_char, empty_char) = if ascii { ('#', '-') } else { ('█', '░') };
-    let bar = format!(
-        "{}{}",
-        filled_char.to_string().repeat(filled),
-        empty_char.to_string().repeat(bar_width - filled)
-    );
-    let label = format!("{:<15}", clipped_label(&row.label, 15));
-    format!("{label} [{bar}] {:>10}", format_rate(row.rate))
-}
-
-fn transfer_color(row: &TransferRow, max: f64) -> Color {
-    if max > 0.0 && row.rate >= max {
-        Color::Yellow
-    } else {
-        Color::Cyan
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
     use crate::model::Point;
+    use std::collections::BTreeMap;
 
     fn scene_state<'a>(
         demo: bool,
@@ -1886,23 +1474,6 @@ mod tests {
         assert!(shown.contains("1.0 KiB/s"));
         assert!(shown.contains("8.0 KiB/s"));
         assert!(shown.contains('#'));
-
-        let high = TransferRow {
-            label: "high".into(),
-            rate: 200.0,
-        };
-        let low = TransferRow {
-            label: "low".into(),
-            rate: 100.0,
-        };
-        assert_eq!(
-            transfer_line(&high, 200.0, 64, true).matches('#').count(),
-            30
-        );
-        assert_eq!(
-            transfer_line(&low, 200.0, 64, true).matches('#').count(),
-            15
-        );
     }
 
     #[test]
@@ -1982,6 +1553,25 @@ mod tests {
         );
         let shown = live_panel_text(Kind::Globe, &failed, None, 100, 14);
         assert!(shown.contains("FEED ERROR: upstream timeout"));
+    }
+
+    #[test]
+    fn partial_solar_feed_gives_only_available_histories_room() {
+        let mut solar = Snapshot {
+            lines: vec!["Last contact 06:00 UTC".into()],
+            error: Some("Feed offline".into()),
+            ..Snapshot::default()
+        };
+        let panel = |s| panel_text(Kind::Solar, Some(s), 80, 20, true);
+        let status = panel(solar.clone());
+        assert!(status.contains("Last contact") && !status.contains("SOLAR DISC"));
+        for (key, label, value) in [("xray", "GOES X-RAY", 0.0001), ("kp", "PLANETARY Kp", 3.)] {
+            solar.histories.clear();
+            solar.histories.insert(key.into(), vec![value; 10]);
+            let text = panel(solar.clone());
+            assert!(text.contains(label) && text.contains("Feed offline"));
+            assert!(!text.contains("History unavailable"));
+        }
     }
 
     #[test]

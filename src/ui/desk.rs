@@ -340,7 +340,7 @@ fn pane(
 ) {
     hits.push(r, HitTarget::Pane(index));
     let widget = &state.widgets()[index];
-    let scene = scene(state, widget, data);
+    let mut scene = scene(state, widget, data);
     let label = pane_label(state, widget, &scene, r.width);
     let title = pane_title(state, widget, &scene, n, label, r.width);
     let accent = if pfocus != PaneFocus::Idle {
@@ -349,7 +349,7 @@ fn pane(
         TEXT
     };
     let origin = widget_origin(state, widget, &scene);
-    let inner = if scene.tiled && tight_tile(r) {
+    let inner = if tight_tile(r) {
         // A detached terminal or a split can be only a few lines high.
         // Trade the rails for the plot, retaining its name and feed status.
         let buf = frame.buffer_mut();
@@ -362,10 +362,11 @@ fn pane(
     } else {
         crate::holo::hud::plate(frame, r, &title, origin, accent, pfocus, state.ascii)
     };
+    fit_pane(&mut scene, widget.kind, inner);
     crate::holo::kitty::begin_instrument(widget.kind, &widget.id);
     scenes::render(frame.buffer_mut(), inner, widget.kind, &scene);
     crate::holo::grid::standby::feed(frame.buffer_mut(), inner, &scene, widget.kind, origin);
-    if pfocus == PaneFocus::Highlighted {
+    if pfocus == PaneFocus::Highlighted && !tight_tile(r) {
         draw_highlight_prompt(frame, r, widget.kind, state.ascii);
         return;
     }

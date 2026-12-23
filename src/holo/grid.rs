@@ -27,7 +27,7 @@ impl Plot {
         st: &SceneState,
         (above, below): (u16, u16),
     ) -> Option<Self> {
-        if !supports_plot(st) {
+        if !graphical(st) {
             return None;
         }
         let (wide, tall) = kind.info().size.graphics?;
@@ -42,7 +42,7 @@ impl Plot {
     }
 
     pub fn instrument(r: Rect, st: &SceneState, full: Option<Rect>) -> Option<Self> {
-        if !supports_plot(st) {
+        if !graphical(st) {
             return None;
         }
         if let Some(area) = full {
@@ -211,14 +211,16 @@ pub(crate) fn meters(
     });
 }
 
-/// Wall tiles can resolve a plot as strict ASCII or a monochrome dot
-/// matrix. Standalone instruments retain their text-only detail pages.
-pub(crate) fn supports_plot(st: &SceneState) -> bool {
+/// The shared presenter can also resolve a full-size surface to Unicode.
+/// Only dedicated text views in ASCII or monochrome opt out.
+pub(crate) fn graphical(st: &SceneState) -> bool {
     st.tiled || (!st.ascii && !st.reduced_color)
 }
 
-pub(crate) fn graphical(st: &SceneState) -> bool {
-    supports_plot(st) && (st.tiled || kitty::is_active())
+/// Instruments with a dedicated character renderer only need the pixel
+/// surface in a compact pane or when native graphics are enabled.
+pub(crate) fn native_or_tile(st: &SceneState) -> bool {
+    st.tiled || (kitty::is_active() && graphical(st))
 }
 
 pub(crate) fn fits(r: Rect, st: &SceneState) -> bool {
@@ -261,7 +263,7 @@ pub(crate) fn panel(
     key: u64,
     draw: impl FnOnce(&mut PixelFb),
 ) -> bool {
-    if !graphical(st) || area.width < 4 || area.height < if st.tiled { 2 } else { 3 } {
+    if !native_or_tile(st) || area.width < 4 || area.height < if st.tiled { 2 } else { 3 } {
         return false;
     }
     present(buf, area, key, draw);

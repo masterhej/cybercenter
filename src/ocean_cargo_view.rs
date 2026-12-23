@@ -527,15 +527,11 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
             || "NO RECENT REPORT".to_owned(),
             |v| format!("{} / {}", speed(v), v.name),
         );
-        return holo::grid::readings(
-            buf,
-            info,
-            [
-                &heading,
-                &format!("{} / {} SHIPS", FILTERS[c.filter], rows.len()),
-                &focus,
-            ],
-        );
+        let mut counts = format!("{} / {} SHIPS", FILTERS[c.filter], rows.len());
+        if !c.archive() {
+            counts.push_str(" / Not for navigation.");
+        }
+        return holo::grid::readings(buf, info, [&heading, &counts, &focus]);
     }
     canvas_text(buf, a, c, s, &rows, st.clock);
     write(buf, row(r, r.height - 1), chart_help(c), fg(MUTED));

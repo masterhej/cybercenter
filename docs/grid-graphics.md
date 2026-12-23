@@ -2,7 +2,7 @@
 
 Press `V` to cycle to **Command Grid**. If you have engaged a channel, press `Esc` first. The grid keeps a plot next to the essential reading in each instrument. More room adds annotations and controls. The same compact views appear in the smaller panes of Control Desk and Dual Scope, and in Library previews.
 
-The smallest supported grid window for this audit is **16 columns × 5 rows**. It shows one title and four rows of content. At 80×24 the grid fits four instruments. At 132×34 it fits six. A tall window can put those six in three rows of two. Fullscreen and Cinema keep the separate detail views.
+The smallest window in the audit is **16 columns × 5 rows**. It shows one title and four rows of content. At 80×24 the grid fits four instruments. At 132×34 it fits six. A tall window can put those six in three rows of two. Fullscreen and Cinema switch to the compact plot when the detailed view would overflow. Enlarge the pane to bring back the extra readouts.
 
 Try the [Archive Sampler](../examples/grid-graphics.toml) from the repository root. Its six instruments work offline. Loading this example leaves your normal Home configuration alone.
 
@@ -13,6 +13,24 @@ cybercenter --demo --config examples/grid-graphics.toml
 | v1.13.0 at 132×34 | Updated grid at 132×34 |
 | --- | --- |
 | [![The original six channels with text and dot plots](shot-grid-v1.13.0.png)](shot-grid-v1.13.0.png) | [![The same six channels with radar, detector tracks, port flows, battery demand, canyon relief and an ice core](shot-grid.png)](shot-grid.png) |
+
+## Catalog display audit
+
+The December 23 check covered **172 channels**. The 160 graphical instruments must transmit a visible plot. The other 12 use terminal characters, including the Manual, file list and process tree. Some also show a history graph when the rows leave enough room. The check uses recorded observations, demo data and simulated feed failures. It does not measure provider uptime.
+
+In the initial fullscreen sweep, 97 instruments at 64×20 and 37 at 80×24 sent no native image. Both sizes now show all 160. The renderer and pointer selection use the same inner rectangle after borders, titles and status lines take their space.
+
+| Check | Coverage | What to look for |
+| --- | --- | --- |
+| Grid and fullscreen | All five themes in a 132×34 Command Grid and at 112×32 fullscreen | Each native image decodes, has visible contrast and stays inside a single pane. |
+| Resizing | Compact splits, portrait, Control Desk, Dual Scope and Cinema | A short pane retains its plot. Map clicks and row selections follow the visible split. |
+| Controls | 5,049 frames after changing tabs, views, selection, actions, tour or zoom | A visible plot remains in the chosen pane at 40×13 in the grid and at 80×24 and 112×32 fullscreen. |
+| Places | 9,304 choices at 42×11 and 22×5 | Each choice draws its compact plot and a readable ASCII fallback. |
+| Text | Unicode, ASCII and monochrome terminals | Values keep their units. Wide text views can show the complete vessel roster or archive readings. Help shows the selected channel’s keys even at 40×12. |
+
+For a missing or failed feed, check the source label first. The idle display shows the receiver state. A cached status message alone cannot supply measurements for a plot. If Solar Activity receives just one of the X-ray or Kp histories, that chart fills the history area. Press `X` to inspect the source.
+
+The compiled Linux app also ran in a pseudo-terminal with an isolated demo configuration. Paging through 43 four-pane desks at 80×24 and 29 six-pane desks at 132×34 exercised the entire catalog. The check decoded fresh images for each dashboard, including when the terminal reused an image slot. A separate six-pane check covered fullscreen, Help, font changes and portrait resizing with shared memory, raw transfers and compressed transfers.
 
 ## Comparing locations
 
@@ -78,7 +96,7 @@ The Harbor Basin background uses a local crop of [Natural Earth land polygons](h
 
 Changing the font size, moving to another page or closing an overlay restores the affected plots. Unchanged plots reuse their images. On local terminals that support shared memory, the sender keeps unread images available while the terminal catches up. A stalled or full queue switches to direct transfers.
 
-When native graphics are unavailable, the same plots can be drawn with Unicode dots and blocks. Try `CYBERCENTER_GPU=off cybercenter --demo` to preview this mode. ASCII and monochrome modes also retain the plot shapes.
+When native graphics are unavailable, the same plots can be drawn with Unicode dots and blocks. Try `CYBERCENTER_GPU=off cybercenter --demo` to preview this mode. Compact panes also retain the plot shapes in ASCII and monochrome.
 
 ## Maintaining a channel
 
@@ -86,12 +104,21 @@ When native graphics are unavailable, the same plots can be drawn with Unicode d
 2. Include the data, selection, camera, palette and any changing animation step in the render signature. Provide an actual plot when data exists. For missing inputs, preserve the source message and show only reference geometry or a waiting indicator.
 3. Use the native image path and a cell fallback. The shared presenter supports Unicode dots and blocks, monochrome and ASCII. For a dedicated character animation, test both its legibility and its motion in the smallest tile.
 4. Check the [grid sweep](../tests/vfx_parity/grid.rs) and [interaction tests](../src/ui/grid_tests.rs). A new channel is expected to send a native plot unless it is explicitly classified as a character effect. The sweep decodes image data, checks contrast, verifies placement within a single pane and checks terminal cells in the fallback modes.
+5. Fit the scene to the drawable area with `fit_pane` before painting or picking. Reuse [column and shortcut layouts](../src/theme.rs) for lists, [host charts and meters](../src/telemetry/tables.rs) for sampled activity and the [event timeline](../src/pulse_view.rs) for signal history. Reserve space for real rows before adding a graph.
 
 ```sh
 cargo test --locked --test vfx_parity grid::
 cargo test --locked --lib ui::grid_tests
 cargo test --locked --lib holo::grid
 cargo test --locked --lib holo::kitty::tests
+```
+
+For a full catalog review, run the longer checks separately. They discover channels from the catalog and selections from the place registry.
+
+```sh
+cargo test --locked --test vfx_parity every_theme_keeps_the_catalog_visible -- --ignored --nocapture
+cargo test --locked --lib render_every_instrument_control -- --ignored --nocapture
+cargo test --locked --lib render_every_registered_place -- --ignored --nocapture
 ```
 
 For a manual check, use `cybercenter --demo` and `CYBERCENTER_GPU=off cybercenter --demo`. Switch pages, resize, open Help and close it again. A static image should reappear after an overlay or a resize. A healthy terminal should receive no further image traffic while that image is unchanged.

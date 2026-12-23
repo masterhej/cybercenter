@@ -14,28 +14,96 @@ fn center(buf: &mut Buffer, r: Rect, s: &str, ink: Color) {
     );
 }
 
+pub(super) fn header(buf: &mut Buffer, r: Rect, title: &str, tag: &str) {
+    let line = row(r, 0);
+    theme::fill(buf, line, BAR);
+    let label = theme::trailing(buf, line, tag, bold(MINT));
+    theme::ellipsize(buf, label, title, bold(TEAL));
+}
+
 pub(super) fn code(buf: &mut Buffer, r: Rect, state: &SceneState) {
-    const LINES: [&str; 14] = [
-        "fn trace(stream: &Stream) {",
-        "  let mut span = 0;",
-        "  for event in stream {",
-        "    let t = event.time();",
-        "    span += event.len();",
-        "    if event.is_ready() {",
-        "      emit(t, span);",
-        "      span = 0;",
-        "    }",
-        "  }",
-        "}",
-        "",
-        "// read the next frame",
-        "trace(&stream);",
-    ];
+    let count = if r.width >= 114 {
+        3
+    } else if r.width >= 59 {
+        2
+    } else {
+        1
+    };
+    theme::columns(buf, r, count, state.ascii, |buf, col, i| {
+        let (file, code) = match i {
+            0 => ("trace.rs", TRACE),
+            1 => ("signal.rs", SIGNAL),
+            _ => ("canvas.rs", CANVAS),
+        };
+        let offset = u16::from(count > 1 && col.height >= 7);
+        let tick = state.tick / (18 + 3 * u64::from(i));
+        if offset > 0 {
+            header(
+                buf,
+                col,
+                file,
+                &format!("L{:02}", 1 + tick as usize % code.len()),
+            );
+        }
+        code_window(buf, super::below(col, offset.into()), code, tick);
+    });
+}
+
+const TRACE: &[&str] = &[
+    "fn trace(src: &Stream) {",
+    "  let mut span = 0;",
+    "  for ev in src {",
+    "    let t = ev.time();",
+    "    span += ev.len();",
+    "    if ev.is_ready() {",
+    "      emit(t, span);",
+    "      span = 0;",
+    "    }",
+    "  }",
+    "}",
+    "",
+    "// read the next frame",
+    "trace(&stream);",
+];
+const SIGNAL: &[&str] = &[
+    "fn smooth(xs: &[f32]) {",
+    "  let mut lo = 0.0_f32;",
+    "  let mut hi = 1.0_f32;",
+    "  for &v in xs {",
+    "    lo = lo.min(v);",
+    "    hi = hi.max(v);",
+    "    let d = hi - lo;",
+    "    let x = (v - lo) / d;",
+    "    emit(x);",
+    "  }",
+    "}",
+    "",
+    "// normalize each sample",
+    "smooth(&samples);",
+];
+const CANVAS: &[&str] = &[
+    "fn paint(frame: &mut Frame) {",
+    "  let area = frame.area();",
+    "  let mid = area.height / 2;",
+    "  for x in 0..area.width {",
+    "    let y = sample(x, mid);",
+    "    let p = (x, y);",
+    "    if area.contains(p.into()) {",
+    "      mark(frame, p);",
+    "    }",
+    "  }",
+    "}",
+    "",
+    "// present the signal",
+    "paint(&mut frame);",
+];
+
+fn code_window(buf: &mut Buffer, r: Rect, lines: &[&str], tick: u64) {
     let focus = (r.height / 3).min(4);
     for i in 0..r.height {
         let y = r.y + i;
-        let idx = (i as usize + (state.tick / 18) as usize) % LINES.len();
-        let line = LINES[idx];
+        let idx = (i as usize + tick as usize) % lines.len();
+        let line = lines[idx];
         let ink = if i == focus {
             MINT
         } else if line.starts_with("//") {
@@ -67,7 +135,7 @@ pub(super) fn code(buf: &mut Buffer, r: Rect, state: &SceneState) {
 }
 
 pub(super) fn hex(buf: &mut Buffer, r: Rect, state: &SceneState) {
-    let cols = ((r.width.saturating_sub(7)) / 4).min(16);
+    let cols = r.width.saturating_sub(7) / 4;
     let digits = b" .:-=+*#";
     let marks = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
     let gutter = (r.width.saturating_sub(cols * 4 + 7) / 2).min(3);
@@ -194,7 +262,7 @@ pub(super) fn banners(buf: &mut Buffer, r: Rect, state: &SceneState) {
         (&SLIM, 3, "CONTROL CENTER")
     };
     let width = w * 5 + 4;
-    let sx = (r.width / width).min(4);
+    let sx = (r.width / width).min((r.height / 3).max(1));
     let sy = ((r.height.saturating_sub(2) / 5).max(1)).min(sx);
     let left = r.x + (r.width - width * sx) / 2;
     let caption = u16::from(r.height >= 5 * sy + 2);
@@ -215,42 +283,59 @@ pub(super) fn banners(buf: &mut Buffer, r: Rect, state: &SceneState) {
     }
 }
 
-pub(super) fn manual(buf: &mut Buffer, r: Rect) {
-    let rows = [
-        ("WASD", "Move focus"),
-        ("Enter", "Engage / full"),
-        ("Esc", "Back"),
-        ("Tab", "Next channel"),
-        ("PgUp/Dn", "Page"),
-        ("R", "Replace"),
-        ("G", "Settings"),
-        ("Space", "Pause"),
-        ("X", "Inspector"),
-        ("Z", "Help"),
-        ("QQ", "Quit"),
-    ];
-    theme::fill(buf, row(r, 0), BAR);
-    write(buf, row(r, 0), " CYBERCENTER(1)", bold(TEAL));
-    let col = if r.width >= 24 { 10 } else { 8 };
-    for (i, (key, action)) in rows
-        .iter()
-        .enumerate()
-        .take(r.height.saturating_sub(1) as usize)
-    {
-        let line = row(r, i as u16 + 1);
-        write(buf, line, &format!(" {key}"), bold(MINT));
-        if r.width > col {
-            theme::ellipsize(
-                buf,
-                Rect::new(line.x + col, line.y, line.width - col, 1),
-                action,
-                fg(TEXT),
-            );
-        }
+pub(super) fn manual(buf: &mut Buffer, r: Rect, ascii: bool) {
+    use crate::keymap::{DESK_HELP, MOVE_HELP};
+    if r.width < 73 || r.height < 15 {
+        return quick_keys(buf, r, ascii);
+    }
+    let glossary = r.height >= 23;
+    let extra = if glossary { 8 } else { 0 };
+    let body = Rect {
+        height: r.height - extra,
+        ..r
+    };
+    theme::columns(buf, body, 2, ascii, |buf, col, i| {
+        let (title, keys) = if i == 0 {
+            (" MOVE & FOCUS", MOVE_HELP)
+        } else {
+            (" DASHBOARD", DESK_HELP)
+        };
+        theme::key_table(buf, col, title, keys, false);
+    });
+    if glossary {
+        theme::source_legend(buf, super::below(r, body.height.into()));
     }
 }
 
-pub(super) fn ship(buf: &mut Buffer, r: Rect, state: &SceneState) {
+fn quick_keys(buf: &mut Buffer, r: Rect, ascii: bool) {
+    use crate::keymap::QUICK_HELP;
+    let count = if r.width >= 49 { 2 } else { 1 };
+    let per_col = QUICK_HELP.len().div_ceil(count as usize);
+    theme::columns(buf, r, count, ascii, |buf, col, i| {
+        let start = i as usize * per_col;
+        let title = if i == 0 {
+            " CYBERCENTER(1)"
+        } else {
+            " DESK & LIBRARY"
+        };
+        let keys = &QUICK_HELP[start..QUICK_HELP.len().min(start + per_col)];
+        theme::key_table(buf, col, title, keys, false);
+    });
+}
+
+fn ship_sprite(r: Rect) -> (&'static [&'static str], [u16; 2]) {
+    const CRUISER: &[&str] = &[
+        r"               /\               ",
+        r"              /++\              ",
+        r"          |  /_/\_\  |          ",
+        r"         /| /|[==]|\ |\         ",
+        r"     ___/ |/ |[==]| \| \___     ",
+        r"   _/  _  /  \____/  \  _  \_   ",
+        r"  /   /.\ | + |  | + | /.\   \  ",
+        r" /___/___\|___/  \___|/___\___\ ",
+        r"     \___/    \__/    \___/     ",
+        r"      | |              | |      ",
+    ];
     const LARGE: &[&str] = &[
         r"        /\        ",
         r"    ___/==\___    ",
@@ -260,20 +345,27 @@ pub(super) fn ship(buf: &mut Buffer, r: Rect, state: &SceneState) {
         r"    ||      ||    ",
     ];
     const SMALL: &[&str] = &[r"   /\   ", r"__/==\__", r"\_o__o_/"];
+    if r.height >= 15 && r.width >= 60 {
+        (CRUISER, [7, 24])
+    } else if r.height >= 7 && r.width >= 20 {
+        (LARGE, [4, 12])
+    } else {
+        (SMALL, [2, 5])
+    }
+}
+
+pub(super) fn ship(buf: &mut Buffer, r: Rect, state: &SceneState) {
     if r.height < 3 || r.width < 8 {
         return;
     }
-    let sprite = if r.height >= 7 && r.width >= 20 {
-        LARGE
-    } else {
-        SMALL
-    };
+    let (sprite, thrusters) = ship_sprite(r);
     let span = (usize::from(r.width) - sprite[0].len()) as u64;
     let phase = (state.tick as f32 * 0.032 + (state.seed % 97) as f32).sin();
     let dx = (span as f32 * (0.5 + 0.44 * phase)).round() as u16;
     let dy = (r.height - sprite.len() as u16) / 3;
     let mut star_state = state.seed;
-    for x in 0..r.width {
+    for n in 0..usize::from(r.width) * usize::from(r.height.div_ceil(12)) {
+        let x = (n % usize::from(r.width)) as u16;
         star_state = hash(star_state ^ u64::from(x));
         let velocity = 2 + star_state % 5;
         let y = ((star_state % u64::from(r.height) + state.tick / velocity) % u64::from(r.height))
@@ -296,7 +388,6 @@ pub(super) fn ship(buf: &mut Buffer, r: Rect, state: &SceneState) {
         };
         write(buf, line_area, line, bold(color));
     }
-    let thrusters = if sprite.len() == 6 { [4, 12] } else { [2, 5] };
     for y in dy + sprite.len() as u16..r.height {
         for x in thrusters {
             let hot = (state.tick / 3 + u64::from(x + y)).is_multiple_of(3);
@@ -305,33 +396,6 @@ pub(super) fn ship(buf: &mut Buffer, r: Rect, state: &SceneState) {
                 .set_char(dot)
                 .set_fg(if hot { AMBER } else { TEAL });
         }
-    }
-}
-
-pub(super) fn transfer(buf: &mut Buffer, r: Rect, label: &str, percent: u16, ascii: bool) {
-    if r.width < 16 {
-        write(buf, r, &format!("{label} {percent}%"), fg(TEAL));
-        return;
-    }
-    let ink = if percent >= 80 { AMBER } else { TEAL };
-    write(buf, r, &format!(" {label}"), fg(TEXT));
-    theme::right(buf, r, &format!("{percent:>3}% "), bold(ink));
-    let width = r.width - 15;
-    let length = (u32::from(width) * u32::from(percent) + 50) / 100;
-    let cells = if ascii {
-        ['.', '=', '>']
-    } else {
-        ['·', '▰', '▸']
-    };
-    for i in 0..width {
-        let index = match (u32::from(i) + 1).cmp(&length) {
-            std::cmp::Ordering::Less => 1,
-            std::cmp::Ordering::Equal => 2,
-            std::cmp::Ordering::Greater => 0,
-        };
-        buf[(r.x + 10 + i, r.y)]
-            .set_char(cells[index])
-            .set_fg([EDGE, ink, MINT][index]);
     }
 }
 

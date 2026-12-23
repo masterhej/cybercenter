@@ -911,7 +911,7 @@ pub(super) fn draw_interactive_tasks(
             scene.ascii,
         );
     }
-    if scene.tiled && r.width >= 68 {
+    if crate::holo::grid::native_or_tile(scene) && r.width >= 68 {
         let count = avail.min(sorted.len() - start);
         let meter = Rect::new(r.right() - 37, r.y + 2, 11, count as u16);
         task_bars(

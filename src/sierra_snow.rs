@@ -1068,7 +1068,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         }
         return;
     }
-    if let Some(a) = canvas(r).filter(|_| holo::grid::supports_plot(st)) {
+    if let Some(a) = canvas(r).filter(|_| holo::grid::graphical(st)) {
         header(buf, r, c);
         panel(buf, a, c, st.camera);
         labels(buf, a, c);

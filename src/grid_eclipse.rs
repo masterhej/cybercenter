@@ -1110,7 +1110,7 @@ pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, state: &SceneState, ctrl: Ctr
         ),
         fg(p.text),
     );
-    if let Some(a) = canvas(r).filter(|_| holo::grid::supports_plot(state)) {
+    if let Some(a) = canvas(r).filter(|_| holo::grid::graphical(state)) {
         write(buf, row(r, 2), &summary(c), bold(p.primary));
         panel(buf, a, c, state.camera);
         labels(buf, a, c);
@@ -1191,7 +1191,7 @@ pub fn pick_with_ctrl(rect: Rect, col: u16, row_y: u16, ctrl: Ctrl, tick: u64) -
     )
 }
 pub fn pick(rect: Rect, col: u16, row_y: u16, state: &SceneState) -> Option<Pick> {
-    if !holo::grid::supports_plot(state) {
+    if !holo::grid::graphical(state) {
         return None;
     }
     let ctrl = state

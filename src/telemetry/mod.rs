@@ -3,6 +3,7 @@
 mod charts;
 mod gpu_gfx;
 mod pages;
+pub(crate) mod tables;
 use crate::keymap::WidgetOp;
 use crate::{
     metrics::{Device, Host, Traffic},
@@ -201,7 +202,7 @@ fn amount(v: f64, rate: bool) -> String {
         format!("{n:.0} {}", unit[k])
     }
 }
-fn bytes(v: Option<u64>) -> String {
+pub(crate) fn bytes(v: Option<u64>) -> String {
     v.map_or_else(|| "—".into(), |n| amount(n as f64, false))
 }
 fn rate(v: Option<f64>) -> String {
@@ -223,7 +224,7 @@ fn uptime(secs: u64) -> String {
         format!("{h}h {m:02}m")
     }
 }
-fn gauge(buf: &mut Buffer, r: Rect, ratio: Option<f64>, ink: Color, ascii: bool) {
+pub(crate) fn gauge(buf: &mut Buffer, r: Rect, ratio: Option<f64>, ink: Color, ascii: bool) {
     let Some(f) = ratio else {
         return;
     };
@@ -360,12 +361,15 @@ fn overview(buf: &mut Buffer, r: Rect, h: &Host, ctrl: TelemetryCtrl, s: &SceneS
     }
     memory_and_gpu_overview(buf, ram, h, ctrl, s);
     let flow = rows(area, top + u16::from(area.height >= 22), area.height);
-    let (network, disk) = split(flow, 50);
-    pages::draw_upgraded_io_chart(buf, network, h, Graph::Network, ctrl, s.ascii);
-    pages::draw_upgraded_io_chart(buf, disk, h, Graph::Disk, ctrl, s.ascii);
+    io_history(buf, flow, h, ctrl, s);
     if status == 1 {
         scheduler(buf, row(r, r.height - 1), h);
     }
+}
+fn io_history(buf: &mut Buffer, r: Rect, h: &Host, ctrl: TelemetryCtrl, s: &SceneState) {
+    let (network, disk) = split(r, 50);
+    pages::draw_upgraded_io_chart(buf, network, h, Graph::Network, ctrl, s.ascii);
+    pages::draw_upgraded_io_chart(buf, disk, h, Graph::Disk, ctrl, s.ascii);
 }
 fn memory_and_gpu_overview(
     buf: &mut Buffer,
@@ -862,7 +866,7 @@ fn compact_overview(buf: &mut Buffer, r: Rect, h: &Host, s: &SceneState) {
     let has_gpu = !h.gpus.is_empty() && r.height >= 8;
     let footer_rows = 5 + u16::from(has_gpu);
     section(buf, r, "CPU", &pct(cpu), MINT);
-    let plot_h = r.height.saturating_sub(footer_rows).clamp(1, 5);
+    let plot_h = r.height.saturating_sub(footer_rows).max(1);
     graph(buf, rows(r, 1, plot_h), h, Graph::Cpu, s.ascii);
     let mut y = plot_h + 1;
     let ram = row(r, y);

@@ -388,7 +388,7 @@ fn layer_meter(
 ) -> Rect {
     use crate::holo::{self, grid, stage25d};
     use std::f32::consts::{FRAC_PI_2, TAU};
-    if !st.tiled || body.width < 16 || body.height < 3 {
+    if !grid::native_or_tile(st) || body.width < 16 || body.height < 3 {
         return body;
     }
     let width = (body.width / 4).clamp(5, 22);

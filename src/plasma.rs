@@ -268,7 +268,7 @@ pub fn render(buf: &mut Buffer, rect: Rect, state: &SceneState) {
     }
     let seed = effective_seed(state);
     let time = state.tick as f32 * 0.032;
-    if !holo::grid::supports_plot(state) {
+    if !holo::grid::graphical(state) {
         render_ascii(buf, body, state.plasma_mode, seed, time, state);
         return;
     }

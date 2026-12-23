@@ -1,7 +1,7 @@
 ▌≡ CYBERCENTER ┃ Ocean / Shipping           ▂▃▃▅ 42%  ┃  ◆ DEMO  ┃ 00:00:01 UTC▐
  ┏━━ ▸ [1] OCEAN CARGO RADAR ─────────────────────────────────────── [DEMO] ━━┓
  ┃NORTH SEA / SKAGERRAK | KYSTVERKET / ARCHIVE 2026-12-19                     ┃
- │CARGO + TANKER / 11 SHIPS                                                   │
+ │CARGO + TANKER / 11 SHIPS / Not for navigation.                             │
  │11.8 kt / FRIGG W                                                           │
  │▀▀⢰▄▄▄▄▄▄▄⢤⡤⠄▄▄⡶▄▄▄▄▄▄▄▄⢶⣠▟▀⡳⠦▄▄⣀⣀▖⠤⠤▄▄▄⢶▄▄▄▄⡤⢴⢤⠄▄▄▄▄⡆▀⣀⣀⣀⣀⣀⣀CARGO⣀⣀⣀⣀⣀⣀⣀⡀▀▀│
  │▀▀▐⣠⠔⠖⠂⠒⢒⠒⠒⠒⠒⠒⠒⡗⠒⠒⠒⠒⠒⠒⠒⠠⢼▐▜⠇▜⠤⣄⡘⠶▄▄⣀⣀⣠▄▖⢺⠤⠒⠒⠒⢋⠙⠚⠧⢌⡗⠔⠦▌▀⣉⣉⣉⣉⣉11.8 kt⣉⣉⣉⣉⣉⣉⡁▀▀│
@@ -23,4 +23,4 @@
  2 channels ─p  North Sea / Skagerrak   1/40────────────────────────────────────
  WASD Move  E Engage  / Library  p Places  \ Directory  * Favorite        ▸ RUN
 
-Styled buffer FNV: eb8488e5f6431c97
+Styled buffer FNV: c3780ea7b74d38ea

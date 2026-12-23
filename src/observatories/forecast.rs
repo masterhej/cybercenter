@@ -102,7 +102,7 @@ struct Layout {
 }
 impl Layout {
     fn new(r: Rect, st: &SceneState) -> Option<Self> {
-        if !grid::supports_plot(st) || !grid::fits(r, st) {
+        if !grid::graphical(st) || !grid::fits(r, st) {
             return None;
         }
         let rows = if r.height >= 10 { 3 } else { 2 };

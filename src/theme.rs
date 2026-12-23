@@ -230,6 +230,107 @@ pub fn right(buf: &mut Buffer, area: Rect, text: &str, style: Style) {
     }
 }
 
+/// Keep related records in reading order and give the remainder columns
+/// to the first lanes. The separator lives outside both content rectangles.
+pub(crate) fn columns(
+    buf: &mut Buffer,
+    r: Rect,
+    count: u16,
+    ascii: bool,
+    mut paint: impl FnMut(&mut Buffer, Rect, u16),
+) {
+    let count = count.clamp(1, (r.width.saturating_add(3) / 4).max(1));
+    let total = r.width.saturating_sub((count - 1) * 3);
+    let mut x = r.x;
+    for i in 0..count {
+        let width = total / count + u16::from(i < total % count);
+        let column = Rect::new(x, r.y, width, r.height);
+        if i > 0 {
+            let ch = if ascii { '|' } else { '│' };
+            for y in r.y..r.bottom() {
+                buf[(x - 2, y)].set_char(ch).set_fg(EDGE);
+            }
+        }
+        paint(buf, column, i);
+        x = column.right().saturating_add(3);
+    }
+}
+
+/// Keep the Manual and the contextual Help overlay aligned. Leave room
+/// for the widest key name, with shorter labels in a compact column.
+pub(crate) fn key_table(
+    buf: &mut Buffer,
+    r: Rect,
+    title: &str,
+    keys: &[(&str, impl AsRef<str>)],
+    active: bool,
+) {
+    let heading = row(r, 0);
+    fill(buf, heading, BAR);
+    ellipsize(buf, heading, title, bold(if active { MINT } else { TEAL }));
+    let rows = usize::from(r.height.saturating_sub(1));
+    let keys = &keys[..keys.len().min(rows)];
+    let longest = keys
+        .iter()
+        .map(|(key, _)| Span::raw(*key).width())
+        .max()
+        .unwrap_or(0);
+    let split = (longest as u16 + 1).max((r.width / 3).clamp(8, 14));
+    for (i, (key, action)) in keys.iter().enumerate() {
+        let y = 1 + i * (rows - 1) / (keys.len() - 1).max(1);
+        let line = row(r, y as u16);
+        ellipsize(buf, line, key, bold(MINT));
+        if line.width > split {
+            let desc = Rect::new(line.x + split, line.y, line.width - split, 1);
+            ellipsize(buf, desc, action.as_ref(), fg(TEXT));
+        }
+    }
+}
+
+pub(crate) fn source_legend(buf: &mut Buffer, area: Rect) {
+    const STATUS: [(&str, &str, &str); 7] = [
+        (
+            "LIVE",
+            "Current feed",
+            "Latest measurement from the configured source",
+        ),
+        (
+            "ARCHIVE",
+            "Recorded observations",
+            "Recorded observations available for playback",
+        ),
+        (
+            "DEMO",
+            "Offline example",
+            "Offline example for exploring the channel",
+        ),
+        (
+            "SIM",
+            "Simulated reading",
+            "Simulated measurement from the instrument",
+        ),
+        (
+            "WAIT",
+            "No reading yet",
+            "Waiting for the first reading from this source",
+        ),
+        (
+            "CACHED",
+            "Last available reading",
+            "Showing the last reading while updates are unavailable",
+        ),
+        (
+            "ERROR",
+            "Source unavailable",
+            "Source unavailable. Press X for details",
+        ),
+    ];
+    let rows =
+        STATUS.map(|(label, short, long)| (label, if area.width >= 70 { long } else { short }));
+    key_table(buf, area, "SOURCE STATUS", &rows, false);
+    right(buf, row(area, 0), "X  INSPECT ", bold(MINT));
+}
+
 pub fn row(area: Rect, y: u16) -> Rect {
     Rect::new(
         area.x,

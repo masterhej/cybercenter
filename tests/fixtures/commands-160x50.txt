@@ -3,16 +3,16 @@
  │                       │ ┃⢰⠒⠂▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀⢀⣀⣀⡀▖▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀▀▀▘▀▀▀⠐⠒⡆┃ │ CPU                          31.3% │
  │▸Home                H │ │⠈▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⠒▀⠉⠉⠉⣉⣉▀⣒⣦⣄⣀⡀▄▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⠁│ │ 100 ⠁ ⠁ ⠁⠁⠁ ⠁ ⠁ ⠁ ⠁⠁⠁ ⠁⠈⠁ ⠁ ⠉ ⠁ ⠁⠈ │
  │ Favorites      ┌ [Tab] COMMANDS | CONFIGURATIONS ───────────────────────────────────────────────────────────────────────────── 13 matches ┐⠁   ⠈    ⠈    ⠈ │
- │ All channels   │                                                                                                                          │⠁⠄ ⠄⠈⡤⠤⠒⠒⠤⢄⣀⣀⡀⠈ │
- │ Search library │  ~ channel▏                                                                                                              │⠒⠒⠒⠒⠊ ⠅⠅⠅⠅⢐ ⢕⠈⠒ │
- │ Saved desks    │                                                                                                                          │⠤⠤⠔⠒⠒⠒⠒⠒⠢⠤⠤⠤⠤⠒⠢ │
- │                │   Channel library                                                                                                     /  │······    43.3% │
- │ TOPICS ────────│   Favorite channel                                                                                                    *  │···  39%  V:50% │
- │ Weather & Clima│   Add all missing channels to desk                                                                                       │↓1.5M/s ↑425K/s │
- │ Ocean          │ ▸ Inspect channel source                                                                                              X  │ R31M/s W5.7M/s │
- │ Rivers, Lakes &│   Next channel page                                                                                                PgDn  │      Load 2.82 │
- │ Earth & Physics│   Previous channel page                                                                                            PgUp  │                │
- │ Space          │   Lakes & channels                                                                                           Collection  │                │
+ │ All channels   │                                                                                                                          │⠁   ⠈    ⠈    ⠈ │
+ │ Search library │  ~ channel▏                                                                                                              │⠁⠄ ⠄⠈⡠⠤⠒⠒⠤⢄⠄⢀⠄⠈ │
+ │ Saved desks    │                                                                                                                          │⣀⣀⣀⡠⠔⠁⠅⠅ ⠅⢐⠉⠁⠙⢆ │
+ │                │   Channel library                                                                                                     /  │⠅⢕⢐⢐⠈⠅⠅⠅ ⠅⢐⢕ ⢕⢕ │
+ │ TOPICS ────────│   Favorite channel                                                                                                    *  │⠔⠒⠒⠒⠉⠉⠉⠑⠒⠒⠢⠔⠒⠒⠒ │
+ │ Weather & Clima│   Add all missing channels to desk                                                                                       │······    43.3% │
+ │ Ocean          │ ▸ Inspect channel source                                                                                              X  │···  39%  V:50% │
+ │ Rivers, Lakes &│   Next channel page                                                                                                PgDn  │↓1.5M/s ↑425K/s │
+ │ Earth & Physics│   Previous channel page                                                                                            PgUp  │ R31M/s W5.7M/s │
+ │ Space          │   Lakes & channels                                                                                           Collection  │      Load 2.82 │
  │ Logistics      │   WATERWAY LEVELS                                                                                               Channel  │────────────────┘
  │ Energy & Market│   GREAT LAKES STORM REPLAY                                                                                      Channel  │
  │ World & Society│   GREAT LAKES ICE                                                                                               Channel  │────────── DEMO ┐
@@ -49,4 +49,4 @@
  6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  WASD Move  E Full  / Library  p Places  \ Directory  * Favorite  H Home  R Replace  G Config  V Layout  C Theme  ~ Cmds  Z Help  QQ Quit                 ▸ RUN
 
-Styled buffer FNV: d78e75cb3c8954bb
+Styled buffer FNV: 167464b8d3697579

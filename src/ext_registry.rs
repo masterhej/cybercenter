@@ -88,7 +88,7 @@ feeds! {
 }
 
 pub(crate) fn render(buf: &mut Buffer, r: Rect, kind: Kind, st: &SceneState) {
-    if st.tiled && !st.demo && crate::holo::grid::standby::extension(buf, r, kind, st) {
+    if !st.demo && crate::holo::grid::standby::extension(buf, r, kind, st) {
         return;
     }
     match kind {

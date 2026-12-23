@@ -714,7 +714,7 @@ fn state(st: &SceneState) -> Ctrl {
         .resolved(st.tick)
 }
 fn canvas(r: Rect, st: &SceneState) -> Option<Rect> {
-    (r.width >= 88 && r.height >= 25 && holo::grid::supports_plot(st))
+    (r.width >= 88 && r.height >= 25 && holo::grid::graphical(st))
         .then(|| Rect::new(r.x, r.y + 3, r.width, r.height - 4))
 }
 fn label(buf: &mut Buffer, a: Rect, (u, v): Pt, s: &str, style: Style) {

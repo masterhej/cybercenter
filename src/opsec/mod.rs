@@ -369,7 +369,7 @@ pub fn present_pixel_view<F>(
         body.width.min(LIMIT as u16),
         body.height.min(LIMIT as u16),
     );
-    if holo::grid::supports_plot(state) {
+    if holo::grid::graphical(state) {
         let pal = theme::pal();
         let sig = sig_hash(&[
             701,

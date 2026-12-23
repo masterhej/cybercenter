@@ -1,5 +1,5 @@
 use crate::{
-    holo::{self, kitty},
+    holo,
     polar_ice_ctrl::{IceCtrl, Pick},
     polar_ice_data::{DATES, Extent, IceCell, maps, series},
     polar_ice_gpu as gpu,
@@ -21,7 +21,7 @@ fn area(r: Rect) -> Option<Rect> {
 
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
     let a = holo::grid::bounds(r, st, area(r))?;
-    if !a.contains((x, y).into()) || (!st.tiled && !kitty::runtime_caps().enabled()) {
+    if !a.contains((x, y).into()) {
         return None;
     }
     let l = control(st);
@@ -225,9 +225,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         );
     }
     write(buf, row(r, 1), &format!(" {}", map_label(l)), fg(MUTED));
-    let Some(plot) =
-        holo::grid::Plot::instrument(r, st, area(r)).filter(|_| st.tiled || kitty::is_active())
-    else {
+    let Some(plot) = holo::grid::Plot::instrument(r, st, area(r)) else {
         compact(buf, r, l, st.tick);
         return;
     };

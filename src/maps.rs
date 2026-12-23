@@ -619,13 +619,17 @@ fn detail_width(side: bool, abridged: bool, orbital_view: bool, body: Rect) -> u
     }
 }
 
-/// A list is still a list on the wall. Use the free columns for the
-/// selected target and keep row hits and map picks disjoint.
+/// Preserve the full coordinate columns when they fit next to a map.
+/// Drawing, row hits and map picks must all use the same split.
 pub(crate) fn list_layout(area: Rect, state: &SceneState) -> Option<(Rect, Rect)> {
-    if !state.tiled || area.width < 16 || area.height < 3 {
+    if !crate::holo::grid::graphical(state) || area.width < 16 || area.height < 3 {
         return None;
     }
-    let split = (area.width / 2).clamp(20, 48).min(area.width - 7);
+    let split = if area.width >= 72 {
+        50
+    } else {
+        (area.width / 2).max(20).min(area.width - 7)
+    };
     let list = Rect::new(area.x, area.y + 1, split, area.height - 1);
     let map = Rect::new(
         list.right() + 1,

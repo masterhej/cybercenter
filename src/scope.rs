@@ -745,11 +745,7 @@ fn draw_lane(buf: &mut Buffer, r: Rect, i: usize, lane: &Lane, state: &SceneStat
     let (rms, peak) = lane.meters();
     let (gain, fits) = lane_header(buf, r, label, lane, peak, color);
     if !matches!(lane.status, "LIVE" | "DEMO") {
-        if state.tiled {
-            return idle_lane(buf, r, label, lane, color, fits);
-        }
-        write(buf, row(r, 1), lane.status, fg(MUTED));
-        return;
+        return idle_lane(buf, r, label, lane, color, fits);
     }
     let wave = Rect::new(
         r.x,

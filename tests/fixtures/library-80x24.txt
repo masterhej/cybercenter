@@ -9,7 +9,7 @@
 │   OCEAN CARGO RADAR  MIXED │  Lead channel   /   OCEAN CARGO RADAR
 │   CANALS           ARCHIVE │ ┌ PREVIEW ──────────────────────── DEMO PREVIEW ┐
 │   CONTAINERS       ARCHIVE │ │ARCHIVE NORTH SEA / SKAGERRAK                  │
-│   OCEAN SECTIONS   ARCHIVE │ │CARGO + TANKER / 11 SHIPS                      │
+│   OCEAN SECTIONS   ARCHIVE │ │CARGO + TANKER / 11 SHIPS / Not for navigation.│
 │   BARGE PASSAGES   ARCHIVE │ │11.8 kt / FRIGG W                              │
 │   FINNISH PORTS    ARCHIVE │ │▀⢀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⣀⡀⣀⣀⣀⣀⣀⣀⣀⣀⣀⢀⣀⣀⣀⣀⡀▀▀▀▀▀▀▀▀▀▀▀▀▀│
 │   PORT PARTNERS    ARCHIVE │ │▀▐▀⢀▀▐⠻▘▀▀▀▀▀⢀⡴⠚⠦⠆▜⠒⢄⠋▄▄▐▌▄⠰⣦▗⢀⡀▐▌⠤⠤⠤CARGO⠤⠤⠤⠄▀│
@@ -23,4 +23,4 @@
  Tab   58 places    /    Sandettie Lightship   WAVE WATCH
  Enter Open collection   Tab Places   Esc Close
 
-Styled buffer FNV: 78d71586af31cb04
+Styled buffer FNV: 25e47f84bc5938d5

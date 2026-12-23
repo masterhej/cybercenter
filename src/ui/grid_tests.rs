@@ -74,12 +74,26 @@ fn list_comparison_and_detail_tabs_keep_a_grid_plot() {
         }
     }
     assert_eq!(count, kinds.len());
+    st.screen = Screen::Fullscreen;
+    for kind in kinds {
+        st.selected = st.config.dashboards[0].index_of(kind).unwrap();
+        for size in [(80, 24), (112, 32)] {
+            st.nav.screen_area = Rect::new(0, 0, size.0, size.1);
+            check_instrument(&st);
+        }
+    }
     kitty::cleanup_on_exit(&mut std::io::sink());
     kitty::set_runtime_caps(GpuCaps::default());
 }
 
 #[test]
 fn compact_archive_picks_are_projected_into_the_rendered_area() {
+    for screen in [Screen::Dashboard, Screen::Fullscreen] {
+        check_archive_picks(screen);
+    }
+}
+
+fn check_archive_picks(screen: Screen) {
     use Kind::*;
     let kinds = [
         PolarIce,
@@ -98,16 +112,18 @@ fn compact_archive_picks_are_projected_into_the_rendered_area() {
         Supernova,
     ];
     let mut st = wall(&kinds[..6]);
+    st.screen = screen;
     let empty = Sources::new();
     let r = Rect::new(9, 5, 41, 13);
     for kind in kinds {
         st.selected = st.config.dashboards[0].index_of(kind).unwrap();
         let widget = st.widget();
         let data = instance_snapshots(&st, st.selected, &empty);
-        let sc = scene(&st, widget, &data);
         for caps in [GpuCaps::default(), NATIVE] {
             kitty::set_runtime_caps(caps);
             holo::begin_frame(caps, false, false, false);
+            let mut sc = scene(&st, widget, &data);
+            fit_pane(&mut sc, kind, r);
             scenes::render(&mut ratatui::buffer::Buffer::empty(r), r, kind, &sc);
             let plot = holo::skip_rects(|rs| {
                 assert_eq!(rs.len(), 1, "{kind:?}");
@@ -472,4 +488,121 @@ fn a_live_location_never_borrows_the_demo_while_waiting() {
             );
         }
     }
+}
+
+fn check_instrument(st: &ViewState) {
+    // Force fresh transmissions. On a cache hit unchanged images intentionally
+    // stay in the terminal and only the text is sent.
+    kitty::cleanup_on_exit(&mut std::io::sink());
+    kitty::set_runtime_caps(GpuCaps {
+        cell_w: 4,
+        cell_h: 8,
+        ..NATIVE
+    });
+    let size = st.nav.screen_area;
+    let mut term = Terminal::new(TestBackend::new(size.width, size.height)).unwrap();
+    let mut hits = HitMap::default();
+    term.draw(|f| draw_with_fx(f, st, &Sources::new(), &mut hits, None))
+        .unwrap();
+    let pane = hits
+        .regions
+        .iter()
+        .flatten()
+        .find(|h| h.target == HitTarget::Pane(st.selected))
+        .unwrap()
+        .rect;
+    let kind = st.widget().kind;
+    let mut wire = Vec::new();
+    kitty::flush_pending(&mut wire).unwrap();
+    assert!(!wire.is_empty(), "{kind:?} {size:?}");
+    holo::skip_rects(|plots| {
+        assert!(!plots.is_empty(), "{kind:?} {size:?}");
+        for &plot in plots {
+            assert_eq!(pane.intersection(plot), plot, "{kind:?} {size:?}");
+        }
+    });
+}
+
+#[test]
+#[ignore = "render the interactive catalog after each control change"]
+fn render_every_instrument_control() {
+    let mut frames = 0;
+    for &kind in crate::catalog::PANELS {
+        if !kind.is_interactive() || kind == Kind::Matrix {
+            continue;
+        }
+        let keys = crate::keymap::widget_keys(kind);
+        for (key, op, steps) in [
+            (keys.tab, WidgetOp::Tab(1), 6),
+            (keys.view, WidgetOp::View, 2),
+            (keys.item, WidgetOp::Item(1), 1),
+            (keys.verb, WidgetOp::Verb, 1),
+            (keys.tour, WidgetOp::Tour, 1),
+            (keys.zoom, WidgetOp::Zoom(1), 1),
+        ] {
+            if key.is_none() {
+                continue;
+            }
+            let mut st = wall(&[kind, Kind::Matrix]);
+            for _ in 0..steps {
+                st.track(&Sources::new(), op);
+                for (w, h, screen) in [
+                    (40, 13, Screen::Dashboard),
+                    (80, 24, Screen::Fullscreen),
+                    (112, 32, Screen::Fullscreen),
+                ] {
+                    st.screen = screen;
+                    st.nav.screen_area = Rect::new(0, 0, w, h);
+                    check_instrument(&st);
+                    frames += 1;
+                }
+            }
+        }
+    }
+    kitty::cleanup_on_exit(&mut std::io::sink());
+    kitty::set_runtime_caps(GpuCaps::default());
+    println!("Rendered {frames} instrument frames");
+}
+
+#[test]
+fn tracker_rows_and_map_use_disjoint_click_targets() {
+    let empty = Sources::new();
+    kitty::set_runtime_caps(NATIVE);
+    for (kind, steps) in [(Kind::Flights, 1), (Kind::Satellites, 2)] {
+        let mut st = wall(&[kind, Kind::Matrix]);
+        st.screen = Screen::Fullscreen;
+        for _ in 0..steps {
+            st.track(&empty, WidgetOp::View);
+        }
+        let data = instance_snapshots(&st, st.selected, &empty);
+        let widget = st.widget();
+        for width in [38, 76, 108] {
+            let area = Rect::new(2, 2, width, 19);
+            let mut sc = scene(&st, widget, &data);
+            fit_pane(&mut sc, kind, area);
+            holo::begin_frame(NATIVE, false, false, false);
+            let mut buf = ratatui::buffer::Buffer::empty(area);
+            scenes::render(&mut buf, area, kind, &sc);
+            let map = holo::skip_rects(|rs| rs[0]);
+            let (_, items) = scenes::tracked_list_hits(area, kind, &sc);
+            assert!(!items.is_empty());
+            for (line, _) in items {
+                assert!(!map.intersects(line));
+                assert!(line.positions().any(|p| !buf[p].symbol().trim().is_empty()));
+            }
+            assert!(
+                map.positions().any(|p| matches!(
+                    find_map_pick(&st, widget, &data, area, p.x, p.y),
+                    MapPick::Tracked(_)
+                )),
+                "{kind:?} {map:?}"
+            );
+            if width >= 76 {
+                let text: String = buf.content.iter().map(|c| c.symbol()).collect();
+                assert!(text.contains("LAT") && text.contains("LON"));
+            }
+        }
+    }
+    kitty::cleanup_on_exit(&mut std::io::sink());
+    kitty::set_runtime_caps(GpuCaps::default());
 }

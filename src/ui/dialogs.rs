@@ -609,116 +609,59 @@ pub(super) fn help(frame: &mut Frame, state: &ViewState) -> Rect {
     };
     let inner = theme::dialog(frame, frame.area(), size, "KEYBOARD SHORTCUTS", tag);
     let inner = inset(inner, 1, 0);
-    if inner.width < 24 || inner.height < 6 {
+    if inner.width < 18 || inner.height < 3 {
+        hint(frame, inner, "Esc Back");
         return outer;
     }
-    let widget_rows = crate::keymap::help_from_keys(crate::keymap::active_widget_keys(state));
-    let widget_title = format!("THIS WIDGET: {}", state.widget().kind.title());
-    let move_rows: &[(&str, &str)] = &[
-        ("WASD / ↑↓←→", "Move highlight / widget"),
-        ("E / Enter", "Engage / Fullscreen"),
-        ("Esc", "Exit mode or overlay"),
-        ("Backspace", "Previous wall"),
-        ("H", "Home"),
-        ("\\", "Toggle directory"),
-        ("/", "Search library"),
-        ("p", "Places and stations"),
-        ("*", "Toggle favorite"),
-        ("Shift+Arrows", "Reorder widget slot"),
-        ("Tab / S-Tab", "Next / prev channel"),
-        ("PgUp / PgDn", "Prev / next page"),
-        ("1–6", "Focus numbered pane"),
-        ("Mouse", "Click · 2x Full · Drag"),
-    ];
-    let desk_rows: &[(&str, &str)] = &[
-        ("R", "Replace or save as desk"),
-        ("G", "Config (this widget)"),
-        ("V", "Cycle layout (Mainframe)"),
-        ("T", "Auto-rotate (Mainframe)"),
-        ("C", "Cycle phosphor theme"),
-        ("X", "Inspect data source"),
-        ("~ / Ctrl+K", "Commands & Config"),
-        ("Space", "Pause / resume motion"),
-        ("[ / ] / F1–12", "Switch dashboard"),
-        ("Z / ?", "Keyboard shortcuts"),
-        ("QQ / Ctrl+Q", "Quit safely"),
-    ];
-    if inner.width >= 84 {
-        let col_w = (inner.width.saturating_sub(4)) / 3;
-        let c0 = Rect::new(inner.x, inner.y + 1, col_w, inner.height.saturating_sub(2));
-        let c1 = Rect::new(
-            inner.x + col_w + 2,
-            inner.y + 1,
-            col_w,
-            inner.height.saturating_sub(2),
-        );
-        let c2 = Rect::new(
-            inner.x + (col_w + 2) * 2,
-            inner.y + 1,
-            inner.width.saturating_sub((col_w + 2) * 2),
-            inner.height.saturating_sub(2),
-        );
-        let active = state.is_widget_active();
-        draw_help_col(frame, c0, "MOVE & FOCUS", !active, move_rows);
-        draw_help_col(frame, c1, "DASHBOARD", !active, desk_rows);
-        draw_help_owned_col(frame, c2, &widget_title, active, &widget_rows);
+    let body = Rect {
+        height: inner.height - 1,
+        ..inner
+    };
+    shortcut_columns(frame.buffer_mut(), body, state);
+    let footer = if inner.width >= 64 {
+        "~ Commands for CRT / Usage HUD / ASCII / Reduced color   Esc Back"
+    } else if inner.width >= 24 {
+        "~ Commands     Esc Back"
     } else {
-        draw_help_col(frame, inner, "MOVE & DASHBOARD", true, move_rows);
-    }
-    hint(
-        frame,
-        inner,
-        "~ Commands for CRT / Usage HUD / ASCII / Reduced color   Esc Back",
-    );
+        "Esc Back"
+    };
+    hint(frame, inner, footer);
     outer
 }
 
-fn draw_help_col(
-    frame: &mut Frame,
-    area: Rect,
-    title: &str,
-    highlight: bool,
-    rows: &[(&str, &str)],
-) {
-    let owned: Vec<_> = rows.iter().map(|&(k, d)| (k, d.to_string())).collect();
-    draw_help_owned_col(frame, area, title, highlight, &owned);
-}
-
-fn draw_help_owned_col(
-    frame: &mut Frame,
-    area: Rect,
-    title: &str,
-    highlight: bool,
-    rows: &[(&str, String)],
-) {
-    let buf = frame.buffer_mut();
-    theme::ellipsize(
-        buf,
-        row(area, 0),
-        title,
-        if highlight { bold(MINT) } else { bold(TEAL) },
-    );
-    for (i, (key, action)) in rows.iter().enumerate() {
-        let y = i as u16 + 2;
-        if y >= area.height {
-            break;
+fn shortcut_columns(buf: &mut ratatui::buffer::Buffer, body: Rect, state: &ViewState) {
+    use crate::keymap::{self, DESK_HELP, MOVE_HELP, QUICK_HELP};
+    let widget = keymap::help_from_keys(keymap::active_widget_keys(state));
+    let title = state.widget().kind.title();
+    let active = state.is_widget_active();
+    let count = match body.width {
+        111.. => 3,
+        49.. => 2,
+        _ => 1,
+    };
+    let (nav, desk) = if body.width >= 73 {
+        (MOVE_HELP, DESK_HELP)
+    } else {
+        QUICK_HELP.split_at(QUICK_HELP.len().div_ceil(2))
+    };
+    theme::columns(buf, body, count, state.ascii, |buf, col, i| {
+        if count >= 2 && i == 0 {
+            theme::key_table(buf, col, "MOVE & FOCUS", nav, !active);
+        } else if count == 3 && i == 1 {
+            theme::key_table(buf, col, "DASHBOARD", desk, !active);
+        } else {
+            let height = col.height.min(widget.len() as u16 + 1);
+            theme::key_table(buf, Rect { height, ..col }, title, &widget, active);
+            let rest = Rect::new(col.x, col.y + height, col.width, col.height - height);
+            if count == 1 {
+                theme::key_table(buf, rest, "QUICK KEYS", QUICK_HELP, !active);
+            } else if count == 2 {
+                theme::key_table(buf, rest, "DASHBOARD", desk, !active);
+            } else if rest.height >= 8 {
+                theme::source_legend(buf, rest);
+            }
         }
-        let line = row(area, y);
-        let kwidth = 13u16.min(line.width);
-        theme::ellipsize(
-            buf,
-            Rect {
-                width: kwidth,
-                ..line
-            },
-            key,
-            bold(TEAL),
-        );
-        if line.width > kwidth + 1 {
-            let desc = Rect::new(line.x + kwidth + 1, line.y, line.width - kwidth - 1, 1);
-            theme::ellipsize(buf, desc, action, fg(TEXT));
-        }
-    }
+    });
 }
 
 #[cfg(test)]

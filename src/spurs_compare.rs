@@ -5,7 +5,7 @@ use crate::{
         cache::{self, BackdropKey},
         color_rgb,
         fb::PixelFb,
-        kitty, stage25d,
+        stage25d,
     },
     keymap::WidgetOp,
     providers::{DrifterFix, DrifterTrack, drifters_reference_2012},
@@ -566,9 +566,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState, c: Ctrl) {
         &format!(" {} 2012 / BUOY {} / NOAA ARCHIVE [{mode}]", date(d), t.id),
         fg(MUTED),
     );
-    if let Some(plot) =
-        holo::grid::Plot::instrument(r, st, area(r)).filter(|_| st.tiled || kitty::is_active())
-    {
+    if let Some(plot) = holo::grid::Plot::instrument(r, st, area(r)) {
         plot_currents(buf, plot.area, t, c, d, p);
         if let Some(info) = plot.summary {
             return holo::grid::readings(
@@ -616,7 +614,7 @@ fn at(p: Pt) -> Option<Pick> {
 }
 pub(crate) fn pick(r: Rect, x: u16, y: u16, st: &SceneState) -> Option<Pick> {
     let a = holo::grid::bounds(r, st, area(r))?;
-    if !(st.tiled || kitty::runtime_caps().enabled()) || !a.contains((x, y).into()) {
+    if !a.contains((x, y).into()) {
         return None;
     }
     at((

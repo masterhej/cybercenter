@@ -1195,7 +1195,7 @@ pub fn render_with_ctrl(buf: &mut Buffer, r: Rect, st: &SceneState, ctrl: Ctrl) 
         return;
     }
     header(buf, r, c);
-    let area = canvas(r).filter(|_| holo::grid::supports_plot(st));
+    let area = canvas(r).filter(|_| holo::grid::graphical(st));
     LAST_VIEW.set(Some((r, area.map(|_| st.camera))));
     if let Some(a) = area {
         panel(buf, a, c, st.camera, false);
@@ -1276,7 +1276,7 @@ pub fn pick_with_ctrl(r: Rect, col: u16, row_y: u16, ctrl: Ctrl, tick: u64) -> O
     pick_at(r, col, row_y, ctrl.resolved(tick), cam)
 }
 pub fn pick(r: Rect, col: u16, row_y: u16, st: &SceneState) -> Option<Pick> {
-    if !holo::grid::supports_plot(st) {
+    if !holo::grid::graphical(st) {
         return None;
     }
     let ctrl = st

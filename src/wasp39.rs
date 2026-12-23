@@ -839,7 +839,7 @@ pub(crate) fn render(buf: &mut Buffer, r: Rect, st: &SceneState) {
         }
         return;
     }
-    let Some(a) = canvas(r).filter(|_| holo::grid::supports_plot(st)) else {
+    let Some(a) = canvas(r).filter(|_| holo::grid::graphical(st)) else {
         compact(buf, r, c);
         return;
     };
