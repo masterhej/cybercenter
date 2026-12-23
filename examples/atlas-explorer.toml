@@ -1,0 +1,397 @@
+# cybercenter --demo --config examples/atlas-explorer.toml
+# Use [ and ] to move between the five desks.
+version = 3
+theme = "phosphor_mint"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = true
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "explorer-overview"
+name = "Across the atlas"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "explorer-daylight"
+kind = "daylight"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-merger_waves"
+kind = "merger_waves"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-atomic_lines"
+kind = "atomic_lines"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-guest_nights"
+kind = "guest_nights"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-pacific_bands"
+kind = "pacific_bands"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-city_growth"
+kind = "city_growth"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards]]
+id = "explorer-water"
+name = "Water and ice"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "explorer-glacier_balance"
+kind = "glacier_balance"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-groundwater"
+kind = "groundwater"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-ocean_sections"
+kind = "ocean_sections"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-ocean_production"
+kind = "ocean_production"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-particle_flux"
+kind = "particle_flux"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-safe_water"
+kind = "safe_water"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards]]
+id = "explorer-cities"
+name = "Life in cities"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "explorer-rail_volumes"
+kind = "rail_volumes"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-travel_modes"
+kind = "travel_modes"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-freight_modes"
+kind = "freight_modes"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-population_flows"
+kind = "population_flows"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-digital_access"
+kind = "digital_access"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-home_heating"
+kind = "home_heating"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards]]
+id = "explorer-food"
+name = "Food and livelihoods"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "explorer-commodity_prices"
+kind = "commodity_prices"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-farm_inputs"
+kind = "farm_inputs"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-nutrition"
+kind = "nutrition"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-income_shares"
+kind = "income_shares"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-bank_access"
+kind = "bank_access"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-employment"
+kind = "employment"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards]]
+id = "explorer-trade"
+name = "Trade and resources"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "explorer-material_cycles"
+kind = "material_cycles"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-goods_trade"
+kind = "goods_trade"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-resource_rents"
+kind = "resource_rents"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-public_finance"
+kind = "public_finance"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-income_finance"
+kind = "income_finance"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "explorer-energy_balance"
+kind = "energy_balance"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

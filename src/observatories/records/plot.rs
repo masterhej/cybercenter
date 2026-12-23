@@ -81,6 +81,11 @@ impl View {
 
     fn ink(&self, j: usize, u: f32) -> Ink {
         let k = inks();
+        if self.page.shape == Shape::Lines {
+            let x = &self.page.x;
+            let left = x[self.window.start];
+            return Self::spectral_color(left + u as f64 * (x[self.window.end - 1] - left));
+        }
         if self.page.shape == Shape::Prism {
             let wheel = [k.violet, k.blue, k.cool, k.primary, k.warm, k.alert];
             let t = u * 5.;
@@ -114,6 +119,12 @@ impl View {
         }
         if !self.page.points.is_empty() {
             return self.pick_model((x, y));
+        }
+        if matches!(
+            self.page.shape,
+            Shape::Seasons | Shape::Chirp | Shape::Lines
+        ) {
+            return self.surface_pick((x, y)).map(|i| (self.s.field, i));
         }
         if self.page.shape == Shape::Compass {
             return self.pick_wave((x, y));
@@ -158,6 +169,8 @@ impl View {
         if !self.s.flat {
             match self.page.shape {
                 Shape::Compass => self.compass(f),
+                Shape::Chirp | Shape::Seasons => self.waterfall(f),
+                Shape::Lines => self.spectroscope(f),
                 Shape::Radar | Shape::Fault => self.model(f),
                 _ => self.relief(f),
             }
@@ -178,21 +191,7 @@ impl View {
     }
     fn relief(&self, f: &mut PixelFb) {
         let k = inks();
-        let stage = self.stage;
-        for i in 0..=12 {
-            let x = 4.9 * (i as f32 / 12. - 0.5);
-            line(f, stage.at(x, 0., -1.), stage.at(x, 0., 1.), k.edge, 0.39)
-        }
-        for i in 0..=6 {
-            let z = i as f32 / 3. - 1.;
-            line(
-                f,
-                stage.at(-2.45, 0., z),
-                stage.at(2.45, 0., z),
-                k.grid,
-                0.72,
-            )
-        }
+        self.grid(f);
         for j in 0..self.count() {
             self.curtain(f, j)
         }
@@ -282,6 +281,10 @@ impl View {
         }
     }
     fn curve(&self, f: &mut PixelFb, j: usize, p: Pane, focused: bool) {
+        if self.page.shape == Shape::Lines {
+            self.stems(f, p);
+            return;
+        }
         let floor = 1. - self.scales[j].zero();
         let mut prev = None;
         let bars = self.page.shape == Shape::Volume;
@@ -316,14 +319,28 @@ impl View {
         let full = Scale(x[0], x[x.len() - 1]);
         STRIP.fill(f, k.bed, 1.);
         let n = (f.w * 9 / 10).max(2);
-        for i in 0..n {
-            let u = chart::position(i, n);
-            let sample = self.page.nearest(full.0 + u as f64 * (full.1 - full.0));
-            if let Some(v) = data[sample] {
-                let ink = self.ink(self.s.field, u);
-                let strength = 0.18 + 0.8 * bounds.normal(v);
-                let color = lerp_rgb(k.grid, ink, strength);
-                line(f, STRIP.pt(u, 0.12), STRIP.pt(u, 0.88), color, 0.72)
+        if self.page.shape == Shape::Lines {
+            for (i, &wave) in x.iter().enumerate() {
+                let u = full.normal(wave);
+                let ink = Self::spectral_color(wave);
+                line(
+                    f,
+                    STRIP.pt(u, 0.05),
+                    STRIP.pt(u, 0.95),
+                    ink,
+                    0.4 + 0.6 * bounds.normal(data[i].unwrap_or_default()),
+                );
+            }
+        } else {
+            for i in 0..n {
+                let u = chart::position(i, n);
+                let sample = self.page.nearest(full.0 + u as f64 * (full.1 - full.0));
+                if let Some(v) = data[sample] {
+                    let ink = self.ink(self.s.field, u);
+                    let strength = 0.18 + 0.8 * bounds.normal(v);
+                    let color = lerp_rgb(k.grid, ink, strength);
+                    line(f, STRIP.pt(u, 0.12), STRIP.pt(u, 0.88), color, 0.72)
+                }
             }
         }
         let left = full.normal(x[self.window.start]);
@@ -340,12 +357,33 @@ impl View {
         );
         chart::cursor(f, STRIP, full.normal(x[self.s.cursor]));
     }
+    fn caption(&self, b: &mut Buffer, r: Rect) {
+        let k = theme::pal();
+        if !self.s.flat && r.height >= 13 {
+            let caption = match self.page.shape {
+                Shape::Chirp => Some("TIME ms  /  32 - 352 Hz".to_owned()),
+                Shape::Seasons => Some(format!(
+                    "JAN - DEC  /  {}",
+                    self.page.labels[self.s.cursor]
+                        .split('-')
+                        .next()
+                        .unwrap_or_default()
+                )),
+                Shape::Lines => Some("AIR WAVELENGTH  /  nm".to_owned()),
+                _ => None,
+            };
+            if let Some(hint) = caption {
+                tag(b, r, [0., 0., 0.52], &hint, k.secondary);
+            }
+        }
+    }
     pub(super) fn labels(&self, b: &mut Buffer, r: Rect) {
         if r.height < 7 {
             return;
         }
         let k = theme::pal();
         self.model_labels(b, r);
+        self.caption(b, r);
         let y = if self.s.flat { 0.012 } else { 0.475 };
         tag(
             b,

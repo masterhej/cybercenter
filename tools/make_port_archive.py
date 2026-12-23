@@ -11,8 +11,9 @@ from collections import defaultdict
 from decimal import Decimal
 from itertools import product
 from pathlib import Path
-from xml.etree import ElementTree
 from zipfile import ZipFile
+
+from observations.workbook import sheet
 
 
 YEARS = range(2019, 2026)
@@ -87,22 +88,6 @@ KOPER = {
     "MESEC": [date.replace("-", "M") for date in DATES],
     "MERITVE": ["2", "3", "4"],  # Total, empty and full units
 }
-
-
-def sheet(path, number):
-    """Read the published cell values, preserving fractional TEU."""
-    with ZipFile(path) as z:
-        labels = ["".join(e.itertext()) for e in ElementTree.fromstring(z.read("xl/sharedStrings.xml"))]
-        root = ElementTree.fromstring(z.read(f"xl/worksheets/sheet{number}.xml"))
-    for r in root.findall(".//{*}row"):
-        cells = {}
-        for c in r.findall("{*}c"):
-            v = c.findtext("{*}v")
-            if v is not None:
-                column = c.get("r").rstrip("0123456789")
-                cells[column] = labels[int(v)] if c.get("t") == "s" else v
-        if cells:
-            yield cells
 
 
 def nwsa(path):

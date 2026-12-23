@@ -473,3 +473,51 @@ Region, provisional hourly ambient gamma radiation levels.
 https://data.gov.hk/en/terms-and-conditions
 The readings are ordered by station, converted to UTC and summarized.
 The US AIS display also includes a 15 July 2025 NOAA OCM extract.
+
+Atlas Explorer, 23 December 2026
+--------------------------------
+The embedded extracts, selections, conversions and display methods are
+documented in src/providers/fixtures/observations/README.md. Changes were
+made by Cybercenter. No endorsement by the providers is implied.
+CC BY 4.0 terms: https://creativecommons.org/licenses/by/4.0/
+
+GeoNames cities15000, countryInfo and admin1CodesASCII, CC BY 4.0.
+https://www.geonames.org/  Civil zones from IANA via chrono-tz.
+Sunrise and twilight definitions from the US Naval Observatory.
+https://aa.usno.navy.mil/faq/RST_defs
+
+US Geological Survey Water Data APIs, approved daily well measurements.
+NOAA Climate Prediction Center, ERSSTv5 monthly Nino regional indices.
+World Glacier Monitoring Service (2026), Fluctuations of Glaciers
+Database, release 2026-02-10. https://doi.org/10.5904/wgms-fog-2026-02-10
+Selected annual and seasonal mass balances, CC BY 4.0.
+
+BCO-DMO data subsets under CC BY 4.0, accessed 23 December 2026.
+Johnson, R. J., Bates, N. R., Lethaby, P. J., Smith, D., Medley, C.,
+Stuart, E., May, R. (2026). Bermuda Atlantic Time-series Study primary
+productivity observations, v8. https://doi.org/10.26008/1912/bco-dmo.893182.8
+White, A. E., Karl, D. M., Fujieki, L. A. (2026). Hawaii Ocean Time-series
+sediment trap flux at Station ALOHA, v4.
+https://doi.org/10.26008/1912/bco-dmo.737393.4
+
+NIST Handbook of Basic Atomic Spectroscopic Data, Strong Lines tables,
+J. E. Sansonetti and W. C. Martin. Selected air wavelengths and intensities.
+https://physics.nist.gov/PhysRefData/Handbook/
+LIGO Scientific Collaboration and Virgo Collaboration, GWTC-1, Hanford
+and Livingston strain via the Gravitational Wave Open Science Center,
+https://gwosc.org/GWTC-1/
+Filtered and normalized excerpts and derived
+time-frequency views. GWOSC is supported by the US National Science
+Foundation, LIGO Laboratory, the LIGO Scientific Collaboration, the
+Virgo Collaboration and the KAGRA Collaboration.
+
+European Union, Eurostat, data extracted 23 December 2026.
+tour_occ_nim, tour_occ_nin2m, rail_pa_quartal, tran_hv_psmod,
+tran_hv_frmod, sdg_07_60, sdg_12_41 and sdg_11_60.
+Geographic subsets and date and quality selections by Cybercenter.
+Eurostat bears no responsibility for the transformations or conclusions.
+
+World Bank Commodity Price Data (Pink Sheet), 2 December 2026 edition.
+World Bank World Development Indicators, 18 December 2026 bulk edition,
+CC BY 4.0. Source agencies and indicator links for 84 additional series
+are listed in src/providers/fixtures/observations/world-series.md.

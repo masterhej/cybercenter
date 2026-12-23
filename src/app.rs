@@ -3772,7 +3772,10 @@ mod tests {
             a.view.ops.workspace.wall,
             Wall::Collection(Topic::Ocean, Collection::Shipping)
         );
-        assert_eq!(a.view.visible_widget_indices().len(), 2);
+        assert_eq!(
+            a.view.visible_widget_indices().len(),
+            Collection::Shipping.members().len()
+        );
         assert_eq!(a.view.widget().kind, Kind::OceanCargo);
         press(&mut a, KeyCode::Left);
         press(&mut a, KeyCode::Down);

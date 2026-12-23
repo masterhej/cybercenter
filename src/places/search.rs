@@ -92,35 +92,38 @@ static INDEX: LazyLock<Vec<Entry>> = LazyLock::new(|| {
 impl Entry {
     fn word_cost(&self, word: &str) -> Option<usize> {
         match word {
+            "local" => return (self.choice.source() == Source::Local).then_some(0),
             "feed" | "live" => return (self.choice.source() == Source::Feed).then_some(0),
             "archive" | "recorded" => {
                 return (self.choice.source() == Source::Archive).then_some(0);
             }
             _ => {}
         }
-        let fields = [
+        // Match name tokens as the Library does. Arbitrary substrings used
+        // to put "Township" wells ahead of the Shipping collection for "ship".
+        // Identifiers still accept fragments from a station or cast number.
+        let prefix = |field: &str| field.split_whitespace().any(|part| part.starts_with(word));
+        let primary = [
             &self.name,
             &self.code,
             &self.region,
             &self.aliases,
             &self.channel,
-            &self.details,
         ];
-        let cost = fields
-            .iter()
-            .position(|field| field.split_whitespace().any(|part| part.starts_with(word)));
-        cost.or_else(|| {
-            if word.len() < 3 {
-                return None;
-            }
-            if self.labels.split_whitespace().any(|label| label == word) {
-                return Some(fields.len());
-            }
-            fields
-                .iter()
-                .position(|field| field.contains(word))
-                .map(|cost| cost + fields.len())
-        })
+        if let Some(i) = primary.iter().position(|field| prefix(field)) {
+            return Some(i);
+        }
+        // Collection tags outrank incidental words in provenance, e.g. the
+        // GO-SHIP credit on an ocean section. Avoid broad one-letter tags.
+        if self.labels.split_whitespace().any(|label| {
+            (word.len() >= 3 && label == word) || (word.len() >= 4 && label.starts_with(word))
+        }) {
+            return Some(primary.len());
+        }
+        if prefix(&self.details) {
+            return Some(primary.len() + 1);
+        }
+        (word.len() >= 3 && self.code.contains(word)).then_some(primary.len() + 2)
     }
 
     fn rank(&self, query: &str) -> Option<usize> {
@@ -135,7 +138,11 @@ impl Entry {
             .sum::<Option<_>>()?;
         Some(if self.name.starts_with(query) {
             1
-        } else if self.name.contains(query) {
+        } else if self
+            .name
+            .match_indices(query)
+            .any(|(i, _)| i > 0 && self.name.as_bytes()[i - 1] == b' ')
+        {
             2
         } else {
             3 + total
@@ -296,7 +303,11 @@ mod tests {
             results(Some(Kind::Coastal), "United States").len()
         );
         let cargo = |s| results(Some(Kind::OceanCargo), s);
-        for (query, access) in [("live", Source::Feed), ("archive", Source::Archive)] {
+        for (query, access) in [
+            ("live", Source::Feed),
+            ("archive", Source::Archive),
+            ("local", Source::Local),
+        ] {
             let expected = INDEX.iter().filter(|e| e.choice.source() == access).count();
             let matches = results(None, query);
             assert_eq!(matches.len(), expected);
@@ -306,6 +317,20 @@ mod tests {
         assert_eq!(cargo("archive").len(), 32);
         assert_eq!(cargo("live norway").len(), 3);
         assert!(cargo("archive norway").is_empty());
+    }
+
+    #[test]
+    fn shipping_outranks_credits_and_never_matches_a_township_suffix() {
+        let hits = results(None, "ship");
+        assert!(
+            hits[0]
+                .kind
+                .collections()
+                .contains(&crate::catalog::Collection::Shipping)
+        );
+        assert!(hits.iter().all(|hit| hit.kind != Kind::Groundwater));
+        assert!(!results(Some(Kind::Groundwater), "township").is_empty());
+        assert!(!results(Some(Kind::Groundwater), "087324601").is_empty());
     }
 
     #[test]

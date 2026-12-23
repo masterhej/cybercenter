@@ -36,6 +36,8 @@ cybercenter --demo --config examples/water-atlas.toml
 
 ## Global atlas
 
+[Atlas Explorer](global-atlas.md#explore-the-five-new-desks) pairs local daylight with recordings of mergers, atomic lines, water, glaciers, trade and daily life. Open the [five-desk preset](../examples/atlas-explorer.toml) for all 28 additions.
+
 [Explore the global atlas](global-atlas.md) across four desks. Compare economies on a globe, switch from a monthly relief plot to a calendar, trace water masses across an ocean or measure a peak in a stellar spectrum. The [source notes](../src/providers/fixtures/atlas/README.md) explain geographic coverage, units, dated releases and data gaps.
 
 ## Field records

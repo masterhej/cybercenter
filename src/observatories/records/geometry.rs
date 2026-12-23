@@ -57,6 +57,9 @@ impl View {
             Shape::Prism => "SPECTRUM",
             Shape::Volume => "VOLUME",
             Shape::Signal => "RELIEF",
+            Shape::Lines => "LINES",
+            Shape::Chirp => "32-352 Hz",
+            Shape::Seasons => "JAN-DEC",
         }
     }
     pub(super) fn short_label(&self, i: usize, width: u16) -> String {
@@ -84,7 +87,7 @@ impl View {
         }
         match self.page.shape {
             Shape::Fault => self.page.points[i].3 != self.page.points[i - 1].3,
-            Shape::Radar => true,
+            Shape::Radar | Shape::Lines => true,
             Shape::Compass if matches!(j, 1 | 2) => {
                 let row = &self.page.series[j].values;
                 row[i]

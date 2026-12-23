@@ -63,7 +63,7 @@ fn feed_manager_uses_real_initial_size_and_keeps_previews_out_of_the_schedule() 
     app.poll_feeds();
     check_active(&app, crate::config::HOME_KINDS);
     search(&mut app, "logistics shipping");
-    check_active(&app, &[Kind::OceanCargo, Kind::HarborClockwork]);
+    check_active(&app, Collection::Shipping.members());
     app.resize(52, 14);
     app.poll_feeds();
     check_active(&app, &[Kind::OceanCargo]);
@@ -111,7 +111,7 @@ fn shipping_has_two_paths_and_independent_persistent_controllers() {
         app.view.ops.workspace.wall,
         Wall::Collection(Topic::Ocean, Collection::Shipping)
     );
-    assert_eq!(visible(&app), [Kind::OceanCargo, Kind::HarborClockwork]);
+    assert_eq!(visible(&app), Collection::Shipping.members());
     let cargo = app.view.widget().id.clone();
     press_all(&mut app, [Enter, Char('v'), Esc, Char('2')]);
     assert_eq!(app.view.tracking[&cargo].ocean_cargo.filter, 1);
@@ -297,7 +297,10 @@ fn a_saved_collection_is_independent_and_back_restores_focus_layout_and_path() {
     press_all(&mut app, [Char('r'), Enter]);
     assert!(matches!(app.view.screen, Screen::Picker { .. }));
     assert_eq!(app.view.config.dashboards.len(), 2);
-    assert_eq!(app.view.widgets().len(), 2);
+    assert_eq!(
+        app.view.widgets().len(),
+        Collection::Shipping.members().len()
+    );
     assert_ne!(old, app.view.widget().id);
     assert_eq!(app.view.widget().kind, Kind::HarborClockwork);
     app.paste("weather radar");
@@ -429,10 +432,10 @@ fn disabled_channels_are_off_everywhere_and_search_can_reenable_them() {
     press_all(&mut app, [Enter, Char('g'), Esc, Char(' ')]);
     assert!(!app.view.config.is_channel_disabled(Kind::OceanCargo));
     save_settings_and_close(&mut app);
-    assert_eq!(visible(&app), [Kind::HarborClockwork]);
+    assert_eq!(visible(&app), &Collection::Shipping.members()[1..]);
     assert!(app.view.config.is_channel_disabled(Kind::OceanCargo));
     search(&mut app, "logistics / shipping");
-    assert_eq!(visible(&app), [Kind::HarborClockwork]);
+    assert_eq!(visible(&app), &Collection::Shipping.members()[1..]);
     search(&mut app, "ocean cargo");
     assert!(matches!(app.view.screen, Screen::Settings(_)));
     render(&mut app);
@@ -440,7 +443,7 @@ fn disabled_channels_are_off_everywhere_and_search_can_reenable_them() {
     app.control(Char(' '));
     save_settings_and_close(&mut app);
     assert!(!app.view.config.is_channel_disabled(Kind::OceanCargo));
-    assert_eq!(visible(&app).len(), 2);
+    assert_eq!(visible(&app).len(), Collection::Shipping.members().len());
     std::fs::remove_file(app.path).unwrap();
 }
 
@@ -522,7 +525,7 @@ fn explicit_preset_gains_library_on_demand_without_saving_an_implicit_migration(
     assert_eq!(app.view.config.catalog_index(), None);
     search(&mut app, "shipping");
     assert_eq!(app.view.config.catalog_index(), Some(1));
-    assert_eq!(visible(&app), [Kind::OceanCargo, Kind::HarborClockwork]);
+    assert_eq!(visible(&app), Collection::Shipping.members());
     app.control(Backspace);
     assert_eq!(app.view.widget().id, initial_id);
     assert_eq!(app.view.dashboard, 0);
@@ -628,7 +631,11 @@ fn selecting_a_library_result_keeps_its_position_for_double_click() {
 fn saving_a_collection_keeps_the_promoted_channel_first() {
     let mut app = home();
     search(&mut app, "harbor basin");
-    assert_eq!(visible(&app), [Kind::HarborClockwork, Kind::OceanCargo]);
+    assert_eq!(visible(&app), {
+        let mut promoted = Collection::Shipping.members().to_vec();
+        promoted.swap(0, 1);
+        promoted
+    });
     let before = visible(&app);
     press_all(&mut app, [Char('r'), Enter, Esc]);
     assert_eq!(visible(&app), before);
@@ -636,7 +643,7 @@ fn saving_a_collection_keeps_the_promoted_channel_first() {
     app.open_visible_widgets_settings();
     app.key(KeyEvent::new(Down, KeyModifiers::SHIFT));
     save_settings_and_close(&mut app);
-    assert_eq!(visible(&app), [Kind::OceanCargo, Kind::HarborClockwork]);
+    assert_eq!(visible(&app), Collection::Shipping.members());
     assert_eq!(app.view.widget().kind, Kind::HarborClockwork);
     std::fs::remove_file(app.path).unwrap();
 }
@@ -650,7 +657,7 @@ fn a_full_preset_can_browse_and_still_validate() {
     }
     let mut app = test_app(&config);
     search(&mut app, "shipping");
-    assert_eq!(visible(&app), [Kind::OceanCargo, Kind::HarborClockwork]);
+    assert_eq!(visible(&app), Collection::Shipping.members());
     assert_eq!(app.view.config.saved_desk_count(), 99);
     app.view.config.validate().unwrap();
     assert!(!app.path.exists());

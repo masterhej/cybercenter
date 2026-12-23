@@ -303,6 +303,7 @@ pub(crate) fn distance_km((lat, lon): (f64, f64), (other_lat, other_lon): (f64, 
 pub(crate) const FILTERS: &[&str] = &[
     "Live",
     "Archive",
+    "Local",
     "Water",
     "Ports",
     "Shipping",
@@ -318,7 +319,7 @@ pub(crate) fn toggle_term(query: &str, label: &str) -> Option<String> {
     let access = |s: &str| {
         matches!(
             s.to_ascii_lowercase().as_str(),
-            "live" | "feed" | "archive" | "recorded"
+            "live" | "feed" | "archive" | "recorded" | "local"
         )
     };
     let active = query
@@ -381,7 +382,10 @@ mod tests {
                 selection.apply(&mut w);
                 assert_eq!(configured(&w), Some(index), "{place:?}");
                 assert_eq!(saved_id(&w), Some(place.id));
-                assert!(matches!(selection.source(), Source::Feed | Source::Archive));
+                assert!(matches!(
+                    selection.source(),
+                    Source::Feed | Source::Archive | Source::Local
+                ));
                 assert_eq!(
                     active(&w, Some(&selection.tracking())),
                     Some(selection),

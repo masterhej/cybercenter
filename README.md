@@ -4,7 +4,7 @@
 
 <p><strong>A native HiDPI terminal control wall for Linux, macOS and Windows.</strong><br>
 Keep CPU and GPU usage, your forecast and storm radar on one screen. Open any panel full screen, or switch to flight paths, satellite orbits and the rings of Saturn.<br>
-Choose from <strong>172 channels</strong> across 12 topics and 58 collections. Explore <strong>9,304 places</strong> in 93 channels. One Rust binary includes the HOLOCORE v3 engine with Kitty graphics and a Braille fallback.<br>
+Choose from <strong>200 channels</strong> across 13 topics and 65 collections. Explore <strong>15,719 selections</strong> in 121 channels. One Rust binary includes the HOLOCORE v3 engine with Kitty graphics and a Braille fallback.<br>
 By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com"><strong>CYBERFRACTURE.COM</strong></a>.</p>
 
 <p>
@@ -15,7 +15,7 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
 
 <p>
   <a href="https://github.com/masterhej/cybercenter/releases"><img src="https://img.shields.io/github/downloads/masterhej/cybercenter/total?label=Downloads&amp;color=2dd4bf" alt="Total Downloads"></a>
-  <img src="https://img.shields.io/badge/Channels-172_Built--In-10b981" alt="172 Built-In Channels">
+  <img src="https://img.shields.io/badge/Channels-200_Built--In-10b981" alt="200 Built-In Channels">
   <img src="https://img.shields.io/badge/Rust-1.99%2B-f97316?logo=rust&amp;logoColor=white" alt="Rust 1.99+">
   <img src="https://img.shields.io/badge/Linux-x86__64%20%7C%20aarch64-22c55e?logo=linux&amp;logoColor=white" alt="Linux x86_64 and aarch64">
   <img src="https://img.shields.io/badge/macOS-Apple_Silicon-64748b?logo=apple&amp;logoColor=white" alt="macOS Apple Silicon">
@@ -33,15 +33,27 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
   <sub>Recorded in demo mode at normal speed &nbsp;·&nbsp; <em>Kuiperwave (Kuiper Conflict)</em> by CYBER FRACTURE &nbsp;·&nbsp; <a href="docs/cybercenter-showcase.mp4">Repository copy</a></sub>
 </p>
 
-<p><a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp; <a href="#new-in-v1160">New in v1.16.0</a> &nbsp;·&nbsp; <a href="docs/shot-control-wall.png">Home screenshot</a> &nbsp;·&nbsp; <a href="#find-a-channel">Find a channel</a> &nbsp;·&nbsp; <a href="docs/channel-index.md">All 172 channels</a> &nbsp;·&nbsp; <a href="docs/places.md">Browse places</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
+<p><a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp; <a href="#atlas-explorer">Atlas Explorer</a> &nbsp;·&nbsp; <a href="docs/shot-control-wall.png">Home screenshot</a> &nbsp;·&nbsp; <a href="#find-a-channel">Find a channel</a> &nbsp;·&nbsp; <a href="docs/channel-index.md">All 200 channels</a> &nbsp;·&nbsp; <a href="docs/places.md">Browse places</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
 
 </div>
 
 ---
 
+## Atlas Explorer
+
+**In this checkout** the Library adds 28 channels. Try `/` → `Cities & Daily Life` for daylight, household services, travel and income. Find **Freight Modes** through Shipping or Freight & supply. Either path keeps your selection. The six Home slots stay as you left them.
+
+[![Six new channels in the Atlas Explorer grid](docs/shot-atlas-explorer.png)](docs/global-atlas.md#explore-the-five-new-desks)
+
+Launch the [five-desk preset](examples/atlas-explorer.toml) from the source tree. Use `[` and `]` to move between desks, `p` to change place or target, and `V` inside an instrument to change views. Daylight follows the local clock of your selected city. The other new instruments draw on embedded recordings. [Read the guide and source decisions](docs/global-atlas.md).
+
+```sh
+cargo run --locked --bin cybercenter -- --config examples/atlas-explorer.toml
+```
+
 ## New in v1.16.0
 
-[**Download v1.16.0**](https://github.com/masterhej/cybercenter/releases/tag/v1.16.0) · [All 172 channels](docs/channel-index.md) · [Places directory](docs/places.md) · [Display checks](docs/grid-graphics.md#catalog-display-audit)
+[**Download v1.16.0**](https://github.com/masterhej/cybercenter/releases/tag/v1.16.0) · [Current channel directory](docs/channel-index.md) · [Places directory](docs/places.md) · [Display checks](docs/grid-graphics.md#catalog-display-audit)
 
 **56 new channels** bring country comparisons, ocean surveys, stellar spectra and field observations to the Library. The 48-hour Weather view puts temperature, rain, wind and cloud layers on a shared timeline. Small fullscreen windows now keep the compact plot visible, and `Z` shows the selected channel’s shortcuts even in a narrow split.
 
@@ -167,11 +179,11 @@ Launch any dedicated single-observatory or research desk directly (swap `--demo`
 
 ## Find a channel
 
-Press `/`, type `ship` and press **Enter**. The wall switches to **Ocean Cargo Radar** and **Harbor Basin**. You can also open **Shipping** under **Ocean** or **Logistics**. Both paths use the same channels, so a vessel filter you set in Ocean stays in place when you arrive through Logistics.
+Press `/`, type `ship` and press **Enter**. The wall switches to **Ocean Cargo Radar**, **Harbor Basin** and **Freight Modes**. You can also open **Shipping** under **Ocean** or **Logistics**. Both paths use the same channels, so a vessel filter you set in Ocean stays in place when you arrive through Logistics.
 
 | Browse the library | Open the whole collection |
 | :---: | :---: |
-| [![Channel Library showing the Shipping collection and its two channels](docs/shot-channel-library.png)](docs/shot-channel-library.png) | [![Ocean / Shipping with Ocean Cargo Radar and Harbor Basin](docs/shot-shipping.png)](docs/shot-shipping.png) |
+| [![Channel Library showing the Shipping collection and its three channels](docs/shot-channel-library.png)](docs/shot-channel-library.png) | [![Ocean / Shipping with Ocean Cargo Radar, Harbor Basin and Freight Modes](docs/shot-shipping.png)](docs/shot-shipping.png) |
 
 - **Browse** with `\` or click the menu in the top bar. Use the arrows to explore a topic. Choose **Overview** for a selection across its collections, **All in topic** for every channel, or a collection for a dedicated wall.
 - **Search** with `/`. Switch between **Explore**, **Channels A–Z** and **Favorites** with Left and Right. Try `ais`, `cpu`, `logistics shipping` or `ocean_cargo`. Press `*` on a channel to favorite it.
@@ -184,7 +196,7 @@ See the [complete channel index](docs/channel-index.md) and the [Library guide](
 
 ### Explore the global atlas
 
-Open `World & Society` to compare 134 annual indicators, including jobs, education and trade. Search `Country Climate` for 125 years of monthly records, `Ocean Sections` to follow a survey across the Pacific, or `Stellar Spectra` to explore Spitzer’s infrared observations. The [four example desks](examples/global-atlas.toml) cover twenty atlas channels and Weather. See the [atlas guide](docs/global-atlas.md) for controls and coverage.
+Open `World & Society` or `Cities & Daily Life` to compare 218 annual indicators, including jobs, education and trade. Search `Country Climate` for 125 years of monthly records, `Ocean Sections` to follow a survey across the Pacific, or `Stellar Spectra` to explore Spitzer’s infrared observations. The [four example desks](examples/global-atlas.toml) cover twenty atlas channels and Weather. See the [atlas guide](docs/global-atlas.md) for controls and coverage.
 
 [![Stellar spectra, Pacific oxygen, country climate, cloud layers, trade and education in one grid](docs/shot-atlas-observations.png)](docs/global-atlas.md)
 
@@ -208,9 +220,9 @@ Press lowercase **`p`** on a wall or inside an instrument. **Tab** switches betw
 2. Mark each place you want with **F3**. Use `Ctrl+U` to clear the search and keep your marks.
 3. Press **Enter** to review the desk, give it a name and press **Enter** to save. You can compare several sites on the same channel. Your Home layout stays intact.
 
-The [Places directory](docs/places.md) has **9,304 selections in 93 channels**. A selection can be a station, an array or an entire region. Search `Puerto Rico coral` for the reef calendars, `Iowa ethanol` for the Midwest supply district or `Fiji drifters` for buoy tracks across the date line.
+The [Places directory](docs/places.md) has **15,719 selections in 121 channels**. A selection can be a station, an array or an entire region. Search `Puerto Rico coral` for the reef calendars, `Iowa ethanol` for the Midwest supply district or `Fiji drifters` for buoy tracks across the date line.
 
-Browse [all locations and sources](docs/places.md) and [coverage and data quality](docs/location-sources.md). The [source index](docs/feed-survey.csv) connects 3,332 links to the channels that use them. The [source review](docs/source-decisions.md) explains the decisions for all 64 proposals.
+Browse [all locations and sources](docs/places.md) and [coverage and data quality](docs/location-sources.md). The [source index](docs/feed-survey.csv) connects 6,042 links to the channels that use them. The [source review](docs/source-decisions.md) explains the decisions for all 64 proposals.
 
 ## High-Resolution Gallery (HOLOCORE v3 GPU)
 
@@ -236,13 +248,24 @@ Browse [all locations and sources](docs/places.md) and [coverage and data qualit
 | **Real-Time Audio DSP Deck** | Native PipeWire/PulseAudio (Linux), Core Audio (macOS), and WASAPI (Windows) capture driving a 7-mode analyzer (`Waveform`, `512-pt FFT`, `L×R XY Phase Goniometer`, `64-Band HDR Waterfall`, `360° Polar Radar`, `Dual VU+RTA`, `3D Wave Terrain`) plus cross-channel audio reactivity. |
 | **Two-Stage WASD Focus & Pluggable Top Bar** | Left-hand `WASD` + arrow navigation with clean `Mainframe → Widget → Fullscreen` engagement (`E`/`Enter`, `Esc`), click-to-lock target tracking across every touring channel, and a flush 1-row HOLOCORE Top Bar with an optional vendor-neutral local **Usage HUD** (off by default; bring your own JSON snapshot or local script). |
 | **BLACK BOX DVR · SYNAPSE LENS · Optical Post-FX** | `Ctrl+R` opens an in-memory 32 MiB byte-accounted **Chrono-DVR** ring to scrub/replay snapshots and export compressed `CCR1` cassettes; **SYNAPSE LENS** links clicked/selected IPs, ASNs, prefixes, PIDs, domains, and MMSIs across panes (`Shift+Y` OSC-52 copies safe read-only commands); opt-in **P31 CRT Phosphor Afterglow** (`Shift+P`) & **2.5× Optical Focus Loupe** (`Shift+L`). |
-| **One Native Binary, Zero Bloat** | Single stripped static Linux `musl`, native macOS ARM64 Mach-O, or native Windows x64 PE executable with all 172 channels and their embedded archives — zero runtime dependencies, zero telemetry, private `0600`/user-ACL credential storage, and custom desks with 1–256 slots. |
+| **One Native Binary, Zero Bloat** | Single stripped static Linux `musl`, native macOS ARM64 Mach-O, or native Windows x64 PE executable with all 200 channels and their embedded archives — zero runtime dependencies, zero telemetry, private `0600`/user-ACL credential storage, and custom desks with 1–256 slots. |
 
 ---
 
-## All 172 Built-In Channels
+## All 200 Built-In Channels
 
-All 172 channels are available on first launch. Home starts with six. The [directory index](docs/channel-index.md) lists every topic, collection and shared path. The tables below describe the instruments by area of interest.
+All 200 channels are available on first launch. Home starts with six. The [directory index](docs/channel-index.md) lists every topic, collection and shared path. The tables below describe the instruments by area of interest.
+
+### Atlas Explorer *(28)*
+
+| Area | Channels |
+| --- | --- |
+| Light and signals | [Daylight, Merger Waves, Atomic Lines](docs/global-atlas.md#explore-the-five-new-desks) |
+| Water and ice | [Groundwater, Glacier Balance, Pacific Bands, Ocean Production, Sinking Particles](src/providers/fixtures/observations/README.md#water-ice-and-ocean-biology) |
+| Travel and daily life | [Guest Nights, Rail Volumes, Travel Modes, Freight Modes, Home Heating, Material Cycles](src/providers/fixtures/observations/README.md#europe-and-the-world) |
+| Cities and services | [Population Flows, City Growth, Safe Water, Nutrition, Digital Access](docs/global-atlas.md#compare-economies) |
+| Income and trade | [Income Shares, Bank Access, Public Finance, Income & Reserves, Goods Trade](docs/global-atlas.md#compare-economies) |
+| Energy and materials | [Energy Balance, Resource Rents, Farm Inputs, Commodity Prices](docs/global-atlas.md#explore-the-five-new-desks) |
 
 ### Interactive archive viewers *(81)*
 

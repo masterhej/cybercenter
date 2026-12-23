@@ -331,14 +331,10 @@ fn atlas_example_contains_four_desks_with_one_copy_of_each_viewer() {
     assert_eq!(names.len(), 21);
 }
 
-#[test]
-fn field_records_example_covers_six_distinct_desks() {
-    let config = Config::load(Some(&std::path::PathBuf::from(
-        "examples/field-records.toml",
-    )))
-    .unwrap();
+fn preset_kinds(file: &str, desks: usize) -> std::collections::HashSet<Kind> {
+    let config = Config::load(Some(&std::path::PathBuf::from(file))).unwrap();
     config.validate().unwrap();
-    assert_eq!(config.dashboards.len(), 6);
+    assert_eq!(config.dashboards.len(), desks);
     let mut kinds = std::collections::HashSet::new();
     for d in config.dashboards {
         assert_eq!(d.widgets.len(), 6);
@@ -346,6 +342,25 @@ fn field_records_example_covers_six_distinct_desks() {
             assert!(kinds.insert(w.kind));
         }
     }
+    kinds
+}
+
+#[test]
+fn explorer_desks_cover_every_new_instrument_once() {
+    let kinds = preset_kinds("examples/atlas-explorer.toml", 5);
+    for &kind in cybercenter::catalog::PANELS
+        .iter()
+        .skip_while(|&&k| k != Kind::Daylight)
+        .take(28)
+    {
+        assert!(kinds.contains(&kind), "{kind:?}");
+    }
+    assert_eq!(kinds.len(), 30);
+}
+
+#[test]
+fn field_records_example_covers_six_distinct_desks() {
+    let kinds = preset_kinds("examples/field-records.toml", 6);
     assert!(kinds.contains(&Kind::PacificWavefront));
     assert!(kinds.contains(&Kind::PortPartners));
     assert!(kinds.contains(&Kind::StellarStandards));

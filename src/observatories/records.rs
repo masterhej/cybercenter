@@ -2,6 +2,7 @@
 //! has its own zlib stream. Rendering and picking both use physical x.
 mod geometry;
 mod plot;
+mod surface;
 use super::{
     comparison::{self as chart, Ink},
     display::{self, Hit, Pane, Point, Stage, inks, line, px, quad, tag},
@@ -23,20 +24,28 @@ use crate::{
 };
 use ratatui::{buffer::Buffer, layout::Rect};
 use serde::Deserialize;
-use std::{
-    ops::Range,
-    sync::{LazyLock, OnceLock},
-};
+use std::{ops::Range, sync::OnceLock};
 
 #[derive(Clone, Copy)]
 pub(super) struct Group {
     pub places: &'static [Place],
     pub sources: &'static [&'static str],
+    book: &'static Book,
     first: usize,
+    // Single-field collections can step through sites instead of fields.
+    browse: Option<&'static str>,
 }
-pub(super) const KEYS: crate::keymap::WidgetKeys =
-    super::keys("Step", "Field", "View", "Peak", Some("Zoom"));
+impl Group {
+    pub(super) const fn keys(self) -> crate::keymap::WidgetKeys {
+        let item = match self.browse {
+            Some(label) => label,
+            None => "Field",
+        };
+        super::keys("Step", item, "View", "Peak", Some("Zoom"))
+    }
+}
 include!("../providers/fixtures/observations/records.inc");
+include!("../providers/fixtures/observations/atlas.inc");
 
 #[derive(Deserialize, PartialEq, Default)]
 enum Shape {
@@ -48,6 +57,9 @@ enum Shape {
     Fault,
     Radar,
     Compass,
+    Lines,
+    Chirp,
+    Seasons,
 }
 #[derive(Deserialize)]
 struct Record {
@@ -69,6 +81,10 @@ struct Series {
     name: String,
     unit: String,
     values: Vec<Option<f64>>,
+    #[serde(default)]
+    flags: Vec<String>,
+    #[serde(default)]
+    power: Vec<Vec<u8>>,
     #[serde(skip)]
     summary: OnceLock<Summary>,
 }
@@ -113,7 +129,17 @@ impl Series {
         Some(numbers.fold(Scale(first, first), Scale::include))
     }
     fn reading(&self, i: usize) -> String {
-        self.values[i].map_or_else(|| "gap".into(), |v| format!("{} {}", qty(v), self.unit))
+        let flag = match self.flags.get(i).map(String::as_str) {
+            Some("e") => " est",
+            Some("p") => " prov",
+            Some("ep") => " est/prov",
+            Some("i") => " imputed",
+            _ => "",
+        };
+        self.values[i].map_or_else(
+            || "gap".into(),
+            |v| format!("{} {}{flag}", qty(v), self.unit),
+        )
     }
 }
 fn qty(v: f64) -> String {
@@ -126,14 +152,42 @@ fn qty(v: f64) -> String {
             .to_string(),
     }
 }
-static ARCHIVE: LazyLock<Vec<OnceLock<Record>>> =
-    LazyLock::new(|| OFFSETS.windows(2).map(|_| OnceLock::new()).collect());
+// Independent archives keep old editions byte-stable when another batch
+// of observations is refreshed. Each selection is inflated on first use.
+struct Book {
+    bytes: &'static [u8],
+    offsets: &'static [usize],
+    pages: OnceLock<Vec<OnceLock<Record>>>,
+}
+
+impl Book {
+    const fn new(bytes: &'static [u8], offsets: &'static [usize]) -> Self {
+        Self {
+            bytes,
+            offsets,
+            pages: OnceLock::new(),
+        }
+    }
+}
+
+static BOOK: Book = Book::new(
+    include_bytes!("../providers/fixtures/observations/records.z"),
+    OFFSETS,
+);
+static ATLAS_BOOK: Book = Book::new(
+    include_bytes!("../providers/fixtures/observations/atlas.z"),
+    ATLAS_OFFSETS,
+);
+
 impl Group {
     fn get(self, i: usize) -> &'static Record {
         let id = self.first + i;
-        ARCHIVE[id].get_or_init(|| {
-            let bytes = include_bytes!("../providers/fixtures/observations/records.z");
-            let data = inflate_zlib(&bytes[OFFSETS[id]..OFFSETS[id + 1]]);
+        let b = self.book;
+        let pages = b
+            .pages
+            .get_or_init(|| b.offsets.windows(2).map(|_| OnceLock::new()).collect());
+        pages[id].get_or_init(|| {
+            let data = inflate_zlib(&b.bytes[b.offsets[id]..b.offsets[id + 1]]);
             serde_json::from_slice(&data).expect("checked observation page")
         })
     }
@@ -160,6 +214,7 @@ impl Record {
 }
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub(crate) struct State {
+    home: Option<usize>,
     site: Option<usize>,
     field: usize,
     cursor: usize,
@@ -172,11 +227,15 @@ impl State {
         self.site.unwrap_or(0)
     }
     pub(super) fn locate(&mut self, g: Group, index: usize) {
-        if self.site != Some(index) {
+        if self.home != Some(index) {
             self.retarget(g, index)
         }
     }
     pub(super) fn retarget(&mut self, g: Group, index: usize) {
+        self.home = Some(index);
+        self.select(g, index);
+    }
+    fn select(&mut self, g: Group, index: usize) {
         let next = index.min(g.places.len() - 1);
         let page = g.get(next);
         let prev = self.site.map(|i| g.get(i));
@@ -204,6 +263,9 @@ impl State {
         self.tour = (op == WidgetOp::Tour && self.tour.is_none()).then_some(tick);
         match op {
             WidgetOp::Tab(d) => self.cursor = chart::stepped(self.cursor, d as isize, page.x.len()),
+            WidgetOp::Item(d) if g.browse.is_some() => {
+                self.select(g, cycle(self.place(), d, g.places.len()));
+            }
             WidgetOp::Item(d) => self.field = cycle(self.field, d, page.series.len()),
             WidgetOp::Verb => self.cursor = page.series[self.field].peak(),
             WidgetOp::Zoom(d) => self.zoom = self.zoom.saturating_add_signed(d).min(6),
@@ -238,14 +300,14 @@ impl State {
     ) {
         let v = View::new(g, self, st, plot.as_ref().map_or(r, |p| p.area));
         let Some(plot) = plot else {
-            return v.compact(b, r);
+            return v.compact(b, r, st.ascii);
         };
         // The locator and compass move independently of the clamped stage.
         let camera = display::orbit_key(v.camera, v.s.flat);
         display::present(b, plot.area, key, (v.s, camera), |f| v.draw(f));
         v.labels(b, plot.area);
         if let Some(a) = plot.summary {
-            return v.compact(b, a);
+            return v.compact(b, a, st.ascii);
         }
         let [name, value, window] = v.lines(false);
         display::header(b, r, &name, &value, &window);
@@ -293,10 +355,15 @@ impl View {
         } else {
             0.949
         };
+        let elevation = match page.shape {
+            Shape::Seasons if page.x.len() > 240 => 0.96,
+            Shape::Chirp => 0.7,
+            _ => 0.45,
+        };
         let stage = page.model_stage(camera).unwrap_or_else(|| {
             Stage::fit(
                 -0.235 + camera.yaw_off,
-                (0.45 + camera.pitch_off).clamp(0.20, 1.07),
+                (elevation + camera.pitch_off).clamp(0.20, 1.07),
                 Box3D::new(-2.45, 2.45, 0., 1.23, -1., 1.),
                 [0.045, 0.024, right, 0.43],
             )
@@ -323,7 +390,7 @@ impl View {
                 let Some(scale) = r.bounds(window.clone()) else {
                     return Scale(0., 1.);
                 };
-                let scale = if page.shape == Shape::Volume {
+                let scale = if matches!(page.shape, Shape::Volume | Shape::Lines) {
                     scale.include(0.)
                 } else {
                     scale
@@ -391,13 +458,8 @@ impl View {
             ),
         ]
     }
-    fn compact(&self, b: &mut Buffer, r: Rect) {
-        let [a, c, d] = self.lines(r.height <= 3).map(|s| {
-            s.chars()
-                .map(|x| if x.is_ascii() { x } else { '?' })
-                .collect::<String>()
-        });
-        let area = display::readout(b, r, &[&a, &c, &d]);
+    fn compact(&self, b: &mut Buffer, r: Rect, ascii: bool) {
+        let area = display::observation_rows(b, r, self.lines(r.height <= 3), ascii);
         let series = self.series();
         let start = self.window.start;
         display::scatter(
@@ -421,11 +483,63 @@ mod tests {
     }
 
     #[test]
+    fn measured_lines_and_detector_bins_keep_their_native_axes() {
+        let hydrogen = ELEMENTS.get(position(ELEMENTS, "hydrogen-I"));
+        assert_eq!(hydrogen.x.last(), Some(&656.28518));
+        assert_eq!(hydrogen.sample(hydrogen.x.len() - 1), "656.28518 nm");
+        let burst = CHIRPS.get(position(CHIRPS, "GW150914-v3"));
+        assert_eq!((burst.x[0], burst.x[768], burst.x[1024]), (-375., 0., 125.));
+        assert_eq!(burst.series.len(), 2);
+        for s in &burst.series {
+            assert_eq!(s.power.len(), 81);
+            assert!(s.power.iter().all(|bin| bin.len() == burst.x.len()));
+            assert!(burst.x[s.peak()].abs() < 50.);
+        }
+        assert_ne!(burst.series[0].power, burst.series[1].power);
+    }
+
+    #[test]
+    fn browsing_single_field_sites_survives_redraw_until_the_place_changes() {
+        for group in [WELLS, ELEMENTS] {
+            let mut s = State::default();
+            s.locate(group, 0);
+            s.action(group, WidgetOp::Item(1), 0);
+            s.locate(group, 0);
+            assert_eq!(s.place(), 1);
+            s.locate(group, 2);
+            assert_eq!(s.place(), 2);
+        }
+    }
+
+    #[test]
+    fn monthly_measurements_keep_native_units_and_flags() {
+        assert_eq!(BASINS.get(0).series[0].values[0], Some(-1.99));
+        let brent = &BENCHMARKS.get(position(BENCHMARKS, "crude")).series[0];
+        assert_eq!(
+            (brent.unit.as_str(), brent.values[431]),
+            ("$/bbl", Some(62.7))
+        );
+        assert!(
+            TRAVEL.get(position(TRAVEL, "CH")).series[0]
+                .reading(0)
+                .ends_with("est")
+        );
+        let hr = NIGHTS.get(position(NIGHTS, "HR"));
+        assert_eq!(hr.series[0].values[55], Some(27746323.));
+        assert_eq!(
+            HEATING.get(position(HEATING, "PT")).series[0].values[0],
+            None
+        );
+    }
+
+    #[test]
     fn full_series_summary_preserves_the_last_peak_and_zoomed_gaps() {
         let series = Series {
             name: "Flow".into(),
             unit: "m3/s".into(),
             values: vec![None, Some(5.), None, None, Some(-2.), Some(5.)],
+            flags: Vec::new(),
+            power: Vec::new(),
             summary: OnceLock::new(),
         };
         assert_eq!(series.bounds(0..6), Some(Scale(-2., 5.)));
@@ -437,35 +551,35 @@ mod tests {
 
     #[test]
     fn every_observation_decodes_at_the_declared_offset() {
-        let mut count = 0;
-        for &group in GROUPS {
-            assert_eq!(group.first, count);
-            for i in 0..group.places.len() {
-                let p = group.get(i);
-                assert!(p.x.windows(2).all(|x| x[0] < x[1]));
-                assert_eq!(p.x.len(), p.labels.len());
-                if matches!(p.shape, Shape::Fault | Shape::Radar) {
-                    assert_eq!(p.points.len(), p.x.len())
+        for (groups, book) in [(GROUPS, &BOOK), (ATLAS_GROUPS, &ATLAS_BOOK)] {
+            let mut count = 0;
+            for &group in groups {
+                assert!(std::ptr::eq(group.book, book));
+                assert_eq!(group.first, count);
+                for i in 0..group.places.len() {
+                    let p = group.get(i);
+                    assert!(p.x.windows(2).all(|x| x[0] < x[1]));
+                    assert_eq!(p.x.len(), p.labels.len());
+                    if matches!(p.shape, Shape::Fault | Shape::Radar) {
+                        assert_eq!(p.points.len(), p.x.len())
+                    }
+                    for field in &p.series {
+                        assert_eq!(field.values.len(), p.x.len());
+                        let state = State {
+                            cursor: field.peak(),
+                            zoom: 6,
+                            ..Default::default()
+                        };
+                        let w = p.window(state);
+                        assert!(w.contains(&state.cursor) && w.len() >= 2);
+                        assert!(field.values[state.cursor].unwrap().is_finite());
+                    }
+                    count += 1;
                 }
-                for field in &p.series {
-                    assert_eq!(field.values.len(), p.x.len());
-                    let state = State {
-                        cursor: field.peak(),
-                        zoom: 6,
-                        ..Default::default()
-                    };
-                    let w = p.window(state);
-                    assert!(w.contains(&state.cursor) && w.len() >= 2);
-                    assert!(field.values[state.cursor].unwrap().is_finite());
-                }
-                count += 1;
             }
+            assert_eq!(count + 1, book.offsets.len());
+            assert_eq!(book.offsets[count], book.bytes.len());
         }
-        assert_eq!(count + 1, OFFSETS.len());
-        assert_eq!(
-            OFFSETS[count],
-            include_bytes!("../providers/fixtures/observations/records.z").len()
-        );
     }
 
     #[test]

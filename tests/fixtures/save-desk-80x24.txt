@@ -5,7 +5,7 @@
  │11.8 kt / FRIGG W                                                           │
  │▀▀⢰▄▄▄▄▄▄▄⢤⡤⠄▄▄⡶▄▄▄▄▄▄▄▄⢶⣠▟▀⡳⠦▄▄⣀⣀▖⠤⠤▄▄▄⢶▄▄▄▄⡤⢴⢤⠄▄▄▄▄⡆▀⣀⣀⣀⣀⣀⣀CARGO⣀⣀⣀⣀⣀⣀⣀⡀▀▀│
  │▀▀▐⣠⠔⠖┌ SAVE AS DESK ────────────────────────────────────────────────┐⣉⣉⣉⡁▀▀│
- │▀▀▐⠄▀⠄│ Copy all 2 instruments to an editable desk.                  │⠒⠒⠒⠂▀▀│
+ │▀▀▐⠄▀⠄│ Copy all 3 instruments to an editable desk.                  │⠒⠒⠒⠂▀▀│
  │▀▀⢀⣀⣃⣠│ The original collection will stay available.                 │▀▀▀▀▀▀│
  ┃▀▀⠈⠉⠉⠉│                                                              │⠶⠶⠶▀▀▀┃
  ┗━━────│ DESK NAME                                                    │age ━━┛
@@ -20,7 +20,7 @@
  │▖▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▐⠄▜▀▜▘▛▘▛▐▘▛▘▛▐▘⢉⡠⠾⡗⠖⠾⠉⠉⠙⠒⠦⠤⠤⣄▟⡀▛▌▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀⣠▌▝▀▜⠏⠇▛▘▝⣠│
  │ OSTERN  PASSENGER  0.1kt                                                   │
  └────────────────────────────────────────────────────────────────────────────┘
- 2 channels ─p  North Sea / Skagerrak   1/40────────────────────────────────────
+ 3 channels ─p  North Sea / Skagerrak   1/40─────────────── < PgUp  1/2  PgDn >
  WASD Move  E Engage  / Library  p Places  \ Directory  * Favorite        ▸ RUN
 
-Styled buffer FNV: 3d4f0aba639fdb35
+Styled buffer FNV: debfba1f27b52a51

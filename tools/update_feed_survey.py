@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 SURVEY = DOCS / "feed-survey.csv"
 FIELDS = ("Topic", "Reference", "Host", "Source URL", "Listed in", "Channels",
-          "Feed choices", "Archive choices")
+          "Feed choices", "Archive choices", "Local choices")
 JOIN = " / "
 
 
@@ -54,7 +54,7 @@ def place_index(items):
     keys = set()
     for p in items:
         key = (p["kind"], p["id"])
-        if key in keys or p["access"] not in ("FEED", "ARCHIVE"):
+        if key in keys or p["access"] not in ("FEED", "ARCHIVE", "LOCAL"):
             raise ValueError(f"Duplicate or unknown selection {key}")
         keys.add(key)
         groups[p["source"]].append(p)
@@ -92,9 +92,10 @@ def render(catalog):
     guide.update(named_links(DOCS / "country-climate.md"))
     guide.update(named_links(atlas / "README.md"))
     guide.update(named_links(atlas.parent / "observations" / "README.md"))
-    for link, (_, name) in named_links(DOCS / "atlas-indicators.md").items():
-        if link.startswith("https://data.worldbank.org/indicator/"):
-            guide[link] = ("World Development Indicators", name)
+    for index in (DOCS / "atlas-indicators.md", atlas.parent / "observations" / "world-series.md"):
+        for link, (_, name) in named_links(index).items():
+            if link.startswith("https://data.worldbank.org/indicator/"):
+                guide[link] = ("World Development Indicators", name)
     notes = set(guide)
     for readme in (ROOT / "src/providers/fixtures").glob("*/README.md"):
         text = readme.read_text(encoding="utf-8")
@@ -109,7 +110,8 @@ def render(catalog):
         listed = JOIN.join(name for name, refs in places if link in refs)
         channels = unique(p["channel"] for p in choices)
         feed = sum(p["access"] == "FEED" for p in choices)
-        row = (topic, label, host(link), link, listed, channels, feed, len(choices) - feed)
+        archive = sum(p["access"] == "ARCHIVE" for p in choices)
+        row = (topic, label, host(link), link, listed, channels, feed, archive, len(choices) - feed - archive)
         if any(re.search(r"^\s*[=+@-]|[\t\r\n]", value) for value in row[:6]):
             raise ValueError(f"Unexpected spreadsheet field for {link}")
         records.append(row)

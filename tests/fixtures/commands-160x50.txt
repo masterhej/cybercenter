@@ -16,29 +16,29 @@
  │ Logistics      │   WATERWAY LEVELS                                                                                               Channel  │────────────────┘
  │ Energy & Market│   GREAT LAKES STORM REPLAY                                                                                      Channel  │
  │ World & Society│   GREAT LAKES ICE                                                                                               Channel  │────────── DEMO ┐
- │ Network & Secur│   SWOT WATER LEVELS                                                                                             Channel  │E           6/6 │
- │ Systems & Ops  │   LAKE SEASONS                                                                                                  Channel  │t   Ortho 3D    │
- │ Audio & Radio  │   SOLAR RADIO REPLAY                                                                                            Channel  │⠊⢉⣙⡣            │
- │ Visuals & Termi│                                                                                                                          │⠞⠛⠁             │
- │                │                                                                                                                          │  ⠁             │
- │ ON THE WALL ───│                                                                                                                          │⠅⠄⠁             │
- │ [1] GLOBAL TRAC│                                                                                                                          │⠅⠁⠁             │
- │ [2] SYSTEM TELE│                                                                                                                          │⠤⠔⠊             │
- │ [3] WEATHER RAD│                                                                                                                          │⠁ ⠁             │
- │ [4] SOLAR ACTIV│                                                                                                                          │ C4        ⠄    │
- │ [5] MARKET TAPE│                                                                                                                          │  ⠁ ⠰  ⠄⠄⠄⠄⠅⠅⠅⠅⠄│
- │ [6] AUDIO ANALY│                                                                                                                          │⠅ ⠅⠅⠅⠅⠑⠒⢢⠅⠅⠅⠅⠅⠅⠅│
- │                │                                                                                                                          │5KT · 944MB     │
- │ IN FOCUS ──────│                                                                                                                          │────────────────┘
- │ GLOBAL TRACKING│                                                                                                                          │
- │                │                                                                                                                          │────────── DEMO ┐
- │ Orbital, air an│                                                                                                                          │Waterfall       │
- │ network overlay│                                                                                                                          │  PK -3.5 dBFS  │
- │                │                                                                                                                          │▀▝▀▗⣄▀▀▘▘▀▗▖▀⠉⢹ │
- │ FEED           │                                                                                                                          │▄⢀⣠⡞⠹⢤▄▄⢀⢀▟⠙▙⣦▄ │
- │ Orbit & mission│                                                                                                                          │▄⠾▀⠁▀⠈▐⣄⡞▀⠁▀⠉▝⣦ │
- │ Aviation       │                                                                                                                          │⠋▝▀▀▀▀▀⠈⠁▀▀▀▀⣀▝ │
- │                │                                                                                                                          │  RMS -9.8 dBFS │
+ │ Cities & Daily │   SWOT WATER LEVELS                                                                                             Channel  │E           6/6 │
+ │ Network & Secur│   LAKE SEASONS                                                                                                  Channel  │t   Ortho 3D    │
+ │ Systems & Ops  │   SOLAR RADIO REPLAY                                                                                            Channel  │⠊⢉⣙⡣            │
+ │ Audio & Radio  │                                                                                                                          │⠞⠛⠁             │
+ │ Visuals & Termi│                                                                                                                          │  ⠁             │
+ │                │                                                                                                                          │⠅⠄⠁             │
+ │ ON THE WALL ───│                                                                                                                          │⠅⠁⠁             │
+ │ [1] GLOBAL TRAC│                                                                                                                          │⠤⠔⠊             │
+ │ [2] SYSTEM TELE│                                                                                                                          │⠁ ⠁             │
+ │ [3] WEATHER RAD│                                                                                                                          │ C4        ⠄    │
+ │ [4] SOLAR ACTIV│                                                                                                                          │  ⠁ ⠰  ⠄⠄⠄⠄⠅⠅⠅⠅⠄│
+ │ [5] MARKET TAPE│                                                                                                                          │⠅ ⠅⠅⠅⠅⠑⠒⢢⠅⠅⠅⠅⠅⠅⠅│
+ │ [6] AUDIO ANALY│                                                                                                                          │5KT · 944MB     │
+ │                │                                                                                                                          │────────────────┘
+ │ IN FOCUS ──────│                                                                                                                          │
+ │ GLOBAL TRACKING│                                                                                                                          │────────── DEMO ┐
+ │                │                                                                                                                          │Waterfall       │
+ │ Orbital, air an│                                                                                                                          │  PK -3.5 dBFS  │
+ │ network overlay│                                                                                                                          │▀▝▀▗⣄▀▀▘▘▀▗▖▀⠉⢹ │
+ │                │                                                                                                                          │▄⢀⣠⡞⠹⢤▄▄⢀⢀▟⠙▙⣦▄ │
+ │ FEED           │                                                                                                                          │▄⠾▀⠁▀⠈▐⣄⡞▀⠁▀⠉▝⣦ │
+ │ Orbit & mission│                                                                                                                          │⠋▝▀▀▀▀▀⠈⠁▀▀▀▀⣀▝ │
+ │ Aviation       │                                                                                                                          │  RMS -9.8 dBFS │
  │                │                                                                                                                          │  PK -4.8 dBFS  │
  │                │                                                                                                                          │⣀⢀⡀▙▀▀▀▘▘▀▀▘⢀⡀⣀ │
  │                │                                                                                                                          │⠻⠟▚▜▄▖▄▄▙⢀⣀▄▟⠻⠏ │
@@ -49,4 +49,4 @@
  6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  WASD Move  E Full  / Library  p Places  \ Directory  * Favorite  H Home  R Replace  G Config  V Layout  C Theme  ~ Cmds  Z Help  QQ Quit                 ▸ RUN
 
-Styled buffer FNV: 167464b8d3697579
+Styled buffer FNV: 6ac0c2cef332336c

@@ -69,7 +69,14 @@ fn minimum(kind: Kind) -> Rect {
 #[test]
 fn catalog_metadata_wires_the_entire_viewer() {
     for (kind, instrument) in instruments() {
-        assert_eq!(kind.info().source, Source::Archive);
+        assert_eq!(
+            kind.info().source,
+            if kind == Kind::Daylight {
+                Source::Local
+            } else {
+                Source::Archive
+            }
+        );
         assert!(kind.source_key().is_none(), "{kind:?}");
         assert!(kind.is_interactive(), "{kind:?}");
         assert!(
@@ -120,12 +127,18 @@ fn tiny_receipts_and_text_only_modes_never_advertise_an_invisible_plot() {
             sc.ascii = ascii;
             sc.reduced_color = reduced;
             let buf = frame(kind, r, &sc, GpuCaps::default());
+            // A place name may contain Unicode. A text receipt must never
+            // include a Braille plot or block pixels. ASCII mode is stricter.
+            let text: String = buf.content.iter().map(|c| c.symbol()).collect();
+            assert!(!ascii || text.is_ascii(), "{kind:?} {r:?}");
             assert!(
-                buf.content.iter().all(|c| c.symbol().is_ascii()),
+                !text.contains(['▀', '▄', '█'])
+                    && !text
+                        .chars()
+                        .any(|ch| ('\u{2800}'..='\u{28ff}').contains(&ch)),
                 "{kind:?} {r:?}"
             );
             if w >= 24 {
-                let text: String = buf.content.iter().map(|c| c.symbol()).collect();
                 assert!(
                     text.chars().any(|c| c.is_ascii_digit()),
                     "no reading on {kind:?} {r:?}: {text}"

@@ -16,16 +16,16 @@ cybercenter --demo --config examples/grid-graphics.toml
 
 ## Catalog display audit
 
-The December 23 check covered **172 channels**. The 160 graphical instruments must transmit a visible plot. The other 12 use terminal characters, including the Manual, file list and process tree. Some also show a history graph when the rows leave enough room. The check uses recorded observations, demo data and simulated feed failures. It does not measure provider uptime.
+The Atlas Explorer check covered **200 channels**. The 188 graphical instruments must transmit a visible plot. The other 12 use terminal characters, including the Manual, file list and process tree. Some also show a history graph when the rows leave enough room. The check uses recorded observations, demo data and simulated feed failures. It does not measure provider uptime.
 
-In the initial fullscreen sweep, 97 instruments at 64×20 and 37 at 80×24 sent no native image. Both sizes now show all 160. The renderer and pointer selection use the same inner rectangle after borders, titles and status lines take their space.
+In the initial fullscreen sweep, 97 instruments at 64×20 and 37 at 80×24 sent no native image. Both sizes now show all 188. The renderer and pointer selection use the same inner rectangle after borders, titles and status lines take their space.
 
 | Check | Coverage | What to look for |
 | --- | --- | --- |
 | Grid and fullscreen | All five themes in a 132×34 Command Grid and at 112×32 fullscreen | Each native image decodes, has visible contrast and stays inside a single pane. |
 | Resizing | Compact splits, portrait, Control Desk, Dual Scope and Cinema | A short pane retains its plot. Map clicks and row selections follow the visible split. |
-| Controls | 5,049 frames after changing tabs, views, selection, actions, tour or zoom | A visible plot remains in the chosen pane at 40×13 in the grid and at 80×24 and 112×32 fullscreen. |
-| Places | 9,304 choices at 42×11 and 22×5 | Each choice draws its compact plot and a readable ASCII fallback. |
+| Controls | 6,057 frames after changing tabs, views, selection, actions, tour or zoom | A visible plot remains in the chosen pane at 40×13 in the grid and at 80×24 and 112×32 fullscreen. |
+| Places | 15,719 choices at 42×11 and 22×5 | Each choice draws its compact plot and a readable ASCII fallback. |
 | Text | Unicode, ASCII and monochrome terminals | Values keep their units. Wide text views can show the complete vessel roster or archive readings. Help shows the selected channel’s keys even at 40×12. |
 
 For a missing or failed feed, check the source label first. The idle display shows the receiver state. A cached status message alone cannot supply measurements for a plot. If Solar Activity receives just one of the X-ray or Kp histories, that chart fills the history area. Press `X` to inspect the source.

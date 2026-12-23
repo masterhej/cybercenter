@@ -79,6 +79,14 @@ mod world;
 
 // A family provides a single layout, controller and hit test. Each dataset
 // still owns its catalog identity, saved places, cache tag and source card.
+macro_rules! instrument_keys {
+    (records::$group:ident) => {
+        family::$group.keys()
+    };
+    ($family:ident::$group:ident) => {
+        family::KEYS
+    };
+}
 macro_rules! instrument_module {
     ($module:ident) => {
         mod $module;
@@ -90,7 +98,7 @@ macro_rules! instrument_module {
             pub(super) const PLACES: &[crate::places::Place] = GROUP.places;
             pub(super) const SOURCES: &[&str] = GROUP.sources;
             pub(super) const BANDS: (u16, u16) = (3, 1);
-            pub(super) const KEYS: crate::keymap::WidgetKeys = family::KEYS;
+            pub(super) const KEYS: crate::keymap::WidgetKeys = instrument_keys!($family::$group);
 
             #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
             pub(crate) struct Ctrl(pub(crate) family::State);

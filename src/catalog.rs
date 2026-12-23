@@ -27,6 +27,7 @@ topics! {
     Logistics => "Logistics",
     Energy => "Energy & Markets",
     Society => "World & Society",
+    Daily => "Cities & Daily Life",
     Network => "Network & Security",
     Systems => "Systems & Ops",
     Signals => "Audio & Radio",
@@ -60,7 +61,7 @@ collections! {
     Forecast => "Forecast & storms", [Weather], Weather, "forecast storms hurricane cyclone meteorology",
     Stations => "Weather stations", [Weather], WeatherDiary, "station temperature precipitation wind weather climate",
     RiverSystems => "River networks", [Waterways], RiverGauge, "river gauge discharge water flow stage watershed",
-    Melt => "Snow & soil", [Waterways], CanadianSnow, "snow depth runoff soil moisture snowpack",
+    Melt => "Snow, soil & wells", [Waterways], CanadianSnow, "snow depth runoff soil moisture snowpack",
     GreatLakes => "Lakes & channels", [Waterways], ErieReplay, "great lakes ice lake monitoring waterway levels",
     CoastHistory => "Coastal records", [Waterways], CoastalHistory, "datums water level shore coastline coastal tides sea level",
     LandMotion => "Crust & field", [Earth], PacificMagnetics, "geomagnetic deformation motion field fault gps",
@@ -100,6 +101,13 @@ collections! {
     Resources => "Land & resources", [Society], LandUse, "country resources sustainability agriculture water energy",
     Learning => "Work & education", [Society], Employment, "jobs work labor workforce schools learning research universities",
     Commerce => "Economy & transport", [Society], NationalAccounts, "country national economy indicators trade transportation",
+    Materials => "Materials & fuel", [Energy], EnergyBalance, "commodity mineral fuel resource inputs supply raw materials recycle",
+    DaySky => "Sky & daylight", [Daily], Daylight, "today local sky forecast outdoors twilight",
+    Cities => "Cities & growth", [Daily], CityGrowth, "places residents demographics development urban growth digital",
+    Homes => "Homes & utilities", [Daily], HomeHeating, "home utilities public services sanitation household access",
+    Livelihoods => "Income & banking", [Daily], IncomeShares, "household income economy jobs bank money",
+    Food => "Food & health", [Daily], Nutrition, "food diet health harvest nutrition",
+    Journeys => "Travel & stays", [Daily], GuestNights, "mobility travel accommodation visits tourism holiday",
     LocalNetwork => "Local networks", [Network], LanReef, "lan sockets subnet local network",
     Internet => "Internet infrastructure", [Network], BgpStorm, "internet backbone routes routing ntp",
     Domains => "Domains & trust", [Network], Whodis, "domains certificates certificate dns",
@@ -231,7 +239,6 @@ macro_rules! channels {
             pub fn title(self) -> &'static str { self.info().title }
             pub fn description(self) -> &'static str { self.info().description }
             pub fn short(self) -> &'static str { self.info().short }
-            pub fn collections(self) -> &'static [Collection] { self.info().collections }
         }
     }
 }
@@ -241,7 +248,7 @@ channels! {
         [Markets], Feed, COMPACT, "stocks tickers equities prices shares",
         "Quotes and price history";
     Weather => "weather", "WEATHER", "WEATHER",
-        [Forecast], Feed, COMPACT, "hourly precipitation uv index gusts current temperature rain wind forecast",
+        [Forecast, DaySky], Feed, COMPACT, "hourly precipitation uv index gusts current temperature rain wind forecast",
         "Current conditions, 48 hourly forecasts and the seven-day outlook";
     WeatherRadar => "weather_radar", "WEATHER RADAR", "RADAR",
         [Forecast], Feed, COMPACT, "doppler radar hurricane rain storm cyclone",
@@ -301,7 +308,7 @@ channels! {
         [Markets], Feed, COMPACT, "bonds interest rates treasury maturity",
         "U.S. Treasury daily par yields by maturity";
     AirQuality => "air_quality", "AIR QUALITY", "AIR QUALITY",
-        [AirQuality], Feed, COMPACT, "air quality smog aqi particles pm25",
+        [AirQuality, DaySky], Feed, COMPACT, "air quality smog aqi particles pm25",
         "Modeled air pollution: US AQI and particles";
     StatusDeck => "status_deck", "STATUS DECK", "STATUS DECK",
         [Services], Feed, COMPACT, "outages uptime incidents",
@@ -346,7 +353,7 @@ channels! {
         [SolarSystem], Archive, COMPACT, "mars terrain olympus mons",
         "NASA MGS MOLA 16-ppd Mars 3D terrain relief (Olympus Mons & Hebes Chasma) + transects";
     EclipseShadow => "eclipse_shadow", "SOLAR ECLIPSE", "ECLIPSE",
-        [Sun], Archive, COMPACT, "umbra sun corona",
+        [Sun, DaySky], Archive, COMPACT, "umbra sun corona",
         "NASA/GSFC 3D solar eclipse umbra globe, corona/ring optics & 2027/2024 ground tracks";
     OceanDrifters => "ocean_drifters", "OCEAN DRIFTERS", "DRIFTERS",
         [Currents], Feed, COMPACT, "floats buoys currents gps",
@@ -469,7 +476,7 @@ channels! {
         [Probes], Local, COMPACT, "pulse log events alerts",
         "Cross-feed alerts and signal bus";
     Moon => "moon", "LUNAR PHASE", "LUNAR PHASE",
-        [SolarSystem], Feed, COMPACT, "moon lunar phases",
+        [SolarSystem, DaySky], Feed, COMPACT, "moon lunar phases",
         "Phase and illumination";
     Globe => "globe", "GLOBAL TRACKING", "TRACKING",
         [Orbit, Aviation], Feed, COMPACT, "globe world map earth tracking planet",
@@ -535,7 +542,7 @@ channels! {
         [WaterIce, Currents, GreatLakes], Archive, graphic(88, 27), "great lakes lake superior michigan huron erie ontario st clair winter freshwater glerl freeze ice chart concentration",
         "NOAA ice concentration maps and lakewide totals for the Great Lakes and Lake St. Clair in February 2014 and 2024";
     EnsoReplay(enso_replay) => "enso_replay", "EL NINO THERMAL REPLAY", "EL NINO",
-        [Climate, Currents, OceanClimate], Archive, graphic(89, 27), "enso el nino niño pacific sst sea surface temperature anomaly",
+        [Climate, Currents], Archive, graphic(89, 27), "enso el nino niño pacific sst sea surface temperature anomaly",
         "NOAA tropical Pacific sea temperatures and anomalies across three warm seasons";
     CarbonHelix(carbon_helix, PLACES) => "carbon_helix", "CARBON HELIX", "CO2 HELIX",
         [Climate, AirQuality], Archive, graphic(92, 26), "carbon dioxide co2 flask atmosphere mauna loa south pole seasonal",
@@ -547,19 +554,19 @@ channels! {
         [Climate, Stations], Archive, graphic(92, 26), "antarctic ozone hole polar ozonesonde south pole balloon profiles stratosphere ozone watch",
         "Paired NOAA balloon profiles with ozone, temperature and partial columns at eight launch sites";
     Gravis(gravis, PLACES) => "gravis", "GRAVITY WATER ATLAS", "GRAVIS",
-        [Hydrology, Climate], Archive, graphic(89, 27), "grace gfz gravis water storage river basin drought amazon mississippi murray",
+        [Hydrology], Archive, graphic(89, 27), "grace gfz gravis water storage river basin drought amazon mississippi murray",
         "GRACE and GRACE-FO water storage anomalies for 100 basins with uncertainty and mission gaps";
     SoilPulse(soil_pulse, PLACES) => "soil_pulse", "SOIL PULSE", "SOIL",
         [Hydrology, Forecast, Melt], Archive, graphic(92, 26), "moisture precipitation rain temperature ground soil uscrn durham tucson drought",
         "Compare storms at paired NOAA stations using hourly rain, soil moisture and temperature at five depths";
     Merced(merced, PLACES) => "merced", "RIVER VALLEY REPLAY", "RIVER REPLAY",
-        [Terrain, Hydrology, RiverSystems], Archive, graphic(88, 25), "merced yosemite well water river runoff happy isles pohono streamflow discharge",
+        [Terrain, Hydrology, RiverSystems], Archive, graphic(88, 25), "usgs merced yosemite well water river runoff happy isles pohono streamflow discharge",
         "USGS terrain and paired discharge measurements along US rivers and streams, April-July 2022 and 2023";
     HungaLightning(hunga_lightning) => "hunga_lightning", "HUNGA LIGHTNING REPLAY", "HUNGA",
         [Geohazards, Forecast], Archive, graphic(90, 25), "tonga underwater volcanic eruption umbrella lightning flashes goes glm radio",
         "Radio and GOES-17 optical flash detections during the January 2022 Hunga eruption";
     MigrationRadar(migration_radar, PLACES) => "migration_radar", "NIGHT MIGRATION RADAR", "MIGRATION",
-        [Forecast, EarthObservation], Archive, graphic(92, 26), "bird wildlife migration europe weather radar altitude biological density movement ecology",
+        [EarthObservation], Archive, graphic(92, 26), "bird wildlife migration europe weather radar altitude biological density movement ecology",
         "Aloft bird migration profiles from European weather radars on two nights in October 2016";
     MarsImpact(mars_impact) => "mars_impact", "MARS IMPACT REPLAY", "MARS IMPACT",
         [Orbit], Archive, graphic(86, 24), "mars insight mro hirise impact crater seismic earthquake marsquake planetary seismology",
@@ -574,7 +581,7 @@ channels! {
         [Particles], Archive, graphic(90, 25), "cern lhc cms muon dimuon mass pair particle collider physics j psi upsilon boson",
         "CERN CMS invariant mass spectra and measured muon pair examples from Run2010B";
     SwotWater(lake_heights, PLACES) => "swot_water", "SWOT WATER LEVELS", "SWOT WATER",
-        [WaterIce, Hydrology, EarthObservation, GreatLakes], Archive, graphic(88, 25), "lakes lake water level reservoirs rivers reaches hydrocron nasa cnes satellite elevation swot altimetry height surface titicaca victoria",
+        [Hydrology, EarthObservation, GreatLakes], Archive, graphic(88, 25), "lakes lake water level reservoirs rivers reaches hydrocron nasa cnes satellite elevation swot altimetry height surface titicaca victoria",
         "Water surface heights and uncertainty from individual SWOT satellite passes over rivers and lakes";
     CoralThermalMemory(coral_thermal_memory, PLACES) => "coral_thermal_memory", "CORAL THERMAL MEMORY", "CORAL",
         [OceanClimate, Climate], Archive, graphic(64, 18), "noaa coral reef watch puerto rico bleaching degree heating weeks dhw sea surface temperature sst",
@@ -586,13 +593,13 @@ channels! {
         [Output, Markets], Archive, graphic(64, 19), "bea gross domestic product expenditure demand growth trade exports investment consumption imports government economy",
         "US real GDP growth and contributions from consumption, investment, trade and government over 16 quarters";
     PopulationAtlas(population_atlas, PLACES => world::PEOPLE) => "population_atlas", "POPULATION ATLAS", "POPULATION",
-        [People], Archive, graphic(64, 18), "world bank wdi demography people urban growth population density age pyramid dependency fertility",
+        [People, Cities], Archive, graphic(64, 18), "world bank wdi demography people urban growth population density age pyramid dependency fertility",
         "Compare population, density, urbanization, age groups and fertility across economies since 1990";
     BasicServices(basic_services, PLACES => world::ACCESS) => "basic_services", "BASIC SERVICES", "ACCESS",
-        [People], Archive, graphic(64, 18), "world bank wdi mobile cellular subscriptions sanitation basic drinking water electricity cooking internet broadband access",
+        [People, Homes], Archive, graphic(64, 18), "world bank wdi mobile cellular subscriptions sanitation basic drinking water electricity cooking internet broadband access",
         "See how drinking water, sanitation, electricity, clean cooking and internet access have spread";
     HealthAtlas(health_atlas, PLACES => world::HEALTH) => "health_atlas", "HEALTH ATLAS", "HEALTH",
-        [People], Archive, graphic(64, 18), "world bank wdi life expectancy health spending gdp infant child mortality doctors nurses midwives hospital beds immunization",
+        [People, Food], Archive, graphic(64, 18), "world bank wdi life expectancy health spending gdp infant child mortality doctors nurses midwives hospital beds immunization",
         "Track life expectancy at birth, infant and child mortality and health spending by economy";
     NationalAccounts(national_accounts, PLACES => world::ECONOMY) => "national_accounts", "NATIONAL ACCOUNTS", "ECONOMY",
         [Commerce, Output], Archive, graphic(64, 18), "world bank wdi gdp inflation trade export import industry services agriculture economy growth",
@@ -607,10 +614,10 @@ channels! {
         [Resources, Hydrology], Archive, graphic(64, 18), "world bank wdi water stress scarcity freshwater withdrawal irrigation productivity industry agriculture",
         "Examine water stress, internal freshwater, productivity and withdrawals by sector";
     TransportAtlas(transport_atlas, PLACES => world::TRANSIT) => "transport_atlas", "TRANSPORT ATLAS", "TRANSPORT",
-        [Commerce, Aviation, Land, Supply, Ports], Archive, graphic(64, 18), "world bank wdi logistics rail freight passenger air port container teu carrier departures",
+        [Commerce, Aviation, Land, Supply, Ports, Journeys], Archive, graphic(64, 18), "world bank wdi logistics rail freight passenger air port container teu carrier departures",
         "Compare air travel, port container volumes, rail networks and freight by economy";
     Employment(employment, PLACES => world::WORK) => "employment", "EMPLOYMENT", "JOBS",
-        [Learning, Commerce], Archive, graphic(64, 18), "world bank wdi ilo labour labor workforce unemployment jobless youth jobs workers participation industry agriculture services",
+        [Learning, Commerce, Livelihoods], Archive, graphic(64, 18), "world bank wdi ilo labour labor workforce unemployment jobless youth jobs workers participation industry agriculture services",
         "Compare employment, labor participation and modeled unemployment across economies";
     Education(education, PLACES => world::SCHOOL) => "education", "EDUCATION", "SCHOOLS",
         [Learning, People], Archive, graphic(64, 18), "world bank wdi unesco literacy classroom enrollment enrolment school attainment completion tertiary primary secondary spending teachers",
@@ -628,7 +635,7 @@ channels! {
         [Commerce, Output], Archive, graphic(64, 18), "world bank wdi economy trade investment balance current account fdi inflow export import deficit surplus consumption savings capital",
         "Compare international balances, direct investment, consumption and savings as shares of GDP";
     TemperatureRecord(temperature_record, PLACES => calendar::TEMPERATURE) => "temperature_record", "TEMPERATURE RECORD", "TEMP HISTORY",
-        [LongRecords, OceanClimate], Archive, graphic(64, 18), "hadcrut5 hadsst4 crutem5 met office global warming climate change land sea surface temperature anomaly hemisphere",
+        [LongRecords], Archive, graphic(64, 18), "hadcrut5 hadsst4 crutem5 met office global warming climate change land sea surface temperature anomaly hemisphere",
         "Read global or hemispheric temperature anomalies and uncertainty by year and month from 1850";
     SeaLevelRecord(sea_level_record, PLACES => calendar::SEA) => "sea_level_record", "SEA LEVEL RECORD", "SEA LEVEL",
         [LongRecords, Tides, CoastHistory], Archive, graphic(64, 18), "noaa co-ops relative mean sea level tides coastal gauges monthly high low water",
@@ -646,10 +653,10 @@ channels! {
         [LongRecords], Archive, graphic(64, 18), "ipcc ar6 assessment 1850 temperature warming land surface hadcrut5 noaa berkeley kadow",
         "Compare four published temperature analyses and their shared preindustrial reference";
     ArgoProfiles(argo_profiles, PLACES => records::FLOATS) => "argo_profiles", "ARGO PROFILES", "ARGO",
-        [Currents, OceanClimate, MarineSensors], Archive, graphic(64, 18), "argo floats ocean water profile temperature salinity seawater pressure diving hydrography",
+        [Currents, MarineSensors], Archive, graphic(64, 18), "argo floats ocean water profile temperature salinity seawater pressure diving hydrography",
         "Dive through delayed-mode float profiles in the Pacific, Atlantic and Indian oceans";
     StellarStandards(stellar_standards, PLACES => records::STANDARDS) => "stellar_standards", "STELLAR STANDARDS", "CALSPEC",
-        [DeepSpace, Sun], Archive, graphic(64, 18), "spectra flux optical infrared vega sirius sun stars calspec calibration wavelength spectrum stis hubble",
+        [DeepSpace, Particles], Archive, graphic(64, 18), "spectra flux optical infrared vega sirius sun stars calspec calibration wavelength spectrum stis hubble",
         "Read CALSPEC reference spectra and uncertainties on their original wavelength grids";
     WeatherDiary(weather_diary, PLACES => records::DAILY) => "weather_diary", "WEATHER DIARY", "DAILY WX",
         [Stations], Archive, graphic(64, 18), "ghcn daily station weather temperature rain precipitation snow depth usa ncei",
@@ -745,14 +752,98 @@ channels! {
         [AirQuality], Archive, graphic(64, 18), "Indonesian smoke palangkaraya 2015 extreme optical depth aerosol haze AERONET wavelength",
         "Inspect high optical depths during September 2015 at Palangkaraya";
     CropHarvest(crop_harvest, PLACES => world::CROPS) => "crop_harvest", "CROP HARVEST", "HARVEST",
-        [Farming], Archive, graphic(64, 18), "faostat fao grain cereals agriculture harvest crops production maize wheat sugar cane rice avocado coffee soybean potato yield food",
+        [Farming, Food], Archive, graphic(64, 18), "faostat fao grain cereals agriculture harvest crops production maize wheat sugar cane rice avocado coffee soybean potato yield food",
         "Compare yield, tonnes and harvested area for eight crops by reporting economy";
     InternationalTourism(international_tourism, PLACES => world::TOURISM) => "international_tourism", "INTERNATIONAL TOURISM", "TOURISM",
-        [Trade, Aviation], Archive, graphic(64, 18), "world bank wdi travel tourism visitors historical arrivals departures receipts traveler",
+        [Trade, Aviation, Journeys], Archive, graphic(64, 18), "world bank wdi travel tourism visitors historical arrivals departures receipts traveler",
         "Compare historical UN Tourism visits and spending through 2020";
     SunspotCycle(sunspot_cycle, PLACES => calendar::SUN) => "sunspot_cycle", "SUNSPOT CYCLE", "SUNSPOTS",
         [Sun, SpaceWeather], Archive, graphic(64, 18), "noaa swpc sunspot number solar activity monthly cycle smoothed",
         "Compare monthly and smoothed NOAA sunspot numbers through successive solar cycles since 1997";
+    Daylight(daylight, SITES) => "daylight", "DAYLIGHT", "DAYLIGHT",
+        [DaySky, Forecast, Sun], Local, graphic(64, 18), "sunrise sunset dusk dawn twilight golden hour nautical civil daylight night sky city local solar altitude sun path timezone",
+        "See the Sun's path, daylight hours and twilight for your city and around the world";
+    MergerWaves(merger_waves, PLACES => records::CHIRPS) => "merger_waves", "MERGER WAVES", "MERGERS",
+        [DeepSpace, Particles], Archive, graphic(64, 18), "LIGO Virgo gravity wave gravitational waves strain chirp black holes binary merger gwosc spacetime spectrogram GW150914 hanford livingston",
+        "Compare the frequency sweep in two detectors during ten binary black hole mergers";
+    AtomicLines(atomic_lines, PLACES => records::ELEMENTS) => "atomic_lines", "ATOMIC LINES", "ELEMENTS",
+        [Particles], Archive, graphic(64, 18), "nist emission spectral chemistry physics hydrogen helium neon strong lines light wavelength photon atomic spectrum ion laboratory",
+        "Resolve visible emission lines by wavelength for neutral atoms and singly ionized species";
+    PacificBands(pacific_bands, PLACES => records::BASINS) => "pacific_bands", "PACIFIC BANDS", "NINO",
+        [OceanClimate, Climate], Archive, graphic(64, 18), "pacific sea surface temperature nino el niño anomaly enso la nina climate monthly oceantemperature ersst",
+        "Compare monthly sea temperature and departures from normal across four tropical Pacific regions";
+    GlacierBalance(glacier_balance, PLACES => records::GLACIERS) => "glacier_balance", "GLACIER BALANCE", "GLACIERS",
+        [Melt, WaterIce], Archive, graphic(64, 18), "wgms cryosphere hydrology water snow mass balance melt ice alps andes worldwide net glaciers",
+        "Follow winter gains, summer losses and reported net change through hydrological years";
+    Groundwater(groundwater, PLACES => records::WELLS) => "groundwater", "GROUNDWATER", "WELLS",
+        [Melt], Archive, graphic(64, 18), "aquifer groundwater water table depth observation wells hydrology USGS US subsurface drought",
+        "Explore approved daily depths sampled on the first day of each month at US wells";
+    OceanProduction(ocean_production, PLACES => records::BATS) => "ocean_production", "OCEAN PRODUCTION", "PLANKTON",
+        [OceanClimate, MarineSensors], Archive, graphic(64, 18), "primary production sargasso plankton carbon photosynthesis productivity bermuda atlantic bats ecology water marine depth",
+        "Trace primary production, temperature and salinity through the water column on Bermuda cruises";
+    ParticleFlux(particle_flux, PLACES => records::TRAPS) => "particle_flux", "SINKING PARTICLES", "TRAPS",
+        [OceanClimate], Archive, graphic(64, 18), "hawaii aloha hot sediment traps flux ocean carbon nitrogen phosphorus biological pump chemistry sinking material",
+        "Compare sinking material caught at four depths at Station ALOHA in the North Pacific";
+    CommodityPrices(commodity_prices, PLACES => records::BENCHMARKS) => "commodity_prices", "COMMODITY PRICES", "PRICES",
+        [Markets, Materials, Farming], Archive, graphic(64, 18), "world bank pink sheet crude brent wti gas coffee gold sugar metal grain copper rice food fertilizer monthly price markets",
+        "Compare monthly nominal prices in matching units across eleven international commodity markets";
+    GuestNights(guest_nights, PLACES => records::NIGHTS) => "guest_nights", "GUEST NIGHTS", "STAYS",
+        [Journeys, Trade], Archive, graphic(64, 18), "eurostat travel stay tourism hotel camping nights resorts european region accommodation leisure visitor holiday resident",
+        "Find seasonal peaks in reported overnight stays by country or region";
+    RailVolumes(rail_volumes, PLACES => records::PASSENGERS) => "rail_volumes", "RAIL VOLUMES", "RIDERS",
+        [Land, Journeys], Archive, graphic(64, 18), "eurostat europe train rail passengers traffic ridership quarterly railway distance",
+        "Compare railway passenger counts with passenger distance across European countries";
+    TravelModes(travel_modes, PLACES => records::TRAVEL) => "travel_modes", "TRAVEL MODES", "MODES",
+        [Journeys], Archive, graphic(64, 18), "eurostat inland modal split passenger km road cars trains buses public transit mobility coach europe transportation",
+        "See how much inland passenger distance is covered by car, rail and bus";
+    FreightModes(freight_modes, PLACES => records::FREIGHT) => "freight_modes", "FREIGHT MODES", "FREIGHT",
+        [Supply, Shipping], Archive, graphic(64, 18), "eurostat freight ship shipping barge waterways inland tonne kilometre ton truck logistics rail cargo europe",
+        "Compare the shares of inland freight distance moved by road, rail and water";
+    HomeHeating(home_heating, PLACES => records::HEATING) => "home_heating", "HOME HEATING", "HEATING",
+        [Homes], Archive, graphic(64, 18), "eurostat warmth energy poverty household european affordability income winter heating survey adequate warm",
+        "Compare the shares of people unable to heat their homes adequately by income group";
+    MaterialCycles(material_cycles, PLACES => records::REUSE) => "material_cycles", "MATERIAL CYCLES", "REUSE",
+        [Materials, Homes], Archive, graphic(64, 18), "eurostat material reuse waste circular recovery recycling environment municipal resources europe",
+        "Trace circular material use alongside municipal recycling with each denominator kept separate";
+    PopulationFlows(population_flows, PLACES => world::DEMOGRAPHY) => "population_flows", "POPULATION FLOWS", "FLOWS",
+        [Cities, People], Archive, graphic(64, 18), "world bank wdi birth death migration remittances rates migrants population flows",
+        "Compare crude birth and death rates, net migration and remittances by economy";
+    CityGrowth(city_growth, PLACES => world::CITIES) => "city_growth", "CITY GROWTH", "CITIES",
+        [Cities, People], Archive, graphic(64, 18), "world bank wdi urbanization largest city metropolitan megacity million population rural urban agglomerations",
+        "Track urban and rural growth and the share living in million-person agglomerations";
+    SafeWater(safe_water, PLACES => world::SANITATION) => "safe_water", "SAFE WATER", "HYGIENE",
+        [Homes, Food], Archive, graphic(64, 18), "world bank wdi drinking water access sanitation hygiene handwashing urban rural safely managed households services JMP",
+        "Compare safely managed water and sanitation in urban and rural communities";
+    Nutrition(nutrition, PLACES => world::NUTRITION) => "nutrition", "NUTRITION", "DIET",
+        [Food], Archive, graphic(64, 18), "world bank wdi food security malnutrition hunger stunting child underweight undernourishment FAO nutrition",
+        "Compare food insecurity and nutrition indicators using their published population groups";
+    IncomeShares(income_shares, PLACES => world::INCOMES) => "income_shares", "INCOME SHARES", "INEQUALITY",
+        [Livelihoods], Archive, graphic(64, 18), "world bank wdi income distribution inequality gini poverty quintile survey household consumption",
+        "Explore survey income shares by fifth, the Gini index and the international poverty line";
+    BankAccess(bank_access, PLACES => world::BANKING) => "bank_access", "BANK ACCESS", "BANKING",
+        [Livelihoods, Homes], Archive, graphic(64, 18), "world bank wdi ATM bank mobile account inclusion ownership gender income access findex branch money",
+        "Follow bank branch and ATM availability alongside survey measures of account ownership";
+    PublicFinance(public_finance, PLACES => world::FISCAL) => "public_finance", "PUBLIC FINANCE", "BUDGET",
+        [Commerce], Archive, graphic(64, 18), "world bank wdi government budget spending debt expense revenue tax fiscal deficit surplus net lending",
+        "Read central government finances as shares of output or revenue";
+    IncomeFinance(income_finance, PLACES => world::FUNDING) => "income_finance", "INCOME & RESERVES", "RESERVES",
+        [Livelihoods, Markets], Archive, graphic(64, 18), "world bank wdi national income GNI reserve imports gold official development assistance aid external debt service",
+        "Compare national income, reserve cover, external debt service and development assistance";
+    GoodsTrade(goods_trade, PLACES => world::GOODS) => "goods_trade", "GOODS TRADE", "GOODS",
+        [Trade, Materials], Archive, graphic(64, 18), "world bank wdi trade imports exports manufactured merchandise comtrade food metals fuel goods",
+        "Explore the composition of merchandise exports and imports by product group";
+    EnergyBalance(energy_balance, PLACES => world::DEPENDENCE) => "energy_balance", "ENERGY BALANCE", "ENERGY USE",
+        [Materials, Generation], Archive, graphic(64, 18), "world bank wdi energy reliance dependency net imports fossil fuel per capita power grid losses natural gas oil",
+        "Track energy dependence, energy use per person and power losses";
+    ResourceRents(resource_rents, PLACES => world::RENTS) => "resource_rents", "RESOURCE RENTS", "RENTS",
+        [Materials], Archive, graphic(64, 18), "world bank wdi natural resources rents extraction GDP oil mineral mining coal forests gas",
+        "Compare the estimated value of natural resources after production costs as shares of GDP";
+    FarmInputs(farm_inputs, PLACES => world::FARMS) => "farm_inputs", "FARM INPUTS", "FARMING",
+        [Farming, Food], Archive, graphic(64, 18), "world bank wdi agriculture farm inputs cereal fertilizer irrigation cropland water land production livestock",
+        "Explore fertilizer use, irrigation, cereal area, harvests and livestock production";
+    DigitalAccess(digital_access, PLACES => world::CONNECTED) => "digital_access", "DIGITAL ACCESS", "DIGITAL",
+        [Cities, Learning], Archive, graphic(64, 18), "world bank wdi internet use gender mobile subscriptions fixed broadband telephone ICT communications connectivity",
+        "Trace changes from fixed phones to mobile and broadband and compare internet use by sex";
 }
 
 /// Stable title ordering shared by All channels and the A-Z tab.
@@ -766,6 +857,10 @@ pub fn alphabetical() -> &'static [Kind] {
 }
 
 impl Kind {
+    pub fn collections(self) -> &'static [Collection] {
+        self.info().collections
+    }
+
     /// Every valid breadcrumb, in editorial order. The first is the default
     /// when opening a channel outside a topic.
     pub fn paths(self) -> impl Iterator<Item = (Topic, Collection)> {
@@ -929,7 +1024,7 @@ mod tests {
         assert_eq!(shipping.parents(), &[Topic::Ocean, Topic::Logistics]);
         assert_eq!(
             shipping.members(),
-            &[Kind::OceanCargo, Kind::HarborClockwork]
+            &[Kind::OceanCargo, Kind::HarborClockwork, Kind::FreightModes]
         );
         for topic in shipping.parents() {
             assert_eq!(

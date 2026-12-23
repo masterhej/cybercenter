@@ -93,12 +93,22 @@ const fn external_places<const N: usize>(
 }
 include!("../providers/fixtures/observations/economic.inc");
 
-static FLAGS: LazyLock<Vec<u8>> =
-    LazyLock::new(|| inflate_zlib(include_bytes!("../providers/fixtures/observations/flags.z")));
+include!("../providers/fixtures/observations/indicators.inc");
+
+static FLAGS: LazyLock<Vec<u8>> = LazyLock::new(|| {
+    let mut flags = inflate_zlib(include_bytes!("../providers/fixtures/observations/flags.z"));
+    flags.extend(inflate_zlib(include_bytes!(
+        "../providers/fixtures/observations/indicators-flags.z"
+    )));
+    flags
+});
 static VALUES: LazyLock<Vec<f64>> = LazyLock::new(|| {
     let mut data = inflate_zlib(include_bytes!("../providers/fixtures/atlas/annual.z"));
     data.extend(inflate_zlib(include_bytes!(
         "../providers/fixtures/observations/economic.z"
+    )));
+    data.extend(inflate_zlib(include_bytes!(
+        "../providers/fixtures/observations/indicators.z"
     )));
     let (rows, tail) = data.as_chunks::<8>();
     assert!(tail.is_empty());
@@ -642,7 +652,7 @@ mod tests {
     #[test]
     fn selectors_include_exactly_the_economies_with_a_series() {
         let mut offset = 0;
-        for &g in GROUPS.iter().chain(&[CROPS, TOURISM]) {
+        for &g in GROUPS.iter().chain(&[CROPS, TOURISM]).chain(INDICATORS) {
             assert_eq!(g.sites.len(), g.places.len());
             for m in g.metrics {
                 assert_eq!(m.offset, offset);

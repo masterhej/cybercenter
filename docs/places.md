@@ -2,107 +2,135 @@
 
 # Places
 
-**9304 selections across 93 channels** include 2500 feed choices and 6804 archive choices. A selection can cover a station, array, route, region, ocean section or stellar target. Several instruments can observe the same location.
+**15719 selections across 121 channels** include 2500 feed choices, 11697 archives and 1522 local calculations. A selection can cover a station, array, route, region, ocean section or stellar target. Several instruments can observe the same location.
 
-Press `p` on a channel, type a name or ID, and press `Enter` to remember the choice. `Tab` switches between one channel and all places. Search by topic or collection, such as `logistics Bergen`. Add `live` or `archive` to filter. `F2` lists places near the selected pin and restores your search when pressed again. Press `F3` to mark several results, `Ctrl+U` to clear a search and `Enter` to review a new desk. `Esc` cancels. From the [Library](channel-library.md), press `Tab` to search places using the same words.
+Press `p` on a channel, type a name or ID, and press `Enter` to remember the choice. `Tab` switches between one channel and all places. Search by topic or collection, such as `logistics Bergen`. Add `live`, `archive` or `local` to filter. `F2` lists places near the selected pin and restores your search when pressed again. Press `F3` to mark several results, `Ctrl+U` to clear a search and `Enter` to review a new desk. `Esc` cancels. From the [Library](channel-library.md), press `Tab` to search places using the same words.
 
-**FEED** means the instrument can request data from the provider. Its preview runs offline. **ARCHIVE** means the selection uses recorded data. **MIXED** shows access per row. The first row is the starting location. An unconfigured demo can use a separate reference or simulation. Read [coverage, dates and limitations](location-sources.md), [data credits](../NOTICE) and [source decisions](source-decisions.md).
+**FEED** means the instrument can request data from the provider. Its preview runs offline. **LOCAL** calculates from the clock and selected coordinates. **ARCHIVE** uses recorded data. **MIXED** shows access per row. The first row is the starting location. An unconfigured demo can use a separate reference or simulation. Read [coverage, dates and limitations](location-sources.md), [data credits](../NOTICE) and [source decisions](source-decisions.md).
 
-| Channel | Key | Feed | Archive | Setting |
-| --- | --- | ---: | ---: | --- |
-| [AEROSOL PRISM](#aerosol-prism) | `aerosol_prism` | 0 | 10 | `place` |
-| [ARGO PROFILES](#argo-profiles) | `argo_profiles` | 0 | 15 | `place` |
-| [ATLANTIC CARBON](#atlantic-carbon) | `atlantic_carbon` | 0 | 2 | `place` |
-| [BARGE PASSAGES](#barge-passages) | `barge_passages` | 0 | 3 | `place` |
-| [BASIC SERVICES](#basic-services) | `basic_services` | 0 | 217 | `place` |
-| [BORDER CALENDAR](#border-calendar) | `border_calendar` | 0 | 112 | `place` |
-| [BORDER CROSSINGS](#border-crossings) | `border_replay` | 0 | 18 | `place` |
-| [BYRON SPECTRA](#byron-spectra) | `byron_spectra` | 0 | 33 | `place` |
-| [CANADIAN SNOW](#canadian-snow) | `canadian_snow` | 0 | 33 | `place` |
-| [CANALS & LOCKS REPLAY](#canals--locks-replay) | `gatun_replay` | 0 | 19 | `place` |
-| [CANYON CURRENT](#canyon-current) | `canyon_current` | 0 | 2 | `place` |
-| [CARBON HELIX](#carbon-helix) | `carbon_helix` | 0 | 45 | `place` |
-| [CLIMATE ASSESSMENT](#climate-assessment) | `climate_assessment` | 0 | 3 | `place` |
-| [COASTAL HISTORY](#coastal-history) | `coastal_history` | 0 | 364 | `place` |
-| [COASTAL LIDAR CUTAWAY](#coastal-lidar-cutaway) | `tortugas_cutaway` | 0 | 6 | `place` |
-| [COASTAL SIGNAL](#coastal-signal) | `coastal` | 180 | 0 | `coastal_station` |
-| [CORAL THERMAL MEMORY](#coral-thermal-memory) | `coral_thermal_memory` | 0 | 214 | `place` |
-| [COUNTRY CLIMATE](#country-climate) | `country_climate` | 0 | 292 | `place` |
-| [CROP HARVEST](#crop-harvest) | `crop_harvest` | 0 | 190 | `place` |
-| [DART TSUNAMI](#dart-tsunami) | `dart_tsunami` | 11 | 0 | `place` |
-| [EARTHQUAKE RUPTURE REPLAY](#earthquake-rupture-replay) | `ridgecrest` | 0 | 27 | `place` |
-| [ECLIPSE GRID REPLAY](#eclipse-grid-replay) | `grid_eclipse` | 0 | 6 | `place` |
-| [EDUCATION](#education) | `education` | 0 | 210 | `place` |
-| [EMISSIONS ATLAS](#emissions-atlas) | `emissions` | 0 | 210 | `place` |
-| [EMPLOYMENT](#employment) | `employment` | 0 | 187 | `place` |
-| [ENERGY MIX](#energy-mix) | `energy_mix` | 0 | 214 | `place` |
-| [ETHANOL FLOW AND STOCK](#ethanol-flow-and-stock) | `ethanol_flow_stock` | 0 | 6 | `place` |
-| [FAULT GEOMETRY](#fault-geometry) | `fault_geometry` | 0 | 4 | `place` |
-| [FINNISH PORTS](#finnish-ports) | `finnish_ports` | 0 | 9 | `place` |
-| [FISHERIES](#fisheries) | `fisheries` | 0 | 216 | `place` |
-| [FRESHWATER USE](#freshwater-use) | `water_use` | 0 | 186 | `place` |
-| [GAMMA LAB](#gamma-lab) | `gamma_lab` | 1579 | 0 | `place` |
-| [GPS DISPLACEMENT REPLAY](#gps-displacement-replay) | `cascadia_gps` | 0 | 13 | `place` |
-| [GRAVITY WATER ATLAS](#gravity-water-atlas) | `gravis` | 0 | 100 | `place` |
-| [GREAT LAKES ICE](#great-lakes-ice) | `superior_ice` | 0 | 6 | `place` |
-| [GREAT LAKES STORM REPLAY](#great-lakes-storm-replay) | `erie_replay` | 0 | 5 | `place` |
-| [GRID PULSE](#grid-pulse) | `grid_pulse` | 20 | 0 | `place` |
-| [GRID WEEK](#grid-week) | `grid_week` | 0 | 15 | `place` |
-| [HARBOR BASIN](#harbor-basin) | `harbor_clockwork` | 16 | 0 | `place` |
-| [HEALTH ATLAS](#health-atlas) | `health_atlas` | 0 | 217 | `place` |
-| [INTERNATIONAL TOURISM](#international-tourism) | `international_tourism` | 0 | 208 | `place` |
-| [ISLAND SOIL](#island-soil) | `island_soil` | 0 | 11 | `place` |
-| [LAKE SEASONS](#lake-seasons) | `lake_seasons` | 0 | 4 | `place` |
-| [LAND AND FOOD](#land-and-food) | `land_use` | 0 | 216 | `place` |
-| [MAGNETOMETERS](#magnetometers) | `magnetometer` | 5 | 0 | `place` |
-| [MIGRATION SEASONS](#migration-seasons) | `migration_seasons` | 0 | 5 | `place` |
-| [NATIONAL ACCOUNTS](#national-accounts) | `national_accounts` | 0 | 214 | `place` |
-| [NIGHT MIGRATION RADAR](#night-migration-radar) | `migration_radar` | 0 | 48 | `place` |
-| [OCEAN CARGO RADAR](#ocean-cargo-radar) | `ocean_cargo` | 8 | 32 | `place` |
-| [OCEAN DRIFTERS](#ocean-drifters) | `ocean_drifters` | 53 | 0 | `place` |
-| [OCEAN SECTIONS](#ocean-sections) | `ocean_sections` | 0 | 47 | `place` |
-| [OZONE SOUNDINGS](#ozone-soundings) | `polar_soundings` | 0 | 8 | `place` |
-| [PACIFIC HARBOR REPLAY](#pacific-harbor-replay) | `pacific_harbor` | 0 | 23 | `place` |
-| [PACIFIC MAGNETICS](#pacific-magnetics) | `pacific_magnetics` | 0 | 2 | `place` |
-| [PACIFIC WAVEFRONT](#pacific-wavefront) | `pacific_wavefront` | 0 | 86 | `place` |
-| [PASSENGER RAIL REPLAY](#passenger-rail-replay) | `rail_replay` | 0 | 10 | `place` |
-| [PAVLOF ARRAY](#pavlof-array) | `pavlof_array` | 0 | 2 | `place` |
-| [POLAR CHRONOLOGY](#polar-chronology) | `polar_chronology` | 0 | 3 | `place` |
-| [POLAR ICE CORES](#polar-ice-cores) | `ice_core` | 0 | 5 | `place` |
-| [POPULATION ATLAS](#population-atlas) | `population_atlas` | 0 | 217 | `place` |
-| [PORT CONTAINER FLOW](#port-container-flow) | `port_flow` | 0 | 240 | `place` |
-| [PORT PARTNERS](#port-partners) | `port_partners` | 0 | 815 | `place` |
-| [POTOMAC GAUGES](#potomac-gauges) | `potomac_gauges` | 0 | 9 | `place` |
-| [RADAR DISPLACEMENT](#radar-displacement) | `radar_displacement` | 0 | 2 | `place` |
-| [RADIOSONDE](#radiosonde) | `sounding_desk` | 15 | 0 | `place` |
-| [RAIL RECOVERY](#rail-recovery) | `rail_recovery` | 0 | 7 | `place` |
-| [REEF HEAT](#reef-heat) | `reef_heat` | 0 | 6 | `place` |
-| [REGIONAL BATTERY CLOCK](#regional-battery-clock) | `battery_clock` | 0 | 12 | `place` |
-| [RESEARCH & INNOVATION](#research--innovation) | `research` | 0 | 209 | `place` |
-| [RIVER GAUGES & LAKES](#river-gauges--lakes) | `river_gauge` | 501 | 0 | `river_station` |
-| [RIVER SEASONS](#river-seasons) | `river_seasons` | 0 | 4 | `place` |
-| [RIVER VALLEY REPLAY](#river-valley-replay) | `merced` | 0 | 33 | `place` |
-| [SEA LEVEL RECORD](#sea-level-record) | `sea_level_record` | 0 | 30 | `place` |
-| [SEAFLOOR CANYON ATLAS](#seafloor-canyon-atlas) | `canyon_relief` | 0 | 18 | `place` |
-| [SMOKE SPECTRA](#smoke-spectra) | `smoke_spectra` | 0 | 13 | `place` |
-| [SNOWPACK REPLAY](#snowpack-replay) | `sierra_snow` | 0 | 14 | `place` |
-| [SOIL PULSE](#soil-pulse) | `soil_pulse` | 0 | 60 | `place` |
-| [STATE OUTPUT](#state-output) | `state_output` | 0 | 51 | `place` |
-| [STATION MOTION](#station-motion) | `station_motion` | 0 | 29 | `place` |
-| [STELLAR SPECTRA](#stellar-spectra) | `stellar_spectra` | 0 | 159 | `place` |
-| [STELLAR STANDARDS](#stellar-standards) | `stellar_standards` | 0 | 13 | `place` |
-| [SWOT WATER LEVELS](#swot-water-levels) | `swot_water` | 0 | 207 | `place` |
-| [TEMPERATURE RECORD](#temperature-record) | `temperature_record` | 0 | 3 | `place` |
-| [TRADE & INVESTMENT](#trade--investment) | `capital_flows` | 0 | 210 | `place` |
-| [TRANSPORT ATLAS](#transport-atlas) | `transport_atlas` | 0 | 208 | `place` |
-| [UPPER WINDS](#upper-winds) | `upper_winds` | 0 | 3 | `place` |
-| [VOLCANO INFRASOUND](#volcano-infrasound) | `kilauea_pressure` | 0 | 4 | `place` |
-| [WATERWAY LEVELS](#waterway-levels) | `waterway_levels` | 0 | 7 | `place` |
-| [WAVE COMPASS](#wave-compass) | `wave_compass` | 0 | 27 | `place` |
-| [WAVE SPECTRUM REPLAY](#wave-spectrum-replay) | `wave_spectrum` | 0 | 24 | `place` |
-| [WAVE WATCH](#wave-watch) | `wave_watch` | 112 | 0 | `wave_station` |
-| [WEATHER DIARY](#weather-diary) | `weather_diary` | 0 | 18 | `place` |
-| [ZENITH DELAY](#zenith-delay) | `zenith_delay` | 0 | 19 | `place` |
+| Channel | Key | Feed | Archive | Local | Setting |
+| --- | --- | ---: | ---: | ---: | --- |
+| [AEROSOL PRISM](#aerosol-prism) | `aerosol_prism` | 0 | 10 | 0 | `place` |
+| [ARGO PROFILES](#argo-profiles) | `argo_profiles` | 0 | 15 | 0 | `place` |
+| [ATLANTIC CARBON](#atlantic-carbon) | `atlantic_carbon` | 0 | 2 | 0 | `place` |
+| [ATOMIC LINES](#atomic-lines) | `atomic_lines` | 0 | 52 | 0 | `place` |
+| [BANK ACCESS](#bank-access) | `bank_access` | 0 | 194 | 0 | `place` |
+| [BARGE PASSAGES](#barge-passages) | `barge_passages` | 0 | 3 | 0 | `place` |
+| [BASIC SERVICES](#basic-services) | `basic_services` | 0 | 217 | 0 | `place` |
+| [BORDER CALENDAR](#border-calendar) | `border_calendar` | 0 | 112 | 0 | `place` |
+| [BORDER CROSSINGS](#border-crossings) | `border_replay` | 0 | 18 | 0 | `place` |
+| [BYRON SPECTRA](#byron-spectra) | `byron_spectra` | 0 | 33 | 0 | `place` |
+| [CANADIAN SNOW](#canadian-snow) | `canadian_snow` | 0 | 33 | 0 | `place` |
+| [CANALS & LOCKS REPLAY](#canals--locks-replay) | `gatun_replay` | 0 | 19 | 0 | `place` |
+| [CANYON CURRENT](#canyon-current) | `canyon_current` | 0 | 2 | 0 | `place` |
+| [CARBON HELIX](#carbon-helix) | `carbon_helix` | 0 | 45 | 0 | `place` |
+| [CITY GROWTH](#city-growth) | `city_growth` | 0 | 217 | 0 | `place` |
+| [CLIMATE ASSESSMENT](#climate-assessment) | `climate_assessment` | 0 | 3 | 0 | `place` |
+| [COASTAL HISTORY](#coastal-history) | `coastal_history` | 0 | 364 | 0 | `place` |
+| [COASTAL LIDAR CUTAWAY](#coastal-lidar-cutaway) | `tortugas_cutaway` | 0 | 6 | 0 | `place` |
+| [COASTAL SIGNAL](#coastal-signal) | `coastal` | 180 | 0 | 0 | `coastal_station` |
+| [COMMODITY PRICES](#commodity-prices) | `commodity_prices` | 0 | 11 | 0 | `place` |
+| [CORAL THERMAL MEMORY](#coral-thermal-memory) | `coral_thermal_memory` | 0 | 214 | 0 | `place` |
+| [COUNTRY CLIMATE](#country-climate) | `country_climate` | 0 | 292 | 0 | `place` |
+| [CROP HARVEST](#crop-harvest) | `crop_harvest` | 0 | 190 | 0 | `place` |
+| [DART TSUNAMI](#dart-tsunami) | `dart_tsunami` | 11 | 0 | 0 | `place` |
+| [DAYLIGHT](#daylight) | `daylight` | 0 | 0 | 1522 | `place` |
+| [DIGITAL ACCESS](#digital-access) | `digital_access` | 0 | 214 | 0 | `place` |
+| [EARTHQUAKE RUPTURE REPLAY](#earthquake-rupture-replay) | `ridgecrest` | 0 | 27 | 0 | `place` |
+| [ECLIPSE GRID REPLAY](#eclipse-grid-replay) | `grid_eclipse` | 0 | 6 | 0 | `place` |
+| [EDUCATION](#education) | `education` | 0 | 210 | 0 | `place` |
+| [EMISSIONS ATLAS](#emissions-atlas) | `emissions` | 0 | 210 | 0 | `place` |
+| [EMPLOYMENT](#employment) | `employment` | 0 | 187 | 0 | `place` |
+| [ENERGY BALANCE](#energy-balance) | `energy_balance` | 0 | 209 | 0 | `place` |
+| [ENERGY MIX](#energy-mix) | `energy_mix` | 0 | 214 | 0 | `place` |
+| [ETHANOL FLOW AND STOCK](#ethanol-flow-and-stock) | `ethanol_flow_stock` | 0 | 6 | 0 | `place` |
+| [FARM INPUTS](#farm-inputs) | `farm_inputs` | 0 | 211 | 0 | `place` |
+| [FAULT GEOMETRY](#fault-geometry) | `fault_geometry` | 0 | 4 | 0 | `place` |
+| [FINNISH PORTS](#finnish-ports) | `finnish_ports` | 0 | 9 | 0 | `place` |
+| [FISHERIES](#fisheries) | `fisheries` | 0 | 216 | 0 | `place` |
+| [FREIGHT MODES](#freight-modes) | `freight_modes` | 0 | 30 | 0 | `place` |
+| [FRESHWATER USE](#freshwater-use) | `water_use` | 0 | 186 | 0 | `place` |
+| [GAMMA LAB](#gamma-lab) | `gamma_lab` | 1579 | 0 | 0 | `place` |
+| [GLACIER BALANCE](#glacier-balance) | `glacier_balance` | 0 | 248 | 0 | `place` |
+| [GOODS TRADE](#goods-trade) | `goods_trade` | 0 | 195 | 0 | `place` |
+| [GPS DISPLACEMENT REPLAY](#gps-displacement-replay) | `cascadia_gps` | 0 | 13 | 0 | `place` |
+| [GRAVITY WATER ATLAS](#gravity-water-atlas) | `gravis` | 0 | 100 | 0 | `place` |
+| [GREAT LAKES ICE](#great-lakes-ice) | `superior_ice` | 0 | 6 | 0 | `place` |
+| [GREAT LAKES STORM REPLAY](#great-lakes-storm-replay) | `erie_replay` | 0 | 5 | 0 | `place` |
+| [GRID PULSE](#grid-pulse) | `grid_pulse` | 20 | 0 | 0 | `place` |
+| [GRID WEEK](#grid-week) | `grid_week` | 0 | 15 | 0 | `place` |
+| [GROUNDWATER](#groundwater) | `groundwater` | 0 | 1034 | 0 | `place` |
+| [GUEST NIGHTS](#guest-nights) | `guest_nights` | 0 | 301 | 0 | `place` |
+| [HARBOR BASIN](#harbor-basin) | `harbor_clockwork` | 16 | 0 | 0 | `place` |
+| [HEALTH ATLAS](#health-atlas) | `health_atlas` | 0 | 217 | 0 | `place` |
+| [HOME HEATING](#home-heating) | `home_heating` | 0 | 37 | 0 | `place` |
+| [INCOME & RESERVES](#income--reserves) | `income_finance` | 0 | 207 | 0 | `place` |
+| [INCOME SHARES](#income-shares) | `income_shares` | 0 | 171 | 0 | `place` |
+| [INTERNATIONAL TOURISM](#international-tourism) | `international_tourism` | 0 | 208 | 0 | `place` |
+| [ISLAND SOIL](#island-soil) | `island_soil` | 0 | 11 | 0 | `place` |
+| [LAKE SEASONS](#lake-seasons) | `lake_seasons` | 0 | 4 | 0 | `place` |
+| [LAND AND FOOD](#land-and-food) | `land_use` | 0 | 216 | 0 | `place` |
+| [MAGNETOMETERS](#magnetometers) | `magnetometer` | 5 | 0 | 0 | `place` |
+| [MATERIAL CYCLES](#material-cycles) | `material_cycles` | 0 | 32 | 0 | `place` |
+| [MERGER WAVES](#merger-waves) | `merger_waves` | 0 | 10 | 0 | `place` |
+| [MIGRATION SEASONS](#migration-seasons) | `migration_seasons` | 0 | 5 | 0 | `place` |
+| [NATIONAL ACCOUNTS](#national-accounts) | `national_accounts` | 0 | 214 | 0 | `place` |
+| [NIGHT MIGRATION RADAR](#night-migration-radar) | `migration_radar` | 0 | 48 | 0 | `place` |
+| [NUTRITION](#nutrition) | `nutrition` | 0 | 192 | 0 | `place` |
+| [OCEAN CARGO RADAR](#ocean-cargo-radar) | `ocean_cargo` | 8 | 32 | 0 | `place` |
+| [OCEAN DRIFTERS](#ocean-drifters) | `ocean_drifters` | 53 | 0 | 0 | `place` |
+| [OCEAN PRODUCTION](#ocean-production) | `ocean_production` | 0 | 462 | 0 | `place` |
+| [OCEAN SECTIONS](#ocean-sections) | `ocean_sections` | 0 | 47 | 0 | `place` |
+| [OZONE SOUNDINGS](#ozone-soundings) | `polar_soundings` | 0 | 8 | 0 | `place` |
+| [PACIFIC BANDS](#pacific-bands) | `pacific_bands` | 0 | 4 | 0 | `place` |
+| [PACIFIC HARBOR REPLAY](#pacific-harbor-replay) | `pacific_harbor` | 0 | 23 | 0 | `place` |
+| [PACIFIC MAGNETICS](#pacific-magnetics) | `pacific_magnetics` | 0 | 2 | 0 | `place` |
+| [PACIFIC WAVEFRONT](#pacific-wavefront) | `pacific_wavefront` | 0 | 86 | 0 | `place` |
+| [PASSENGER RAIL REPLAY](#passenger-rail-replay) | `rail_replay` | 0 | 10 | 0 | `place` |
+| [PAVLOF ARRAY](#pavlof-array) | `pavlof_array` | 0 | 2 | 0 | `place` |
+| [POLAR CHRONOLOGY](#polar-chronology) | `polar_chronology` | 0 | 3 | 0 | `place` |
+| [POLAR ICE CORES](#polar-ice-cores) | `ice_core` | 0 | 5 | 0 | `place` |
+| [POPULATION ATLAS](#population-atlas) | `population_atlas` | 0 | 217 | 0 | `place` |
+| [POPULATION FLOWS](#population-flows) | `population_flows` | 0 | 217 | 0 | `place` |
+| [PORT CONTAINER FLOW](#port-container-flow) | `port_flow` | 0 | 240 | 0 | `place` |
+| [PORT PARTNERS](#port-partners) | `port_partners` | 0 | 815 | 0 | `place` |
+| [POTOMAC GAUGES](#potomac-gauges) | `potomac_gauges` | 0 | 9 | 0 | `place` |
+| [PUBLIC FINANCE](#public-finance) | `public_finance` | 0 | 161 | 0 | `place` |
+| [RADAR DISPLACEMENT](#radar-displacement) | `radar_displacement` | 0 | 2 | 0 | `place` |
+| [RADIOSONDE](#radiosonde) | `sounding_desk` | 15 | 0 | 0 | `place` |
+| [RAIL RECOVERY](#rail-recovery) | `rail_recovery` | 0 | 7 | 0 | `place` |
+| [RAIL VOLUMES](#rail-volumes) | `rail_volumes` | 0 | 31 | 0 | `place` |
+| [REEF HEAT](#reef-heat) | `reef_heat` | 0 | 6 | 0 | `place` |
+| [REGIONAL BATTERY CLOCK](#regional-battery-clock) | `battery_clock` | 0 | 12 | 0 | `place` |
+| [RESEARCH & INNOVATION](#research--innovation) | `research` | 0 | 209 | 0 | `place` |
+| [RESOURCE RENTS](#resource-rents) | `resource_rents` | 0 | 214 | 0 | `place` |
+| [RIVER GAUGES & LAKES](#river-gauges--lakes) | `river_gauge` | 501 | 0 | 0 | `river_station` |
+| [RIVER SEASONS](#river-seasons) | `river_seasons` | 0 | 4 | 0 | `place` |
+| [RIVER VALLEY REPLAY](#river-valley-replay) | `merced` | 0 | 33 | 0 | `place` |
+| [SAFE WATER](#safe-water) | `safe_water` | 0 | 200 | 0 | `place` |
+| [SEA LEVEL RECORD](#sea-level-record) | `sea_level_record` | 0 | 30 | 0 | `place` |
+| [SEAFLOOR CANYON ATLAS](#seafloor-canyon-atlas) | `canyon_relief` | 0 | 18 | 0 | `place` |
+| [SINKING PARTICLES](#sinking-particles) | `particle_flux` | 0 | 4 | 0 | `place` |
+| [SMOKE SPECTRA](#smoke-spectra) | `smoke_spectra` | 0 | 13 | 0 | `place` |
+| [SNOWPACK REPLAY](#snowpack-replay) | `sierra_snow` | 0 | 14 | 0 | `place` |
+| [SOIL PULSE](#soil-pulse) | `soil_pulse` | 0 | 60 | 0 | `place` |
+| [STATE OUTPUT](#state-output) | `state_output` | 0 | 51 | 0 | `place` |
+| [STATION MOTION](#station-motion) | `station_motion` | 0 | 29 | 0 | `place` |
+| [STELLAR SPECTRA](#stellar-spectra) | `stellar_spectra` | 0 | 159 | 0 | `place` |
+| [STELLAR STANDARDS](#stellar-standards) | `stellar_standards` | 0 | 13 | 0 | `place` |
+| [SWOT WATER LEVELS](#swot-water-levels) | `swot_water` | 0 | 207 | 0 | `place` |
+| [TEMPERATURE RECORD](#temperature-record) | `temperature_record` | 0 | 3 | 0 | `place` |
+| [TRADE & INVESTMENT](#trade--investment) | `capital_flows` | 0 | 210 | 0 | `place` |
+| [TRANSPORT ATLAS](#transport-atlas) | `transport_atlas` | 0 | 208 | 0 | `place` |
+| [TRAVEL MODES](#travel-modes) | `travel_modes` | 0 | 35 | 0 | `place` |
+| [UPPER WINDS](#upper-winds) | `upper_winds` | 0 | 3 | 0 | `place` |
+| [VOLCANO INFRASOUND](#volcano-infrasound) | `kilauea_pressure` | 0 | 4 | 0 | `place` |
+| [WATERWAY LEVELS](#waterway-levels) | `waterway_levels` | 0 | 7 | 0 | `place` |
+| [WAVE COMPASS](#wave-compass) | `wave_compass` | 0 | 27 | 0 | `place` |
+| [WAVE SPECTRUM REPLAY](#wave-spectrum-replay) | `wave_spectrum` | 0 | 24 | 0 | `place` |
+| [WAVE WATCH](#wave-watch) | `wave_watch` | 112 | 0 | 0 | `wave_station` |
+| [WEATHER DIARY](#weather-diary) | `weather_diary` | 0 | 18 | 0 | `place` |
+| [ZENITH DELAY](#zenith-delay) | `zenith_delay` | 0 | 19 | 0 | `place` |
 
 ## AEROSOL PRISM
 
@@ -167,6 +195,297 @@ Check monthly surface CO2 and year-on-year change at two Atlantic islands
 | --- | --- | --- | --- |
 | Terceira | Atlantic | `azr` | NOAA GML / AZR / Surface flasks / monthly dry air CO2. Change requires the same month one year earlier. |
 | Ascension | Atlantic | `asc` | NOAA GML / ASC / Surface flasks / monthly dry air CO2. Change requires the same month one year earlier. |
+
+## ATOMIC LINES
+
+Resolve visible emission lines by wavelength for neutral atoms and singly ionized species
+
+**ARCHIVE · 52 choices** · `kind = "atomic_lines"` · `place = "neon-I"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Neon / Ne I][atomic_lines-0] | Neutral | `neon-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Neon / Ne II][atomic_lines-0] | Singly ionized | `neon-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Helium / He I][atomic_lines-1] | Neutral | `helium-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Helium / He II][atomic_lines-1] | Singly ionized | `helium-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Hydrogen / H I](<https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm>) | Neutral | `hydrogen-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Argon / Ar I][atomic_lines-3] | Neutral | `argon-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Argon / Ar II][atomic_lines-3] | Singly ionized | `argon-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Mercury / Hg I][atomic_lines-4] | Neutral | `mercury-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Mercury / Hg II][atomic_lines-4] | Singly ionized | `mercury-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Sodium / Na I][atomic_lines-5] | Neutral | `sodium-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Sodium / Na II][atomic_lines-5] | Singly ionized | `sodium-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Iron / Fe I](<https://physics.nist.gov/PhysRefData/Handbook/Tables/irontable2.htm>) | Neutral | `iron-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Lithium / Li I][atomic_lines-7] | Neutral | `lithium-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Lithium / Li II][atomic_lines-7] | Singly ionized | `lithium-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Potassium / K I][atomic_lines-8] | Neutral | `potassium-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Potassium / K II][atomic_lines-8] | Singly ionized | `potassium-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Calcium / Ca I][atomic_lines-9] | Neutral | `calcium-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Calcium / Ca II][atomic_lines-9] | Singly ionized | `calcium-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Magnesium / Mg I][atomic_lines-10] | Neutral | `magnesium-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Magnesium / Mg II][atomic_lines-10] | Singly ionized | `magnesium-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Zinc / Zn I][atomic_lines-11] | Neutral | `zinc-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Zinc / Zn II][atomic_lines-11] | Singly ionized | `zinc-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Krypton / Kr I][atomic_lines-12] | Neutral | `krypton-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Krypton / Kr II][atomic_lines-12] | Singly ionized | `krypton-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Xenon / Xe I][atomic_lines-13] | Neutral | `xenon-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Xenon / Xe II][atomic_lines-13] | Singly ionized | `xenon-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Oxygen / O I][atomic_lines-14] | Neutral | `oxygen-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Oxygen / O II][atomic_lines-14] | Singly ionized | `oxygen-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Carbon / C II](<https://physics.nist.gov/PhysRefData/Handbook/Tables/carbontable2.htm>) | Singly ionized | `carbon-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Nitrogen / N I][atomic_lines-16] | Neutral | `nitrogen-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Nitrogen / N II][atomic_lines-16] | Singly ionized | `nitrogen-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Copper / Cu I][atomic_lines-17] | Neutral | `copper-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Copper / Cu II][atomic_lines-17] | Singly ionized | `copper-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Silicon / Si I][atomic_lines-18] | Neutral | `silicon-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Silicon / Si II][atomic_lines-18] | Singly ionized | `silicon-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Sulfur / S II](<https://physics.nist.gov/PhysRefData/Handbook/Tables/sulfurtable2.htm>) | Singly ionized | `sulfur-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Titanium / Ti I](<https://physics.nist.gov/PhysRefData/Handbook/Tables/titaniumtable2.htm>) | Neutral | `titanium-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Chromium / Cr I](<https://physics.nist.gov/PhysRefData/Handbook/Tables/chromiumtable2.htm>) | Neutral | `chromium-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Cobalt / Co I](<https://physics.nist.gov/PhysRefData/Handbook/Tables/cobalttable2.htm>) | Neutral | `cobalt-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Silver / Ag I](<https://physics.nist.gov/PhysRefData/Handbook/Tables/silvertable2.htm>) | Neutral | `silver-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Gold / Au I](<https://physics.nist.gov/PhysRefData/Handbook/Tables/goldtable2.htm>) | Neutral | `gold-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Barium / Ba I][atomic_lines-25] | Neutral | `barium-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Barium / Ba II][atomic_lines-25] | Singly ionized | `barium-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Strontium / Sr I][atomic_lines-26] | Neutral | `strontium-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Strontium / Sr II][atomic_lines-26] | Singly ionized | `strontium-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Rubidium / Rb I][atomic_lines-27] | Neutral | `rubidium-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Rubidium / Rb II][atomic_lines-27] | Singly ionized | `rubidium-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Manganese / Mn I](<https://physics.nist.gov/PhysRefData/Handbook/Tables/manganesetable2.htm>) | Neutral | `manganese-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Vanadium / V I](<https://physics.nist.gov/PhysRefData/Handbook/Tables/vanadiumtable2.htm>) | Neutral | `vanadium-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Tungsten / W I](<https://physics.nist.gov/PhysRefData/Handbook/Tables/tungstentable2.htm>) | Neutral | `tungsten-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Cadmium / Cd I][atomic_lines-31] | Neutral | `cadmium-I` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+| [Cadmium / Cd II][atomic_lines-31] | Singly ionized | `cadmium-II` | NIST / Strong Lines / Air wavelengths, 380-780 nm. Relative tabular intensities depend on the source. Symbolic colors. Width is decorative. |
+
+[atomic_lines-3]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/argontable2.htm>
+[atomic_lines-25]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/bariumtable2.htm>
+[atomic_lines-31]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/cadmiumtable2.htm>
+[atomic_lines-9]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/calciumtable2.htm>
+[atomic_lines-17]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/coppertable2.htm>
+[atomic_lines-1]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/heliumtable2.htm>
+[atomic_lines-12]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/kryptontable2.htm>
+[atomic_lines-7]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/lithiumtable2.htm>
+[atomic_lines-10]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/magnesiumtable2.htm>
+[atomic_lines-4]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/mercurytable2.htm>
+[atomic_lines-0]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/neontable2.htm>
+[atomic_lines-16]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/nitrogentable2.htm>
+[atomic_lines-14]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/oxygentable2.htm>
+[atomic_lines-8]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/potassiumtable2.htm>
+[atomic_lines-27]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/rubidiumtable2.htm>
+[atomic_lines-18]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/silicontable2.htm>
+[atomic_lines-5]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2.htm>
+[atomic_lines-26]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/strontiumtable2.htm>
+[atomic_lines-13]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/xenontable2.htm>
+[atomic_lines-11]: <https://physics.nist.gov/PhysRefData/Handbook/Tables/zinctable2.htm>
+
+## BANK ACCESS
+
+Follow bank branch and ATM availability alongside survey measures of account ownership
+
+**ARCHIVE · 194 choices** · `kind = "bank_access"` · `place = "KEN"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/FB.CBK.BRCH.P5>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Aruba | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominica | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kosovo | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Macao SAR, China | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Northern Mariana Islands | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Puerto Rico (US) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| San Marino | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
 
 ## BARGE PASSAGES
 
@@ -766,6 +1085,236 @@ Monthly NOAA flask CO2 observations with four reference stations, 1976-2025 wher
 | [Ketura](<https://gml.noaa.gov/data/dataset.php?item=wis-co2-flask-month>) | Israel | `wis` | Monthly CO2 / 1995-11 to 2025-12 / 345 reports |
 | [Mt. Waliguan](<https://gml.noaa.gov/data/dataset.php?item=wlg-co2-flask-month>) | China | `wlg` | Monthly CO2 / 1990-08 to 2025-12 / 403 reports |
 | [Ny-Alesund](<https://gml.noaa.gov/data/dataset.php?item=zep-co2-flask-month>) | Svalbard, Norway | `zep` | Monthly CO2 / 1994-02 to 2025-10 / 379 reports |
+
+## CITY GROWTH
+
+Track urban and rural growth and the share living in million-person agglomerations
+
+**ARCHIVE · 217 choices** · `kind = "city_growth"` · `place = "JPN"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/EN.URB.LCTY.UR.ZS>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| American Samoa | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Aruba | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bermuda | North America | `BMU` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| British Virgin Islands | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Cayman Islands | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Channel Islands | Europe & Central Asia | `CHI` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cuba | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| Curacao | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominica | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Eritrea | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Faroe Islands | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| French Polynesia | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Gibraltar | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Greenland | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guam | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Isle of Man | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Dem. People's Rep. | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kosovo | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Liechtenstein | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Macao SAR, China | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Monaco | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Caledonia | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Northern Mariana Islands | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Puerto Rico (US) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| San Marino | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Sint Maarten (Dutch part) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Martin (French part) | Latin America & Caribbean | `MAF` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Turks and Caicos Islands | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| Virgin Islands (U.S.) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
 
 ## CLIMATE ASSESSMENT
 
@@ -1369,6 +1918,30 @@ Observed and predicted coastal water levels relative to each station's own datum
 | [Brisbane Bar, Whyte Island][coastal-129] | Queensland, Australia | `AU-whyteislandnx` | Queensland Government / measured and predicted levels in m LAT, past 24h |
 
 [coastal-129]: <https://www.data.qld.gov.au/dataset/coastal-data-system-near-real-time-storm-tide-data>
+
+## COMMODITY PRICES
+
+Compare monthly nominal prices in matching units across eleven international commodity markets
+
+**ARCHIVE · 11 choices** · `kind = "commodity_prices"` · `place = "crude"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Crude oil | Global markets | `crude` | World Bank / Pink Sheet / 2 Dec 2026 / Monthly averages in nominal US dollars. Compare quotes within this market on one scale. |
+| Natural gas | Global markets | `gas` | World Bank / Pink Sheet / 2 Dec 2026 / Monthly averages in nominal US dollars. Compare quotes within this market on one scale. |
+| Industrial metals | Global markets | `metals` | World Bank / Pink Sheet / 2 Dec 2026 / Monthly averages in nominal US dollars. Compare quotes within this market on one scale. |
+| Precious metals | Global markets | `precious` | World Bank / Pink Sheet / 2 Dec 2026 / Monthly averages in nominal US dollars. Compare quotes within this market on one scale. |
+| Grain | Global markets | `grains` | World Bank / Pink Sheet / 2 Dec 2026 / Monthly averages in nominal US dollars. Compare quotes within this market on one scale. |
+| Rice | Global markets | `rice` | World Bank / Pink Sheet / 2 Dec 2026 / Monthly averages in nominal US dollars. Compare quotes within this market on one scale. |
+| Vegetable oils | Global markets | `oils` | World Bank / Pink Sheet / 2 Dec 2026 / Monthly averages in nominal US dollars. Compare quotes within this market on one scale. |
+| Coffee and cocoa | Global markets | `beans` | World Bank / Pink Sheet / 2 Dec 2026 / Monthly averages in nominal US dollars. Compare quotes within this market on one scale. |
+| Tea auctions | Global markets | `tea` | World Bank / Pink Sheet / 2 Dec 2026 / Monthly averages in nominal US dollars. Compare quotes within this market on one scale. |
+| Sugar | Global markets | `sugar` | World Bank / Pink Sheet / 2 Dec 2026 / Monthly averages in nominal US dollars. Compare quotes within this market on one scale. |
+| Fertilizers | Global markets | `fertilizer` | World Bank / Pink Sheet / 2 Dec 2026 / Monthly averages in nominal US dollars. Compare quotes within this market on one scale. |
 
 ## CORAL THERMAL MEMORY
 
@@ -2125,6 +2698,1766 @@ NOAA NDBC/NCEI DART deep-ocean tsunami buoys, 3D abyssal risers & Tohoku 2011 re
 | [Western Atlantic](<https://www.ndbc.noaa.gov/station_page.php?station=44403>) | North Atlantic | `atlantic` | DART 44403 / 41425 / 41421 / 24h live or 9 Dec 2026 |
 | [Caribbean and Gulf](<https://www.ndbc.noaa.gov/station_page.php?station=41421>) | Atlantic | `caribbean` | DART 41421 / 42407 / 42409 / 24h live or 9 Dec 2026 |
 
+## DAYLIGHT
+
+See the Sun's path, daylight hours and twilight for your city and around the world
+
+**LOCAL · 1522 choices** · `kind = "daylight"` · `place = "observer"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Configured city](<https://aa.usno.navy.mil/faq/RST_defs>) | Your dashboard | `observer` | First configured city / matched zone or UTC |
+| [Äänekoski](<https://www.geonames.org/662095/>) | Central Finland / Finland | `662095` | GeoNames / Europe/Helsinki |
+| [Aba](<https://www.geonames.org/2353151/>) | Abia State / Nigeria | `2353151` | GeoNames / Africa/Lagos |
+| [Abeokuta](<https://www.geonames.org/2352947/>) | Ogun State / Nigeria | `2352947` | GeoNames / Africa/Lagos |
+| [Abidjan](<https://www.geonames.org/2293538/>) | Abidjan Autonomous District / Ivory Coast | `2293538` | GeoNames / Africa/Abidjan |
+| [Abobo](<https://www.geonames.org/2293521/>) | Abidjan Autonomous District / Ivory Coast | `2293521` | GeoNames / Africa/Abidjan |
+| [Abu Dhabi](<https://www.geonames.org/292968/>) | United Arab Emirates | `292968` | GeoNames / Asia/Dubai |
+| [Abū Ghurayb](<https://www.geonames.org/100077/>) | Baghdad / Iraq | `100077` | GeoNames / Asia/Baghdad |
+| [Abuja](<https://www.geonames.org/2352778/>) | FCT / Nigeria | `2352778` | GeoNames / Africa/Lagos |
+| [Acapulco de Juárez](<https://www.geonames.org/3533462/>) | Guerrero / Mexico | `3533462` | GeoNames / America/Mexico_City |
+| [Accra](<https://www.geonames.org/2306104/>) | Greater Accra / Ghana | `2306104` | GeoNames / Africa/Accra |
+| [Adamstown](<https://www.geonames.org/4030723/>) | Pitcairn | `4030723` | GeoNames / Pacific/Pitcairn |
+| [Adana](<https://www.geonames.org/325363/>) | Turkey | `325363` | GeoNames / Europe/Istanbul |
+| [Addis Ababa](<https://www.geonames.org/344979/>) | Ethiopia | `344979` | GeoNames / Africa/Addis_Ababa |
+| [Adelaide](<https://www.geonames.org/2078025/>) | South Australia / Australia | `2078025` | GeoNames / Australia/Adelaide |
+| [Aden](<https://www.geonames.org/415189/>) | Yemen | `415189` | GeoNames / Asia/Aden |
+| [Agadir](<https://www.geonames.org/2561668/>) | Souss-Massa / Morocco | `2561668` | GeoNames / Africa/Casablanca |
+| [Agege](<https://www.geonames.org/2351943/>) | Lagos / Nigeria | `2351943` | GeoNames / Africa/Lagos |
+| [Agra](<https://www.geonames.org/1279259/>) | Uttar Pradesh / India | `1279259` | GeoNames / Asia/Kolkata |
+| [Aguascalientes](<https://www.geonames.org/4019233/>) | Mexico | `4019233` | GeoNames / America/Mexico_City |
+| [Ahmedabad](<https://www.geonames.org/1279233/>) | Gujarat / India | `1279233` | GeoNames / Asia/Kolkata |
+| [Ahvaz](<https://www.geonames.org/144448/>) | Khuzestan / Iran | `144448` | GeoNames / Asia/Tehran |
+| [Aihara](<https://www.geonames.org/1865689/>) | Kanagawa / Japan | `1865689` | GeoNames / Asia/Tokyo |
+| [Ajegunle](<https://www.geonames.org/2566636/>) | Lagos / Nigeria | `2566636` | GeoNames / Africa/Lagos |
+| [Ajmer](<https://www.geonames.org/1279159/>) | Rajasthan / India | `1279159` | GeoNames / Asia/Kolkata |
+| [Aktobe](<https://www.geonames.org/610611/>) | Kazakhstan | `610611` | GeoNames / Asia/Aqtobe |
+| [Akure](<https://www.geonames.org/2350841/>) | Ondo State / Nigeria | `2350841` | GeoNames / Africa/Lagos |
+| [Akureyri](<https://www.geonames.org/2633274/>) | Northeast / Iceland | `2633274` | GeoNames / Atlantic/Reykjavik |
+| [Al Aḩmadī](<https://www.geonames.org/285839/>) | Kuwait | `285839` | GeoNames / Asia/Kuwait |
+| [Al Ain City](<https://www.geonames.org/292913/>) | Abu Dhabi / United Arab Emirates | `292913` | GeoNames / Asia/Dubai |
+| [Al Fayyum](<https://www.geonames.org/361320/>) | Faiyum / Egypt | `361320` | GeoNames / Africa/Cairo |
+| [Al Ḩudaydah](<https://www.geonames.org/79415/>) | Al Hudaydah / Yemen | `79415` | GeoNames / Asia/Aden |
+| [Al Maḩallah al Kubrá](<https://www.geonames.org/360829/>) | Gharbia / Egypt | `360829` | GeoNames / Africa/Cairo |
+| [Al Mansurah](<https://www.geonames.org/360761/>) | Dakahlia / Egypt | `360761` | GeoNames / Africa/Cairo |
+| [Albuquerque](<https://www.geonames.org/5454711/>) | New Mexico / United States | `5454711` | GeoNames / America/Denver |
+| [Aleppo](<https://www.geonames.org/170063/>) | Syria | `170063` | GeoNames / Asia/Damascus |
+| [Ålesund](<https://www.geonames.org/3163392/>) | Møre og Romsdal / Norway | `3163392` | GeoNames / Europe/Oslo |
+| [Alexandria](<https://www.geonames.org/361058/>) | Egypt | `361058` | GeoNames / Africa/Cairo |
+| [Algiers](<https://www.geonames.org/2507480/>) | Algeria | `2507480` | GeoNames / Africa/Algiers |
+| [Alīgarh](<https://www.geonames.org/1279017/>) | Uttar Pradesh / India | `1279017` | GeoNames / Asia/Kolkata |
+| [Almaty](<https://www.geonames.org/1526384/>) | Kazakhstan | `1526384` | GeoNames / Asia/Almaty |
+| [Alofi](<https://www.geonames.org/4036284/>) | Niue | `4036284` | GeoNames / Pacific/Niue |
+| [Alta](<https://www.geonames.org/847633/>) | Finnmark / Norway | `847633` | GeoNames / Europe/Oslo |
+| [Amman](<https://www.geonames.org/250441/>) | Jordan | `250441` | GeoNames / Asia/Amman |
+| [Amravati](<https://www.geonames.org/1278718/>) | Maharashtra / India | `1278718` | GeoNames / Asia/Kolkata |
+| [Amritsar](<https://www.geonames.org/1278710/>) | Punjab / India | `1278710` | GeoNames / Asia/Kolkata |
+| [Amsterdam](<https://www.geonames.org/2759794/>) | North Holland / The Netherlands | `2759794` | GeoNames / Europe/Amsterdam |
+| [Anadyr](<https://www.geonames.org/2127202/>) | Chukotka / Russia | `2127202` | GeoNames / Asia/Anadyr |
+| [Ananindeua](<https://www.geonames.org/3407669/>) | Pará / Brazil | `3407669` | GeoNames / America/Belem |
+| [Anchorage](<https://www.geonames.org/5879400/>) | Alaska / United States | `5879400` | GeoNames / America/Anchorage |
+| [Andijon](<https://www.geonames.org/1514588/>) | Andijan Region / Uzbekistan | `1514588` | GeoNames / Asia/Tashkent |
+| [Andorra la Vella](<https://www.geonames.org/3041563/>) | Andorra | `3041563` | GeoNames / Europe/Andorra |
+| [Ankang](<https://www.geonames.org/1789065/>) | Shaanxi / China | `1789065` | GeoNames / Asia/Shanghai |
+| [Ankara](<https://www.geonames.org/323786/>) | Turkey | `323786` | GeoNames / Europe/Istanbul |
+| [Anqing](<https://www.geonames.org/1817993/>) | Anhui / China | `1817993` | GeoNames / Asia/Shanghai |
+| [Ansan-si](<https://www.geonames.org/1846918/>) | Gyeonggi-do / South Korea | `1846918` | GeoNames / Asia/Seoul |
+| [Anshan](<https://www.geonames.org/2038632/>) | Liaoning / China | `2038632` | GeoNames / Asia/Shanghai |
+| [Anshun](<https://www.geonames.org/1817968/>) | Guizhou / China | `1817968` | GeoNames / Asia/Shanghai |
+| [Antalya](<https://www.geonames.org/323777/>) | Turkey | `323777` | GeoNames / Europe/Istanbul |
+| [Antananarivo](<https://www.geonames.org/1070940/>) | Analamanga / Madagascar | `1070940` | GeoNames / Indian/Antananarivo |
+| [Antipolo](<https://www.geonames.org/1730501/>) | Calabarzon / Philippines | `1730501` | GeoNames / Asia/Manila |
+| [Antwerp](<https://www.geonames.org/2803138/>) | Flanders / Belgium | `2803138` | GeoNames / Europe/Brussels |
+| [Anyang](<https://www.geonames.org/1785294/>) | Henan / China | `1785294` | GeoNames / Asia/Shanghai |
+| [Anyang-si](<https://www.geonames.org/1846898/>) | Gyeonggi-do / South Korea | `1846898` | GeoNames / Asia/Seoul |
+| [Aparecida de Goiânia](<https://www.geonames.org/6316406/>) | Goiás / Brazil | `6316406` | GeoNames / America/Sao_Paulo |
+| [Apatity](<https://www.geonames.org/581357/>) | Murmansk / Russia | `581357` | GeoNames / Europe/Moscow |
+| [Apia](<https://www.geonames.org/4035413/>) | Tuamasaga / Samoa | `4035413` | GeoNames / Pacific/Apia |
+| [Aqsu](<https://www.geonames.org/1529660/>) | Xinjiang / China | `1529660` | GeoNames / Asia/Shanghai |
+| [Ar Raqqah](<https://www.geonames.org/172955/>) | Raqqa / Syria | `172955` | GeoNames / Asia/Damascus |
+| [Aracaju](<https://www.geonames.org/3471872/>) | Sergipe / Brazil | `3471872` | GeoNames / America/Maceio |
+| [Arāk](<https://www.geonames.org/143127/>) | Markazi / Iran | `143127` | GeoNames / Asia/Tehran |
+| [Arequipa](<https://www.geonames.org/3947322/>) | Peru | `3947322` | GeoNames / America/Lima |
+| [Arifwala](<https://www.geonames.org/1184370/>) | Punjab / Pakistan | `1184370` | GeoNames / Asia/Karachi |
+| [Arkhangel’sk](<https://www.geonames.org/581049/>) | Arkhangelskaya / Russia | `581049` | GeoNames / Europe/Moscow |
+| [Arusha](<https://www.geonames.org/161325/>) | Tanzania | `161325` | GeoNames / Africa/Dar_es_Salaam |
+| [Åsane](<https://www.geonames.org/3162778/>) | Vestland / Norway | `3162778` | GeoNames / Europe/Oslo |
+| [Āsansol](<https://www.geonames.org/1278314/>) | West Bengal / India | `1278314` | GeoNames / Asia/Kolkata |
+| [Ashburton](<https://www.geonames.org/6217081/>) | Canterbury / New Zealand | `6217081` | GeoNames / Pacific/Auckland |
+| [Ashgabat](<https://www.geonames.org/162183/>) | Turkmenistan | `162183` | GeoNames / Asia/Ashgabat |
+| [Asmara](<https://www.geonames.org/343300/>) | Maekel / Eritrea | `343300` | GeoNames / Africa/Asmara |
+| [Assiut](<https://www.geonames.org/359783/>) | Asyut / Egypt | `359783` | GeoNames / Africa/Cairo |
+| [Astana](<https://www.geonames.org/1526273/>) | Kazakhstan | `1526273` | GeoNames / Asia/Almaty |
+| [Astrakhan](<https://www.geonames.org/580497/>) | Astrakhan Oblast / Russia | `580497` | GeoNames / Europe/Astrakhan |
+| [Asunción](<https://www.geonames.org/3439389/>) | Asuncion / Paraguay | `3439389` | GeoNames / America/Asuncion |
+| [Athens](<https://www.geonames.org/264371/>) | Attica / Greece | `264371` | GeoNames / Europe/Athens |
+| [Atlanta](<https://www.geonames.org/4180439/>) | Georgia / United States | `4180439` | GeoNames / America/New_York |
+| [Auckland](<https://www.geonames.org/2193733/>) | New Zealand | `2193733` | GeoNames / Pacific/Auckland |
+| [Aurangabad](<https://www.geonames.org/1278149/>) | Maharashtra / India | `1278149` | GeoNames / Asia/Kolkata |
+| [Austin](<https://www.geonames.org/4671654/>) | Texas / United States | `4671654` | GeoNames / America/Chicago |
+| [Avarua](<https://www.geonames.org/4035715/>) | Rarotonga / Cook Islands | `4035715` | GeoNames / Pacific/Rarotonga |
+| [Aykhal](<https://www.geonames.org/2027296/>) | Sakha / Russia | `2027296` | GeoNames / Asia/Yakutsk |
+| [Badger](<https://www.geonames.org/5879898/>) | Alaska / United States | `5879898` | GeoNames / America/Anchorage |
+| [Bağcılar](<https://www.geonames.org/751324/>) | Istanbul / Turkey | `751324` | GeoNames / Europe/Istanbul |
+| [Baghdad](<https://www.geonames.org/98182/>) | Iraq | `98182` | GeoNames / Asia/Baghdad |
+| [Bahawalpur](<https://www.geonames.org/1183880/>) | Punjab / Pakistan | `1183880` | GeoNames / Asia/Karachi |
+| [Bahçelievler](<https://www.geonames.org/7627067/>) | Istanbul / Turkey | `7627067` | GeoNames / Europe/Istanbul |
+| [Baise](<https://www.geonames.org/1816269/>) | Guangxi / China | `1816269` | GeoNames / Asia/Shanghai |
+| [Baku](<https://www.geonames.org/587084/>) | Baki / Azerbaijan | `587084` | GeoNames / Asia/Baku |
+| [Balbala](<https://www.geonames.org/7648070/>) | Djibouti / Djibouti | `7648070` | GeoNames / Africa/Djibouti |
+| [Balikpapan](<https://www.geonames.org/1650527/>) | East Kalimantan / Indonesia | `1650527` | GeoNames / Asia/Makassar |
+| [Baltimore](<https://www.geonames.org/4347778/>) | Maryland / United States | `4347778` | GeoNames / America/New_York |
+| [Bamako](<https://www.geonames.org/2460596/>) | Mali | `2460596` | GeoNames / Africa/Bamako |
+| [Banan](<https://www.geonames.org/1909733/>) | Chongqing / China | `1909733` | GeoNames / Asia/Shanghai |
+| [Bandar Lampung](<https://www.geonames.org/1624917/>) | Lampung / Indonesia | `1624917` | GeoNames / Asia/Jakarta |
+| [Bandar Seri Begawan](<https://www.geonames.org/1820906/>) | Brunei-Muara District / Brunei | `1820906` | GeoNames / Asia/Brunei |
+| [Bandung](<https://www.geonames.org/1650357/>) | West Java / Indonesia | `1650357` | GeoNames / Asia/Jakarta |
+| [Bangkok](<https://www.geonames.org/1609350/>) | Thailand | `1609350` | GeoNames / Asia/Bangkok |
+| [Bangui](<https://www.geonames.org/2389853/>) | Central African Republic | `2389853` | GeoNames / Africa/Bangui |
+| [Banjarmasin](<https://www.geonames.org/1650213/>) | South Kalimantan / Indonesia | `1650213` | GeoNames / Asia/Makassar |
+| [Banjul](<https://www.geonames.org/2413876/>) | Gambia | `2413876` | GeoNames / Africa/Banjul |
+| [Bannu](<https://www.geonames.org/1183460/>) | Khyber Pakhtunkhwa / Pakistan | `1183460` | GeoNames / Asia/Karachi |
+| [Banqiao](<https://www.geonames.org/1670029/>) | Taipei / Taiwan | `1670029` | GeoNames / Asia/Taipei |
+| [Bao'an](<https://www.geonames.org/13308620/>) | Guangdong / China | `13308620` | GeoNames / Asia/Shanghai |
+| [Baoding](<https://www.geonames.org/1816971/>) | Hebei / China | `1816971` | GeoNames / Asia/Shanghai |
+| [Baoji](<https://www.geonames.org/10942359/>) | Shaanxi / China | `10942359` | GeoNames / Asia/Shanghai |
+| [Baoshan](<https://www.geonames.org/1281673/>) | Yunnan / China | `1281673` | GeoNames / Asia/Shanghai |
+| [Baoshan](<https://www.geonames.org/1816917/>) | Shanghai / China | `1816917` | GeoNames / Asia/Shanghai |
+| [Baotou](<https://www.geonames.org/2038432/>) | Inner Mongolia / China | `2038432` | GeoNames / Asia/Shanghai |
+| [Barcelona](<https://www.geonames.org/3128760/>) | Catalonia / Spain | `3128760` | GeoNames / Europe/Madrid |
+| [Barcelona](<https://www.geonames.org/3648559/>) | Anzoátegui / Venezuela | `3648559` | GeoNames / America/Caracas |
+| [Bareilly](<https://www.geonames.org/1277013/>) | Uttar Pradesh / India | `1277013` | GeoNames / Asia/Kolkata |
+| [Barnaul](<https://www.geonames.org/1510853/>) | Altai Krai / Russia | `1510853` | GeoNames / Asia/Barnaul |
+| [Barquisimeto](<https://www.geonames.org/3648522/>) | Lara / Venezuela | `3648522` | GeoNames / America/Caracas |
+| [Barranquilla](<https://www.geonames.org/3689147/>) | Atlántico / Colombia | `3689147` | GeoNames / America/Bogota |
+| [Basrah](<https://www.geonames.org/99532/>) | Basra / Iraq | `99532` | GeoNames / Asia/Baghdad |
+| [Basse-Terre](<https://www.geonames.org/3579732/>) | Guadeloupe / Guadeloupe | `3579732` | GeoNames / America/Guadeloupe |
+| [Basseterre](<https://www.geonames.org/3575551/>) | Saint George Basseterre / Saint Kitts and Nevis | `3575551` | GeoNames / America/St_Kitts |
+| [Batam](<https://www.geonames.org/6295587/>) | Riau / Indonesia | `6295587` | GeoNames / Asia/Jakarta |
+| [Battagram](<https://www.geonames.org/1183105/>) | Khyber Pakhtunkhwa / Pakistan | `1183105` | GeoNames / Asia/Karachi |
+| [Bauchi](<https://www.geonames.org/2347470/>) | Nigeria | `2347470` | GeoNames / Africa/Lagos |
+| [Bayan Nur](<https://www.geonames.org/11838258/>) | Inner Mongolia / China | `11838258` | GeoNames / Asia/Shanghai |
+| [Bazhong](<https://www.geonames.org/11995100/>) | Sichuan / China | `11995100` | GeoNames / Asia/Shanghai |
+| [Beihai](<https://www.geonames.org/1816705/>) | Guangxi / China | `1816705` | GeoNames / Asia/Shanghai |
+| [Beijing](<https://www.geonames.org/1816670/>) | China | `1816670` | GeoNames / Asia/Shanghai |
+| [Beira](<https://www.geonames.org/1052373/>) | Sofala / Mozambique | `1052373` | GeoNames / Africa/Maputo |
+| [Beirut](<https://www.geonames.org/276781/>) | Lebanon | `276781` | GeoNames / Asia/Beirut |
+| [Bekasi](<https://www.geonames.org/1649378/>) | West Java / Indonesia | `1649378` | GeoNames / Asia/Jakarta |
+| [Belém](<https://www.geonames.org/3405870/>) | Pará / Brazil | `3405870` | GeoNames / America/Belem |
+| [Belford Roxo](<https://www.geonames.org/3470142/>) | Rio de Janeiro / Brazil | `3470142` | GeoNames / America/Sao_Paulo |
+| [Belgrade](<https://www.geonames.org/792680/>) | Central Serbia / Serbia | `792680` | GeoNames / Europe/Belgrade |
+| [Belmopan](<https://www.geonames.org/3582672/>) | Cayo District / Belize | `3582672` | GeoNames / America/Belize |
+| [Belo Horizonte](<https://www.geonames.org/3470127/>) | Minas Gerais / Brazil | `3470127` | GeoNames / America/Sao_Paulo |
+| [Beloyarskiy](<https://www.geonames.org/1510450/>) | Khanty-Mansia / Russia | `1510450` | GeoNames / Asia/Yekaterinburg |
+| [Belyy Yar](<https://www.geonames.org/1510366/>) | Khanty-Mansia / Russia | `1510366` | GeoNames / Asia/Yekaterinburg |
+| [Bengaluru](<https://www.geonames.org/1277333/>) | Karnataka / India | `1277333` | GeoNames / Asia/Kolkata |
+| [Bengbu](<https://www.geonames.org/1816440/>) | Anhui / China | `1816440` | GeoNames / Asia/Shanghai |
+| [Benghazi](<https://www.geonames.org/88319/>) | Banghazi / Libya | `88319` | GeoNames / Africa/Tripoli |
+| [Benguela](<https://www.geonames.org/3351663/>) | Angola | `3351663` | GeoNames / Africa/Luanda |
+| [Benin City](<https://www.geonames.org/2347283/>) | Edo State / Nigeria | `2347283` | GeoNames / Africa/Lagos |
+| [Benoni](<https://www.geonames.org/1020098/>) | Gauteng / South Africa | `1020098` | GeoNames / Africa/Johannesburg |
+| [Benxi](<https://www.geonames.org/2038300/>) | Liaoning / China | `2038300` | GeoNames / Asia/Shanghai |
+| [Bergen](<https://www.geonames.org/3161732/>) | Vestland / Norway | `3161732` | GeoNames / Europe/Oslo |
+| [Berlin](<https://www.geonames.org/2950159/>) | State of Berlin / Germany | `2950159` | GeoNames / Europe/Berlin |
+| [Bern](<https://www.geonames.org/2661552/>) | Switzerland | `2661552` | GeoNames / Europe/Zurich |
+| [Bhavnagar](<https://www.geonames.org/1276032/>) | Gujarat / India | `1276032` | GeoNames / Asia/Kolkata |
+| [Bhayandar](<https://www.geonames.org/1276014/>) | Maharashtra / India | `1276014` | GeoNames / Asia/Kolkata |
+| [Bhilai](<https://www.geonames.org/1275971/>) | Chhattisgarh / India | `1275971` | GeoNames / Asia/Kolkata |
+| [Bhiwandi](<https://www.geonames.org/1275901/>) | Maharashtra / India | `1275901` | GeoNames / Asia/Kolkata |
+| [Bhopal](<https://www.geonames.org/1275841/>) | Madhya Pradesh / India | `1275841` | GeoNames / Asia/Kolkata |
+| [Bhubaneswar](<https://www.geonames.org/1275817/>) | Odisha / India | `1275817` | GeoNames / Asia/Kolkata |
+| [Biên Hòa](<https://www.geonames.org/1587923/>) | Dong Nai / Vietnam | `1587923` | GeoNames / Asia/Ho_Chi_Minh |
+| [Bijie](<https://www.geonames.org/1816373/>) | Guizhou / China | `1816373` | GeoNames / Asia/Shanghai |
+| [Bikaner](<https://www.geonames.org/1275665/>) | Rajasthan / India | `1275665` | GeoNames / Asia/Kolkata |
+| [Bilimora](<https://www.geonames.org/1275610/>) | Gujarat / India | `1275610` | GeoNames / Asia/Kolkata |
+| [Binzhou](<https://www.geonames.org/1816336/>) | Shandong / China | `1816336` | GeoNames / Asia/Shanghai |
+| [Birmingham](<https://www.geonames.org/2655603/>) | England / United Kingdom | `2655603` | GeoNames / Europe/London |
+| [Bishkek](<https://www.geonames.org/1528675/>) | Kyrgyzstan | `1528675` | GeoNames / Asia/Bishkek |
+| [Bissau](<https://www.geonames.org/2374775/>) | Guinea-Bissau | `2374775` | GeoNames / Africa/Bissau |
+| [Blantyre](<https://www.geonames.org/931755/>) | Southern Region / Malawi | `931755` | GeoNames / Africa/Blantyre |
+| [Bloemfontein](<https://www.geonames.org/1018725/>) | Free State / South Africa | `1018725` | GeoNames / Africa/Johannesburg |
+| [Bobo-Dioulasso](<https://www.geonames.org/2362344/>) | Hauts-Bassins / Burkina Faso | `2362344` | GeoNames / Africa/Ouagadougou |
+| [Boden](<https://www.geonames.org/606531/>) | Norrbotten / Sweden | `606531` | GeoNames / Europe/Stockholm |
+| [Bodø](<https://www.geonames.org/3160881/>) | Nordland / Norway | `3160881` | GeoNames / Europe/Oslo |
+| [Bogor](<https://www.geonames.org/1648473/>) | West Java / Indonesia | `1648473` | GeoNames / Asia/Jakarta |
+| [Bogotá](<https://www.geonames.org/3688689/>) | Bogota D.C. / Colombia | `3688689` | GeoNames / America/Bogota |
+| [Bokāro](<https://www.geonames.org/1275362/>) | Jharkhand / India | `1275362` | GeoNames / Asia/Kolkata |
+| [Borama](<https://www.geonames.org/64021/>) | Awdal / Somalia | `64021` | GeoNames / Africa/Mogadishu |
+| [Borivli](<https://www.geonames.org/1275248/>) | Maharashtra / India | `1275248` | GeoNames / Asia/Kolkata |
+| [Borlänge](<https://www.geonames.org/2720383/>) | Dalarna / Sweden | `2720383` | GeoNames / Europe/Stockholm |
+| [Boston](<https://www.geonames.org/4930956/>) | Massachusetts / United States | `4930956` | GeoNames / America/New_York |
+| [Bouaké](<https://www.geonames.org/2290956/>) | Vallée du Bandama District / Ivory Coast | `2290956` | GeoNames / Africa/Abidjan |
+| [Bozhou](<https://www.geonames.org/1816234/>) | Anhui / China | `1816234` | GeoNames / Asia/Shanghai |
+| [Brampton](<https://www.geonames.org/5907364/>) | Ontario / Canada | `5907364` | GeoNames / America/Toronto |
+| [Brasília](<https://www.geonames.org/3469058/>) | Federal District / Brazil | `3469058` | GeoNames / America/Sao_Paulo |
+| [Bratislava](<https://www.geonames.org/3060972/>) | Bratislava Region / Slovakia | `3060972` | GeoNames / Europe/Bratislava |
+| [Brazzaville](<https://www.geonames.org/2260535/>) | Republic of the Congo | `2260535` | GeoNames / Africa/Brazzaville |
+| [Bremen](<https://www.geonames.org/2944388/>) | Germany | `2944388` | GeoNames / Europe/Berlin |
+| [Bridgetown](<https://www.geonames.org/3374036/>) | Saint Michael / Barbados | `3374036` | GeoNames / America/Barbados |
+| [Brisbane](<https://www.geonames.org/2174003/>) | Queensland / Australia | `2174003` | GeoNames / Australia/Brisbane |
+| [Brooklyn](<https://www.geonames.org/5110302/>) | New York / United States | `5110302` | GeoNames / America/New_York |
+| [Brussels](<https://www.geonames.org/2800866/>) | Brussels Capital / Belgium | `2800866` | GeoNames / Europe/Brussels |
+| [Bucaramanga](<https://www.geonames.org/3688465/>) | Santander Department / Colombia | `3688465` | GeoNames / America/Bogota |
+| [Bucharest](<https://www.geonames.org/683506/>) | Romania | `683506` | GeoNames / Europe/Bucharest |
+| [Bucheon-si](<https://www.geonames.org/1838716/>) | Gyeonggi-do / South Korea | `1838716` | GeoNames / Asia/Seoul |
+| [Budapest](<https://www.geonames.org/3054643/>) | Hungary | `3054643` | GeoNames / Europe/Budapest |
+| [Budta](<https://www.geonames.org/1723510/>) | Autonomous Region in Muslim Mindanao / Philippines | `1723510` | GeoNames / Asia/Manila |
+| [Buenos Aires](<https://www.geonames.org/3435910/>) | Buenos Aires F.D. / Argentina | `3435910` | GeoNames / America/Argentina/Buenos_Aires |
+| [Bujumbura](<https://www.geonames.org/425378/>) | Bujumbura Mairie / Burundi | `425378` | GeoNames / Africa/Bujumbura |
+| [Bukavu](<https://www.geonames.org/217831/>) | South Kivu / Democratic Republic of the Congo | `217831` | GeoNames / Africa/Lubumbashi |
+| [Bukit Rahman Putra](<https://www.geonames.org/13118225/>) | Selangor / Malaysia | `13118225` | GeoNames / Asia/Kuala_Lumpur |
+| [Bulawayo](<https://www.geonames.org/894701/>) | Zimbabwe | `894701` | GeoNames / Africa/Harare |
+| [Buraydah](<https://www.geonames.org/107304/>) | Al-Qassim Region / Saudi Arabia | `107304` | GeoNames / Asia/Riyadh |
+| [Bursa](<https://www.geonames.org/750269/>) | Bursa Province / Turkey | `750269` | GeoNames / Europe/Istanbul |
+| [Busan](<https://www.geonames.org/1838524/>) | South Korea | `1838524` | GeoNames / Asia/Seoul |
+| [Cabinda](<https://www.geonames.org/2243271/>) | Angola | `2243271` | GeoNames / Africa/Luanda |
+| [Cagayan de Oro](<https://www.geonames.org/1721080/>) | Northern Mindanao / Philippines | `1721080` | GeoNames / Asia/Manila |
+| [Cairo](<https://www.geonames.org/360630/>) | Egypt | `360630` | GeoNames / Africa/Cairo |
+| [Calabar](<https://www.geonames.org/2346229/>) | Cross River State / Nigeria | `2346229` | GeoNames / Africa/Lagos |
+| [Calamba](<https://www.geonames.org/1720681/>) | Calabarzon / Philippines | `1720681` | GeoNames / Asia/Manila |
+| [Caleta Olivia](<https://www.geonames.org/3863379/>) | Santa Cruz / Argentina | `3863379` | GeoNames / America/Argentina/Rio_Gallegos |
+| [Calgary](<https://www.geonames.org/5913490/>) | Alberta / Canada | `5913490` | GeoNames / America/Edmonton |
+| [Cali](<https://www.geonames.org/3687925/>) | Valle del Cauca Department / Colombia | `3687925` | GeoNames / America/Bogota |
+| [Callao](<https://www.geonames.org/3946083/>) | Peru | `3946083` | GeoNames / America/Lima |
+| [Caloocan](<https://www.geonames.org/1720151/>) | National Capital Region / Philippines | `1720151` | GeoNames / Asia/Manila |
+| [Calumbo](<https://www.geonames.org/2242906/>) | Bengo / Angola | `2242906` | GeoNames / Africa/Luanda |
+| [Camama](<https://www.geonames.org/2591957/>) | Luanda / Angola | `2591957` | GeoNames / Africa/Luanda |
+| [Camayenne](<https://www.geonames.org/2422488/>) | Conakry / Guinea | `2422488` | GeoNames / Africa/Conakry |
+| [Campinas](<https://www.geonames.org/3467865/>) | São Paulo / Brazil | `3467865` | GeoNames / America/Sao_Paulo |
+| [Campo Grande](<https://www.geonames.org/3467747/>) | Mato Grosso do Sul / Brazil | `3467747` | GeoNames / America/Campo_Grande |
+| [Cần Thơ](<https://www.geonames.org/1586203/>) | Can Tho City / Vietnam | `1586203` | GeoNames / Asia/Ho_Chi_Minh |
+| [Canberra](<https://www.geonames.org/2172517/>) | Australian Capital Territory / Australia | `2172517` | GeoNames / Australia/Sydney |
+| [Cancún](<https://www.geonames.org/3531673/>) | Quintana Roo / Mexico | `3531673` | GeoNames / America/Cancun |
+| [Cangzhou](<https://www.geonames.org/1816080/>) | Hebei / China | `1816080` | GeoNames / Asia/Shanghai |
+| [Çankaya](<https://www.geonames.org/6955677/>) | Ankara / Turkey | `6955677` | GeoNames / Europe/Istanbul |
+| [Cape Town](<https://www.geonames.org/3369157/>) | Western Cape / South Africa | `3369157` | GeoNames / Africa/Johannesburg |
+| [Caracas](<https://www.geonames.org/3646738/>) | Distrito Federal / Venezuela | `3646738` | GeoNames / America/Caracas |
+| [Carrefour](<https://www.geonames.org/6201369/>) | Ouest / Haiti | `6201369` | GeoNames / America/Port-au-Prince |
+| [Cartagena](<https://www.geonames.org/3687238/>) | Bolívar / Colombia | `3687238` | GeoNames / America/Bogota |
+| [Casablanca](<https://www.geonames.org/2553604/>) | Casablanca-Settat / Morocco | `2553604` | GeoNames / Africa/Casablanca |
+| [Castries](<https://www.geonames.org/3576812/>) | Saint Lucia | `3576812` | GeoNames / America/St_Lucia |
+| [Castro](<https://www.geonames.org/3896218/>) | Los Lagos Region / Chile | `3896218` | GeoNames / America/Santiago |
+| [Cayenne](<https://www.geonames.org/3382160/>) | Guyane / French Guiana | `3382160` | GeoNames / America/Cayenne |
+| [Cebu City](<https://www.geonames.org/1717512/>) | Central Visayas / Philippines | `1717512` | GeoNames / Asia/Manila |
+| [Chandigarh](<https://www.geonames.org/1274746/>) | India | `1274746` | GeoNames / Asia/Kolkata |
+| [Changchun](<https://www.geonames.org/2038180/>) | Jilin / China | `2038180` | GeoNames / Asia/Shanghai |
+| [Changde](<https://www.geonames.org/1791121/>) | Hunan / China | `1791121` | GeoNames / Asia/Shanghai |
+| [Changning](<https://www.geonames.org/1815611/>) | Shanghai / China | `1815611` | GeoNames / Asia/Shanghai |
+| [Changsha](<https://www.geonames.org/1796989/>) | Guangdong / China | `1796989` | GeoNames / Asia/Shanghai |
+| [Changsha](<https://www.geonames.org/1815577/>) | Hunan / China | `1815577` | GeoNames / Asia/Shanghai |
+| [Changshu](<https://www.geonames.org/7283386/>) | Jiangsu / China | `7283386` | GeoNames / Asia/Shanghai |
+| [Changwon](<https://www.geonames.org/1846326/>) | Gyeongsangnam-do / South Korea | `1846326` | GeoNames / Asia/Seoul |
+| [Changzhi](<https://www.geonames.org/1808956/>) | Shanxi / China | `1808956` | GeoNames / Asia/Shanghai |
+| [Changzhi](<https://www.geonames.org/1815463/>) | Shanxi / China | `1815463` | GeoNames / Asia/Shanghai |
+| [Changzhou](<https://www.geonames.org/1815456/>) | Jiangsu / China | `1815456` | GeoNames / Asia/Shanghai |
+| [Chaozhou](<https://www.geonames.org/1815395/>) | Guangdong / China | `1815395` | GeoNames / Asia/Shanghai |
+| [Charlotte](<https://www.geonames.org/4460243/>) | North Carolina / United States | `4460243` | GeoNames / America/New_York |
+| [Charlotte Amalie](<https://www.geonames.org/4795467/>) | Saint Thomas Island / U.S. Virgin Islands | `4795467` | GeoNames / America/St_Thomas |
+| [Chattogram](<https://www.geonames.org/1205733/>) | Chittagong / Bangladesh | `1205733` | GeoNames / Asia/Dhaka |
+| [Chelyabinsk](<https://www.geonames.org/1508291/>) | Russia | `1508291` | GeoNames / Asia/Yekaterinburg |
+| [Chengde](<https://www.geonames.org/2038087/>) | Hebei / China | `2038087` | GeoNames / Asia/Shanghai |
+| [Chengdu](<https://www.geonames.org/1815286/>) | Sichuan / China | `1815286` | GeoNames / Asia/Shanghai |
+| [Chengtangcun](<https://www.geonames.org/1793036/>) | Shandong / China | `1793036` | GeoNames / Asia/Shanghai |
+| [Chennai](<https://www.geonames.org/1264527/>) | Tamil Nadu / India | `1264527` | GeoNames / Asia/Kolkata |
+| [Chenzhou](<https://www.geonames.org/1815059/>) | Hunan / China | `1815059` | GeoNames / Asia/Shanghai |
+| [Cheonan](<https://www.geonames.org/1845759/>) | Chungcheongnam-do / South Korea | `1845759` | GeoNames / Asia/Seoul |
+| [Cheongju-si](<https://www.geonames.org/1845604/>) | North Chungcheong / South Korea | `1845604` | GeoNames / Asia/Seoul |
+| [Chiba](<https://www.geonames.org/2113015/>) | Japan | `2113015` | GeoNames / Asia/Tokyo |
+| [Chicago](<https://www.geonames.org/4887398/>) | Illinois / United States | `4887398` | GeoNames / America/Chicago |
+| [Chiclayo](<https://www.geonames.org/3698350/>) | Lambayeque / Peru | `3698350` | GeoNames / America/Lima |
+| [Chihuahua](<https://www.geonames.org/4014338/>) | Mexico | `4014338` | GeoNames / America/Chihuahua |
+| [Chisinau](<https://www.geonames.org/618426/>) | Chișinău Municipality / Moldova | `618426` | GeoNames / Europe/Chisinau |
+| [Chizhou](<https://www.geonames.org/1814934/>) | Anhui / China | `1814934` | GeoNames / Asia/Shanghai |
+| [Chongming](<https://www.geonames.org/13608003/>) | Shanghai / China | `13608003` | GeoNames / Asia/Shanghai |
+| [Chongqing](<https://www.geonames.org/1814906/>) | China | `1814906` | GeoNames / Asia/Shanghai |
+| [Christchurch](<https://www.geonames.org/2192362/>) | Canterbury / New Zealand | `2192362` | GeoNames / Pacific/Auckland |
+| [Chunian](<https://www.geonames.org/1180942/>) | Punjab / Pakistan | `1180942` | GeoNames / Asia/Karachi |
+| [Chuxiong](<https://www.geonames.org/1814760/>) | Yunnan / China | `1814760` | GeoNames / Asia/Shanghai |
+| [Chuzhou](<https://www.geonames.org/1814757/>) | Anhui / China | `1814757` | GeoNames / Asia/Shanghai |
+| [Cimahi](<https://www.geonames.org/1646448/>) | West Java / Indonesia | `1646448` | GeoNames / Asia/Jakarta |
+| [Ciudad Guayana](<https://www.geonames.org/3645528/>) | Bolívar / Venezuela | `3645528` | GeoNames / America/Caracas |
+| [Ciudad Juárez](<https://www.geonames.org/4013708/>) | Chihuahua / Mexico | `4013708` | GeoNames / America/Ciudad_Juarez |
+| [Ciudad Nezahualcoyotl](<https://www.geonames.org/3530589/>) | México / Mexico | `3530589` | GeoNames / America/Mexico_City |
+| [Ciudad de la Paz](<https://www.geonames.org/12226438/>) | Djibloho / Equatorial Guinea | `12226438` | GeoNames / Africa/Malabo |
+| [Cixi](<https://www.geonames.org/1806602/>) | Zhejiang / China | `1806602` | GeoNames / Asia/Shanghai |
+| [Cochabamba](<https://www.geonames.org/3919968/>) | Bolivia | `3919968` | GeoNames / America/La_Paz |
+| [Cockburn Town](<https://www.geonames.org/3576994/>) | Turks and Caicos Islands | `3576994` | GeoNames / America/Grand_Turk |
+| [Coimbatore](<https://www.geonames.org/1273865/>) | Tamil Nadu / India | `1273865` | GeoNames / Asia/Kolkata |
+| [Colombo](<https://www.geonames.org/1248991/>) | Western Province / Sri Lanka | `1248991` | GeoNames / Asia/Colombo |
+| [Columbus](<https://www.geonames.org/4509177/>) | Ohio / United States | `4509177` | GeoNames / America/New_York |
+| [Comilla](<https://www.geonames.org/1185186/>) | Chittagong / Bangladesh | `1185186` | GeoNames / Asia/Dhaka |
+| [Comodoro Rivadavia](<https://www.geonames.org/3860443/>) | Chubut / Argentina | `3860443` | GeoNames / America/Argentina/Catamarca |
+| [Conakry](<https://www.geonames.org/2422465/>) | Guinea | `2422465` | GeoNames / Africa/Conakry |
+| [Contagem](<https://www.geonames.org/3465624/>) | Minas Gerais / Brazil | `3465624` | GeoNames / America/Sao_Paulo |
+| [Copenhagen](<https://www.geonames.org/2618425/>) | Capital Region / Denmark | `2618425` | GeoNames / Europe/Copenhagen |
+| [Córdoba](<https://www.geonames.org/3860259/>) | Cordoba / Argentina | `3860259` | GeoNames / America/Argentina/Cordoba |
+| [Cotonou](<https://www.geonames.org/2394819/>) | Littoral / Benin | `2394819` | GeoNames / Africa/Porto-Novo |
+| [Coyhaique](<https://www.geonames.org/3894426/>) | Aysén / Chile | `3894426` | GeoNames / America/Coyhaique |
+| [Coyoacán](<https://www.geonames.org/3530139/>) | Mexico City / Mexico | `3530139` | GeoNames / America/Mexico_City |
+| [Cuauhtémoc](<https://www.geonames.org/3827409/>) | Mexico City / Mexico | `3827409` | GeoNames / America/Mexico_City |
+| [Cuautitlán Izcalli](<https://www.geonames.org/3515807/>) | México / Mexico | `3515807` | GeoNames / America/Mexico_City |
+| [Cúcuta](<https://www.geonames.org/3685533/>) | Norte de Santander Department / Colombia | `3685533` | GeoNames / America/Bogota |
+| [Cuenca](<https://www.geonames.org/3658666/>) | Azuay / Ecuador | `3658666` | GeoNames / America/Guayaquil |
+| [Cuiabá](<https://www.geonames.org/3465038/>) | Mato Grosso / Brazil | `3465038` | GeoNames / America/Cuiaba |
+| [Culiacán](<https://www.geonames.org/4012176/>) | Sinaloa / Mexico | `4012176` | GeoNames / America/Mazatlan |
+| [Curitiba](<https://www.geonames.org/3464975/>) | Paraná / Brazil | `3464975` | GeoNames / America/Sao_Paulo |
+| [Cuttack](<https://www.geonames.org/1273780/>) | Odisha / India | `1273780` | GeoNames / Asia/Kolkata |
+| [Da Nang](<https://www.geonames.org/1583992/>) | Da Nang City / Vietnam | `1583992` | GeoNames / Asia/Ho_Chi_Minh |
+| [Daegu](<https://www.geonames.org/1835329/>) | South Korea | `1835329` | GeoNames / Asia/Seoul |
+| [Daejeon](<https://www.geonames.org/1835235/>) | South Korea | `1835235` | GeoNames / Asia/Seoul |
+| [Dakar](<https://www.geonames.org/2253354/>) | Senegal | `2253354` | GeoNames / Africa/Dakar |
+| [Dalian](<https://www.geonames.org/1814087/>) | Liaoning / China | `1814087` | GeoNames / Asia/Shanghai |
+| [Dallas](<https://www.geonames.org/4684888/>) | Texas / United States | `4684888` | GeoNames / America/Chicago |
+| [Damascus](<https://www.geonames.org/170654/>) | Damascus Governorate / Syria | `170654` | GeoNames / Asia/Damascus |
+| [Dammam](<https://www.geonames.org/110336/>) | Eastern Province / Saudi Arabia | `110336` | GeoNames / Asia/Riyadh |
+| [Dandong](<https://www.geonames.org/2037886/>) | Liaoning / China | `2037886` | GeoNames / Asia/Shanghai |
+| [Daqing](<https://www.geonames.org/2037860/>) | Heilongjiang / China | `2037860` | GeoNames / Asia/Shanghai |
+| [Dar es Salaam](<https://www.geonames.org/160263/>) | Dar es Salaam Region / Tanzania | `160263` | GeoNames / Africa/Dar_es_Salaam |
+| [Datong](<https://www.geonames.org/2037799/>) | Shanxi / China | `2037799` | GeoNames / Asia/Shanghai |
+| [Davao](<https://www.geonames.org/1715348/>) | Davao Region / Philippines | `1715348` | GeoNames / Asia/Manila |
+| [Daxing’anling](<https://www.geonames.org/12446699/>) | Heilongjiang / China | `12446699` | GeoNames / Asia/Shanghai |
+| [Daye](<https://www.geonames.org/1813206/>) | Hubei / China | `1813206` | GeoNames / Asia/Shanghai |
+| [Dazhou](<https://www.geonames.org/1813325/>) | Sichuan / China | `1813325` | GeoNames / Asia/Shanghai |
+| [Dehradun](<https://www.geonames.org/1273313/>) | Uttarakhand / India | `1273313` | GeoNames / Asia/Kolkata |
+| [Delhi](<https://www.geonames.org/1273294/>) | India | `1273294` | GeoNames / Asia/Kolkata |
+| [Denpasar](<https://www.geonames.org/1645528/>) | Bali / Indonesia | `1645528` | GeoNames / Asia/Makassar |
+| [Denver](<https://www.geonames.org/5419384/>) | Colorado / United States | `5419384` | GeoNames / America/Denver |
+| [Depok](<https://www.geonames.org/1645524/>) | West Java / Indonesia | `1645524` | GeoNames / Asia/Jakarta |
+| [Dera Ismail Khan](<https://www.geonames.org/1180281/>) | Khyber Pakhtunkhwa / Pakistan | `1180281` | GeoNames / Asia/Karachi |
+| [Detroit](<https://www.geonames.org/4990729/>) | Michigan / United States | `4990729` | GeoNames / America/Detroit |
+| [Deyang](<https://www.geonames.org/1812961/>) | Sichuan / China | `1812961` | GeoNames / Asia/Shanghai |
+| [Dezhou](<https://www.geonames.org/1812955/>) | Shandong / China | `1812955` | GeoNames / Asia/Shanghai |
+| [Dhaka](<https://www.geonames.org/1185241/>) | Dhaka Division / Bangladesh | `1185241` | GeoNames / Asia/Dhaka |
+| [Dhanbad](<https://www.geonames.org/1272979/>) | Jharkhand / India | `1272979` | GeoNames / Asia/Kolkata |
+| [Dili](<https://www.geonames.org/1645457/>) | Dili Municipality / Timor Leste | `1645457` | GeoNames / Asia/Dili |
+| [Diyarbakır](<https://www.geonames.org/316541/>) | Diyarbakır Province / Turkey | `316541` | GeoNames / Europe/Istanbul |
+| [Djibouti](<https://www.geonames.org/223817/>) | Djibouti | `223817` | GeoNames / Africa/Djibouti |
+| [Dnipro](<https://www.geonames.org/709930/>) | Dnipropetrovsk / Ukraine | `709930` | GeoNames / Europe/Kyiv |
+| [Dodoma](<https://www.geonames.org/160196/>) | Tanzania | `160196` | GeoNames / Africa/Dar_es_Salaam |
+| [Doha](<https://www.geonames.org/290030/>) | Baladiyat ad Dawhah / Qatar | `290030` | GeoNames / Asia/Qatar |
+| [Dombivali](<https://www.geonames.org/1272423/>) | Maharashtra / India | `1272423` | GeoNames / Asia/Kolkata |
+| [Donetsk](<https://www.geonames.org/709717/>) | Ukraine | `709717` | GeoNames / Europe/Kyiv |
+| [Dongcun](<https://www.geonames.org/1812621/>) | Shandong / China | `1812621` | GeoNames / Asia/Shanghai |
+| [Dongguan](<https://www.geonames.org/1812545/>) | Guangdong / China | `1812545` | GeoNames / Asia/Shanghai |
+| [Dongsheng](<https://www.geonames.org/1812256/>) | Inner Mongolia / China | `1812256` | GeoNames / Asia/Shanghai |
+| [Dongying](<https://www.geonames.org/1812101/>) | Shandong / China | `1812101` | GeoNames / Asia/Shanghai |
+| [Dortmund](<https://www.geonames.org/2935517/>) | North Rhine-Westphalia / Germany | `2935517` | GeoNames / Europe/Berlin |
+| [Douala](<https://www.geonames.org/2232593/>) | Littoral / Cameroon | `2232593` | GeoNames / Africa/Douala |
+| [Douglas](<https://www.geonames.org/3042237/>) | Isle of Man | `3042237` | GeoNames / Europe/Isle_of_Man |
+| [Dresden](<https://www.geonames.org/2935022/>) | Saxony / Germany | `2935022` | GeoNames / Europe/Berlin |
+| [Dubai](<https://www.geonames.org/292223/>) | United Arab Emirates | `292223` | GeoNames / Asia/Dubai |
+| [Dublin](<https://www.geonames.org/2964574/>) | Leinster / Ireland | `2964574` | GeoNames / Europe/Dublin |
+| [Dudinka](<https://www.geonames.org/1507116/>) | Krasnoyarsk Krai / Russia | `1507116` | GeoNames / Asia/Krasnoyarsk |
+| [Düsseldorf](<https://www.geonames.org/2934246/>) | North Rhine-Westphalia / Germany | `2934246` | GeoNames / Europe/Berlin |
+| [Duisburg](<https://www.geonames.org/2934691/>) | North Rhine-Westphalia / Germany | `2934691` | GeoNames / Europe/Berlin |
+| [Dunedin](<https://www.geonames.org/2191562/>) | Otago / New Zealand | `2191562` | GeoNames / Pacific/Auckland |
+| [Duque de Caxias](<https://www.geonames.org/3464374/>) | Rio de Janeiro / Brazil | `3464374` | GeoNames / America/Sao_Paulo |
+| [Durban](<https://www.geonames.org/1007311/>) | KwaZulu-Natal / South Africa | `1007311` | GeoNames / Africa/Johannesburg |
+| [Durgapur](<https://www.geonames.org/1272175/>) | West Bengal / India | `1272175` | GeoNames / Asia/Kolkata |
+| [Dushanbe](<https://www.geonames.org/1221874/>) | Tajikistan | `1221874` | GeoNames / Asia/Dushanbe |
+| [E’zhou](<https://www.geonames.org/6642286/>) | Hubei / China | `6642286` | GeoNames / Asia/Shanghai |
+| [Eagle River](<https://www.geonames.org/5861187/>) | Alaska / United States | `5861187` | GeoNames / America/Anchorage |
+| [Ebute Ikorodu](<https://www.geonames.org/2344082/>) | Lagos / Nigeria | `2344082` | GeoNames / Africa/Lagos |
+| [Ecatepec de Morelos](<https://www.geonames.org/3529612/>) | México / Mexico | `3529612` | GeoNames / America/Mexico_City |
+| [Edinburgh](<https://www.geonames.org/2650225/>) | Scotland / United Kingdom | `2650225` | GeoNames / Europe/London |
+| [Edmonton](<https://www.geonames.org/5946768/>) | Alberta / Canada | `5946768` | GeoNames / America/Edmonton |
+| [El Alto](<https://www.geonames.org/12498284/>) | La Paz Department / Bolivia | `12498284` | GeoNames / America/La_Paz |
+| [El Calafate](<https://www.geonames.org/3858677/>) | Santa Cruz / Argentina | `3858677` | GeoNames / America/Argentina/Rio_Gallegos |
+| [El Paso](<https://www.geonames.org/5520993/>) | Texas / United States | `5520993` | GeoNames / America/Denver |
+| [Enugu](<https://www.geonames.org/2343279/>) | Enugu State / Nigeria | `2343279` | GeoNames / Africa/Lagos |
+| [Erbil](<https://www.geonames.org/95446/>) | Iraq | `95446` | GeoNames / Asia/Baghdad |
+| [Erode](<https://www.geonames.org/1272013/>) | Tamil Nadu / India | `1272013` | GeoNames / Asia/Kolkata |
+| [Erzurum](<https://www.geonames.org/315368/>) | Turkey | `315368` | GeoNames / Europe/Istanbul |
+| [Esenler](<https://www.geonames.org/747340/>) | Istanbul / Turkey | `747340` | GeoNames / Europe/Istanbul |
+| [Esenyurt](<https://www.geonames.org/747323/>) | Istanbul / Turkey | `747323` | GeoNames / Europe/Istanbul |
+| [Eskişehir](<https://www.geonames.org/315202/>) | Turkey | `315202` | GeoNames / Europe/Istanbul |
+| [Espoo](<https://www.geonames.org/660158/>) | Uusimaa / Finland | `660158` | GeoNames / Europe/Helsinki |
+| [Esquel](<https://www.geonames.org/3855974/>) | Chubut / Argentina | `3855974` | GeoNames / America/Argentina/Catamarca |
+| [Essen](<https://www.geonames.org/2928810/>) | North Rhine-Westphalia / Germany | `2928810` | GeoNames / Europe/Berlin |
+| [Evaton](<https://www.geonames.org/1004866/>) | Gauteng / South Africa | `1004866` | GeoNames / Africa/Johannesburg |
+| [Ezhva](<https://www.geonames.org/563379/>) | Komi / Russia | `563379` | GeoNames / Europe/Moscow |
+| [Fairbanks](<https://www.geonames.org/5861897/>) | Alaska / United States | `5861897` | GeoNames / America/Anchorage |
+| [Faisalabad](<https://www.geonames.org/1179400/>) | Punjab / Pakistan | `1179400` | GeoNames / Asia/Karachi |
+| [Falun](<https://www.geonames.org/2715459/>) | Dalarna / Sweden | `2715459` | GeoNames / Europe/Stockholm |
+| [Faridabad](<https://www.geonames.org/1271951/>) | Haryana / India | `1271951` | GeoNames / Asia/Kolkata |
+| [Fedorovskiy](<https://www.geonames.org/11886891/>) | Khanty-Mansia / Russia | `11886891` | GeoNames / Asia/Yekaterinburg |
+| [Feicheng](<https://www.geonames.org/1789176/>) | Shandong / China | `1789176` | GeoNames / Asia/Shanghai |
+| [Feira de Santana](<https://www.geonames.org/3463478/>) | Bahia / Brazil | `3463478` | GeoNames / America/Bahia |
+| [Fengxiang](<https://www.geonames.org/13608002/>) | Shanghai / China | `13608002` | GeoNames / Asia/Shanghai |
+| [Fes](<https://www.geonames.org/2548885/>) | Fes-Meknes / Morocco | `2548885` | GeoNames / Africa/Casablanca |
+| [Florianópolis](<https://www.geonames.org/3463237/>) | Santa Catarina / Brazil | `3463237` | GeoNames / America/Sao_Paulo |
+| [Flying Fish Cove](<https://www.geonames.org/2078127/>) | Christmas Island | `2078127` | GeoNames / Indian/Christmas |
+| [Forssa](<https://www.geonames.org/659935/>) | Kanta-Häme / Finland | `659935` | GeoNames / Europe/Helsinki |
+| [Fort Worth](<https://www.geonames.org/4691930/>) | Texas / United States | `4691930` | GeoNames / America/Chicago |
+| [Fort-de-France](<https://www.geonames.org/3570675/>) | Martinique / Martinique | `3570675` | GeoNames / America/Martinique |
+| [Fortaleza](<https://www.geonames.org/3399415/>) | Ceará / Brazil | `3399415` | GeoNames / America/Fortaleza |
+| [Foshan](<https://www.geonames.org/1811103/>) | Guangdong / China | `1811103` | GeoNames / Asia/Shanghai |
+| [Frankfurt am Main](<https://www.geonames.org/2925533/>) | Hesse / Germany | `2925533` | GeoNames / Europe/Berlin |
+| [Freetown](<https://www.geonames.org/2409306/>) | Western Area / Sierra Leone | `2409306` | GeoNames / Africa/Freetown |
+| [Fresno](<https://www.geonames.org/5350937/>) | California / United States | `5350937` | GeoNames / America/Los_Angeles |
+| [Fukuoka](<https://www.geonames.org/1863967/>) | Japan | `1863967` | GeoNames / Asia/Tokyo |
+| [Funafuti](<https://www.geonames.org/2110394/>) | Tuvalu | `2110394` | GeoNames / Pacific/Funafuti |
+| [Fushun](<https://www.geonames.org/2037355/>) | Liaoning / China | `2037355` | GeoNames / Asia/Shanghai |
+| [Fuxin](<https://www.geonames.org/2037346/>) | Liaoning / China | `2037346` | GeoNames / Asia/Shanghai |
+| [Fuyang](<https://www.geonames.org/1810845/>) | Anhui / China | `1810845` | GeoNames / Asia/Shanghai |
+| [Fuzhou](<https://www.geonames.org/1810820/>) | Jiangxi / China | `1810820` | GeoNames / Asia/Shanghai |
+| [Fuzhou](<https://www.geonames.org/1810821/>) | Fujian / China | `1810821` | GeoNames / Asia/Shanghai |
+| [Gaborone](<https://www.geonames.org/933773/>) | Botswana | `933773` | GeoNames / Africa/Gaborone |
+| [Gävle](<https://www.geonames.org/2712414/>) | Gävleborg / Sweden | `2712414` | GeoNames / Europe/Stockholm |
+| [Ganzhou](<https://www.geonames.org/1810638/>) | Jiangxi / China | `1810638` | GeoNames / Asia/Shanghai |
+| [Gaziantep](<https://www.geonames.org/314830/>) | Turkey | `314830` | GeoNames / Europe/Istanbul |
+| [Gazipur](<https://www.geonames.org/1200109/>) | Dhaka Division / Bangladesh | `1200109` | GeoNames / Asia/Dhaka |
+| [General Santos](<https://www.geonames.org/1713022/>) | Soccsksargen / Philippines | `1713022` | GeoNames / Asia/Manila |
+| [Genoa](<https://www.geonames.org/3176219/>) | Liguria / Italy | `3176219` | GeoNames / Europe/Rome |
+| [George Town](<https://www.geonames.org/3580661/>) | Cayman Islands | `3580661` | GeoNames / America/Cayman |
+| [Georgetown](<https://www.geonames.org/3378644/>) | Demerara-Mahaica / Guyana | `3378644` | GeoNames / America/Guyana |
+| [Ghāziābād](<https://www.geonames.org/1271308/>) | Uttar Pradesh / India | `1271308` | GeoNames / Asia/Kolkata |
+| [Gibraltar](<https://www.geonames.org/2411585/>) | Gibraltar | `2411585` | GeoNames / Europe/Gibraltar |
+| [Gitega](<https://www.geonames.org/426272/>) | Burundi | `426272` | GeoNames / Africa/Bujumbura |
+| [Giza](<https://www.geonames.org/360995/>) | Egypt | `360995` | GeoNames / Africa/Cairo |
+| [Gjøvik](<https://www.geonames.org/3155573/>) | Innlandet / Norway | `3155573` | GeoNames / Europe/Oslo |
+| [Glasgow](<https://www.geonames.org/2648579/>) | Scotland / United Kingdom | `2648579` | GeoNames / Europe/London |
+| [Goiânia](<https://www.geonames.org/3462377/>) | Goiás / Brazil | `3462377` | GeoNames / America/Sao_Paulo |
+| [Gold Coast](<https://www.geonames.org/2165087/>) | Queensland / Australia | `2165087` | GeoNames / Australia/Brisbane |
+| [Golfe](<https://www.geonames.org/2591953/>) | Luanda / Angola | `2591953` | GeoNames / Africa/Luanda |
+| [Gombe](<https://www.geonames.org/2340451/>) | Gombe State / Nigeria | `2340451` | GeoNames / Africa/Lagos |
+| [Gorakhpur](<https://www.geonames.org/1270927/>) | Uttar Pradesh / India | `1270927` | GeoNames / Asia/Kolkata |
+| [Gothenburg](<https://www.geonames.org/2711537/>) | Västra Götaland / Sweden | `2711537` | GeoNames / Europe/Stockholm |
+| [Goyang-si](<https://www.geonames.org/1842485/>) | Gyeonggi-do / South Korea | `1842485` | GeoNames / Asia/Seoul |
+| [Gqeberha](<https://www.geonames.org/964420/>) | Eastern Cape / South Africa | `964420` | GeoNames / Africa/Johannesburg |
+| [Grytviken](<https://www.geonames.org/3426466/>) | South Georgia and the South Sandwich Islands | `3426466` | GeoNames / Atlantic/South_Georgia |
+| [Guadalajara](<https://www.geonames.org/4005539/>) | Jalisco / Mexico | `4005539` | GeoNames / America/Mexico_City |
+| [Guadalupe](<https://www.geonames.org/4005492/>) | Nuevo León / Mexico | `4005492` | GeoNames / America/Monterrey |
+| [Guang’an](<https://www.geonames.org/1799194/>) | Sichuan / China | `1799194` | GeoNames / Asia/Shanghai |
+| [Guangyuan](<https://www.geonames.org/1806466/>) | Sichuan / China | `1806466` | GeoNames / Asia/Shanghai |
+| [Guangzhou](<https://www.geonames.org/1809858/>) | Guangdong / China | `1809858` | GeoNames / Asia/Shanghai |
+| [Guankou](<https://www.geonames.org/1802875/>) | Hunan / China | `1802875` | GeoNames / Asia/Shanghai |
+| [Guarulhos](<https://www.geonames.org/3461786/>) | São Paulo / Brazil | `3461786` | GeoNames / America/Sao_Paulo |
+| [Guatemala City](<https://www.geonames.org/3598132/>) | Guatemala / Guatemala | `3598132` | GeoNames / America/Guatemala |
+| [Guayaquil](<https://www.geonames.org/3657509/>) | Guayas / Ecuador | `3657509` | GeoNames / America/Guayaquil |
+| [Gubkinskiy](<https://www.geonames.org/1539209/>) | Yamalo-Nenets / Russia | `1539209` | GeoNames / Asia/Yekaterinburg |
+| [Guigang](<https://www.geonames.org/1809532/>) | Guangxi / China | `1809532` | GeoNames / Asia/Shanghai |
+| [Guilin](<https://www.geonames.org/1809498/>) | Guangxi / China | `1809498` | GeoNames / Asia/Shanghai |
+| [Guiyang](<https://www.geonames.org/1809461/>) | Guizhou / China | `1809461` | GeoNames / Asia/Shanghai |
+| [Gujranwala](<https://www.geonames.org/1177662/>) | Punjab / Pakistan | `1177662` | GeoNames / Asia/Karachi |
+| [Gujrat](<https://www.geonames.org/1177654/>) | Punjab / Pakistan | `1177654` | GeoNames / Asia/Karachi |
+| [Guli](<https://www.geonames.org/1809412/>) | Zhejiang / China | `1809412` | GeoNames / Asia/Shanghai |
+| [Guntur](<https://www.geonames.org/1270668/>) | Andhra Pradesh / India | `1270668` | GeoNames / Asia/Kolkata |
+| [Gurugram](<https://www.geonames.org/1270642/>) | Haryana / India | `1270642` | GeoNames / Asia/Kolkata |
+| [Gustavia](<https://www.geonames.org/3579132/>) | Saint Barthelemy | `3579132` | GeoNames / America/St_Barthelemy |
+| [Gustavo Adolfo Madero](<https://www.geonames.org/3514674/>) | Mexico City / Mexico | `3514674` | GeoNames / America/Mexico_City |
+| [Guwahati](<https://www.geonames.org/1271476/>) | Assam / India | `1271476` | GeoNames / Asia/Kolkata |
+| [Gwalior](<https://www.geonames.org/1270583/>) | Madhya Pradesh / India | `1270583` | GeoNames / Asia/Kolkata |
+| [Gwangju](<https://www.geonames.org/1841811/>) | South Korea | `1841811` | GeoNames / Asia/Seoul |
+| [Ha'il](<https://www.geonames.org/106281/>) | Ha'il Region / Saudi Arabia | `106281` | GeoNames / Asia/Riyadh |
+| [Hachiōji](<https://www.geonames.org/1863440/>) | Tokyo / Japan | `1863440` | GeoNames / Asia/Tokyo |
+| [Hämeenlinna](<https://www.geonames.org/659180/>) | Kanta-Häme / Finland | `659180` | GeoNames / Europe/Helsinki |
+| [Härnösand](<https://www.geonames.org/2707684/>) | Västernorrland / Sweden | `2707684` | GeoNames / Europe/Stockholm |
+| [Hafnarfjörður](<https://www.geonames.org/3416706/>) | Capital Region / Iceland | `3416706` | GeoNames / Atlantic/Reykjavik |
+| [Hagåtña](<https://www.geonames.org/4044012/>) | Hagatna / Guam | `4044012` | GeoNames / Pacific/Guam |
+| [Haikou](<https://www.geonames.org/1809078/>) | Hainan / China | `1809078` | GeoNames / Asia/Shanghai |
+| [Haiphong](<https://www.geonames.org/1581298/>) | Hai Phong / Vietnam | `1581298` | GeoNames / Asia/Bangkok |
+| [Hamadān](<https://www.geonames.org/132144/>) | Hamadan Province / Iran | `132144` | GeoNames / Asia/Tehran |
+| [Hamamatsu](<https://www.geonames.org/1863289/>) | Shizuoka / Japan | `1863289` | GeoNames / Asia/Tokyo |
+| [Hamar](<https://www.geonames.org/3154084/>) | Innlandet / Norway | `3154084` | GeoNames / Europe/Oslo |
+| [Hamburg](<https://www.geonames.org/2911298/>) | Germany | `2911298` | GeoNames / Europe/Berlin |
+| [Hamhŭng](<https://www.geonames.org/1877449/>) | South Hamgyong / North Korea | `1877449` | GeoNames / Asia/Pyongyang |
+| [Hamilton](<https://www.geonames.org/3573197/>) | Hamilton city / Bermuda | `3573197` | GeoNames / Atlantic/Bermuda |
+| [Hamilton](<https://www.geonames.org/5969782/>) | Ontario / Canada | `5969782` | GeoNames / America/Toronto |
+| [Hamina](<https://www.geonames.org/659169/>) | Kymenlaakso / Finland | `659169` | GeoNames / Europe/Helsinki |
+| [Handan](<https://www.geonames.org/1808963/>) | Hebei / China | `1808963` | GeoNames / Asia/Shanghai |
+| [Hangzhou](<https://www.geonames.org/1808926/>) | Zhejiang / China | `1808926` | GeoNames / Asia/Shanghai |
+| [Hannover](<https://www.geonames.org/2910831/>) | Lower Saxony / Germany | `2910831` | GeoNames / Europe/Berlin |
+| [Hanoi](<https://www.geonames.org/1581130/>) | Vietnam | `1581130` | GeoNames / Asia/Bangkok |
+| [Hanzhong](<https://www.geonames.org/1808857/>) | Shaanxi / China | `1808857` | GeoNames / Asia/Shanghai |
+| [Harare](<https://www.geonames.org/890299/>) | Zimbabwe | `890299` | GeoNames / Africa/Harare |
+| [Harbin](<https://www.geonames.org/2037013/>) | Heilongjiang / China | `2037013` | GeoNames / Asia/Shanghai |
+| [Harstad](<https://www.geonames.org/3153823/>) | Troms / Norway | `3153823` | GeoNames / Europe/Oslo |
+| [Haukipudas](<https://www.geonames.org/658629/>) | North Ostrobothnia / Finland | `658629` | GeoNames / Europe/Helsinki |
+| [Havana](<https://www.geonames.org/3553478/>) | Cuba | `3553478` | GeoNames / America/Havana |
+| [Hebi](<https://www.geonames.org/1808770/>) | Henan / China | `1808770` | GeoNames / Asia/Shanghai |
+| [Hefei](<https://www.geonames.org/1808722/>) | Anhui / China | `1808722` | GeoNames / Asia/Shanghai |
+| [Hegang](<https://www.geonames.org/2036986/>) | Heilongjiang / China | `2036986` | GeoNames / Asia/Shanghai |
+| [Heinola](<https://www.geonames.org/658288/>) | Paijat-Hame / Finland | `658288` | GeoNames / Europe/Helsinki |
+| [Helsinki](<https://www.geonames.org/658225/>) | Uusimaa / Finland | `658225` | GeoNames / Europe/Helsinki |
+| [Hengshui](<https://www.geonames.org/1808392/>) | Hebei / China | `1808392` | GeoNames / Asia/Shanghai |
+| [Hengyang](<https://www.geonames.org/1808370/>) | Hunan / China | `1808370` | GeoNames / Asia/Shanghai |
+| [Herāt](<https://www.geonames.org/1140026/>) | Herat / Afghanistan | `1140026` | GeoNames / Asia/Kabul |
+| [Hermosillo](<https://www.geonames.org/4004898/>) | Sonora / Mexico | `4004898` | GeoNames / America/Hermosillo |
+| [Heroica Matamoros](<https://www.geonames.org/3523466/>) | Tamaulipas / Mexico | `3523466` | GeoNames / America/Matamoros |
+| [Heshan](<https://www.geonames.org/1808316/>) | Hunan / China | `1808316` | GeoNames / Asia/Shanghai |
+| [Heze](<https://www.geonames.org/1808198/>) | Shandong / China | `1808198` | GeoNames / Asia/Shanghai |
+| [Hezhou](<https://www.geonames.org/7576887/>) | Guangxi / China | `7576887` | GeoNames / Asia/Shanghai |
+| [Himeji](<https://www.geonames.org/1862627/>) | Hyōgo / Japan | `1862627` | GeoNames / Asia/Tokyo |
+| [Hiroshima](<https://www.geonames.org/1862415/>) | Japan | `1862415` | GeoNames / Asia/Tokyo |
+| [Hlaingthaya](<https://www.geonames.org/8740157/>) | Yangon / Myanmar | `8740157` | GeoNames / Asia/Yangon |
+| [Ho Chi Minh City](<https://www.geonames.org/1566083/>) | Ho Chi Minh City (HCMC) / Vietnam | `1566083` | GeoNames / Asia/Ho_Chi_Minh |
+| [Hobart](<https://www.geonames.org/2163355/>) | Tasmania / Australia | `2163355` | GeoNames / Australia/Hobart |
+| [Hohhot](<https://www.geonames.org/2036892/>) | Inner Mongolia / China | `2036892` | GeoNames / Asia/Shanghai |
+| [Hoji ya Henda](<https://www.geonames.org/13631351/>) | Luanda / Angola | `13631351` | GeoNames / Africa/Luanda |
+| [Hollola](<https://www.geonames.org/657531/>) | Paijat-Hame / Finland | `657531` | GeoNames / Europe/Helsinki |
+| [Homs](<https://www.geonames.org/169577/>) | Syria | `169577` | GeoNames / Asia/Damascus |
+| [Homyel'](<https://www.geonames.org/627907/>) | Homyel’ Voblasc’ / Belarus | `627907` | GeoNames / Europe/Minsk |
+| [Hong Kong](<https://www.geonames.org/1819729/>) | Hong Kong | `1819729` | GeoNames / Asia/Hong_Kong |
+| [Hongkou](<https://www.geonames.org/1808090/>) | Shanghai / China | `1808090` | GeoNames / Asia/Shanghai |
+| [Honiara](<https://www.geonames.org/2108502/>) | Solomon Islands | `2108502` | GeoNames / Pacific/Guadalcanal |
+| [Honolulu](<https://www.geonames.org/5856195/>) | Hawaii / United States | `5856195` | GeoNames / Pacific/Honolulu |
+| [Houston](<https://www.geonames.org/4699066/>) | Texas / United States | `4699066` | GeoNames / America/Chicago |
+| [Howrah](<https://www.geonames.org/1270396/>) | West Bengal / India | `1270396` | GeoNames / Asia/Kolkata |
+| [Huai'an](<https://www.geonames.org/1797873/>) | Jiangsu / China | `1797873` | GeoNames / Asia/Shanghai |
+| [Huaibei](<https://www.geonames.org/1807700/>) | Anhui / China | `1807700` | GeoNames / Asia/Shanghai |
+| [Huaihua](<https://www.geonames.org/1807689/>) | Hunan / China | `1807689` | GeoNames / Asia/Shanghai |
+| [Huainan](<https://www.geonames.org/1807681/>) | Anhui / China | `1807681` | GeoNames / Asia/Shanghai |
+| [Huambo](<https://www.geonames.org/3348313/>) | Angola | `3348313` | GeoNames / Africa/Luanda |
+| [Huangpu](<https://www.geonames.org/8307452/>) | Shanghai / China | `8307452` | GeoNames / Asia/Shanghai |
+| [Huangshi](<https://www.geonames.org/1807234/>) | Hubei / China | `1807234` | GeoNames / Asia/Shanghai |
+| [Hubballi](<https://www.geonames.org/1269920/>) | Karnataka / India | `1269920` | GeoNames / Asia/Kolkata |
+| [Hudiksvall](<https://www.geonames.org/2704613/>) | Gävleborg / Sweden | `2704613` | GeoNames / Europe/Stockholm |
+| [Huế](<https://www.geonames.org/1580240/>) | Thừa Thiên Huế Province / Vietnam | `1580240` | GeoNames / Asia/Bangkok |
+| [Huizhou](<https://www.geonames.org/1806776/>) | Guangdong / China | `1806776` | GeoNames / Asia/Shanghai |
+| [Huludao](<https://www.geonames.org/2036662/>) | Liaoning / China | `2036662` | GeoNames / Asia/Shanghai |
+| [Huzhou](<https://www.geonames.org/1806535/>) | Zhejiang / China | `1806535` | GeoNames / Asia/Shanghai |
+| [Hwaseong-si](<https://www.geonames.org/1843847/>) | Gyeonggi-do / South Korea | `1843847` | GeoNames / Asia/Seoul |
+| [Hyderabad](<https://www.geonames.org/1269843/>) | Telangana / India | `1269843` | GeoNames / Asia/Kolkata |
+| [Hyderabad](<https://www.geonames.org/1176734/>) | Sindh / Pakistan | `1176734` | GeoNames / Asia/Karachi |
+| [Hyvinge](<https://www.geonames.org/656913/>) | Uusimaa / Finland | `656913` | GeoNames / Europe/Helsinki |
+| [Ibadan](<https://www.geonames.org/2339354/>) | Oyo State / Nigeria | `2339354` | GeoNames / Africa/Lagos |
+| [Ibagué](<https://www.geonames.org/3680656/>) | Tolima Department / Colombia | `3680656` | GeoNames / America/Bogota |
+| [Ibb](<https://www.geonames.org/74477/>) | Ibb Governorate / Yemen | `74477` | GeoNames / Asia/Aden |
+| [Iisalmi](<https://www.geonames.org/656820/>) | North Savo / Finland | `656820` | GeoNames / Europe/Helsinki |
+| [Ile-Ife](<https://www.geonames.org/2338900/>) | Osun State / Nigeria | `2338900` | GeoNames / Africa/Lagos |
+| [Ilorin](<https://www.geonames.org/2337639/>) | Kwara State / Nigeria | `2337639` | GeoNames / Africa/Lagos |
+| [Imatra](<https://www.geonames.org/656688/>) | South Karelia / Finland | `656688` | GeoNames / Europe/Helsinki |
+| [Incheon](<https://www.geonames.org/1843564/>) | South Korea | `1843564` | GeoNames / Asia/Seoul |
+| [Indianapolis](<https://www.geonames.org/4259418/>) | Indiana / United States | `4259418` | GeoNames / America/Indiana/Indianapolis |
+| [Indore](<https://www.geonames.org/1269743/>) | Madhya Pradesh / India | `1269743` | GeoNames / Asia/Kolkata |
+| [Inta](<https://www.geonames.org/1505579/>) | Komi / Russia | `1505579` | GeoNames / Europe/Moscow |
+| [Invercargill](<https://www.geonames.org/2189529/>) | Southland / New Zealand | `2189529` | GeoNames / Pacific/Auckland |
+| [Ipoh](<https://www.geonames.org/1734634/>) | Perak / Malaysia | `1734634` | GeoNames / Asia/Kuala_Lumpur |
+| [Irbid](<https://www.geonames.org/248946/>) | Jordan | `248946` | GeoNames / Asia/Amman |
+| [Irkutsk](<https://www.geonames.org/2023469/>) | Irkutsk Oblast / Russia | `2023469` | GeoNames / Asia/Irkutsk |
+| [Isakogorka](<https://www.geonames.org/6315399/>) | Arkhangelskaya / Russia | `6315399` | GeoNames / Europe/Moscow |
+| [Isfahan](<https://www.geonames.org/418863/>) | Iran | `418863` | GeoNames / Asia/Tehran |
+| [Iskandar Puteri](<https://www.geonames.org/10063567/>) | Johor / Malaysia | `10063567` | GeoNames / Asia/Kuala_Lumpur |
+| [Islamabad](<https://www.geonames.org/1176615/>) | Pakistan | `1176615` | GeoNames / Asia/Karachi |
+| [Istanbul](<https://www.geonames.org/745044/>) | Turkey | `745044` | GeoNames / Europe/Istanbul |
+| [Ivdel’](<https://www.geonames.org/1505260/>) | Sverdlovsk Oblast / Russia | `1505260` | GeoNames / Asia/Yekaterinburg |
+| [Izhevsk](<https://www.geonames.org/554840/>) | Udmurtiya Republic / Russia | `554840` | GeoNames / Europe/Samara |
+| [Izluchinsk](<https://www.geonames.org/7290697/>) | Khanty-Mansia / Russia | `7290697` | GeoNames / Asia/Yekaterinburg |
+| [İzmir](<https://www.geonames.org/311046/>) | İzmir Province / Turkey | `311046` | GeoNames / Europe/Istanbul |
+| [Iztapalapa](<https://www.geonames.org/3526683/>) | Mexico City / Mexico | `3526683` | GeoNames / America/Mexico_City |
+| [Jabalpur](<https://www.geonames.org/1269633/>) | Madhya Pradesh / India | `1269633` | GeoNames / Asia/Kolkata |
+| [Jaboatão dos Guararapes](<https://www.geonames.org/6317344/>) | Pernambuco / Brazil | `6317344` | GeoNames / America/Recife |
+| [Jacksonville](<https://www.geonames.org/4160021/>) | Florida / United States | `4160021` | GeoNames / America/New_York |
+| [Jämsä](<https://www.geonames.org/656083/>) | Central Finland / Finland | `656083` | GeoNames / Europe/Helsinki |
+| [Järvenpää](<https://www.geonames.org/655958/>) | Uusimaa / Finland | `655958` | GeoNames / Europe/Helsinki |
+| [Jaipur](<https://www.geonames.org/1269515/>) | Rajasthan / India | `1269515` | GeoNames / Asia/Kolkata |
+| [Jakarta](<https://www.geonames.org/1642911/>) | Indonesia | `1642911` | GeoNames / Asia/Jakarta |
+| [Jakobstad](<https://www.geonames.org/656130/>) | Ostrobothnia / Finland | `656130` | GeoNames / Europe/Helsinki |
+| [Jalalpur Pirwala](<https://www.geonames.org/1176358/>) | Punjab / Pakistan | `1176358` | GeoNames / Asia/Karachi |
+| [Jalandhar](<https://www.geonames.org/1268782/>) | Punjab / India | `1268782` | GeoNames / Asia/Kolkata |
+| [Jambi City](<https://www.geonames.org/1642858/>) | Jambi / Indonesia | `1642858` | GeoNames / Asia/Jakarta |
+| [Jamestown](<https://www.geonames.org/3370903/>) | Saint Helena / Saint Helena | `3370903` | GeoNames / Atlantic/St_Helena |
+| [Jammu](<https://www.geonames.org/1269321/>) | Jammu and Kashmir / India | `1269321` | GeoNames / Asia/Kolkata |
+| [Jamnagar](<https://www.geonames.org/1269317/>) | Gujarat / India | `1269317` | GeoNames / Asia/Kolkata |
+| [Jamshedpur](<https://www.geonames.org/1269300/>) | Jharkhand / India | `1269300` | GeoNames / Asia/Kolkata |
+| [Janakkala](<https://www.geonames.org/656073/>) | Kanta-Häme / Finland | `656073` | GeoNames / Europe/Helsinki |
+| [Jebel Ali](<https://www.geonames.org/11524601/>) | Dubai / United Arab Emirates | `11524601` | GeoNames / Asia/Dubai |
+| [Jeddah](<https://www.geonames.org/105343/>) | Mecca Region / Saudi Arabia | `105343` | GeoNames / Asia/Riyadh |
+| [Jeonju](<https://www.geonames.org/1845457/>) | Jeollabuk-do / South Korea | `1845457` | GeoNames / Asia/Seoul |
+| [Jepara](<https://www.geonames.org/1642548/>) | Central Java / Indonesia | `1642548` | GeoNames / Asia/Jakarta |
+| [Jerusalem](<https://www.geonames.org/281184/>) | Israel | `281184` | GeoNames / Asia/Jerusalem |
+| [Jhang Sadr](<https://www.geonames.org/1175892/>) | Punjab / Pakistan | `1175892` | GeoNames / Asia/Karachi |
+| [Ji’an](<https://www.geonames.org/1806445/>) | Jiangxi / China | `1806445` | GeoNames / Asia/Shanghai |
+| [Jiamusi](<https://www.geonames.org/2036581/>) | Heilongjiang / China | `2036581` | GeoNames / Asia/Shanghai |
+| [Jiangmen](<https://www.geonames.org/1806299/>) | Guangdong / China | `1806299` | GeoNames / Asia/Shanghai |
+| [Jiangyin](<https://www.geonames.org/1815251/>) | Jiangsu / China | `1815251` | GeoNames / Asia/Shanghai |
+| [Jiaozhou](<https://www.geonames.org/1806096/>) | Shandong / China | `1806096` | GeoNames / Asia/Shanghai |
+| [Jiaozuo](<https://www.geonames.org/1805987/>) | Henan / China | `1805987` | GeoNames / Asia/Shanghai |
+| [Jiaxing](<https://www.geonames.org/1805953/>) | Zhejiang / China | `1805953` | GeoNames / Asia/Shanghai |
+| [Jieyang](<https://www.geonames.org/1797121/>) | Guangdong / China | `1797121` | GeoNames / Asia/Shanghai |
+| [Jilin](<https://www.geonames.org/2036502/>) | China | `2036502` | GeoNames / Asia/Shanghai |
+| [Jinan](<https://www.geonames.org/1805753/>) | Shandong / China | `1805753` | GeoNames / Asia/Shanghai |
+| [Jingmen](<https://www.geonames.org/1805611/>) | Hubei / China | `1805611` | GeoNames / Asia/Shanghai |
+| [Jingzhou](<https://www.geonames.org/1805540/>) | Hubei / China | `1805540` | GeoNames / Asia/Shanghai |
+| [Jinhua](<https://www.geonames.org/1805528/>) | Zhejiang / China | `1805528` | GeoNames / Asia/Shanghai |
+| [Jining](<https://www.geonames.org/1805518/>) | Shandong / China | `1805518` | GeoNames / Asia/Shanghai |
+| [Jinjiang](<https://www.geonames.org/1797658/>) | Fujian / China | `1797658` | GeoNames / Asia/Shanghai |
+| [Jinzhong](<https://www.geonames.org/10942283/>) | Shanxi / China | `10942283` | GeoNames / Asia/Shanghai |
+| [Jinzhou](<https://www.geonames.org/2036427/>) | Liaoning / China | `2036427` | GeoNames / Asia/Shanghai |
+| [Jiujiang](<https://www.geonames.org/1805179/>) | Jiangxi / China | `1805179` | GeoNames / Asia/Shanghai |
+| [João Pessoa](<https://www.geonames.org/3397277/>) | Paraíba / Brazil | `3397277` | GeoNames / America/Fortaleza |
+| [Jodhpur](<https://www.geonames.org/1268865/>) | Rajasthan / India | `1268865` | GeoNames / Asia/Kolkata |
+| [Joensuu](<https://www.geonames.org/655808/>) | North Karelia / Finland | `655808` | GeoNames / Europe/Helsinki |
+| [Johannesburg](<https://www.geonames.org/993800/>) | Gauteng / South Africa | `993800` | GeoNames / Africa/Johannesburg |
+| [Johor Bahru](<https://www.geonames.org/1732752/>) | Johor / Malaysia | `1732752` | GeoNames / Asia/Kuala_Lumpur |
+| [Joinville](<https://www.geonames.org/3459712/>) | Santa Catarina / Brazil | `3459712` | GeoNames / America/Sao_Paulo |
+| [Jos](<https://www.geonames.org/2335953/>) | Plateau State / Nigeria | `2335953` | GeoNames / Africa/Lagos |
+| [Juba](<https://www.geonames.org/373303/>) | Central Equatoria / South Sudan | `373303` | GeoNames / Africa/Juba |
+| [Juiz de Fora](<https://www.geonames.org/3459505/>) | Minas Gerais / Brazil | `3459505` | GeoNames / America/Sao_Paulo |
+| [Jyväskylä](<https://www.geonames.org/655194/>) | Central Finland / Finland | `655194` | GeoNames / Europe/Helsinki |
+| [Kaarina](<https://www.geonames.org/655130/>) | Southwest Finland / Finland | `655130` | GeoNames / Europe/Helsinki |
+| [Kabul](<https://www.geonames.org/1138958/>) | Afghanistan | `1138958` | GeoNames / Asia/Kabul |
+| [Kaduna](<https://www.geonames.org/2335727/>) | Kaduna State / Nigeria | `2335727` | GeoNames / Africa/Lagos |
+| [Kagoshima](<https://www.geonames.org/1860827/>) | Japan | `1860827` | GeoNames / Asia/Tokyo |
+| [Kaifeng](<https://www.geonames.org/1804879/>) | Henan / China | `1804879` | GeoNames / Asia/Shanghai |
+| [Kajaani](<https://www.geonames.org/654899/>) | Kainuu / Finland | `654899` | GeoNames / Europe/Helsinki |
+| [Kakamega](<https://www.geonames.org/195272/>) | Kakamega County / Kenya | `195272` | GeoNames / Africa/Nairobi |
+| [Kalaburagi](<https://www.geonames.org/1270752/>) | Karnataka / India | `1270752` | GeoNames / Asia/Kolkata |
+| [Kallakurichi](<https://www.geonames.org/12165956/>) | Tamil Nadu / India | `12165956` | GeoNames / Asia/Kolkata |
+| [Kalyān](<https://www.geonames.org/1268295/>) | Maharashtra / India | `1268295` | GeoNames / Asia/Kolkata |
+| [Kampala](<https://www.geonames.org/232422/>) | Central Region / Uganda | `232422` | GeoNames / Africa/Kampala |
+| [Kampung Baru Subang](<https://www.geonames.org/1771023/>) | Selangor / Malaysia | `1771023` | GeoNames / Asia/Kuala_Lumpur |
+| [Kampung Larkin Lama](<https://www.geonames.org/1732724/>) | Johor / Malaysia | `1732724` | GeoNames / Asia/Kuala_Lumpur |
+| [Kananga](<https://www.geonames.org/214481/>) | Kasai-Central / Democratic Republic of the Congo | `214481` | GeoNames / Africa/Lubumbashi |
+| [Kanayannur](<https://www.geonames.org/12501153/>) | Kerala / India | `12501153` | GeoNames / Asia/Kolkata |
+| [Kandahār](<https://www.geonames.org/1138336/>) | Kandahar / Afghanistan | `1138336` | GeoNames / Asia/Kabul |
+| [Kandalaksha](<https://www.geonames.org/553190/>) | Murmansk / Russia | `553190` | GeoNames / Europe/Moscow |
+| [Kangasala](<https://www.geonames.org/654440/>) | Pirkanmaa / Finland | `654440` | GeoNames / Europe/Helsinki |
+| [Kano](<https://www.geonames.org/2335204/>) | Kano State / Nigeria | `2335204` | GeoNames / Africa/Lagos |
+| [Kanpur](<https://www.geonames.org/1267995/>) | Uttar Pradesh / India | `1267995` | GeoNames / Asia/Kolkata |
+| [Kaohsiung](<https://www.geonames.org/1673820/>) | Takao / Taiwan | `1673820` | GeoNames / Asia/Taipei |
+| [Karachi](<https://www.geonames.org/1174872/>) | Sindh / Pakistan | `1174872` | GeoNames / Asia/Karachi |
+| [Karaj](<https://www.geonames.org/128747/>) | Alborz Province / Iran | `128747` | GeoNames / Asia/Tehran |
+| [Karbala](<https://www.geonames.org/94824/>) | Iraq | `94824` | GeoNames / Asia/Baghdad |
+| [Karhula](<https://www.geonames.org/654137/>) | Kymenlaakso / Finland | `654137` | GeoNames / Europe/Helsinki |
+| [Kashgar](<https://www.geonames.org/1280849/>) | Xinjiang / China | `1280849` | GeoNames / Asia/Shanghai |
+| [Kasur](<https://www.geonames.org/1174625/>) | Punjab / Pakistan | `1174625` | GeoNames / Asia/Karachi |
+| [Kathmandu](<https://www.geonames.org/1283240/>) | Bagmati Province / Nepal | `1283240` | GeoNames / Asia/Kathmandu |
+| [Katsina](<https://www.geonames.org/2334802/>) | Katsina State / Nigeria | `2334802` | GeoNames / Africa/Lagos |
+| [Kauhava](<https://www.geonames.org/653616/>) | South Ostrobothnia / Finland | `653616` | GeoNames / Europe/Helsinki |
+| [Kawaguchi](<https://www.geonames.org/1859730/>) | Saitama / Japan | `1859730` | GeoNames / Asia/Tokyo |
+| [Kawasaki](<https://www.geonames.org/1859642/>) | Kanagawa / Japan | `1859642` | GeoNames / Asia/Tokyo |
+| [Kayseri](<https://www.geonames.org/308464/>) | Turkey | `308464` | GeoNames / Europe/Istanbul |
+| [Kayyerkan](<https://www.geonames.org/1504139/>) | Krasnoyarsk Krai / Russia | `1504139` | GeoNames / Asia/Krasnoyarsk |
+| [Kazan](<https://www.geonames.org/551487/>) | Tatarstan Republic / Russia | `551487` | GeoNames / Europe/Moscow |
+| [Keflavík](<https://www.geonames.org/3415496/>) | Southern Peninsula / Iceland | `3415496` | GeoNames / Atlantic/Reykjavik |
+| [Kemerovo](<https://www.geonames.org/1503901/>) | Kuzbass / Russia | `1503901` | GeoNames / Asia/Novokuznetsk |
+| [Kemi](<https://www.geonames.org/653281/>) | Lapland / Finland | `653281` | GeoNames / Europe/Helsinki |
+| [Kerava](<https://www.geonames.org/653185/>) | Uusimaa / Finland | `653185` | GeoNames / Europe/Helsinki |
+| [Kerman](<https://www.geonames.org/128234/>) | Iran | `128234` | GeoNames / Asia/Tehran |
+| [Kermanshah](<https://www.geonames.org/128226/>) | Kermanshah Province / Iran | `128226` | GeoNames / Asia/Tehran |
+| [Khabarovsk](<https://www.geonames.org/2022890/>) | Russia | `2022890` | GeoNames / Asia/Vladivostok |
+| [Khanty-Mansiysk](<https://www.geonames.org/1503772/>) | Khanty-Mansia / Russia | `1503772` | GeoNames / Asia/Yekaterinburg |
+| [Kharkiv](<https://www.geonames.org/706483/>) | Ukraine | `706483` | GeoNames / Europe/Kyiv |
+| [Khartoum](<https://www.geonames.org/379252/>) | Sudan | `379252` | GeoNames / Africa/Khartoum |
+| [Khartoum North](<https://www.geonames.org/379251/>) | Khartoum / Sudan | `379251` | GeoNames / Africa/Khartoum |
+| [Khulna](<https://www.geonames.org/1336135/>) | Khulna Division / Bangladesh | `1336135` | GeoNames / Asia/Dhaka |
+| [Kigali](<https://www.geonames.org/202061/>) | Rwanda | `202061` | GeoNames / Africa/Kigali |
+| [Kikolo](<https://www.geonames.org/7758790/>) | Luanda / Angola | `7758790` | GeoNames / Africa/Luanda |
+| [Kikwit](<https://www.geonames.org/2314705/>) | Kwilu / Democratic Republic of the Congo | `2314705` | GeoNames / Africa/Kinshasa |
+| [Kimhae](<https://www.geonames.org/1842943/>) | Gyeongsangnam-do / South Korea | `1842943` | GeoNames / Asia/Seoul |
+| [Kingston](<https://www.geonames.org/3489854/>) | Jamaica | `3489854` | GeoNames / America/Jamaica |
+| [Kingston](<https://www.geonames.org/2161314/>) | Norfolk Island | `2161314` | GeoNames / Pacific/Norfolk |
+| [Kingstown](<https://www.geonames.org/3577887/>) | Saint George Parish / Saint Vincent and the Grenadines | `3577887` | GeoNames / America/St_Vincent |
+| [Kinshasa](<https://www.geonames.org/2314302/>) | Democratic Republic of the Congo | `2314302` | GeoNames / Africa/Kinshasa |
+| [Kirkkonummi](<https://www.geonames.org/649630/>) | Uusimaa / Finland | `649630` | GeoNames / Europe/Helsinki |
+| [Kirkuk](<https://www.geonames.org/94787/>) | Iraq | `94787` | GeoNames / Asia/Baghdad |
+| [Kirov](<https://www.geonames.org/548408/>) | Kirov Oblast / Russia | `548408` | GeoNames / Europe/Kirov |
+| [Kirovsk](<https://www.geonames.org/548391/>) | Murmansk / Russia | `548391` | GeoNames / Europe/Moscow |
+| [Kiruna](<https://www.geonames.org/605155/>) | Norrbotten / Sweden | `605155` | GeoNames / Europe/Stockholm |
+| [Kisangani](<https://www.geonames.org/212730/>) | Tshopo / Democratic Republic of the Congo | `212730` | GeoNames / Africa/Lubumbashi |
+| [Kitakyushu](<https://www.geonames.org/1859307/>) | Fukuoka / Japan | `1859307` | GeoNames / Asia/Tokyo |
+| [Kitwe](<https://www.geonames.org/911148/>) | Copperbelt / Zambia | `911148` | GeoNames / Africa/Lusaka |
+| [Klaukkala](<https://www.geonames.org/652305/>) | Uusimaa / Finland | `652305` | GeoNames / Europe/Helsinki |
+| [Kobe](<https://www.geonames.org/1859171/>) | Hyōgo / Japan | `1859171` | GeoNames / Asia/Tokyo |
+| [Kochi](<https://www.geonames.org/1273874/>) | Kerala / India | `1273874` | GeoNames / Asia/Kolkata |
+| [Köln](<https://www.geonames.org/2886242/>) | North Rhine-Westphalia / Germany | `2886242` | GeoNames / Europe/Berlin |
+| [Kogalym](<https://www.geonames.org/6695754/>) | Khanty-Mansia / Russia | `6695754` | GeoNames / Asia/Yekaterinburg |
+| [Kokkola](<https://www.geonames.org/651943/>) | Central Ostrobothnia / Finland | `651943` | GeoNames / Europe/Helsinki |
+| [Kolhāpur](<https://www.geonames.org/1266285/>) | Maharashtra / India | `1266285` | GeoNames / Asia/Kolkata |
+| [Kolkata](<https://www.geonames.org/1275004/>) | West Bengal / India | `1275004` | GeoNames / Asia/Kolkata |
+| [Kolwezi](<https://www.geonames.org/922773/>) | Lualaba / Democratic Republic of the Congo | `922773` | GeoNames / Africa/Lubumbashi |
+| [Kondopoga](<https://www.geonames.org/545626/>) | Karelia / Russia | `545626` | GeoNames / Europe/Moscow |
+| [Kontiolahti](<https://www.geonames.org/651659/>) | North Karelia / Finland | `651659` | GeoNames / Europe/Helsinki |
+| [Konya](<https://www.geonames.org/306571/>) | Turkey | `306571` | GeoNames / Europe/Istanbul |
+| [Kópavogur](<https://www.geonames.org/3415212/>) | Capital Region / Iceland | `3415212` | GeoNames / Atlantic/Reykjavik |
+| [Korla](<https://www.geonames.org/1529376/>) | Xinjiang / China | `1529376` | GeoNames / Asia/Shanghai |
+| [Korsholm](<https://www.geonames.org/651299/>) | Ostrobothnia / Finland | `651299` | GeoNames / Europe/Helsinki |
+| [Koryazhma](<https://www.geonames.org/544370/>) | Arkhangelskaya / Russia | `544370` | GeoNames / Europe/Moscow |
+| [Kostomuksha](<https://www.geonames.org/543899/>) | Karelia / Russia | `543899` | GeoNames / Europe/Moscow |
+| [Kota](<https://www.geonames.org/1266049/>) | Rajasthan / India | `1266049` | GeoNames / Asia/Kolkata |
+| [Kota Bharu](<https://www.geonames.org/1736376/>) | Kelantan / Malaysia | `1736376` | GeoNames / Asia/Kuala_Lumpur |
+| [Kota Damansara](<https://www.geonames.org/12514556/>) | Selangor / Malaysia | `12514556` | GeoNames / Asia/Kuala_Lumpur |
+| [Kota Kinabalu](<https://www.geonames.org/1733432/>) | Sabah / Malaysia | `1733432` | GeoNames / Asia/Kuching |
+| [Kota Kuala Muda](<https://www.geonames.org/6847550/>) | Kedah / Malaysia | `6847550` | GeoNames / Asia/Kuala_Lumpur |
+| [Kotka](<https://www.geonames.org/650946/>) | Kymenlaakso / Finland | `650946` | GeoNames / Europe/Helsinki |
+| [Kotlas](<https://www.geonames.org/543704/>) | Arkhangelskaya / Russia | `543704` | GeoNames / Europe/Moscow |
+| [Kotō](<https://www.geonames.org/11209896/>) | Kumamoto / Japan | `11209896` | GeoNames / Asia/Tokyo |
+| [Kouvola](<https://www.geonames.org/650859/>) | Kymenlaakso / Finland | `650859` | GeoNames / Europe/Helsinki |
+| [Kovdor](<https://www.geonames.org/543508/>) | Murmansk / Russia | `543508` | GeoNames / Europe/Moscow |
+| [Kozhikode](<https://www.geonames.org/1265873/>) | Kerala / India | `1265873` | GeoNames / Asia/Kolkata |
+| [Kraków](<https://www.geonames.org/3094802/>) | Lesser Poland / Poland | `3094802` | GeoNames / Europe/Warsaw |
+| [Kralendijk](<https://www.geonames.org/3513563/>) | Bonaire / Bonaire, Saint Eustatius and Saba  | `3513563` | GeoNames / America/Kralendijk |
+| [Krasnodar](<https://www.geonames.org/542420/>) | Krasnodar Krai / Russia | `542420` | GeoNames / Europe/Moscow |
+| [Krasnovishersk](<https://www.geonames.org/542184/>) | Perm Krai / Russia | `542184` | GeoNames / Asia/Yekaterinburg |
+| [Krasnoyarsk](<https://www.geonames.org/1502026/>) | Krasnoyarsk Krai / Russia | `1502026` | GeoNames / Asia/Krasnoyarsk |
+| [Kristiansund](<https://www.geonames.org/3149312/>) | Møre og Romsdal / Norway | `3149312` | GeoNames / Europe/Oslo |
+| [Kryvyy Rih](<https://www.geonames.org/703845/>) | Dnipropetrovsk / Ukraine | `703845` | GeoNames / Europe/Kyiv |
+| [Kuala Lumpur](<https://www.geonames.org/1735161/>) | Malaysia | `1735161` | GeoNames / Asia/Kuala_Lumpur |
+| [Kuantan](<https://www.geonames.org/1735227/>) | Pahang / Malaysia | `1735227` | GeoNames / Asia/Kuala_Lumpur |
+| [Küçükçekmece](<https://www.geonames.org/742394/>) | Istanbul / Turkey | `742394` | GeoNames / Europe/Istanbul |
+| [Kumamoto](<https://www.geonames.org/1858421/>) | Japan | `1858421` | GeoNames / Asia/Tokyo |
+| [Kumasi](<https://www.geonames.org/2298890/>) | Ashanti / Ghana | `2298890` | GeoNames / Africa/Accra |
+| [Kunming](<https://www.geonames.org/1804651/>) | Yunnan / China | `1804651` | GeoNames / Asia/Shanghai |
+| [Kunshan](<https://www.geonames.org/1785623/>) | Jiangsu / China | `1785623` | GeoNames / Asia/Shanghai |
+| [Kuopio](<https://www.geonames.org/650224/>) | North Savo / Finland | `650224` | GeoNames / Europe/Helsinki |
+| [Kurikka](<https://www.geonames.org/650095/>) | South Ostrobothnia / Finland | `650095` | GeoNames / Europe/Helsinki |
+| [Kuwait City](<https://www.geonames.org/285787/>) | Al Asimah / Kuwait | `285787` | GeoNames / Asia/Kuwait |
+| [Kyiv](<https://www.geonames.org/703448/>) | Kyiv City / Ukraine | `703448` | GeoNames / Europe/Kyiv |
+| [Kyoto](<https://www.geonames.org/1857910/>) | Japan | `1857910` | GeoNames / Asia/Tokyo |
+| [La Paz](<https://www.geonames.org/3911925/>) | La Paz Department / Bolivia | `3911925` | GeoNames / America/La_Paz |
+| [Labytnangi](<https://www.geonames.org/1500933/>) | Yamalo-Nenets / Russia | `1500933` | GeoNames / Asia/Yekaterinburg |
+| [Lagos](<https://www.geonames.org/2332459/>) | Nigeria | `2332459` | GeoNames / Africa/Lagos |
+| [Lahore](<https://www.geonames.org/1172451/>) | Punjab / Pakistan | `1172451` | GeoNames / Asia/Karachi |
+| [Lahti](<https://www.geonames.org/649360/>) | Paijat-Hame / Finland | `649360` | GeoNames / Europe/Helsinki |
+| [Laibin](<https://www.geonames.org/1804609/>) | Guangxi / China | `1804609` | GeoNames / Asia/Shanghai |
+| [Laiwu](<https://www.geonames.org/1804591/>) | Shandong / China | `1804591` | GeoNames / Asia/Shanghai |
+| [Laiyang](<https://www.geonames.org/1804586/>) | Shandong / China | `1804586` | GeoNames / Asia/Shanghai |
+| [Langepas](<https://www.geonames.org/6696767/>) | Khanty-Mansia / Russia | `6696767` | GeoNames / Asia/Yekaterinburg |
+| [Langfang](<https://www.geonames.org/1804540/>) | Hebei / China | `1804540` | GeoNames / Asia/Shanghai |
+| [Lanzhou](<https://www.geonames.org/1804430/>) | Gansu / China | `1804430` | GeoNames / Asia/Shanghai |
+| [Lappeenranta](<https://www.geonames.org/648900/>) | South Karelia / Finland | `648900` | GeoNames / Europe/Helsinki |
+| [Las Heras](<https://www.geonames.org/3848353/>) | Santa Cruz / Argentina | `3848353` | GeoNames / America/Argentina/Rio_Gallegos |
+| [Las Piñas](<https://www.geonames.org/1707174/>) | National Capital Region / Philippines | `1707174` | GeoNames / Asia/Manila |
+| [Las Vegas](<https://www.geonames.org/5506956/>) | Nevada / United States | `5506956` | GeoNames / America/Los_Angeles |
+| [Latakia](<https://www.geonames.org/173576/>) | Syria | `173576` | GeoNames / Asia/Damascus |
+| [Laukaa](<https://www.geonames.org/648738/>) | Central Finland / Finland | `648738` | GeoNames / Europe/Helsinki |
+| [Leeds](<https://www.geonames.org/2644688/>) | England / United Kingdom | `2644688` | GeoNames / Europe/London |
+| [Leipzig](<https://www.geonames.org/2879139/>) | Saxony / Germany | `2879139` | GeoNames / Europe/Berlin |
+| [Lempäälä](<https://www.geonames.org/648366/>) | Pirkanmaa / Finland | `648366` | GeoNames / Europe/Helsinki |
+| [Lensk](<https://www.geonames.org/2020838/>) | Sakha / Russia | `2020838` | GeoNames / Asia/Yakutsk |
+| [León de los Aldama](<https://www.geonames.org/3998655/>) | Guanajuato / Mexico | `3998655` | GeoNames / America/Mexico_City |
+| [Leshan](<https://www.geonames.org/1804153/>) | Sichuan / China | `1804153` | GeoNames / Asia/Shanghai |
+| [Levanger](<https://www.geonames.org/3147698/>) | Trøndelag / Norway | `3147698` | GeoNames / Europe/Oslo |
+| [Lhasa](<https://www.geonames.org/1280737/>) | Tibet / China | `1280737` | GeoNames / Asia/Shanghai |
+| [Lianjiang](<https://www.geonames.org/1804120/>) | Guangdong / China | `1804120` | GeoNames / Asia/Shanghai |
+| [Lianyungang](<https://www.geonames.org/10859300/>) | Jiangsu / China | `10859300` | GeoNames / Asia/Shanghai |
+| [Liaocheng](<https://www.geonames.org/1803834/>) | Shandong / China | `1803834` | GeoNames / Asia/Shanghai |
+| [Liaoyang](<https://www.geonames.org/2036113/>) | Liaoning / China | `2036113` | GeoNames / Asia/Shanghai |
+| [Libreville](<https://www.geonames.org/2399697/>) | Estuaire / Gabon | `2399697` | GeoNames / Africa/Libreville |
+| [Lieto](<https://www.geonames.org/648056/>) | Southwest Finland / Finland | `648056` | GeoNames / Europe/Helsinki |
+| [Likasi](<https://www.geonames.org/922741/>) | Haut-Katanga / Democratic Republic of the Congo | `922741` | GeoNames / Africa/Lubumbashi |
+| [Lillehammer](<https://www.geonames.org/3147474/>) | Innlandet / Norway | `3147474` | GeoNames / Europe/Oslo |
+| [Lilongwe](<https://www.geonames.org/927967/>) | Central Region / Malawi | `927967` | GeoNames / Africa/Blantyre |
+| [Lima](<https://www.geonames.org/3936456/>) | Lima Province / Peru | `3936456` | GeoNames / America/Lima |
+| [Linfen](<https://www.geonames.org/1803567/>) | Shanxi / China | `1803567` | GeoNames / Asia/Shanghai |
+| [Lingyuan](<https://www.geonames.org/2036075/>) | Liaoning / China | `2036075` | GeoNames / Asia/Shanghai |
+| [Linyi](<https://www.geonames.org/1803318/>) | Shandong / China | `1803318` | GeoNames / Asia/Shanghai |
+| [Lipetsk](<https://www.geonames.org/535121/>) | Lipetsk Oblast / Russia | `535121` | GeoNames / Europe/Moscow |
+| [Lisbon](<https://www.geonames.org/2267057/>) | Portugal | `2267057` | GeoNames / Europe/Lisbon |
+| [Liupanshui](<https://www.geonames.org/8533133/>) | Guizhou / China | `8533133` | GeoNames / Asia/Shanghai |
+| [Liuzhou](<https://www.geonames.org/1803300/>) | Guangxi / China | `1803300` | GeoNames / Asia/Shanghai |
+| [Ljubljana](<https://www.geonames.org/3196359/>) | Slovenia | `3196359` | GeoNames / Europe/Ljubljana |
+| [Lodeynoye Pole](<https://www.geonames.org/534560/>) | Leningradskaya Oblast' / Russia | `534560` | GeoNames / Europe/Moscow |
+| [Łódź](<https://www.geonames.org/3093133/>) | Łódź Voivodeship / Poland | `3093133` | GeoNames / Europe/Warsaw |
+| [Lohja](<https://www.geonames.org/647751/>) | Uusimaa / Finland | `647751` | GeoNames / Europe/Helsinki |
+| [Loimaa](<https://www.geonames.org/647731/>) | Southwest Finland / Finland | `647731` | GeoNames / Europe/Helsinki |
+| [Lomé](<https://www.geonames.org/2365267/>) | Maritime / Togo | `2365267` | GeoNames / Africa/Lome |
+| [London](<https://www.geonames.org/2643743/>) | England / United Kingdom | `2643743` | GeoNames / Europe/London |
+| [Londrina](<https://www.geonames.org/3458449/>) | Paraná / Brazil | `3458449` | GeoNames / America/Sao_Paulo |
+| [Longyan](<https://www.geonames.org/1802276/>) | Fujian / China | `1802276` | GeoNames / Asia/Shanghai |
+| [Longyearbyen](<https://www.geonames.org/2729907/>) | Svalbard / Svalbard and Jan Mayen | `2729907` | GeoNames / Arctic/Longyearbyen |
+| [Loni](<https://www.geonames.org/1264773/>) | Uttar Pradesh / India | `1264773` | GeoNames / Asia/Kolkata |
+| [Los Angeles](<https://www.geonames.org/5368361/>) | California / United States | `5368361` | GeoNames / America/Los_Angeles |
+| [Louisville](<https://www.geonames.org/4299276/>) | Kentucky / United States | `4299276` | GeoNames / America/Kentucky/Louisville |
+| [Lu’an](<https://www.geonames.org/1802206/>) | Anhui / China | `1802206` | GeoNames / Asia/Shanghai |
+| [Luancheng](<https://www.geonames.org/1802204/>) | Hebei / China | `1802204` | GeoNames / Asia/Shanghai |
+| [Luanda](<https://www.geonames.org/2240449/>) | Angola | `2240449` | GeoNames / Africa/Luanda |
+| [Lubango](<https://www.geonames.org/3347762/>) | Huíla / Angola | `3347762` | GeoNames / Africa/Luanda |
+| [Lubumbashi](<https://www.geonames.org/922704/>) | Haut-Katanga / Democratic Republic of the Congo | `922704` | GeoNames / Africa/Lubumbashi |
+| [Lucknow](<https://www.geonames.org/1264733/>) | Uttar Pradesh / India | `1264733` | GeoNames / Asia/Kolkata |
+| [Ludhiana](<https://www.geonames.org/1264728/>) | Punjab / India | `1264728` | GeoNames / Asia/Kolkata |
+| [Ludvika](<https://www.geonames.org/2693759/>) | Dalarna / Sweden | `2693759` | GeoNames / Europe/Stockholm |
+| [Lüliang](<https://www.geonames.org/13512505/>) | Shanxi / China | `13512505` | GeoNames / Asia/Shanghai |
+| [Luleå](<https://www.geonames.org/604490/>) | Norrbotten / Sweden | `604490` | GeoNames / Europe/Stockholm |
+| [Luohe](<https://www.geonames.org/1801934/>) | Henan / China | `1801934` | GeoNames / Asia/Shanghai |
+| [Luoyang](<https://www.geonames.org/1801792/>) | Henan / China | `1801792` | GeoNames / Asia/Shanghai |
+| [Lusaka](<https://www.geonames.org/909137/>) | Lusaka Province / Zambia | `909137` | GeoNames / Africa/Lusaka |
+| [Luxembourg](<https://www.geonames.org/2960316/>) | Luxembourg | `2960316` | GeoNames / Europe/Luxembourg |
+| [Luzhou](<https://www.geonames.org/1801640/>) | Sichuan / China | `1801640` | GeoNames / Asia/Shanghai |
+| [Lviv](<https://www.geonames.org/702550/>) | Ukraine | `702550` | GeoNames / Europe/Kyiv |
+| [Lyantor](<https://www.geonames.org/1541359/>) | Khanty-Mansia / Russia | `1541359` | GeoNames / Asia/Yekaterinburg |
+| [Lyon](<https://www.geonames.org/2996944/>) | Auvergne-Rhône-Alpes / France | `2996944` | GeoNames / Europe/Paris |
+| [Ma’anshan](<https://www.geonames.org/1801620/>) | Anhui / China | `1801620` | GeoNames / Asia/Shanghai |
+| [Macapá](<https://www.geonames.org/3396016/>) | Amapá / Brazil | `3396016` | GeoNames / America/Belem |
+| [Macau](<https://www.geonames.org/1821274/>) | Macao | `1821274` | GeoNames / Asia/Macau |
+| [Maceió](<https://www.geonames.org/3395981/>) | Alagoas / Brazil | `3395981` | GeoNames / America/Maceio |
+| [Madinah](<https://www.geonames.org/109223/>) | Medina Region / Saudi Arabia | `109223` | GeoNames / Asia/Riyadh |
+| [Madrid](<https://www.geonames.org/3117735/>) | Spain | `3117735` | GeoNames / Europe/Madrid |
+| [Madurai](<https://www.geonames.org/1264521/>) | Tamil Nadu / India | `1264521` | GeoNames / Asia/Kolkata |
+| [Mäntsälä](<https://www.geonames.org/646723/>) | Uusimaa / Finland | `646723` | GeoNames / Europe/Helsinki |
+| [Maianga](<https://www.geonames.org/2239888/>) | Luanda / Angola | `2239888` | GeoNames / Africa/Luanda |
+| [Maiduguri](<https://www.geonames.org/2331447/>) | Borno State / Nigeria | `2331447` | GeoNames / Africa/Lagos |
+| [Maipú](<https://www.geonames.org/3880980/>) | Santiago Metropolitan / Chile | `3880980` | GeoNames / America/Santiago |
+| [Majuro](<https://www.geonames.org/2113779/>) | Majuro Atoll / Marshall Islands | `2113779` | GeoNames / Pacific/Majuro |
+| [Makassar](<https://www.geonames.org/1622786/>) | South Sulawesi / Indonesia | `1622786` | GeoNames / Asia/Makassar |
+| [Makati City](<https://www.geonames.org/1703417/>) | National Capital Region / Philippines | `1703417` | GeoNames / Asia/Manila |
+| [Makhachkala](<https://www.geonames.org/532096/>) | Dagestan / Russia | `532096` | GeoNames / Europe/Moscow |
+| [Makkah](<https://www.geonames.org/104515/>) | Mecca Region / Saudi Arabia | `104515` | GeoNames / Asia/Riyadh |
+| [Malacca](<https://www.geonames.org/1734759/>) | Melaka / Malaysia | `1734759` | GeoNames / Asia/Kuala_Lumpur |
+| [Málaga](<https://www.geonames.org/2514256/>) | Andalusia / Spain | `2514256` | GeoNames / Europe/Madrid |
+| [Malang](<https://www.geonames.org/1636722/>) | East Java / Indonesia | `1636722` | GeoNames / Asia/Jakarta |
+| [Malatya](<https://www.geonames.org/304922/>) | Turkey | `304922` | GeoNames / Europe/Istanbul |
+| [Male](<https://www.geonames.org/1282027/>) | Kaafu Atoll / Maldives | `1282027` | GeoNames / Indian/Maldives |
+| [Malingao](<https://www.geonames.org/1978681/>) | Soccsksargen / Philippines | `1978681` | GeoNames / Asia/Manila |
+| [Mamoudzou](<https://www.geonames.org/921815/>) | Mayotte | `921815` | GeoNames / Indian/Mayotte |
+| [Managua](<https://www.geonames.org/3617763/>) | Managua Department / Nicaragua | `3617763` | GeoNames / America/Managua |
+| [Manama](<https://www.geonames.org/290340/>) | Bahrain | `290340` | GeoNames / Asia/Bahrain |
+| [Manaus](<https://www.geonames.org/3663517/>) | Amazonas / Brazil | `3663517` | GeoNames / America/Manaus |
+| [Manchester](<https://www.geonames.org/2643123/>) | England / United Kingdom | `2643123` | GeoNames / Europe/London |
+| [Mandalay](<https://www.geonames.org/1311874/>) | Mandalay Region / Myanmar | `1311874` | GeoNames / Asia/Yangon |
+| [Manhattan](<https://www.geonames.org/5125771/>) | New York / United States | `5125771` | GeoNames / America/New_York |
+| [Manila](<https://www.geonames.org/1701668/>) | National Capital Region / Philippines | `1701668` | GeoNames / Asia/Manila |
+| [Maoming](<https://www.geonames.org/1801180/>) | Guangdong / China | `1801180` | GeoNames / Asia/Shanghai |
+| [Maputo](<https://www.geonames.org/1040652/>) | Maputo City / Mozambique | `1040652` | GeoNames / Africa/Maputo |
+| [Mar del Plata](<https://www.geonames.org/3430863/>) | Buenos Aires / Argentina | `3430863` | GeoNames / America/Argentina/Buenos_Aires |
+| [Maracaibo](<https://www.geonames.org/3633009/>) | Zulia / Venezuela | `3633009` | GeoNames / America/Caracas |
+| [Mariehamn](<https://www.geonames.org/3041732/>) | Aland Islands | `3041732` | GeoNames / Europe/Mariehamn |
+| [Marigot](<https://www.geonames.org/3578851/>) | Saint Martin | `3578851` | GeoNames / America/Marigot |
+| [Marrakesh](<https://www.geonames.org/2542997/>) | Marrakesh-Safi / Morocco | `2542997` | GeoNames / Africa/Casablanca |
+| [Marseille](<https://www.geonames.org/2995469/>) | Provence-Alpes-Côte d'Azur / France | `2995469` | GeoNames / Europe/Paris |
+| [Maseru](<https://www.geonames.org/932505/>) | Maseru District / Lesotho | `932505` | GeoNames / Africa/Maseru |
+| [Mashhad](<https://www.geonames.org/124665/>) | Razavi Khorasan / Iran | `124665` | GeoNames / Asia/Tehran |
+| [Mata-Utu](<https://www.geonames.org/4034821/>) | Uvea / Wallis and Futuna | `4034821` | GeoNames / Pacific/Wallis |
+| [Matola](<https://www.geonames.org/1039854/>) | Maputo Province / Mozambique | `1039854` | GeoNames / Africa/Maputo |
+| [Matsuyama](<https://www.geonames.org/1926099/>) | Ehime / Japan | `1926099` | GeoNames / Asia/Tokyo |
+| [Maturín](<https://www.geonames.org/3778045/>) | Monagas / Venezuela | `3778045` | GeoNames / America/Caracas |
+| [Mazār-e Sharīf](<https://www.geonames.org/1133616/>) | Balkh / Afghanistan | `1133616` | GeoNames / Asia/Kabul |
+| [Mbabane](<https://www.geonames.org/934985/>) | Hhohho Region / Eswatini | `934985` | GeoNames / Africa/Mbabane |
+| [Mbeya](<https://www.geonames.org/154380/>) | Tanzania | `154380` | GeoNames / Africa/Dar_es_Salaam |
+| [Mbuji-Mayi](<https://www.geonames.org/209228/>) | East Kasai / Democratic Republic of the Congo | `209228` | GeoNames / Africa/Lubumbashi |
+| [Medan](<https://www.geonames.org/1214520/>) | North Sumatra / Indonesia | `1214520` | GeoNames / Asia/Jakarta |
+| [Medellín](<https://www.geonames.org/3674962/>) | Antioquia / Colombia | `3674962` | GeoNames / America/Bogota |
+| [Medvezh’yegorsk](<https://www.geonames.org/527888/>) | Karelia / Russia | `527888` | GeoNames / Europe/Moscow |
+| [Meerut](<https://www.geonames.org/1263214/>) | Uttar Pradesh / India | `1263214` | GeoNames / Asia/Kolkata |
+| [Megion](<https://www.geonames.org/1499053/>) | Khanty-Mansia / Russia | `1499053` | GeoNames / Asia/Yekaterinburg |
+| [Meishan](<https://www.geonames.org/1800818/>) | Sichuan / China | `1800818` | GeoNames / Asia/Shanghai |
+| [Meizhou](<https://www.geonames.org/1800779/>) | Guangdong / China | `1800779` | GeoNames / Asia/Shanghai |
+| [Meknes](<https://www.geonames.org/2542715/>) | Fes-Meknes / Morocco | `2542715` | GeoNames / Africa/Casablanca |
+| [Melbourne](<https://www.geonames.org/2158177/>) | Victoria / Australia | `2158177` | GeoNames / Australia/Melbourne |
+| [Memphis](<https://www.geonames.org/4641239/>) | Tennessee / United States | `4641239` | GeoNames / America/Chicago |
+| [Mengzi](<https://www.geonames.org/13512502/>) | Yunnan / China | `13512502` | GeoNames / Asia/Shanghai |
+| [Mérida](<https://www.geonames.org/3523349/>) | Yucatán / Mexico | `3523349` | GeoNames / America/Merida |
+| [Mersin](<https://www.geonames.org/304531/>) | Turkey | `304531` | GeoNames / Europe/Istanbul |
+| [Mexicali](<https://www.geonames.org/3996069/>) | Baja California / Mexico | `3996069` | GeoNames / America/Tijuana |
+| [Mexico City](<https://www.geonames.org/3530597/>) | Mexico | `3530597` | GeoNames / America/Mexico_City |
+| [Mianyang](<https://www.geonames.org/1800627/>) | Sichuan / China | `1800627` | GeoNames / Asia/Shanghai |
+| [Mikkeli](<https://www.geonames.org/646005/>) | South Savo / Finland | `646005` | GeoNames / Europe/Helsinki |
+| [Milan](<https://www.geonames.org/3173435/>) | Lombardy / Italy | `3173435` | GeoNames / Europe/Rome |
+| [Milwaukee](<https://www.geonames.org/5263045/>) | Wisconsin / United States | `5263045` | GeoNames / America/Chicago |
+| [Mingguang](<https://www.geonames.org/1800519/>) | Anhui / China | `1800519` | GeoNames / Asia/Shanghai |
+| [Minsk](<https://www.geonames.org/625144/>) | Minsk City / Belarus | `625144` | GeoNames / Europe/Minsk |
+| [Mirny](<https://www.geonames.org/2019951/>) | Sakha / Russia | `2019951` | GeoNames / Asia/Yakutsk |
+| [Mirnyy](<https://www.geonames.org/831129/>) | Arkhangelskaya / Russia | `831129` | GeoNames / Europe/Moscow |
+| [Mississauga](<https://www.geonames.org/6075357/>) | Ontario / Canada | `6075357` | GeoNames / America/Toronto |
+| [Mo i Rana](<https://www.geonames.org/3145614/>) | Nordland / Norway | `3145614` | GeoNames / Europe/Oslo |
+| [Mogadishu](<https://www.geonames.org/53654/>) | Banaadir / Somalia | `53654` | GeoNames / Africa/Mogadishu |
+| [Mohammadpur](<https://www.geonames.org/1194041/>) | Rajshahi Division / Bangladesh | `1194041` | GeoNames / Asia/Dhaka |
+| [Molde](<https://www.geonames.org/3145580/>) | Møre og Romsdal / Norway | `3145580` | GeoNames / Europe/Oslo |
+| [Mombasa](<https://www.geonames.org/186301/>) | Mombasa County / Kenya | `186301` | GeoNames / Africa/Nairobi |
+| [Monaco](<https://www.geonames.org/2993458/>) | Municipality of Monaco | `2993458` | GeoNames / Europe/Monaco |
+| [Monchegorsk](<https://www.geonames.org/525404/>) | Murmansk / Russia | `525404` | GeoNames / Europe/Moscow |
+| [Monrovia](<https://www.geonames.org/2274895/>) | Montserrado County / Liberia | `2274895` | GeoNames / Africa/Monrovia |
+| [Monterrey](<https://www.geonames.org/3995465/>) | Nuevo León / Mexico | `3995465` | GeoNames / America/Monterrey |
+| [Montevideo](<https://www.geonames.org/3441575/>) | Montevideo Department / Uruguay | `3441575` | GeoNames / America/Montevideo |
+| [Montréal](<https://www.geonames.org/6077243/>) | Quebec / Canada | `6077243` | GeoNames / America/Toronto |
+| [Morādābād](<https://www.geonames.org/1262801/>) | Uttar Pradesh / India | `1262801` | GeoNames / Asia/Kolkata |
+| [Morelia](<https://www.geonames.org/3995402/>) | Michoacán / Mexico | `3995402` | GeoNames / America/Mexico_City |
+| [Moroni](<https://www.geonames.org/921772/>) | Grande Comore / Comoros | `921772` | GeoNames / Indian/Comoro |
+| [Moscow](<https://www.geonames.org/524901/>) | Russia | `524901` | GeoNames / Europe/Moscow |
+| [Mosul](<https://www.geonames.org/99072/>) | Nineveh / Iraq | `99072` | GeoNames / Asia/Baghdad |
+| [Mudanjiang](<https://www.geonames.org/2035715/>) | Heilongjiang / China | `2035715` | GeoNames / Asia/Shanghai |
+| [Mukalla](<https://www.geonames.org/78754/>) | Muhafazat Hadramaout / Yemen | `78754` | GeoNames / Asia/Aden |
+| [Mukim Pulai](<https://www.geonames.org/12750654/>) | Johor / Malaysia | `12750654` | GeoNames / Asia/Kuala_Lumpur |
+| [Mulenvos](<https://www.geonames.org/8307074/>) | Luanda / Angola | `8307074` | GeoNames / Africa/Luanda |
+| [Multan](<https://www.geonames.org/1169825/>) | Punjab / Pakistan | `1169825` | GeoNames / Asia/Karachi |
+| [Mumbai](<https://www.geonames.org/1275339/>) | Maharashtra / India | `1275339` | GeoNames / Asia/Kolkata |
+| [Munich](<https://www.geonames.org/2867714/>) | Bavaria / Germany | `2867714` | GeoNames / Europe/Berlin |
+| [Muntinlupa](<https://www.geonames.org/1699076/>) | Calabarzon / Philippines | `1699076` | GeoNames / Asia/Manila |
+| [Muravlenko](<https://www.geonames.org/1540711/>) | Yamalo-Nenets / Russia | `1540711` | GeoNames / Asia/Yekaterinburg |
+| [Murmansk](<https://www.geonames.org/524305/>) | Russia | `524305` | GeoNames / Europe/Moscow |
+| [Muscat](<https://www.geonames.org/287286/>) | Oman | `287286` | GeoNames / Asia/Muscat |
+| [Muzaffarābād](<https://www.geonames.org/1169607/>) | Azad Kashmir / Pakistan | `1169607` | GeoNames / Asia/Karachi |
+| [Mwanza](<https://www.geonames.org/152224/>) | Tanzania | `152224` | GeoNames / Africa/Dar_es_Salaam |
+| [Mysuru](<https://www.geonames.org/1262321/>) | Karnataka / India | `1262321` | GeoNames / Asia/Kolkata |
+| [Myyrmäki](<https://www.geonames.org/847422/>) | Uusimaa / Finland | `847422` | GeoNames / Europe/Helsinki |
+| [N'Djamena](<https://www.geonames.org/2427123/>) | N’Djaména / Chad | `2427123` | GeoNames / Africa/Ndjamena |
+| [Naantali](<https://www.geonames.org/645211/>) | Southwest Finland / Finland | `645211` | GeoNames / Europe/Helsinki |
+| [Naberezhnyye Chelny](<https://www.geonames.org/523750/>) | Tatarstan Republic / Russia | `523750` | GeoNames / Europe/Moscow |
+| [Nadym](<https://www.geonames.org/1498087/>) | Yamalo-Nenets / Russia | `1498087` | GeoNames / Asia/Yekaterinburg |
+| [Nagoya](<https://www.geonames.org/1856057/>) | Aichi / Japan | `1856057` | GeoNames / Asia/Tokyo |
+| [Nagpur](<https://www.geonames.org/1262180/>) | Maharashtra / India | `1262180` | GeoNames / Asia/Kolkata |
+| [Nairobi](<https://www.geonames.org/184745/>) | Nairobi County / Kenya | `184745` | GeoNames / Africa/Nairobi |
+| [Najafgarh](<https://www.geonames.org/1262111/>) | Delhi / India | `1262111` | GeoNames / Asia/Kolkata |
+| [Najrān](<https://www.geonames.org/103630/>) | Najran Region / Saudi Arabia | `103630` | GeoNames / Asia/Riyadh |
+| [Nakuru](<https://www.geonames.org/184622/>) | Nakuru County / Kenya | `184622` | GeoNames / Africa/Nairobi |
+| [Namangan](<https://www.geonames.org/1513157/>) | Uzbekistan | `1513157` | GeoNames / Asia/Tashkent |
+| [Nampula](<https://www.geonames.org/1033356/>) | Mozambique | `1033356` | GeoNames / Africa/Maputo |
+| [Nanchang](<https://www.geonames.org/1800163/>) | Jiangxi / China | `1800163` | GeoNames / Asia/Shanghai |
+| [Nanchong](<https://www.geonames.org/1800146/>) | Sichuan / China | `1800146` | GeoNames / Asia/Shanghai |
+| [Nanded](<https://www.geonames.org/1261977/>) | Maharashtra / India | `1261977` | GeoNames / Asia/Kolkata |
+| [Nanjing](<https://www.geonames.org/1799962/>) | Jiangsu / China | `1799962` | GeoNames / Asia/Shanghai |
+| [Nanning](<https://www.geonames.org/1799869/>) | Guangxi / China | `1799869` | GeoNames / Asia/Shanghai |
+| [Nansana](<https://www.geonames.org/10943053/>) | Central Region / Uganda | `10943053` | GeoNames / Africa/Kampala |
+| [Nantong](<https://www.geonames.org/1799722/>) | Jiangsu / China | `1799722` | GeoNames / Asia/Shanghai |
+| [Nanyang](<https://www.geonames.org/1799629/>) | Henan / China | `1799629` | GeoNames / Asia/Shanghai |
+| [Naples](<https://www.geonames.org/3172394/>) | Campania / Italy | `3172394` | GeoNames / Europe/Rome |
+| [Nar'yan-Mar](<https://www.geonames.org/523392/>) | Nenets / Russia | `523392` | GeoNames / Europe/Moscow |
+| [Narela](<https://www.geonames.org/1261809/>) | Delhi / India | `1261809` | GeoNames / Asia/Kolkata |
+| [Narian-Mar](<https://www.geonames.org/13645359/>) | Nenets / Russia | `13645359` | GeoNames / Europe/Kirov |
+| [Nashik](<https://www.geonames.org/1261731/>) | Maharashtra / India | `1261731` | GeoNames / Asia/Kolkata |
+| [Nashville](<https://www.geonames.org/4644585/>) | Tennessee / United States | `4644585` | GeoNames / America/Chicago |
+| [Nasiriyah](<https://www.geonames.org/98854/>) | Dhi Qar / Iraq | `98854` | GeoNames / Asia/Baghdad |
+| [Nassau](<https://www.geonames.org/3571824/>) | New Providence / Bahamas | `3571824` | GeoNames / America/Nassau |
+| [Natal](<https://www.geonames.org/3394023/>) | Rio Grande do Norte / Brazil | `3394023` | GeoNames / America/Fortaleza |
+| [Naucalpan de Juárez](<https://www.geonames.org/3522790/>) | México / Mexico | `3522790` | GeoNames / America/Mexico_City |
+| [Nay Pyi Taw](<https://www.geonames.org/6611854/>) | Myanmar | `6611854` | GeoNames / Asia/Yangon |
+| [Ndola](<https://www.geonames.org/901344/>) | Copperbelt / Zambia | `901344` | GeoNames / Africa/Lusaka |
+| [Nefteyugansk](<https://www.geonames.org/1497917/>) | Khanty-Mansia / Russia | `1497917` | GeoNames / Asia/Yekaterinburg |
+| [Neijiang](<https://www.geonames.org/1799491/>) | Sichuan / China | `1799491` | GeoNames / Asia/Shanghai |
+| [Nellore](<https://www.geonames.org/1261529/>) | Andhra Pradesh / India | `1261529` | GeoNames / Asia/Kolkata |
+| [Nesttun](<https://www.geonames.org/3144631/>) | Vestland / Norway | `3144631` | GeoNames / Europe/Oslo |
+| [New Delhi](<https://www.geonames.org/1261481/>) | Delhi / India | `1261481` | GeoNames / Asia/Kolkata |
+| [New Taipei City](<https://www.geonames.org/12908892/>) | Taipei / Taiwan | `12908892` | GeoNames / Asia/Taipei |
+| [New York City](<https://www.geonames.org/5128581/>) | New York / United States | `5128581` | GeoNames / America/New_York |
+| [Newcastle](<https://www.geonames.org/2155472/>) | New South Wales / Australia | `2155472` | GeoNames / Australia/Sydney |
+| [Ngerulmud](<https://www.geonames.org/8063361/>) | Melekeok / Palau | `8063361` | GeoNames / Pacific/Palau |
+| [Nha Trang](<https://www.geonames.org/1572151/>) | Khanh Hoa / Vietnam | `1572151` | GeoNames / Asia/Ho_Chi_Minh |
+| [Niamey](<https://www.geonames.org/2440485/>) | Niger | `2440485` | GeoNames / Africa/Niamey |
+| [Nicosia](<https://www.geonames.org/146268/>) | Cyprus | `146268` | GeoNames / Asia/Nicosia |
+| [Niigata](<https://www.geonames.org/1855431/>) | Japan | `1855431` | GeoNames / Asia/Tokyo |
+| [Nikel](<https://www.geonames.org/522260/>) | Murmansk / Russia | `522260` | GeoNames / Europe/Moscow |
+| [Nilüfer](<https://www.geonames.org/10346824/>) | Bursa Province / Turkey | `10346824` | GeoNames / Europe/Istanbul |
+| [Ningbo](<https://www.geonames.org/1799397/>) | Zhejiang / China | `1799397` | GeoNames / Asia/Shanghai |
+| [Niterói](<https://www.geonames.org/3456283/>) | Rio de Janeiro / Brazil | `3456283` | GeoNames / America/Sao_Paulo |
+| [Nizhnesortymskiy](<https://www.geonames.org/7287775/>) | Khanty-Mansia / Russia | `7287775` | GeoNames / Asia/Yekaterinburg |
+| [Nizhnevartovsk](<https://www.geonames.org/1497543/>) | Khanty-Mansia / Russia | `1497543` | GeoNames / Asia/Yekaterinburg |
+| [Nizhniy Novgorod](<https://www.geonames.org/520555/>) | Nizhny Novgorod Oblast / Russia | `520555` | GeoNames / Europe/Moscow |
+| [Nokia](<https://www.geonames.org/644450/>) | Pirkanmaa / Finland | `644450` | GeoNames / Europe/Helsinki |
+| [Norilsk](<https://www.geonames.org/1497337/>) | Krasnoyarsk Krai / Russia | `1497337` | GeoNames / Asia/Krasnoyarsk |
+| [Nouakchott](<https://www.geonames.org/2377450/>) | Mauritania | `2377450` | GeoNames / Africa/Nouakchott |
+| [Nouméa](<https://www.geonames.org/2139521/>) | South Province / New Caledonia | `2139521` | GeoNames / Pacific/Noumea |
+| [Nova Iguaçu](<https://www.geonames.org/3456160/>) | Rio de Janeiro / Brazil | `3456160` | GeoNames / America/Sao_Paulo |
+| [Novodvinsk](<https://www.geonames.org/518909/>) | Arkhangelskaya / Russia | `518909` | GeoNames / Europe/Moscow |
+| [Novokuznetsk](<https://www.geonames.org/1496990/>) | Kuzbass / Russia | `1496990` | GeoNames / Asia/Novokuznetsk |
+| [Novosibirsk](<https://www.geonames.org/1496747/>) | Novosibirsk Oblast / Russia | `1496747` | GeoNames / Asia/Novosibirsk |
+| [Novyy Urengoy](<https://www.geonames.org/1496511/>) | Yamalo-Nenets / Russia | `1496511` | GeoNames / Asia/Yekaterinburg |
+| [Nowrangapur](<https://www.geonames.org/1261162/>) | Odisha / India | `1261162` | GeoNames / Asia/Kolkata |
+| [Noyabrsk](<https://www.geonames.org/1496503/>) | Yamalo-Nenets / Russia | `1496503` | GeoNames / Asia/Yekaterinburg |
+| [Nuku‘alofa](<https://www.geonames.org/4032402/>) | Tongatapu / Tonga | `4032402` | GeoNames / Pacific/Tongatapu |
+| [Nuremberg](<https://www.geonames.org/2861650/>) | Bavaria / Germany | `2861650` | GeoNames / Europe/Berlin |
+| [Nurmijärvi](<https://www.geonames.org/644171/>) | Uusimaa / Finland | `644171` | GeoNames / Europe/Helsinki |
+| [Nuuk](<https://www.geonames.org/3421319/>) | Sermersooq / Greenland | `3421319` | GeoNames / America/Nuuk |
+| [Nyagan](<https://www.geonames.org/1496476/>) | Khanty-Mansia / Russia | `1496476` | GeoNames / Asia/Yekaterinburg |
+| [Nyala](<https://www.geonames.org/369004/>) | Southern Darfur / Sudan | `369004` | GeoNames / Africa/Khartoum |
+| [Nyandoma](<https://www.geonames.org/516647/>) | Arkhangelskaya / Russia | `516647` | GeoNames / Europe/Moscow |
+| [Örnsköldsvik](<https://www.geonames.org/2686469/>) | Västernorrland / Sweden | `2686469` | GeoNames / Europe/Stockholm |
+| [Östersund](<https://www.geonames.org/2685750/>) | Jämtland / Sweden | `2685750` | GeoNames / Europe/Stockholm |
+| [Odesa](<https://www.geonames.org/698740/>) | Ukraine | `698740` | GeoNames / Europe/Kyiv |
+| [Ogbia](<https://www.geonames.org/10276592/>) | Bayelsa State / Nigeria | `10276592` | GeoNames / Africa/Lagos |
+| [Okara](<https://www.geonames.org/1168718/>) | Punjab / Pakistan | `1168718` | GeoNames / Asia/Karachi |
+| [Okayama](<https://www.geonames.org/1854383/>) | Japan | `1854383` | GeoNames / Asia/Tokyo |
+| [Oklahoma City](<https://www.geonames.org/4544349/>) | Oklahoma / United States | `4544349` | GeoNames / America/Chicago |
+| [Olenegorsk](<https://www.geonames.org/515698/>) | Murmansk / Russia | `515698` | GeoNames / Europe/Moscow |
+| [Omdurman](<https://www.geonames.org/365137/>) | Khartoum / Sudan | `365137` | GeoNames / Africa/Khartoum |
+| [Omsk](<https://www.geonames.org/1496153/>) | Omsk Oblast / Russia | `1496153` | GeoNames / Asia/Omsk |
+| [Onega](<https://www.geonames.org/515246/>) | Arkhangelskaya / Russia | `515246` | GeoNames / Europe/Moscow |
+| [Onitsha](<https://www.geonames.org/2326016/>) | Anambra / Nigeria | `2326016` | GeoNames / Africa/Lagos |
+| [Oran](<https://www.geonames.org/2485926/>) | Algeria | `2485926` | GeoNames / Africa/Algiers |
+| [Oranjestad](<https://www.geonames.org/3577154/>) | Aruba | `3577154` | GeoNames / America/Aruba |
+| [Ordos](<https://www.geonames.org/8347664/>) | Inner Mongolia / China | `8347664` | GeoNames / Asia/Shanghai |
+| [Orenburg](<https://www.geonames.org/515003/>) | Orenburg Oblast / Russia | `515003` | GeoNames / Asia/Yekaterinburg |
+| [Orimattila](<https://www.geonames.org/643644/>) | Paijat-Hame / Finland | `643644` | GeoNames / Europe/Helsinki |
+| [Orūmīyeh](<https://www.geonames.org/121801/>) | West Azerbaijan / Iran | `121801` | GeoNames / Asia/Tehran |
+| [Osaka](<https://www.geonames.org/1853909/>) | Japan | `1853909` | GeoNames / Asia/Tokyo |
+| [Osasco](<https://www.geonames.org/3455775/>) | São Paulo / Brazil | `3455775` | GeoNames / America/Sao_Paulo |
+| [Oslo](<https://www.geonames.org/3143244/>) | Norway | `3143244` | GeoNames / Europe/Oslo |
+| [Osogbo](<https://www.geonames.org/2325590/>) | Osun State / Nigeria | `2325590` | GeoNames / Africa/Lagos |
+| [Ōta](<https://www.geonames.org/8469289/>) | Tokyo / Japan | `8469289` | GeoNames / Asia/Tokyo |
+| [Ottawa](<https://www.geonames.org/6094817/>) | Ontario / Canada | `6094817` | GeoNames / America/Toronto |
+| [Ouagadougou](<https://www.geonames.org/2357048/>) | Centre / Burkina Faso | `2357048` | GeoNames / Africa/Ouagadougou |
+| [Oujda](<https://www.geonames.org/2540483/>) | Oriental / Morocco | `2540483` | GeoNames / Africa/Casablanca |
+| [Oulu](<https://www.geonames.org/643492/>) | North Ostrobothnia / Finland | `643492` | GeoNames / Europe/Helsinki |
+| [Owerri](<https://www.geonames.org/2325330/>) | Imo State / Nigeria | `2325330` | GeoNames / Africa/Lagos |
+| [Oyo](<https://www.geonames.org/2325200/>) | Oyo State / Nigeria | `2325200` | GeoNames / Africa/Lagos |
+| [Padang](<https://www.geonames.org/1633419/>) | West Sumatra / Indonesia | `1633419` | GeoNames / Asia/Jakarta |
+| [Pago Pago](<https://www.geonames.org/5881576/>) | Eastern District / American Samoa | `5881576` | GeoNames / Pacific/Pago_Pago |
+| [Palembang](<https://www.geonames.org/1633070/>) | South Sumatra / Indonesia | `1633070` | GeoNames / Asia/Jakarta |
+| [Palermo](<https://www.geonames.org/2523920/>) | Sicily / Italy | `2523920` | GeoNames / Europe/Rome |
+| [Palikir](<https://www.geonames.org/2081986/>) | Pohnpei State / Micronesia | `2081986` | GeoNames / Pacific/Pohnpei |
+| [Panama City](<https://www.geonames.org/3703443/>) | Panamá / Panama | `3703443` | GeoNames / America/Panama |
+| [Panjin](<https://www.geonames.org/10794003/>) | Liaoning / China | `10794003` | GeoNames / Asia/Shanghai |
+| [Panshan](<https://www.geonames.org/2035513/>) | Liaoning / China | `2035513` | GeoNames / Asia/Shanghai |
+| [Panzhihua](<https://www.geonames.org/6929460/>) | Sichuan / China | `6929460` | GeoNames / Asia/Shanghai |
+| [Papeete](<https://www.geonames.org/4033936/>) | Îles du Vent / French Polynesia | `4033936` | GeoNames / Pacific/Tahiti |
+| [Paramaribo](<https://www.geonames.org/3383330/>) | Paramaribo District / Suriname | `3383330` | GeoNames / America/Paramaribo |
+| [Paranaque City](<https://www.geonames.org/1694781/>) | National Capital Region / Philippines | `1694781` | GeoNames / Asia/Manila |
+| [Paris](<https://www.geonames.org/2988507/>) | Île-de-France / France | `2988507` | GeoNames / Europe/Paris |
+| [Pasig City](<https://www.geonames.org/7290466/>) | National Capital Region / Philippines | `7290466` | GeoNames / Asia/Manila |
+| [Pasir Gudang](<https://www.geonames.org/1732722/>) | Johor / Malaysia | `1732722` | GeoNames / Asia/Kuala_Lumpur |
+| [Patna](<https://www.geonames.org/1260086/>) | Bihar / India | `1260086` | GeoNames / Asia/Kolkata |
+| [Pechora](<https://www.geonames.org/511794/>) | Komi / Russia | `511794` | GeoNames / Europe/Moscow |
+| [Pekanbaru](<https://www.geonames.org/1631761/>) | Riau / Indonesia | `1631761` | GeoNames / Asia/Jakarta |
+| [Pelentong](<https://www.geonames.org/1732747/>) | Johor / Malaysia | `1732747` | GeoNames / Asia/Kuala_Lumpur |
+| [Penza](<https://www.geonames.org/511565/>) | Penza Oblast / Russia | `511565` | GeoNames / Europe/Moscow |
+| [Perm](<https://www.geonames.org/511196/>) | Perm Krai / Russia | `511196` | GeoNames / Asia/Yekaterinburg |
+| [Perth](<https://www.geonames.org/2063523/>) | Western Australia / Australia | `2063523` | GeoNames / Australia/Perth |
+| [Peshawar](<https://www.geonames.org/1168197/>) | Khyber Pakhtunkhwa / Pakistan | `1168197` | GeoNames / Asia/Karachi |
+| [Petaling Jaya](<https://www.geonames.org/1735158/>) | Selangor / Malaysia | `1735158` | GeoNames / Asia/Kuala_Lumpur |
+| [Petrozavodsk](<https://www.geonames.org/509820/>) | Karelia / Russia | `509820` | GeoNames / Europe/Moscow |
+| [Philadelphia](<https://www.geonames.org/4560349/>) | Pennsylvania / United States | `4560349` | GeoNames / America/New_York |
+| [Philipsburg](<https://www.geonames.org/3513392/>) | Sint Maarten | `3513392` | GeoNames / America/Lower_Princes |
+| [Phnom Penh](<https://www.geonames.org/1821306/>) | Cambodia | `1821306` | GeoNames / Asia/Phnom_Penh |
+| [Phoenix](<https://www.geonames.org/5308655/>) | Arizona / United States | `5308655` | GeoNames / America/Phoenix |
+| [Pico Truncado](<https://www.geonames.org/3841309/>) | Santa Cruz / Argentina | `3841309` | GeoNames / America/Argentina/Rio_Gallegos |
+| [Pieksämäki](<https://www.geonames.org/641869/>) | South Savo / Finland | `641869` | GeoNames / Europe/Helsinki |
+| [Pietermaritzburg](<https://www.geonames.org/965301/>) | KwaZulu-Natal / South Africa | `965301` | GeoNames / Africa/Johannesburg |
+| [Pikine](<https://www.geonames.org/2246678/>) | Dakar / Senegal | `2246678` | GeoNames / Africa/Dakar |
+| [Pimpri](<https://www.geonames.org/1259652/>) | Maharashtra / India | `1259652` | GeoNames / Asia/Kolkata |
+| [Pimpri-Chinchwad](<https://www.geonames.org/7626690/>) | Maharashtra / India | `7626690` | GeoNames / Asia/Kolkata |
+| [Pingdingshan](<https://www.geonames.org/1798827/>) | Henan / China | `1798827` | GeoNames / Asia/Shanghai |
+| [Pingdu](<https://www.geonames.org/1798821/>) | Shandong / China | `1798821` | GeoNames / Asia/Shanghai |
+| [Pingliang](<https://www.geonames.org/1798760/>) | Gansu / China | `1798760` | GeoNames / Asia/Shanghai |
+| [Pingxiang](<https://www.geonames.org/1798654/>) | Jiangxi / China | `1798654` | GeoNames / Asia/Shanghai |
+| [Pirkkala](<https://www.geonames.org/641489/>) | Pirkanmaa / Finland | `641489` | GeoNames / Europe/Helsinki |
+| [Piteå](<https://www.geonames.org/603570/>) | Norrbotten / Sweden | `603570` | GeoNames / Europe/Stockholm |
+| [Piura](<https://www.geonames.org/3693528/>) | Peru | `3693528` | GeoNames / America/Lima |
+| [Plymouth](<https://www.geonames.org/3578069/>) | Saint Anthony / Montserrat | `3578069` | GeoNames / America/Montserrat |
+| [Podgorica](<https://www.geonames.org/3193044/>) | Montenegro | `3193044` | GeoNames / Europe/Podgorica |
+| [Podporozh’ye](<https://www.geonames.org/508034/>) | Leningradskaya Oblast' / Russia | `508034` | GeoNames / Europe/Moscow |
+| [Pointe-Noire](<https://www.geonames.org/2255414/>) | Republic of the Congo | `2255414` | GeoNames / Africa/Brazzaville |
+| [Pokachi](<https://www.geonames.org/7289676/>) | Khanty-Mansia / Russia | `7289676` | GeoNames / Asia/Yekaterinburg |
+| [Pokhara](<https://www.geonames.org/1282898/>) | Gandaki Pradesh / Nepal | `1282898` | GeoNames / Asia/Kathmandu |
+| [Polyarnyy](<https://www.geonames.org/506763/>) | Murmansk / Russia | `506763` | GeoNames / Europe/Moscow |
+| [Polyarnyye Zori](<https://www.geonames.org/506762/>) | Murmansk / Russia | `506762` | GeoNames / Europe/Moscow |
+| [Pontianak](<https://www.geonames.org/1630789/>) | West Kalimantan / Indonesia | `1630789` | GeoNames / Asia/Pontianak |
+| [Pori](<https://www.geonames.org/640999/>) | Satakunta / Finland | `640999` | GeoNames / Europe/Helsinki |
+| [Port Harcourt](<https://www.geonames.org/2324774/>) | Rivers State / Nigeria | `2324774` | GeoNames / Africa/Lagos |
+| [Port Louis](<https://www.geonames.org/934154/>) | Mauritius | `934154` | GeoNames / Indian/Mauritius |
+| [Port Moresby](<https://www.geonames.org/2088122/>) | National Capital / Papua New Guinea | `2088122` | GeoNames / Pacific/Port_Moresby |
+| [Port Said](<https://www.geonames.org/358619/>) | Egypt | `358619` | GeoNames / Africa/Cairo |
+| [Port of Spain](<https://www.geonames.org/3573890/>) | Trinidad and Tobago | `3573890` | GeoNames / America/Port_of_Spain |
+| [Port-Vila](<https://www.geonames.org/2135171/>) | Shefa / Vanuatu | `2135171` | GeoNames / Pacific/Efate |
+| [Port-Vladimir](<https://www.geonames.org/506182/>) | Murmansk / Russia | `506182` | GeoNames / Europe/Moscow |
+| [Port-au-Prince](<https://www.geonames.org/3718426/>) | Ouest / Haiti | `3718426` | GeoNames / America/Port-au-Prince |
+| [Port-aux-Français](<https://www.geonames.org/1546102/>) | Kerguelen / French Southern Territories | `1546102` | GeoNames / Indian/Kerguelen |
+| [Portland](<https://www.geonames.org/5746545/>) | Oregon / United States | `5746545` | GeoNames / America/Los_Angeles |
+| [Porto Alegre](<https://www.geonames.org/3452925/>) | Rio Grande do Sul / Brazil | `3452925` | GeoNames / America/Sao_Paulo |
+| [Porto Velho](<https://www.geonames.org/3662762/>) | Rondônia / Brazil | `3662762` | GeoNames / America/Porto_Velho |
+| [Porto-Novo](<https://www.geonames.org/2392087/>) | Ouémé / Benin | `2392087` | GeoNames / Africa/Porto-Novo |
+| [Porvoo](<https://www.geonames.org/660561/>) | Uusimaa / Finland | `660561` | GeoNames / Europe/Helsinki |
+| [Poykovskiy](<https://www.geonames.org/1494276/>) | Khanty-Mansia / Russia | `1494276` | GeoNames / Asia/Yekaterinburg |
+| [Poznań](<https://www.geonames.org/3088171/>) | Greater Poland / Poland | `3088171` | GeoNames / Europe/Warsaw |
+| [Prague](<https://www.geonames.org/3067696/>) | Czechia | `3067696` | GeoNames / Europe/Prague |
+| [Praia](<https://www.geonames.org/3374333/>) | Cabo Verde | `3374333` | GeoNames / Atlantic/Cape_Verde |
+| [Prayagraj](<https://www.geonames.org/1278994/>) | Uttar Pradesh / India | `1278994` | GeoNames / Asia/Kolkata |
+| [Pretoria](<https://www.geonames.org/964137/>) | Gauteng / South Africa | `964137` | GeoNames / Africa/Johannesburg |
+| [Priozërsk](<https://www.geonames.org/505230/>) | Leningradskaya Oblast' / Russia | `505230` | GeoNames / Europe/Moscow |
+| [Pristina](<https://www.geonames.org/786714/>) | Kosovo | `786714` | GeoNames / Europe/Belgrade |
+| [Puducherry](<https://www.geonames.org/1259425/>) | India | `1259425` | GeoNames / Asia/Kolkata |
+| [Puebla](<https://www.geonames.org/3521081/>) | Mexico | `3521081` | GeoNames / America/Mexico_City |
+| [Puente Alto](<https://www.geonames.org/3875024/>) | Santiago Metropolitan / Chile | `3875024` | GeoNames / America/Santiago |
+| [Puerto Aysén](<https://www.geonames.org/3874997/>) | Aysén / Chile | `3874997` | GeoNames / America/Coyhaique |
+| [Puerto Deseado](<https://www.geonames.org/3840104/>) | Santa Cruz / Argentina | `3840104` | GeoNames / America/Argentina/Rio_Gallegos |
+| [Puerto Madryn](<https://www.geonames.org/3840092/>) | Chubut / Argentina | `3840092` | GeoNames / America/Argentina/Catamarca |
+| [Puerto Natales](<https://www.geonames.org/3874958/>) | Region of Magallanes / Chile | `3874958` | GeoNames / America/Punta_Arenas |
+| [Pune](<https://www.geonames.org/1259229/>) | Maharashtra / India | `1259229` | GeoNames / Asia/Kolkata |
+| [Puning](<https://www.geonames.org/1802940/>) | Guangdong / China | `1802940` | GeoNames / Asia/Shanghai |
+| [Punta Arenas](<https://www.geonames.org/3874787/>) | Region of Magallanes / Chile | `3874787` | GeoNames / America/Punta_Arenas |
+| [Putian](<https://www.geonames.org/1798449/>) | Fujian / China | `1798449` | GeoNames / Asia/Shanghai |
+| [Putuo](<https://www.geonames.org/1798439/>) | Shanghai / China | `1798439` | GeoNames / Asia/Shanghai |
+| [Puyang](<https://www.geonames.org/1798425/>) | Zhejiang / China | `1798425` | GeoNames / Asia/Shanghai |
+| [Puyang](<https://www.geonames.org/9181182/>) | Henan / China | `9181182` | GeoNames / Asia/Shanghai |
+| [Pyongyang](<https://www.geonames.org/1871859/>) | North Korea | `1871859` | GeoNames / Asia/Pyongyang |
+| [Pyt-Yakh](<https://www.geonames.org/6696686/>) | Khanty-Mansia / Russia | `6696686` | GeoNames / Asia/Yekaterinburg |
+| [Qingdao](<https://www.geonames.org/1797929/>) | Shandong / China | `1797929` | GeoNames / Asia/Shanghai |
+| [Qingpu](<https://www.geonames.org/1797798/>) | Shanghai / China | `1797798` | GeoNames / Asia/Shanghai |
+| [Qingyang](<https://www.geonames.org/12359313/>) | Gansu / China | `12359313` | GeoNames / Asia/Shanghai |
+| [Qingyuan](<https://www.geonames.org/1797945/>) | Guangdong / China | `1797945` | GeoNames / Asia/Shanghai |
+| [Qinhuangdao](<https://www.geonames.org/1797595/>) | Hebei / China | `1797595` | GeoNames / Asia/Shanghai |
+| [Qinzhou](<https://www.geonames.org/1797551/>) | Guangxi / China | `1797551` | GeoNames / Asia/Shanghai |
+| [Qionghai](<https://www.geonames.org/1806488/>) | Hainan / China | `1806488` | GeoNames / Asia/Shanghai |
+| [Qiqihar](<https://www.geonames.org/2035265/>) | Heilongjiang / China | `2035265` | GeoNames / Asia/Shanghai |
+| [Qom](<https://www.geonames.org/119208/>) | Qom Province / Iran | `119208` | GeoNames / Asia/Tehran |
+| [Quanzhou](<https://www.geonames.org/1797353/>) | Fujian / China | `1797353` | GeoNames / Asia/Shanghai |
+| [Québec](<https://www.geonames.org/6325494/>) | Quebec / Canada | `6325494` | GeoNames / America/Toronto |
+| [Queens](<https://www.geonames.org/5133273/>) | New York / United States | `5133273` | GeoNames / America/New_York |
+| [Quellón](<https://www.geonames.org/3874943/>) | Los Lagos Region / Chile | `3874943` | GeoNames / America/Santiago |
+| [Quetta](<https://www.geonames.org/1167528/>) | Balochistan / Pakistan | `1167528` | GeoNames / Asia/Karachi |
+| [Quezon City](<https://www.geonames.org/1692192/>) | National Capital Region / Philippines | `1692192` | GeoNames / Asia/Manila |
+| [Qui Nhon](<https://www.geonames.org/1568574/>) | Gia Lai / Vietnam | `1568574` | GeoNames / Asia/Ho_Chi_Minh |
+| [Quito](<https://www.geonames.org/3652462/>) | Pichincha / Ecuador | `3652462` | GeoNames / America/Guayaquil |
+| [Qujing](<https://www.geonames.org/1797318/>) | Yunnan / China | `1797318` | GeoNames / Asia/Shanghai |
+| [Quzhou](<https://www.geonames.org/1797264/>) | Zhejiang / China | `1797264` | GeoNames / Asia/Shanghai |
+| [Raahe](<https://www.geonames.org/640276/>) | North Ostrobothnia / Finland | `640276` | GeoNames / Europe/Helsinki |
+| [Rabat](<https://www.geonames.org/2538475/>) | Rabat-Salé-Kénitra / Morocco | `2538475` | GeoNames / Africa/Casablanca |
+| [Raduzhny](<https://www.geonames.org/1540356/>) | Khanty-Mansia / Russia | `1540356` | GeoNames / Asia/Yekaterinburg |
+| [Rahim Yar Khan](<https://www.geonames.org/1167460/>) | Punjab / Pakistan | `1167460` | GeoNames / Asia/Karachi |
+| [Raipur](<https://www.geonames.org/1258980/>) | Chhattisgarh / India | `1258980` | GeoNames / Asia/Kolkata |
+| [Raisio](<https://www.geonames.org/640124/>) | Southwest Finland / Finland | `640124` | GeoNames / Europe/Helsinki |
+| [Rājkot](<https://www.geonames.org/1258847/>) | Gujarat / India | `1258847` | GeoNames / Asia/Kolkata |
+| [Rajshahi](<https://www.geonames.org/1185128/>) | Rajshahi Division / Bangladesh | `1185128` | GeoNames / Asia/Dhaka |
+| [Ranchi](<https://www.geonames.org/1258526/>) | Jharkhand / India | `1258526` | GeoNames / Asia/Kolkata |
+| [Rangiora](<https://www.geonames.org/6220565/>) | Canterbury / New Zealand | `6220565` | GeoNames / Pacific/Auckland |
+| [Rangpur](<https://www.geonames.org/1185188/>) | Rangpur Division / Bangladesh | `1185188` | GeoNames / Asia/Dhaka |
+| [Rasapūdipalem](<https://www.geonames.org/1258393/>) | Andhra Pradesh / India | `1258393` | GeoNames / Asia/Kolkata |
+| [Rasht](<https://www.geonames.org/118743/>) | Gilan Province / Iran | `118743` | GeoNames / Asia/Tehran |
+| [Rauma](<https://www.geonames.org/639734/>) | Satakunta / Finland | `639734` | GeoNames / Europe/Helsinki |
+| [Rawalpindi](<https://www.geonames.org/1166993/>) | Punjab / Pakistan | `1166993` | GeoNames / Asia/Karachi |
+| [Rawson](<https://www.geonames.org/3839307/>) | Chubut / Argentina | `3839307` | GeoNames / America/Argentina/Catamarca |
+| [Recife](<https://www.geonames.org/3390760/>) | Pernambuco / Brazil | `3390760` | GeoNames / America/Recife |
+| [Reykjanesbær](<https://www.geonames.org/8644037/>) | Southern Peninsula / Iceland | `8644037` | GeoNames / Atlantic/Reykjavik |
+| [Reykjavík](<https://www.geonames.org/3413829/>) | Capital Region / Iceland | `3413829` | GeoNames / Atlantic/Reykjavik |
+| [Reynosa](<https://www.geonames.org/3520339/>) | Tamaulipas / Mexico | `3520339` | GeoNames / America/Matamoros |
+| [Ribeirão Preto](<https://www.geonames.org/3451328/>) | São Paulo / Brazil | `3451328` | GeoNames / America/Sao_Paulo |
+| [Riga](<https://www.geonames.org/456172/>) | Latvia | `456172` | GeoNames / Europe/Riga |
+| [Riihimäki](<https://www.geonames.org/639406/>) | Kanta-Häme / Finland | `639406` | GeoNames / Europe/Helsinki |
+| [Río Gallegos](<https://www.geonames.org/3838859/>) | Santa Cruz / Argentina | `3838859` | GeoNames / America/Argentina/Rio_Gallegos |
+| [Río Grande](<https://www.geonames.org/3838854/>) | Tierra del Fuego / Argentina | `3838854` | GeoNames / America/Argentina/Ushuaia |
+| [Rio de Janeiro](<https://www.geonames.org/3451190/>) | Brazil | `3451190` | GeoNames / America/Sao_Paulo |
+| [Riyadh](<https://www.geonames.org/108410/>) | Riyadh Region / Saudi Arabia | `108410` | GeoNames / Asia/Riyadh |
+| [Rizhao](<https://www.geonames.org/9072919/>) | Shandong / China | `9072919` | GeoNames / Asia/Shanghai |
+| [Road Town](<https://www.geonames.org/3577430/>) | British Virgin Islands | `3577430` | GeoNames / America/Tortola |
+| [Rolleston](<https://www.geonames.org/2183310/>) | Canterbury / New Zealand | `2183310` | GeoNames / Pacific/Auckland |
+| [Rome](<https://www.geonames.org/3169070/>) | Lazio / Italy | `3169070` | GeoNames / Europe/Rome |
+| [Rosario](<https://www.geonames.org/3838583/>) | Santa Fe / Argentina | `3838583` | GeoNames / America/Argentina/Cordoba |
+| [Roseau](<https://www.geonames.org/3575635/>) | Saint George Parish / Dominica | `3575635` | GeoNames / America/Dominica |
+| [Rostov-on-Don](<https://www.geonames.org/501175/>) | Rostov / Russia | `501175` | GeoNames / Europe/Moscow |
+| [Rotterdam](<https://www.geonames.org/2747891/>) | South Holland / The Netherlands | `2747891` | GeoNames / Europe/Amsterdam |
+| [Rovaniemi](<https://www.geonames.org/638936/>) | Lapland / Finland | `638936` | GeoNames / Europe/Helsinki |
+| [Rui’an](<https://www.geonames.org/1797063/>) | Zhejiang / China | `1797063` | GeoNames / Asia/Shanghai |
+| [Ryazan’](<https://www.geonames.org/500096/>) | Ryazan Oblast / Russia | `500096` | GeoNames / Europe/Moscow |
+| [Sacramento](<https://www.geonames.org/5389489/>) | California / United States | `5389489` | GeoNames / America/Los_Angeles |
+| [Sadr City](<https://www.geonames.org/7802746/>) | Baghdad / Iraq | `7802746` | GeoNames / Asia/Baghdad |
+| [Sagamihara](<https://www.geonames.org/11611609/>) | Kanagawa / Japan | `11611609` | GeoNames / Asia/Tokyo |
+| [Sahiwal](<https://www.geonames.org/1166548/>) | Punjab / Pakistan | `1166548` | GeoNames / Asia/Karachi |
+| [Saint George's](<https://www.geonames.org/3579925/>) | Saint George Parish / Grenada | `3579925` | GeoNames / America/Grenada |
+| [Saint Helier](<https://www.geonames.org/3042091/>) | St Helier / Jersey | `3042091` | GeoNames / Europe/Jersey |
+| [Saint John’s](<https://www.geonames.org/3576022/>) | Saint John Parish / Antigua and Barbuda | `3576022` | GeoNames / America/Antigua |
+| [Saint Peter Port](<https://www.geonames.org/3042287/>) | St Peter Port / Guernsey | `3042287` | GeoNames / Europe/Guernsey |
+| [Saint Petersburg](<https://www.geonames.org/498817/>) | St. Petersburg / Russia | `498817` | GeoNames / Europe/Moscow |
+| [Saint-Denis](<https://www.geonames.org/935264/>) | Reunion / Reunion | `935264` | GeoNames / Indian/Reunion |
+| [Saint-Pierre](<https://www.geonames.org/3424934/>) | Saint Pierre and Miquelon | `3424934` | GeoNames / America/Miquelon |
+| [Saipan](<https://www.geonames.org/7828758/>) | Northern Mariana Islands | `7828758` | GeoNames / Pacific/Saipan |
+| [Saitama](<https://www.geonames.org/6940394/>) | Japan | `6940394` | GeoNames / Asia/Tokyo |
+| [Sakai](<https://www.geonames.org/1853195/>) | Osaka / Japan | `1853195` | GeoNames / Asia/Tokyo |
+| [Salé](<https://www.geonames.org/2537763/>) | Rabat-Salé-Kénitra / Morocco | `2537763` | GeoNames / Africa/Casablanca |
+| [Salekhard](<https://www.geonames.org/1493197/>) | Yamalo-Nenets / Russia | `1493197` | GeoNames / Asia/Yekaterinburg |
+| [Salem](<https://www.geonames.org/1257629/>) | Tamil Nadu / India | `1257629` | GeoNames / Asia/Kolkata |
+| [Salo](<https://www.geonames.org/637948/>) | Southwest Finland / Finland | `637948` | GeoNames / Europe/Helsinki |
+| [Salta](<https://www.geonames.org/3838233/>) | Argentina | `3838233` | GeoNames / America/Argentina/Salta |
+| [Saltillo](<https://www.geonames.org/3988086/>) | Coahuila / Mexico | `3988086` | GeoNames / America/Monterrey |
+| [Salvador](<https://www.geonames.org/3450554/>) | Bahia / Brazil | `3450554` | GeoNames / America/Bahia |
+| [Samara](<https://www.geonames.org/499099/>) | Samara Oblast / Russia | `499099` | GeoNames / Europe/Samara |
+| [Samarinda](<https://www.geonames.org/1629001/>) | East Kalimantan / Indonesia | `1629001` | GeoNames / Asia/Makassar |
+| [Samarkand](<https://www.geonames.org/1216265/>) | Samarqand Region / Uzbekistan | `1216265` | GeoNames / Asia/Samarkand |
+| [San Antonio](<https://www.geonames.org/4726206/>) | Texas / United States | `4726206` | GeoNames / America/Chicago |
+| [San Diego](<https://www.geonames.org/5391811/>) | California / United States | `5391811` | GeoNames / America/Los_Angeles |
+| [San Francisco](<https://www.geonames.org/5391959/>) | California / United States | `5391959` | GeoNames / America/Los_Angeles |
+| [San José](<https://www.geonames.org/3621849/>) | Costa Rica | `3621849` | GeoNames / America/Costa_Rica |
+| [San Jose](<https://www.geonames.org/5392171/>) | California / United States | `5392171` | GeoNames / America/Los_Angeles |
+| [San Juan](<https://www.geonames.org/4568127/>) | Puerto Rico | `4568127` | GeoNames / America/Puerto_Rico |
+| [San Luis Potosí](<https://www.geonames.org/3985606/>) | Mexico | `3985606` | GeoNames / America/Monterrey |
+| [San Marino](<https://www.geonames.org/3168070/>) | San Marino | `3168070` | GeoNames / Europe/San_Marino |
+| [San Miguel de Tucumán](<https://www.geonames.org/3836873/>) | Tucuman / Argentina | `3836873` | GeoNames / America/Argentina/Tucuman |
+| [San Pedro Sula](<https://www.geonames.org/3601782/>) | Cortés Department / Honduras | `3601782` | GeoNames / America/Tegucigalpa |
+| [San Salvador](<https://www.geonames.org/3583361/>) | San Salvador Department / El Salvador | `3583361` | GeoNames / America/El_Salvador |
+| [Sanaa](<https://www.geonames.org/71137/>) | Amanat Alasimah / Yemen | `71137` | GeoNames / Asia/Aden |
+| [Sandviken](<https://www.geonames.org/2680075/>) | Gävleborg / Sweden | `2680075` | GeoNames / Europe/Stockholm |
+| [Sāngli](<https://www.geonames.org/1257416/>) | Maharashtra / India | `1257416` | GeoNames / Asia/Kolkata |
+| [Sanhe](<https://www.geonames.org/1796823/>) | Hebei / China | `1796823` | GeoNames / Asia/Shanghai |
+| [Sanmenxia](<https://www.geonames.org/1796669/>) | Henan / China | `1796669` | GeoNames / Asia/Shanghai |
+| [Sanming](<https://www.geonames.org/1796663/>) | Fujian / China | `1796663` | GeoNames / Asia/Shanghai |
+| [Santa Cruz de la Sierra](<https://www.geonames.org/3904906/>) | Santa Cruz Department / Bolivia | `3904906` | GeoNames / America/La_Paz |
+| [Santiago](<https://www.geonames.org/3871336/>) | Santiago Metropolitan / Chile | `3871336` | GeoNames / America/Santiago |
+| [Santiago de Cuba](<https://www.geonames.org/3536729/>) | Santiago de Cuba Province / Cuba | `3536729` | GeoNames / America/Havana |
+| [Santiago de Querétaro](<https://www.geonames.org/3991164/>) | Querétaro / Mexico | `3991164` | GeoNames / America/Mexico_City |
+| [Santiago de los Caballeros](<https://www.geonames.org/3492914/>) | Santiago Province / Dominican Republic | `3492914` | GeoNames / America/Santo_Domingo |
+| [Santo André](<https://www.geonames.org/3449701/>) | São Paulo / Brazil | `3449701` | GeoNames / America/Sao_Paulo |
+| [Santo Domingo](<https://www.geonames.org/3492908/>) | Nacional / Dominican Republic | `3492908` | GeoNames / America/Santo_Domingo |
+| [Santo Domingo Este](<https://www.geonames.org/8601412/>) | Santo Domingo Province / Dominican Republic | `8601412` | GeoNames / America/Santo_Domingo |
+| [Santo Domingo Oeste](<https://www.geonames.org/7874116/>) | Santo Domingo Province / Dominican Republic | `7874116` | GeoNames / America/Santo_Domingo |
+| [Sanya](<https://www.geonames.org/1796556/>) | Hainan / China | `1796556` | GeoNames / Asia/Shanghai |
+| [São Bernardo do Campo](<https://www.geonames.org/3449344/>) | São Paulo / Brazil | `3449344` | GeoNames / America/Sao_Paulo |
+| [São José dos Campos](<https://www.geonames.org/3448636/>) | São Paulo / Brazil | `3448636` | GeoNames / America/Sao_Paulo |
+| [São Luís](<https://www.geonames.org/3388368/>) | Maranhão / Brazil | `3388368` | GeoNames / America/Fortaleza |
+| [São Paulo](<https://www.geonames.org/3448439/>) | Brazil | `3448439` | GeoNames / America/Sao_Paulo |
+| [São Tomé](<https://www.geonames.org/2410763/>) | São Tomé Island / Sao Tome and Principe | `2410763` | GeoNames / Africa/Sao_Tome |
+| [Sapporo](<https://www.geonames.org/2128295/>) | Hokkaido / Japan | `2128295` | GeoNames / Asia/Tokyo |
+| [Sarajevo](<https://www.geonames.org/3191281/>) | Federation of B&H / Bosnia and Herzegovina | `3191281` | GeoNames / Europe/Sarajevo |
+| [Saratov](<https://www.geonames.org/498677/>) | Saratov Oblast / Russia | `498677` | GeoNames / Europe/Saratov |
+| [Sargodha](<https://www.geonames.org/1166000/>) | Punjab / Pakistan | `1166000` | GeoNames / Asia/Karachi |
+| [Sastamala](<https://www.geonames.org/8198723/>) | Pirkanmaa / Finland | `8198723` | GeoNames / Europe/Helsinki |
+| [Savonlinna](<https://www.geonames.org/637292/>) | South Savo / Finland | `637292` | GeoNames / Europe/Helsinki |
+| [Seattle](<https://www.geonames.org/5809844/>) | Washington / United States | `5809844` | GeoNames / America/Los_Angeles |
+| [Segezha](<https://www.geonames.org/497927/>) | Karelia / Russia | `497927` | GeoNames / Europe/Moscow |
+| [Seinäjoki](<https://www.geonames.org/637219/>) | South Ostrobothnia / Finland | `637219` | GeoNames / Europe/Helsinki |
+| [Selayang Baru Utara](<https://www.geonames.org/7795834/>) | Selangor / Malaysia | `7795834` | GeoNames / Asia/Kuala_Lumpur |
+| [Semarang](<https://www.geonames.org/1627896/>) | Central Java / Indonesia | `1627896` | GeoNames / Asia/Jakarta |
+| [Sendai](<https://www.geonames.org/2111149/>) | Miyagi / Japan | `2111149` | GeoNames / Asia/Tokyo |
+| [Seongnam-si](<https://www.geonames.org/1897000/>) | Gyeonggi-do / South Korea | `1897000` | GeoNames / Asia/Seoul |
+| [Seoul](<https://www.geonames.org/1835848/>) | South Korea | `1835848` | GeoNames / Asia/Seoul |
+| [Serang](<https://www.geonames.org/1627549/>) | Banten / Indonesia | `1627549` | GeoNames / Asia/Jakarta |
+| [Serra](<https://www.geonames.org/3447779/>) | Espírito Santo / Brazil | `3447779` | GeoNames / America/Sao_Paulo |
+| [Sertolovo](<https://www.geonames.org/496519/>) | Leningradskaya Oblast' / Russia | `496519` | GeoNames / Europe/Moscow |
+| [Sestroretsk](<https://www.geonames.org/496478/>) | St. Petersburg / Russia | `496478` | GeoNames / Europe/Moscow |
+| [Sevastopol](<https://www.geonames.org/694423/>) | Sevastopol City / Ukraine | `694423` | GeoNames / Europe/Simferopol |
+| [Severodvinsk](<https://www.geonames.org/496285/>) | Arkhangelskaya / Russia | `496285` | GeoNames / Europe/Moscow |
+| [Severomorsk](<https://www.geonames.org/496278/>) | Murmansk / Russia | `496278` | GeoNames / Europe/Moscow |
+| [Severoural’sk](<https://www.geonames.org/496275/>) | Sverdlovsk Oblast / Russia | `496275` | GeoNames / Asia/Yekaterinburg |
+| [Sevilla](<https://www.geonames.org/2510911/>) | Andalusia / Spain | `2510911` | GeoNames / Europe/Madrid |
+| [Shah Alam](<https://www.geonames.org/1732903/>) | Selangor / Malaysia | `1732903` | GeoNames / Asia/Kuala_Lumpur |
+| [Shanghai](<https://www.geonames.org/1796236/>) | China | `1796236` | GeoNames / Asia/Shanghai |
+| [Shangluo](<https://www.geonames.org/1796068/>) | Shaanxi / China | `1796068` | GeoNames / Asia/Shanghai |
+| [Shangqiu](<https://www.geonames.org/1796134/>) | Henan / China | `1796134` | GeoNames / Asia/Shanghai |
+| [Shangrao](<https://www.geonames.org/1787858/>) | Jiangxi / China | `1787858` | GeoNames / Asia/Shanghai |
+| [Shangyu](<https://www.geonames.org/1817720/>) | Zhejiang / China | `1817720` | GeoNames / Asia/Shanghai |
+| [Shantou](<https://www.geonames.org/1795940/>) | Guangdong / China | `1795940` | GeoNames / Asia/Shanghai |
+| [Shaoguan](<https://www.geonames.org/1795874/>) | Guangdong / China | `1795874` | GeoNames / Asia/Shanghai |
+| [Shaoxing](<https://www.geonames.org/1795855/>) | Zhejiang / China | `1795855` | GeoNames / Asia/Shanghai |
+| [Shaoyang](<https://www.geonames.org/1816920/>) | Hunan / China | `1816920` | GeoNames / Asia/Shanghai |
+| [Sharjah](<https://www.geonames.org/292672/>) | United Arab Emirates | `292672` | GeoNames / Asia/Dubai |
+| [Sheffield](<https://www.geonames.org/2638077/>) | England / United Kingdom | `2638077` | GeoNames / Europe/London |
+| [Shekhupura](<https://www.geonames.org/1165221/>) | Punjab / Pakistan | `1165221` | GeoNames / Asia/Karachi |
+| [Shenyang](<https://www.geonames.org/2034937/>) | Liaoning / China | `2034937` | GeoNames / Asia/Shanghai |
+| [Shenzhen](<https://www.geonames.org/1795565/>) | Guangdong / China | `1795565` | GeoNames / Asia/Shanghai |
+| [Shihezi](<https://www.geonames.org/1529195/>) | Xinjiang / China | `1529195` | GeoNames / Asia/Shanghai |
+| [Shijiazhuang](<https://www.geonames.org/1795270/>) | Hebei / China | `1795270` | GeoNames / Asia/Shanghai |
+| [Shiraz](<https://www.geonames.org/115019/>) | Fars / Iran | `115019` | GeoNames / Asia/Tehran |
+| [Shiyan](<https://www.geonames.org/1794903/>) | Hubei / China | `1794903` | GeoNames / Asia/Shanghai |
+| [Shizuishan](<https://www.geonames.org/12324556/>) | Ningxia / China | `12324556` | GeoNames / Asia/Shanghai |
+| [Shizuoka](<https://www.geonames.org/1851717/>) | Japan | `1851717` | GeoNames / Asia/Tokyo |
+| [Sholapur](<https://www.geonames.org/1256436/>) | Maharashtra / India | `1256436` | GeoNames / Asia/Kolkata |
+| [Shuangyashan](<https://www.geonames.org/2034786/>) | Heilongjiang / China | `2034786` | GeoNames / Asia/Shanghai |
+| [Shubrā al Khaymah](<https://www.geonames.org/349076/>) | Qalyubia / Egypt | `349076` | GeoNames / Africa/Cairo |
+| [Shymkent](<https://www.geonames.org/1518980/>) | Kazakhstan | `1518980` | GeoNames / Asia/Almaty |
+| [Sialkot](<https://www.geonames.org/1164909/>) | Punjab / Pakistan | `1164909` | GeoNames / Asia/Karachi |
+| [Sibbo](<https://www.geonames.org/637067/>) | Uusimaa / Finland | `637067` | GeoNames / Europe/Helsinki |
+| [Siilinjärvi](<https://www.geonames.org/636947/>) | North Savo / Finland | `636947` | GeoNames / Europe/Helsinki |
+| [Siliguri](<https://www.geonames.org/1256525/>) | West Bengal / India | `1256525` | GeoNames / Asia/Kolkata |
+| [Singapore](<https://www.geonames.org/1880252/>) | Singapore | `1880252` | GeoNames / Asia/Singapore |
+| [Siping](<https://www.geonames.org/2034714/>) | Jilin / China | `2034714` | GeoNames / Asia/Shanghai |
+| [Sishui](<https://www.geonames.org/1794140/>) | Shandong / China | `1794140` | GeoNames / Asia/Shanghai |
+| [Situbondo](<https://www.geonames.org/1626801/>) | East Java / Indonesia | `1626801` | GeoNames / Asia/Jakarta |
+| [Skellefteå](<https://www.geonames.org/602913/>) | Västerbotten / Sweden | `602913` | GeoNames / Europe/Stockholm |
+| [Skopje](<https://www.geonames.org/785842/>) | Grad Skopje / North Macedonia | `785842` | GeoNames / Europe/Skopje |
+| [Soacha](<https://www.geonames.org/3667905/>) | Cundinamarca / Colombia | `3667905` | GeoNames / America/Bogota |
+| [Sofia](<https://www.geonames.org/727011/>) | Sofia-Capital / Bulgaria | `727011` | GeoNames / Europe/Sofia |
+| [Sokoto](<https://www.geonames.org/2322911/>) | Nigeria | `2322911` | GeoNames / Africa/Lagos |
+| [Songjiang](<https://www.geonames.org/1794035/>) | Shanghai / China | `1794035` | GeoNames / Asia/Shanghai |
+| [Sorocaba](<https://www.geonames.org/3447399/>) | São Paulo / Brazil | `3447399` | GeoNames / America/Sao_Paulo |
+| [Sortavala](<https://www.geonames.org/490466/>) | Karelia / Russia | `490466` | GeoNames / Europe/Moscow |
+| [Soshanguve](<https://www.geonames.org/954013/>) | Gauteng / South Africa | `954013` | GeoNames / Africa/Johannesburg |
+| [Sosnogorsk](<https://www.geonames.org/490391/>) | Komi / Russia | `490391` | GeoNames / Europe/Moscow |
+| [South Tangerang](<https://www.geonames.org/8581443/>) | Banten / Indonesia | `8581443` | GeoNames / Asia/Jakarta |
+| [Sovetskiy](<https://www.geonames.org/1491230/>) | Khanty-Mansia / Russia | `1491230` | GeoNames / Asia/Yekaterinburg |
+| [Soweto](<https://www.geonames.org/953781/>) | Gauteng / South Africa | `953781` | GeoNames / Africa/Johannesburg |
+| [Srinagar](<https://www.geonames.org/1255634/>) | Jammu and Kashmir / India | `1255634` | GeoNames / Asia/Kolkata |
+| [Stanley](<https://www.geonames.org/3426691/>) | Falkland Islands | `3426691` | GeoNames / Atlantic/Stanley |
+| [Stjørdalshalsen](<https://www.geonames.org/3136765/>) | Trøndelag / Norway | `3136765` | GeoNames / Europe/Oslo |
+| [Stockholm](<https://www.geonames.org/2673730/>) | Sweden | `2673730` | GeoNames / Europe/Stockholm |
+| [Strezhevoy](<https://www.geonames.org/1490796/>) | Tomsk Oblast / Russia | `1490796` | GeoNames / Asia/Tomsk |
+| [Stuttgart](<https://www.geonames.org/2825297/>) | Baden-Wurttemberg / Germany | `2825297` | GeoNames / Europe/Berlin |
+| [Sucre](<https://www.geonames.org/3903987/>) | Chuquisaca Department / Bolivia | `3903987` | GeoNames / America/La_Paz |
+| [Suez](<https://www.geonames.org/359796/>) | Egypt | `359796` | GeoNames / Africa/Cairo |
+| [Suining](<https://www.geonames.org/1793900/>) | Sichuan / China | `1793900` | GeoNames / Asia/Shanghai |
+| [Suizhou](<https://www.geonames.org/1793879/>) | Hubei / China | `1793879` | GeoNames / Asia/Shanghai |
+| [Sukkur](<https://www.geonames.org/1164408/>) | Sindh / Pakistan | `1164408` | GeoNames / Asia/Karachi |
+| [Sulaymaniyah](<https://www.geonames.org/98463/>) | Iraq | `98463` | GeoNames / Asia/Baghdad |
+| [Sulţānah](<https://www.geonames.org/101760/>) | Medina Region / Saudi Arabia | `101760` | GeoNames / Asia/Riyadh |
+| [Sundsvall](<https://www.geonames.org/2670781/>) | Västernorrland / Sweden | `2670781` | GeoNames / Europe/Stockholm |
+| [Sungai Petani](<https://www.geonames.org/1735498/>) | Kedah / Malaysia | `1735498` | GeoNames / Asia/Kuala_Lumpur |
+| [Suqian](<https://www.geonames.org/1793771/>) | Jiangsu / China | `1793771` | GeoNames / Asia/Shanghai |
+| [Surabaya](<https://www.geonames.org/1625822/>) | East Java / Indonesia | `1625822` | GeoNames / Asia/Jakarta |
+| [Surakarta](<https://www.geonames.org/1625812/>) | Central Java / Indonesia | `1625812` | GeoNames / Asia/Jakarta |
+| [Surat](<https://www.geonames.org/1255364/>) | Gujarat / India | `1255364` | GeoNames / Asia/Kolkata |
+| [Surgut](<https://www.geonames.org/1490624/>) | Khanty-Mansia / Russia | `1490624` | GeoNames / Asia/Yekaterinburg |
+| [Surrey](<https://www.geonames.org/6159905/>) | British Columbia / Canada | `6159905` | GeoNames / America/Vancouver |
+| [Suva](<https://www.geonames.org/2198148/>) | Central / Fiji | `2198148` | GeoNames / Pacific/Fiji |
+| [Suwon](<https://www.geonames.org/1835553/>) | Gyeonggi-do / South Korea | `1835553` | GeoNames / Asia/Seoul |
+| [Suzhou](<https://www.geonames.org/1793743/>) | Anhui / China | `1793743` | GeoNames / Asia/Shanghai |
+| [Suzhou](<https://www.geonames.org/1886760/>) | Jiangsu / China | `1886760` | GeoNames / Asia/Shanghai |
+| [Svetogorsk](<https://www.geonames.org/485639/>) | Leningradskaya Oblast' / Russia | `485639` | GeoNames / Europe/Moscow |
+| [Sydney](<https://www.geonames.org/2147714/>) | New South Wales / Australia | `2147714` | GeoNames / Australia/Sydney |
+| [Syktyvkar](<https://www.geonames.org/485239/>) | Komi / Russia | `485239` | GeoNames / Europe/Moscow |
+| [Ta’if](<https://www.geonames.org/107968/>) | Mecca Region / Saudi Arabia | `107968` | GeoNames / Asia/Riyadh |
+| [Tabriz](<https://www.geonames.org/113646/>) | East Azerbaijan / Iran | `113646` | GeoNames / Asia/Tehran |
+| [Tabuk](<https://www.geonames.org/101628/>) | Tabuk Region / Saudi Arabia | `101628` | GeoNames / Asia/Riyadh |
+| [Taguig](<https://www.geonames.org/1684308/>) | National Capital Region / Philippines | `1684308` | GeoNames / Asia/Manila |
+| [Tai’an](<https://www.geonames.org/1793724/>) | Shandong / China | `1793724` | GeoNames / Asia/Shanghai |
+| [Taicang](<https://www.geonames.org/1793703/>) | Jiangsu / China | `1793703` | GeoNames / Asia/Shanghai |
+| [Taichung](<https://www.geonames.org/1668399/>) | Taiwan / Taiwan | `1668399` | GeoNames / Asia/Taipei |
+| [Tainan](<https://www.geonames.org/1668355/>) | Taiwan / Taiwan | `1668355` | GeoNames / Asia/Taipei |
+| [Taipei](<https://www.geonames.org/1668341/>) | Taiwan / Taiwan | `1668341` | GeoNames / Asia/Taipei |
+| [Taiyuan](<https://www.geonames.org/1793511/>) | Shanxi / China | `1793511` | GeoNames / Asia/Shanghai |
+| [Taiz](<https://www.geonames.org/70225/>) | Ta‘izz / Yemen | `70225` | GeoNames / Asia/Aden |
+| [Taizhou](<https://www.geonames.org/1793505/>) | Jiangsu / China | `1793505` | GeoNames / Asia/Shanghai |
+| [Taizhou](<https://www.geonames.org/8400694/>) | Zhejiang / China | `8400694` | GeoNames / Asia/Shanghai |
+| [Takeo](<https://www.geonames.org/1821940/>) | Cambodia | `1821940` | GeoNames / Asia/Phnom_Penh |
+| [Talatona](<https://www.geonames.org/2591976/>) | Luanda / Angola | `2591976` | GeoNames / Africa/Luanda |
+| [Tallinn](<https://www.geonames.org/588409/>) | Harjumaa / Estonia | `588409` | GeoNames / Europe/Tallinn |
+| [Talnakh](<https://www.geonames.org/1490256/>) | Krasnoyarsk Krai / Russia | `1490256` | GeoNames / Asia/Krasnoyarsk |
+| [Tampere](<https://www.geonames.org/634963/>) | Pirkanmaa / Finland | `634963` | GeoNames / Europe/Helsinki |
+| [Tangerang](<https://www.geonames.org/1625084/>) | Banten / Indonesia | `1625084` | GeoNames / Asia/Jakarta |
+| [Tanggu](<https://www.geonames.org/1793424/>) | Tianjin / China | `1793424` | GeoNames / Asia/Shanghai |
+| [Tangier](<https://www.geonames.org/2530335/>) | Tanger-Tetouan-Al Hoceima / Morocco | `2530335` | GeoNames / Africa/Casablanca |
+| [Tangshan](<https://www.geonames.org/1793346/>) | Hebei / China | `1793346` | GeoNames / Asia/Shanghai |
+| [Tanta](<https://www.geonames.org/347497/>) | Gharbia / Egypt | `347497` | GeoNames / Africa/Cairo |
+| [Tarawa](<https://www.geonames.org/2110257/>) | Gilbert Islands / Kiribati | `2110257` | GeoNames / Pacific/Tarawa |
+| [Tarko-Sale](<https://www.geonames.org/1490085/>) | Yamalo-Nenets / Russia | `1490085` | GeoNames / Asia/Yekaterinburg |
+| [Tashkent](<https://www.geonames.org/1512569/>) | Uzbekistan | `1512569` | GeoNames / Asia/Tashkent |
+| [Tasikmalaya](<https://www.geonames.org/1624647/>) | West Java / Indonesia | `1624647` | GeoNames / Asia/Jakarta |
+| [Tbilisi](<https://www.geonames.org/611717/>) | Georgia | `611717` | GeoNames / Asia/Tbilisi |
+| [Tegucigalpa](<https://www.geonames.org/3600949/>) | Francisco Morazán Department / Honduras | `3600949` | GeoNames / America/Tegucigalpa |
+| [Tehran](<https://www.geonames.org/112931/>) | Iran | `112931` | GeoNames / Asia/Tehran |
+| [Teresina](<https://www.geonames.org/3386496/>) | Piauí / Brazil | `3386496` | GeoNames / America/Fortaleza |
+| [Thāne](<https://www.geonames.org/1254661/>) | Maharashtra / India | `1254661` | GeoNames / Asia/Kolkata |
+| [Thanh Hóa](<https://www.geonames.org/1566166/>) | Thanh Hóa Province / Vietnam | `1566166` | GeoNames / Asia/Bangkok |
+| [The Bronx](<https://www.geonames.org/5110266/>) | New York / United States | `5110266` | GeoNames / America/New_York |
+| [The Valley](<https://www.geonames.org/3573374/>) | Anguilla | `3573374` | GeoNames / America/Anguilla |
+| [Thembisa](<https://www.geonames.org/949880/>) | Gauteng / South Africa | `949880` | GeoNames / Africa/Johannesburg |
+| [Thimphu](<https://www.geonames.org/1252416/>) | Thimphu District / Bhutan | `1252416` | GeoNames / Asia/Thimphu |
+| [Thiruvananthapuram](<https://www.geonames.org/1254163/>) | Kerala / India | `1254163` | GeoNames / Asia/Kolkata |
+| [Thủ Đức](<https://www.geonames.org/1565019/>) | Ho Chi Minh City (HCMC) / Vietnam | `1565019` | GeoNames / Asia/Ho_Chi_Minh |
+| [Thuận An](<https://www.geonames.org/12382296/>) | Ho Chi Minh City (HCMC) / Vietnam | `12382296` | GeoNames / Asia/Ho_Chi_Minh |
+| [Tianjin](<https://www.geonames.org/1792947/>) | China | `1792947` | GeoNames / Asia/Shanghai |
+| [Tianshui](<https://www.geonames.org/1792892/>) | Gansu / China | `1792892` | GeoNames / Asia/Shanghai |
+| [Tijuana](<https://www.geonames.org/3981609/>) | Baja California / Mexico | `3981609` | GeoNames / America/Tijuana |
+| [Timaru](<https://www.geonames.org/2181133/>) | Canterbury / New Zealand | `2181133` | GeoNames / Pacific/Auckland |
+| [Tirana](<https://www.geonames.org/3183875/>) | Albania | `3183875` | GeoNames / Europe/Tirane |
+| [Tiruchirappalli](<https://www.geonames.org/1254388/>) | Tamil Nadu / India | `1254388` | GeoNames / Asia/Kolkata |
+| [Tirunelveli](<https://www.geonames.org/1254361/>) | Tamil Nadu / India | `1254361` | GeoNames / Asia/Kolkata |
+| [Tiruppur](<https://www.geonames.org/1254348/>) | Tamil Nadu / India | `1254348` | GeoNames / Asia/Kolkata |
+| [Tlalnepantla](<https://www.geonames.org/3515431/>) | México / Mexico | `3515431` | GeoNames / America/Mexico_City |
+| [Tlalpan](<https://www.geonames.org/3515428/>) | Mexico City / Mexico | `3515428` | GeoNames / America/Mexico_City |
+| [Tlaquepaque](<https://www.geonames.org/3981461/>) | Jalisco / Mexico | `3981461` | GeoNames / America/Mexico_City |
+| [Tokyo](<https://www.geonames.org/1850147/>) | Japan | `1850147` | GeoNames / Asia/Tokyo |
+| [Tolyatti](<https://www.geonames.org/482283/>) | Samara Oblast / Russia | `482283` | GeoNames / Europe/Samara |
+| [Tomsk](<https://www.geonames.org/1489425/>) | Tomsk Oblast / Russia | `1489425` | GeoNames / Asia/Tomsk |
+| [Tonghua](<https://www.geonames.org/2034414/>) | Jilin / China | `2034414` | GeoNames / Asia/Shanghai |
+| [Tornio](<https://www.geonames.org/634093/>) | Lapland / Finland | `634093` | GeoNames / Europe/Helsinki |
+| [Toronto](<https://www.geonames.org/6167865/>) | Ontario / Canada | `6167865` | GeoNames / America/Toronto |
+| [Torreón](<https://www.geonames.org/3981254/>) | Coahuila / Mexico | `3981254` | GeoNames / America/Monterrey |
+| [Tórshavn](<https://www.geonames.org/2611396/>) | Streymoy / Faroe Islands | `2611396` | GeoNames / Atlantic/Faroe |
+| [Touba](<https://www.geonames.org/2244322/>) | Diourbel Region / Senegal | `2244322` | GeoNames / Africa/Dakar |
+| [Toulouse](<https://www.geonames.org/2972315/>) | Occitanie / France | `2972315` | GeoNames / Europe/Paris |
+| [Trelew](<https://www.geonames.org/3833883/>) | Chubut / Argentina | `3833883` | GeoNames / America/Argentina/Catamarca |
+| [Tripoli](<https://www.geonames.org/2210247/>) | Libya | `2210247` | GeoNames / Africa/Tripoli |
+| [Tromsdalen](<https://www.geonames.org/3133904/>) | Troms / Norway | `3133904` | GeoNames / Europe/Oslo |
+| [Tromsø](<https://www.geonames.org/3133895/>) | Troms / Norway | `3133895` | GeoNames / Europe/Oslo |
+| [Trondheim](<https://www.geonames.org/3133880/>) | Trøndelag / Norway | `3133880` | GeoNames / Europe/Oslo |
+| [Trujillo](<https://www.geonames.org/3691175/>) | La Libertad / Peru | `3691175` | GeoNames / America/Lima |
+| [Tshikapa](<https://www.geonames.org/204953/>) | Kasai / Democratic Republic of the Congo | `204953` | GeoNames / Africa/Lubumbashi |
+| [Tucson](<https://www.geonames.org/5318313/>) | Arizona / United States | `5318313` | GeoNames / America/Phoenix |
+| [Tuen Mun](<https://www.geonames.org/1818446/>) | Hong Kong | `1818446` | GeoNames / Asia/Hong_Kong |
+| [Tunis](<https://www.geonames.org/2464470/>) | Tunis Governorate / Tunisia | `2464470` | GeoNames / Africa/Tunis |
+| [Turin](<https://www.geonames.org/3165524/>) | Piedmont / Italy | `3165524` | GeoNames / Europe/Rome |
+| [Turku](<https://www.geonames.org/633679/>) | Southwest Finland / Finland | `633679` | GeoNames / Europe/Helsinki |
+| [Tuusula](<https://www.geonames.org/633591/>) | Uusimaa / Finland | `633591` | GeoNames / Europe/Helsinki |
+| [Tuxtla](<https://www.geonames.org/3515001/>) | Chiapas / Mexico | `3515001` | GeoNames / America/Merida |
+| [Tyumen](<https://www.geonames.org/1488754/>) | Tyumen Oblast / Russia | `1488754` | GeoNames / Asia/Yekaterinburg |
+| [Ümraniye](<https://www.geonames.org/738377/>) | Istanbul / Turkey | `738377` | GeoNames / Europe/Istanbul |
+| [Ürümqi](<https://www.geonames.org/1529102/>) | Xinjiang / China | `1529102` | GeoNames / Asia/Urumqi |
+| [Üsküdar](<https://www.geonames.org/738329/>) | Istanbul / Turkey | `738329` | GeoNames / Europe/Istanbul |
+| [Uberlândia](<https://www.geonames.org/3445831/>) | Minas Gerais / Brazil | `3445831` | GeoNames / America/Sao_Paulo |
+| [Udachny](<https://www.geonames.org/2014624/>) | Sakha / Russia | `2014624` | GeoNames / Asia/Yakutsk |
+| [Ufa](<https://www.geonames.org/479561/>) | Bashkortostan Republic / Russia | `479561` | GeoNames / Asia/Yekaterinburg |
+| [Ujjain](<https://www.geonames.org/1253914/>) | Madhya Pradesh / India | `1253914` | GeoNames / Asia/Kolkata |
+| [Ukhta](<https://www.geonames.org/479411/>) | Komi / Russia | `479411` | GeoNames / Europe/Moscow |
+| [Ulan Bator](<https://www.geonames.org/2028462/>) | Ulaanbaatar / Mongolia | `2028462` | GeoNames / Asia/Ulaanbaatar |
+| [Ulanqab](<https://www.geonames.org/8335361/>) | Inner Mongolia / China | `8335361` | GeoNames / Asia/Shanghai |
+| [Ulhasnagar](<https://www.geonames.org/1253894/>) | Maharashtra / India | `1253894` | GeoNames / Asia/Kolkata |
+| [Ulsan](<https://www.geonames.org/1833747/>) | South Korea | `1833747` | GeoNames / Asia/Seoul |
+| [Ulyanovsk](<https://www.geonames.org/479123/>) | Russia | `479123` | GeoNames / Europe/Ulyanovsk |
+| [Umeå](<https://www.geonames.org/602150/>) | Västerbotten / Sweden | `602150` | GeoNames / Europe/Stockholm |
+| [Uray](<https://www.geonames.org/1488429/>) | Khanty-Mansia / Russia | `1488429` | GeoNames / Asia/Yekaterinburg |
+| [Ushuaia](<https://www.geonames.org/3833367/>) | Tierra del Fuego / Argentina | `3833367` | GeoNames / America/Argentina/Ushuaia |
+| [Usinsk](<https://www.geonames.org/863061/>) | Komi / Russia | `863061` | GeoNames / Europe/Moscow |
+| [Utsunomiya](<https://www.geonames.org/1849053/>) | Tochigi / Japan | `1849053` | GeoNames / Asia/Tokyo |
+| [Vaasa](<https://www.geonames.org/632978/>) | Ostrobothnia / Finland | `632978` | GeoNames / Europe/Helsinki |
+| [Vadodara](<https://www.geonames.org/1253573/>) | Gujarat / India | `1253573` | GeoNames / Asia/Kolkata |
+| [Vaduz](<https://www.geonames.org/3042030/>) | Liechtenstein | `3042030` | GeoNames / Europe/Vaduz |
+| [Väståboland](<https://www.geonames.org/7911309/>) | Southwest Finland / Finland | `7911309` | GeoNames / Europe/Helsinki |
+| [Valencia](<https://www.geonames.org/2509954/>) | Spain | `2509954` | GeoNames / Europe/Madrid |
+| [Valencia](<https://www.geonames.org/3625549/>) | Carabobo / Venezuela | `3625549` | GeoNames / America/Caracas |
+| [Valenzuela](<https://www.geonames.org/1680102/>) | National Capital Region / Philippines | `1680102` | GeoNames / Asia/Manila |
+| [Valkeakoski](<https://www.geonames.org/632672/>) | Pirkanmaa / Finland | `632672` | GeoNames / Europe/Helsinki |
+| [Valletta](<https://www.geonames.org/2562305/>) | Malta | `2562305` | GeoNames / Europe/Malta |
+| [Vammala](<https://www.geonames.org/632542/>) | Pirkanmaa / Finland | `632542` | GeoNames / Europe/Helsinki |
+| [Van](<https://www.geonames.org/298117/>) | Turkey | `298117` | GeoNames / Europe/Istanbul |
+| [Vancouver](<https://www.geonames.org/6173331/>) | British Columbia / Canada | `6173331` | GeoNames / America/Vancouver |
+| [Vantaa](<https://www.geonames.org/632453/>) | Uusimaa / Finland | `632453` | GeoNames / Europe/Helsinki |
+| [Varanasi](<https://www.geonames.org/1253405/>) | Uttar Pradesh / India | `1253405` | GeoNames / Asia/Kolkata |
+| [Varkaus](<https://www.geonames.org/632370/>) | North Savo / Finland | `632370` | GeoNames / Europe/Helsinki |
+| [Vatican City](<https://www.geonames.org/6691831/>) | Vatican | `6691831` | GeoNames / Europe/Vatican |
+| [Vel’sk](<https://www.geonames.org/475938/>) | Arkhangelskaya / Russia | `475938` | GeoNames / Europe/Moscow |
+| [Velikiy Ustyug](<https://www.geonames.org/476062/>) | Vologda Oblast / Russia | `476062` | GeoNames / Europe/Moscow |
+| [Viana](<https://www.geonames.org/2236500/>) | Luanda / Angola | `2236500` | GeoNames / Africa/Luanda |
+| [Victoria](<https://www.geonames.org/1931681/>) | Central and Western / Hong Kong | `1931681` | GeoNames / Asia/Hong_Kong |
+| [Victoria](<https://www.geonames.org/241131/>) | La Rivière Anglaise / Seychelles | `241131` | GeoNames / Indian/Mahe |
+| [Victoria de Durango](<https://www.geonames.org/4011743/>) | Durango / Mexico | `4011743` | GeoNames / America/Monterrey |
+| [Vienna](<https://www.geonames.org/2761369/>) | Austria | `2761369` | GeoNames / Europe/Vienna |
+| [Vientiane](<https://www.geonames.org/1651944/>) | Vientiane Prefecture / Laos | `1651944` | GeoNames / Asia/Vientiane |
+| [Vihti](<https://www.geonames.org/631707/>) | Uusimaa / Finland | `631707` | GeoNames / Europe/Helsinki |
+| [Vijayawada](<https://www.geonames.org/1253184/>) | Andhra Pradesh / India | `1253184` | GeoNames / Asia/Kolkata |
+| [Villa Nueva](<https://www.geonames.org/3587902/>) | Guatemala / Guatemala | `3587902` | GeoNames / America/Guatemala |
+| [Vilnius](<https://www.geonames.org/593116/>) | Lithuania | `593116` | GeoNames / Europe/Vilnius |
+| [Vinh](<https://www.geonames.org/1562798/>) | Nghệ An Province / Vietnam | `1562798` | GeoNames / Asia/Bangkok |
+| [Virār](<https://www.geonames.org/1253133/>) | Maharashtra / India | `1253133` | GeoNames / Asia/Kolkata |
+| [Visakhapatnam](<https://www.geonames.org/1253102/>) | Andhra Pradesh / India | `1253102` | GeoNames / Asia/Kolkata |
+| [Vladivostok](<https://www.geonames.org/2013348/>) | Primorye / Russia | `2013348` | GeoNames / Asia/Vladivostok |
+| [Volgograd](<https://www.geonames.org/472757/>) | Volgograd Oblast / Russia | `472757` | GeoNames / Europe/Volgograd |
+| [Vorgashor](<https://www.geonames.org/1486913/>) | Komi / Russia | `1486913` | GeoNames / Europe/Moscow |
+| [Vorkuta](<https://www.geonames.org/1486910/>) | Komi / Russia | `1486910` | GeoNames / Europe/Moscow |
+| [Voronezh](<https://www.geonames.org/472045/>) | Voronezh Oblast / Russia | `472045` | GeoNames / Europe/Moscow |
+| [Vsevolozhsk](<https://www.geonames.org/471101/>) | Leningradskaya Oblast' / Russia | `471101` | GeoNames / Europe/Moscow |
+| [Vyborg](<https://www.geonames.org/470546/>) | Leningradskaya Oblast' / Russia | `470546` | GeoNames / Europe/Moscow |
+| [Wanning](<https://www.geonames.org/1791779/>) | Hainan / China | `1791779` | GeoNames / Asia/Shanghai |
+| [Wanxian](<https://www.geonames.org/1791748/>) | Chongqing / China | `1791748` | GeoNames / Asia/Shanghai |
+| [Wanzhou](<https://www.geonames.org/12358576/>) | Chongqing / China | `12358576` | GeoNames / Asia/Shanghai |
+| [Warangal](<https://www.geonames.org/1252948/>) | Telangana / India | `1252948` | GeoNames / Asia/Kolkata |
+| [Warri](<https://www.geonames.org/2319133/>) | Delta / Nigeria | `2319133` | GeoNames / Africa/Lagos |
+| [Warsaw](<https://www.geonames.org/756135/>) | Mazovia / Poland | `756135` | GeoNames / Europe/Warsaw |
+| [Washington](<https://www.geonames.org/4140963/>) | District of Columbia / United States | `4140963` | GeoNames / America/New_York |
+| [Weifang](<https://www.geonames.org/1791681/>) | Shandong / China | `1791681` | GeoNames / Asia/Shanghai |
+| [Weihai](<https://www.geonames.org/1791673/>) | Shandong / China | `1791673` | GeoNames / Asia/Shanghai |
+| [Weinan](<https://www.geonames.org/1791636/>) | Shaanxi / China | `1791636` | GeoNames / Asia/Shanghai |
+| [Wellington](<https://www.geonames.org/2179537/>) | Wellington Region / New Zealand | `2179537` | GeoNames / Pacific/Auckland |
+| [Wenchang](<https://www.geonames.org/1791544/>) | Hainan / China | `1791544` | GeoNames / Asia/Shanghai |
+| [Wenzhou](<https://www.geonames.org/1791388/>) | Zhejiang / China | `1791388` | GeoNames / Asia/Shanghai |
+| [West Island](<https://www.geonames.org/7304591/>) | Cocos Islands | `7304591` | GeoNames / Indian/Cocos |
+| [Whitehorse](<https://www.geonames.org/6180550/>) | Yukon / Canada | `6180550` | GeoNames / America/Whitehorse |
+| [Willemstad](<https://www.geonames.org/3513090/>) | Curacao | `3513090` | GeoNames / America/Curacao |
+| [Windhoek](<https://www.geonames.org/3352136/>) | Khomas Region / Namibia | `3352136` | GeoNames / Africa/Windhoek |
+| [Winnipeg](<https://www.geonames.org/6183235/>) | Manitoba / Canada | `6183235` | GeoNames / America/Winnipeg |
+| [Wrocław](<https://www.geonames.org/3081368/>) | Lower Silesia / Poland | `3081368` | GeoNames / Europe/Warsaw |
+| [Wuchuan](<https://www.geonames.org/1800829/>) | Guangdong / China | `1800829` | GeoNames / Asia/Shanghai |
+| [Wuhan](<https://www.geonames.org/1791247/>) | Hubei / China | `1791247` | GeoNames / Asia/Shanghai |
+| [Wuhu](<https://www.geonames.org/1791236/>) | Anhui / China | `1791236` | GeoNames / Asia/Shanghai |
+| [Wuwei](<https://www.geonames.org/1803936/>) | Gansu / China | `1803936` | GeoNames / Asia/Shanghai |
+| [Wuxi](<https://www.geonames.org/1790923/>) | Jiangsu / China | `1790923` | GeoNames / Asia/Shanghai |
+| [Wuzhong](<https://www.geonames.org/1790842/>) | Ningxia / China | `1790842` | GeoNames / Asia/Shanghai |
+| [Wuzhou](<https://www.geonames.org/1790840/>) | Guangxi / China | `1790840` | GeoNames / Asia/Shanghai |
+| [Xi’an](<https://www.geonames.org/1790630/>) | Shaanxi / China | `1790630` | GeoNames / Asia/Shanghai |
+| [Xiamen](<https://www.geonames.org/1790645/>) | Fujian / China | `1790645` | GeoNames / Asia/Shanghai |
+| [Xiangtan](<https://www.geonames.org/1790492/>) | Hunan / China | `1790492` | GeoNames / Asia/Shanghai |
+| [Xiangyang](<https://www.geonames.org/1790587/>) | Hubei / China | `1790587` | GeoNames / Asia/Shanghai |
+| [Xianning](<https://www.geonames.org/1790396/>) | Hubei / China | `1790396` | GeoNames / Asia/Shanghai |
+| [Xianyang](<https://www.geonames.org/1790353/>) | Shaanxi / China | `1790353` | GeoNames / Asia/Shanghai |
+| [Xiaogan](<https://www.geonames.org/1790254/>) | Hubei / China | `1790254` | GeoNames / Asia/Shanghai |
+| [Xingtai](<https://www.geonames.org/1788927/>) | Hebei / China | `1788927` | GeoNames / Asia/Shanghai |
+| [Xining](<https://www.geonames.org/1788852/>) | Qinghai / China | `1788852` | GeoNames / Asia/Shanghai |
+| [Xinmin](<https://www.geonames.org/2033675/>) | Liaoning / China | `2033675` | GeoNames / Asia/Shanghai |
+| [Xinxiang](<https://www.geonames.org/1788572/>) | Henan / China | `1788572` | GeoNames / Asia/Shanghai |
+| [Xinyang](<https://www.geonames.org/1788534/>) | Henan / China | `1788534` | GeoNames / Asia/Shanghai |
+| [Xinyi](<https://www.geonames.org/1812057/>) | Guangdong / China | `1812057` | GeoNames / Asia/Shanghai |
+| [Xinyu](<https://www.geonames.org/1788508/>) | Jiangxi / China | `1788508` | GeoNames / Asia/Shanghai |
+| [Xinzhou](<https://www.geonames.org/1788450/>) | Shanxi / China | `1788450` | GeoNames / Asia/Shanghai |
+| [Xuancheng](<https://www.geonames.org/1788081/>) | Anhui / China | `1788081` | GeoNames / Asia/Shanghai |
+| [Xuchang](<https://www.geonames.org/1788046/>) | Henan / China | `1788046` | GeoNames / Asia/Shanghai |
+| [Xuhui](<https://www.geonames.org/1787957/>) | Shanghai / China | `1787957` | GeoNames / Asia/Shanghai |
+| [Xuzhou](<https://www.geonames.org/10630003/>) | Jiangsu / China | `10630003` | GeoNames / Asia/Shanghai |
+| [Ya'an](<https://www.geonames.org/1787816/>) | Sichuan / China | `1787816` | GeoNames / Asia/Shanghai |
+| [Yagry](<https://www.geonames.org/469707/>) | Arkhangelskaya / Russia | `469707` | GeoNames / Europe/Moscow |
+| [Yakutsk](<https://www.geonames.org/2013159/>) | Sakha / Russia | `2013159` | GeoNames / Asia/Yakutsk |
+| [Yamoussoukro](<https://www.geonames.org/2279755/>) | Lacs District / Ivory Coast | `2279755` | GeoNames / Africa/Abidjan |
+| [Yancheng](<https://www.geonames.org/1787746/>) | Jiangsu / China | `1787746` | GeoNames / Asia/Shanghai |
+| [Yangjiang](<https://www.geonames.org/1806408/>) | Guangdong / China | `1806408` | GeoNames / Asia/Shanghai |
+| [Yangon](<https://www.geonames.org/1298824/>) | Myanmar | `1298824` | GeoNames / Asia/Yangon |
+| [Yangpu](<https://www.geonames.org/1787375/>) | Shanghai / China | `1787375` | GeoNames / Asia/Shanghai |
+| [Yangquan](<https://www.geonames.org/1787351/>) | Shanxi / China | `1787351` | GeoNames / Asia/Shanghai |
+| [Yangzhou](<https://www.geonames.org/1787227/>) | Jiangsu / China | `1787227` | GeoNames / Asia/Shanghai |
+| [Yantai](<https://www.geonames.org/1787093/>) | Shandong / China | `1787093` | GeoNames / Asia/Shanghai |
+| [Yaoundé](<https://www.geonames.org/2220957/>) | Centre / Cameroon | `2220957` | GeoNames / Africa/Douala |
+| [Yaren](<https://www.geonames.org/7626461/>) | Yaren District / Nauru | `7626461` | GeoNames / Pacific/Nauru |
+| [Yaroslavl](<https://www.geonames.org/468902/>) | Yaroslavl Oblast / Russia | `468902` | GeoNames / Europe/Moscow |
+| [Yekaterinburg](<https://www.geonames.org/1486209/>) | Sverdlovsk Oblast / Russia | `1486209` | GeoNames / Asia/Yekaterinburg |
+| [Yellowknife](<https://www.geonames.org/6185377/>) | Northwest Territories / Canada | `6185377` | GeoNames / America/Edmonton |
+| [Yemva](<https://www.geonames.org/467525/>) | Komi / Russia | `467525` | GeoNames / Europe/Moscow |
+| [Yerevan](<https://www.geonames.org/616052/>) | Armenia | `616052` | GeoNames / Asia/Yerevan |
+| [Yibin](<https://www.geonames.org/1786770/>) | Sichuan / China | `1786770` | GeoNames / Asia/Shanghai |
+| [Yichang](<https://www.geonames.org/1786764/>) | Hubei / China | `1786764` | GeoNames / Asia/Shanghai |
+| [Yichun](<https://www.geonames.org/1786746/>) | Jiangxi / China | `1786746` | GeoNames / Asia/Shanghai |
+| [Yinchuan](<https://www.geonames.org/1786657/>) | Ningxia / China | `1786657` | GeoNames / Asia/Shanghai |
+| [Yingkou](<https://www.geonames.org/2033370/>) | Liaoning / China | `2033370` | GeoNames / Asia/Shanghai |
+| [Yishui](<https://www.geonames.org/1786455/>) | Shandong / China | `1786455` | GeoNames / Asia/Shanghai |
+| [Yiwu](<https://www.geonames.org/1814870/>) | Zhejiang / China | `1814870` | GeoNames / Asia/Shanghai |
+| [Yixing](<https://www.geonames.org/1786760/>) | Jiangsu / China | `1786760` | GeoNames / Asia/Shanghai |
+| [Ylivieska](<https://www.geonames.org/630768/>) | North Ostrobothnia / Finland | `630768` | GeoNames / Europe/Helsinki |
+| [Ylöjärvi](<https://www.geonames.org/630752/>) | Pirkanmaa / Finland | `630752` | GeoNames / Europe/Helsinki |
+| [Yokohama](<https://www.geonames.org/1848354/>) | Kanagawa / Japan | `1848354` | GeoNames / Asia/Tokyo |
+| [Yongzhou](<https://www.geonames.org/1786217/>) | Hunan / China | `1786217` | GeoNames / Asia/Shanghai |
+| [Yuanping](<https://www.geonames.org/1786060/>) | Shanxi / China | `1786060` | GeoNames / Asia/Shanghai |
+| [Yueyang](<https://www.geonames.org/1927639/>) | Hunan / China | `1927639` | GeoNames / Asia/Shanghai |
+| [Yugorsk](<https://www.geonames.org/1502725/>) | Khanty-Mansia / Russia | `1502725` | GeoNames / Asia/Yekaterinburg |
+| [Yulin](<https://www.geonames.org/1785781/>) | Guangxi / China | `1785781` | GeoNames / Asia/Shanghai |
+| [Yuncheng](<https://www.geonames.org/1785738/>) | Shanxi / China | `1785738` | GeoNames / Asia/Shanghai |
+| [Yunfu](<https://www.geonames.org/1785725/>) | Guangdong / China | `1785725` | GeoNames / Asia/Shanghai |
+| [Zagreb](<https://www.geonames.org/3186886/>) | Croatia | `3186886` | GeoNames / Europe/Zagreb |
+| [Zahedan](<https://www.geonames.org/1159301/>) | Sistan and Baluchestan / Iran | `1159301` | GeoNames / Asia/Tehran |
+| [Zamboanga](<https://www.geonames.org/1679432/>) | Zamboanga Peninsula / Philippines | `1679432` | GeoNames / Asia/Manila |
+| [Zanzibar](<https://www.geonames.org/148730/>) | Zanzibar Urban/West / Tanzania | `148730` | GeoNames / Africa/Dar_es_Salaam |
+| [Zaozhuang](<https://www.geonames.org/1785453/>) | Shandong / China | `1785453` | GeoNames / Asia/Shanghai |
+| [Zapolyarnyy](<https://www.geonames.org/464790/>) | Murmansk / Russia | `464790` | GeoNames / Europe/Moscow |
+| [Zapopan](<https://www.geonames.org/3979770/>) | Jalisco / Mexico | `3979770` | GeoNames / America/Mexico_City |
+| [Zaporizhzhya](<https://www.geonames.org/687700/>) | Zaporizhzhia / Ukraine | `687700` | GeoNames / Europe/Kyiv |
+| [Zaragoza](<https://www.geonames.org/3104324/>) | Aragon / Spain | `3104324` | GeoNames / Europe/Madrid |
+| [Zaria](<https://www.geonames.org/2317765/>) | Kaduna State / Nigeria | `2317765` | GeoNames / Africa/Lagos |
+| [Zarqa](<https://www.geonames.org/250090/>) | Jordan | `250090` | GeoNames / Asia/Amman |
+| [Zhangjiagang](<https://www.geonames.org/1787331/>) | Jiangsu / China | `1787331` | GeoNames / Asia/Shanghai |
+| [Zhangjiakou](<https://www.geonames.org/2033196/>) | Hebei / China | `2033196` | GeoNames / Asia/Shanghai |
+| [Zhangye](<https://www.geonames.org/1785036/>) | Gansu / China | `1785036` | GeoNames / Asia/Shanghai |
+| [Zhangzhou](<https://www.geonames.org/1785018/>) | Fujian / China | `1785018` | GeoNames / Asia/Shanghai |
+| [Zhanjiang](<https://www.geonames.org/1784990/>) | Guangdong / China | `1784990` | GeoNames / Asia/Shanghai |
+| [Zhaoqing](<https://www.geonames.org/1784853/>) | Guangdong / China | `1784853` | GeoNames / Asia/Shanghai |
+| [Zhaotong](<https://www.geonames.org/1784841/>) | Yunnan / China | `1784841` | GeoNames / Asia/Shanghai |
+| [Zhengzhou](<https://www.geonames.org/1784658/>) | Henan / China | `1784658` | GeoNames / Asia/Shanghai |
+| [Zhenjiang](<https://www.geonames.org/1784642/>) | Jiangsu / China | `1784642` | GeoNames / Asia/Shanghai |
+| [Zhongshan](<https://www.geonames.org/6986104/>) | Guangdong / China | `6986104` | GeoNames / Asia/Shanghai |
+| [Zhongwei](<https://www.geonames.org/1784285/>) | Ningxia / China | `1784285` | GeoNames / Asia/Shanghai |
+| [Zhoukou](<https://www.geonames.org/1784130/>) | Henan / China | `1784130` | GeoNames / Asia/Shanghai |
+| [Zhoushan](<https://www.geonames.org/1886762/>) | Zhejiang / China | `1886762` | GeoNames / Asia/Shanghai |
+| [Zhu Cheng City](<https://www.geonames.org/7602670/>) | Shandong / China | `7602670` | GeoNames / Asia/Shanghai |
+| [Zhuanghe](<https://www.geonames.org/1784055/>) | Liaoning / China | `1784055` | GeoNames / Asia/Shanghai |
+| [Zhuhai](<https://www.geonames.org/1790437/>) | Guangdong / China | `1790437` | GeoNames / Asia/Shanghai |
+| [Zhumadian](<https://www.geonames.org/1783873/>) | Henan / China | `1783873` | GeoNames / Asia/Shanghai |
+| [Zhuzhou](<https://www.geonames.org/1783763/>) | Hunan / China | `1783763` | GeoNames / Asia/Shanghai |
+| [Zibo](<https://www.geonames.org/1785286/>) | Shandong / China | `1785286` | GeoNames / Asia/Shanghai |
+| [Zigong](<https://www.geonames.org/1783745/>) | Sichuan / China | `1783745` | GeoNames / Asia/Shanghai |
+| [Ziyang](<https://www.geonames.org/1783683/>) | Sichuan / China | `1783683` | GeoNames / Asia/Shanghai |
+| [Zoucheng](<https://www.geonames.org/1783633/>) | Shandong / China | `1783633` | GeoNames / Asia/Shanghai |
+| [Zunyi](<https://www.geonames.org/1783621/>) | Guizhou / China | `1783621` | GeoNames / Asia/Shanghai |
+
+## DIGITAL ACCESS
+
+Trace changes from fixed phones to mobile and broadband and compare internet use by sex
+
+**ARCHIVE · 214 choices** · `kind = "digital_access"` · `place = "CHL"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/IT.NET.BBND>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| American Samoa | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Aruba | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bermuda | North America | `BMU` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| British Virgin Islands | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Cayman Islands | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cuba | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| Curacao | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominica | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Eritrea | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Faroe Islands | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| French Polynesia | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Gibraltar | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Greenland | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guam | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Dem. People's Rep. | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kosovo | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Liechtenstein | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Macao SAR, China | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Monaco | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Caledonia | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Northern Mariana Islands | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Puerto Rico (US) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| San Marino | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Sint Maarten (Dutch part) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Turks and Caicos Islands | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| Virgin Islands (U.S.) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
 ## EARTHQUAKE RUPTURE REPLAY
 
 USGS finite-fault models and first-week earthquake catalogs from around the world
@@ -2822,6 +5155,228 @@ Compare employment, labor participation and modeled unemployment across economie
 | [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
 | [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
 
+## ENERGY BALANCE
+
+Track energy dependence, energy use per person and power losses
+
+**ARCHIVE · 209 choices** · `kind = "energy_balance"` · `place = "FRA"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/EG.IMP.CONS.ZS>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| American Samoa | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Aruba | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| British Virgin Islands | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Cayman Islands | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cuba | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| Curacao | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominica | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Eritrea | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Faroe Islands | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| French Polynesia | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Gibraltar | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Greenland | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guam | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Dem. People's Rep. | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kosovo | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Caledonia | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Puerto Rico (US) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Sint Maarten (Dutch part) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Martin (French part) | Latin America & Caribbean | `MAF` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Turks and Caicos Islands | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| Virgin Islands (U.S.) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
 ## ENERGY MIX
 
 Compare renewable energy use, sources of electricity and consumption per person
@@ -3063,6 +5618,230 @@ Weekly fuel ethanol output and ending stocks for the US and five supply district
 | [Gulf Coast / PADD 3](<https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=W_EPOOXE_YOP_R30_MBBLD>) | United States | `padd3` | EIA / weekly ethanol / 2024-25 |
 | [Rocky Mountain / PADD 4](<https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=W_EPOOXE_YOP_R40_MBBLD>) | United States | `padd4` | EIA / weekly ethanol / 2024-25 |
 | [West Coast / PADD 5](<https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=PET&s=W_EPOOXE_YOP_R50_MBBLD>) | United States | `padd5` | EIA / weekly ethanol / 2024-25 |
+
+## FARM INPUTS
+
+Explore fertilizer use, irrigation, cereal area, harvests and livestock production
+
+**ARCHIVE · 211 choices** · `kind = "farm_inputs"` · `place = "ARG"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/AG.CON.FERT.ZS>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| American Samoa | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Aruba | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bermuda | North America | `BMU` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| British Virgin Islands | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Cayman Islands | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Channel Islands | Europe & Central Asia | `CHI` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cuba | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominica | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Eritrea | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Faroe Islands | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| French Polynesia | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Greenland | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guam | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Isle of Man | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Dem. People's Rep. | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Liechtenstein | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Macao SAR, China | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Caledonia | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Northern Mariana Islands | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Puerto Rico (US) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| San Marino | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Turks and Caicos Islands | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| Virgin Islands (U.S.) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
 
 ## FAULT GEOMETRY
 
@@ -3327,6 +6106,49 @@ Compare capture and farmed fisheries production and marine protection by economy
 | [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
 | [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
 | [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## FREIGHT MODES
+
+Compare the shares of inland freight distance moved by road, rail and water
+
+**ARCHIVE · 30 choices** · `kind = "freight_modes"` · `place = "NL"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/tran_hv_frmod/default/table?lang=en>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Netherlands | Europe / NL | `NL` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Austria | Europe / AT | `AT` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Belgium | Europe / BE | `BE` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Bulgaria | Europe / BG | `BG` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Croatia | Europe / HR | `HR` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Cyprus | Europe / CY | `CY` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Czechia | Europe / CZ | `CZ` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Denmark | Europe / DK | `DK` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Estonia | Europe / EE | `EE` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Finland | Europe / FI | `FI` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| France | Europe / FR | `FR` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Germany | Europe / DE | `DE` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Greece | Europe / EL | `EL` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Hungary | Europe / HU | `HU` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Ireland | Europe / IE | `IE` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Italy | Europe / IT | `IT` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Latvia | Europe / LV | `LV` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Lithuania | Europe / LT | `LT` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Luxembourg | Europe / LU | `LU` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Malta | Europe / MT | `MT` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Norway | Europe / NO | `NO` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Poland | Europe / PL | `PL` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Portugal | Europe / PT | `PT` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Romania | Europe / RO | `RO` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Slovakia | Europe / SK | `SK` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Slovenia | Europe / SI | `SI` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Spain | Europe / ES | `ES` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Sweden | Europe / SE | `SE` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Switzerland | Europe / CH | `CH` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| United Kingdom | Europe / UK | `UK` | Eurostat / European Union / tran_hv_frmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
 
 ## FRESHWATER USE
 
@@ -5117,6 +7939,475 @@ Select the nationwide group, a state or one station. Each reports hourly ambient
 | Wünschensuhl | Thüringen, Germany | `DEZ2886` |
 | Hong Kong | China | `hk` |
 
+## GLACIER BALANCE
+
+Follow winter gains, summer losses and reported net change through hydrological years
+
+**ARCHIVE · 248 choices** · `kind = "glacier_balance"` · `place = "wgms-2660"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://doi.org/10.5904/wgms-fog-2026-02-10>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Claridenfirn | CH / Central Europe | `wgms-2660` | WGMS / 2660 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Silvretta | CH / Central Europe | `wgms-408` | WGMS / 408 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Storglaciaeren | SE / Scandinavia | `wgms-332` | WGMS / 332 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Taku | US / Alaska | `wgms-124` | WGMS / 124 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Storbreen | NO / Scandinavia | `wgms-302` | WGMS / 302 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Sarenne | FR / Central Europe | `wgms-357` | WGMS / 357 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Stubacher Sonnblick K. | AT / Central Europe | `wgms-573` | WGMS / 573 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Hintereis F. | AT / Central Europe | `wgms-491` | WGMS / 491 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Kesselwand F. | AT / Central Europe | `wgms-507` | WGMS / 507 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Lemon Creek | US / Alaska | `wgms-3334` | WGMS / 3334 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| South Cascade | US / Western Canada Usa | `wgms-205` | WGMS / 205 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Allalin | CH / Central Europe | `wgms-394` | WGMS / 394 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Hohlaub | CH / Central Europe | `wgms-3332` | WGMS / 3332 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Schwarzberg | CH / Central Europe | `wgms-395` | WGMS / 395 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Saint Sorlin | FR / Central Europe | `wgms-356` | WGMS / 356 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Ts.Tuyuksuyskiy | KZ / Central Asia | `wgms-817` | WGMS / 817 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Meighen Ice Cap | CA / Arctic Canada North | `wgms-16` | WGMS / 16 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Grosser Aletsch | CH / Central Europe | `wgms-360` | WGMS / 360 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Devon Ice Cap Nw | CA / Arctic Canada North | `wgms-39` | WGMS / 39 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Gries | CH / Central Europe | `wgms-359` | WGMS / 359 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Graasubreen | NO / Scandinavia | `wgms-299` | WGMS / 299 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Hellstugubreen | NO / Scandinavia | `wgms-300` | WGMS / 300 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Nigardsbreen | NO / Scandinavia | `wgms-290` | WGMS / 290 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Melville South Ice Cap | CA / Arctic Canada North | `wgms-3690` | WGMS / 3690 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| White | CA / Arctic Canada North | `wgms-0` | WGMS / 0 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Aalfotbreen | NO / Scandinavia | `wgms-317` | WGMS / 317 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Rembesdalskaaka | NO / Scandinavia | `wgms-2296` | WGMS / 2296 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Vernagt F. | AT / Central Europe | `wgms-489` | WGMS / 489 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Peyto | CA / Western Canada Usa | `wgms-57` | WGMS / 57 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Place | CA / Western Canada Usa | `wgms-41` | WGMS / 41 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Gulkana | US / Alaska | `wgms-90` | WGMS / 90 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Wolverine | US / Alaska | `wgms-94` | WGMS / 94 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Gietro | CH / Central Europe | `wgms-367` | WGMS / 367 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Careser | IT / Central Europe | `wgms-635` | WGMS / 635 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Austre Broeggerbreen | SJ / Svalbard Jan Mayen | `wgms-292` | WGMS / 292 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Djankuat | RU / Caucasus Middle East | `wgms-726` | WGMS / 726 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Midtre Lovenbreen | SJ / Svalbard Jan Mayen | `wgms-291` | WGMS / 291 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Engabreen | NO / Scandinavia | `wgms-298` | WGMS / 298 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Urumqi Glacier No. 1 | CN / Central Asia | `wgms-853` | WGMS / 853 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Hamaguri Yuki | JP / North Asia | `wgms-897` | WGMS / 897 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Kara-Batkak | KG / Central Asia | `wgms-813` | WGMS / 813 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Maliy Aktru | RU / North Asia | `wgms-795` | WGMS / 795 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Echaurren Norte | CL / Southern Andes | `wgms-1344` | WGMS / 1344 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Argentiere | FR / Central Europe | `wgms-354` | WGMS / 354 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Helm | CA / Western Canada Usa | `wgms-45` | WGMS / 45 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Rhone | CH / Central Europe | `wgms-473` | WGMS / 473 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Blue Glacier | US / Western Canada Usa | `wgms-210` | WGMS / 210 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Abramov | KG / Central Asia | `wgms-732` | WGMS / 732 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Leviy Aktru | RU / North Asia | `wgms-794` | WGMS / 794 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Oe. Wurten K. | AT / Central Europe | `wgms-545` | WGMS / 545 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Plattalva | CH / Central Europe | `wgms-420` | WGMS / 420 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Garabashi | RU / Caucasus Middle East | `wgms-761` | WGMS / 761 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Rabots Glaciaer | SE / Scandinavia | `wgms-334` | WGMS / 334 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Columbia (2057) | US / Western Canada Usa | `wgms-76` | WGMS / 76 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Daniels | US / Western Canada Usa | `wgms-83` | WGMS / 83 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Lower Curtis | US / Western Canada Usa | `wgms-77` | WGMS / 77 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Lynch | US / Western Canada Usa | `wgms-81` | WGMS / 81 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Rainbow | US / Western Canada Usa | `wgms-79` | WGMS / 79 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Golubin | KG / Central Asia | `wgms-753` | WGMS / 753 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Ice Worm | US / Western Canada Usa | `wgms-82` | WGMS / 82 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Kessjen-E | CH / Central Europe | `wgms-393` | WGMS / 393 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Hansebreen | NO / Scandinavia | `wgms-322` | WGMS / 322 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Pasterze | AT / Central Europe | `wgms-566` | WGMS / 566 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Kongsvegen | SJ / Svalbard Jan Mayen | `wgms-1456` | WGMS / 1456 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Limmern | CH / Central Europe | `wgms-421` | WGMS / 421 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Urumqi Glacier No. 1 W-Branch | CN / Central Asia | `wgms-1512` | WGMS / 1512 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Hofsjoekull N | IS / Iceland | `wgms-3089` | WGMS / 3089 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Austdalsbreen | NO / Scandinavia | `wgms-321` | WGMS / 321 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Goldberg K. | AT / Central Europe | `wgms-1305` | WGMS / 1305 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Jamtal F. | AT / Central Europe | `wgms-480` | WGMS / 480 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Hofsjoekull E | IS / Iceland | `wgms-3088` | WGMS / 3088 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Riukojietna | SE / Scandinavia | `wgms-342` | WGMS / 342 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Hofsjoekull Sw | IS / Iceland | `wgms-3090` | WGMS / 3090 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Vodopadniy (No.125) | RU / North Asia | `wgms-780` | WGMS / 780 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Easton | US / Western Canada Usa | `wgms-1367` | WGMS / 1367 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Sholes | US / Western Canada Usa | `wgms-3295` | WGMS / 3295 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Yawning | US / Western Canada Usa | `wgms-75` | WGMS / 75 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Urumqi Glacier No. 1 E-Branch | CN / Central Asia | `wgms-1511` | WGMS / 1511 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Langfjordjoekelen | NO / Scandinavia | `wgms-323` | WGMS / 323 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Marmaglaciaeren | SE / Scandinavia | `wgms-1461` | WGMS / 1461 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Baby | CA / Arctic Canada North | `wgms-1` | WGMS / 1 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Basodino | CH / Central Europe | `wgms-463` | WGMS / 463 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Maladeta | ES / Central Europe | `wgms-942` | WGMS / 942 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Eyjabakkajokull | IS / Iceland | `wgms-3069` | WGMS / 3069 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Tungnaarjokull | IS / Iceland | `wgms-3126` | WGMS / 3126 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Ciardoney | IT / Central Europe | `wgms-1264` | WGMS / 1264 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Igli Tuyuksu | KZ / Central Asia | `wgms-816` | WGMS / 816 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Manshuk Mametova | KZ / Central Asia | `wgms-811` | WGMS / 811 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Molodezhniy | KZ / Central Asia | `wgms-812` | WGMS / 812 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Zongo | BO / Low Latitudes | `wgms-26615` | WGMS / 26615 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Bruarjokull | IS / Iceland | `wgms-3067` | WGMS / 3067 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Hansbreen | SJ / Svalbard Jan Mayen | `wgms-306` | WGMS / 306 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Koldukvislarj. | IS / Iceland | `wgms-3096` | WGMS / 3096 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Antizana15Alpha | EC / Low Latitudes | `wgms-1624` | WGMS / 1624 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Gebroulaz | FR / Central Europe | `wgms-352` | WGMS / 352 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Fontana Bianca / Weissbrunnf. | IT / Central Europe | `wgms-1507` | WGMS / 1507 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Yanamarey | PE / Low Latitudes | `wgms-226` | WGMS / 226 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Waldemarbreen | SJ / Svalbard Jan Mayen | `wgms-2307` | WGMS / 2307 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Mittivakkat | GL / Greenland Periphery | `wgms-1629` | WGMS / 1629 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Pendente (Vedr.) / Hangenderf. | IT / Central Europe | `wgms-675` | WGMS / 675 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Foss | US / Western Canada Usa | `wgms-84` | WGMS / 84 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Corbassiere | CH / Central Europe | `wgms-366` | WGMS / 366 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Langjokull Ice Cap | IS / Iceland | `wgms-3660` | WGMS / 3660 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Dyngjujokull | IS / Iceland | `wgms-3068` | WGMS / 3068 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Kleinfleiss K. | AT / Central Europe | `wgms-547` | WGMS / 547 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Calderone | IT / Central Europe | `wgms-1107` | WGMS / 1107 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Bahia Del Diablo | AQ / Subantarctic Antarctic Islands | `wgms-2665` | WGMS / 2665 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Grand Etret | IT / Central Europe | `wgms-1238` | WGMS / 1238 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Martial Este | AR / Southern Andes | `wgms-2000` | WGMS / 2000 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Kozelskiy | RU / North Asia | `wgms-790` | WGMS / 790 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Hurd | AQ / Subantarctic Antarctic Islands | `wgms-3367` | WGMS / 3367 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Johnsons | AQ / Subantarctic Antarctic Islands | `wgms-3366` | WGMS / 3366 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Piloto Este | AR / Southern Andes | `wgms-3589` | WGMS / 3589 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Sentinel | CA / Western Canada Usa | `wgms-44` | WGMS / 44 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Ossoue | FR / Central Europe | `wgms-2867` | WGMS / 2867 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Malavalle (Vedr. Di) / Uebeltalf. | IT / Central Europe | `wgms-672` | WGMS / 672 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Shumskiy | KZ / Central Asia | `wgms-797` | WGMS / 797 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Igan | RU / North Asia | `wgms-730` | WGMS / 730 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Obruchev | RU / North Asia | `wgms-729` | WGMS / 729 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Irenebreen | SJ / Svalbard Jan Mayen | `wgms-2669` | WGMS / 2669 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Noisy Creek | US / Western Canada Usa | `wgms-1666` | WGMS / 1666 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| North Klawatti | US / Western Canada Usa | `wgms-1664` | WGMS / 1664 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Silver | US / Western Canada Usa | `wgms-1665` | WGMS / 1665 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Ward H. I. Rise | CA / Arctic Canada North | `wgms-53` | WGMS / 53 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Chhota Shigri | IN / South Asia West | `wgms-2921` | WGMS / 2921 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| La Mare (Southern Branch) | IT / Central Europe | `wgms-636` | WGMS / 636 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Sandalee | US / Western Canada Usa | `wgms-1667` | WGMS / 1667 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Charquini Sur | BO / Low Latitudes | `wgms-2667` | WGMS / 2667 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Xiao Dongkzmadi | CN / Central Asia | `wgms-1510` | WGMS / 1510 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Lunga (Vedretta) / Langenf. | IT / Central Europe | `wgms-661` | WGMS / 661 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Lewis | KE / Low Latitudes | `wgms-695` | WGMS / 695 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Findelen | CH / Central Europe | `wgms-389` | WGMS / 389 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Timorion | IT / Central Europe | `wgms-1282` | WGMS / 1282 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Brewster | NZ / New Zealand | `wgms-1597` | WGMS / 1597 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Artesonraju | PE / Low Latitudes | `wgms-35232` | WGMS / 35232 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Sperry | US / Western Canada Usa | `wgms-218` | WGMS / 218 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Commonwealth | AQ / Antarctic Mainland | `wgms-878` | WGMS / 878 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Howard | AQ / Antarctic Mainland | `wgms-3973` | WGMS / 3973 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Batysh Sook/Syek Zapadniy | KG / Central Asia | `wgms-781` | WGMS / 781 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Tarfalaglaciaeren | SE / Scandinavia | `wgms-326` | WGMS / 326 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Aldegondabreen | SJ / Svalbard Jan Mayen | `wgms-3470` | WGMS / 3470 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Hallstaetter G. | AT / Central Europe | `wgms-535` | WGMS / 535 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Zettalunitz/Mullwitz K. | AT / Central Europe | `wgms-578` | WGMS / 578 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Adler | CH / Central Europe | `wgms-3801` | WGMS / 3801 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Parlung No. 94 | CN / South Asia East | `wgms-3987` | WGMS / 3987 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Sforzellina | IT / Central Europe | `wgms-667` | WGMS / 667 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Conejeras | CO / Low Latitudes | `wgms-2721` | WGMS / 2721 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Freya | GL / Greenland Periphery | `wgms-3350` | WGMS / 3350 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Graafjellsbrea | NO / Scandinavia | `wgms-1320` | WGMS / 1320 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Austre Lovenbreen | SJ / Svalbard Jan Mayen | `wgms-3812` | WGMS / 3812 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Finsterwalderbreen | SJ / Svalbard Jan Mayen | `wgms-3486` | WGMS / 3486 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Voeringbreen | SJ / Svalbard Jan Mayen | `wgms-3912` | WGMS / 3912 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Werenskioldbreen | SJ / Svalbard Jan Mayen | `wgms-305` | WGMS / 305 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Filleck K. | AT / Central Europe | `wgms-476` | WGMS / 476 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Chacaltaya | BO / Low Latitudes | `wgms-1505` | WGMS / 1505 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Ries Occ. (Vedr. Di) / Rieserf. Westl. | IT / Central Europe | `wgms-645` | WGMS / 645 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Breidablikkbrea | NO / Scandinavia | `wgms-2671` | WGMS / 2671 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Mera | NP / South Asia East | `wgms-3996` | WGMS / 3996 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Groenfjord W | SJ / Svalbard Jan Mayen | `wgms-3946` | WGMS / 3946 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Brown Superior | AR / Southern Andes | `wgms-3903` | WGMS / 3903 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Conconta Norte | AR / Southern Andes | `wgms-3902` | WGMS / 3902 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Plaine Morte, Glacier De La | CH / Central Europe | `wgms-4630` | WGMS / 4630 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Tsanfleuron | CH / Central Europe | `wgms-371` | WGMS / 371 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Mocho Choshuenco Se | CL / Southern Andes | `wgms-3972` | WGMS / 3972 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Campo Sett. | IT / Central Europe | `wgms-1106` | WGMS / 1106 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Sary-Tor | KG / Central Asia | `wgms-805` | WGMS / 805 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Marukhskiy | RU / Caucasus Middle East | `wgms-727` | WGMS / 727 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Kronebreen | SJ / Svalbard Jan Mayen | `wgms-3504` | WGMS / 3504 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Pizol | CH / Central Europe | `wgms-417` | WGMS / 417 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Qiyi | CN / Central Asia | `wgms-856` | WGMS / 856 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Ritacuba Blanco | CO / Low Latitudes | `wgms-2763` | WGMS / 2763 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Dokriani | IN / South Asia East | `wgms-3454` | WGMS / 3454 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Lupo | IT / Central Europe | `wgms-1138` | WGMS / 1138 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Glacier No. 354 (Akshiyrak) | KG / Central Asia | `wgms-3889` | WGMS / 3889 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Mayakovskiy | KZ / Central Asia | `wgms-808` | WGMS / 808 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Ordzhonikidze | KZ / Central Asia | `wgms-809` | WGMS / 809 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Partizan | KZ / Central Asia | `wgms-807` | WGMS / 807 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Visyachiy-1-2 | KZ / Central Asia | `wgms-806` | WGMS / 806 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Zoya Kosmodemyanskaya | KZ / Central Asia | `wgms-810` | WGMS / 810 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Pokalde | NP / South Asia East | `wgms-3997` | WGMS / 3997 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Rolleston | NZ / New Zealand | `wgms-1538` | WGMS / 1538 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Bezengi | RU / Caucasus Middle East | `wgms-703` | WGMS / 703 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Koryto | RU / North Asia | `wgms-791` | WGMS / 791 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Nordenskioeldbreen | SJ / Svalbard Jan Mayen | `wgms-3479` | WGMS / 3479 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Eliot | US / Western Canada Usa | `wgms-3919` | WGMS / 3919 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| De Los Tres | AR / Southern Andes | `wgms-1675` | WGMS / 1675 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Sex Rouge | CH / Central Europe | `wgms-454` | WGMS / 454 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Suretta Meridionale | IT / Central Europe | `wgms-2488` | WGMS / 2488 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| West Changri Nup | NP / South Asia East | `wgms-10401` | WGMS / 10401 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Yala | NP / South Asia East | `wgms-912` | WGMS / 912 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Kayarta | RU / Caucasus Middle East | `wgms-10495` | WGMS / 10495 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Lyman | US / Western Canada Usa | `wgms-3340` | WGMS / 3340 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Venediger K. | AT / Central Europe | `wgms-10460` | WGMS / 10460 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Murtel Vadret Dal | CH / Central Europe | `wgms-4339` | WGMS / 4339 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Naimona Nyi | CN / South Asia East | `wgms-3991` | WGMS / 3991 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Buba | GE / Caucasus Middle East | `wgms-4561` | WGMS / 4561 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Qaanaaq Ice Cap | GL / Greenland Periphery | `wgms-4575` | WGMS / 4575 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Qassinnguit Sermiat | GL / Greenland Periphery | `wgms-4566` | WGMS / 4566 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Shaune Garang | IN / South Asia West | `wgms-1048` | WGMS / 1048 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Muravlev | KZ / Central Asia | `wgms-796` | WGMS / 796 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Svartisheibreen | NO / Scandinavia | `wgms-320` | WGMS / 320 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| No.31 | RU / North Asia | `wgms-3534` | WGMS / 3534 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Groenfjord E | SJ / Svalbard Jan Mayen | `wgms-24784` | WGMS / 24784 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Mccall | US / Alaska | `wgms-1388` | WGMS / 1388 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Los Amarillos | AR / Southern Andes | `wgms-3904` | WGMS / 3904 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Seekarles F. | AT / Central Europe | `wgms-10459` | WGMS / 10459 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Sankt Anna | CH / Central Europe | `wgms-432` | WGMS / 432 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Amarillo | CL / Southern Andes | `wgms-3905` | WGMS / 3905 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Guanaco | CL / Southern Andes | `wgms-3983` | WGMS / 3983 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Meikuang | CN / Central Asia | `wgms-3955` | WGMS / 3955 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Tre La Tete | FR / Central Europe | `wgms-1314` | WGMS / 1314 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Rikha Samba | NP / South Asia East | `wgms-1516` | WGMS / 1516 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Bogerbreen | SJ / Svalbard Jan Mayen | `wgms-3914` | WGMS / 3914 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Emmons | US / Western Canada Usa | `wgms-203` | WGMS / 203 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Agua Negra | AR / Southern Andes | `wgms-4532` | WGMS / 4532 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Athabasca | CA / Western Canada Usa | `wgms-7` | WGMS / 7 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Muztag Ata (Glacier No. 15) | CN / Central Asia | `wgms-3992` | WGMS / 3992 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Mer De Glace | FR / Central Europe | `wgms-353` | WGMS / 353 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Chorabari | IN / South Asia East | `wgms-18692` | WGMS / 18692 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Hamtah | IN / South Asia West | `wgms-3044` | WGMS / 3044 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Glacier No. 599 (Kjungei Ala-Too) | KG / Central Asia | `wgms-10402` | WGMS / 10402 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Austre Okstindbreen | NO / Scandinavia | `wgms-324` | WGMS / 324 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Blomstoelskardsbreen | NO / Scandinavia | `wgms-3339` | WGMS / 3339 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Store Supphellebreen | NO / Scandinavia | `wgms-287` | WGMS / 287 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Svelgjabreen | NO / Scandinavia | `wgms-3343` | WGMS / 3343 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Trollbergdalsbreen | NO / Scandinavia | `wgms-316` | WGMS / 316 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Praviy Aktru | RU / North Asia | `wgms-831` | WGMS / 831 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Tseya | RU / Caucasus Middle East | `wgms-704` | WGMS / 704 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Karsojietna | SE / Scandinavia | `wgms-330` | WGMS / 330 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Bertilbreen | SJ / Svalbard Jan Mayen | `wgms-3755` | WGMS / 3755 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Eklutna | US / Alaska | `wgms-85` | WGMS / 85 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Nisqually | US / Western Canada Usa | `wgms-201` | WGMS / 201 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Alerce | AR / Southern Andes | `wgms-1346` | WGMS / 1346 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Hochkoenig | AT / Central Europe | `wgms-3993` | WGMS / 3993 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Barnes Ice Cap South Dome N Slope | CA / Arctic Canada South | `wgms-38` | WGMS / 38 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Ram River | CA / Western Canada Usa | `wgms-1394` | WGMS / 1394 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Sykora | CA / Western Canada Usa | `wgms-59` | WGMS / 59 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Woolsey | CA / Western Canada Usa | `wgms-1402` | WGMS / 1402 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Zavisha | CA / Western Canada Usa | `wgms-46` | WGMS / 46 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Batal | IN / South Asia West | `wgms-7182` | WGMS / 7182 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Naradu | IN / South Asia West | `wgms-17220` | WGMS / 17220 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Sutri Dhaka | IN / South Asia West | `wgms-10476` | WGMS / 10476 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Bordu | KG / Central Asia | `wgms-829` | WGMS / 829 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Rundvassbreen | NO / Scandinavia | `wgms-2670` | WGMS / 2670 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Storglombreen | NO / Scandinavia | `wgms-297` | WGMS / 297 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Storsteinsfjellbreen | NO / Scandinavia | `wgms-1329` | WGMS / 1329 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Vavilov Ice Cap (No. 104) | RU / Russian Arctic | `wgms-707` | WGMS / 707 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+| Spider | US / Western Canada Usa | `wgms-3941` | WGMS / 3941 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
+
+## GOODS TRADE
+
+Explore the composition of merchandise exports and imports by product group
+
+**ARCHIVE · 195 choices** · `kind = "goods_trade"` · `place = "MYS"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Aruba | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bermuda | North America | `BMU` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Cayman Islands | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cuba | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominica | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Eritrea | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Faroe Islands | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| French Polynesia | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Greenland | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Macao SAR, China | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Caledonia | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Turks and Caicos Islands | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
 ## GPS DISPLACEMENT REPLAY
 
 Daily east, north and vertical GPS station displacements across North America in 1999
@@ -5346,6 +8637,1366 @@ Trace the same week of output and storage in Britain, Germany and twelve French 
 | [Germany / output](<https://www.smard.de/home/downloadcenter/download-marktdaten/>) | July 2025 | `de` | Bundesnetzagentur / SMARD / 14-20 July 2025. Energy per 15 minutes. Other pages may report MW or shares. |
 
 [grid_week-2]: <https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-regional-cons-def/exports/json?where=date_heure%20%3E%3D%20date'2025-07-14T00%3A00%3A00Z'%20AND%20date_heure%20%3C%20date'2025-07-21T00%3A00%3A00Z'>
+
+## GROUNDWATER
+
+Explore approved daily depths sampled on the first day of each month at US wells
+
+**ARCHIVE · 1034 choices** · `kind = "groundwater"` · `place = "USGS-333204087324601"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Well (TW5 DRY BRANCH WELL) Tuscaloosa Cnty AL](<https://waterdata.usgs.gov/monitoring-location/USGS-333204087324601/>) | Alabama / US | `USGS-333204087324601` | USGS / USGS-333204087324601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Well COVINGTON COUNTY WELL 1 Covington Cnty](<https://waterdata.usgs.gov/monitoring-location/USGS-311319086153601/>) | Alabama / US | `USGS-311319086153601` | USGS / USGS-311319086153601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Well K 107 MTG-3 Montgomery County Al](<https://waterdata.usgs.gov/monitoring-location/USGS-322047086214301/>) | Alabama / US | `USGS-322047086214301` | USGS / USGS-322047086214301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Well LAW 3 342718087285601 Lawrence Cnty AL](<https://waterdata.usgs.gov/monitoring-location/USGS-342718087285601/>) | Alabama / US | `USGS-342718087285601` | USGS / USGS-342718087285601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Well NAWQA LUSCR1-9 Macon Cnty AL](<https://waterdata.usgs.gov/monitoring-location/USGS-322500085551201/>) | Alabama / US | `USGS-322500085551201` | USGS / USGS-322500085551201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Well ww 13 302416087505501 Baldwin Cnty AL](<https://waterdata.usgs.gov/monitoring-location/USGS-302416087505501/>) | Alabama / US | `USGS-302416087505501` | USGS / USGS-302416087505501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CD04006618CBCA3 019](<https://waterdata.usgs.gov/monitoring-location/USGS-582359134352103/>) | Alaska / US | `USGS-582359134352103` | USGS / USGS-582359134352103 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SB01400223BCCD1 003 KB-6](<https://waterdata.usgs.gov/monitoring-location/USGS-611725149335401/>) | Alaska / US | `USGS-611725149335401` | USGS / USGS-611725149335401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [04 074-08.95X02.95 \[BMOB-6\]](<https://waterdata.usgs.gov/monitoring-location/USGS-361225110240701/>) | Arizona / US | `USGS-361225110240701` | USGS / USGS-361225110240701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [04 075-00.61X16.21 \[BMOB-5\]](<https://waterdata.usgs.gov/monitoring-location/USGS-360055110304001/>) | Arizona / US | `USGS-360055110304001` | USGS / USGS-360055110304001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [05 144-10.70X05.71 (2) \[OW-3A (Shallow)\]](<https://waterdata.usgs.gov/monitoring-location/USGS-350959110562303/>) | Arizona / US | `USGS-350959110562303` | USGS / USGS-350959110562303 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [05 145-02.25X03.18 \[OW-2B\]](<https://waterdata.usgs.gov/monitoring-location/USGS-351214111022101/>) | Arizona / US | `USGS-351214111022101` | USGS / USGS-351214111022101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [05 145-05.92x05.31 \[OW-1\]](<https://waterdata.usgs.gov/monitoring-location/USGS-351022111061801/>) | Arizona / US | `USGS-351022111061801` | USGS / USGS-351022111061801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [A-15-03 04ABA1 \[Cottonwood ALP25\]](<https://waterdata.usgs.gov/monitoring-location/AZ014-344354112014901/>) | Arizona / US | `AZ014-344354112014901` | USGS / AZ014-344354112014901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [A-18-15 28AAD1 \[Winslow T Well\]](<https://waterdata.usgs.gov/monitoring-location/USGS-345603110450301/>) | Arizona / US | `USGS-345603110450301` | USGS / USGS-345603110450301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [A-19-16 36DDB \[Winslow I-40 Well\]](<https://waterdata.usgs.gov/monitoring-location/USGS-350002110355501/>) | Arizona / US | `USGS-350002110355501` | USGS / USGS-350002110355501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [A-29-03 20CBA1 \[PINYON PLAIN MINE PERCHED GW WELL\]](<https://waterdata.usgs.gov/monitoring-location/USGS-355254112054901/>) | Arizona / US | `USGS-355254112054901` | USGS / USGS-355254112054901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [B-02-22 16BBA1](<https://waterdata.usgs.gov/monitoring-location/USGS-333117114322801/>) | Arizona / US | `USGS-333117114322801` | USGS / USGS-333117114322801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [B-40-04 06AAC1 \[Kaibab-Paiute Well\]](<https://waterdata.usgs.gov/monitoring-location/USGS-365403112452801/>) | Arizona / US | `USGS-365403112452801` | USGS / USGS-365403112452801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [B-40-04 17ACC \[PISP NPS Monitoring Well\]](<https://waterdata.usgs.gov/monitoring-location/USGS-365236112442501/>) | Arizona / US | `USGS-365236112442501` | USGS / USGS-365236112442501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [B-41-04 19CDC UNSURV \[PVC Well\]](<https://waterdata.usgs.gov/monitoring-location/USGS-365602112460201/>) | Arizona / US | `USGS-365602112460201` | USGS / USGS-365602112460201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [C-09-21 10ABC1 \[FORTUNA WASH WELL\]](<https://waterdata.usgs.gov/monitoring-location/USGS-324003114235701/>) | Arizona / US | `USGS-324003114235701` | USGS / USGS-324003114235701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-07-01 10CBC2 \[Vekol\]](<https://waterdata.usgs.gov/monitoring-location/USGS-324953112151401/>) | Arizona / US | `USGS-324953112151401` | USGS / USGS-324953112151401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-12-10 33DDD \[AF-17\]](<https://waterdata.usgs.gov/monitoring-location/USGS-322009111191801/>) | Arizona / US | `USGS-322009111191801` | USGS / USGS-322009111191801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-12-11 33BBC \[TA-32\]](<https://waterdata.usgs.gov/monitoring-location/USGS-322057111134801/>) | Arizona / US | `USGS-322057111134801` | USGS / USGS-322057111134801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-14-11 34CCC \[AV-025 A\]](<https://waterdata.usgs.gov/monitoring-location/USGS-320944111125701/>) | Arizona / US | `USGS-320944111125701` | USGS / USGS-320944111125701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-14-14 23CBA \[D-061 A\]](<https://waterdata.usgs.gov/monitoring-location/USGS-321142110530301/>) | Arizona / US | `USGS-321142110530301` | USGS / USGS-321142110530301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-14-14 29CBC \[B-076 A\]](<https://waterdata.usgs.gov/monitoring-location/USGS-321058110563301/>) | Arizona / US | `USGS-321058110563301` | USGS / USGS-321058110563301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-15-14 09BAC \[WR-53\]](<https://waterdata.usgs.gov/monitoring-location/USGS-320845110551201/>) | Arizona / US | `USGS-320845110551201` | USGS / USGS-320845110551201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-20-21 14BCC1 \[BOQSUS\]](<https://waterdata.usgs.gov/monitoring-location/USGS-314144110104701/>) | Arizona / US | `USGS-314144110104701` | USGS / USGS-314144110104701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-20-21 14BCC2 \[BOQSUD\]](<https://waterdata.usgs.gov/monitoring-location/USGS-314144110104702/>) | Arizona / US | `USGS-314144110104702` | USGS / USGS-314144110104702 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-21-21 13BAB1 \[MOSLNS\]](<https://waterdata.usgs.gov/monitoring-location/USGS-313643110100101/>) | Arizona / US | `USGS-313643110100101` | USGS / USGS-313643110100101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-21-21 13BAB2 \[MOSLND\]](<https://waterdata.usgs.gov/monitoring-location/USGS-313643110100102/>) | Arizona / US | `USGS-313643110100102` | USGS / USGS-313643110100102 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-22-22 06AAA3 \[LSP-3\]](<https://waterdata.usgs.gov/monitoring-location/USGS-313312110082502/>) | Arizona / US | `USGS-313312110082502` | USGS / USGS-313312110082502 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-22-22 06AAA5 \[LSP-5\]](<https://waterdata.usgs.gov/monitoring-location/USGS-313312110082303/>) | Arizona / US | `USGS-313312110082303` | USGS / USGS-313312110082303 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-22-22 06AAA6 \[LSP-1\]](<https://waterdata.usgs.gov/monitoring-location/USGS-313312110082302/>) | Arizona / US | `USGS-313312110082302` | USGS / USGS-313312110082302 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-22-22 06AAA7 \[LSP-2\]](<https://waterdata.usgs.gov/monitoring-location/USGS-313312110082501/>) | Arizona / US | `USGS-313312110082501` | USGS / USGS-313312110082501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-22-22 17ACC3 \[COTBLM\]](<https://waterdata.usgs.gov/monitoring-location/USGS-313105110074501/>) | Arizona / US | `USGS-313105110074501` | USGS / USGS-313105110074501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-22-22 28CAA2 \[HUN-LO\]](<https://waterdata.usgs.gov/monitoring-location/USGS-312900110071001/>) | Arizona / US | `USGS-312900110071001` | USGS / USGS-312900110071001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-23-22 09ACD1 \[HERSUS\]](<https://waterdata.usgs.gov/monitoring-location/USGS-312642110063701/>) | Arizona / US | `USGS-312642110063701` | USGS / USGS-312642110063701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-23-22 09ACD2 \[HERSUD\]](<https://waterdata.usgs.gov/monitoring-location/USGS-312642110063702/>) | Arizona / US | `USGS-312642110063702` | USGS / USGS-312642110063702 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-24-21 17BCB3 \[Baumkirchner 3\]](<https://waterdata.usgs.gov/monitoring-location/USGS-312044110141901/>) | Arizona / US | `USGS-312044110141901` | USGS / USGS-312044110141901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-24-22 04CBC1 \[PALUWS\]](<https://waterdata.usgs.gov/monitoring-location/USGS-312214110071601/>) | Arizona / US | `USGS-312214110071601` | USGS / USGS-312214110071601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-24-22 04CBC2 \[PALUWD\]](<https://waterdata.usgs.gov/monitoring-location/USGS-312214110071602/>) | Arizona / US | `USGS-312214110071602` | USGS / USGS-312214110071602 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [01S26W29DCC1 Oden Forest](<https://waterdata.usgs.gov/monitoring-location/USGS-343726093481801/>) | Arkansas / US | `USGS-343726093481801` | USGS / USGS-343726093481801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [02N06W22BCC1 near Hazen](<https://waterdata.usgs.gov/monitoring-location/USGS-344653091382701/>) | Arkansas / US | `USGS-344653091382701` | USGS / USGS-344653091382701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [02N06W24CAA2 at Hazen S](<https://waterdata.usgs.gov/monitoring-location/USGS-344651091355102/>) | Arkansas / US | `USGS-344651091355102` | USGS / USGS-344651091355102 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [02S03E15ACD1 near Barton](<https://waterdata.usgs.gov/monitoring-location/USGS-343108090462601/>) | Arkansas / US | `USGS-343108090462601` | USGS / USGS-343108090462601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [03N08W32ABB1 UAPB Lonoke](<https://waterdata.usgs.gov/monitoring-location/USGS-345057091525601/>) | Arkansas / US | `USGS-345057091525601` | USGS / USGS-345057091525601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [07N13W21BAD1 at Greenbri](<https://waterdata.usgs.gov/monitoring-location/USGS-351354092232401/>) | Arkansas / US | `USGS-351354092232401` | USGS / USGS-351354092232401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09N07E21BBB1 near Heafer](<https://waterdata.usgs.gov/monitoring-location/USGS-352341090213101/>) | Arkansas / US | `USGS-352341090213101` | USGS / USGS-352341090213101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09S02W26DDC1 near Watson](<https://waterdata.usgs.gov/monitoring-location/USGS-335258091152301/>) | Arkansas / US | `USGS-335258091152301` | USGS / USGS-335258091152301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10N02E34BBB1 near Fisher](<https://waterdata.usgs.gov/monitoring-location/USGS-352726090523101/>) | Arkansas / US | `USGS-352726090523101` | USGS / USGS-352726090523101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N02E11BDC1 near Weiner](<https://waterdata.usgs.gov/monitoring-location/USGS-353606090510701/>) | Arkansas / US | `USGS-353606090510701` | USGS / USGS-353606090510701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [14N02E27AAA1 near Cash](<https://waterdata.usgs.gov/monitoring-location/USGS-354916090512501/>) | Arkansas / US | `USGS-354916090512501` | USGS / USGS-354916090512501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [17S15W18DBB1 Monsanto](<https://waterdata.usgs.gov/monitoring-location/USGS-331438092411901/>) | Arkansas / US | `USGS-331438092411901` | USGS / USGS-331438092411901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [17S15W28DBA1 Eld 8](<https://waterdata.usgs.gov/monitoring-location/USGS-331346092391101/>) | Arkansas / US | `USGS-331346092391101` | USGS / USGS-331346092391101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [17S15W31DCB1](<https://waterdata.usgs.gov/monitoring-location/USGS-331145092413001/>) | Arkansas / US | `USGS-331145092413001` | USGS / USGS-331145092413001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [18S08W28DDD2 near Crosse](<https://waterdata.usgs.gov/monitoring-location/USGS-330624091552801/>) | Arkansas / US | `USGS-330624091552801` | USGS / USGS-330624091552801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [18S17W22BDD1 McKinnon](<https://waterdata.usgs.gov/monitoring-location/USGS-330855092505601/>) | Arkansas / US | `USGS-330855092505601` | USGS / USGS-330855092505601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [007N023E01K001S](<https://waterdata.usgs.gov/monitoring-location/USGS-344327114313001/>) | California / US | `USGS-344327114313001` | USGS / USGS-344327114313001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [007S020E28C001S](<https://waterdata.usgs.gov/monitoring-location/USGS-333214114535501/>) | California / US | `USGS-333214114535501` | USGS / USGS-333214114535501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [46.00N/05.00E-03P01M](<https://waterdata.usgs.gov/monitoring-location/USGS-415104121232901/>) | California / US | `USGS-415104121232901` | USGS / USGS-415104121232901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [47.00N/05.00E-12F01M](<https://waterdata.usgs.gov/monitoring-location/USGS-415546121205401/>) | California / US | `USGS-415546121205401` | USGS / USGS-415546121205401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [NA04001232BAA RG42](<https://waterdata.usgs.gov/monitoring-location/USGS-374012105410401/>) | Colorado / US | `USGS-374012105410401` | USGS / USGS-374012105410401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SC00209824CBB4 TH75-13U](<https://waterdata.usgs.gov/monitoring-location/USGS-395136108210004/>) | Colorado / US | `USGS-395136108210004` | USGS / USGS-395136108210004 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SC00505806BBD1 DTX10A MUDDY CREEK](<https://waterdata.usgs.gov/monitoring-location/USGS-393902103554001/>) | Colorado / US | `USGS-393902103554001` | USGS / USGS-393902103554001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SC01105103BAA1 LKWD RT WELL](<https://waterdata.usgs.gov/monitoring-location/USGS-390740103055801/>) | Colorado / US | `USGS-390740103055801` | USGS / USGS-390740103055801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SC01906221AAA DROUGHT WELL NEAR PUEBLO, CO](<https://waterdata.usgs.gov/monitoring-location/USGS-382323104200701/>) | Colorado / US | `USGS-382323104200701` | USGS / USGS-382323104200701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CT- GW 21 GREENWICH, CT](<https://waterdata.usgs.gov/monitoring-location/USGS-410628073413301/>) | Connecticut / US | `USGS-410628073413301` | USGS / USGS-410628073413301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CT- MS 80 MANSFIELD, CT](<https://waterdata.usgs.gov/monitoring-location/USGS-414831072173002/>) | Connecticut / US | `USGS-414831072173002` | USGS / USGS-414831072173002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CT-CL 223 CLINTON, CT](<https://waterdata.usgs.gov/monitoring-location/USGS-411832072325501/>) | Connecticut / US | `USGS-411832072325501` | USGS / USGS-411832072325501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CT-D 117 DURHAM, CT](<https://waterdata.usgs.gov/monitoring-location/USGS-412825072410501/>) | Connecticut / US | `USGS-412825072410501` | USGS / USGS-412825072410501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CT-MB 32 MARLBOROUGH, CT](<https://waterdata.usgs.gov/monitoring-location/USGS-413535072253701/>) | Connecticut / US | `USGS-413535072253701` | USGS / USGS-413535072253701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CT-MS 44 MANSFIELD, CT](<https://waterdata.usgs.gov/monitoring-location/USGS-414741072134501/>) | Connecticut / US | `USGS-414741072134501` | USGS / USGS-414741072134501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CT-NT 15 NEWTOWN, CT](<https://waterdata.usgs.gov/monitoring-location/USGS-412429073165101/>) | Connecticut / US | `USGS-412429073165101` | USGS / USGS-412429073165101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CT-SB 42 SOUTHBURY, CT](<https://waterdata.usgs.gov/monitoring-location/USGS-412916073121701/>) | Connecticut / US | `USGS-412916073121701` | USGS / USGS-412916073121701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CT-SC 22 SCOTLAND](<https://waterdata.usgs.gov/monitoring-location/USGS-414240072033201/>) | Connecticut / US | `USGS-414240072033201` | USGS / USGS-414240072033201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Hb12-05](<https://waterdata.usgs.gov/monitoring-location/USGS-391933075435001/>) | Delaware / US | `USGS-391933075435001` | USGS / USGS-391933075435001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Mc51-01a](<https://waterdata.usgs.gov/monitoring-location/USGS-385041075395602/>) | Delaware / US | `USGS-385041075395602` | USGS / USGS-385041075395602 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Pf24-02](<https://waterdata.usgs.gov/monitoring-location/USGS-383730075213501/>) | Delaware / US | `USGS-383730075213501` | USGS / USGS-383730075213501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [03PP01](<https://waterdata.usgs.gov/monitoring-location/USGS-345403085160001/>) | Georgia / US | `USGS-345403085160001` | USGS / USGS-345403085160001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [06K009](<https://waterdata.usgs.gov/monitoring-location/USGS-312827084551501/>) | Georgia / US | `USGS-312827084551501` | USGS / USGS-312827084551501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [06K010](<https://waterdata.usgs.gov/monitoring-location/USGS-312827084551503/>) | Georgia / US | `USGS-312827084551503` | USGS / USGS-312827084551503 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [06S001](<https://waterdata.usgs.gov/monitoring-location/USGS-322036084590301/>) | Georgia / US | `USGS-322036084590301` | USGS / USGS-322036084590301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [07H003](<https://waterdata.usgs.gov/monitoring-location/USGS-311009084495503/>) | Georgia / US | `USGS-311009084495503` | USGS / USGS-311009084495503 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [07KK64](<https://waterdata.usgs.gov/monitoring-location/USGS-342922084511601/>) | Georgia / US | `USGS-342922084511601` | USGS / USGS-342922084511601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [07N001](<https://waterdata.usgs.gov/monitoring-location/USGS-314602084473701/>) | Georgia / US | `USGS-314602084473701` | USGS / USGS-314602084473701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [08E038](<https://waterdata.usgs.gov/monitoring-location/USGS-304712084395801/>) | Georgia / US | `USGS-304712084395801` | USGS / USGS-304712084395801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [08E039](<https://waterdata.usgs.gov/monitoring-location/USGS-304806084404101/>) | Georgia / US | `USGS-304806084404101` | USGS / USGS-304806084404101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [08G001](<https://waterdata.usgs.gov/monitoring-location/USGS-310651084404501/>) | Georgia / US | `USGS-310651084404501` | USGS / USGS-310651084404501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [08K001](<https://waterdata.usgs.gov/monitoring-location/USGS-312232084391701/>) | Georgia / US | `USGS-312232084391701` | USGS / USGS-312232084391701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [08K020](<https://waterdata.usgs.gov/monitoring-location/USGS-312705084410301/>) | Georgia / US | `USGS-312705084410301` | USGS / USGS-312705084410301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [08K025](<https://waterdata.usgs.gov/monitoring-location/USGS-312237084391701/>) | Georgia / US | `USGS-312237084391701` | USGS / USGS-312237084391701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09F520](<https://waterdata.usgs.gov/monitoring-location/USGS-305736084355801/>) | Georgia / US | `USGS-305736084355801` | USGS / USGS-305736084355801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09FF18](<https://waterdata.usgs.gov/monitoring-location/USGS-335612084312902/>) | Georgia / US | `USGS-335612084312902` | USGS / USGS-335612084312902 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09G001](<https://waterdata.usgs.gov/monitoring-location/USGS-310428084310501/>) | Georgia / US | `USGS-310428084310501` | USGS / USGS-310428084310501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09G003](<https://waterdata.usgs.gov/monitoring-location/USGS-310428084310503/>) | Georgia / US | `USGS-310428084310503` | USGS / USGS-310428084310503 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09M007](<https://waterdata.usgs.gov/monitoring-location/USGS-313953084361202/>) | Georgia / US | `USGS-313953084361202` | USGS / USGS-313953084361202 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09M009](<https://waterdata.usgs.gov/monitoring-location/USGS-313953084361201/>) | Georgia / US | `USGS-313953084361201` | USGS / USGS-313953084361201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10DD02](<https://waterdata.usgs.gov/monitoring-location/USGS-334207084254801/>) | Georgia / US | `USGS-334207084254801` | USGS / USGS-334207084254801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10G313](<https://waterdata.usgs.gov/monitoring-location/USGS-310507084262201/>) | Georgia / US | `USGS-310507084262201` | USGS / USGS-310507084262201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10H009](<https://waterdata.usgs.gov/monitoring-location/USGS-311400084295502/>) | Georgia / US | `USGS-311400084295502` | USGS / USGS-311400084295502 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10K005](<https://waterdata.usgs.gov/monitoring-location/USGS-312853084275101/>) | Georgia / US | `USGS-312853084275101` | USGS / USGS-312853084275101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11AA01](<https://waterdata.usgs.gov/monitoring-location/USGS-331507084171801/>) | Georgia / US | `USGS-331507084171801` | USGS / USGS-331507084171801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11FF04](<https://waterdata.usgs.gov/monitoring-location/USGS-335517084164001/>) | Georgia / US | `USGS-335517084164001` | USGS / USGS-335517084164001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11J011](<https://waterdata.usgs.gov/monitoring-location/USGS-311802084192301/>) | Georgia / US | `USGS-311802084192301` | USGS / USGS-311802084192301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11K003](<https://waterdata.usgs.gov/monitoring-location/USGS-312919084153801/>) | Georgia / US | `USGS-312919084153801` | USGS / USGS-312919084153801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11L002](<https://waterdata.usgs.gov/monitoring-location/USGS-313532084203501/>) | Georgia / US | `USGS-313532084203501` | USGS / USGS-313532084203501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11P014](<https://waterdata.usgs.gov/monitoring-location/USGS-315353084192501/>) | Georgia / US | `USGS-315353084192501` | USGS / USGS-315353084192501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11P015](<https://waterdata.usgs.gov/monitoring-location/USGS-315353084192502/>) | Georgia / US | `USGS-315353084192502` | USGS / USGS-315353084192502 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12JJ04](<https://waterdata.usgs.gov/monitoring-location/USGS-342125084083301/>) | Georgia / US | `USGS-342125084083301` | USGS / USGS-342125084083301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12K014](<https://waterdata.usgs.gov/monitoring-location/USGS-312617084110701/>) | Georgia / US | `USGS-312617084110701` | USGS / USGS-312617084110701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12K180](<https://waterdata.usgs.gov/monitoring-location/USGS-312947084092201/>) | Georgia / US | `USGS-312947084092201` | USGS / USGS-312947084092201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12L019](<https://waterdata.usgs.gov/monitoring-location/USGS-313534084103001/>) | Georgia / US | `USGS-313534084103001` | USGS / USGS-313534084103001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12L020](<https://waterdata.usgs.gov/monitoring-location/USGS-313534084103002/>) | Georgia / US | `USGS-313534084103002` | USGS / USGS-313534084103002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12L021](<https://waterdata.usgs.gov/monitoring-location/USGS-313534084103003/>) | Georgia / US | `USGS-313534084103003` | USGS / USGS-313534084103003 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12L277](<https://waterdata.usgs.gov/monitoring-location/USGS-313040084125901/>) | Georgia / US | `USGS-313040084125901` | USGS / USGS-313040084125901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12L373](<https://waterdata.usgs.gov/monitoring-location/USGS-313000084100301/>) | Georgia / US | `USGS-313000084100301` | USGS / USGS-313000084100301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12M001](<https://waterdata.usgs.gov/monitoring-location/USGS-313813084125001/>) | Georgia / US | `USGS-313813084125001` | USGS / USGS-313813084125001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12M017](<https://waterdata.usgs.gov/monitoring-location/USGS-313808084093601/>) | Georgia / US | `USGS-313808084093601` | USGS / USGS-313808084093601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [13J004](<https://waterdata.usgs.gov/monitoring-location/USGS-312127084065801/>) | Georgia / US | `USGS-312127084065801` | USGS / USGS-312127084065801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [13L002](<https://waterdata.usgs.gov/monitoring-location/USGS-313554084062501/>) | Georgia / US | `USGS-313554084062501` | USGS / USGS-313554084062501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [13L015](<https://waterdata.usgs.gov/monitoring-location/USGS-313625084041501/>) | Georgia / US | `USGS-313625084041501` | USGS / USGS-313625084041501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [13L049](<https://waterdata.usgs.gov/monitoring-location/USGS-313521084051001/>) | Georgia / US | `USGS-313521084051001` | USGS / USGS-313521084051001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [13L180](<https://waterdata.usgs.gov/monitoring-location/USGS-313247084005001/>) | Georgia / US | `USGS-313247084005001` | USGS / USGS-313247084005001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [13M005](<https://waterdata.usgs.gov/monitoring-location/USGS-314330084005401/>) | Georgia / US | `USGS-314330084005401` | USGS / USGS-314330084005401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [13M006](<https://waterdata.usgs.gov/monitoring-location/USGS-314330084005402/>) | Georgia / US | `USGS-314330084005402` | USGS / USGS-314330084005402 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [13M007](<https://waterdata.usgs.gov/monitoring-location/USGS-314330084005403/>) | Georgia / US | `USGS-314330084005403` | USGS / USGS-314330084005403 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [14P014](<https://waterdata.usgs.gov/monitoring-location/USGS-315731083542301/>) | Georgia / US | `USGS-315731083542301` | USGS / USGS-315731083542301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [14P015](<https://waterdata.usgs.gov/monitoring-location/USGS-315731083542302/>) | Georgia / US | `USGS-315731083542302` | USGS / USGS-315731083542302 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [15L020](<https://waterdata.usgs.gov/monitoring-location/USGS-313146083491601/>) | Georgia / US | `USGS-313146083491601` | USGS / USGS-313146083491601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [15Q016](<https://waterdata.usgs.gov/monitoring-location/USGS-320139083511602/>) | Georgia / US | `USGS-320139083511602` | USGS / USGS-320139083511602 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [16MM03](<https://waterdata.usgs.gov/monitoring-location/USGS-344314083433201/>) | Georgia / US | `USGS-344314083433201` | USGS / USGS-344314083433201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [18H016](<https://waterdata.usgs.gov/monitoring-location/USGS-310813083260301/>) | Georgia / US | `USGS-310813083260301` | USGS / USGS-310813083260301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [18K049](<https://waterdata.usgs.gov/monitoring-location/USGS-312712082593301/>) | Georgia / US | `USGS-312712082593301` | USGS / USGS-312712082593301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [18T001](<https://waterdata.usgs.gov/monitoring-location/USGS-322245083290101/>) | Georgia / US | `USGS-322245083290101` | USGS / USGS-322245083290101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [18U001](<https://waterdata.usgs.gov/monitoring-location/USGS-323302083263401/>) | Georgia / US | `USGS-323302083263401` | USGS / USGS-323302083263401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [19E009](<https://waterdata.usgs.gov/monitoring-location/USGS-304949083165301/>) | Georgia / US | `USGS-304949083165301` | USGS / USGS-304949083165301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [20GG41](<https://waterdata.usgs.gov/monitoring-location/USGS-340204083132601/>) | Georgia / US | `USGS-340204083132601` | USGS / USGS-340204083132601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [21BB04](<https://waterdata.usgs.gov/monitoring-location/USGS-332808083010201/>) | Georgia / US | `USGS-332808083010201` | USGS / USGS-332808083010201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [21T001](<https://waterdata.usgs.gov/monitoring-location/USGS-322652083033001/>) | Georgia / US | `USGS-322652083033001` | USGS / USGS-322652083033001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [21U004](<https://waterdata.usgs.gov/monitoring-location/USGS-323030083030003/>) | Georgia / US | `USGS-323030083030003` | USGS / USGS-323030083030003 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [23X027](<https://waterdata.usgs.gov/monitoring-location/USGS-325848082480901/>) | Georgia / US | `USGS-325848082480901` | USGS / USGS-325848082480901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [24V001](<https://waterdata.usgs.gov/monitoring-location/USGS-324209082430201/>) | Georgia / US | `USGS-324209082430201` | USGS / USGS-324209082430201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [25Q001](<https://waterdata.usgs.gov/monitoring-location/USGS-320226082301101/>) | Georgia / US | `USGS-320226082301101` | USGS / USGS-320226082301101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [26R001](<https://waterdata.usgs.gov/monitoring-location/USGS-321302082243601/>) | Georgia / US | `USGS-321302082243601` | USGS / USGS-321302082243601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [27E004](<https://waterdata.usgs.gov/monitoring-location/USGS-304942082213801/>) | Georgia / US | `USGS-304942082213801` | USGS / USGS-304942082213801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [27G003](<https://waterdata.usgs.gov/monitoring-location/USGS-310706082155101/>) | Georgia / US | `USGS-310706082155101` | USGS / USGS-310706082155101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [28X001](<https://waterdata.usgs.gov/monitoring-location/USGS-325232082131501/>) | Georgia / US | `USGS-325232082131501` | USGS / USGS-325232082131501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [29AA09](<https://waterdata.usgs.gov/monitoring-location/USGS-332131082013401/>) | Georgia / US | `USGS-332131082013401` | USGS / USGS-332131082013401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [29AA42](<https://waterdata.usgs.gov/monitoring-location/USGS-331944082025501/>) | Georgia / US | `USGS-331944082025501` | USGS / USGS-331944082025501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [29BB67](<https://waterdata.usgs.gov/monitoring-location/USGS-332528082003301/>) | Georgia / US | `USGS-332528082003301` | USGS / USGS-332528082003301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [30AA04](<https://waterdata.usgs.gov/monitoring-location/USGS-331711081573701/>) | Georgia / US | `USGS-331711081573701` | USGS / USGS-331711081573701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [30AA37](<https://waterdata.usgs.gov/monitoring-location/USGS-332221081584601/>) | Georgia / US | `USGS-332221081584601` | USGS / USGS-332221081584601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [30AA38](<https://waterdata.usgs.gov/monitoring-location/USGS-332221081584602/>) | Georgia / US | `USGS-332221081584602` | USGS / USGS-332221081584602 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [31U008](<https://waterdata.usgs.gov/monitoring-location/USGS-323123081511601/>) | Georgia / US | `USGS-323123081511601` | USGS / USGS-323123081511601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [31U009](<https://waterdata.usgs.gov/monitoring-location/USGS-323123081511602/>) | Georgia / US | `USGS-323123081511602` | USGS / USGS-323123081511602 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [32G047](<https://waterdata.usgs.gov/monitoring-location/USGS-310602081423601/>) | Georgia / US | `USGS-310602081423601` | USGS / USGS-310602081423601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [32L005](<https://waterdata.usgs.gov/monitoring-location/USGS-313253081433501/>) | Georgia / US | `USGS-313253081433501` | USGS / USGS-313253081433501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [32L015](<https://waterdata.usgs.gov/monitoring-location/USGS-313253081433502/>) | Georgia / US | `USGS-313253081433502` | USGS / USGS-313253081433502 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [32L016](<https://waterdata.usgs.gov/monitoring-location/USGS-313253081433503/>) | Georgia / US | `USGS-313253081433503` | USGS / USGS-313253081433503 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [32L017](<https://waterdata.usgs.gov/monitoring-location/USGS-313253081433504/>) | Georgia / US | `USGS-313253081433504` | USGS / USGS-313253081433504 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [33D069](<https://waterdata.usgs.gov/monitoring-location/USGS-304313081330001/>) | Georgia / US | `USGS-304313081330001` | USGS / USGS-304313081330001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [33D071](<https://waterdata.usgs.gov/monitoring-location/USGS-304406081330502/>) | Georgia / US | `USGS-304406081330502` | USGS / USGS-304406081330502 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [33D072](<https://waterdata.usgs.gov/monitoring-location/USGS-304406081330503/>) | Georgia / US | `USGS-304406081330503` | USGS / USGS-304406081330503 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [33D073](<https://waterdata.usgs.gov/monitoring-location/USGS-304406081330504/>) | Georgia / US | `USGS-304406081330504` | USGS / USGS-304406081330504 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [33D074](<https://waterdata.usgs.gov/monitoring-location/USGS-304406081330505/>) | Georgia / US | `USGS-304406081330505` | USGS / USGS-304406081330505 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [33G050](<https://waterdata.usgs.gov/monitoring-location/USGS-310410081343801/>) | Georgia / US | `USGS-310410081343801` | USGS / USGS-310410081343801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [33H127](<https://waterdata.usgs.gov/monitoring-location/USGS-311007081301701/>) | Georgia / US | `USGS-311007081301701` | USGS / USGS-311007081301701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [33H133](<https://waterdata.usgs.gov/monitoring-location/USGS-311007081301702/>) | Georgia / US | `USGS-311007081301702` | USGS / USGS-311007081301702 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [33H206](<https://waterdata.usgs.gov/monitoring-location/USGS-310925081312201/>) | Georgia / US | `USGS-310925081312201` | USGS / USGS-310925081312201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [33H324](<https://waterdata.usgs.gov/monitoring-location/USGS-311022081304601/>) | Georgia / US | `USGS-311022081304601` | USGS / USGS-311022081304601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [33H325](<https://waterdata.usgs.gov/monitoring-location/USGS-311022081304602/>) | Georgia / US | `USGS-311022081304602` | USGS / USGS-311022081304602 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [33M004](<https://waterdata.usgs.gov/monitoring-location/USGS-313845081361701/>) | Georgia / US | `USGS-313845081361701` | USGS / USGS-313845081361701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [33R045](<https://waterdata.usgs.gov/monitoring-location/USGS-320754081364301/>) | Georgia / US | `USGS-320754081364301` | USGS / USGS-320754081364301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34G033](<https://waterdata.usgs.gov/monitoring-location/USGS-310418081244701/>) | Georgia / US | `USGS-310418081244701` | USGS / USGS-310418081244701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34H371](<https://waterdata.usgs.gov/monitoring-location/USGS-310818081293701/>) | Georgia / US | `USGS-310818081293701` | USGS / USGS-310818081293701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34H391](<https://waterdata.usgs.gov/monitoring-location/USGS-310818081294201/>) | Georgia / US | `USGS-310818081294201` | USGS / USGS-310818081294201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34H393 TW-17 Glynn County, GA](<https://waterdata.usgs.gov/monitoring-location/USGS-310825081294201/>) | Georgia / US | `USGS-310825081294201` | USGS / USGS-310825081294201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34H403](<https://waterdata.usgs.gov/monitoring-location/USGS-310822081294201/>) | Georgia / US | `USGS-310822081294201` | USGS / USGS-310822081294201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34H436](<https://waterdata.usgs.gov/monitoring-location/USGS-310901081284401/>) | Georgia / US | `USGS-310901081284401` | USGS / USGS-310901081284401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34H437](<https://waterdata.usgs.gov/monitoring-location/USGS-310901081284402/>) | Georgia / US | `USGS-310901081284402` | USGS / USGS-310901081284402 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34H495](<https://waterdata.usgs.gov/monitoring-location/USGS-310835081294501/>) | Georgia / US | `USGS-310835081294501` | USGS / USGS-310835081294501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34H500](<https://waterdata.usgs.gov/monitoring-location/USGS-310835081294502/>) | Georgia / US | `USGS-310835081294502` | USGS / USGS-310835081294502 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34H514](<https://waterdata.usgs.gov/monitoring-location/USGS-310931081291002/>) | Georgia / US | `USGS-310931081291002` | USGS / USGS-310931081291002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34H552](<https://waterdata.usgs.gov/monitoring-location/USGS-311028081285902/>) | Georgia / US | `USGS-311028081285902` | USGS / USGS-311028081285902 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34J077](<https://waterdata.usgs.gov/monitoring-location/USGS-311711081283002/>) | Georgia / US | `USGS-311711081283002` | USGS / USGS-311711081283002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34K104](<https://waterdata.usgs.gov/monitoring-location/USGS-312446081271203/>) | Georgia / US | `USGS-312446081271203` | USGS / USGS-312446081271203 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34N089](<https://waterdata.usgs.gov/monitoring-location/USGS-315214081235301/>) | Georgia / US | `USGS-315214081235301` | USGS / USGS-315214081235301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34S008](<https://waterdata.usgs.gov/monitoring-location/USGS-321742081234901/>) | Georgia / US | `USGS-321742081234901` | USGS / USGS-321742081234901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [34S011](<https://waterdata.usgs.gov/monitoring-location/USGS-321742081234904/>) | Georgia / US | `USGS-321742081234904` | USGS / USGS-321742081234904 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [35H068](<https://waterdata.usgs.gov/monitoring-location/USGS-311456081210501/>) | Georgia / US | `USGS-311456081210501` | USGS / USGS-311456081210501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [35M013](<https://waterdata.usgs.gov/monitoring-location/USGS-313823081154201/>) | Georgia / US | `USGS-313823081154201` | USGS / USGS-313823081154201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [35P110](<https://waterdata.usgs.gov/monitoring-location/USGS-315443081185902/>) | Georgia / US | `USGS-315443081185902` | USGS / USGS-315443081185902 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [35P125](<https://waterdata.usgs.gov/monitoring-location/USGS-315443081185903/>) | Georgia / US | `USGS-315443081185903` | USGS / USGS-315443081185903 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [35Q070](<https://waterdata.usgs.gov/monitoring-location/USGS-320357081162001/>) | Georgia / US | `USGS-320357081162001` | USGS / USGS-320357081162001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [35T003](<https://waterdata.usgs.gov/monitoring-location/USGS-322236081191001/>) | Georgia / US | `USGS-322236081191001` | USGS / USGS-322236081191001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [35T005](<https://waterdata.usgs.gov/monitoring-location/USGS-322234081190003/>) | Georgia / US | `USGS-322234081190003` | USGS / USGS-322234081190003 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [36N012](<https://waterdata.usgs.gov/monitoring-location/USGS-315113081121401/>) | Georgia / US | `USGS-315113081121401` | USGS / USGS-315113081121401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [36Q020](<https://waterdata.usgs.gov/monitoring-location/USGS-320021081124801/>) | Georgia / US | `USGS-320021081124801` | USGS / USGS-320021081124801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [37P114](<https://waterdata.usgs.gov/monitoring-location/USGS-315906081011202/>) | Georgia / US | `USGS-315906081011202` | USGS / USGS-315906081011202 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [37P116](<https://waterdata.usgs.gov/monitoring-location/USGS-315906081011204/>) | Georgia / US | `USGS-315906081011204` | USGS / USGS-315906081011204 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [37Q016](<https://waterdata.usgs.gov/monitoring-location/USGS-320433081042701/>) | Georgia / US | `USGS-320433081042701` | USGS / USGS-320433081042701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [38Q002](<https://waterdata.usgs.gov/monitoring-location/USGS-320202080541201/>) | Georgia / US | `USGS-320202080541201` | USGS / USGS-320202080541201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [38Q209](<https://waterdata.usgs.gov/monitoring-location/USGS-320202080541203/>) | Georgia / US | `USGS-320202080541203` | USGS / USGS-320202080541203 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [39Q027](<https://waterdata.usgs.gov/monitoring-location/USGS-320127080511301/>) | Georgia / US | `USGS-320127080511301` | USGS / USGS-320127080511301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [39Q029](<https://waterdata.usgs.gov/monitoring-location/USGS-320127080511205/>) | Georgia / US | `USGS-320127080511205` | USGS / USGS-320127080511205 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [53N 04W 28CAB1](<https://waterdata.usgs.gov/monitoring-location/USGS-475439116503401/>) | Idaho / US | `USGS-475439116503401` | USGS / USGS-475439116503401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BARTHOLOMEW 4 (BA 4)](<https://waterdata.usgs.gov/monitoring-location/USGS-391627085534401/>) | Indiana / US | `USGS-391627085534401` | USGS / USGS-391627085534401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BENTON 4 (BE 4)](<https://waterdata.usgs.gov/monitoring-location/USGS-402851087213501/>) | Indiana / US | `USGS-402851087213501` | USGS / USGS-402851087213501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BOONE 17 (BO 17)](<https://waterdata.usgs.gov/monitoring-location/USGS-400532086183901/>) | Indiana / US | `USGS-400532086183901` | USGS / USGS-400532086183901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CASS 3 (CS 3)](<https://waterdata.usgs.gov/monitoring-location/USGS-403407086175701/>) | Indiana / US | `USGS-403407086175701` | USGS / USGS-403407086175701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CLARK 20](<https://waterdata.usgs.gov/monitoring-location/USGS-382156085382401/>) | Indiana / US | `USGS-382156085382401` | USGS / USGS-382156085382401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [DECATUR 2 (DC 2)](<https://waterdata.usgs.gov/monitoring-location/USGS-392022085371801/>) | Indiana / US | `USGS-392022085371801` | USGS / USGS-392022085371801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [DEKALB 12 (DK 12)](<https://waterdata.usgs.gov/monitoring-location/USGS-413141084544201/>) | Indiana / US | `USGS-413141084544201` | USGS / USGS-413141084544201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [DELAWARE 4 (DW 4)](<https://waterdata.usgs.gov/monitoring-location/USGS-400541085213701/>) | Indiana / US | `USGS-400541085213701` | USGS / USGS-400541085213701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ELKHART 4 (EH 4)](<https://waterdata.usgs.gov/monitoring-location/USGS-413121085481301/>) | Indiana / US | `USGS-413121085481301` | USGS / USGS-413121085481301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [FULTON 7 (FU 7)](<https://waterdata.usgs.gov/monitoring-location/USGS-405829086175801/>) | Indiana / US | `USGS-405829086175801` | USGS / USGS-405829086175801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [GRANT 10 (GT 10)](<https://waterdata.usgs.gov/monitoring-location/USGS-403836085374401/>) | Indiana / US | `USGS-403836085374401` | USGS / USGS-403836085374401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [GRANT 8 (GT 8)](<https://waterdata.usgs.gov/monitoring-location/USGS-402322085481901/>) | Indiana / US | `USGS-402322085481901` | USGS / USGS-402322085481901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [HAMILTON 9 (HA 9)](<https://waterdata.usgs.gov/monitoring-location/USGS-400104086023101/>) | Indiana / US | `USGS-400104086023101` | USGS / USGS-400104086023101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [HARRISON 8 (HR 8)](<https://waterdata.usgs.gov/monitoring-location/USGS-382323086044501/>) | Indiana / US | `USGS-382323086044501` | USGS / USGS-382323086044501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [HUNTINGTON 4 (HU 4)](<https://waterdata.usgs.gov/monitoring-location/USGS-404006085244801/>) | Indiana / US | `USGS-404006085244801` | USGS / USGS-404006085244801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [JACKSON 1 (JK1)](<https://waterdata.usgs.gov/monitoring-location/USGS-385542086005601/>) | Indiana / US | `USGS-385542086005601` | USGS / USGS-385542086005601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [JASPER 13 (JP 13)](<https://waterdata.usgs.gov/monitoring-location/USGS-405902087141501/>) | Indiana / US | `USGS-405902087141501` | USGS / USGS-405902087141501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [JASPER 4 (JP 4)](<https://waterdata.usgs.gov/monitoring-location/USGS-410249087011201/>) | Indiana / US | `USGS-410249087011201` | USGS / USGS-410249087011201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [JEFFERSON 5 (JF 5), LINEAMENT WELL 5 AT JPG](<https://waterdata.usgs.gov/monitoring-location/USGS-384949085251901/>) | Indiana / US | `USGS-384949085251901` | USGS / USGS-384949085251901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [KNOX 7 (KN 7)](<https://waterdata.usgs.gov/monitoring-location/USGS-383247087361001/>) | Indiana / US | `USGS-383247087361001` | USGS / USGS-383247087361001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [KNOX 8 (KN 8)](<https://waterdata.usgs.gov/monitoring-location/USGS-384951087202501/>) | Indiana / US | `USGS-384951087202501` | USGS / USGS-384951087202501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LA PORTE 9 (LP 9)](<https://waterdata.usgs.gov/monitoring-location/USGS-412350086512801/>) | Indiana / US | `USGS-412350086512801` | USGS / USGS-412350086512801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LAGRANGE 2 (LG 2)](<https://waterdata.usgs.gov/monitoring-location/USGS-414318085200601/>) | Indiana / US | `USGS-414318085200601` | USGS / USGS-414318085200601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LAKE 13 (LK 13)](<https://waterdata.usgs.gov/monitoring-location/USGS-413559087270301/>) | Indiana / US | `USGS-413559087270301` | USGS / USGS-413559087270301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MORGAN 4 (MG 4)](<https://waterdata.usgs.gov/monitoring-location/USGS-393423086161001/>) | Indiana / US | `USGS-393423086161001` | USGS / USGS-393423086161001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MORGAN 5 (MG 5)](<https://waterdata.usgs.gov/monitoring-location/USGS-392612086230001/>) | Indiana / US | `USGS-392612086230001` | USGS / USGS-392612086230001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [NEWTON 14 (NE 14)](<https://waterdata.usgs.gov/monitoring-location/USGS-410917087285801/>) | Indiana / US | `USGS-410917087285801` | USGS / USGS-410917087285801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [NEWTON 8 (NE 8)](<https://waterdata.usgs.gov/monitoring-location/USGS-410428087231501/>) | Indiana / US | `USGS-410428087231501` | USGS / USGS-410428087231501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [NOBLE 8 (NO 8)](<https://waterdata.usgs.gov/monitoring-location/USGS-411922085221801/>) | Indiana / US | `USGS-411922085221801` | USGS / USGS-411922085221801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [PARKE 6 (PA 6)](<https://waterdata.usgs.gov/monitoring-location/USGS-393619087043001/>) | Indiana / US | `USGS-393619087043001` | USGS / USGS-393619087043001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [PULASKI 7 (PU 7)](<https://waterdata.usgs.gov/monitoring-location/USGS-410739086365201/>) | Indiana / US | `USGS-410739086365201` | USGS / USGS-410739086365201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [RANDOLPH 3 (RA 3)](<https://waterdata.usgs.gov/monitoring-location/USGS-401532085085301/>) | Indiana / US | `USGS-401532085085301` | USGS / USGS-401532085085301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SHELBY 2 (SH 2)](<https://waterdata.usgs.gov/monitoring-location/USGS-393943085490901/>) | Indiana / US | `USGS-393943085490901` | USGS / USGS-393943085490901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SHELBY 3 (SH 3)](<https://waterdata.usgs.gov/monitoring-location/USGS-393522085555401/>) | Indiana / US | `USGS-393522085555401` | USGS / USGS-393522085555401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [TIPPECANOE 18 (TC 18)](<https://waterdata.usgs.gov/monitoring-location/USGS-402734087033402/>) | Indiana / US | `USGS-402734087033402` | USGS / USGS-402734087033402 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [VANDERBURGH 7 (VA 7)](<https://waterdata.usgs.gov/monitoring-location/USGS-380626087344401/>) | Indiana / US | `USGS-380626087344401` | USGS / USGS-380626087344401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [VIGO 7 (VI 7)](<https://waterdata.usgs.gov/monitoring-location/USGS-392820087242601/>) | Indiana / US | `USGS-392820087242601` | USGS / USGS-392820087242601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WAYNE 6 (WE 6)](<https://waterdata.usgs.gov/monitoring-location/USGS-394426085080601/>) | Indiana / US | `USGS-394426085080601` | USGS / USGS-394426085080601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WELLS 4 (WL 4)](<https://waterdata.usgs.gov/monitoring-location/USGS-404331085064701/>) | Indiana / US | `USGS-404331085064701` | USGS / USGS-404331085064701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WHITLEY 3 (WY 3)](<https://waterdata.usgs.gov/monitoring-location/USGS-410337085264201/>) | Indiana / US | `USGS-410337085264201` | USGS / USGS-410337085264201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [071N08W32BBD 2008IACRN-9](<https://waterdata.usgs.gov/monitoring-location/USGS-405451091483301/>) | Iowa / US | `USGS-405451091483301` | USGS / USGS-405451091483301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [080N05W22CBCB2 1941Elmira Depot 5 IACRN-4](<https://waterdata.usgs.gov/monitoring-location/USGS-414315091252002/>) | Iowa / US | `USGS-414315091252002` | USGS / USGS-414315091252002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [082N20W15DBC 2008IACRN-5](<https://waterdata.usgs.gov/monitoring-location/USGS-415439093094801/>) | Iowa / US | `USGS-415439093094801` | USGS / USGS-415439093094801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [083N08W11DDC 1996USGS CRM-15](<https://waterdata.usgs.gov/monitoring-location/USGS-420031091441801/>) | Iowa / US | `USGS-420031091441801` | USGS / USGS-420031091441801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [083N08W14A 1996USGS CRM-18](<https://waterdata.usgs.gov/monitoring-location/USGS-420014091442701/>) | Iowa / US | `USGS-420014091442701` | USGS / USGS-420014091442701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [083N08W14AAC 1996USGS CRM-16](<https://waterdata.usgs.gov/monitoring-location/USGS-420019091442502/>) | Iowa / US | `USGS-420019091442502` | USGS / USGS-420019091442502 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [095N08W19BAD 2008IACRN-3](<https://waterdata.usgs.gov/monitoring-location/USGS-430203091501201/>) | Iowa / US | `USGS-430203091501201` | USGS / USGS-430203091501201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [096N24W32CBC 2008IACRN-2](<https://waterdata.usgs.gov/monitoring-location/USGS-430510093425101/>) | Iowa / US | `USGS-430510093425101` | USGS / USGS-430510093425101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [2015USGS GPW1](<https://waterdata.usgs.gov/monitoring-location/USGS-420031091443301/>) | Iowa / US | `USGS-420031091443301` | USGS / USGS-420031091443301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [2015USGS GPW2](<https://waterdata.usgs.gov/monitoring-location/USGS-415954091440401/>) | Iowa / US | `USGS-415954091440401` | USGS / USGS-415954091440401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [2015USGS GPW4](<https://waterdata.usgs.gov/monitoring-location/USGS-420031091422601/>) | Iowa / US | `USGS-420031091422601` | USGS / USGS-420031091422601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [K25A0041 - Middlesboro](<https://waterdata.usgs.gov/monitoring-location/USGS-363749083430701/>) | Kentucky / US | `USGS-363749083430701` | USGS / USGS-363749083430701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LWC CW 2100](<https://waterdata.usgs.gov/monitoring-location/USGS-382043085381701/>) | Kentucky / US | `USGS-382043085381701` | USGS / USGS-382043085381701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LWC CW 2600](<https://waterdata.usgs.gov/monitoring-location/USGS-382039085381801/>) | Kentucky / US | `USGS-382039085381801` | USGS / USGS-382039085381801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cl-149](<https://waterdata.usgs.gov/monitoring-location/USGS-330002092445901/>) | Louisiana / US | `USGS-330002092445901` | USGS / USGS-330002092445901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [EB- 917LA](<https://waterdata.usgs.gov/monitoring-location/USGS-302614091083001/>) | Louisiana / US | `USGS-302614091083001` | USGS / USGS-302614091083001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [EB-1274LA](<https://waterdata.usgs.gov/monitoring-location/USGS-302642091083401/>) | Louisiana / US | `USGS-302642091083401` | USGS / USGS-302642091083401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [EB-1293](<https://waterdata.usgs.gov/monitoring-location/USGS-302636091083802/>) | Louisiana / US | `USGS-302636091083802` | USGS / USGS-302636091083802 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SH-48LA](<https://waterdata.usgs.gov/monitoring-location/USGS-305519090481801/>) | Louisiana / US | `USGS-305519090481801` | USGS / USGS-305519090481801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-ANW1135 Poland, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-440213070203201/>) | Maine / US | `USGS-440213070203201` | USGS / USGS-440213070203201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-ARW890 Fort Kent, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-471457068353001/>) | Maine / US | `USGS-471457068353001` | USGS / USGS-471457068353001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-ARW891 Clayton Lake, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-463642069344601/>) | Maine / US | `USGS-463642069344601` | USGS / USGS-463642069344601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-CW 2026 North Windham, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-434955070261401/>) | Maine / US | `USGS-434955070261401` | USGS / USGS-434955070261401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-CW26 Brunswick, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-435453070013601/>) | Maine / US | `USGS-435453070013601` | USGS / USGS-435453070013601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-FW893 Eustis, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-451128070280301/>) | Maine / US | `USGS-451128070280301` | USGS / USGS-451128070280301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-FW916 Weld, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-444302070252401/>) | Maine / US | `USGS-444302070252401` | USGS / USGS-444302070252401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-K887 Augusta Arboretum Bedrock Well](<https://waterdata.usgs.gov/monitoring-location/USGS-441801069455501/>) | Maine / US | `USGS-441801069455501` | USGS / USGS-441801069455501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-KW766 Litchfield, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-440918069564001/>) | Maine / US | `USGS-440918069564001` | USGS / USGS-440918069564001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-OW 400B Middle Dam, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-443647070552303/>) | Maine / US | `USGS-443647070552303` | USGS / USGS-443647070552303 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-OW1214 Oxford, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-440823070291501/>) | Maine / US | `USGS-440823070291501` | USGS / USGS-440823070291501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-PEW 594 Millinocket, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-453629068531801/>) | Maine / US | `USGS-453629068531801` | USGS / USGS-453629068531801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-PEW456 Kenduskeag, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-445319068560101/>) | Maine / US | `USGS-445319068560101` | USGS / USGS-445319068560101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-WW796 Calais, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-450713067162801/>) | Maine / US | `USGS-450713067162801` | USGS / USGS-450713067162801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-WW797 Township T24MD BPP (Hadley Lakes)](<https://waterdata.usgs.gov/monitoring-location/USGS-445227067520101/>) | Maine / US | `USGS-445227067520101` | USGS / USGS-445227067520101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ME-YW807 Sanford, Maine](<https://waterdata.usgs.gov/monitoring-location/USGS-432310070393301/>) | Maine / US | `USGS-432310070393301` | USGS / USGS-432310070393301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BA Dc 444](<https://waterdata.usgs.gov/monitoring-location/USGS-392931076410301/>) | Maryland / US | `USGS-392931076410301` | USGS / USGS-392931076410301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CA Bb 27](<https://waterdata.usgs.gov/monitoring-location/USGS-384333076394701/>) | Maryland / US | `USGS-384333076394701` | USGS / USGS-384333076394701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CA Db 47](<https://waterdata.usgs.gov/monitoring-location/USGS-383239076354201/>) | Maryland / US | `USGS-383239076354201` | USGS / USGS-383239076354201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CA Ed 52](<https://waterdata.usgs.gov/monitoring-location/USGS-382549076260101/>) | Maryland / US | `USGS-382549076260101` | USGS / USGS-382549076260101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CA Fd 54](<https://waterdata.usgs.gov/monitoring-location/USGS-382407076260301/>) | Maryland / US | `USGS-382407076260301` | USGS / USGS-382407076260301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CA Gd 61](<https://waterdata.usgs.gov/monitoring-location/USGS-381956076275301/>) | Maryland / US | `USGS-381956076275301` | USGS / USGS-381956076275301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CH Bg 12](<https://waterdata.usgs.gov/monitoring-location/USGS-383746076482901/>) | Maryland / US | `USGS-383746076482901` | USGS / USGS-383746076482901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CH Ee 70](<https://waterdata.usgs.gov/monitoring-location/USGS-382154076574801/>) | Maryland / US | `USGS-382154076574801` | USGS / USGS-382154076574801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CL Ad 47](<https://waterdata.usgs.gov/monitoring-location/USGS-394008077005601/>) | Maryland / US | `USGS-394008077005601` | USGS / USGS-394008077005601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [GA Bc 1](<https://waterdata.usgs.gov/monitoring-location/USGS-393749079190301/>) | Maryland / US | `USGS-393749079190301` | USGS / USGS-393749079190301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SO Cf 2](<https://waterdata.usgs.gov/monitoring-location/USGS-380616075380701/>) | Maryland / US | `USGS-380616075380701` | USGS / USGS-380616075380701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WA Bk 25](<https://waterdata.usgs.gov/monitoring-location/USGS-393851077343001/>) | Maryland / US | `USGS-393851077343001` | USGS / USGS-393851077343001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WO Ah 37](<https://waterdata.usgs.gov/monitoring-location/USGS-382635075030603/>) | Maryland / US | `USGS-382635075030603` | USGS / USGS-382635075030603 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WO Bg 48](<https://waterdata.usgs.gov/monitoring-location/USGS-382325075063302/>) | Maryland / US | `USGS-382325075063302` | USGS / USGS-382325075063302 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WO Bg 49](<https://waterdata.usgs.gov/monitoring-location/USGS-382038075065901/>) | Maryland / US | `USGS-382038075065901` | USGS / USGS-382038075065901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WO Bh 34](<https://waterdata.usgs.gov/monitoring-location/USGS-382443075033501/>) | Maryland / US | `USGS-382443075033501` | USGS / USGS-382443075033501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WO Bh 89](<https://waterdata.usgs.gov/monitoring-location/USGS-382215075041903/>) | Maryland / US | `USGS-382215075041903` | USGS / USGS-382215075041903 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-A1W 306 BARNSTABLE, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-413930070190901/>) | Massachusetts / US | `USGS-413930070190901` | USGS / USGS-413930070190901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-A9W 57 BERLIN, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-422248071362401/>) | Massachusetts / US | `USGS-422248071362401` | USGS / USGS-422248071362401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-ACW 158 Acton, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-422812071244401/>) | Massachusetts / US | `USGS-422812071244401` | USGS / USGS-422812071244401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-BHW 198 BOURNE, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-414129070361401/>) | Massachusetts / US | `USGS-414129070361401` | USGS / USGS-414129070361401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-BHW 506-0206 (MW-21M3) BOURNE, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-414205070334701/>) | Massachusetts / US | `USGS-414205070334701` | USGS / USGS-414205070334701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-BHW 507-0253 (MW-67M1) BOURNE, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-414455070325701/>) | Massachusetts / US | `USGS-414455070325701` | USGS / USGS-414455070325701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-BMW 22R BREWSTER, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-414632070014901/>) | Massachusetts / US | `USGS-414632070014901` | USGS / USGS-414632070014901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-CGW 138R CHATHAM, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-414101070011001/>) | Massachusetts / US | `USGS-414101070011001` | USGS / USGS-414101070011001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-CMW 95R CHICOPEE, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-421012072324301/>) | Massachusetts / US | `USGS-421012072324301` | USGS / USGS-421012072324301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-CSW 8R COLRAIN, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-423810072435401/>) | Massachusetts / US | `USGS-423810072435401` | USGS / USGS-423810072435401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-CYW 13 Cummington, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-422733072532601/>) | Massachusetts / US | `USGS-422733072532601` | USGS / USGS-422733072532601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-ENW 52 EDGARTOWN, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-412346070353403/>) | Massachusetts / US | `USGS-412346070353403` | USGS / USGS-412346070353403 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-FSW 239-0121](<https://waterdata.usgs.gov/monitoring-location/USGS-413801070322703/>) | Massachusetts / US | `USGS-413801070322703` | USGS / USGS-413801070322703 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-GLW 6R GRANVILLE, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-420305072581401/>) | Massachusetts / US | `USGS-420305072581401` | USGS / USGS-420305072581401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-HHW 1R HARDWICK, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-422058072085101/>) | Massachusetts / US | `USGS-422058072085101` | USGS / USGS-422058072085101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-HLW 23 HAVERHILL, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-424841071004101/>) | Massachusetts / US | `USGS-424841071004101` | USGS / USGS-424841071004101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-HNW 19 Heath, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-424249072493101/>) | Massachusetts / US | `USGS-424249072493101` | USGS / USGS-424249072493101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-LKW 14R LAKEVILLE, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-415229070554301/>) | Massachusetts / US | `USGS-415229070554301` | USGS / USGS-415229070554301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-M7W 19 Montgomery, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-421240072490201/>) | Massachusetts / US | `USGS-421240072490201` | USGS / USGS-421240072490201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-NIW 27 NEWBURY, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-424520070562401/>) | Massachusetts / US | `USGS-424520070562401` | USGS / USGS-424520070562401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-NNW 27R NORFOLK, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-420544071173701/>) | Massachusetts / US | `USGS-420544071173701` | USGS / USGS-420544071173701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-PDW 24 PELHAM, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-422103072241103/>) | Massachusetts / US | `USGS-422103072241103` | USGS / USGS-422103072241103 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-PHW 16 Petersham, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-422906072124301/>) | Massachusetts / US | `USGS-422906072124301` | USGS / USGS-422906072124301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-PTW 51 PITTSFIELD, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-422745073112001/>) | Massachusetts / US | `USGS-422745073112001` | USGS / USGS-422745073112001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-PWW 22 PLYMOUTH, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-415453070434901/>) | Massachusetts / US | `USGS-415453070434901` | USGS / USGS-415453070434901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-SDW 253R SANDWICH, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-414125070265901/>) | Massachusetts / US | `USGS-414125070265901` | USGS / USGS-414125070265901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-SDW 483-0170 (MW-17M3) SANDWICH, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-414405070312104/>) | Massachusetts / US | `USGS-414405070312104` | USGS / USGS-414405070312104 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-SDW 526-0040 (MW-145S)](<https://waterdata.usgs.gov/monitoring-location/USGS-414139070311501/>) | Massachusetts / US | `USGS-414139070311501` | USGS / USGS-414139070311501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-SDW 537-0107 SANDWICH, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-414159070310501/>) | Massachusetts / US | `USGS-414159070310501` | USGS / USGS-414159070310501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-SJW 58R SHEFFIELD, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-420350073193601/>) | Massachusetts / US | `USGS-420350073193601` | USGS / USGS-420350073193601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-TRW 13R TOWNSEND, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-424055071435302/>) | Massachusetts / US | `USGS-424055071435302` | USGS / USGS-424055071435302 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-TSW 89 TRURO, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-420206070045901/>) | Massachusetts / US | `USGS-420206070045901` | USGS / USGS-420206070045901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-WAW 38R WAKEFIELD, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-423058071025401/>) | Massachusetts / US | `USGS-423058071025401` | USGS / USGS-423058071025401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-WKW 2R WAYLAND, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-421853071220501/>) | Massachusetts / US | `USGS-421853071220501` | USGS / USGS-421853071220501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-WNW 17R WELLFLEET,MA](<https://waterdata.usgs.gov/monitoring-location/USGS-415354069585201/>) | Massachusetts / US | `USGS-415354069585201` | USGS / USGS-415354069585201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-WPW 76R WENHAM, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-423506070491401/>) | Massachusetts / US | `USGS-423506070491401` | USGS / USGS-423506070491401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-WSW 26 West Boylston, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-422341071464901/>) | Massachusetts / US | `USGS-422341071464901` | USGS / USGS-422341071464901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-WUW 2R WEST BROOKFIELD, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-421410072081101/>) | Massachusetts / US | `USGS-421410072081101` | USGS / USGS-421410072081101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-WXW 20 WESTHAMPTON, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-421923072451001/>) | Massachusetts / US | `USGS-421923072451001` | USGS / USGS-421923072451001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-XMW 78 Wilmington, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-423401071093801/>) | Massachusetts / US | `USGS-423401071093801` | USGS / USGS-423401071093801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-XNW 13 WINCHENDON, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-424204072015201/>) | Massachusetts / US | `USGS-424204072015201` | USGS / USGS-424204072015201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MA-XNW 48 Winchendon, MA](<https://waterdata.usgs.gov/monitoring-location/USGS-424057072010301/>) | Massachusetts / US | `USGS-424057072010301` | USGS / USGS-424057072010301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [419C Bemidji Toxics Research Site](<https://waterdata.usgs.gov/monitoring-location/USGS-473425095052302/>) | Minnesota / US | `USGS-473425095052302` | USGS / USGS-473425095052302 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [604B Bemidji Toxics Research Site 0000273836](<https://waterdata.usgs.gov/monitoring-location/USGS-473425095052602/>) | Minnesota / US | `USGS-473425095052602` | USGS / USGS-473425095052602 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [9015 Bemidji Toxics Research Site](<https://waterdata.usgs.gov/monitoring-location/USGS-473426095052401/>) | Minnesota / US | `USGS-473426095052401` | USGS / USGS-473426095052401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LS-502 112N34W07CCCCBD01 LS-O01, recorder, LSIC](<https://waterdata.usgs.gov/monitoring-location/USGS-443053094591001/>) | Minnesota / US | `USGS-443053094591001` | USGS / USGS-443053094591001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WLN01 062N23W26CDCDAB01 Togo 0000612778](<https://waterdata.usgs.gov/monitoring-location/USGS-474921093144001/>) | Minnesota / US | `USGS-474921093144001` | USGS / USGS-474921093144001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WLN03 129N36W15BBBB 02 Belle River 0000708358](<https://waterdata.usgs.gov/monitoring-location/USGS-455927095123101/>) | Minnesota / US | `USGS-455927095123101` | USGS / USGS-455927095123101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WLN04 Bemidji Toxics Research 310D 0000273825](<https://waterdata.usgs.gov/monitoring-location/USGS-473423095053301/>) | Minnesota / US | `USGS-473423095053301` | USGS / USGS-473423095053301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WLN05 033N27W22BCD 01 ALUS-33 0000685849](<https://waterdata.usgs.gov/monitoring-location/USGS-452012093412701/>) | Minnesota / US | `USGS-452012093412701` | USGS / USGS-452012093412701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WLN06 149N44W27CDBB 01 G12-R 0000620672](<https://waterdata.usgs.gov/monitoring-location/USGS-474126096165301/>) | Minnesota / US | `USGS-474126096165301` | USGS / USGS-474126096165301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Akers](<https://waterdata.usgs.gov/monitoring-location/MO005-372153091322301/>) | Missouri / US | `MO005-372153091322301` | USGS / MO005-372153091322301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Arrow Rock](<https://waterdata.usgs.gov/monitoring-location/MO005-390207092570801/>) | Missouri / US | `MO005-390207092570801` | USGS / MO005-390207092570801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Asbury Ozark Aquifer](<https://waterdata.usgs.gov/monitoring-location/MO005-372202094370202/>) | Missouri / US | `MO005-372202094370202` | USGS / MO005-372202094370202 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Asbury Springfield Plateau Aquifer](<https://waterdata.usgs.gov/monitoring-location/MO005-372202094370201/>) | Missouri / US | `MO005-372202094370201` | USGS / MO005-372202094370201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Atherton](<https://waterdata.usgs.gov/monitoring-location/MO005-391236094170201/>) | Missouri / US | `MO005-391236094170201` | USGS / MO005-391236094170201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Atlas Powder](<https://waterdata.usgs.gov/monitoring-location/MO005-370600094223501/>) | Missouri / US | `MO005-370600094223501` | USGS / MO005-370600094223501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Aurora](<https://waterdata.usgs.gov/monitoring-location/MO005-365645093431601/>) | Missouri / US | `MO005-365645093431601` | USGS / MO005-365645093431601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ava](<https://waterdata.usgs.gov/monitoring-location/MO005-365602092395101/>) | Missouri / US | `MO005-365602092395101` | USGS / MO005-365602092395101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Babler State Park](<https://waterdata.usgs.gov/monitoring-location/MO005-383628090411901/>) | Missouri / US | `MO005-383628090411901` | USGS / MO005-383628090411901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Battle of Athens SP](<https://waterdata.usgs.gov/monitoring-location/MO005-403501091420401/>) | Missouri / US | `MO005-403501091420401` | USGS / MO005-403501091420401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Big Spring MODNR Well](<https://waterdata.usgs.gov/monitoring-location/MO005-365654091001301/>) | Missouri / US | `MO005-365654091001301` | USGS / MO005-365654091001301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Billings](<https://waterdata.usgs.gov/monitoring-location/MO005-370354093325901/>) | Missouri / US | `MO005-370354093325901` | USGS / MO005-370354093325901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Bixby](<https://waterdata.usgs.gov/monitoring-location/MO005-373955091065901/>) | Missouri / US | `MO005-373955091065901` | USGS / MO005-373955091065901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Bourbon](<https://waterdata.usgs.gov/monitoring-location/MO005-380900091153901/>) | Missouri / US | `MO005-380900091153901` | USGS / MO005-380900091153901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Branson](<https://waterdata.usgs.gov/monitoring-location/MO005-363855093134701/>) | Missouri / US | `MO005-363855093134701` | USGS / MO005-363855093134701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Butterfield Springfield Plateau Aquifer](<https://waterdata.usgs.gov/monitoring-location/MO005-364453093543601/>) | Missouri / US | `MO005-364453093543601` | USGS / MO005-364453093543601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cainsville](<https://waterdata.usgs.gov/monitoring-location/MO005-402657093470201/>) | Missouri / US | `MO005-402657093470201` | USGS / MO005-402657093470201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [California](<https://waterdata.usgs.gov/monitoring-location/MO005-383707092311701/>) | Missouri / US | `MO005-383707092311701` | USGS / MO005-383707092311701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Camdenton](<https://waterdata.usgs.gov/monitoring-location/MO005-380038092442701/>) | Missouri / US | `MO005-380038092442701` | USGS / MO005-380038092442701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cardwell Alluvial Aquifer](<https://waterdata.usgs.gov/monitoring-location/MO005-360252090173201/>) | Missouri / US | `MO005-360252090173201` | USGS / MO005-360252090173201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cardwell McNairy Formation](<https://waterdata.usgs.gov/monitoring-location/MO005-360252090173202/>) | Missouri / US | `MO005-360252090173202` | USGS / MO005-360252090173202 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Carrollton](<https://waterdata.usgs.gov/monitoring-location/MO005-392045093302401/>) | Missouri / US | `MO005-392045093302401` | USGS / MO005-392045093302401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Carthage](<https://waterdata.usgs.gov/monitoring-location/MO005-371036094171301/>) | Missouri / US | `MO005-371036094171301` | USGS / MO005-371036094171301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Caruthersville](<https://waterdata.usgs.gov/monitoring-location/MO005-361145089394101/>) | Missouri / US | `MO005-361145089394101` | USGS / MO005-361145089394101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cassville](<https://waterdata.usgs.gov/monitoring-location/MO005-364059093520001/>) | Missouri / US | `MO005-364059093520001` | USGS / MO005-364059093520001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Centralia](<https://waterdata.usgs.gov/monitoring-location/MO005-391149092072901/>) | Missouri / US | `MO005-391149092072901` | USGS / MO005-391149092072901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Clarksville](<https://waterdata.usgs.gov/monitoring-location/MO005-392147090541901/>) | Missouri / US | `MO005-392147090541901` | USGS / MO005-392147090541901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Coffey](<https://waterdata.usgs.gov/monitoring-location/MO005-400458093582001/>) | Missouri / US | `MO005-400458093582001` | USGS / MO005-400458093582001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cole Camp](<https://waterdata.usgs.gov/monitoring-location/MO005-382726093121601/>) | Missouri / US | `MO005-382726093121601` | USGS / MO005-382726093121601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Columbia](<https://waterdata.usgs.gov/monitoring-location/MO005-385718092234201/>) | Missouri / US | `MO005-385718092234201` | USGS / MO005-385718092234201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Columbia Bottoms](<https://waterdata.usgs.gov/monitoring-location/MO005-384849090092001/>) | Missouri / US | `MO005-384849090092001` | USGS / MO005-384849090092001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cooper Creek MODNR Well](<https://waterdata.usgs.gov/monitoring-location/MO005-363728093150401/>) | Missouri / US | `MO005-363728093150401` | USGS / MO005-363728093150401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Crane](<https://waterdata.usgs.gov/monitoring-location/MO005-365415093342301/>) | Missouri / US | `MO005-365415093342301` | USGS / MO005-365415093342301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cuivre River State Park](<https://waterdata.usgs.gov/monitoring-location/MO005-390150090542801/>) | Missouri / US | `MO005-390150090542801` | USGS / MO005-390150090542801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Daniel Boone Home](<https://waterdata.usgs.gov/monitoring-location/MO005-383906090511401/>) | Missouri / US | `MO005-383906090511401` | USGS / MO005-383906090511401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Dawn](<https://waterdata.usgs.gov/monitoring-location/MO005-394013093400201/>) | Missouri / US | `MO005-394013093400201` | USGS / MO005-394013093400201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Deer Ridge Wildlife Area](<https://waterdata.usgs.gov/monitoring-location/MO005-401057091494501/>) | Missouri / US | `MO005-401057091494501` | USGS / MO005-401057091494501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Delta](<https://waterdata.usgs.gov/monitoring-location/MO005-371125089445301/>) | Missouri / US | `MO005-371125089445301` | USGS / MO005-371125089445301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Dept of Conservation Rolla](<https://waterdata.usgs.gov/monitoring-location/MO005-375749091475001/>) | Missouri / US | `MO005-375749091475001` | USGS / MO005-375749091475001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Drake](<https://waterdata.usgs.gov/monitoring-location/MO005-382745091275701/>) | Missouri / US | `MO005-382745091275701` | USGS / MO005-382745091275701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Dresden R-12 School](<https://waterdata.usgs.gov/monitoring-location/MO005-384455093201001/>) | Missouri / US | `MO005-384455093201001` | USGS / MO005-384455093201001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Duck Creek Conservation Area](<https://waterdata.usgs.gov/monitoring-location/MO005-370248090042601/>) | Missouri / US | `MO005-370248090042601` | USGS / MO005-370248090042601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [East Prairie](<https://waterdata.usgs.gov/monitoring-location/MO005-364643089212301/>) | Missouri / US | `MO005-364643089212301` | USGS / MO005-364643089212301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Eureka](<https://waterdata.usgs.gov/monitoring-location/MO005-383031090384101/>) | Missouri / US | `MO005-383031090384101` | USGS / MO005-383031090384101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Fairview](<https://waterdata.usgs.gov/monitoring-location/MO005-371800092094801/>) | Missouri / US | `MO005-371800092094801` | USGS / MO005-371800092094801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Farmington Well 10](<https://waterdata.usgs.gov/monitoring-location/MO005-374649090242601/>) | Missouri / US | `MO005-374649090242601` | USGS / MO005-374649090242601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Festus](<https://waterdata.usgs.gov/monitoring-location/MO005-381405090260301/>) | Missouri / US | `MO005-381405090260301` | USGS / MO005-381405090260301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Forest City 7](<https://waterdata.usgs.gov/monitoring-location/MO005-395355095051601/>) | Missouri / US | `MO005-395355095051601` | USGS / MO005-395355095051601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Fountain Grove Wldlf Area](<https://waterdata.usgs.gov/monitoring-location/MO005-394201093181101/>) | Missouri / US | `MO005-394201093181101` | USGS / MO005-394201093181101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Fredericktown](<https://waterdata.usgs.gov/monitoring-location/MO005-373210090180601/>) | Missouri / US | `MO005-373210090180601` | USGS / MO005-373210090180601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Fulton](<https://waterdata.usgs.gov/monitoring-location/MO005-384917091594401/>) | Missouri / US | `MO005-384917091594401` | USGS / MO005-384917091594401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Gideon](<https://waterdata.usgs.gov/monitoring-location/MO005-362718089552301/>) | Missouri / US | `MO005-362718089552301` | USGS / MO005-362718089552301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Graham Cave State Park](<https://waterdata.usgs.gov/monitoring-location/MO005-385432091343201/>) | Missouri / US | `MO005-385432091343201` | USGS / MO005-385432091343201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Halfway](<https://waterdata.usgs.gov/monitoring-location/MO005-373701093151601/>) | Missouri / US | `MO005-373701093151601` | USGS / MO005-373701093151601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Hallsville](<https://waterdata.usgs.gov/monitoring-location/MO005-390651092125101/>) | Missouri / US | `MO005-390651092125101` | USGS / MO005-390651092125101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Hannibal](<https://waterdata.usgs.gov/monitoring-location/MO005-395043091262601/>) | Missouri / US | `MO005-395043091262601` | USGS / MO005-395043091262601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Hermann 4](<https://waterdata.usgs.gov/monitoring-location/MO005-384258091243001/>) | Missouri / US | `MO005-384258091243001` | USGS / MO005-384258091243001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Hopkins](<https://waterdata.usgs.gov/monitoring-location/MO005-403301094492301/>) | Missouri / US | `MO005-403301094492301` | USGS / MO005-403301094492301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Independence](<https://waterdata.usgs.gov/monitoring-location/MO005-390945094234001/>) | Missouri / US | `MO005-390945094234001` | USGS / MO005-390945094234001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Indian Hills](<https://waterdata.usgs.gov/monitoring-location/MO005-401920092130301/>) | Missouri / US | `MO005-401920092130301` | USGS / MO005-401920092130301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Jackson](<https://waterdata.usgs.gov/monitoring-location/MO005-372521089362401/>) | Missouri / US | `MO005-372521089362401` | USGS / MO005-372521089362401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Jameson](<https://waterdata.usgs.gov/monitoring-location/MO005-400105093591601/>) | Missouri / US | `MO005-400105093591601` | USGS / MO005-400105093591601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Jefferson City](<https://waterdata.usgs.gov/monitoring-location/MO005-383550092094201/>) | Missouri / US | `MO005-383550092094201` | USGS / MO005-383550092094201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Jefferson City East](<https://waterdata.usgs.gov/monitoring-location/MO005-383226092054001/>) | Missouri / US | `MO005-383226092054001` | USGS / MO005-383226092054001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Joplin](<https://waterdata.usgs.gov/monitoring-location/MO005-370224094320201/>) | Missouri / US | `MO005-370224094320201` | USGS / MO005-370224094320201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Knob Noster](<https://waterdata.usgs.gov/monitoring-location/MO005-384545093331601/>) | Missouri / US | `MO005-384545093331601` | USGS / MO005-384545093331601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Lake of the Ozarks State Park](<https://waterdata.usgs.gov/monitoring-location/MO005-380717092395401/>) | Missouri / US | `MO005-380717092395401` | USGS / MO005-380717092395401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Lamar](<https://waterdata.usgs.gov/monitoring-location/MO005-372958094161001/>) | Missouri / US | `MO005-372958094161001` | USGS / MO005-372958094161001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Lebanon](<https://waterdata.usgs.gov/monitoring-location/MO005-373906092385201/>) | Missouri / US | `MO005-373906092385201` | USGS / MO005-373906092385201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Lesterville](<https://waterdata.usgs.gov/monitoring-location/MO005-372715090510701/>) | Missouri / US | `MO005-372715090510701` | USGS / MO005-372715090510701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Linn](<https://waterdata.usgs.gov/monitoring-location/MO005-382836091502301/>) | Missouri / US | `MO005-382836091502301` | USGS / MO005-382836091502301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Longview](<https://waterdata.usgs.gov/monitoring-location/MO005-364313094121101/>) | Missouri / US | `MO005-364313094121101` | USGS / MO005-364313094121101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Malden](<https://waterdata.usgs.gov/monitoring-location/MO005-362955089581801/>) | Missouri / US | `MO005-362955089581801` | USGS / MO005-362955089581801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Marshall MODNR Well](<https://waterdata.usgs.gov/monitoring-location/MO005-391222093185501/>) | Missouri / US | `MO005-391222093185501` | USGS / MO005-391222093185501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Mendon](<https://waterdata.usgs.gov/monitoring-location/MO005-393544093075601/>) | Missouri / US | `MO005-393544093075601` | USGS / MO005-393544093075601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Mexico](<https://waterdata.usgs.gov/monitoring-location/MO005-390945091494001/>) | Missouri / US | `MO005-390945091494001` | USGS / MO005-390945091494001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Middle Grove](<https://waterdata.usgs.gov/monitoring-location/MO005-392321092153901/>) | Missouri / US | `MO005-392321092153901` | USGS / MO005-392321092153901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Mountain View MODNR Well](<https://waterdata.usgs.gov/monitoring-location/MO005-365949091421401/>) | Missouri / US | `MO005-365949091421401` | USGS / MO005-365949091421401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Mt. Leonard](<https://waterdata.usgs.gov/monitoring-location/MO005-390750093233401/>) | Missouri / US | `MO005-390750093233401` | USGS / MO005-390750093233401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Mt. Vernon Ozark Aquifer](<https://waterdata.usgs.gov/monitoring-location/MO005-370539093494001/>) | Missouri / US | `MO005-370539093494001` | USGS / MO005-370539093494001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Mt. Vernon Springfield Plateau Aquifer](<https://waterdata.usgs.gov/monitoring-location/MO005-370539093494002/>) | Missouri / US | `MO005-370539093494002` | USGS / MO005-370539093494002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [National Lead](<https://waterdata.usgs.gov/monitoring-location/MO005-373559090082901/>) | Missouri / US | `MO005-373559090082901` | USGS / MO005-373559090082901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Naylor](<https://waterdata.usgs.gov/monitoring-location/MO005-363442090364301/>) | Missouri / US | `MO005-363442090364301` | USGS / MO005-363442090364301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Neosho Ozark Aquifer](<https://waterdata.usgs.gov/monitoring-location/MO005-364818094185302/>) | Missouri / US | `MO005-364818094185302` | USGS / MO005-364818094185302 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Neosho Springfield Plateau Aquifer](<https://waterdata.usgs.gov/monitoring-location/MO005-364818094185301/>) | Missouri / US | `MO005-364818094185301` | USGS / MO005-364818094185301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [New Florence](<https://waterdata.usgs.gov/monitoring-location/MO005-385428091265001/>) | Missouri / US | `MO005-385428091265001` | USGS / MO005-385428091265001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [New Haven](<https://waterdata.usgs.gov/monitoring-location/MO005-383644091124901/>) | Missouri / US | `MO005-383644091124901` | USGS / MO005-383644091124901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Nixa](<https://waterdata.usgs.gov/monitoring-location/MO005-370236093174401/>) | Missouri / US | `MO005-370236093174401` | USGS / MO005-370236093174401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Noblett Lake](<https://waterdata.usgs.gov/monitoring-location/MO005-365559092030001/>) | Missouri / US | `MO005-365559092030001` | USGS / MO005-365559092030001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Noel](<https://waterdata.usgs.gov/monitoring-location/MO005-363236094290301/>) | Missouri / US | `MO005-363236094290301` | USGS / MO005-363236094290301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [North Hawker Point](<https://waterdata.usgs.gov/monitoring-location/MO005-373620093470301/>) | Missouri / US | `MO005-373620093470301` | USGS / MO005-373620093470301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Norwood Well](<https://waterdata.usgs.gov/monitoring-location/MO005-370624092244701/>) | Missouri / US | `MO005-370624092244701` | USGS / MO005-370624092244701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Onondaga Cave State Park](<https://waterdata.usgs.gov/monitoring-location/MO005-380322091142601/>) | Missouri / US | `MO005-380322091142601` | USGS / MO005-380322091142601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Osceola](<https://waterdata.usgs.gov/monitoring-location/MO005-380229093464701/>) | Missouri / US | `MO005-380229093464701` | USGS / MO005-380229093464701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ozark](<https://waterdata.usgs.gov/monitoring-location/MO005-370005093122401/>) | Missouri / US | `MO005-370005093122401` | USGS / MO005-370005093122401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ozark Fisheries](<https://waterdata.usgs.gov/monitoring-location/MO005-375429092300701/>) | Missouri / US | `MO005-375429092300701` | USGS / MO005-375429092300701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Pierce City](<https://waterdata.usgs.gov/monitoring-location/MO005-365644094001301/>) | Missouri / US | `MO005-365644094001301` | USGS / MO005-365644094001301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Pomme de Terre State Park](<https://waterdata.usgs.gov/monitoring-location/MO005-375259093181401/>) | Missouri / US | `MO005-375259093181401` | USGS / MO005-375259093181401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Poplar Bluff](<https://waterdata.usgs.gov/monitoring-location/MO005-365141090304001/>) | Missouri / US | `MO005-365141090304001` | USGS / MO005-365141090304001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Potosi](<https://waterdata.usgs.gov/monitoring-location/MO005-375617090465401/>) | Missouri / US | `MO005-375617090465401` | USGS / MO005-375617090465401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Qulin](<https://waterdata.usgs.gov/monitoring-location/MO005-363551090152801/>) | Missouri / US | `MO005-363551090152801` | USGS / MO005-363551090152801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ramada Inn Rolla](<https://waterdata.usgs.gov/monitoring-location/MO005-375625091480401/>) | Missouri / US | `MO005-375625091480401` | USGS / MO005-375625091480401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Reform](<https://waterdata.usgs.gov/monitoring-location/MO005-384713091474301/>) | Missouri / US | `MO005-384713091474301` | USGS / MO005-384713091474301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Rich Hill](<https://waterdata.usgs.gov/monitoring-location/MO005-380545094213501/>) | Missouri / US | `MO005-380545094213501` | USGS / MO005-380545094213501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Rosendale](<https://waterdata.usgs.gov/monitoring-location/MO005-400251094485901/>) | Missouri / US | `MO005-400251094485901` | USGS / MO005-400251094485901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sedalia](<https://waterdata.usgs.gov/monitoring-location/MO005-384832093192501/>) | Missouri / US | `MO005-384832093192501` | USGS / MO005-384832093192501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sedalia East](<https://waterdata.usgs.gov/monitoring-location/MO005-384147093101901/>) | Missouri / US | `MO005-384147093101901` | USGS / MO005-384147093101901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Shelbina](<https://waterdata.usgs.gov/monitoring-location/MO005-394156092030201/>) | Missouri / US | `MO005-394156092030201` | USGS / MO005-394156092030201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sheridan MODNR Well](<https://waterdata.usgs.gov/monitoring-location/MO005-403055094364701/>) | Missouri / US | `MO005-403055094364701` | USGS / MO005-403055094364701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Silver Dollar City](<https://waterdata.usgs.gov/monitoring-location/MO005-364006093200301/>) | Missouri / US | `MO005-364006093200301` | USGS / MO005-364006093200301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [South Jefferson County](<https://waterdata.usgs.gov/monitoring-location/MO005-380435090281301/>) | Missouri / US | `MO005-380435090281301` | USGS / MO005-380435090281301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Spickard](<https://waterdata.usgs.gov/monitoring-location/MO005-401444093442001/>) | Missouri / US | `MO005-401444093442001` | USGS / MO005-401444093442001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Springfield](<https://waterdata.usgs.gov/monitoring-location/MO005-371435093134701/>) | Missouri / US | `MO005-371435093134701` | USGS / MO005-371435093134701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Springfield-Valley Park](<https://waterdata.usgs.gov/monitoring-location/MO005-370907093144101/>) | Missouri / US | `MO005-370907093144101` | USGS / MO005-370907093144101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [St. Clair](<https://waterdata.usgs.gov/monitoring-location/MO005-382100090592801/>) | Missouri / US | `MO005-382100090592801` | USGS / MO005-382100090592801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [St. Joseph](<https://waterdata.usgs.gov/monitoring-location/MO005-374254094524501/>) | Missouri / US | `MO005-374254094524501` | USGS / MO005-374254094524501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [St. Peters](<https://waterdata.usgs.gov/monitoring-location/MO005-384737090372001/>) | Missouri / US | `MO005-384737090372001` | USGS / MO005-384737090372001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Steele](<https://waterdata.usgs.gov/monitoring-location/MO005-360425089485001/>) | Missouri / US | `MO005-360425089485001` | USGS / MO005-360425089485001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sullivan](<https://waterdata.usgs.gov/monitoring-location/MO005-381217091104501/>) | Missouri / US | `MO005-381217091104501` | USGS / MO005-381217091104501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Theodosia](<https://waterdata.usgs.gov/monitoring-location/MO005-363436092391001/>) | Missouri / US | `MO005-363436092391001` | USGS / MO005-363436092391001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Tipton](<https://waterdata.usgs.gov/monitoring-location/MO005-383929092464901/>) | Missouri / US | `MO005-383929092464901` | USGS / MO005-383929092464901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Troy (1)](<https://waterdata.usgs.gov/monitoring-location/MO005-385845090583801/>) | Missouri / US | `MO005-385845090583801` | USGS / MO005-385845090583801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Troy (2)](<https://waterdata.usgs.gov/monitoring-location/MO005-385837090594701/>) | Missouri / US | `MO005-385837090594701` | USGS / MO005-385837090594701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Urich](<https://waterdata.usgs.gov/monitoring-location/MO005-382748093595101/>) | Missouri / US | `MO005-382748093595101` | USGS / MO005-382748093595101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Valley Water Mills Ozark Aquifer](<https://waterdata.usgs.gov/monitoring-location/MO005-371548093144702/>) | Missouri / US | `MO005-371548093144702` | USGS / MO005-371548093144702 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Valley Water Mills Springfield Plateau Aquifer](<https://waterdata.usgs.gov/monitoring-location/MO005-371548093144701/>) | Missouri / US | `MO005-371548093144701` | USGS / MO005-371548093144701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Vandalia](<https://waterdata.usgs.gov/monitoring-location/MO005-391825091285101/>) | Missouri / US | `MO005-391825091285101` | USGS / MO005-391825091285101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Vandike Farms](<https://waterdata.usgs.gov/monitoring-location/MO005-403452092292901/>) | Missouri / US | `MO005-403452092292901` | USGS / MO005-403452092292901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Viburnum Trend Well 6](<https://waterdata.usgs.gov/monitoring-location/MO005-372853091061801/>) | Missouri / US | `MO005-372853091061801` | USGS / MO005-372853091061801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Vienna](<https://waterdata.usgs.gov/monitoring-location/MO005-381045091564801/>) | Missouri / US | `MO005-381045091564801` | USGS / MO005-381045091564801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Warrensburg](<https://waterdata.usgs.gov/monitoring-location/MO005-384534093431101/>) | Missouri / US | `MO005-384534093431101` | USGS / MO005-384534093431101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Warsaw](<https://waterdata.usgs.gov/monitoring-location/MO005-381652093215501/>) | Missouri / US | `MO005-381652093215501` | USGS / MO005-381652093215501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Weingarten](<https://waterdata.usgs.gov/monitoring-location/MO005-375306090125301/>) | Missouri / US | `MO005-375306090125301` | USGS / MO005-375306090125301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Wentzville](<https://waterdata.usgs.gov/monitoring-location/MO005-384846090510301/>) | Missouri / US | `MO005-384846090510301` | USGS / MO005-384846090510301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [West Plains](<https://waterdata.usgs.gov/monitoring-location/MO005-364324091515001/>) | Missouri / US | `MO005-364324091515001` | USGS / MO005-364324091515001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Wildwood](<https://waterdata.usgs.gov/monitoring-location/MO005-383302090420201/>) | Missouri / US | `MO005-383302090420201` | USGS / MO005-383302090420201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Willard MODNR Well](<https://waterdata.usgs.gov/monitoring-location/MO005-371801093260401/>) | Missouri / US | `MO005-371801093260401` | USGS / MO005-371801093260401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Wofford Farm](<https://waterdata.usgs.gov/monitoring-location/MO005-373653091330101/>) | Missouri / US | `MO005-373653091330101` | USGS / MO005-373653091330101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [06S43E19DDBA02 Birney](<https://waterdata.usgs.gov/monitoring-location/USGS-451746106301101/>) | Montana / US | `USGS-451746106301101` | USGS / USGS-451746106301101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [08S08W31CCAA01 Matador](<https://waterdata.usgs.gov/monitoring-location/USGS-450524112380701/>) | Montana / US | `USGS-450524112380701` | USGS / USGS-450524112380701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [26N49E13ACAB01 Wolf Point](<https://waterdata.usgs.gov/monitoring-location/USGS-480034105195401/>) | Montana / US | `USGS-480034105195401` | USGS / USGS-480034105195401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [27N19W14CCAD01 Swan 4](<https://waterdata.usgs.gov/monitoring-location/USGS-480550113585001/>) | Montana / US | `USGS-480550113585001` | USGS / USGS-480550113585001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [097 N28 E20 31BACD1 USGS - Sand Pass Divide](<https://waterdata.usgs.gov/monitoring-location/USGS-401528119470501/>) | Nevada / US | `USGS-401528119470501` | USGS / USGS-401528119470501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [139 N20 E51 06CCC 2 MUD SPRINGS SHALLOW](<https://waterdata.usgs.gov/monitoring-location/USGS-393804116165802/>) | Nevada / US | `USGS-393804116165802` | USGS / USGS-393804116165802 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [139 N21 E50 23AABD1 USGS-MX](<https://waterdata.usgs.gov/monitoring-location/USGS-394036116183401/>) | Nevada / US | `USGS-394036116183401` | USGS / USGS-394036116183401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [172 N03 E59 10BD 1 USGS-MX (Coal Valley Well)](<https://waterdata.usgs.gov/monitoring-location/USGS-380758115204601/>) | Nevada / US | `USGS-380758115204601` | USGS / USGS-380758115204601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [179 N12 E63 12AB 1 USGS - S Steptoe MX Well](<https://waterdata.usgs.gov/monitoring-location/USGS-385521114503601/>) | Nevada / US | `USGS-385521114503601` | USGS / USGS-385521114503601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [179 N20 E64 32CDAA2 USGS](<https://waterdata.usgs.gov/monitoring-location/USGS-393310114475001/>) | Nevada / US | `USGS-393310114475001` | USGS / USGS-393310114475001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [181 N03 E63 27CAA 1 USGS-MX (N. Dry Lake)](<https://waterdata.usgs.gov/monitoring-location/USGS-380531114534201/>) | Nevada / US | `USGS-380531114534201` | USGS / USGS-380531114534201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [181 S03 E64 12AC 1 USGS-MX(S. Dry Lake Well)](<https://waterdata.usgs.gov/monitoring-location/USGS-374215114453101/>) | Nevada / US | `USGS-374215114453101` | USGS / USGS-374215114453101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [182 S06 E63 12AD 1 USGS-MX (Delamar Well)](<https://waterdata.usgs.gov/monitoring-location/USGS-372639114520901/>) | Nevada / US | `USGS-372639114520901` | USGS / USGS-372639114520901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [212 S19 E61 19BC 1 CNLV Deer Springs](<https://waterdata.usgs.gov/monitoring-location/USGS-361704115121901/>) | Nevada / US | `USGS-361704115121901` | USGS / USGS-361704115121901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [212 S19 E61 21DDB 1 CNLV Regional Park 1](<https://waterdata.usgs.gov/monitoring-location/USGS-361626115090701/>) | Nevada / US | `USGS-361626115090701` | USGS / USGS-361626115090701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [212 S19 E61 32CC 1 CNLV Allen & Lone Mountain](<https://waterdata.usgs.gov/monitoring-location/USGS-361456115111001/>) | Nevada / US | `USGS-361456115111001` | USGS / USGS-361456115111001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [212 S20 E61 13ABDB1 CNLV Diana Terrace](<https://waterdata.usgs.gov/monitoring-location/USGS-361232115061001/>) | Nevada / US | `USGS-361232115061001` | USGS / USGS-361232115061001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [212 S20 E62 05CAAA1 CNLV Wilshire](<https://waterdata.usgs.gov/monitoring-location/USGS-361400115040901/>) | Nevada / US | `USGS-361400115040901` | USGS / USGS-361400115040901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [212 S22 E61 04BCB 1 (M Fitz)](<https://waterdata.usgs.gov/monitoring-location/USGS-360349115100001/>) | Nevada / US | `USGS-360349115100001` | USGS / USGS-360349115100001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [219 S13 E65 28BDBA1 USGS CSV-2](<https://waterdata.usgs.gov/monitoring-location/USGS-364650114432001/>) | Nevada / US | `USGS-364650114432001` | USGS / USGS-364650114432001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [227A S14 E50 06D 1 JF- 3 Well](<https://waterdata.usgs.gov/monitoring-location/USGS-364528116232201/>) | Nevada / US | `USGS-364528116232201` | USGS / USGS-364528116232201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [230 S16 E51 27BAA 3 Tracer Well 3 (AD-6)](<https://waterdata.usgs.gov/monitoring-location/USGS-363213116133800/>) | Nevada / US | `USGS-363213116133800` | USGS / USGS-363213116133800 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [230 S17 E50 36DC 2 USNPS - Devils Hole](<https://waterdata.usgs.gov/monitoring-location/USNPS-362532116172701/>) | Nevada / US | `USNPS-362532116172701` | USGS / USNPS-362532116172701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [230 S17 E50 36DDC 1 Devils Hole Well (AM-5)](<https://waterdata.usgs.gov/monitoring-location/USGS-362529116171100/>) | Nevada / US | `USGS-362529116171100` | USGS / USGS-362529116171100 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [NH-WCW 1 Warner, NH](<https://waterdata.usgs.gov/monitoring-location/USGS-431540071452801/>) | New Hampshire / US | `USGS-431540071452801` | USGS / USGS-431540071452801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [010180-- Oceanville 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-392754074270101/>) | New Jersey / US | `USGS-392754074270101` | USGS / USGS-392754074270101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [010578-- Jobs Point Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-391827074371001/>) | New Jersey / US | `USGS-391827074371001` | USGS / USGS-391827074371001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [010703-- Faa Pomona Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-393232074263901/>) | New Jersey / US | `USGS-393232074263901` | USGS / USGS-393232074263901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [010776-- FAA Shallow Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-393232074263903/>) | New Jersey / US | `USGS-393232074263903` | USGS / USGS-393232074263903 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [010778-- Egg Harbor Hs Shallow](<https://waterdata.usgs.gov/monitoring-location/USGS-392232074234403/>) | New Jersey / US | `USGS-392232074234403` | USGS / USGS-392232074234403 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [030289-- Saddle River 17 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-410155074060201/>) | New Jersey / US | `USGS-410155074060201` | USGS / USGS-410155074060201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [050258-- Medford 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-395524074502501/>) | New Jersey / US | `USGS-395524074502501` | USGS / USGS-395524074502501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [050259-- Medford 2 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-395524074502502/>) | New Jersey / US | `USGS-395524074502502` | USGS / USGS-395524074502502 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [050261-- Medford 5 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-395525074502505/>) | New Jersey / US | `USGS-395525074502505` | USGS / USGS-395525074502505 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [050262-- Medford 4 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-395525074502601/>) | New Jersey / US | `USGS-395525074502601` | USGS / USGS-395525074502601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [050409-- Atsion 3 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394422074430903/>) | New Jersey / US | `USGS-394422074430903` | USGS / USGS-394422074430903 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [050570-- Mount Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394106074362501/>) | New Jersey / US | `USGS-394106074362501` | USGS / USGS-394106074362501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [050628-- Penn Sf Shallow Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394452074281901/>) | New Jersey / US | `USGS-394452074281901` | USGS / USGS-394452074281901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [050630-- Penn Sf Deep Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394513074280601/>) | New Jersey / US | `USGS-394513074280601` | USGS / USGS-394513074280601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [050645-- Willingboro 2 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-400010074521601/>) | New Jersey / US | `USGS-400010074521601` | USGS / USGS-400010074521601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [050683-- Butler Place 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-395122074301701/>) | New Jersey / US | `USGS-395122074301701` | USGS / USGS-395122074301701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [050684-- Butler Place 2 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-395122074301702/>) | New Jersey / US | `USGS-395122074301702` | USGS / USGS-395122074301702 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [050689-- Lebanon Sf 23-D Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-395150074284201/>) | New Jersey / US | `USGS-395150074284201` | USGS / USGS-395150074284201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [051155-- Medford MW-1](<https://waterdata.usgs.gov/monitoring-location/USGS-395315074494601/>) | New Jersey / US | `USGS-395315074494601` | USGS / USGS-395315074494601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [051250-- McGuire 08-MW-52](<https://waterdata.usgs.gov/monitoring-location/USGS-400148074352001/>) | New Jersey / US | `USGS-400148074352001` | USGS / USGS-400148074352001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [051251-- McGuire 08-MW-102](<https://waterdata.usgs.gov/monitoring-location/USGS-400148074352101/>) | New Jersey / US | `USGS-400148074352101` | USGS / USGS-400148074352101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [051387-- Evesham 4 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394800074524601/>) | New Jersey / US | `USGS-394800074524601` | USGS / USGS-394800074524601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [051389-- New Lisbon 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-395309074352101/>) | New Jersey / US | `USGS-395309074352101` | USGS / USGS-395309074352101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [051390-- New Lisbon 2 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-395309074352102/>) | New Jersey / US | `USGS-395309074352102` | USGS / USGS-395309074352102 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [051391-- Coyle 2 Obs (OW 96)](<https://waterdata.usgs.gov/monitoring-location/USGS-394904074253601/>) | New Jersey / US | `USGS-394904074253601` | USGS / USGS-394904074253601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [051476-- Rancocas St Pk MW3](<https://waterdata.usgs.gov/monitoring-location/USGS-395928074502701/>) | New Jersey / US | `USGS-395928074502701` | USGS / USGS-395928074502701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [070117-- Hutton Hill 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-395229074571201/>) | New Jersey / US | `USGS-395229074571201` | USGS / USGS-395229074571201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [070412-- Elm Tree 2 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394922074563301/>) | New Jersey / US | `USGS-394922074563301` | USGS / USGS-394922074563301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [070413-- Elm Tree 3 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394922074563302/>) | New Jersey / US | `USGS-394922074563302` | USGS / USGS-394922074563302 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [070476-- New Brooklyn Park 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394215074561701/>) | New Jersey / US | `USGS-394215074561701` | USGS / USGS-394215074561701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [070478-- New Brooklyn Park 3 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394215074561703/>) | New Jersey / US | `USGS-394215074561703` | USGS / USGS-394215074561703 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [090081-- Cape May 23 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-390211074505502/>) | New Jersey / US | `USGS-390211074505502` | USGS / USGS-390211074505502 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [090099-- Cape May Co Pk 8 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-390608074483801/>) | New Jersey / US | `USGS-390608074483801` | USGS / USGS-390608074483801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [090150-- West Cape May 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-385607074555201/>) | New Jersey / US | `USGS-385607074555201` | USGS / USGS-385607074555201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [090186-- Ac 14 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-391621074435401/>) | New Jersey / US | `USGS-391621074435401` | USGS / USGS-391621074435401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [090304-- Airport Rio Grande Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-390002074541002/>) | New Jersey / US | `USGS-390002074541002` | USGS / USGS-390002074541002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [090306-- Oyster 800 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-390422074544701/>) | New Jersey / US | `USGS-390422074544701` | USGS / USGS-390422074544701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [090333-- Pump Pond N Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-390156074533401/>) | New Jersey / US | `USGS-390156074533401` | USGS / USGS-390156074533401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [090337-- N Wildwood 800 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-390012074472001/>) | New Jersey / US | `USGS-390012074472001` | USGS / USGS-390012074472001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [090510-- Belleplain MW44](<https://waterdata.usgs.gov/monitoring-location/USGS-391145074520401/>) | New Jersey / US | `USGS-391145074520401` | USGS / USGS-391145074520401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [110042-- Vocational School 2 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-392731075092401/>) | New Jersey / US | `USGS-392731075092401` | USGS / USGS-392731075092401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [110043-- Vocational School 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-392732075092401/>) | New Jersey / US | `USGS-392732075092401` | USGS / USGS-392732075092401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [110044-- Vocational School 3 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-392733075092401/>) | New Jersey / US | `USGS-392733075092401` | USGS / USGS-392733075092401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [110096-- Jones Island 2 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-391828075120902/>) | New Jersey / US | `USGS-391828075120902` | USGS / USGS-391828075120902 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [110137-- Ragovin 2100 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-392512074521206/>) | New Jersey / US | `USGS-392512074521206` | USGS / USGS-392512074521206 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [110237-- Natural Area 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-392920074570001/>) | New Jersey / US | `USGS-392920074570001` | USGS / USGS-392920074570001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [130096-- East Orange Shallow Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-404455074203202/>) | New Jersey / US | `USGS-404455074203202` | USGS / USGS-404455074203202 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [150671-- Deptford Deep Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394957075053001/>) | New Jersey / US | `USGS-394957075053001` | USGS / USGS-394957075053001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [150712-- Swedesboro Rd 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394808075172401/>) | New Jersey / US | `USGS-394808075172401` | USGS / USGS-394808075172401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [150713-- Swedesboro Rd 2 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394808075172402/>) | New Jersey / US | `USGS-394808075172402` | USGS / USGS-394808075172402 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [150728-- Swedesboro Rd 4 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394808075172404/>) | New Jersey / US | `USGS-394808075172404` | USGS / USGS-394808075172404 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [150741-- Mantua Shallow Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394652075100401/>) | New Jersey / US | `USGS-394652075100401` | USGS / USGS-394652075100401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [150742-- Mantua Deep Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394652075100402/>) | New Jersey / US | `USGS-394652075100402` | USGS / USGS-394652075100402 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [150772-- National Park 3-OW-Al](<https://waterdata.usgs.gov/monitoring-location/USGS-395206075111801/>) | New Jersey / US | `USGS-395206075111801` | USGS / USGS-395206075111801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [151033-- Washington Twp 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394354075025901/>) | New Jersey / US | `USGS-394354075025901` | USGS / USGS-394354075025901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [151126-- Glassboro Ml-1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394119075062701/>) | New Jersey / US | `USGS-394119075062701` | USGS / USGS-394119075062701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [190002-- Bird Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-402644074563601/>) | New Jersey / US | `USGS-402644074563601` | USGS / USGS-402644074563601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [190251-- Corsalo Rd 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-402151074525301/>) | New Jersey / US | `USGS-402151074525301` | USGS / USGS-402151074525301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [190270-- Readington 11 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-403517074452501/>) | New Jersey / US | `USGS-403517074452501` | USGS / USGS-403517074452501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [190276-- Environmental Ctr 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-403455074514801/>) | New Jersey / US | `USGS-403455074514801` | USGS / USGS-403455074514801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [190495-- NJWSA TW-B](<https://waterdata.usgs.gov/monitoring-location/USGS-404014074585401/>) | New Jersey / US | `USGS-404014074585401` | USGS / USGS-404014074585401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [210028-- Civil Defense Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-401552074501801/>) | New Jersey / US | `USGS-401552074501801` | USGS / USGS-401552074501801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [210289-- Bristol-Myers 100 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-401753074483501/>) | New Jersey / US | `USGS-401753074483501` | USGS / USGS-401753074483501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [210364-- Cranston Farms 15 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-401804074432601/>) | New Jersey / US | `USGS-401804074432601` | USGS / USGS-401804074432601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [210365-- Carter Rd Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-402138074435801/>) | New Jersey / US | `USGS-402138074435801` | USGS / USGS-402138074435801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [210366-- Wash Crossing Pk 14 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-401834074515501/>) | New Jersey / US | `USGS-401834074515501` | USGS / USGS-401834074515501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [210704-- Scotch Rd Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-401934074485901/>) | New Jersey / US | `USGS-401934074485901` | USGS / USGS-401934074485901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [230070-- Fischer Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-402553074271701/>) | New Jersey / US | `USGS-402553074271701` | USGS / USGS-402553074271701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [230104-- Morrell 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-402143074185201/>) | New Jersey / US | `USGS-402143074185201` | USGS / USGS-402143074185201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [230291-- Forsgate 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-402109074301301/>) | New Jersey / US | `USGS-402109074301301` | USGS / USGS-402109074301301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [230292-- Forsgate 2 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-402109074301302/>) | New Jersey / US | `USGS-402109074301302` | USGS / USGS-402109074301302 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [231491-- MW134A](<https://waterdata.usgs.gov/monitoring-location/USGS-403300074202901/>) | New Jersey / US | `USGS-403300074202901` | USGS / USGS-403300074202901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [250250-- Village 215 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-401906074151401/>) | New Jersey / US | `USGS-401906074151401` | USGS / USGS-401906074151401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [250272-- Marlboro 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-402208074145201/>) | New Jersey / US | `USGS-402208074145201` | USGS / USGS-402208074145201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [250353-- Fort Monmouth 1-Nco Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-401542074053001/>) | New Jersey / US | `USGS-401542074053001` | USGS / USGS-401542074053001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [250486-- DOE-Sea Girt Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-400711074020201/>) | New Jersey / US | `USGS-400711074020201` | USGS / USGS-400711074020201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [250635-- Howell Twp 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-401105074120201/>) | New Jersey / US | `USGS-401105074120201` | USGS / USGS-401105074120201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [250636-- Howell Twp 2 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-401105074120202/>) | New Jersey / US | `USGS-401105074120202` | USGS / USGS-401105074120202 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [250639-- Howell Twp 5 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-401105074120205/>) | New Jersey / US | `USGS-401105074120205` | USGS / USGS-401105074120205 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [250715-- Atlantic Highlands B Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-402426074001901/>) | New Jersey / US | `USGS-402426074001901` | USGS / USGS-402426074001901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [250771-- Sandy Hook 2 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-402350073583901/>) | New Jersey / US | `USGS-402350073583901` | USGS / USGS-402350073583901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [250800-- MW72](<https://waterdata.usgs.gov/monitoring-location/USGS-401229074290001/>) | New Jersey / US | `USGS-401229074290001` | USGS / USGS-401229074290001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [270012-- Briarwood School Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-404639074230001/>) | New Jersey / US | `USGS-404639074230001` | USGS / USGS-404639074230001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [270020-- Troy Meadows 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-405027074232301/>) | New Jersey / US | `USGS-405027074232301` | USGS / USGS-405027074232301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [270027-- Berkshire Valley 9 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-405531074361901/>) | New Jersey / US | `USGS-405531074361901` | USGS / USGS-405531074361901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [270028-- Green Pond 5 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-410207074270001/>) | New Jersey / US | `USGS-410207074270001` | USGS / USGS-410207074270001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [271190-- Black River 10 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-404934074400501/>) | New Jersey / US | `USGS-404934074400501` | USGS / USGS-404934074400501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [271191-- Roxbury 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-405123074375701/>) | New Jersey / US | `USGS-405123074375701` | USGS / USGS-405123074375701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [271192-- Morris Maint Yd 22 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-405414074354201/>) | New Jersey / US | `USGS-405414074354201` | USGS / USGS-405414074354201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [290019-- Island Beach 3 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394829074053503/>) | New Jersey / US | `USGS-394829074053503` | USGS / USGS-394829074053503 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [290085-- Toms River 84 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-395930074142101/>) | New Jersey / US | `USGS-395930074142101` | USGS / USGS-395930074142101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [290138-- Colliers Mills 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-400416074270101/>) | New Jersey / US | `USGS-400416074270101` | USGS / USGS-400416074270101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [290140-- Colliers Mills 3 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-400416074270103/>) | New Jersey / US | `USGS-400416074270103` | USGS / USGS-400416074270103 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [290503-- Mantoloking 6 OBS](<https://waterdata.usgs.gov/monitoring-location/USGS-400210074031001/>) | New Jersey / US | `USGS-400210074031001` | USGS / USGS-400210074031001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [290504-- Mantoloking 17](<https://waterdata.usgs.gov/monitoring-location/USGS-400210074031002/>) | New Jersey / US | `USGS-400210074031002` | USGS / USGS-400210074031002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [290514-- Garden St Pky 2 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394742074142002/>) | New Jersey / US | `USGS-394742074142002` | USGS / USGS-394742074142002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [290585-- DOE-Forked River Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-395028074104401/>) | New Jersey / US | `USGS-395028074104401` | USGS / USGS-395028074104401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [291059-- Rlf-30 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-400120074265401/>) | New Jersey / US | `USGS-400120074265401` | USGS / USGS-400120074265401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [291060-- Lnas-Ec Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-400232074213201/>) | New Jersey / US | `USGS-400232074213201` | USGS / USGS-400232074213201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [291419-- MW61](<https://waterdata.usgs.gov/monitoring-location/USGS-395034074112101/>) | New Jersey / US | `USGS-395034074112101` | USGS / USGS-395034074112101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [291433-- Stafford MW5 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394336074161201/>) | New Jersey / US | `USGS-394336074161201` | USGS / USGS-394336074161201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [330187-- Point Airy Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-394037075191501/>) | New Jersey / US | `USGS-394037075191501` | USGS / USGS-394037075191501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [330251-- Salem 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-393348075275701/>) | New Jersey / US | `USGS-393348075275701` | USGS / USGS-393348075275701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [330342-- Penns Grove 24](<https://waterdata.usgs.gov/monitoring-location/USGS-394236075272101/>) | New Jersey / US | `USGS-394236075272101` | USGS / USGS-394236075272101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [330841-- Parvin Sp 1 Obs (OW A)](<https://waterdata.usgs.gov/monitoring-location/USGS-393055075083501/>) | New Jersey / US | `USGS-393055075083501` | USGS / USGS-393055075083501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [350138-- MW110](<https://waterdata.usgs.gov/monitoring-location/USGS-403200074420601/>) | New Jersey / US | `USGS-403200074420601` | USGS / USGS-403200074420601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [350139-- MW109](<https://waterdata.usgs.gov/monitoring-location/USGS-402512074414301/>) | New Jersey / US | `USGS-402512074414301` | USGS / USGS-402512074414301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [370202-- Taylor Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-410914074540401/>) | New Jersey / US | `USGS-410914074540401` | USGS / USGS-410914074540401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [370203-- Whittingham 19 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-410005074473801/>) | New Jersey / US | `USGS-410005074473801` | USGS / USGS-410005074473801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [370204-- Sparta 6 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-410431074395801/>) | New Jersey / US | `USGS-410431074395801` | USGS / USGS-410431074395801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [370205-- Swartswood Park 5 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-410449074483301/>) | New Jersey / US | `USGS-410449074483301` | USGS / USGS-410449074483301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [370206-- Fairgrounds 7 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-410804074424401/>) | New Jersey / US | `USGS-410804074424401` | USGS / USGS-410804074424401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [370207-- Walpack Twp 4 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-410928074522801/>) | New Jersey / US | `USGS-410928074522801` | USGS / USGS-410928074522801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [370359-- PW-1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-405613074430901/>) | New Jersey / US | `USGS-405613074430901` | USGS / USGS-405613074430901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [390119-- Union County Park Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-404106074171901/>) | New Jersey / US | `USGS-404106074171901` | USGS / USGS-404106074171901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [410349-- Blairstown 1 Obs](<https://waterdata.usgs.gov/monitoring-location/USGS-405808074583001/>) | New Jersey / US | `USGS-405808074583001` | USGS / USGS-405808074583001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [410387-- MW82](<https://waterdata.usgs.gov/monitoring-location/USGS-403719075091801/>) | New Jersey / US | `USGS-403719075091801` | USGS / USGS-403719075091801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [05N.03E.28.411 NANCY LOPEZ](<https://waterdata.usgs.gov/monitoring-location/USGS-343753106430601/>) | New Mexico / US | `USGS-343753106430601` | USGS / USGS-343753106430601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [05N.03E.28.411A NANCY LOPEZ2](<https://waterdata.usgs.gov/monitoring-location/USGS-343753106430602/>) | New Mexico / US | `USGS-343753106430602` | USGS / USGS-343753106430602 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [06N.03E.18.442 TOME SITE](<https://waterdata.usgs.gov/monitoring-location/USGS-344431106393401/>) | New Mexico / US | `USGS-344431106393401` | USGS / USGS-344431106393401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [06N.03E.18.442A TOME SITE](<https://waterdata.usgs.gov/monitoring-location/USGS-344431106393402/>) | New Mexico / US | `USGS-344431106393402` | USGS / USGS-344431106393402 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [06N.03E.18.442B TOME SITE](<https://waterdata.usgs.gov/monitoring-location/USGS-344431106393403/>) | New Mexico / US | `USGS-344431106393403` | USGS / USGS-344431106393403 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [08N.02E.02.413 ISLETA SITE](<https://waterdata.usgs.gov/monitoring-location/USGS-345650106415901/>) | New Mexico / US | `USGS-345650106415901` | USGS / USGS-345650106415901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [08N.02E.02.413A ISLETA SITE](<https://waterdata.usgs.gov/monitoring-location/USGS-345650106415902/>) | New Mexico / US | `USGS-345650106415902` | USGS / USGS-345650106415902 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [08N.02E.02.413B ISLETA SITE](<https://waterdata.usgs.gov/monitoring-location/USGS-345650106415903/>) | New Mexico / US | `USGS-345650106415903` | USGS / USGS-345650106415903 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [08N.02E.02.413C ISLETA SITE](<https://waterdata.usgs.gov/monitoring-location/USGS-345650106415904/>) | New Mexico / US | `USGS-345650106415904` | USGS / USGS-345650106415904 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09N.02E.12.433 RIO BRAVO PARK 1](<https://waterdata.usgs.gov/monitoring-location/USGS-350100106405701/>) | New Mexico / US | `USGS-350100106405701` | USGS / USGS-350100106405701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09N.02E.12.433A RIO BRAVO PARK2](<https://waterdata.usgs.gov/monitoring-location/USGS-350100106405702/>) | New Mexico / US | `USGS-350100106405702` | USGS / USGS-350100106405702 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09N.03E.10.334B MONTESSA SITE](<https://waterdata.usgs.gov/monitoring-location/USGS-350056106370103/>) | New Mexico / US | `USGS-350056106370103` | USGS / USGS-350056106370103 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09N.03E.34.231 MESA DEL SOL](<https://waterdata.usgs.gov/monitoring-location/USGS-345758106364001/>) | New Mexico / US | `USGS-345758106364001` | USGS / USGS-345758106364001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09N.03E.34.231A MESA DEL SOL](<https://waterdata.usgs.gov/monitoring-location/USGS-345758106364002/>) | New Mexico / US | `USGS-345758106364002` | USGS / USGS-345758106364002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09N.03E.34.231B MESA DEL SOL](<https://waterdata.usgs.gov/monitoring-location/USGS-345758106364003/>) | New Mexico / US | `USGS-345758106364003` | USGS / USGS-345758106364003 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [09S.14E.25.34221 FT STANTON CRN WELL](<https://waterdata.usgs.gov/monitoring-location/USGS-332937105314501/>) | New Mexico / US | `USGS-332937105314501` | USGS / USGS-332937105314501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10N.03E.05.341 GARFIELD PARK](<https://waterdata.usgs.gov/monitoring-location/USGS-350706106390301/>) | New Mexico / US | `USGS-350706106390301` | USGS / USGS-350706106390301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10N.03E.05.341A GARFIELD PARK](<https://waterdata.usgs.gov/monitoring-location/USGS-350706106390302/>) | New Mexico / US | `USGS-350706106390302` | USGS / USGS-350706106390302 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10N.03E.05.341B GARFIELD PARK](<https://waterdata.usgs.gov/monitoring-location/USGS-350706106390303/>) | New Mexico / US | `USGS-350706106390303` | USGS / USGS-350706106390303 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10N.03E.32.314 SAN JOSE NO. 9](<https://waterdata.usgs.gov/monitoring-location/USGS-350256106390801/>) | New Mexico / US | `USGS-350256106390801` | USGS / USGS-350256106390801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10N.04E.18.133A JERRY CLINE](<https://waterdata.usgs.gov/monitoring-location/USGS-350545106335901/>) | New Mexico / US | `USGS-350545106335901` | USGS / USGS-350545106335901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10N.04E.18.133B JERRY CLINE](<https://waterdata.usgs.gov/monitoring-location/USGS-350545106335902/>) | New Mexico / US | `USGS-350545106335902` | USGS / USGS-350545106335902 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10N.04E.30.144F SOUTHERN OBSERVATION WELL 1F](<https://waterdata.usgs.gov/monitoring-location/USGS-350359106333906/>) | New Mexico / US | `USGS-350359106333906` | USGS / USGS-350359106333906 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10N.20E.28.2241 SR-1](<https://waterdata.usgs.gov/monitoring-location/USGS-350414104485101/>) | New Mexico / US | `USGS-350414104485101` | USGS / USGS-350414104485101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N.03E.07.141 HUNTERS RIDGE NO. 1](<https://waterdata.usgs.gov/monitoring-location/USGS-351201106400501/>) | New Mexico / US | `USGS-351201106400501` | USGS / USGS-351201106400501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N.03E.07.141A HUNTERS RIDGE NO. 1](<https://waterdata.usgs.gov/monitoring-location/USGS-351201106400502/>) | New Mexico / US | `USGS-351201106400502` | USGS / USGS-351201106400502 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N.03E.07.141B HUNTERS RIDGE NO. 1](<https://waterdata.usgs.gov/monitoring-location/USGS-351201106400503/>) | New Mexico / US | `USGS-351201106400503` | USGS / USGS-351201106400503 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N.03E.07.141C HUNTERS RIDGE NO. 2](<https://waterdata.usgs.gov/monitoring-location/USGS-351201106400504/>) | New Mexico / US | `USGS-351201106400504` | USGS / USGS-351201106400504 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N.03E.07.141D HUNTERS RIDGE NO. 2](<https://waterdata.usgs.gov/monitoring-location/USGS-351201106400505/>) | New Mexico / US | `USGS-351201106400505` | USGS / USGS-351201106400505 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N.03E.07.141E HUNTERS RIDGE NO. 2](<https://waterdata.usgs.gov/monitoring-location/USGS-351201106400506/>) | New Mexico / US | `USGS-351201106400506` | USGS / USGS-351201106400506 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N.03E.31.21311A MONTANO-6 973-978' SCREEN](<https://waterdata.usgs.gov/monitoring-location/USGS-350836106395401/>) | New Mexico / US | `USGS-350836106395401` | USGS / USGS-350836106395401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N.03E.31.21311B MONTANO 6 826-831 FT. SCREEN](<https://waterdata.usgs.gov/monitoring-location/USGS-350836106395402/>) | New Mexico / US | `USGS-350836106395402` | USGS / USGS-350836106395402 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N.03E.31.21311C MONTANO 6 558-603 FT. SCREEN](<https://waterdata.usgs.gov/monitoring-location/USGS-350836106395403/>) | New Mexico / US | `USGS-350836106395403` | USGS / USGS-350836106395403 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N.03E.31.21311D MONTANO 6 172-177 FT. SCREEN](<https://waterdata.usgs.gov/monitoring-location/USGS-350836106395404/>) | New Mexico / US | `USGS-350836106395404` | USGS / USGS-350836106395404 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N.04E.18.222 NOR ESTE](<https://waterdata.usgs.gov/monitoring-location/USGS-351114106330601/>) | New Mexico / US | `USGS-351114106330601` | USGS / USGS-351114106330601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N.04E.18.222A NOR ESTE](<https://waterdata.usgs.gov/monitoring-location/USGS-351114106330602/>) | New Mexico / US | `USGS-351114106330602` | USGS / USGS-351114106330602 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [11N.04E.18.222B NOR ESTE](<https://waterdata.usgs.gov/monitoring-location/USGS-351114106330603/>) | New Mexico / US | `USGS-351114106330603` | USGS / USGS-351114106330603 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12N.02E.24.144 LINCOLN MIDDLE SCHOOL](<https://waterdata.usgs.gov/monitoring-location/USGS-351515106410401/>) | New Mexico / US | `USGS-351515106410401` | USGS / USGS-351515106410401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12N.02E.24.144B LINCOLN MIDDLE SCHOOL](<https://waterdata.usgs.gov/monitoring-location/USGS-351515106410403/>) | New Mexico / US | `USGS-351515106410403` | USGS / USGS-351515106410403 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12N.04E.29.433 SANDIA SITE](<https://waterdata.usgs.gov/monitoring-location/USGS-351357106323001/>) | New Mexico / US | `USGS-351357106323001` | USGS / USGS-351357106323001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [12N.04E.29.433A SANDIA SITE](<https://waterdata.usgs.gov/monitoring-location/USGS-351357106323002/>) | New Mexico / US | `USGS-351357106323002` | USGS / USGS-351357106323002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [13N.04E.31.343 BERNALILLO SITE](<https://waterdata.usgs.gov/monitoring-location/USGS-351821106333901/>) | New Mexico / US | `USGS-351821106333901` | USGS / USGS-351821106333901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [15N.08E.1.123A JAIL WELL DEEP PIEZO.](<https://waterdata.usgs.gov/monitoring-location/USGS-353348106025101/>) | New Mexico / US | `USGS-353348106025101` | USGS / USGS-353348106025101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [15N.16E.28.414 SHERIDAN](<https://waterdata.usgs.gov/monitoring-location/USGS-352949105144301/>) | New Mexico / US | `USGS-352949105144301` | USGS / USGS-352949105144301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [17N.05E.24.344 DOME ROAD WELL](<https://waterdata.usgs.gov/monitoring-location/USGS-354056106215801/>) | New Mexico / US | `USGS-354056106215801` | USGS / USGS-354056106215801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [22S.04E.15.331 BLM CRN WELL](<https://waterdata.usgs.gov/monitoring-location/USGS-322323106314701/>) | New Mexico / US | `USGS-322323106314701` | USGS / USGS-322323106314701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [26S.36E.29.314412 J-4](<https://waterdata.usgs.gov/monitoring-location/USGS-362714103071201/>) | New Mexico / US | `USGS-362714103071201` | USGS / USGS-362714103071201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [30N.12E.01.1414 AR-1 695](<https://waterdata.usgs.gov/monitoring-location/USGS-365204105365501/>) | New Mexico / US | `USGS-365204105365501` | USGS / USGS-365204105365501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MBOWN-29 - 23S.01E.22.241A (LC-2A)](<https://waterdata.usgs.gov/monitoring-location/USGS-321745106492101/>) | New Mexico / US | `USGS-321745106492101` | USGS / USGS-321745106492101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MBOWN-30 - 23S.01E.22.241B (LC-2B)](<https://waterdata.usgs.gov/monitoring-location/USGS-321745106492102/>) | New Mexico / US | `USGS-321745106492102` | USGS / USGS-321745106492102 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MBOWN-31 - 23S.01E.22.241C (LC-2C)](<https://waterdata.usgs.gov/monitoring-location/USGS-321745106492103/>) | New Mexico / US | `USGS-321745106492103` | USGS / USGS-321745106492103 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MBOWN-32 - 23S.01E.22.241F (LC-2F)](<https://waterdata.usgs.gov/monitoring-location/USGS-321745106492106/>) | New Mexico / US | `USGS-321745106492106` | USGS / USGS-321745106492106 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MBOWN-33 - 23S.01E.23.244A (LC-3A)](<https://waterdata.usgs.gov/monitoring-location/USGS-321740106481001/>) | New Mexico / US | `USGS-321740106481001` | USGS / USGS-321740106481001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MBOWN-36 - 23S.01E.23.244D (LC-3D)](<https://waterdata.usgs.gov/monitoring-location/USGS-321740106481004/>) | New Mexico / US | `USGS-321740106481004` | USGS / USGS-321740106481004 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [T10N.R02E.36.321A PROJECTED ARMIJO WELL 1](<https://waterdata.usgs.gov/monitoring-location/USGS-350307106410601/>) | New Mexico / US | `USGS-350307106410601` | USGS / USGS-350307106410601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [T10N.R02E.36.321B PROJECTED ARMIJO WELL 2](<https://waterdata.usgs.gov/monitoring-location/USGS-350307106410602/>) | New Mexico / US | `USGS-350307106410602` | USGS / USGS-350307106410602 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [T17N.R08E.15.233A LAS CAMPANAS DEEP PIEZO.](<https://waterdata.usgs.gov/monitoring-location/USGS-354228106044901/>) | New Mexico / US | `USGS-354228106044901` | USGS / USGS-354228106044901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [T17N.R08E.15.233B LAS CAMPANAS MIDDLE PIEZO.](<https://waterdata.usgs.gov/monitoring-location/USGS-354228106044902/>) | New Mexico / US | `USGS-354228106044902` | USGS / USGS-354228106044902 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [T17N.R08E.15.233C LAS CAMPANAS SHALLOW PIEZO.](<https://waterdata.usgs.gov/monitoring-location/USGS-354228106044903/>) | New Mexico / US | `USGS-354228106044903` | USGS / USGS-354228106044903 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [T18N.R08E.17.111A BUCKMAN WELL DEEP PIEZO.](<https://waterdata.usgs.gov/monitoring-location/USGS-354731106072001/>) | New Mexico / US | `USGS-354731106072001` | USGS / USGS-354731106072001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [T18N.R08E.17.111B BUCKMAN WELL MIDDLE PIEZO.](<https://waterdata.usgs.gov/monitoring-location/USGS-354731106072002/>) | New Mexico / US | `USGS-354731106072002` | USGS / USGS-354731106072002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [T18N.R08E.17.111C BUCKMAN WELL SHALLOW PIEZO.](<https://waterdata.usgs.gov/monitoring-location/USGS-354731106072003/>) | New Mexico / US | `USGS-354731106072003` | USGS / USGS-354731106072003 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [A-654, SUNY Albany NY](<https://waterdata.usgs.gov/monitoring-location/USGS-424115073495301/>) | New York / US | `USGS-424115073495301` | USGS / USGS-424115073495301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [A-666, Watervliet NY](<https://waterdata.usgs.gov/monitoring-location/USGS-424311073423901/>) | New York / US | `USGS-424311073423901` | USGS / USGS-424311073423901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ag-261, at Alfred NY](<https://waterdata.usgs.gov/monitoring-location/USGS-421512077472801/>) | New York / US | `USGS-421512077472801` | USGS / USGS-421512077472801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ag-262, near Belmont NY](<https://waterdata.usgs.gov/monitoring-location/USGS-421544078021301/>) | New York / US | `USGS-421544078021301` | USGS / USGS-421544078021301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Bm-128, Kattelville NY](<https://waterdata.usgs.gov/monitoring-location/USGS-421138075511301/>) | New York / US | `USGS-421138075511301` | USGS / USGS-421138075511301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Bm-129, near Castle Creek NY](<https://waterdata.usgs.gov/monitoring-location/USGS-421157075535401/>) | New York / US | `USGS-421157075535401` | USGS / USGS-421157075535401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [C-586, near McGraw NY](<https://waterdata.usgs.gov/monitoring-location/USGS-423827076035901/>) | New York / US | `USGS-423827076035901` | USGS / USGS-423827076035901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [C-998, near Preble NY](<https://waterdata.usgs.gov/monitoring-location/USGS-424452076081902/>) | New York / US | `USGS-424452076081902` | USGS / USGS-424452076081902 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cb-1071, Canaan NY](<https://waterdata.usgs.gov/monitoring-location/USGS-422241073274601/>) | New York / US | `USGS-422241073274601` | USGS / USGS-422241073274601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cb-1072, at Niverville NY](<https://waterdata.usgs.gov/monitoring-location/USGS-422622073410901/>) | New York / US | `USGS-422622073410901` | USGS / USGS-422622073410901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cl-145, SUNY Plattsburgh NY](<https://waterdata.usgs.gov/monitoring-location/USGS-445052073350201/>) | New York / US | `USGS-445052073350201` | USGS / USGS-445052073350201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cl-242, at Mooers Forks NY](<https://waterdata.usgs.gov/monitoring-location/USGS-445805073380501/>) | New York / US | `USGS-445805073380501` | USGS / USGS-445805073380501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cm-131, near Elmira NY](<https://waterdata.usgs.gov/monitoring-location/USGS-420619076515201/>) | New York / US | `USGS-420619076515201` | USGS / USGS-420619076515201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cm-622, near Horseheads NY](<https://waterdata.usgs.gov/monitoring-location/USGS-420828076484601/>) | New York / US | `USGS-420828076484601` | USGS / USGS-420828076484601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cn-12, near Bainbridge NY](<https://waterdata.usgs.gov/monitoring-location/USGS-421556075281602/>) | New York / US | `USGS-421556075281602` | USGS / USGS-421556075281602 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ct-121, near Red House NY](<https://waterdata.usgs.gov/monitoring-location/USGS-420530078445201/>) | New York / US | `USGS-420530078445201` | USGS / USGS-420530078445201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ct-2498, near Perrysburg NY](<https://waterdata.usgs.gov/monitoring-location/USGS-422702079005101/>) | New York / US | `USGS-422702079005101` | USGS / USGS-422702079005101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cu-5, near Panama NY](<https://waterdata.usgs.gov/monitoring-location/USGS-420326079295801/>) | New York / US | `USGS-420326079295801` | USGS / USGS-420326079295801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cu-867 near Gerry NY](<https://waterdata.usgs.gov/monitoring-location/USGS-421217079183601/>) | New York / US | `USGS-421217079183601` | USGS / USGS-421217079183601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cy-223, at Auburn NY](<https://waterdata.usgs.gov/monitoring-location/USGS-425448076350002/>) | New York / US | `USGS-425448076350002` | USGS / USGS-425448076350002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cy-7, near Moravia NY](<https://waterdata.usgs.gov/monitoring-location/USGS-424158076251901/>) | New York / US | `USGS-424158076251901` | USGS / USGS-424158076251901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-503, Bloomville NY](<https://waterdata.usgs.gov/monitoring-location/USGS-421948074483701/>) | New York / US | `USGS-421948074483701` | USGS / USGS-421948074483701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [D-522, Bloomville NY](<https://waterdata.usgs.gov/monitoring-location/USGS-421948074483702/>) | New York / US | `USGS-421948074483702` | USGS / USGS-421948074483702 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Du-1009, ST Park, Pleasant Valley NY](<https://waterdata.usgs.gov/monitoring-location/USGS-414128073475201/>) | New York / US | `USGS-414128073475201` | USGS / USGS-414128073475201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Du-321, near Hyde Park NY](<https://waterdata.usgs.gov/monitoring-location/USGS-414737073563301/>) | New York / US | `USGS-414737073563301` | USGS / USGS-414737073563301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [E-1929, SUNY Buffalo NY](<https://waterdata.usgs.gov/monitoring-location/USGS-430006078464101/>) | New York / US | `USGS-430006078464101` | USGS / USGS-430006078464101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ex-157, near Lewis NY](<https://waterdata.usgs.gov/monitoring-location/USGS-441644073315101/>) | New York / US | `USGS-441644073315101` | USGS / USGS-441644073315101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [F-60, at Burke NY](<https://waterdata.usgs.gov/monitoring-location/USGS-445511074103901/>) | New York / US | `USGS-445511074103901` | USGS / USGS-445511074103901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [F-854, at Burke NY](<https://waterdata.usgs.gov/monitoring-location/USGS-445511074103902/>) | New York / US | `USGS-445511074103902` | USGS / USGS-445511074103902 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Fu-275, at Wheelerville NY](<https://waterdata.usgs.gov/monitoring-location/USGS-430930074290301/>) | New York / US | `USGS-430930074290301` | USGS / USGS-430930074290301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Fu-325, near Northville NY](<https://waterdata.usgs.gov/monitoring-location/USGS-431509074093201/>) | New York / US | `USGS-431509074093201` | USGS / USGS-431509074093201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [G-831, near Ashland NY](<https://waterdata.usgs.gov/monitoring-location/USGS-421746074180201/>) | New York / US | `USGS-421746074180201` | USGS / USGS-421746074180201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Gs-190, at Batavia NY](<https://waterdata.usgs.gov/monitoring-location/USGS-425913078085501/>) | New York / US | `USGS-425913078085501` | USGS / USGS-425913078085501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Gs-217, near Batavia NY](<https://waterdata.usgs.gov/monitoring-location/USGS-430146078101301/>) | New York / US | `USGS-430146078101301` | USGS / USGS-430146078101301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [H-3, near Griffin NY](<https://waterdata.usgs.gov/monitoring-location/USGS-432832074122201/>) | New York / US | `USGS-432832074122201` | USGS / USGS-432832074122201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [He-1836, at Little Falls NY](<https://waterdata.usgs.gov/monitoring-location/USGS-430121074523001/>) | New York / US | `USGS-430121074523001` | USGS / USGS-430121074523001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [He-627, Ohio NY](<https://waterdata.usgs.gov/monitoring-location/USGS-431841074573201/>) | New York / US | `USGS-431841074573201` | USGS / USGS-431841074573201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [J-176, at Orleans Four Corners NY](<https://waterdata.usgs.gov/monitoring-location/USGS-441214075542101/>) | New York / US | `USGS-441214075542101` | USGS / USGS-441214075542101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [J-178, at Felts Mills NY](<https://waterdata.usgs.gov/monitoring-location/USGS-440114075453701/>) | New York / US | `USGS-440114075453701` | USGS / USGS-440114075453701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [L-174, Harrisville NY](<https://waterdata.usgs.gov/monitoring-location/USGS-440939075191301/>) | New York / US | `USGS-440939075191301` | USGS / USGS-440939075191301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Lv-330, Caledonia NY](<https://waterdata.usgs.gov/monitoring-location/USGS-425833077503901/>) | New York / US | `USGS-425833077503901` | USGS / USGS-425833077503901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Lv-333, near Caledonia NY](<https://waterdata.usgs.gov/monitoring-location/USGS-425844077532901/>) | New York / US | `USGS-425844077532901` | USGS / USGS-425844077532901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [M-178, Valley Mills NY](<https://waterdata.usgs.gov/monitoring-location/USGS-430056075354102/>) | New York / US | `USGS-430056075354102` | USGS / USGS-430056075354102 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [M-292, near Chittenango Falls NY](<https://waterdata.usgs.gov/monitoring-location/USGS-425846075504501/>) | New York / US | `USGS-425846075504501` | USGS / USGS-425846075504501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Mo-11, near Powder Mill Park NY](<https://waterdata.usgs.gov/monitoring-location/USGS-430252077283402/>) | New York / US | `USGS-430252077283402` | USGS / USGS-430252077283402 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Mt-411, at Randall NY](<https://waterdata.usgs.gov/monitoring-location/USGS-425511074254001/>) | New York / US | `USGS-425511074254001` | USGS / USGS-425511074254001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ni-70, near Ransomville NY](<https://waterdata.usgs.gov/monitoring-location/USGS-431308078544501/>) | New York / US | `USGS-431308078544501` | USGS / USGS-431308078544501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ni-869, at Shawnee NY](<https://waterdata.usgs.gov/monitoring-location/USGS-430739078502701/>) | New York / US | `USGS-430739078502701` | USGS / USGS-430739078502701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [O-2271, Myers Grove NY](<https://waterdata.usgs.gov/monitoring-location/USGS-412637074362301/>) | New York / US | `USGS-412637074362301` | USGS / USGS-412637074362301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [O-2288, Town of Montgomery NY](<https://waterdata.usgs.gov/monitoring-location/USGS-413428074085701/>) | New York / US | `USGS-413428074085701` | USGS / USGS-413428074085701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Od-1825, Camillus NY](<https://waterdata.usgs.gov/monitoring-location/USGS-430243076180401/>) | New York / US | `USGS-430243076180401` | USGS / USGS-430243076180401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Od-1833, Camillus NY](<https://waterdata.usgs.gov/monitoring-location/USGS-430243076180402/>) | New York / US | `USGS-430243076180402` | USGS / USGS-430243076180402 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Oe-1457, Rome NY](<https://waterdata.usgs.gov/monitoring-location/USGS-431227075233301/>) | New York / US | `USGS-431227075233301` | USGS / USGS-431227075233301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Oe-1466, Rome NY](<https://waterdata.usgs.gov/monitoring-location/USGS-431359075235501/>) | New York / US | `USGS-431359075235501` | USGS / USGS-431359075235501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Oe-151, at Woodgate NY](<https://waterdata.usgs.gov/monitoring-location/USGS-433112075091501/>) | New York / US | `USGS-433112075091501` | USGS / USGS-433112075091501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Og-23, near Hartwick NY](<https://waterdata.usgs.gov/monitoring-location/USGS-424136075025101/>) | New York / US | `USGS-424136075025101` | USGS / USGS-424136075025101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Og-499, near Springfield Center NY](<https://waterdata.usgs.gov/monitoring-location/USGS-425033074532401/>) | New York / US | `USGS-425033074532401` | USGS / USGS-425033074532401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ol-20, Barre NY](<https://waterdata.usgs.gov/monitoring-location/USGS-431045078160401/>) | New York / US | `USGS-431045078160401` | USGS / USGS-431045078160401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ol-27, near West Shelby NY](<https://waterdata.usgs.gov/monitoring-location/USGS-430924078241301/>) | New York / US | `USGS-430924078241301` | USGS / USGS-430924078241301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ot-1133, near Manchester NY](<https://waterdata.usgs.gov/monitoring-location/USGS-425803077151201/>) | New York / US | `USGS-425803077151201` | USGS / USGS-425803077151201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ot-900, near Manchester NY](<https://waterdata.usgs.gov/monitoring-location/USGS-425840077133901/>) | New York / US | `USGS-425840077133901` | USGS / USGS-425840077133901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ow-5013, near Volney NY](<https://waterdata.usgs.gov/monitoring-location/USGS-432148076225101/>) | New York / US | `USGS-432148076225101` | USGS / USGS-432148076225101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ow-5014, near Volney NY](<https://waterdata.usgs.gov/monitoring-location/USGS-432148076225102/>) | New York / US | `USGS-432148076225102` | USGS / USGS-432148076225102 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [P-1205, at Putnam Lake NY](<https://waterdata.usgs.gov/monitoring-location/USGS-412714073331301/>) | New York / US | `USGS-412714073331301` | USGS / USGS-412714073331301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [P-1217, Carmel NY](<https://waterdata.usgs.gov/monitoring-location/USGS-412149073445601/>) | New York / US | `USGS-412149073445601` | USGS / USGS-412149073445601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Re-500, Hoosick Falls NY](<https://waterdata.usgs.gov/monitoring-location/USGS-425432073233401/>) | New York / US | `USGS-425432073233401` | USGS / USGS-425432073233401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Re-703, East Greenbush NY](<https://waterdata.usgs.gov/monitoring-location/USGS-423534073423401/>) | New York / US | `USGS-423534073423401` | USGS / USGS-423534073423401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ro-18, Bear Mtn State Park NY](<https://waterdata.usgs.gov/monitoring-location/USGS-411802073593001/>) | New York / US | `USGS-411802073593001` | USGS / USGS-411802073593001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ro-543, at Rockland Lake NY](<https://waterdata.usgs.gov/monitoring-location/USGS-410853073554001/>) | New York / US | `USGS-410853073554001` | USGS / USGS-410853073554001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sa-1285, Clifton Park NY](<https://waterdata.usgs.gov/monitoring-location/USGS-425048073472501/>) | New York / US | `USGS-425048073472501` | USGS / USGS-425048073472501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sa-529, Saratoga Springs NY](<https://waterdata.usgs.gov/monitoring-location/USGS-430327073475401/>) | New York / US | `USGS-430327073475401` | USGS / USGS-430327073475401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sb-446, near Corning NY](<https://waterdata.usgs.gov/monitoring-location/USGS-420710077052101/>) | New York / US | `USGS-420710077052101` | USGS / USGS-420710077052101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sb-472, near Kanona NY](<https://waterdata.usgs.gov/monitoring-location/USGS-422445077203301/>) | New York / US | `USGS-422445077203301` | USGS / USGS-422445077203301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Se-533, near Romulus NY](<https://waterdata.usgs.gov/monitoring-location/USGS-424347076530202/>) | New York / US | `USGS-424347076530202` | USGS / USGS-424347076530202 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Se-549, at Montezuma NWR NY](<https://waterdata.usgs.gov/monitoring-location/USGS-425821076461301/>) | New York / US | `USGS-425821076461301` | USGS / USGS-425821076461301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sn-730, Schenectady NY](<https://waterdata.usgs.gov/monitoring-location/USGS-424859073585501/>) | New York / US | `USGS-424859073585501` | USGS / USGS-424859073585501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [So-528, Carlisle NY](<https://waterdata.usgs.gov/monitoring-location/USGS-424560074274101/>) | New York / US | `USGS-424560074274101` | USGS / USGS-424560074274101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [So-604, at Middleburgh NY](<https://waterdata.usgs.gov/monitoring-location/USGS-423530074191701/>) | New York / US | `USGS-423530074191701` | USGS / USGS-423530074191701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [St-40, near Brasher Falls NY](<https://waterdata.usgs.gov/monitoring-location/USGS-444904074455201/>) | New York / US | `USGS-444904074455201` | USGS / USGS-444904074455201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [St-404, near Louisville NY](<https://waterdata.usgs.gov/monitoring-location/USGS-445216074593001/>) | New York / US | `USGS-445216074593001` | USGS / USGS-445216074593001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sv-535, Woodbourne NY](<https://waterdata.usgs.gov/monitoring-location/USGS-414525074360601/>) | New York / US | `USGS-414525074360601` | USGS / USGS-414525074360601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sv-568, near Glen Spey NY](<https://waterdata.usgs.gov/monitoring-location/USGS-412846074470201/>) | New York / US | `USGS-412846074470201` | USGS / USGS-412846074470201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sy-706, near Burdett NY](<https://waterdata.usgs.gov/monitoring-location/USGS-422710076462901/>) | New York / US | `USGS-422710076462901` | USGS / USGS-422710076462901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sy-722, in FLNF nr Reynoldsville NY](<https://waterdata.usgs.gov/monitoring-location/USGS-422902076475801/>) | New York / US | `USGS-422902076475801` | USGS / USGS-422902076475801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ti-14, Owego NY](<https://waterdata.usgs.gov/monitoring-location/USGS-420815076155501/>) | New York / US | `USGS-420815076155501` | USGS / USGS-420815076155501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ti-891, near Spencer NY](<https://waterdata.usgs.gov/monitoring-location/USGS-421213076313301/>) | New York / US | `USGS-421213076313301` | USGS / USGS-421213076313301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Tm-1968, near Slaterville Springs NY](<https://waterdata.usgs.gov/monitoring-location/USGS-422323076190301/>) | New York / US | `USGS-422323076190301` | USGS / USGS-422323076190301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Tm-985, near Ithaca NY](<https://waterdata.usgs.gov/monitoring-location/USGS-422920076275301/>) | New York / US | `USGS-422920076275301` | USGS / USGS-422920076275301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [U-1619, Tillson NY](<https://waterdata.usgs.gov/monitoring-location/USGS-414948074035001/>) | New York / US | `USGS-414948074035001` | USGS / USGS-414948074035001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [U-1620, SUNY New Paltz NY](<https://waterdata.usgs.gov/monitoring-location/USGS-414429074052001/>) | New York / US | `USGS-414429074052001` | USGS / USGS-414429074052001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [W-188, Cambridge NY](<https://waterdata.usgs.gov/monitoring-location/USGS-430120073232201/>) | New York / US | `USGS-430120073232201` | USGS / USGS-430120073232201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [W-533, Salem NY](<https://waterdata.usgs.gov/monitoring-location/USGS-431030073192101/>) | New York / US | `USGS-431030073192101` | USGS / USGS-431030073192101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [We-5020, Yorktown Heights NY](<https://waterdata.usgs.gov/monitoring-location/USGS-411421073481202/>) | New York / US | `USGS-411421073481202` | USGS / USGS-411421073481202 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [We-71, White Plains NY](<https://waterdata.usgs.gov/monitoring-location/USGS-410025073452801/>) | New York / US | `USGS-410025073452801` | USGS / USGS-410025073452801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Wn-594, near Newark NY](<https://waterdata.usgs.gov/monitoring-location/USGS-430311077051501/>) | New York / US | `USGS-430311077051501` | USGS / USGS-430311077051501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Wo-237, at Warsaw NY](<https://waterdata.usgs.gov/monitoring-location/USGS-424406078075301/>) | New York / US | `USGS-424406078075301` | USGS / USGS-424406078075301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Wo-4, near Gainesville NY](<https://waterdata.usgs.gov/monitoring-location/USGS-423743078070802/>) | New York / US | `USGS-423743078070802` | USGS / USGS-423743078070802 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Wr-80, Warrensburg NY](<https://waterdata.usgs.gov/monitoring-location/USGS-433001073474701/>) | New York / US | `USGS-433001073474701` | USGS / USGS-433001073474701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Wr-84, near Bolton NY](<https://waterdata.usgs.gov/monitoring-location/USGS-433258073440201/>) | New York / US | `USGS-433258073440201` | USGS / USGS-433258073440201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ya-180, Dundee NY](<https://waterdata.usgs.gov/monitoring-location/USGS-423143076582601/>) | New York / US | `USGS-423143076582601` | USGS / USGS-423143076582601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Ya-182, at Dresden NY](<https://waterdata.usgs.gov/monitoring-location/USGS-424024076574801/>) | New York / US | `USGS-424024076574801` | USGS / USGS-424024076574801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BK-126 GLEN ALPINE RS NEAR MORGANTON, NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-354302081433201/>) | North Carolina / US | `USGS-354302081433201` | USGS / USGS-354302081433201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BK-127 GLEN ALPINE RS NR MORGANTON, NC REGOLITH](<https://waterdata.usgs.gov/monitoring-location/USGS-354302081433202/>) | North Carolina / US | `USGS-354302081433202` | USGS / USGS-354302081433202 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BR-078 NC-180 NCDEQ BOLIVIA RS FF33D2 PEEDEE](<https://waterdata.usgs.gov/monitoring-location/USGS-340416078084202/>) | North Carolina / US | `USGS-340416078084202` | USGS / USGS-340416078084202 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BR-079 SUNSET HARBOR RS PEEDEE](<https://waterdata.usgs.gov/monitoring-location/USGS-335629078115406/>) | North Carolina / US | `USGS-335629078115406` | USGS / USGS-335629078115406 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BR-081 NC-197 SOUTHPORT RS PEEDEE](<https://waterdata.usgs.gov/monitoring-location/USGS-335631078003604/>) | North Carolina / US | `USGS-335631078003604` | USGS / USGS-335631078003604 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BR-082 NC-198 SOUTHPORT RS CASTLE HAYNE](<https://waterdata.usgs.gov/monitoring-location/USGS-335631078003605/>) | North Carolina / US | `USGS-335631078003605` | USGS / USGS-335631078003605 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BR-100 WELL 15A CASTLE HAYNE/PEEDEE](<https://waterdata.usgs.gov/monitoring-location/USGS-335849078054301/>) | North Carolina / US | `USGS-335849078054301` | USGS / USGS-335849078054301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CD-101 GRANITE FALLS RS TRANSITION ZONE WELL](<https://waterdata.usgs.gov/monitoring-location/USGS-355031081243202/>) | North Carolina / US | `USGS-355031081243202` | USGS / USGS-355031081243202 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CD-102 GRANITE FALLS RS BEDROCK WELL](<https://waterdata.usgs.gov/monitoring-location/USGS-355031081243203/>) | North Carolina / US | `USGS-355031081243203` | USGS / USGS-355031081243203 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CE-029 NC-192 AT MARBLE, NC REGOLITH](<https://waterdata.usgs.gov/monitoring-location/USGS-351121083545002/>) | North Carolina / US | `USGS-351121083545002` | USGS / USGS-351121083545002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CH-252 NEW HOPE CHURCH RD CARY, NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-354855078553201/>) | North Carolina / US | `USGS-354855078553201` | USGS / USGS-354855078553201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CW-350 OXFORD RS NR CLAREMONT TRANSITION ZONE](<https://waterdata.usgs.gov/monitoring-location/USGS-354616081085101/>) | North Carolina / US | `USGS-354616081085101` | USGS / USGS-354616081085101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CW-351 OXFORD RS NR CLAREMONT, NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-354616081085102/>) | North Carolina / US | `USGS-354616081085102` | USGS / USGS-354616081085102 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [DU-157 ROSE HILL RS V32v9 NC-222R SURFICIAL](<https://waterdata.usgs.gov/monitoring-location/USGS-345051078012109/>) | North Carolina / US | `USGS-345051078012109` | USGS / USGS-345051078012109 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [DV-025 NC-142 NR MOCKSVILLE, NC REGOLITH](<https://waterdata.usgs.gov/monitoring-location/USGS-355359080331701/>) | North Carolina / US | `USGS-355359080331701` | USGS / USGS-355359080331701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [GS-289 PASOUR MTN RS REGOLITH WELL, PM-25](<https://waterdata.usgs.gov/monitoring-location/USGS-352012081154301/>) | North Carolina / US | `USGS-352012081154301` | USGS / USGS-352012081154301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [GS-290 PASOUR MTN RS TRANSITION ZONE WELL, PM-3](<https://waterdata.usgs.gov/monitoring-location/USGS-352012081154302/>) | North Carolina / US | `USGS-352012081154302` | USGS / USGS-352012081154302 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [HY-193 AT POCOSIN LAKES NWR SURFICIAL](<https://waterdata.usgs.gov/monitoring-location/USGS-354126076314201/>) | North Carolina / US | `USGS-354126076314201` | USGS / USGS-354126076314201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [HY-194 AT POCOSIN LAKES NWR SURFICIAL](<https://waterdata.usgs.gov/monitoring-location/USGS-353827076293001/>) | North Carolina / US | `USGS-353827076293001` | USGS / USGS-353827076293001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [IR-130 LANGTREE RS MW-2S NR MT MOURNE REGOLITH](<https://waterdata.usgs.gov/monitoring-location/USGS-353135080524201/>) | North Carolina / US | `USGS-353135080524201` | USGS / USGS-353135080524201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [IR-131 LANGTREE RS MW-2I TRANSITION ZONE](<https://waterdata.usgs.gov/monitoring-location/USGS-353135080524202/>) | North Carolina / US | `USGS-353135080524202` | USGS / USGS-353135080524202 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [IR-132 LANGTREE RS MW-2D QUARTZ DIORITE](<https://waterdata.usgs.gov/monitoring-location/USGS-353135080524203/>) | North Carolina / US | `USGS-353135080524203` | USGS / USGS-353135080524203 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [JO-035 NC-173, NCDENR COMFORT RS SURFICIAL](<https://waterdata.usgs.gov/monitoring-location/USGS-345809077301408/>) | North Carolina / US | `USGS-345809077301408` | USGS / USGS-345809077301408 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MC-107 NEAR PLEASANT GARDENS RS, NC REGOLITH](<https://waterdata.usgs.gov/monitoring-location/USGS-354133082042201/>) | North Carolina / US | `USGS-354133082042201` | USGS / USGS-354133082042201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MC-109 NEAR PLEASANT GARDENS, NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-354133082042203/>) | North Carolina / US | `USGS-354133082042203` | USGS / USGS-354133082042203 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MO-246 PINEWILD 1 NR PINEHURST,NC BLACK CREEK](<https://waterdata.usgs.gov/monitoring-location/USGS-351126079301401/>) | North Carolina / US | `USGS-351126079301401` | USGS / USGS-351126079301401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MO-248 PINEHURST 5A AT PINEHURST,NC BLACK CREEK](<https://waterdata.usgs.gov/monitoring-location/USGS-351132079275301/>) | North Carolina / US | `USGS-351132079275301` | USGS / USGS-351132079275301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [OR-691 DUKE FOREST RS DF-1I NR EUBANKS, NC TR ZN](<https://waterdata.usgs.gov/monitoring-location/USGS-355944079013401/>) | North Carolina / US | `USGS-355944079013401` | USGS / USGS-355944079013401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [PI-532 NC-160 NR SIMPSON, NC SURFICIAL](<https://waterdata.usgs.gov/monitoring-location/USGS-353219077153801/>) | North Carolina / US | `USGS-353219077153801` | USGS / USGS-353219077153801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [PK-141 NC-195 NR ELIZABETH CITY, NC SURFICIAL](<https://waterdata.usgs.gov/monitoring-location/USGS-361829076163201/>) | North Carolina / US | `USGS-361829076163201` | USGS / USGS-361829076163201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [RK-239 UPPER PIEDMONT RS MW-S3S](<https://waterdata.usgs.gov/monitoring-location/USGS-362231079410801/>) | North Carolina / US | `USGS-362231079410801` | USGS / USGS-362231079410801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [RO-149 NC-193 PIEDMONT RS 1 NR BARBER REGOLITH](<https://waterdata.usgs.gov/monitoring-location/USGS-354057080362601/>) | North Carolina / US | `USGS-354057080362601` | USGS / USGS-354057080362601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SC-040 AT LAURINBURG, NC BLACK CREEK](<https://waterdata.usgs.gov/monitoring-location/USGS-344520079281001/>) | North Carolina / US | `USGS-344520079281001` | USGS / USGS-344520079281001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SC-080 NC-194 NR MARSTON, NC BLACK CREEK](<https://waterdata.usgs.gov/monitoring-location/USGS-345812079313401/>) | North Carolina / US | `USGS-345812079313401` | USGS / USGS-345812079313401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SC-142 AT LAURINBURG, NC BLACK CREEK](<https://waterdata.usgs.gov/monitoring-location/USGS-344544079263701/>) | North Carolina / US | `USGS-344544079263701` | USGS / USGS-344544079263701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [TR-065 NC-144 AT BLANTYRE, NC REGOLITH](<https://waterdata.usgs.gov/monitoring-location/USGS-351808082374302/>) | North Carolina / US | `USGS-351808082374302` | USGS / USGS-351808082374302 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [TR-066 NC-147 PISGAH FOREST ALLUVIUM](<https://waterdata.usgs.gov/monitoring-location/USGS-351709082434101/>) | North Carolina / US | `USGS-351709082434101` | USGS / USGS-351709082434101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [UN-147 MINERAL SPRINGS RS TRANSITION ZONE WELL](<https://waterdata.usgs.gov/monitoring-location/USGS-345609080415102/>) | North Carolina / US | `USGS-345609080415102` | USGS / USGS-345609080415102 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [UN-148 MINERAL SPRINGS RS BEDROCK WELL](<https://waterdata.usgs.gov/monitoring-location/USGS-345609080415103/>) | North Carolina / US | `USGS-345609080415103` | USGS / USGS-345609080415103 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WA-154 NC-148 NR GRANTHAM, NC SURFICIAL](<https://waterdata.usgs.gov/monitoring-location/USGS-351849078163901/>) | North Carolina / US | `USGS-351849078163901` | USGS / USGS-351849078163901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-283 LAKE WHEELER RS MW-2D BEDROCK WELL](<https://waterdata.usgs.gov/monitoring-location/USGS-354359078403104/>) | North Carolina / US | `USGS-354359078403104` | USGS / USGS-354359078403104 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-332 RALEIGH RS WC-2S NR RALEIGH, NC REGOLITH](<https://waterdata.usgs.gov/monitoring-location/USGS-354315078300101/>) | North Carolina / US | `USGS-354315078300101` | USGS / USGS-354315078300101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-334 RALEIGH RS WC-2D NR RALEIGH,NC GRANITE BED](<https://waterdata.usgs.gov/monitoring-location/USGS-354315078300103/>) | North Carolina / US | `USGS-354315078300103` | USGS / USGS-354315078300103 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-368 BAY LEAF FS, RALEIGH, NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-355635078385101/>) | North Carolina / US | `USGS-355635078385101` | USGS / USGS-355635078385101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-426 FARMWELL RD NEAR RALEIGH, NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-354748078315901/>) | North Carolina / US | `USGS-354748078315901` | USGS / USGS-354748078315901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-427 ROCKY BRANCH RS RB-1 AT RALEIGH NC REGOLITH](<https://waterdata.usgs.gov/monitoring-location/USGS-354649078400701/>) | North Carolina / US | `USGS-354649078400701` | USGS / USGS-354649078400701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-428 ROCKY BRANCH RS RB-2 AT RALEIGH NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-354649078400702/>) | North Carolina / US | `USGS-354649078400702` | USGS / USGS-354649078400702 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-429 WENDELL MS NEAR WENDELL, NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-354818078234101/>) | North Carolina / US | `USGS-354818078234101` | USGS / USGS-354818078234101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-430 NC HWY 50 NEAR NEW LIGHT, NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-360352078414401/>) | North Carolina / US | `USGS-360352078414401` | USGS / USGS-360352078414401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-431 FOREST RIDGE PARK WAKE FOREST, NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-355657078342601/>) | North Carolina / US | `USGS-355657078342601` | USGS / USGS-355657078342601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-432 PULLEY TOWN RD NR ROLESVILLE, NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-355457078232701/>) | North Carolina / US | `USGS-355457078232701` | USGS / USGS-355457078232701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-434 NC HWY 42 NEAR WILLOW SPRING, NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-353509078404102/>) | North Carolina / US | `USGS-353509078404102` | USGS / USGS-353509078404102 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-435 PARRISH WOMBLE PK HOLLY SPRINGS, NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-353833078493301/>) | North Carolina / US | `USGS-353833078493301` | USGS / USGS-353833078493301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-436 CROWDER PARK NR HOLLY SPRINGS NC REGOLITH](<https://waterdata.usgs.gov/monitoring-location/USGS-354144078460101/>) | North Carolina / US | `USGS-354144078460101` | USGS / USGS-354144078460101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-437 CROWDER CO PK NR HOLLY SPRINGS, NC BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-354144078460102/>) | North Carolina / US | `USGS-354144078460102` | USGS / USGS-354144078460102 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WS-100 NC-158 NR HOKE, NC SURFICIAL](<https://waterdata.usgs.gov/monitoring-location/USGS-354418076463601/>) | North Carolina / US | `USGS-354418076463601` | USGS / USGS-354418076463601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WS-144 AT POCOSIN LAKES NWR SURFICIAL](<https://waterdata.usgs.gov/monitoring-location/USGS-354216076271201/>) | North Carolina / US | `USGS-354216076271201` | USGS / USGS-354216076271201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [GE-364](<https://waterdata.usgs.gov/monitoring-location/USGS-412611081210600/>) | Ohio / US | `USGS-412611081210600` | USGS / USGS-412611081210600 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MT-426 OH](<https://waterdata.usgs.gov/monitoring-location/USGS-394442084111600/>) | Ohio / US | `USGS-394442084111600` | USGS / USGS-394442084111600 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [V-100 OH](<https://waterdata.usgs.gov/monitoring-location/OH015-392016082272400/>) | Ohio / US | `OH015-392016082272400` | USGS / OH015-392016082272400 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [01N-04E-01 DDD 2 ARB01](<https://waterdata.usgs.gov/monitoring-location/USGS-343445096494301/>) | Oklahoma / US | `USGS-343445096494301` | USGS / USGS-343445096494301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [01N-06E-04 ABB 2 ARB04](<https://waterdata.usgs.gov/monitoring-location/USGS-343531096403801/>) | Oklahoma / US | `USGS-343531096403801` | USGS / USGS-343531096403801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [01N-06E-04 CAD 1 Fittstown GW well](<https://waterdata.usgs.gov/monitoring-location/USGS-343457096404501/>) | Oklahoma / US | `USGS-343457096404501` | USGS / USGS-343457096404501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [01S-03E-01 BBB 1 CNRA GW WELL 1](<https://waterdata.usgs.gov/monitoring-location/USGS-343022096565701/>) | Oklahoma / US | `USGS-343022096565701` | USGS / USGS-343022096565701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [01S-04E-25 ADD Johnston 25](<https://waterdata.usgs.gov/monitoring-location/USGS-342633096494401/>) | Oklahoma / US | `USGS-342633096494401` | USGS / USGS-342633096494401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [01S-05E-31 CBD JOHNSTON 31](<https://waterdata.usgs.gov/monitoring-location/USGS-342527096493301/>) | Oklahoma / US | `USGS-342527096493301` | USGS / USGS-342527096493301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [01S-06E-28 CBD 1 ARB06](<https://waterdata.usgs.gov/monitoring-location/USGS-342619096411001/>) | Oklahoma / US | `USGS-342619096411001` | USGS / USGS-342619096411001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [06S-21E-27 AAA 1 MCCURTAIN 27](<https://waterdata.usgs.gov/monitoring-location/USGS-340042095051801/>) | Oklahoma / US | `USGS-340042095051801` | USGS / USGS-340042095051801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [23N-09E-10 AAD 1 MW20 Wynona GW Well](<https://waterdata.usgs.gov/monitoring-location/USGS-362935096291501/>) | Oklahoma / US | `USGS-362935096291501` | USGS / USGS-362935096291501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [01.00S/01.00E-24ADB01](<https://waterdata.usgs.gov/monitoring-location/USGS-452822122372001/>) | Oregon / US | `USGS-452822122372001` | USGS / USGS-452822122372001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [01.00S/02.00E-14ABC01](<https://waterdata.usgs.gov/monitoring-location/USGS-452912122312801/>) | Oregon / US | `USGS-452912122312801` | USGS / USGS-452912122312801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [02S/04E-29DAD](<https://waterdata.usgs.gov/monitoring-location/USGS-452033122195901/>) | Oregon / US | `USGS-452033122195901` | USGS / USGS-452033122195901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [14S/09E-08ABA](<https://waterdata.usgs.gov/monitoring-location/USGS-442242121405501/>) | Oregon / US | `USGS-442242121405501` | USGS / USGS-442242121405501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [30.00S/07.00E-06AAA01](<https://waterdata.usgs.gov/monitoring-location/USGS-430029121552101/>) | Oregon / US | `USGS-430029121552101` | USGS / USGS-430029121552101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [35.00S/10.00E-29ACC01](<https://waterdata.usgs.gov/monitoring-location/USGS-423035121331401/>) | Oregon / US | `USGS-423035121331401` | USGS / USGS-423035121331401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [40.00S/11.00E-28DDD01](<https://waterdata.usgs.gov/monitoring-location/USGS-420318121312201/>) | Oregon / US | `USGS-420318121312201` | USGS / USGS-420318121312201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [AD 146 Adams County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-395846077040601/>) | Pennsylvania / US | `USGS-395846077040601` | USGS / USGS-395846077040601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [AD 808 Adams County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-394430077225001/>) | Pennsylvania / US | `USGS-394430077225001` | USGS / USGS-394430077225001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [AG 700 Allegheny County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-403734080063001/>) | Pennsylvania / US | `USGS-403734080063001` | USGS / USGS-403734080063001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [AR 109 Armstrong County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-405344079380201/>) | Pennsylvania / US | `USGS-405344079380201` | USGS / USGS-405344079380201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BA 74 Blair County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-402452078271301/>) | Pennsylvania / US | `USGS-402452078271301` | USGS / USGS-402452078271301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BD 150 Bedford County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-400217078281901/>) | Pennsylvania / US | `USGS-400217078281901` | USGS / USGS-400217078281901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BE 623 Berks County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-402615075530501/>) | Pennsylvania / US | `USGS-402615075530501` | USGS / USGS-402615075530501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BK 1020 Bucks County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-401157075032001/>) | Pennsylvania / US | `USGS-401157075032001` | USGS / USGS-401157075032001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BK 929 Bucks County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-402643075150501/>) | Pennsylvania / US | `USGS-402643075150501` | USGS / USGS-402643075150501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BR 92 Bradford County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-414330076280501/>) | Pennsylvania / US | `USGS-414330076280501` | USGS / USGS-414330076280501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BT 311 Butler County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-410501079524401/>) | Pennsylvania / US | `USGS-410501079524401` | USGS / USGS-410501079524401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BV 156 Beaver County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-403006080252301/>) | Pennsylvania / US | `USGS-403006080252301` | USGS / USGS-403006080252301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CA 462 Cambria County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-402750078452201/>) | Pennsylvania / US | `USGS-402750078452201` | USGS / USGS-402750078452201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CB 104 Carbon County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-410123075425401/>) | Pennsylvania / US | `USGS-410123075425401` | USGS / USGS-410123075425401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CE 118 Centre County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-404518077575501/>) | Pennsylvania / US | `USGS-404518077575501` | USGS / USGS-404518077575501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CE 686 Centre County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-404556077525101/>) | Pennsylvania / US | `USGS-404556077525101` | USGS / USGS-404556077525101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CF 321 Clearfield County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-410627078313601/>) | Pennsylvania / US | `USGS-410627078313601` | USGS / USGS-410627078313601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CH 10 Chester County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-395450075485401/>) | Pennsylvania / US | `USGS-395450075485401` | USGS / USGS-395450075485401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CM 13 Cameron County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-412732078034201/>) | Pennsylvania / US | `USGS-412732078034201` | USGS / USGS-412732078034201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CN 1 Clinton County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-411424077462201/>) | Pennsylvania / US | `USGS-411424077462201` | USGS / USGS-411424077462201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CO 589 Columbia County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-410705076334901/>) | Pennsylvania / US | `USGS-410705076334901` | USGS / USGS-410705076334901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CR 3 Clarion County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-412020079133901/>) | Pennsylvania / US | `USGS-412020079133901` | USGS / USGS-412020079133901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CU 2 Cumberland County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-400209077183301/>) | Pennsylvania / US | `USGS-400209077183301` | USGS / USGS-400209077183301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CW 413 Crawford County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-413542080245002/>) | Pennsylvania / US | `USGS-413542080245002` | USGS / USGS-413542080245002 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [DA 868 Dauphin County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-402255076422001/>) | Pennsylvania / US | `USGS-402255076422001` | USGS / USGS-402255076422001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [DE 723 Delaware County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-395512075293701/>) | Pennsylvania / US | `USGS-395512075293701` | USGS / USGS-395512075293701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [EK 108 Elk County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-412458078324601/>) | Pennsylvania / US | `USGS-412458078324601` | USGS / USGS-412458078324601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [ER 82 Erie County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-415607080044601/>) | Pennsylvania / US | `USGS-415607080044601` | USGS / USGS-415607080044601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [FA 17 Fayette County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-394843079351401/>) | Pennsylvania / US | `USGS-394843079351401` | USGS / USGS-394843079351401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [FO 11 Forest County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-412823079030601/>) | Pennsylvania / US | `USGS-412823079030601` | USGS / USGS-412823079030601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [FR 818 Franklin County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-395322077365301/>) | Pennsylvania / US | `USGS-395322077365301` | USGS / USGS-395322077365301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [FU 249 Fulton County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-394755078135001/>) | Pennsylvania / US | `USGS-394755078135001` | USGS / USGS-394755078135001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [GR 118 Greene County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-394655080014301/>) | Pennsylvania / US | `USGS-394655080014301` | USGS / USGS-394655080014301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [HU 301 Huntingdon County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-401843078075401/>) | Pennsylvania / US | `USGS-401843078075401` | USGS / USGS-401843078075401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [IN 919 Indiana County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-405320078483901/>) | Pennsylvania / US | `USGS-405320078483901` | USGS / USGS-405320078483901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [JE 425 Jefferson County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-411734078522101/>) | Pennsylvania / US | `USGS-411734078522101` | USGS / USGS-411734078522101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [JU 351 Juniata County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-402411077374801/>) | Pennsylvania / US | `USGS-402411077374801` | USGS / USGS-402411077374801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LA 1201 Lawrence County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-410538080280801/>) | Pennsylvania / US | `USGS-410538080280801` | USGS / USGS-410538080280801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LB 372 Lebanon County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-402207076180801/>) | Pennsylvania / US | `USGS-402207076180801` | USGS / USGS-402207076180801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LE 644 Lehigh County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-403429075392401/>) | Pennsylvania / US | `USGS-403429075392401` | USGS / USGS-403429075392401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LK 508 Lackawanna County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-413346075421301/>) | Pennsylvania / US | `USGS-413346075421301` | USGS / USGS-413346075421301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LN 1351 Lancaster County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-401637076071501/>) | Pennsylvania / US | `USGS-401637076071501` | USGS / USGS-401637076071501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LU 294 Luzerne County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-411756076162701/>) | Pennsylvania / US | `USGS-411756076162701` | USGS / USGS-411756076162701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LY 112 Lycoming County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-412427076594401/>) | Pennsylvania / US | `USGS-412427076594401` | USGS / USGS-412427076594401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MC 126 McKean County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-415150078220401/>) | Pennsylvania / US | `USGS-415150078220401` | USGS / USGS-415150078220401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MF 344 Mifflin County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-404140077354001/>) | Pennsylvania / US | `USGS-404140077354001` | USGS / USGS-404140077354001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MG 225 Montgomery County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-400808075210401/>) | Pennsylvania / US | `USGS-400808075210401` | USGS / USGS-400808075210401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MG 917 Montgomery County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-401733075171401/>) | Pennsylvania / US | `USGS-401733075171401` | USGS / USGS-401733075171401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MO 190 Monroe County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-411223075234901/>) | Pennsylvania / US | `USGS-411223075234901` | USGS / USGS-411223075234901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MR 3306 Mercer County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-412739080104201/>) | Pennsylvania / US | `USGS-412739080104201` | USGS / USGS-412739080104201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MT 258 Montour County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-410727076402901/>) | Pennsylvania / US | `USGS-410727076402901` | USGS / USGS-410727076402901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [NP 820 Northampton County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-404745075184001/>) | Pennsylvania / US | `USGS-404745075184001` | USGS / USGS-404745075184001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [NU 567 Northumberland County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-404239076362001/>) | Pennsylvania / US | `USGS-404239076362001` | USGS / USGS-404239076362001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [PE 684 Perry County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-402735077100901/>) | Pennsylvania / US | `USGS-402735077100901` | USGS / USGS-402735077100901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [PH 1043 Philadelphia County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-400229075104601/>) | Pennsylvania / US | `USGS-400229075104601` | USGS / USGS-400229075104601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [PI 200 Pike County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-410940074583401/>) | Pennsylvania / US | `USGS-410940074583401` | USGS / USGS-410940074583401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [PI 522 Pike County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-411833075133601/>) | Pennsylvania / US | `USGS-411833075133601` | USGS / USGS-411833075133601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [PO 72 Potter County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-414640077493801/>) | Pennsylvania / US | `USGS-414640077493801` | USGS / USGS-414640077493801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SC 296 Schuylkill County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-404708076070701/>) | Pennsylvania / US | `USGS-404708076070701` | USGS / USGS-404708076070701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SN 130 Snyder County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-403939076591001/>) | Pennsylvania / US | `USGS-403939076591001` | USGS / USGS-403939076591001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SO 2 Somerset County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-400008079142801/>) | Pennsylvania / US | `USGS-400008079142801` | USGS / USGS-400008079142801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SO 854 Somerset County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-395920079021501/>) | Pennsylvania / US | `USGS-395920079021501` | USGS / USGS-395920079021501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SQ 459 Susquehanna County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-415320075450401/>) | Pennsylvania / US | `USGS-415320075450401` | USGS / USGS-415320075450401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SU 34 Sullivan County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-413026076352901/>) | Pennsylvania / US | `USGS-413026076352901` | USGS / USGS-413026076352901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [TI 100 Tioga County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-414513077333701/>) | Pennsylvania / US | `USGS-414513077333701` | USGS / USGS-414513077333701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [UN 51 Union County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-405928077115501/>) | Pennsylvania / US | `USGS-405928077115501` | USGS / USGS-405928077115501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [VE 57 Venango County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-411958079540202/>) | Pennsylvania / US | `USGS-411958079540202` | USGS / USGS-411958079540202 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WE 300 Westmoreland County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-402138079031802/>) | Pennsylvania / US | `USGS-402138079031802` | USGS / USGS-402138079031802 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WN 64 Wayne County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-414333075153201/>) | Pennsylvania / US | `USGS-414333075153201` | USGS / USGS-414333075153201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WR 50 Warren County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-414159079213601/>) | Pennsylvania / US | `USGS-414159079213601` | USGS / USGS-414159079213601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WS 155 Washington County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-400233080261301/>) | Pennsylvania / US | `USGS-400233080261301` | USGS / USGS-400233080261301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WY 197 Wyoming County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-412708076150201/>) | Pennsylvania / US | `USGS-412708076150201` | USGS / USGS-412708076150201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [YO 1147 York County Observation Well](<https://waterdata.usgs.gov/monitoring-location/USGS-400916076492301/>) | Pennsylvania / US | `USGS-400916076492301` | USGS / USGS-400916076492301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [RI-BUW 395 BURRILLVILLE, RI](<https://waterdata.usgs.gov/monitoring-location/USGS-415546071474701/>) | Rhode Island / US | `USGS-415546071474701` | USGS / USGS-415546071474701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [RI-EXW 475 EXETER, RI](<https://waterdata.usgs.gov/monitoring-location/USGS-413358071433801/>) | Rhode Island / US | `USGS-413358071433801` | USGS / USGS-413358071433801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [RI-EXW 554 EXETER, RI](<https://waterdata.usgs.gov/monitoring-location/USGS-413252071323601/>) | Rhode Island / US | `USGS-413252071323601` | USGS / USGS-413252071323601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [RI-RIW 417 RICHMOND, RI](<https://waterdata.usgs.gov/monitoring-location/USGS-412932071374302/>) | Rhode Island / US | `USGS-412932071374302` | USGS / USGS-412932071374302 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [RI-RIW 600 RICHMOND, RI](<https://waterdata.usgs.gov/monitoring-location/USGS-412844071422802/>) | Rhode Island / US | `USGS-412844071422802` | USGS / USGS-412844071422802 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [RI-SNW 6 SOUTH KINGSTOWN, RI](<https://waterdata.usgs.gov/monitoring-location/USGS-412918071321001/>) | Rhode Island / US | `USGS-412918071321001` | USGS / USGS-412918071321001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [RI-WEW 522 WESTERLY, RI](<https://waterdata.usgs.gov/monitoring-location/USGS-412154071462901/>) | Rhode Island / US | `USGS-412154071462901` | USGS / USGS-412154071462901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [AND- 326](<https://waterdata.usgs.gov/monitoring-location/USGS-343714082285600/>) | South Carolina / US | `USGS-343714082285600` | USGS / USGS-343714082285600 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CHN- 14](<https://waterdata.usgs.gov/monitoring-location/USGS-324729079472001/>) | South Carolina / US | `USGS-324729079472001` | USGS / USGS-324729079472001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CTF- 189](<https://waterdata.usgs.gov/monitoring-location/USGS-343105080172100/>) | South Carolina / US | `USGS-343105080172100` | USGS / USGS-343105080172100 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CTF- 322](<https://waterdata.usgs.gov/monitoring-location/USGS-343201080182001/>) | South Carolina / US | `USGS-343201080182001` | USGS / USGS-343201080182001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CTF- 323](<https://waterdata.usgs.gov/monitoring-location/USGS-343144080184101/>) | South Carolina / US | `USGS-343144080184101` | USGS / USGS-343144080184101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [CTF- 324](<https://waterdata.usgs.gov/monitoring-location/USGS-343144080184001/>) | South Carolina / US | `USGS-343144080184001` | USGS / USGS-343144080184001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [KER- 433 KERSHAW COUNTY NR LIBERTY HILL REGOLITH](<https://waterdata.usgs.gov/monitoring-location/USGS-342440080443900/>) | South Carolina / US | `USGS-342440080443900` | USGS / USGS-342440080443900 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [KER- 435 KERSHAW COUNTY NR LIBERTY HILL BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-342440080443901/>) | South Carolina / US | `USGS-342440080443901` | USGS / USGS-342440080443901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LAN- 497 LANCASTER COUNTY AIRPORT REGOLITH](<https://waterdata.usgs.gov/monitoring-location/USGS-344333080503600/>) | South Carolina / US | `USGS-344333080503600` | USGS / USGS-344333080503600 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LAN- 498 LANCASTER COUNTY AIRPORT BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-344333080503601/>) | South Carolina / US | `USGS-344333080503601` | USGS / USGS-344333080503601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MCK- 52](<https://waterdata.usgs.gov/monitoring-location/USGS-335336082214600/>) | South Carolina / US | `USGS-335336082214600` | USGS / USGS-335336082214600 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [OC- 233](<https://waterdata.usgs.gov/monitoring-location/USGS-345051083041800/>) | South Carolina / US | `USGS-345051083041800` | USGS / USGS-345051083041800 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [YRK-3295 YORK COUNTY AIRPORT BEDROCK](<https://waterdata.usgs.gov/monitoring-location/USGS-345830081033100/>) | South Carolina / US | `USGS-345830081033100` | USGS / USGS-345830081033100 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Cf:G-028 AEDC-177](<https://waterdata.usgs.gov/monitoring-location/USGS-352515086011702/>) | Tennessee / US | `USGS-352515086011702` | USGS / USGS-352515086011702 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Hm:N-051](<https://waterdata.usgs.gov/monitoring-location/USGS-351146085122701/>) | Tennessee / US | `USGS-351146085122701` | USGS / USGS-351146085122701 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Hm:N-057](<https://waterdata.usgs.gov/monitoring-location/USGS-351248085131601/>) | Tennessee / US | `USGS-351248085131601` | USGS / USGS-351248085131601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Hm:O-015](<https://waterdata.usgs.gov/monitoring-location/USGS-351428085003600/>) | Tennessee / US | `USGS-351428085003600` | USGS / USGS-351428085003600 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Hm:O-019](<https://waterdata.usgs.gov/monitoring-location/USGS-350750085045802/>) | Tennessee / US | `USGS-350750085045802` | USGS / USGS-350750085045802 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Hm:O-031](<https://waterdata.usgs.gov/monitoring-location/USGS-351115085025001/>) | Tennessee / US | `USGS-351115085025001` | USGS / USGS-351115085025001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Lk:G-045](<https://waterdata.usgs.gov/monitoring-location/USGS-362500089281101/>) | Tennessee / US | `USGS-362500089281101` | USGS / USGS-362500089281101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Pm:C-001](<https://waterdata.usgs.gov/monitoring-location/USGS-360521085432600/>) | Tennessee / US | `USGS-360521085432600` | USGS / USGS-360521085432600 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sh:L-089](<https://waterdata.usgs.gov/monitoring-location/USGS-350506089483101/>) | Tennessee / US | `USGS-350506089483101` | USGS / USGS-350506089483101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sh:M-040](<https://waterdata.usgs.gov/monitoring-location/USGS-350406089444401/>) | Tennessee / US | `USGS-350406089444401` | USGS / USGS-350406089444401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sh:P-076](<https://waterdata.usgs.gov/monitoring-location/USGS-350735089593300/>) | Tennessee / US | `USGS-350735089593300` | USGS / USGS-350735089593300 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sh:P-099](<https://waterdata.usgs.gov/monitoring-location/USGS-350857089591401/>) | Tennessee / US | `USGS-350857089591401` | USGS / USGS-350857089591401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sh:Q-001](<https://waterdata.usgs.gov/monitoring-location/USGS-350900089482300/>) | Tennessee / US | `USGS-350900089482300` | USGS / USGS-350900089482300 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Sv:E-002](<https://waterdata.usgs.gov/monitoring-location/USGS-353922083345600/>) | Tennessee / US | `USGS-353922083345600` | USGS / USGS-353922083345600 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [AS-69-12-206 (Bandera County Edwards GW Well 1)](<https://waterdata.usgs.gov/monitoring-location/USGS-295204099340201/>) | Texas / US | `USGS-295204099340201` | USGS / USGS-295204099340201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [AY-68-27-610 (Parkwood Park)](<https://waterdata.usgs.gov/monitoring-location/USGS-293252098380801/>) | Texas / US | `USGS-293252098380801` | USGS / USGS-293252098380801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LJ-65-07-905 (Lake Houston Piezometer No. 2)](<https://waterdata.usgs.gov/monitoring-location/USGS-295449095084101/>) | Texas / US | `USGS-295449095084101` | USGS / USGS-295449095084101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LJ-65-12-725 (Addicks Piezometer No. 2)](<https://waterdata.usgs.gov/monitoring-location/USGS-294726095351101/>) | Texas / US | `USGS-294726095351101` | USGS / USGS-294726095351101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LJ-65-12-726 (Addicks Extensometer)](<https://waterdata.usgs.gov/monitoring-location/USGS-294726095351102/>) | Texas / US | `USGS-294726095351102` | USGS / USGS-294726095351102 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LJ-65-12-729 (Addicks Piezometer No. 1)](<https://waterdata.usgs.gov/monitoring-location/USGS-294726095351104/>) | Texas / US | `USGS-294726095351104` | USGS / USGS-294726095351104 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LJ-65-21-230 (Southwest Piezometer No. 2)](<https://waterdata.usgs.gov/monitoring-location/USGS-294338095270403/>) | Texas / US | `USGS-294338095270403` | USGS / USGS-294338095270403 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LJ-65-32-428 (Clear Lake Deep Extensometer)](<https://waterdata.usgs.gov/monitoring-location/USGS-293348095070604/>) | Texas / US | `USGS-293348095070604` | USGS / USGS-293348095070604 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MBOWN-238 - JL-49-04-476 (CWF-2C)](<https://waterdata.usgs.gov/monitoring-location/USGS-315712106361803/>) | Texas / US | `USGS-315712106361803` | USGS / USGS-315712106361803 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [TS-60-35-202 (Flower Follet)](<https://waterdata.usgs.gov/monitoring-location/USGS-302948095422501/>) | Texas / US | `USGS-302948095422501` | USGS / USGS-302948095422501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [TS-60-55-710 (New Caney Piezometer No. 7-A)](<https://waterdata.usgs.gov/monitoring-location/USGS-300849095143301/>) | Texas / US | `USGS-300849095143301` | USGS / USGS-300849095143301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [US-53-09-301](<https://waterdata.usgs.gov/monitoring-location/USGS-305110102533401/>) | Texas / US | `USGS-305110102533401` | USGS / USGS-305110102533401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [YD-58-50-301 (Lovelady)](<https://waterdata.usgs.gov/monitoring-location/USGS-301237097464801/>) | Texas / US | `USGS-301237097464801` | USGS / USGS-301237097464801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [YP-69-35-602 (Frio Reference Well)](<https://waterdata.usgs.gov/monitoring-location/USGS-292628099401401/>) | Texas / US | `USGS-292628099401401` | USGS / USGS-292628099401401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [VT-GLW 1](<https://waterdata.usgs.gov/monitoring-location/USGS-443952072114001/>) | Vermont / US | `USGS-443952072114001` | USGS / USGS-443952072114001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [VT-HLW 54](<https://waterdata.usgs.gov/monitoring-location/USGS-433240072242901/>) | Vermont / US | `USGS-433240072242901` | USGS / USGS-433240072242901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [VT-PFW 8.1](<https://waterdata.usgs.gov/monitoring-location/USGS-434217073010602/>) | Vermont / US | `USGS-434217073010602` | USGS / USGS-434217073010602 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [10N/37E-23R01](<https://waterdata.usgs.gov/monitoring-location/USGS-461935118081501/>) | Washington / US | `USGS-461935118081501` | USGS / USGS-461935118081501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [24N/36E-16A01](<https://waterdata.usgs.gov/monitoring-location/USGS-473442118162201/>) | Washington / US | `USGS-473442118162201` | USGS / USGS-473442118162201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [25N/45E-16C01](<https://waterdata.usgs.gov/monitoring-location/USGS-474011117072901/>) | Washington / US | `USGS-474011117072901` | USGS / USGS-474011117072901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Mcd-0204](<https://waterdata.usgs.gov/monitoring-location/USGS-372322081241501/>) | West Virginia / US | `USGS-372322081241501` | USGS / USGS-372322081241501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Mng-0586](<https://waterdata.usgs.gov/monitoring-location/USGS-393959079555901/>) | West Virginia / US | `USGS-393959079555901` | USGS / USGS-393959079555901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Mnr-0162](<https://waterdata.usgs.gov/monitoring-location/USGS-373234080320101/>) | West Virginia / US | `USGS-373234080320101` | USGS / USGS-373234080320101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Way-0110](<https://waterdata.usgs.gov/monitoring-location/USGS-375833082212101/>) | West Virginia / US | `USGS-375833082212101` | USGS / USGS-375833082212101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [Wyo-0148](<https://waterdata.usgs.gov/monitoring-location/USGS-373839081255201/>) | West Virginia / US | `USGS-373839081255201` | USGS / USGS-373839081255201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [AD-15/07E/24-0407](<https://waterdata.usgs.gov/monitoring-location/USGS-434551089365001/>) | Wisconsin / US | `USGS-434551089365001` | USGS / USGS-434551089365001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [AS-48/04W/25-0380](<https://waterdata.usgs.gov/monitoring-location/USGS-463635090481101/>) | Wisconsin / US | `USGS-463635090481101` | USGS / USGS-463635090481101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [BT-39/19W/28-0982](<https://waterdata.usgs.gov/monitoring-location/USGS-454953092432502/>) | Wisconsin / US | `USGS-454953092432502` | USGS / USGS-454953092432502 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [DG-11/13E/23-0081](<https://waterdata.usgs.gov/monitoring-location/USGS-432415088552601/>) | Wisconsin / US | `USGS-432415088552601` | USGS / USGS-432415088552601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [DN-07/09E/19-0064](<https://waterdata.usgs.gov/monitoring-location/USGS-430427089284901/>) | Wisconsin / US | `USGS-430427089284901` | USGS / USGS-430427089284901 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [DN-08/08E/36-1440](<https://waterdata.usgs.gov/monitoring-location/USGS-430718089291501/>) | Wisconsin / US | `USGS-430718089291501` | USGS / USGS-430718089291501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [DN-09/06E/29-0083](<https://waterdata.usgs.gov/monitoring-location/USGS-431312089475301/>) | Wisconsin / US | `USGS-431312089475301` | USGS / USGS-431312089475301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [DN-09/11E/34-1355](<https://waterdata.usgs.gov/monitoring-location/USGS-431233089103201/>) | Wisconsin / US | `USGS-431233089103201` | USGS / USGS-431233089103201 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [FL-14/17E/06-0659](<https://waterdata.usgs.gov/monitoring-location/USGS-434231088311801/>) | Wisconsin / US | `USGS-434231088311801` | USGS / USGS-434231088311801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [FR-34/14E/03-0656](<https://waterdata.usgs.gov/monitoring-location/USGS-452726088434401/>) | Wisconsin / US | `USGS-452726088434401` | USGS / USGS-452726088434401 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [IW-06/03E/32-3623](<https://waterdata.usgs.gov/monitoring-location/USGS-425646090102001/>) | Wisconsin / US | `USGS-425646090102001` | USGS / USGS-425646090102001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [KE-01/22E/13-0046](<https://waterdata.usgs.gov/monitoring-location/USGS-423214087503801/>) | Wisconsin / US | `USGS-423214087503801` | USGS / USGS-423214087503801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [LF-01/02E/33-0057](<https://waterdata.usgs.gov/monitoring-location/USGS-423114090161101/>) | Wisconsin / US | `USGS-423114090161101` | USGS / USGS-423114090161101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MO-15/04W/34-0002](<https://waterdata.usgs.gov/monitoring-location/USGS-434342090495601/>) | Wisconsin / US | `USGS-434342090495601` | USGS / USGS-434342090495601 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [MR-27/09E/31-0028](<https://waterdata.usgs.gov/monitoring-location/USGS-444709089265301/>) | Wisconsin / US | `USGS-444709089265301` | USGS / USGS-444709089265301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SC-31/17W/17-4051](<https://waterdata.usgs.gov/monitoring-location/USGS-451048092293001/>) | Wisconsin / US | `USGS-451048092293001` | USGS / USGS-451048092293001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [SK-10/06E/02-0003](<https://waterdata.usgs.gov/monitoring-location/USGS-432100089440001/>) | Wisconsin / US | `USGS-432100089440001` | USGS / USGS-432100089440001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [TA-33/02W/27-0217](<https://waterdata.usgs.gov/monitoring-location/USGS-451836090354801/>) | Wisconsin / US | `USGS-451836090354801` | USGS / USGS-451836090354801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [TR-21/07W/17-0071](<https://waterdata.usgs.gov/monitoring-location/USGS-441743091153101/>) | Wisconsin / US | `USGS-441743091153101` | USGS / USGS-441743091153101 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-06/19E/31-1301](<https://waterdata.usgs.gov/monitoring-location/USGS-425607088173001/>) | Wisconsin / US | `USGS-425607088173001` | USGS / USGS-425607088173001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-07/19E/15-4454](<https://waterdata.usgs.gov/monitoring-location/USGS-430416088144301/>) | Wisconsin / US | `USGS-430416088144301` | USGS / USGS-430416088144301 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-07/19E/16-4236](<https://waterdata.usgs.gov/monitoring-location/USGS-430416088144604/>) | Wisconsin / US | `USGS-430416088144604` | USGS / USGS-430416088144604 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WK-07/19E/16-4436](<https://waterdata.usgs.gov/monitoring-location/USGS-430416088144602/>) | Wisconsin / US | `USGS-430416088144602` | USGS / USGS-430416088144602 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WP-22/14E/12-0013](<https://waterdata.usgs.gov/monitoring-location/USGS-442353088443801/>) | Wisconsin / US | `USGS-442353088443801` | USGS / USGS-442353088443801 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [WW-04/17E/02-0908](<https://waterdata.usgs.gov/monitoring-location/USGS-425006088271501/>) | Wisconsin / US | `USGS-425006088271501` | USGS / USGS-425006088271501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [15-072-27cdba01 CS1](<https://waterdata.usgs.gov/monitoring-location/USGS-411412105272001/>) | Wyoming / US | `USGS-411412105272001` | USGS / USGS-411412105272001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [42-116-11cdc01 JH-DI1](<https://waterdata.usgs.gov/monitoring-location/USGS-433641110441501/>) | Wyoming / US | `USGS-433641110441501` | USGS / USGS-433641110441501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [42-116-14acc01 JH-1](<https://waterdata.usgs.gov/monitoring-location/USGS-433615110440001/>) | Wyoming / US | `USGS-433615110440001` | USGS / USGS-433615110440001 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [42-116-14cbc04 JH-1.5D](<https://waterdata.usgs.gov/monitoring-location/USGS-433604110443402/>) | Wyoming / US | `USGS-433604110443402` | USGS / USGS-433604110443402 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [42-116-14cbc06 JH-1.5R](<https://waterdata.usgs.gov/monitoring-location/USGS-433604110443403/>) | Wyoming / US | `USGS-433604110443403` | USGS / USGS-433604110443403 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+| [56-093-32bcc01 SUS1-30](<https://waterdata.usgs.gov/monitoring-location/USGS-444719108050501/>) | Wyoming / US | `USGS-444719108050501` | USGS / USGS-444719108050501 / First day of each month only. Approved daily mean depth below land surface. Larger values mean deeper water. |
+
+## GUEST NIGHTS
+
+Find seasonal peaks in reported overnight stays by country or region
+
+**ARCHIVE · 301 choices** · `kind = "guest_nights"` · `place = "HR"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Croatia][guest_nights-0] | Europe / HR | `HR` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Albania][guest_nights-0] | Europe / AL | `AL` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Austria][guest_nights-0] | Europe / AT | `AT` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Belgium][guest_nights-0] | Europe / BE | `BE` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Bulgaria][guest_nights-0] | Europe / BG | `BG` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Cyprus][guest_nights-0] | Europe / CY | `CY` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Czechia][guest_nights-0] | Europe / CZ | `CZ` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Denmark][guest_nights-0] | Europe / DK | `DK` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Estonia][guest_nights-0] | Europe / EE | `EE` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Finland][guest_nights-0] | Europe / FI | `FI` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [France][guest_nights-0] | Europe / FR | `FR` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Germany][guest_nights-0] | Europe / DE | `DE` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Greece][guest_nights-0] | Europe / EL | `EL` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Hungary][guest_nights-0] | Europe / HU | `HU` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Iceland][guest_nights-0] | Europe / IS | `IS` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Ireland][guest_nights-0] | Europe / IE | `IE` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Italy][guest_nights-0] | Europe / IT | `IT` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Kosovo*][guest_nights-0] | Europe / XK | `XK` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Latvia][guest_nights-0] | Europe / LV | `LV` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Liechtenstein][guest_nights-0] | Europe / LI | `LI` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Lithuania][guest_nights-0] | Europe / LT | `LT` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Luxembourg][guest_nights-0] | Europe / LU | `LU` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Malta][guest_nights-0] | Europe / MT | `MT` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Montenegro][guest_nights-0] | Europe / ME | `ME` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Netherlands][guest_nights-0] | Europe / NL | `NL` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [North Macedonia][guest_nights-0] | Europe / MK | `MK` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Norway][guest_nights-0] | Europe / NO | `NO` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Poland][guest_nights-0] | Europe / PL | `PL` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Portugal][guest_nights-0] | Europe / PT | `PT` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Romania][guest_nights-0] | Europe / RO | `RO` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Serbia][guest_nights-0] | Europe / RS | `RS` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Slovakia][guest_nights-0] | Europe / SK | `SK` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Slovenia][guest_nights-0] | Europe / SI | `SI` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Spain][guest_nights-0] | Europe / ES | `ES` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Sweden][guest_nights-0] | Europe / SE | `SE` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Switzerland][guest_nights-0] | Europe / CH | `CH` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Türkiye][guest_nights-0] | Europe / TR | `TR` | Eurostat / European Union / tour_occ_nim / Guest nights in commercial lodging. Domestic and foreign refer to residence. Breaks and low-reliability values omitted. |
+| [Canarias][guest_nights-1] | Spain / NUTS 2 | `ES70` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Abruzzo][guest_nights-1] | Italy / NUTS 2 | `ITF1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Agder og Sør-Østlandet][guest_nights-1] | Norway / NUTS 2 | `NO09` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Algarve][guest_nights-1] | Portugal / NUTS 2 | `PT15` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Alsace][guest_nights-1] | France / NUTS 2 | `FRF1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Anatoliki Makedonia, Thraki][guest_nights-1] | Greece / NUTS 2 | `EL51` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Andalucía][guest_nights-1] | Spain / NUTS 2 | `ES61` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Aquitaine][guest_nights-1] | France / NUTS 2 | `FRI1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Aragón][guest_nights-1] | Spain / NUTS 2 | `ES24` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Arnsberg][guest_nights-1] | Germany / NUTS 2 | `DEA5` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Attiki][guest_nights-1] | Greece / NUTS 2 | `EL30` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Auvergne][guest_nights-1] | France / NUTS 2 | `FRK1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Basilicata][guest_nights-1] | Italy / NUTS 2 | `ITF5` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Basse-Normandie][guest_nights-1] | France / NUTS 2 | `FRD1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Beogradski region][guest_nights-1] | Serbia / NUTS 2 | `RS11` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Berlin][guest_nights-1] | Germany / NUTS 2 | `DE30` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Bourgogne][guest_nights-1] | France / NUTS 2 | `FRC1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Brandenburg][guest_nights-1] | Germany / NUTS 2 | `DE40` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Bratislavský kraj][guest_nights-1] | Slovakia / NUTS 2 | `SK01` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Braunschweig][guest_nights-1] | Germany / NUTS 2 | `DE91` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Bremen][guest_nights-1] | Germany / NUTS 2 | `DE50` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Bretagne][guest_nights-1] | France / NUTS 2 | `FRH0` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Bucureşti-Ilfov][guest_nights-1] | Romania / NUTS 2 | `RO32` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Budapest][guest_nights-1] | Hungary / NUTS 2 | `HU11` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Burgenland][guest_nights-1] | Austria / NUTS 2 | `AT11` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Calabria][guest_nights-1] | Italy / NUTS 2 | `ITF6` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Campania][guest_nights-1] | Italy / NUTS 2 | `ITF3` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Cantabria][guest_nights-1] | Spain / NUTS 2 | `ES13` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Castilla y León][guest_nights-1] | Spain / NUTS 2 | `ES41` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Castilla-La Mancha][guest_nights-1] | Spain / NUTS 2 | `ES42` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Cataluña][guest_nights-1] | Spain / NUTS 2 | `ES51` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Centre — Val de Loire][guest_nights-1] | France / NUTS 2 | `FRB0` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Centru][guest_nights-1] | Romania / NUTS 2 | `RO12` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Champagne-Ardenne][guest_nights-1] | France / NUTS 2 | `FRF2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Chemnitz][guest_nights-1] | Germany / NUTS 2 | `DED4` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Ciudad de Ceuta][guest_nights-1] | Spain / NUTS 2 | `ES63` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Ciudad de Melilla][guest_nights-1] | Spain / NUTS 2 | `ES64` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Comunidad Foral de Navarra][guest_nights-1] | Spain / NUTS 2 | `ES22` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Comunidad de Madrid][guest_nights-1] | Spain / NUTS 2 | `ES30` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Comunitat Valenciana][guest_nights-1] | Spain / NUTS 2 | `ES52` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Corse][guest_nights-1] | France / NUTS 2 | `FRM0` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Crna Gora][guest_nights-1] | Montenegro / NUTS 2 | `ME00` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Darmstadt][guest_nights-1] | Germany / NUTS 2 | `DE71` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Detmold][guest_nights-1] | Germany / NUTS 2 | `DEA4` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Dolnośląskie][guest_nights-1] | Poland / NUTS 2 | `PL51` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Drenthe][guest_nights-1] | Netherlands / NUTS 2 | `NL13` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Dresden][guest_nights-1] | Germany / NUTS 2 | `DED2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Dytiki Elláda][guest_nights-1] | Greece / NUTS 2 | `EL63` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Dytiki Makedonia][guest_nights-1] | Greece / NUTS 2 | `EL53` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Dél-Alföld][guest_nights-1] | Hungary / NUTS 2 | `HU33` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Dél-Dunántúl][guest_nights-1] | Hungary / NUTS 2 | `HU23` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Düsseldorf][guest_nights-1] | Germany / NUTS 2 | `DEA1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Eastern and Midland][guest_nights-1] | Ireland / NUTS 2 | `IE06` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Eesti][guest_nights-1] | Estonia / NUTS 2 | `EE00` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Emilia-Romagna][guest_nights-1] | Italy / NUTS 2 | `ITH5` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Espace Mittelland][guest_nights-1] | Switzerland / NUTS 2 | `CH02` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Etelä-Suomi][guest_nights-1] | Finland / NUTS 2 | `FI1C` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Extremadura][guest_nights-1] | Spain / NUTS 2 | `ES43` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Flevoland][guest_nights-1] | Netherlands / NUTS 2 | `NL23` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Franche-Comté][guest_nights-1] | France / NUTS 2 | `FRC2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Freiburg][guest_nights-1] | Germany / NUTS 2 | `DE13` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Friesland (NL)][guest_nights-1] | Netherlands / NUTS 2 | `NL12` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Friuli-Venezia Giulia][guest_nights-1] | Italy / NUTS 2 | `ITH4` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Galicia][guest_nights-1] | Spain / NUTS 2 | `ES11` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Gelderland][guest_nights-1] | Netherlands / NUTS 2 | `NL22` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Gießen][guest_nights-1] | Germany / NUTS 2 | `DE72` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Grad Zagreb][guest_nights-1] | Croatia / NUTS 2 | `HR05` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Groningen][guest_nights-1] | Netherlands / NUTS 2 | `NL11` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Guadeloupe][guest_nights-1] | France / NUTS 2 | `FRY1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Guyane][guest_nights-1] | France / NUTS 2 | `FRY3` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Hamburg][guest_nights-1] | Germany / NUTS 2 | `DE60` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Hannover][guest_nights-1] | Germany / NUTS 2 | `DE92` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Haute-Normandie][guest_nights-1] | France / NUTS 2 | `FRD2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Helsinki-Uusimaa][guest_nights-1] | Finland / NUTS 2 | `FI1B` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Hovedstaden][guest_nights-1] | Denmark / NUTS 2 | `DK01` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Ile de France][guest_nights-1] | France / NUTS 2 | `FR10` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Illes Balears][guest_nights-1] | Spain / NUTS 2 | `ES53` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Innlandet][guest_nights-1] | Norway / NUTS 2 | `NO02` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Ionia Nisia][guest_nights-1] | Greece / NUTS 2 | `EL62` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Ipeiros][guest_nights-1] | Greece / NUTS 2 | `EL54` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Jadranska Hrvatska][guest_nights-1] | Croatia / NUTS 2 | `HR03` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Jihovýchod][guest_nights-1] | Czechia / NUTS 2 | `CZ06` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Jihozápad][guest_nights-1] | Czechia / NUTS 2 | `CZ03` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Jug][guest_nights-1] | Albania / NUTS 2 | `AL03` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Karlsruhe][guest_nights-1] | Germany / NUTS 2 | `DE12` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Kassel][guest_nights-1] | Germany / NUTS 2 | `DE73` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Kentriki Makedonia][guest_nights-1] | Greece / NUTS 2 | `EL52` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Koblenz][guest_nights-1] | Germany / NUTS 2 | `DEB1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Kriti][guest_nights-1] | Greece / NUTS 2 | `EL43` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Kujawsko-pomorskie][guest_nights-1] | Poland / NUTS 2 | `PL61` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Kärnten][guest_nights-1] | Austria / NUTS 2 | `AT21` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Köln][guest_nights-1] | Germany / NUTS 2 | `DEA2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Közép-Dunántúl][guest_nights-1] | Hungary / NUTS 2 | `HU21` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Kýpros][guest_nights-1] | Cyprus / NUTS 2 | `CY00` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [La Rioja][guest_nights-1] | Spain / NUTS 2 | `ES23` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [La Réunion][guest_nights-1] | France / NUTS 2 | `FRY4` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Languedoc-Roussillon][guest_nights-1] | France / NUTS 2 | `FRJ1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Latvija][guest_nights-1] | Latvia / NUTS 2 | `LV00` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Lazio][guest_nights-1] | Italy / NUTS 2 | `ITI4` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Leipzig][guest_nights-1] | Germany / NUTS 2 | `DED5` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Liechtenstein][guest_nights-1] | Liechtenstein / NUTS 2 | `LI00` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Liguria][guest_nights-1] | Italy / NUTS 2 | `ITC3` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Limburg (NL)][guest_nights-1] | Netherlands / NUTS 2 | `NL42` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Limousin][guest_nights-1] | France / NUTS 2 | `FRI2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Lombardia][guest_nights-1] | Italy / NUTS 2 | `ITC4` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Lorraine][guest_nights-1] | France / NUTS 2 | `FRF3` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Lubelskie][guest_nights-1] | Poland / NUTS 2 | `PL81` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Lubuskie][guest_nights-1] | Poland / NUTS 2 | `PL43` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Luxembourg][guest_nights-1] | Luxembourg / NUTS 2 | `LU00` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Länsi-Suomi][guest_nights-1] | Finland / NUTS 2 | `FI19` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Lüneburg][guest_nights-1] | Germany / NUTS 2 | `DE93` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Malta][guest_nights-1] | Malta / NUTS 2 | `MT00` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Marche][guest_nights-1] | Italy / NUTS 2 | `ITI3` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Martinique][guest_nights-1] | France / NUTS 2 | `FRY2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Mayotte][guest_nights-1] | France / NUTS 2 | `FRY5` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Mazowiecki regionalny][guest_nights-1] | Poland / NUTS 2 | `PL92` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Małopolskie][guest_nights-1] | Poland / NUTS 2 | `PL21` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Mecklenburg-Vorpommern][guest_nights-1] | Germany / NUTS 2 | `DE80` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Mellersta Norrland][guest_nights-1] | Sweden / NUTS 2 | `SE32` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Midi-Pyrénées][guest_nights-1] | France / NUTS 2 | `FRJ2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Midtjylland][guest_nights-1] | Denmark / NUTS 2 | `DK04` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Mittelfranken][guest_nights-1] | Germany / NUTS 2 | `DE25` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Molise][guest_nights-1] | Italy / NUTS 2 | `ITF2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Moravskoslezsko][guest_nights-1] | Czechia / NUTS 2 | `CZ08` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Münster][guest_nights-1] | Germany / NUTS 2 | `DEA3` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Niederbayern][guest_nights-1] | Germany / NUTS 2 | `DE22` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Niederösterreich][guest_nights-1] | Austria / NUTS 2 | `AT12` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Noord-Brabant][guest_nights-1] | Netherlands / NUTS 2 | `NL41` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Noord-Holland][guest_nights-1] | Netherlands / NUTS 2 | `NL32` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Nord-Est][guest_nights-1] | Romania / NUTS 2 | `RO21` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Nord-Norge][guest_nights-1] | Norway / NUTS 2 | `NO07` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Nord-Pas de Calais][guest_nights-1] | France / NUTS 2 | `FRE1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Nord-Vest][guest_nights-1] | Romania / NUTS 2 | `RO11` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Nordjylland][guest_nights-1] | Denmark / NUTS 2 | `DK05` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Nordwestschweiz][guest_nights-1] | Switzerland / NUTS 2 | `CH03` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Norra Mellansverige][guest_nights-1] | Sweden / NUTS 2 | `SE31` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Norte][guest_nights-1] | Portugal / NUTS 2 | `PT11` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Northern and Western][guest_nights-1] | Ireland / NUTS 2 | `IE04` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Notio Aigaio][guest_nights-1] | Greece / NUTS 2 | `EL42` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Nyugat-Dunántúl][guest_nights-1] | Hungary / NUTS 2 | `HU22` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Oberbayern][guest_nights-1] | Germany / NUTS 2 | `DE21` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Oberfranken][guest_nights-1] | Germany / NUTS 2 | `DE24` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Oberpfalz][guest_nights-1] | Germany / NUTS 2 | `DE23` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Oberösterreich][guest_nights-1] | Austria / NUTS 2 | `AT31` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Opolskie][guest_nights-1] | Poland / NUTS 2 | `PL52` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Oslo og Viken][guest_nights-1] | Norway / NUTS 2 | `NO08` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Ostschweiz][guest_nights-1] | Switzerland / NUTS 2 | `CH05` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Overijssel][guest_nights-1] | Netherlands / NUTS 2 | `NL21` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Panonska Hrvatska][guest_nights-1] | Croatia / NUTS 2 | `HR02` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Pays de la Loire][guest_nights-1] | France / NUTS 2 | `FRG0` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [País Vasco][guest_nights-1] | Spain / NUTS 2 | `ES21` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Peloponnisos][guest_nights-1] | Greece / NUTS 2 | `EL65` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Pest][guest_nights-1] | Hungary / NUTS 2 | `HU12` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Picardie][guest_nights-1] | France / NUTS 2 | `FRE2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Piemonte][guest_nights-1] | Italy / NUTS 2 | `ITC1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Podkarpackie][guest_nights-1] | Poland / NUTS 2 | `PL82` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Podlaskie][guest_nights-1] | Poland / NUTS 2 | `PL84` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Pohjois- ja Itä-Suomi][guest_nights-1] | Finland / NUTS 2 | `FI1D` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Poitou-Charentes][guest_nights-1] | France / NUTS 2 | `FRI3` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Pomorskie][guest_nights-1] | Poland / NUTS 2 | `PL63` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Praha][guest_nights-1] | Czechia / NUTS 2 | `CZ01` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Principado de Asturias][guest_nights-1] | Spain / NUTS 2 | `ES12` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Prov. Antwerpen][guest_nights-1] | Belgium / NUTS 2 | `BE21` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Prov. Brabant wallon][guest_nights-1] | Belgium / NUTS 2 | `BE31` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Prov. Hainaut][guest_nights-1] | Belgium / NUTS 2 | `BE32` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Prov. Limburg (BE)][guest_nights-1] | Belgium / NUTS 2 | `BE22` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Prov. Liège][guest_nights-1] | Belgium / NUTS 2 | `BE33` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Prov. Luxembourg (BE)][guest_nights-1] | Belgium / NUTS 2 | `BE34` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Prov. Namur][guest_nights-1] | Belgium / NUTS 2 | `BE35` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Prov. Oost-Vlaanderen][guest_nights-1] | Belgium / NUTS 2 | `BE23` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Prov. Vlaams-Brabant][guest_nights-1] | Belgium / NUTS 2 | `BE24` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Prov. West-Vlaanderen][guest_nights-1] | Belgium / NUTS 2 | `BE25` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Provence-Alpes-Côte d’Azur][guest_nights-1] | France / NUTS 2 | `FRL0` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Provincia Autonoma di Bolzano/Bozen][guest_nights-1] | Italy / NUTS 2 | `ITH1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Provincia Autonoma di Trento][guest_nights-1] | Italy / NUTS 2 | `ITH2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Puglia][guest_nights-1] | Italy / NUTS 2 | `ITF4` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Qender][guest_nights-1] | Albania / NUTS 2 | `AL02` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Region Juzne i Istocne Srbije][guest_nights-1] | Serbia / NUTS 2 | `RS22` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Region Sumadije i Zapadne Srbije][guest_nights-1] | Serbia / NUTS 2 | `RS21` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Region Vojvodine][guest_nights-1] | Serbia / NUTS 2 | `RS12` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Região Autónoma da Madeira][guest_nights-1] | Portugal / NUTS 2 | `PT30` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Região Autónoma dos Açores][guest_nights-1] | Portugal / NUTS 2 | `PT20` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Región de Murcia][guest_nights-1] | Spain / NUTS 2 | `ES62` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Rheinhessen-Pfalz][guest_nights-1] | Germany / NUTS 2 | `DEB3` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Rhône-Alpes][guest_nights-1] | France / NUTS 2 | `FRK2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Région de Bruxelles-Capitale/Brussels Hoofdstedelijk Gewest][guest_nights-1] | Belgium / NUTS 2 | `BE10` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Région lémanique][guest_nights-1] | Switzerland / NUTS 2 | `CH01` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Saarland][guest_nights-1] | Germany / NUTS 2 | `DEC0` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Sachsen-Anhalt][guest_nights-1] | Germany / NUTS 2 | `DEE0` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Salzburg][guest_nights-1] | Austria / NUTS 2 | `AT32` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Sardegna][guest_nights-1] | Italy / NUTS 2 | `ITG2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Schleswig-Holstein][guest_nights-1] | Germany / NUTS 2 | `DEF0` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Schwaben][guest_nights-1] | Germany / NUTS 2 | `DE27` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Severen tsentralen][guest_nights-1] | Bulgaria / NUTS 2 | `BG32` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Severna Makedonija][guest_nights-1] | North Macedonia / NUTS 2 | `MK00` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Severoiztochen][guest_nights-1] | Bulgaria / NUTS 2 | `BG33` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Severovýchod][guest_nights-1] | Czechia / NUTS 2 | `CZ05` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Severozapaden][guest_nights-1] | Bulgaria / NUTS 2 | `BG31` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Severozápad][guest_nights-1] | Czechia / NUTS 2 | `CZ04` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Sicilia][guest_nights-1] | Italy / NUTS 2 | `ITG1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Sjeverna Hrvatska][guest_nights-1] | Croatia / NUTS 2 | `HR06` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Sjælland][guest_nights-1] | Denmark / NUTS 2 | `DK02` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Småland med öarna][guest_nights-1] | Sweden / NUTS 2 | `SE21` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Sostinės regionas][guest_nights-1] | Lithuania / NUTS 2 | `LT01` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Southern][guest_nights-1] | Ireland / NUTS 2 | `IE05` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Steiermark][guest_nights-1] | Austria / NUTS 2 | `AT22` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Sterea Elláda][guest_nights-1] | Greece / NUTS 2 | `EL64` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Stockholm][guest_nights-1] | Sweden / NUTS 2 | `SE11` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Stredné Slovensko][guest_nights-1] | Slovakia / NUTS 2 | `SK03` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Stuttgart][guest_nights-1] | Germany / NUTS 2 | `DE11` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Střední Morava][guest_nights-1] | Czechia / NUTS 2 | `CZ07` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Střední Čechy][guest_nights-1] | Czechia / NUTS 2 | `CZ02` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Sud-Est][guest_nights-1] | Romania / NUTS 2 | `RO22` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Sud-Muntenia][guest_nights-1] | Romania / NUTS 2 | `RO31` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Sud-Vest Oltenia][guest_nights-1] | Romania / NUTS 2 | `RO41` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Svalbard og Jan Mayen][guest_nights-1] | Norway / NUTS 2 | `NO0B` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Syddanmark][guest_nights-1] | Denmark / NUTS 2 | `DK03` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Sydsverige][guest_nights-1] | Sweden / NUTS 2 | `SE22` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Thessalia][guest_nights-1] | Greece / NUTS 2 | `EL61` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Thüringen][guest_nights-1] | Germany / NUTS 2 | `DEG0` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Ticino][guest_nights-1] | Switzerland / NUTS 2 | `CH07` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Tirol][guest_nights-1] | Austria / NUTS 2 | `AT33` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Toscana][guest_nights-1] | Italy / NUTS 2 | `ITI1` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Trier][guest_nights-1] | Germany / NUTS 2 | `DEB2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Trøndelag][guest_nights-1] | Norway / NUTS 2 | `NO06` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Tübingen][guest_nights-1] | Germany / NUTS 2 | `DE14` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Umbria][guest_nights-1] | Italy / NUTS 2 | `ITI2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Unterfranken][guest_nights-1] | Germany / NUTS 2 | `DE26` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Utrecht (NUTS 2021)][guest_nights-1] | Netherlands / NUTS 2 | `NL31` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Valle d’Aosta/Vallée d’Aoste][guest_nights-1] | Italy / NUTS 2 | `ITC2` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Veneto][guest_nights-1] | Italy / NUTS 2 | `ITH3` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Veri][guest_nights-1] | Albania / NUTS 2 | `AL01` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Vest][guest_nights-1] | Romania / NUTS 2 | `RO42` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Vestlandet][guest_nights-1] | Norway / NUTS 2 | `NO0A` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Vidurio ir vakarų Lietuvos regionas][guest_nights-1] | Lithuania / NUTS 2 | `LT02` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Vorarlberg][guest_nights-1] | Austria / NUTS 2 | `AT34` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Voreio Aigaio][guest_nights-1] | Greece / NUTS 2 | `EL41` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Vzhodna Slovenija][guest_nights-1] | Slovenia / NUTS 2 | `SI03` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Västsverige][guest_nights-1] | Sweden / NUTS 2 | `SE23` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Východné Slovensko][guest_nights-1] | Slovakia / NUTS 2 | `SK04` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Warmińsko-mazurskie][guest_nights-1] | Poland / NUTS 2 | `PL62` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Warszawski stołeczny][guest_nights-1] | Poland / NUTS 2 | `PL91` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Weser-Ems][guest_nights-1] | Germany / NUTS 2 | `DE94` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Wielkopolskie][guest_nights-1] | Poland / NUTS 2 | `PL41` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Wien][guest_nights-1] | Austria / NUTS 2 | `AT13` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Yugoiztochen][guest_nights-1] | Bulgaria / NUTS 2 | `BG34` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Yugozapaden][guest_nights-1] | Bulgaria / NUTS 2 | `BG41` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Yuzhen tsentralen][guest_nights-1] | Bulgaria / NUTS 2 | `BG42` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Zachodniopomorskie][guest_nights-1] | Poland / NUTS 2 | `PL42` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Zahodna Slovenija][guest_nights-1] | Slovenia / NUTS 2 | `SI04` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Zeeland][guest_nights-1] | Netherlands / NUTS 2 | `NL34` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Zentralschweiz][guest_nights-1] | Switzerland / NUTS 2 | `CH06` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Zuid-Holland (NUTS 2021)][guest_nights-1] | Netherlands / NUTS 2 | `NL33` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Západné Slovensko][guest_nights-1] | Slovakia / NUTS 2 | `SK02` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Zürich][guest_nights-1] | Switzerland / NUTS 2 | `CH04` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Åland][guest_nights-1] | Finland / NUTS 2 | `FI20` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Észak-Alföld][guest_nights-1] | Hungary / NUTS 2 | `HU32` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Észak-Magyarország][guest_nights-1] | Hungary / NUTS 2 | `HU31` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Ísland][guest_nights-1] | Iceland / NUTS 2 | `IS00` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Östra Mellansverige][guest_nights-1] | Sweden / NUTS 2 | `SE12` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Övre Norrland][guest_nights-1] | Sweden / NUTS 2 | `SE33` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Łódzkie][guest_nights-1] | Poland / NUTS 2 | `PL71` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Śląskie][guest_nights-1] | Poland / NUTS 2 | `PL22` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+| [Świętokrzyskie][guest_nights-1] | Poland / NUTS 2 | `PL72` | Eurostat / European Union / tour_occ_nin2m / All guests, commercial lodging. NUTS 2 region. Compare the same month across years. |
+
+[guest_nights-0]: <https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nim/default/table?lang=en>
+[guest_nights-1]: <https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2m/default/table?lang=en>
 
 ## HARBOR BASIN
 
@@ -5604,6 +10255,460 @@ Track life expectancy at birth, infant and child mortality and health spending b
 | [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
 | [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
 | [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## HOME HEATING
+
+Compare the shares of people unable to heat their homes adequately by income group
+
+**ARCHIVE · 37 choices** · `kind = "home_heating"` · `place = "PT"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/sdg_07_60/default/table?lang=en>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Portugal | Europe / PT | `PT` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Albania | Europe / AL | `AL` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Austria | Europe / AT | `AT` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Belgium | Europe / BE | `BE` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Bulgaria | Europe / BG | `BG` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Croatia | Europe / HR | `HR` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Cyprus | Europe / CY | `CY` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Czechia | Europe / CZ | `CZ` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Denmark | Europe / DK | `DK` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Estonia | Europe / EE | `EE` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| European Union (EU6-1958, EU9-1973, EU10-1981, EU12-1986, EU15-1995, EU25-2004, EU27-2007, EU28-2013, EU27-2020) | Europe / EU | `EU` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Finland | Europe / FI | `FI` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| France | Europe / FR | `FR` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Germany | Europe / DE | `DE` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Greece | Europe / EL | `EL` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Hungary | Europe / HU | `HU` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Iceland | Europe / IS | `IS` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Ireland | Europe / IE | `IE` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Italy | Europe / IT | `IT` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Latvia | Europe / LV | `LV` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Lithuania | Europe / LT | `LT` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Luxembourg | Europe / LU | `LU` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Malta | Europe / MT | `MT` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Montenegro | Europe / ME | `ME` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Netherlands | Europe / NL | `NL` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| North Macedonia | Europe / MK | `MK` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Norway | Europe / NO | `NO` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Poland | Europe / PL | `PL` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Romania | Europe / RO | `RO` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Serbia | Europe / RS | `RS` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Slovakia | Europe / SK | `SK` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Slovenia | Europe / SI | `SI` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Spain | Europe / ES | `ES` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Sweden | Europe / SE | `SE` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Switzerland | Europe / CH | `CH` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| Türkiye | Europe / TR | `TR` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+| United Kingdom | Europe / UK | `UK` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
+
+## INCOME & RESERVES
+
+Compare national income, reserve cover, external debt service and development assistance
+
+**ARCHIVE · 207 choices** · `kind = "income_finance"` · `place = "IDN"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/NY.GNP.PCAP.CD>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Aruba | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bermuda | North America | `BMU` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Cayman Islands | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cuba | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| Curacao | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominica | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Eritrea | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Faroe Islands | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| French Polynesia | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Greenland | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Isle of Man | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kosovo | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Liechtenstein | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Macao SAR, China | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Caledonia | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Puerto Rico (US) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| San Marino | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Sint Maarten (Dutch part) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Turks and Caicos Islands | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## INCOME SHARES
+
+Explore survey income shares by fifth, the Gini index and the international poverty line
+
+**ARCHIVE · 171 choices** · `kind = "income_shares"` · `place = "BRA"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/SI.POV.GINI>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kosovo | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
 
 ## INTERNATIONAL TOURISM
 
@@ -6110,6 +11215,72 @@ One-minute USGS magnetic field observations in groups of three, with vector path
 | Fredericksburg / Stennis / San Juan | Virginia to Puerto Rico, US | `eastern` | FRD BSL SJG / USGS 1-min XYZ / May 10-11, 2024 demo |
 | Shumagin / Honolulu / Guam | Pacific islands, US | `pacific-islands` | SHU HON GUA / USGS 1-min XYZ / May 10-11, 2024 demo lacks HON |
 
+## MATERIAL CYCLES
+
+Trace circular material use alongside municipal recycling with each denominator kept separate
+
+**ARCHIVE · 32 choices** · `kind = "material_cycles"` · `place = "NL"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/sdg_12_41/default/table?lang=en>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Netherlands | Europe / NL | `NL` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Austria | Europe / AT | `AT` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Belgium | Europe / BE | `BE` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Bosnia and Herzegovina | Europe / BA | `BA` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Bulgaria | Europe / BG | `BG` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Croatia | Europe / HR | `HR` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Cyprus | Europe / CY | `CY` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Czechia | Europe / CZ | `CZ` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Denmark | Europe / DK | `DK` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Estonia | Europe / EE | `EE` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Finland | Europe / FI | `FI` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| France | Europe / FR | `FR` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Germany | Europe / DE | `DE` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Greece | Europe / EL | `EL` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Hungary | Europe / HU | `HU` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Iceland | Europe / IS | `IS` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Ireland | Europe / IE | `IE` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Italy | Europe / IT | `IT` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Latvia | Europe / LV | `LV` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Lithuania | Europe / LT | `LT` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Luxembourg | Europe / LU | `LU` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Malta | Europe / MT | `MT` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Norway | Europe / NO | `NO` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Poland | Europe / PL | `PL` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Portugal | Europe / PT | `PT` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Romania | Europe / RO | `RO` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Serbia | Europe / RS | `RS` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Slovakia | Europe / SK | `SK` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Slovenia | Europe / SI | `SI` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Spain | Europe / ES | `ES` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Sweden | Europe / SE | `SE` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+| Switzerland | Europe / CH | `CH` | Eurostat / European Union / sdg_12_41, sdg_11_60 / Secondary materials as a share of material use vs recycled share of municipal waste. Different denominators. |
+
+## MERGER WAVES
+
+Compare the frequency sweep in two detectors during ten binary black hole mergers
+
+**ARCHIVE · 10 choices** · `kind = "merger_waves"` · `place = "GW150914-v3"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [GW150914](<https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/>) | Binary black hole / GWTC-1 | `GW150914-v3` | LIGO / GWOSC / GPS 1126259462.4 / Filtered detector data and noise. Relative to catalog GPS. 35-350 Hz, whitened against each detector's off-event spectrum. |
+| [GW151012](<https://gwosc.org/eventapi/html/GWTC-1-confident/GW151012/v3/>) | Binary black hole / GWTC-1 | `GW151012-v3` | LIGO / GWOSC / GPS 1128678900.4 / Filtered detector data and noise. Relative to catalog GPS. 35-350 Hz, whitened against each detector's off-event spectrum. |
+| [GW151226](<https://gwosc.org/eventapi/html/GWTC-1-confident/GW151226/v2/>) | Binary black hole / GWTC-1 | `GW151226-v2` | LIGO / GWOSC / GPS 1135136350.6 / Filtered detector data and noise. Relative to catalog GPS. 35-350 Hz, whitened against each detector's off-event spectrum. |
+| [GW170104](<https://gwosc.org/eventapi/html/GWTC-1-confident/GW170104/v2/>) | Binary black hole / GWTC-1 | `GW170104-v2` | LIGO / GWOSC / GPS 1167559936.6 / Filtered detector data and noise. Relative to catalog GPS. 35-350 Hz, whitened against each detector's off-event spectrum. |
+| [GW170608](<https://gwosc.org/eventapi/html/GWTC-1-confident/GW170608/v3/>) | Binary black hole / GWTC-1 | `GW170608-v3` | LIGO / GWOSC / GPS 1180922494.5 / Filtered detector data and noise. Relative to catalog GPS. 35-350 Hz, whitened against each detector's off-event spectrum. |
+| [GW170729](<https://gwosc.org/eventapi/html/GWTC-1-confident/GW170729/v1/>) | Binary black hole / GWTC-1 | `GW170729-v1` | LIGO / GWOSC / GPS 1185389807.3 / Filtered detector data and noise. Relative to catalog GPS. 35-350 Hz, whitened against each detector's off-event spectrum. |
+| [GW170809](<https://gwosc.org/eventapi/html/GWTC-1-confident/GW170809/v1/>) | Binary black hole / GWTC-1 | `GW170809-v1` | LIGO / GWOSC / GPS 1186302519.8 / Filtered detector data and noise. Relative to catalog GPS. 35-350 Hz, whitened against each detector's off-event spectrum. |
+| [GW170814](<https://gwosc.org/eventapi/html/GWTC-1-confident/GW170814/v3/>) | Binary black hole / GWTC-1 | `GW170814-v3` | LIGO / GWOSC / GPS 1186741861.5 / Filtered detector data and noise. Relative to catalog GPS. 35-350 Hz, whitened against each detector's off-event spectrum. |
+| [GW170818](<https://gwosc.org/eventapi/html/GWTC-1-confident/GW170818/v1/>) | Binary black hole / GWTC-1 | `GW170818-v1` | LIGO / GWOSC / GPS 1187058327.1 / Filtered detector data and noise. Relative to catalog GPS. 35-350 Hz, whitened against each detector's off-event spectrum. |
+| [GW170823](<https://gwosc.org/eventapi/html/GWTC-1-confident/GW170823/v1/>) | Binary black hole / GWTC-1 | `GW170823-v1` | LIGO / GWOSC / GPS 1187529256.5 / Filtered detector data and noise. Relative to catalog GPS. 35-350 Hz, whitened against each detector's off-event spectrum. |
+
 ## MIGRATION SEASONS
 
 Compare two days of bird density and radar coverage at five European stations
@@ -6412,6 +11583,211 @@ Aloft bird migration profiles from European weather radars on two nights in Octo
 | Memmingen | Germany | `demem` | Density and movement / 2-3 and 4-5 Oct 2016 |
 | Feldberg | Germany | `defbg` | Density and movement / 2-3 and 4-5 Oct 2016 |
 
+## NUTRITION
+
+Compare food insecurity and nutrition indicators using their published population groups
+
+**ARCHIVE · 192 choices** · `kind = "nutrition"` · `place = "BGD"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cuba | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominica | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Eritrea | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| French Polynesia | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Dem. People's Rep. | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Caledonia | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Turks and Caicos Islands | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
 ## OCEAN CARGO RADAR
 
 Live commercial AIS in Norway and Finland, plus recorded US coastal and Great Lakes vessel traffic
@@ -6533,6 +11909,481 @@ NOAA Global Drifter Program regional tracks, a 3D ocean globe and velocity roses
 | Marshall Islands | North Pacific | `marshalls` | NOAA SBD / four nearest tracks within 1200 km |
 | Emperor Seamounts | North Pacific | `emperors` | NOAA SBD / four nearest tracks within 1200 km |
 
+## OCEAN PRODUCTION
+
+Trace primary production, temperature and salinity through the water column on Bermuda cruises
+
+**ARCHIVE · 462 choices** · `kind = "ocean_production"` · `place = "bats-10434-11"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://doi.org/10.26008/1912/bco-dmo.893182.8>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| 2025-12-13 / 10434 | Bermuda / Sargasso Sea | `bats-10434-11` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2025-11-13 / 10433 | Bermuda / Sargasso Sea | `bats-10433-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2025-10-14 / 10432 | Bermuda / Sargasso Sea | `bats-10432-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2025-09-27 / 10431 | Bermuda / Sargasso Sea | `bats-10431-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2025-08-12 / 10430 | Bermuda / Sargasso Sea | `bats-10430-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2025-07-13 / 10429 | Bermuda / Sargasso Sea | `bats-10429-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2025-06-03 / 10428 | Bermuda / Sargasso Sea | `bats-10428-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2025-05-04 / 10427 | Bermuda / Sargasso Sea | `bats-10427-3` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2025-04-04 / 10426 | Bermuda / Sargasso Sea | `bats-10426-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2025-01-17 / 10423 | Bermuda / Sargasso Sea | `bats-10423-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-12-16 / 10422 | Bermuda / Sargasso Sea | `bats-10422-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-11-22 / 10421 | Bermuda / Sargasso Sea | `bats-10421-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-10-15 / 10420 | Bermuda / Sargasso Sea | `bats-10420-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-09-13 / 10419 | Bermuda / Sargasso Sea | `bats-10419-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-08-21 / 10418 | Bermuda / Sargasso Sea | `bats-10418-13` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-07-18 / 10417 | Bermuda / Sargasso Sea | `bats-10417-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-06-10 / 10416 | Bermuda / Sargasso Sea | `bats-10416-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-04-26 / 20415 | Bermuda / Sargasso Sea | `bats-20415-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-04-17 / 10415 | Bermuda / Sargasso Sea | `bats-10415-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-03-26 / 20414 | Bermuda / Sargasso Sea | `bats-20414-1` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-03-13 / 10414 | Bermuda / Sargasso Sea | `bats-10414-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-02-28 / 20413 | Bermuda / Sargasso Sea | `bats-20413-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-02-16 / 10413 | Bermuda / Sargasso Sea | `bats-10413-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2024-01-18 / 10412 | Bermuda / Sargasso Sea | `bats-10412-13` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2023-12-13 / 10411 | Bermuda / Sargasso Sea | `bats-10411-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2023-11-21 / 10410 | Bermuda / Sargasso Sea | `bats-10410-12` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2023-10-18 / 10409 | Bermuda / Sargasso Sea | `bats-10409-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2023-09-21 / 10408 | Bermuda / Sargasso Sea | `bats-10408-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2023-08-16 / 10407 | Bermuda / Sargasso Sea | `bats-10407-12` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2023-07-28 / 10406 | Bermuda / Sargasso Sea | `bats-10406-11` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2023-06-22 / 10405 | Bermuda / Sargasso Sea | `bats-10405-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2023-05-13 / 10404 | Bermuda / Sargasso Sea | `bats-10404-11` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2023-04-15 / 10403 | Bermuda / Sargasso Sea | `bats-10403-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2023-03-20 / 10402 | Bermuda / Sargasso Sea | `bats-10402-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2023-02-05 / 10401 | Bermuda / Sargasso Sea | `bats-10401-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2023-01-12 / 10400 | Bermuda / Sargasso Sea | `bats-10400-11` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2022-12-16 / 10399 | Bermuda / Sargasso Sea | `bats-10399-19` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2022-11-25 / 10398 | Bermuda / Sargasso Sea | `bats-10398-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2022-09-17 / 10396 | Bermuda / Sargasso Sea | `bats-10396-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2022-08-14 / 10395 | Bermuda / Sargasso Sea | `bats-10395-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2022-07-15 / 10394 | Bermuda / Sargasso Sea | `bats-10394-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2022-06-29 / 10393 | Bermuda / Sargasso Sea | `bats-10393-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2022-05-24 / 10392 | Bermuda / Sargasso Sea | `bats-10392-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2022-05-02 / 10391 | Bermuda / Sargasso Sea | `bats-10391-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2022-04-07 / 20390 | Bermuda / Sargasso Sea | `bats-20390-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2022-01-13 / 10389 | Bermuda / Sargasso Sea | `bats-10389-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2021-12-14 / 10388 | Bermuda / Sargasso Sea | `bats-10388-19` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2021-11-18 / 10387 | Bermuda / Sargasso Sea | `bats-10387-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2021-10-06 / 10386 | Bermuda / Sargasso Sea | `bats-10386-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2021-09-13 / 10385 | Bermuda / Sargasso Sea | `bats-10385-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2021-08-20 / 10384 | Bermuda / Sargasso Sea | `bats-10384-13` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2021-07-10 / 10383 | Bermuda / Sargasso Sea | `bats-10383-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2021-06-16 / 10382 | Bermuda / Sargasso Sea | `bats-10382-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2021-05-14 / 10381 | Bermuda / Sargasso Sea | `bats-10381-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2021-04-29 / 20380 | Bermuda / Sargasso Sea | `bats-20380-3` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2021-03-25 / 20379 | Bermuda / Sargasso Sea | `bats-20379-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2021-03-18 / 10379 | Bermuda / Sargasso Sea | `bats-10379-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2021-02-14 / 10378 | Bermuda / Sargasso Sea | `bats-10378-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2020-12-12 / 10376 | Bermuda / Sargasso Sea | `bats-10376-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2020-11-19 / 10375 | Bermuda / Sargasso Sea | `bats-10375-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2020-10-26 / 10374 | Bermuda / Sargasso Sea | `bats-10374-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2020-09-24 / 10373 | Bermuda / Sargasso Sea | `bats-10373-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2020-08-18 / 10371 | Bermuda / Sargasso Sea | `bats-10371-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2020-07-30 / 10370 | Bermuda / Sargasso Sea | `bats-10370-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2020-07-09 / 10369 | Bermuda / Sargasso Sea | `bats-10369-11` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2020-01-26 / 10367 | Bermuda / Sargasso Sea | `bats-10367-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2019-12-12 / 10366 | Bermuda / Sargasso Sea | `bats-10366-14` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2019-11-19 / 10365 | Bermuda / Sargasso Sea | `bats-10365-12` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2019-10-23 / 10364 | Bermuda / Sargasso Sea | `bats-10364-14` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2019-09-10 / 10363 | Bermuda / Sargasso Sea | `bats-10363-15` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2019-08-19 / 10362 | Bermuda / Sargasso Sea | `bats-10362-12` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2019-07-17 / 10361 | Bermuda / Sargasso Sea | `bats-10361-15` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2019-06-08 / 10360 | Bermuda / Sargasso Sea | `bats-10360-12` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2019-04-22 / 20358 | Bermuda / Sargasso Sea | `bats-20358-3` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2019-04-11 / 10358 | Bermuda / Sargasso Sea | `bats-10358-17` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2018-12-15 / 10354 | Bermuda / Sargasso Sea | `bats-10354-13` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2018-09-12 / 10351 | Bermuda / Sargasso Sea | `bats-10351-11` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2018-08-14 / 10350 | Bermuda / Sargasso Sea | `bats-10350-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2018-07-21 / 10349 | Bermuda / Sargasso Sea | `bats-10349-16` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2018-06-15 / 10348 | Bermuda / Sargasso Sea | `bats-10348-12` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2018-05-24 / 10347 | Bermuda / Sargasso Sea | `bats-10347-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2018-04-26 / 20346 | Bermuda / Sargasso Sea | `bats-20346-12` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2018-04-14 / 10346 | Bermuda / Sargasso Sea | `bats-10346-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2018-02-11 / 10344 | Bermuda / Sargasso Sea | `bats-10344-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2017-12-13 / 10342 | Bermuda / Sargasso Sea | `bats-10342-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2017-11-18 / 10341 | Bermuda / Sargasso Sea | `bats-10341-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2017-10-18 / 10340 | Bermuda / Sargasso Sea | `bats-10340-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2017-08-16 / 10338 | Bermuda / Sargasso Sea | `bats-10338-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2017-07-19 / 10337 | Bermuda / Sargasso Sea | `bats-10337-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2017-06-14 / 10336 | Bermuda / Sargasso Sea | `bats-10336-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2017-05-30 / 20335 | Bermuda / Sargasso Sea | `bats-20335-1` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2017-05-10 / 10335 | Bermuda / Sargasso Sea | `bats-10335-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2017-04-10 / 10334 | Bermuda / Sargasso Sea | `bats-10334-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2017-02-19 / 10333 | Bermuda / Sargasso Sea | `bats-10333-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2017-01-07 / 10332 | Bermuda / Sargasso Sea | `bats-10332-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2016-12-14 / 10331 | Bermuda / Sargasso Sea | `bats-10331-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2016-11-20 / 10330 | Bermuda / Sargasso Sea | `bats-10330-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2016-10-19 / 10329 | Bermuda / Sargasso Sea | `bats-10329-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2016-09-21 / 10328 | Bermuda / Sargasso Sea | `bats-10328-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2016-08-19 / 10327 | Bermuda / Sargasso Sea | `bats-10327-12` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2016-07-23 / 10326 | Bermuda / Sargasso Sea | `bats-10326-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2016-06-15 / 10325 | Bermuda / Sargasso Sea | `bats-10325-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2016-05-05 / 10324 | Bermuda / Sargasso Sea | `bats-10324-16` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2016-04-16 / 10323 | Bermuda / Sargasso Sea | `bats-10323-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2016-03-24 / 10322 | Bermuda / Sargasso Sea | `bats-10322-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2016-03-09 / 10321 | Bermuda / Sargasso Sea | `bats-10321-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2015-12-13 / 10320 | Bermuda / Sargasso Sea | `bats-10320-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2015-11-29 / 10319 | Bermuda / Sargasso Sea | `bats-10319-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2015-09-13 / 10318 | Bermuda / Sargasso Sea | `bats-10318-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2015-08-20 / 10317 | Bermuda / Sargasso Sea | `bats-10317-14` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2015-07-17 / 10316 | Bermuda / Sargasso Sea | `bats-10316-10` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2015-06-24 / 10315 | Bermuda / Sargasso Sea | `bats-10315-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2015-05-13 / 10314 | Bermuda / Sargasso Sea | `bats-10314-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2015-04-24 / 20313 | Bermuda / Sargasso Sea | `bats-20313-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2015-04-09 / 10313 | Bermuda / Sargasso Sea | `bats-10313-3` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2015-03-13 / 10312 | Bermuda / Sargasso Sea | `bats-10312-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2015-02-20 / 20311 | Bermuda / Sargasso Sea | `bats-20311-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2015-02-04 / 10311 | Bermuda / Sargasso Sea | `bats-10311-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2014-12-11 / 10310 | Bermuda / Sargasso Sea | `bats-10310-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2014-11-21 / 10309 | Bermuda / Sargasso Sea | `bats-10309-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2014-10-29 / 10308 | Bermuda / Sargasso Sea | `bats-10308-15` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2014-09-14 / 10307 | Bermuda / Sargasso Sea | `bats-10307-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2014-08-22 / 10306 | Bermuda / Sargasso Sea | `bats-10306-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2014-07-11 / 10305 | Bermuda / Sargasso Sea | `bats-10305-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2014-06-13 / 10304 | Bermuda / Sargasso Sea | `bats-10304-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2014-04-30 / 10303 | Bermuda / Sargasso Sea | `bats-10303-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2014-03-06 / 10301 | Bermuda / Sargasso Sea | `bats-10301-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2013-12-10 / 10300 | Bermuda / Sargasso Sea | `bats-10300-3` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2013-11-15 / 10299 | Bermuda / Sargasso Sea | `bats-10299-3` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2013-10-20 / 10298 | Bermuda / Sargasso Sea | `bats-10298-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2013-09-18 / 10297 | Bermuda / Sargasso Sea | `bats-10297-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2013-08-03 / 10296 | Bermuda / Sargasso Sea | `bats-10296-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2013-07-06 / 10295 | Bermuda / Sargasso Sea | `bats-10295-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2013-06-16 / 10294 | Bermuda / Sargasso Sea | `bats-10294-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2013-04-24 / 20292 | Bermuda / Sargasso Sea | `bats-20292-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2013-04-07 / 10292 | Bermuda / Sargasso Sea | `bats-10292-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2013-02-26 / 20290 | Bermuda / Sargasso Sea | `bats-20290-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2013-02-13 / 10290 | Bermuda / Sargasso Sea | `bats-10290-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2013-01-23 / 10289 | Bermuda / Sargasso Sea | `bats-10289-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-12-12 / 10288 | Bermuda / Sargasso Sea | `bats-10288-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-11-15 / 10287 | Bermuda / Sargasso Sea | `bats-10287-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-10-20 / 10286 | Bermuda / Sargasso Sea | `bats-10286-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-09-13 / 10285 | Bermuda / Sargasso Sea | `bats-10285-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-08-21 / 10284 | Bermuda / Sargasso Sea | `bats-10284-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-07-13 / 10283 | Bermuda / Sargasso Sea | `bats-10283-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-06-19 / 10282 | Bermuda / Sargasso Sea | `bats-10282-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-05-20 / 10281 | Bermuda / Sargasso Sea | `bats-10281-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-04-26 / 20280 | Bermuda / Sargasso Sea | `bats-20280-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-04-12 / 10280 | Bermuda / Sargasso Sea | `bats-10280-3` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-03-29 / 20279 | Bermuda / Sargasso Sea | `bats-20279-1` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-03-09 / 10279 | Bermuda / Sargasso Sea | `bats-10279-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-02-10 / 10278 | Bermuda / Sargasso Sea | `bats-10278-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2012-01-30 / 10277 | Bermuda / Sargasso Sea | `bats-10277-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2011-12-09 / 10276 | Bermuda / Sargasso Sea | `bats-10276-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2011-11-18 / 10275 | Bermuda / Sargasso Sea | `bats-10275-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2011-11-01 / 10274 | Bermuda / Sargasso Sea | `bats-10274-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2011-09-13 / 10273 | Bermuda / Sargasso Sea | `bats-10273-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2011-08-19 / 10272 | Bermuda / Sargasso Sea | `bats-10272-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2011-07-07 / 10271 | Bermuda / Sargasso Sea | `bats-10271-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2011-06-16 / 10270 | Bermuda / Sargasso Sea | `bats-10270-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2011-05-18 / 10269 | Bermuda / Sargasso Sea | `bats-10269-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2011-04-27 / 10268 | Bermuda / Sargasso Sea | `bats-10268-1` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2011-04-07 / 20267 | Bermuda / Sargasso Sea | `bats-20267-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2011-03-27 / 10267 | Bermuda / Sargasso Sea | `bats-10267-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2011-03-06 / 10266 | Bermuda / Sargasso Sea | `bats-10266-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2010-12-09 / 10265 | Bermuda / Sargasso Sea | `bats-10265-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2010-11-11 / 10264 | Bermuda / Sargasso Sea | `bats-10264-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2010-10-07 / 10263 | Bermuda / Sargasso Sea | `bats-10263-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2010-09-06 / 10262 | Bermuda / Sargasso Sea | `bats-10262-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2010-08-21 / 10261 | Bermuda / Sargasso Sea | `bats-10261-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2010-07-24 / 10260 | Bermuda / Sargasso Sea | `bats-10260-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2010-06-23 / 10259 | Bermuda / Sargasso Sea | `bats-10259-11` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2010-05-14 / 10258 | Bermuda / Sargasso Sea | `bats-10258-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2010-04-22 / 10257 | Bermuda / Sargasso Sea | `bats-10257-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2010-04-07 / 20256 | Bermuda / Sargasso Sea | `bats-20256-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2010-03-25 / 10256 | Bermuda / Sargasso Sea | `bats-10256-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2010-02-24 / 10255 | Bermuda / Sargasso Sea | `bats-10255-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2009-12-09 / 10253 | Bermuda / Sargasso Sea | `bats-10253-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2009-11-08 / 10252 | Bermuda / Sargasso Sea | `bats-10252-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2009-10-10 / 10251 | Bermuda / Sargasso Sea | `bats-10251-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2009-09-12 / 10250 | Bermuda / Sargasso Sea | `bats-10250-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2009-08-15 / 10249 | Bermuda / Sargasso Sea | `bats-10249-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2009-07-15 / 10248 | Bermuda / Sargasso Sea | `bats-10248-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2009-06-11 / 10247 | Bermuda / Sargasso Sea | `bats-10247-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2009-05-16 / 10246 | Bermuda / Sargasso Sea | `bats-10246-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2009-04-15 / 10245 | Bermuda / Sargasso Sea | `bats-10245-4` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2009-04-01 / 20245 | Bermuda / Sargasso Sea | `bats-20245-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2009-03-06 / 20244 | Bermuda / Sargasso Sea | `bats-20244-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2009-02-22 / 20243 | Bermuda / Sargasso Sea | `bats-20243-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2009-02-09 / 10243 | Bermuda / Sargasso Sea | `bats-10243-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2008-11-10 / 10241 | Bermuda / Sargasso Sea | `bats-10241-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2008-10-09 / 10240 | Bermuda / Sargasso Sea | `bats-10240-8` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2008-09-12 / 10239 | Bermuda / Sargasso Sea | `bats-10239-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2008-08-14 / 10238 | Bermuda / Sargasso Sea | `bats-10238-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2008-06-22 / 10236 | Bermuda / Sargasso Sea | `bats-10236-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2008-05-30 / 10235 | Bermuda / Sargasso Sea | `bats-10235-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2008-04-15 / 10234 | Bermuda / Sargasso Sea | `bats-10234-3` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2008-03-25 / 20233 | Bermuda / Sargasso Sea | `bats-20233-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2008-03-13 / 10233 | Bermuda / Sargasso Sea | `bats-10233-3` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2008-02-23 / 20232 | Bermuda / Sargasso Sea | `bats-20232-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2008-02-12 / 10232 | Bermuda / Sargasso Sea | `bats-10232-3` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2008-01-17 / 10231 | Bermuda / Sargasso Sea | `bats-10231-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2007-11-14 / 10229 | Bermuda / Sargasso Sea | `bats-10229-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2007-10-06 / 10228 | Bermuda / Sargasso Sea | `bats-10228-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2007-09-08 / 10227 | Bermuda / Sargasso Sea | `bats-10227-9` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2007-06-21 / 10224 | Bermuda / Sargasso Sea | `bats-10224-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2007-04-15 / 10222 | Bermuda / Sargasso Sea | `bats-10222-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2007-04-03 / 20221 | Bermuda / Sargasso Sea | `bats-20221-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2007-03-21 / 10221 | Bermuda / Sargasso Sea | `bats-10221-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2007-03-07 / 20220 | Bermuda / Sargasso Sea | `bats-20220-3` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2007-02-22 / 10220 | Bermuda / Sargasso Sea | `bats-10220-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2007-02-01 / 10219 | Bermuda / Sargasso Sea | `bats-10219-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2006-12-05 / 10218 | Bermuda / Sargasso Sea | `bats-10218-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2006-11-08 / 10217 | Bermuda / Sargasso Sea | `bats-10217-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2006-10-12 / 10216 | Bermuda / Sargasso Sea | `bats-10216-14` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2006-09-06 / 10215 | Bermuda / Sargasso Sea | `bats-10215-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2006-08-09 / 10214 | Bermuda / Sargasso Sea | `bats-10214-7` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2006-07-19 / 10213 | Bermuda / Sargasso Sea | `bats-10213-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2006-06-27 / 10212 | Bermuda / Sargasso Sea | `bats-10212-5` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2006-05-10 / 10211 | Bermuda / Sargasso Sea | `bats-10211-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2006-04-05 / 10210 | Bermuda / Sargasso Sea | `bats-10210-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2006-02-22 / 10209 | Bermuda / Sargasso Sea | `bats-10209-6` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2006-02-08 / 20208 | Bermuda / Sargasso Sea | `bats-20208-2` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2006-01-29 / 10208 | Bermuda / Sargasso Sea | `bats-10208-3` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-12-08 / 10207 | Bermuda / Sargasso Sea | `bats-10207-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-11-10 / 10206 | Bermuda / Sargasso Sea | `bats-10206-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-10-11 / 10205 | Bermuda / Sargasso Sea | `bats-10205-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-09-06 / 10204 | Bermuda / Sargasso Sea | `bats-10204-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-08-09 / 10203 | Bermuda / Sargasso Sea | `bats-10203-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-07-19 / 10202 | Bermuda / Sargasso Sea | `bats-10202-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-06-14 / 10201 | Bermuda / Sargasso Sea | `bats-10201-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-05-17 / 10200 | Bermuda / Sargasso Sea | `bats-10200-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-04-19 / 10199 | Bermuda / Sargasso Sea | `bats-10199-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-04-06 / 20198 | Bermuda / Sargasso Sea | `bats-20198-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-03-21 / 10198 | Bermuda / Sargasso Sea | `bats-10198-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-03-08 / 20197 | Bermuda / Sargasso Sea | `bats-20197-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-02-24 / 10197 | Bermuda / Sargasso Sea | `bats-10197-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-02-08 / 20196 | Bermuda / Sargasso Sea | `bats-20196-1` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2005-01-27 / 10196 | Bermuda / Sargasso Sea | `bats-10196-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-12-08 / 10195 | Bermuda / Sargasso Sea | `bats-10195-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-11-12 / 10194 | Bermuda / Sargasso Sea | `bats-10194-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-10-13 / 10193 | Bermuda / Sargasso Sea | `bats-10193-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-09-14 / 10192 | Bermuda / Sargasso Sea | `bats-10192-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-08-17 / 10191 | Bermuda / Sargasso Sea | `bats-10191-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-07-14 / 10190 | Bermuda / Sargasso Sea | `bats-10190-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-06-15 / 10189 | Bermuda / Sargasso Sea | `bats-10189-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-05-18 / 10188 | Bermuda / Sargasso Sea | `bats-10188-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-04-21 / 10187 | Bermuda / Sargasso Sea | `bats-10187-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-04-07 / 20186 | Bermuda / Sargasso Sea | `bats-20186-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-03-23 / 10186 | Bermuda / Sargasso Sea | `bats-10186-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-03-10 / 20185 | Bermuda / Sargasso Sea | `bats-20185-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-02-24 / 10185 | Bermuda / Sargasso Sea | `bats-10185-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-02-14 / 20184 | Bermuda / Sargasso Sea | `bats-20184-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2004-01-27 / 10184 | Bermuda / Sargasso Sea | `bats-10184-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-12-02 / 10183 | Bermuda / Sargasso Sea | `bats-10183-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-11-04 / 10182 | Bermuda / Sargasso Sea | `bats-10182-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-10-03 / 10181 | Bermuda / Sargasso Sea | `bats-10181-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-09-19 / 10180 | Bermuda / Sargasso Sea | `bats-10180-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-08-12 / 10179 | Bermuda / Sargasso Sea | `bats-10179-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-07-15 / 10178 | Bermuda / Sargasso Sea | `bats-10178-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-07-04 / 10177 | Bermuda / Sargasso Sea | `bats-10177-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-05-20 / 10176 | Bermuda / Sargasso Sea | `bats-10176-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-04-03 / 20174 | Bermuda / Sargasso Sea | `bats-20174-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-04-02 / 10175 | Bermuda / Sargasso Sea | `bats-10175-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-03-21 / 10174 | Bermuda / Sargasso Sea | `bats-10174-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-03-04 / 20173 | Bermuda / Sargasso Sea | `bats-20173-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-02-21 / 10173 | Bermuda / Sargasso Sea | `bats-10173-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2003-02-04 / 10172 | Bermuda / Sargasso Sea | `bats-10172-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2002-12-10 / 10171 | Bermuda / Sargasso Sea | `bats-10171-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2002-11-13 / 10170 | Bermuda / Sargasso Sea | `bats-10170-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2002-10-08 / 10169 | Bermuda / Sargasso Sea | `bats-10169-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2002-09-17 / 10168 | Bermuda / Sargasso Sea | `bats-10168-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2002-08-20 / 10167 | Bermuda / Sargasso Sea | `bats-10167-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2002-07-02 / 10166 | Bermuda / Sargasso Sea | `bats-10166-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2002-06-04 / 10165 | Bermuda / Sargasso Sea | `bats-10165-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2002-05-13 / 10164 | Bermuda / Sargasso Sea | `bats-10164-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2002-04-16 / 10163 | Bermuda / Sargasso Sea | `bats-10163-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2002-03-19 / 10162 | Bermuda / Sargasso Sea | `bats-10162-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2002-03-07 / 20161 | Bermuda / Sargasso Sea | `bats-20161-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2002-02-27 / 10161 | Bermuda / Sargasso Sea | `bats-10161-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2002-02-13 / 20160 | Bermuda / Sargasso Sea | `bats-20160-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2001-12-11 / 10159 | Bermuda / Sargasso Sea | `bats-10159-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2001-11-09 / 10158 | Bermuda / Sargasso Sea | `bats-10158-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2001-10-08 / 10157 | Bermuda / Sargasso Sea | `bats-10157-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2001-09-12 / 10156 | Bermuda / Sargasso Sea | `bats-10156-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2001-08-07 / 10155 | Bermuda / Sargasso Sea | `bats-10155-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2001-07-18 / 10154 | Bermuda / Sargasso Sea | `bats-10154-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2001-06-05 / 10153 | Bermuda / Sargasso Sea | `bats-10153-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2001-05-15 / 10152 | Bermuda / Sargasso Sea | `bats-10152-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2001-04-18 / 10151 | Bermuda / Sargasso Sea | `bats-10151-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2001-03-20 / 10150 | Bermuda / Sargasso Sea | `bats-10150-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2001-02-20 / 10149 | Bermuda / Sargasso Sea | `bats-10149-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2001-01-30 / 10148 | Bermuda / Sargasso Sea | `bats-10148-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2000-12-12 / 10147 | Bermuda / Sargasso Sea | `bats-10147-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2000-11-11 / 10146 | Bermuda / Sargasso Sea | `bats-10146-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2000-10-18 / 10145 | Bermuda / Sargasso Sea | `bats-10145-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2000-09-13 / 10144 | Bermuda / Sargasso Sea | `bats-10144-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2000-08-08 / 10143 | Bermuda / Sargasso Sea | `bats-10143-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2000-07-11 / 10142 | Bermuda / Sargasso Sea | `bats-10142-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2000-06-06 / 10141 | Bermuda / Sargasso Sea | `bats-10141-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2000-05-10 / 10140 | Bermuda / Sargasso Sea | `bats-10140-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2000-04-11 / 10139 | Bermuda / Sargasso Sea | `bats-10139-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2000-03-14 / 10138 | Bermuda / Sargasso Sea | `bats-10138-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2000-02-15 / 10137 | Bermuda / Sargasso Sea | `bats-10137-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 2000-01-29 / 10136 | Bermuda / Sargasso Sea | `bats-10136-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-12-09 / 10135 | Bermuda / Sargasso Sea | `bats-10135-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-11-10 / 10134 | Bermuda / Sargasso Sea | `bats-10134-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-10-12 / 10133 | Bermuda / Sargasso Sea | `bats-10133-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-09-15 / 10132 | Bermuda / Sargasso Sea | `bats-10132-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-08-03 / 10131 | Bermuda / Sargasso Sea | `bats-10131-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-07-06 / 10130 | Bermuda / Sargasso Sea | `bats-10130-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-06-01 / 10129 | Bermuda / Sargasso Sea | `bats-10129-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-05-04 / 10128 | Bermuda / Sargasso Sea | `bats-10128-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-04-07 / 10127 | Bermuda / Sargasso Sea | `bats-10127-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-03-23 / 10126 | Bermuda / Sargasso Sea | `bats-10126-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-02-24 / 20125 | Bermuda / Sargasso Sea | `bats-20125-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-02-12 / 10125 | Bermuda / Sargasso Sea | `bats-10125-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-01-27 / 20124 | Bermuda / Sargasso Sea | `bats-20124-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1999-01-15 / 10124 | Bermuda / Sargasso Sea | `bats-10124-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1998-12-08 / 10123 | Bermuda / Sargasso Sea | `bats-10123-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1998-11-17 / 10122 | Bermuda / Sargasso Sea | `bats-10122-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1998-10-22 / 10121 | Bermuda / Sargasso Sea | `bats-10121-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1998-09-10 / 10120 | Bermuda / Sargasso Sea | `bats-10120-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1998-08-11 / 10119 | Bermuda / Sargasso Sea | `bats-10119-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1998-07-07 / 10118 | Bermuda / Sargasso Sea | `bats-10118-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1998-06-02 / 10117 | Bermuda / Sargasso Sea | `bats-10117-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1998-05-05 / 10116 | Bermuda / Sargasso Sea | `bats-10116-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1998-04-07 / 10115 | Bermuda / Sargasso Sea | `bats-10115-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1998-03-25 / 20114 | Bermuda / Sargasso Sea | `bats-20114-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1998-03-12 / 10114 | Bermuda / Sargasso Sea | `bats-10114-84` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1998-02-12 / 10113 | Bermuda / Sargasso Sea | `bats-10113-85` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1998-01-13 / 10112 | Bermuda / Sargasso Sea | `bats-10112-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-12-09 / 10111 | Bermuda / Sargasso Sea | `bats-10111-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-11-12 / 10110 | Bermuda / Sargasso Sea | `bats-10110-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-10-07 / 10109 | Bermuda / Sargasso Sea | `bats-10109-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-09-09 / 10108 | Bermuda / Sargasso Sea | `bats-10108-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-08-12 / 10107 | Bermuda / Sargasso Sea | `bats-10107-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-07-15 / 10106 | Bermuda / Sargasso Sea | `bats-10106-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-06-11 / 10105 | Bermuda / Sargasso Sea | `bats-10105-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-05-06 / 10104 | Bermuda / Sargasso Sea | `bats-10104-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-04-09 / 10103 | Bermuda / Sargasso Sea | `bats-10103-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-03-19 / 20102 | Bermuda / Sargasso Sea | `bats-20102-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-03-05 / 10102 | Bermuda / Sargasso Sea | `bats-10102-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-02-21 / 20101 | Bermuda / Sargasso Sea | `bats-20101-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-02-07 / 10101 | Bermuda / Sargasso Sea | `bats-10101-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-01-28 / 20100 | Bermuda / Sargasso Sea | `bats-20100-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1997-01-14 / 10100 | Bermuda / Sargasso Sea | `bats-10100-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-12-12 / 10099 | Bermuda / Sargasso Sea | `bats-10099-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-11-06 / 10098 | Bermuda / Sargasso Sea | `bats-10098-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-10-09 / 10097 | Bermuda / Sargasso Sea | `bats-10097-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-09-03 / 10096 | Bermuda / Sargasso Sea | `bats-10096-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-08-06 / 10095 | Bermuda / Sargasso Sea | `bats-10095-83` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-07-09 / 10094 | Bermuda / Sargasso Sea | `bats-10094-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-07-05 / 20093 | Bermuda / Sargasso Sea | `bats-20093-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-07-04 / 20093 | Bermuda / Sargasso Sea | `bats-20093-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-06-11 / 10093 | Bermuda / Sargasso Sea | `bats-10093-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-05-07 / 10092 | Bermuda / Sargasso Sea | `bats-10092-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-04-23 / 20091 | Bermuda / Sargasso Sea | `bats-20091-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-04-09 / 10091 | Bermuda / Sargasso Sea | `bats-10091-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-03-28 / 20090 | Bermuda / Sargasso Sea | `bats-20090-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-03-15 / 10090 | Bermuda / Sargasso Sea | `bats-10090-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-02-28 / 20089 | Bermuda / Sargasso Sea | `bats-20089-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-02-15 / 10089 | Bermuda / Sargasso Sea | `bats-10089-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1996-01-30 / 10088 | Bermuda / Sargasso Sea | `bats-10088-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-12-15 / 10087 | Bermuda / Sargasso Sea | `bats-10087-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-11-11 / 10086 | Bermuda / Sargasso Sea | `bats-10086-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-10-13 / 10085 | Bermuda / Sargasso Sea | `bats-10085-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-09-13 / 10084 | Bermuda / Sargasso Sea | `bats-10084-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-08-19 / 10083 | Bermuda / Sargasso Sea | `bats-10083-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-07-11 / 10082 | Bermuda / Sargasso Sea | `bats-10082-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-06-13 / 10081 | Bermuda / Sargasso Sea | `bats-10081-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-05-11 / 10080 | Bermuda / Sargasso Sea | `bats-10080-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-04-27 / 20079 | Bermuda / Sargasso Sea | `bats-20079-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-04-11 / 10079 | Bermuda / Sargasso Sea | `bats-10079-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-03-29 / 20078 | Bermuda / Sargasso Sea | `bats-20078-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-03-16 / 10078 | Bermuda / Sargasso Sea | `bats-10078-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-03-01 / 20077 | Bermuda / Sargasso Sea | `bats-20077-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-02-14 / 10077 | Bermuda / Sargasso Sea | `bats-10077-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-02-01 / 20076 | Bermuda / Sargasso Sea | `bats-20076-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1995-01-11 / 10076 | Bermuda / Sargasso Sea | `bats-10076-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-12-09 / 10075 | Bermuda / Sargasso Sea | `bats-10075-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-11-15 / 10074 | Bermuda / Sargasso Sea | `bats-10074-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-10-19 / 10073 | Bermuda / Sargasso Sea | `bats-10073-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-09-20 / 10072 | Bermuda / Sargasso Sea | `bats-10072-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-08-16 / 10071 | Bermuda / Sargasso Sea | `bats-10071-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-07-19 / 10070 | Bermuda / Sargasso Sea | `bats-10070-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-06-14 / 10069 | Bermuda / Sargasso Sea | `bats-10069-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-05-17 / 10068 | Bermuda / Sargasso Sea | `bats-10068-85` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-05-03 / 20067 | Bermuda / Sargasso Sea | `bats-20067-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-04-19 / 10067 | Bermuda / Sargasso Sea | `bats-10067-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-04-06 / 20066 | Bermuda / Sargasso Sea | `bats-20066-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-03-15 / 10066 | Bermuda / Sargasso Sea | `bats-10066-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-02-27 / 20065 | Bermuda / Sargasso Sea | `bats-20065-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-02-18 / 10065 | Bermuda / Sargasso Sea | `bats-10065-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1994-01-12 / 10064 | Bermuda / Sargasso Sea | `bats-10064-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-12-07 / 10063 | Bermuda / Sargasso Sea | `bats-10063-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-11-09 / 10062 | Bermuda / Sargasso Sea | `bats-10062-83` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-10-12 / 10061 | Bermuda / Sargasso Sea | `bats-10061-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-09-14 / 10060 | Bermuda / Sargasso Sea | `bats-10060-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-08-18 / 10059 | Bermuda / Sargasso Sea | `bats-10059-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-07-13 / 10058 | Bermuda / Sargasso Sea | `bats-10058-83` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-06-14 / 10057 | Bermuda / Sargasso Sea | `bats-10057-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-05-09 / 10056 | Bermuda / Sargasso Sea | `bats-10056-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-04-27 / 20055 | Bermuda / Sargasso Sea | `bats-20055-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-04-14 / 10055 | Bermuda / Sargasso Sea | `bats-10055-84` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-03-30 / 20054 | Bermuda / Sargasso Sea | `bats-20054-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-03-10 / 10054 | Bermuda / Sargasso Sea | `bats-10054-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-02-25 / 20053 | Bermuda / Sargasso Sea | `bats-20053-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-02-09 / 10053 | Bermuda / Sargasso Sea | `bats-10053-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1993-01-12 / 10052 | Bermuda / Sargasso Sea | `bats-10052-84` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-12-09 / 10051 | Bermuda / Sargasso Sea | `bats-10051-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-11-12 / 10050 | Bermuda / Sargasso Sea | `bats-10050-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-10-14 / 10049 | Bermuda / Sargasso Sea | `bats-10049-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-09-17 / 10048 | Bermuda / Sargasso Sea | `bats-10048-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-08-18 / 10047 | Bermuda / Sargasso Sea | `bats-10047-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-07-14 / 10046 | Bermuda / Sargasso Sea | `bats-10046-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-06-17 / 10045 | Bermuda / Sargasso Sea | `bats-10045-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-05-19 / 10044 | Bermuda / Sargasso Sea | `bats-10044-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-05-05 / 20043 | Bermuda / Sargasso Sea | `bats-20043-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-04-21 / 10043 | Bermuda / Sargasso Sea | `bats-10043-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-04-12 / 30042 | Bermuda / Sargasso Sea | `bats-30042-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-03-19 / 20042 | Bermuda / Sargasso Sea | `bats-20042-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-03-10 / 10042 | Bermuda / Sargasso Sea | `bats-10042-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-02-25 / 20041 | Bermuda / Sargasso Sea | `bats-20041-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-02-13 / 10041 | Bermuda / Sargasso Sea | `bats-10041-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-01-28 / 20040 | Bermuda / Sargasso Sea | `bats-20040-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1992-01-09 / 10040 | Bermuda / Sargasso Sea | `bats-10040-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1991-12-09 / 10039 | Bermuda / Sargasso Sea | `bats-10039-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1991-11-12 / 10038 | Bermuda / Sargasso Sea | `bats-10038-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1991-10-08 / 10037 | Bermuda / Sargasso Sea | `bats-10037-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1991-09-11 / 10036 | Bermuda / Sargasso Sea | `bats-10036-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1991-07-16 / 10034 | Bermuda / Sargasso Sea | `bats-10034-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1991-06-19 / 10033 | Bermuda / Sargasso Sea | `bats-10033-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1991-05-14 / 10032 | Bermuda / Sargasso Sea | `bats-10032-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1991-04-16 / 10031 | Bermuda / Sargasso Sea | `bats-10031-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1991-04-05 / 30030 | Bermuda / Sargasso Sea | `bats-30030-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1991-03-21 / 20030 | Bermuda / Sargasso Sea | `bats-20030-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1991-02-20 / 20029 | Bermuda / Sargasso Sea | `bats-20029-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1991-01-30 / 20028 | Bermuda / Sargasso Sea | `bats-20028-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1991-01-15 / 10028 | Bermuda / Sargasso Sea | `bats-10028-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1990-12-03 / 10027 | Bermuda / Sargasso Sea | `bats-10027-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1990-11-06 / 10026 | Bermuda / Sargasso Sea | `bats-10026-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1990-10-15 / 10025 | Bermuda / Sargasso Sea | `bats-10025-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1990-09-11 / 10024 | Bermuda / Sargasso Sea | `bats-10024-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1990-08-14 / 10023 | Bermuda / Sargasso Sea | `bats-10023-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1990-07-17 / 10022 | Bermuda / Sargasso Sea | `bats-10022-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1990-06-22 / 10021 | Bermuda / Sargasso Sea | `bats-10021-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1990-05-09 / 10020 | Bermuda / Sargasso Sea | `bats-10020-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1990-04-17 / 10019 | Bermuda / Sargasso Sea | `bats-10019-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1990-03-13 / 10018 | Bermuda / Sargasso Sea | `bats-10018-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1990-02-16 / 10017 | Bermuda / Sargasso Sea | `bats-10017-82` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1990-01-16 / 10016 | Bermuda / Sargasso Sea | `bats-10016-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1989-11-20 / 10014 | Bermuda / Sargasso Sea | `bats-10014-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1989-10-20 / 10013 | Bermuda / Sargasso Sea | `bats-10013-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1989-08-16 / 10011 | Bermuda / Sargasso Sea | `bats-10011-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1989-07-20 / 10010 | Bermuda / Sargasso Sea | `bats-10010-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1989-05-16 / 10008 | Bermuda / Sargasso Sea | `bats-10008-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1989-04-17 / 10007 | Bermuda / Sargasso Sea | `bats-10007-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1989-03-26 / 10006 | Bermuda / Sargasso Sea | `bats-10006-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1989-02-19 / 10005 | Bermuda / Sargasso Sea | `bats-10005-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1989-01-27 / 10004 | Bermuda / Sargasso Sea | `bats-10004-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+| 1988-12-18 / 10003 | Bermuda / Sargasso Sea | `bats-10003-81` | BATS / BCO-DMO v8 / Verified bottle depths. Production is mean light minus dark incubation per cubic metre per day. Independent scales. |
+
 ## OCEAN SECTIONS
 
 Inspect GO-SHIP repeat surveys from the surface to 6500 dbar across five oceans
@@ -6611,6 +12462,23 @@ Paired NOAA balloon profiles with ozone, temperature and partial columns at eigh
 | [Trinidad Head](<https://gml.noaa.gov/data/dataset.php?item=thd-ozsondes>) | California, US | `trinidad-head` | Ozone + temperature / 2019 and 2020 |
 | [Suva](<https://gml.noaa.gov/data/dataset.php?item=suv-ozsondes>) | Fiji | `suva` | Ozone + temperature / 2017 and 2018 |
 | [Huntsville](<https://gml.noaa.gov/data/dataset.php?item=hva-ozsondes>) | Alabama, US | `huntsville` | Ozone + temperature / 2016 and 2017 |
+
+## PACIFIC BANDS
+
+Compare monthly sea temperature and departures from normal across four tropical Pacific regions
+
+**ARCHIVE · 4 choices** · `kind = "pacific_bands"` · `place = "nino34"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://www.cpc.ncep.noaa.gov/data/indices/ersst5.nino.mth.91-20.ascii>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Nino 3.4 | Tropical Pacific | `nino34` | NOAA CPC / ERSSTv5 / Monthly sea surface temperatures and departures from 1991-2020. Single months do not define an ENSO event. |
+| Nino 1+2 | Tropical Pacific | `nino12` | NOAA CPC / ERSSTv5 / Monthly sea surface temperatures and departures from 1991-2020. Single months do not define an ENSO event. |
+| Nino 3 | Tropical Pacific | `nino3` | NOAA CPC / ERSSTv5 / Monthly sea surface temperatures and departures from 1991-2020. Single months do not define an ENSO event. |
+| Nino 4 | Tropical Pacific | `nino4` | NOAA CPC / ERSSTv5 / Monthly sea surface temperatures and departures from 1991-2020. Single months do not define an ENSO event. |
 
 ## PACIFIC HARBOR REPLAY
 
@@ -7055,6 +12923,236 @@ Compare population, density, urbanization, age groups and fertility across econo
 | [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
 | [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
 | [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## POPULATION FLOWS
+
+Compare crude birth and death rates, net migration and remittances by economy
+
+**ARCHIVE · 217 choices** · `kind = "population_flows"` · `place = "KOR"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/SP.DYN.CBRT.IN>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| American Samoa | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Aruba | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bermuda | North America | `BMU` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| British Virgin Islands | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Cayman Islands | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Channel Islands | Europe & Central Asia | `CHI` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cuba | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| Curacao | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominica | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Eritrea | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Faroe Islands | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| French Polynesia | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Gibraltar | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Greenland | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guam | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Isle of Man | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Dem. People's Rep. | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| Kosovo | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Liechtenstein | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Macao SAR, China | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Monaco | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Caledonia | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Northern Mariana Islands | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Puerto Rico (US) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| San Marino | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Sint Maarten (Dutch part) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Martin (French part) | Latin America & Caribbean | `MAF` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Turks and Caicos Islands | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| Virgin Islands (U.S.) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
 
 ## PORT CONTAINER FLOW
 
@@ -8170,6 +14268,180 @@ Follow nine gauges from Williamsport through Washington into the tidal Potomac
 | [Alexandria](<https://api.water.noaa.gov/nwps/v1/gauges/AXTV2>) | VA | `axtv2` | NOAA NWPS / AXTV2 / Potomac River / Nov-Dec 2026 / hourly UTC except Williamsport at 11 UTC. Local zeros differ. Observations only. |
 | [Lewisetta (IN MLLW)](<https://api.water.noaa.gov/nwps/v1/gauges/LWTV2>) | VA | `lwtv2` | NOAA NWPS / LWTV2 / Potomac River / Nov-Dec 2026 / hourly UTC except Williamsport at 11 UTC. Local zeros differ. Observations only. |
 
+## PUBLIC FINANCE
+
+Read central government finances as shares of output or revenue
+
+**ARCHIVE · 161 choices** · `kind = "public_finance"` · `place = "GBR"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/GC.NLD.TOTL.GD.ZS>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Macao SAR, China | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| San Marino | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
 ## RADAR DISPLACEMENT
 
 Compare modeled motion against two satellite lines of sight on the Noto Peninsula
@@ -8230,6 +14502,50 @@ Check minutes lost and regained during each stop on seven runs of train 106
 | [Train 106 / 2026-12-13](<https://rata.digitraffic.fi/api/v1/trains/2026-12-13/106>) | Finland | `2026-12-13` | Fintraffic / CC BY 4.0 / Train 106 / stopping points in travel order. Positive recovery = minutes regained at a stop. |
 | [Train 106 / 2026-12-12](<https://rata.digitraffic.fi/api/v1/trains/2026-12-12/106>) | Finland | `2026-12-12` | Fintraffic / CC BY 4.0 / Train 106 / stopping points in travel order. Positive recovery = minutes regained at a stop. |
 | [Train 106 / 2026-12-11](<https://rata.digitraffic.fi/api/v1/trains/2026-12-11/106>) | Finland | `2026-12-11` | Fintraffic / CC BY 4.0 / Train 106 / stopping points in travel order. Positive recovery = minutes regained at a stop. |
+
+## RAIL VOLUMES
+
+Compare railway passenger counts with passenger distance across European countries
+
+**ARCHIVE · 31 choices** · `kind = "rail_volumes"` · `place = "DE"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/rail_pa_quartal/default/table?lang=en>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Germany | Europe / DE | `DE` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Bosnia and Herzegovina | Europe / BA | `BA` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Bulgaria | Europe / BG | `BG` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Croatia | Europe / HR | `HR` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Czechia | Europe / CZ | `CZ` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Denmark | Europe / DK | `DK` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Estonia | Europe / EE | `EE` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Finland | Europe / FI | `FI` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| France | Europe / FR | `FR` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Greece | Europe / EL | `EL` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Hungary | Europe / HU | `HU` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Ireland | Europe / IE | `IE` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Italy | Europe / IT | `IT` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Kosovo* | Europe / XK | `XK` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Latvia | Europe / LV | `LV` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Lithuania | Europe / LT | `LT` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Luxembourg | Europe / LU | `LU` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Montenegro | Europe / ME | `ME` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Netherlands | Europe / NL | `NL` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| North Macedonia | Europe / MK | `MK` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Norway | Europe / NO | `NO` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Poland | Europe / PL | `PL` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Portugal | Europe / PT | `PT` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Romania | Europe / RO | `RO` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Slovakia | Europe / SK | `SK` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Slovenia | Europe / SI | `SI` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Spain | Europe / ES | `ES` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Sweden | Europe / SE | `SE` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Switzerland | Europe / CH | `CH` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| Türkiye | Europe / TR | `TR` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
+| United Kingdom | Europe / UK | `UK` | Eurostat / European Union / rail_pa_quartal / Quarterly detailed reporting. Separate scales for passengers and passenger distance. |
 
 ## REEF HEAT
 
@@ -8492,6 +14808,233 @@ Track R&D spending, researchers, articles, patents and high-tech exports
 | [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
 | [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
 | [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## RESOURCE RENTS
+
+Compare the estimated value of natural resources after production costs as shares of GDP
+
+**ARCHIVE · 214 choices** · `kind = "resource_rents"` · `place = "AUS"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| American Samoa | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Aruba | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bermuda | North America | `BMU` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Cayman Islands | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Channel Islands | Europe & Central Asia | `CHI` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cuba | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| Curacao | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominica | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Eritrea | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Faroe Islands | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| French Polynesia | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Greenland | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guam | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Isle of Man | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kosovo | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Liechtenstein | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Macao SAR, China | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Monaco | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Caledonia | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Northern Mariana Islands | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Puerto Rico (US) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| San Marino | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Sint Maarten (Dutch part) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Martin (French part) | Latin America & Caribbean | `MAF` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Turks and Caicos Islands | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| Virgin Islands (U.S.) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
 
 ## RIVER GAUGES & LAKES
 
@@ -9068,6 +15611,219 @@ USGS terrain and paired discharge measurements along US rivers and streams, Apri
 | [Wisconsin River](<https://waterdata.usgs.gov/monitoring-location/USGS-05407000/>) | Wisconsin | `wisconsin` | Daily mean cfs / Apr-Jul 2022 and 2023 |
 | [Yellowstone River](<https://waterdata.usgs.gov/monitoring-location/USGS-06192500/>) | Montana | `yellowstone` | Daily mean cfs / Apr-Jul 2022 and 2023 |
 
+## SAFE WATER
+
+Compare safely managed water and sanitation in urban and rural communities
+
+**ARCHIVE · 200 choices** · `kind = "safe_water"` · `place = "IND"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| American Samoa | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Aruba | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cuba | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| French Polynesia | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Gibraltar | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Greenland | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guam | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Isle of Man | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Dem. People's Rep. | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Liechtenstein | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Macao SAR, China | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Monaco | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Caledonia | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Northern Mariana Islands | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Puerto Rico (US) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| San Marino | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Martin (French part) | Latin America & Caribbean | `MAF` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Turks and Caicos Islands | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| Virgin Islands (U.S.) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
 ## SEA LEVEL RECORD
 
 Explore monthly mean sea level, high water and low water relative to each local tide gauge datum
@@ -9139,6 +15895,23 @@ NOAA ETOPO 2022 relief and linked transects across submarine canyons around the 
 | Biobio Canyon | Chile | `biobio` | ETOPO 2022 / elevation relative to EGM2008 (m) |
 | Sao Francisco Canyon | Brazil | `sao-francisco` | ETOPO 2022 / elevation relative to EGM2008 (m) |
 | Drygalski Canyon | Southern Ocean, Antarctica | `drygalski` | ETOPO 2022 / elevation relative to EGM2008 (m) |
+
+## SINKING PARTICLES
+
+Compare sinking material caught at four depths at Station ALOHA in the North Pacific
+
+**ARCHIVE · 4 choices** · `kind = "particle_flux"` · `place = "hot-150"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://doi.org/10.26008/1912/bco-dmo.737393.4>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| ALOHA / 150 m | Hawaii / Pacific | `hot-150` | HOT / BCO-DMO v4 / Mean sinking flux by deployment start date. Individually sampled traps only. Separate scales. Site marker is nominal. |
+| ALOHA / 500 m | Hawaii / Pacific | `hot-500` | HOT / BCO-DMO v4 / Mean sinking flux by deployment start date. Individually sampled traps only. Separate scales. Site marker is nominal. |
+| ALOHA / 300 m | Hawaii / Pacific | `hot-300` | HOT / BCO-DMO v4 / Mean sinking flux by deployment start date. Individually sampled traps only. Separate scales. Site marker is nominal. |
+| ALOHA / 200 m | Hawaii / Pacific | `hot-200` | HOT / BCO-DMO v4 / Mean sinking flux by deployment start date. Individually sampled traps only. Separate scales. Site marker is nominal. |
 
 ## SMOKE SPECTRA
 
@@ -10244,6 +17017,54 @@ Compare air travel, port container volumes, rail networks and freight by economy
 | [Yemen, Rep.](<https://data.worldbank.org/country/YEM>) | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
 | [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
 | [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
+## TRAVEL MODES
+
+See how much inland passenger distance is covered by car, rail and bus
+
+**ARCHIVE · 35 choices** · `kind = "travel_modes"` · `place = "CH"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/tran_hv_psmod/default/table?lang=en>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Switzerland | Europe / CH | `CH` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Austria | Europe / AT | `AT` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Belgium | Europe / BE | `BE` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Bulgaria | Europe / BG | `BG` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Croatia | Europe / HR | `HR` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Cyprus | Europe / CY | `CY` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Czechia | Europe / CZ | `CZ` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Denmark | Europe / DK | `DK` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Estonia | Europe / EE | `EE` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Finland | Europe / FI | `FI` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| France | Europe / FR | `FR` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Germany | Europe / DE | `DE` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Greece | Europe / EL | `EL` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Hungary | Europe / HU | `HU` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Iceland | Europe / IS | `IS` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Ireland | Europe / IE | `IE` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Italy | Europe / IT | `IT` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Latvia | Europe / LV | `LV` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Lithuania | Europe / LT | `LT` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Luxembourg | Europe / LU | `LU` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Malta | Europe / MT | `MT` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Montenegro | Europe / ME | `ME` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Netherlands | Europe / NL | `NL` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| North Macedonia | Europe / MK | `MK` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Norway | Europe / NO | `NO` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Poland | Europe / PL | `PL` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Portugal | Europe / PT | `PT` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Romania | Europe / RO | `RO` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Serbia | Europe / RS | `RS` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Slovakia | Europe / SK | `SK` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Slovenia | Europe / SI | `SI` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Spain | Europe / ES | `ES` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Sweden | Europe / SE | `SE` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| Türkiye | Europe / TR | `TR` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
+| United Kingdom | Europe / UK | `UK` | Eurostat / European Union / tran_hv_psmod / Inland transport shares by distance. Rounded modes need not sum to 100%. Breaks omitted. |
 
 ## UPPER WINDS
 

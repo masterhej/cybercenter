@@ -2,7 +2,7 @@
 
 [Places](places.md) is the complete, searchable list of locations, source links and configuration IDs. This guide covers what each instrument actually measures. The [source review](source-decisions.md) explains which observations were included and why some combinations would be misleading.
 
-The [source index](feed-survey.csv) brings 3,332 distinct links together. It includes the 903 research references, every source URL in Places, the atlas indicator definitions, this guide’s external links and the source review. Filter by channel, topic or host. The two count columns show how many selections use each exact URL. A zero in both columns can mean documentation, an example request or a lead. An agency may publish many URLs. Use the `Listed in` column to find the research links (`Survey`), available selections (`Places`), supporting notes (`Source notes`) or reviewed proposals (`Source review`).
+The [source index](feed-survey.csv) brings 6,042 distinct links together. It includes the 903 research references, every source URL in Places, the atlas indicator definitions, this guide’s external links and the source review. Filter by channel, topic or host. The three count columns show how many selections use each exact URL. Zeros in all three columns can mean documentation, an example request or a lead. An agency may publish many URLs. Use the `Listed in` column to find the research links (`Survey`), available selections (`Places`), supporting notes (`Source notes`) or reviewed proposals (`Source review`).
 
 ## Try a place
 
@@ -10,6 +10,9 @@ Press `p` on a wall or in a channel. Type a place, waterway, region, instrument 
 
 | Try this | What to look for |
 | --- | --- |
+| `local Norway` | Try a northern city in Daylight and switch to the annual calendar with `V`. |
+| `groundwater Georgia` | Find US wells by county, state or USGS ID. |
+| `archive neon` | Compare visible lines for neutral and singly ionized neon. |
 | `Lake Erie` | Choose the ice comparison, December storm gauges, satellite heights or cargo traffic. Use `F2` to find nearby rivers and the Welland Canal. |
 | `NO-BGO` | The Bergen sea-level gauge. Press `F2` and search `harbor` to see the nearby port. |
 | `Rhine` | Explore live gauges, satellite reaches and basin-wide water storage. Check the units and period on each. |
@@ -37,11 +40,11 @@ cybercenter --demo --config examples/water-atlas.toml
 
 ## What the map represents
 
-The 23 December 2026 inventory contains **9,304 choices in 93 channels**. Of these, **2,500** can fetch reports and **6,804** play historical records. A choice is a single selectable view. A group of four gauges counts once, and a lake measured three ways appears in three instruments. The total includes the national and state views and 1,561 station views of the same German measurement network.
+The 23 December 2026 inventory contains **15,719 choices in 121 channels**. Of these, **2,500** can fetch reports, **11,697** play historical records and **1,522** compute local daylight. A choice is a single selectable view. A group of four gauges counts once, and a lake measured three ways appears in three instruments. The total includes the national and state views and 1,561 station views of the same German measurement network.
 
-The map covers 4,412 choices. Pins mark a gauge, a reference station or an approximate region center. Distances are between those points. Place search also covers 4,892 entries without a pin, including grouped observations, country statistics and spectra. The executable includes generalized [Natural Earth geography](https://www.naturalearthdata.com/downloads/50m-physical-vectors/). Use the responsible authorities for navigation, hazard warnings and operational decisions.
+The map covers 7,679 choices. Pins mark a gauge, a reference station or an approximate region center. Distances are between those points. Place search also covers 8,040 entries without a pin, including grouped observations, country statistics and spectra. The executable includes generalized [Natural Earth geography](https://www.naturalearthdata.com/downloads/50m-physical-vectors/). Use the responsible authorities for navigation, hazard warnings and operational decisions.
 
-**FEED** means the instrument can request data from the provider. Availability, age, provisional status and missing values depend on each agency. Live requests start only for active instruments. Most named sites have a dated recording so you can preview them offline. Demos can use a labeled simulation or a different historical benchmark. **ARCHIVE** uses recorded material on its own time axis. Opening several panels together does not synchronize different periods.
+**LOCAL** uses the clock and a selected or configured position. **FEED** means the instrument can request data from the provider. Availability, age, provisional status and missing values depend on each agency. Live requests start only for active instruments. Most named sites have a dated recording so you can preview them offline. Demos can use a labeled simulation or a different historical benchmark. **ARCHIVE** uses recorded material on its own time axis. Opening several panels together does not synchronize different periods.
 
 ## World and regional statistics
 

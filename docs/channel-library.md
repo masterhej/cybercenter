@@ -4,12 +4,16 @@
 
 ## Try Shipping
 
-1. Start Cybercenter with `--demo`. Press `/`, type `ship` and press Enter. The new wall contains **Ocean Cargo Radar** and **Harbor Basin**.
+1. Start Cybercenter with `--demo`. Press `/`, type `ship` and press Enter. The new wall contains **Ocean Cargo Radar**, **Harbor Basin** and **Freight Modes**.
 2. With Cargo highlighted, press Enter to engage it. Press `V` to change the vessel class, then Esc to return to the wall.
 3. Press `/`, type `logistics shipping` and press Enter. The breadcrumb now starts with **Logistics**. Cargo keeps your filter. The directory also links to the other parent under **Also in**.
 4. Press `*` to favorite the selected instrument. Use `H` to return Home, or Backspace to retrace your visits.
 
 The two paths lead to the same collection. Every built-in channel has one standard instance, even if it appears in several collections. Views, filters and selections stay with that instance during a session. Favorites, Home slots and saved settings persist across launches.
+
+## Cities & Daily Life
+
+Open `/` and type `Cities & Daily Life`. The overview has one instrument from each of six collections. Try Sky & daylight, Cities & growth, Homes & utilities, Income & banking, Food & health or Travel & stays. Guest Nights also appears in Trade & traffic. Freight Modes is available in Freight & supply and in Shipping. The same selection follows you across those paths. The [Atlas Explorer preset](../examples/atlas-explorer.toml) gives each of its five desks independent settings.
 
 ## Browse without switching walls
 
@@ -45,7 +49,7 @@ Previewing uses existing data or a labeled sample. It does not start a live subs
 
 [![Nearby locations on Lake Erie](shot-places.png)](shot-places.png)
 
-Press `p`. On an instrument with several locations you start within that instrument. Elsewhere you see all places. `Tab` switches scope. Search `Rhine`, `Lake Erie`, `Singapore` or a station code. Add `live` or `archive` to specify what to show. The preview stays offline. Press `X` after opening a place to see the source.
+Press `p`. On an instrument with several locations you start within that instrument. Elsewhere you see all places. `Tab` switches scope. Search `Rhine`, `Lake Erie`, `Singapore` or a station code. Words match from the start, so `ship` finds Shipping and skips unrelated township names. A fragment of a station ID also works. Add `live`, `archive` or `local` to specify what to show. The preview stays offline. Press `X` after opening a place to see the source.
 
 - Press `F2` on a mapped result to search around that point. Press it again to restore your original query and selection. Click a pin to focus it. Click again to step through results at the same spot.
 - Press `Enter` on a single result to save it to the selected widget. Switching instruments opens the Library instance and preserves the starting desk.

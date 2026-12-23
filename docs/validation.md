@@ -1,5 +1,9 @@
 # Cybercenter validation
 
+## Atlas Explorer checkout · December 23, 2026
+
+The Linux check passed 1,400 Rust tests and 11 offline importer tests. The [catalog audit](grid-graphics.md#catalog-display-audit) covers 200 channels in five themes, 6,057 control frames and 15,719 place selections. The [preset](../examples/atlas-explorer.toml) uses 30 distinct instruments across five desks. All eight new archive files matched a rebuild with the 180 recorded input hashes. The fixture tests exercise the city clock, changes of civil time, polar night, detector timing, measured wavelengths, missing observations and source qualifiers.
+
 ## v1.16.0 · December 23, 2026
 
 The Linux display audit covered 172 channels in grid and fullscreen, five themes, 5,049 control frames and all 9,304 geographic choices. Each of the 160 graphical instruments sent a visible plot at 64×20 and 80×24 in fullscreen. The remaining 12 channels use terminal characters. The [display audit](grid-graphics.md#catalog-display-audit) describes the image and fallback checks.

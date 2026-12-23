@@ -4,6 +4,20 @@ This review covers all 64 proposals in the December location survey and the 22 D
 
 Use [Places](places.md) for the full set of selections and [measurement notes](../src/providers/fixtures/observations/README.md) for methods and credits. The [source index](feed-survey.csv) groups these links under `Source review`. A link records what was considered. It does not certify uptime or redistribution rights.
 
+## Atlas Explorer
+
+The [triage table](global-atlas.md#how-the-atlas-was-screened) maps individual identifiers. The choices below explain which measurements earned their own controls. [Archive notes](../src/providers/fixtures/observations/README.md#atlas-explorer) describe exclusions and transformations.
+
+| Decision | Rationale and scope | Reference |
+| --- | --- | --- |
+| Daylight | Local computation works for a configured observer and for city presets. A reliable civil zone matters near a date change. Public place directories provide coordinates without adding a geocoding service. | [USNO definitions](https://aa.usno.navy.mil/faq/RST_defs), [GeoNames](https://www.geonames.org/), [IANA](https://www.iana.org/time-zones) |
+| Merger Waves and Atomic Lines | Two detectors share a clock. Emission lines require discrete wavelengths. Both reuse the measurement viewer with different upper plots. The short merger window excludes the longer neutron-star event. Atomic Lines uses the Handbook’s published intensities. | [GWTC-1](https://gwosc.org/GWTC-1/), [NIST Handbook](https://www.nist.gov/pml/handbook-basic-atomic-spectroscopic-data) |
+| Groundwater and Glacier Balance | Depth to water and mass balance add comparisons that discharge and snow depth cannot answer. One verified international glacier series avoids duplicate national editions. Use the selected well’s local datum and the glacier’s own accumulation year. | [USGS](https://api.waterdata.usgs.gov/), [WGMS](https://doi.org/10.5904/wgms-fog-2026-02-10) |
+| Pacific Bands, Ocean Production and Sinking Particles | The Pacific series compares monthly anomalies in four regions. Bermuda profiles preserve sampled depth. The Hawaii records preserve deployment dates. Each dataset has an appropriate time or depth axis. | [NOAA CPC](https://www.cpc.ncep.noaa.gov/data/indices/ersst5.nino.mth.91-20.ascii), [BATS](https://doi.org/10.26008/1912/bco-dmo.893182.8), [HOT](https://doi.org/10.26008/1912/bco-dmo.737393.4) |
+| Travel, housing and materials | National and regional overnight data share a viewer. Domestic and foreign guest counts are available at national level. A separate concentration indicator would require an explicit treatment of missing months. Rail volumes keep their quarterly cadence. Inland passenger and freight shares, home heating and recycling keep their own denominators. | [Eurostat](https://ec.europa.eu/eurostat/databrowser/) |
+| Commodity Prices and 13 country comparisons | Benchmark prices use consistent physical units within each selection. Fiscal, demographic, energy, agriculture and household series use the existing country viewer and their own reporting years. Annual charts omit forecasts and retain survey gaps. | [Pink Sheet](https://www.worldbank.org/en/research/commodity-markets), [WDI](https://databank.worldbank.org/data/download/WDI_CSV.zip) |
+| Keep separate or exclude | The national glacier editions, additional tourism directories and alternative statistical mirrors lack a distinct comparison here. The GLAMOS archive requires a separate review of its distribution terms. Place authority tables belong in search. Broad catalogues, projection-only series and references without usable measurements stay out of the channel list. | [GLAMOS](https://www.glamos.ch/en/downloads), [statistical series definitions](../src/providers/fixtures/observations/world-series.md) |
+
 ## Global atlas
 
 | Result | Scope and reasoning | Sources |

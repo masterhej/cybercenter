@@ -328,6 +328,29 @@ pub(super) fn mode(tour: Option<u64>) -> &'static str {
     if tour.is_some() { "TOUR" } else { "LOCK" }
 }
 
+/// Preserve the original place and measurement names in a graphical tile.
+/// Only transliterate for an explicit ASCII terminal.
+pub(super) fn observation_rows(buf: &mut Buffer, r: Rect, rows: [String; 3], ascii: bool) -> Rect {
+    use unicode_normalization::{UnicodeNormalization, char::is_combining_mark};
+    let [a, b, c] = rows.map(|row| {
+        if !ascii || row.is_ascii() {
+            return row;
+        }
+        row.nfkd()
+            .filter(|&c| !is_combining_mark(c))
+            .map(|c| match c {
+                'ø' => 'o',
+                'Ø' => 'O',
+                'ł' => 'l',
+                'Ł' => 'L',
+                _ if c.is_ascii() => c,
+                _ => '?',
+            })
+            .collect::<String>()
+    });
+    readout(buf, r, &[&a, &b, &c])
+}
+
 /// A small cell readout always starts with context, the chosen observation
 /// and its comparison. Longer notes wrap into the space below them.
 pub(super) fn readout(buf: &mut Buffer, r: Rect, lines: &[&str]) -> Rect {
@@ -658,6 +681,22 @@ pub(super) fn rgb([r, g, b]: Ink) -> ratatui::style::Style {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn compact_measurements_preserve_city_names_until_ascii_is_requested() {
+        let r = Rect::new(1, 1, 31, 3);
+        for (ascii, expected) in [(false, "Tromsø / São Paulo"), (true, "Tromso / Sao Paulo")] {
+            let mut b = Buffer::empty(r);
+            observation_rows(
+                &mut b,
+                r,
+                ["Tromsø / São Paulo".into(), "2025".into(), "1 m".into()],
+                ascii,
+            );
+            let line: String = b.content.iter().map(|c| c.symbol()).collect();
+            assert!(line.starts_with(expected), "{line}");
+        }
+    }
 
     #[test]
     fn discrete_readings_stay_under_their_labels_even_with_gaps() {

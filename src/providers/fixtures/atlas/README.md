@@ -55,3 +55,5 @@ Run the builders from the project root with Python 3.10 or later.
 | `python3 tools/make_spectra.py` | Spitzer SASS | Standard library |
 
 Downloads are cached in `target/atlas-dev`. A fresh download can include corrections. Review the source vintages, coverage, license metadata and sample values before accepting a refresh. To update the directory run `cargo run --quiet --example catalog -- --write`. Run `cargo test --lib observatories::` and `cargo test --example catalog` to check decoding, selection, projections and documentation.
+
+The same map engine also reads [84 additional indicators](../observations/world-series.md) in the [Atlas Explorer edition](../observations/README.md#atlas-explorer). The original offsets and economy order stay fixed.

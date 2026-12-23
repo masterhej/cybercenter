@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 
+import civic
 import io_data
 import pack
 import traffic
@@ -32,6 +33,76 @@ def example():
 
 
 class ArchiveTests(unittest.TestCase):
+    def test_seasonal_surface_needs_whole_consecutive_years(self):
+        page = example()
+        page.update(shape="Seasons", x=list(range(24)), labels=civic.months(2024))
+        page["series"][0]["values"] = list(range(24))
+        pack.validate(page)
+        for x in (list(range(1, 25)), list(range(12)), [*range(23), 24]):
+            page["x"] = x
+            page["labels"] = civic.months(2024)[: len(x)]
+            page["series"][0]["values"] = list(range(len(x)))
+            with self.assertRaisesRegex(ValueError, "calendar years"):
+                pack.validate(page)
+
+    def test_detector_bins_have_one_unsigned_byte_per_sample(self):
+        page = example()
+        page.update(shape="Chirp")
+        field = page["series"][0]
+        field["values"] = [-1, 0, 1]
+        bins = [[0, 47, 255] for _ in range(81)]
+        field["power"] = bins
+        pack.validate(page)
+        for malformed in (bins[:80], [*bins[:80], [0, 255]], [*bins[:80], [0, 1, 256]]):
+            field["power"] = malformed
+            with self.assertRaisesRegex(ValueError, "81-bin"):
+                pack.validate(page)
+        field["power"] = bins
+        page["x"][-1] += 1
+        with self.assertRaisesRegex(ValueError, "clock"):
+            pack.validate(page)
+
+    def test_sparse_eurostat_coordinates_and_breaks(self):
+        def axis(*labels):
+            return {
+                "category": {
+                    "index": {v: i for i, v in enumerate(labels)},
+                    "label": {v: v for v in labels},
+                }
+            }
+
+        data = {
+            "id": ["geo", "time", "unit"],
+            "dimension": {
+                "geo": axis("PT", "DK"),
+                "time": axis("2024", "2025"),
+                "unit": axis("PC"),
+            },
+            "value": {"0": 0, "2": 35.5, "3": 75},
+            "status": {"2": "ep", "3": "b"},
+        }
+        with patch.object(
+            civic,
+            "get",
+            return_value=Mock(read_bytes=lambda: json.dumps(data).encode()),
+        ):
+            table = civic.Cube("selected")
+        self.assertEqual(table.read(geo="DK", time="2024"), (35.5, "ep"))
+        self.assertEqual(table.read(geo="PT", time="2024"), (0, ""))
+        self.assertIsNone(table.read(geo="DK", time="2025"))
+        self.assertEqual(table.read(geo="PT", time="2025"), (None, ""))
+        with self.assertRaises(ValueError):
+            table.read(geo="PT")
+        with self.assertRaises(ValueError):
+            table.read(geo="PT", time="2024", unit="USD")
+
+    def test_quality_labels_must_correspond_to_field_samples(self):
+        page = example()
+        for invalid in (["e"], ["", "", "unknown"]):
+            page["series"][0]["flags"] = invalid
+            with self.assertRaisesRegex(ValueError, "quality flags"):
+                pack.validate(page)
+
     def test_annual_values_and_flags_use_the_same_year_and_economy_order(self):
         archive = AnnualArchive(["USA", "FRA"], 0)
         supported = archive.add_series(

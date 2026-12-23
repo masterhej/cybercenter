@@ -2,7 +2,7 @@
 
 # Channel index
 
-The [Library](channel-library.md) has 172 channels in 58 collections across 12 topics. Press `/` and enter a name or configuration key to open it. Use [Places](places.md) to find a gauge, port, route or region.
+The [Library](channel-library.md) has 200 channels in 65 collections across 13 topics. Press `/` and enter a name or configuration key to open it. Use [Places](places.md) to find a gauge, port, route or region.
 
 ## Topics and collections
 
@@ -10,53 +10,60 @@ Each row is one path through the directory. Bold marks the default channel for t
 
 | Topic | Collection | Channels in display order |
 | --- | --- | --- |
-| Weather & Climate | Forecast & storms | **WEATHER** · WEATHER RADAR · RADIOSONDE · SOIL PULSE · HUNGA LIGHTNING REPLAY · NIGHT MIGRATION RADAR |
+| Weather & Climate | Forecast & storms | **WEATHER** · WEATHER RADAR · RADIOSONDE · SOIL PULSE · HUNGA LIGHTNING REPLAY · DAYLIGHT |
 | Weather & Climate | Weather stations | **WEATHER DIARY** · RADIOSONDE · OZONE SOUNDINGS · ZENITH DELAY · MIGRATION SEASONS · UPPER WINDS |
 | Weather & Climate | Air quality | **AIR QUALITY** · AEROSOL PRISM · CARBON HELIX · EMISSIONS ATLAS · ATLANTIC CARBON · SMOKE SPECTRA |
-| Weather & Climate | Water & ice | **RIVER GAUGES & LAKES** · POLAR ICE · SNOWPACK REPLAY · GREAT LAKES STORM REPLAY · GREAT LAKES ICE · SWOT WATER LEVELS |
-| Weather & Climate | Climate records | **CARBON HELIX** · EL NINO THERMAL REPLAY · POLAR ICE CORES · OZONE SOUNDINGS · GRAVITY WATER ATLAS · CORAL THERMAL MEMORY |
+| Weather & Climate | Water & ice | **RIVER GAUGES & LAKES** · POLAR ICE · SNOWPACK REPLAY · GREAT LAKES STORM REPLAY · GREAT LAKES ICE · GLACIER BALANCE |
+| Weather & Climate | Climate records | **CARBON HELIX** · EL NINO THERMAL REPLAY · POLAR ICE CORES · OZONE SOUNDINGS · CORAL THERMAL MEMORY · PACIFIC BANDS |
 | Weather & Climate | Heat & sea level | **TEMPERATURE RECORD** · SEA LEVEL RECORD · COUNTRY CLIMATE · CLIMATE ASSESSMENT · COASTAL HISTORY · POLAR CHRONOLOGY |
-| Ocean | Shipping | **OCEAN CARGO RADAR** · HARBOR BASIN |
+| Ocean | Shipping | **OCEAN CARGO RADAR** · HARBOR BASIN · FREIGHT MODES |
 | Ocean | Ports & canals | **CANALS & LOCKS REPLAY** · PORT CONTAINER FLOW · TRANSPORT ATLAS · BARGE PASSAGES · FINNISH PORTS · PORT PARTNERS |
 | Ocean | Tides & waves | **COASTAL SIGNAL** · WAVE WATCH · WAVE SPECTRUM REPLAY · PACIFIC HARBOR REPLAY · GREAT LAKES STORM REPLAY · SEA LEVEL RECORD |
 | Ocean | Currents & ice | **OCEAN DRIFTERS** · POLAR ICE · GREAT LAKES ICE · EL NINO THERMAL REPLAY · OCEAN SECTIONS · ARGO PROFILES |
-| Ocean | Ocean climate & life | **CORAL THERMAL MEMORY** · EL NINO THERMAL REPLAY · FISHERIES · TEMPERATURE RECORD · ARGO PROFILES · REEF HEAT |
+| Ocean | Ocean climate & life | **CORAL THERMAL MEMORY** · FISHERIES · REEF HEAT · PACIFIC BANDS · OCEAN PRODUCTION · SINKING PARTICLES |
 | Ocean | Seafloor & hazards | **SEAFLOOR CANYON ATLAS** · SEISMOLOGY · DART TSUNAMI · PACIFIC HARBOR REPLAY · COASTAL LIDAR CUTAWAY · PACIFIC WAVEFRONT |
 | Rivers, Lakes & Coasts | River networks | **RIVER GAUGES & LAKES** · RIVER VALLEY REPLAY · POTOMAC GAUGES · RIVER SEASONS · BARGE PASSAGES |
-| Rivers, Lakes & Coasts | Snow & soil | **CANADIAN SNOW** · SNOWPACK REPLAY · SOIL PULSE · ISLAND SOIL |
+| Rivers, Lakes & Coasts | Snow, soil & wells | **CANADIAN SNOW** · SNOWPACK REPLAY · SOIL PULSE · ISLAND SOIL · GLACIER BALANCE · GROUNDWATER |
 | Rivers, Lakes & Coasts | Lakes & channels | **GREAT LAKES STORM REPLAY** · GREAT LAKES ICE · SWOT WATER LEVELS · WATERWAY LEVELS · LAKE SEASONS |
 | Rivers, Lakes & Coasts | Coastal records | **COASTAL HISTORY** · SEA LEVEL RECORD · WATERWAY LEVELS |
-| Rivers, Lakes & Coasts | Ocean instruments | **OCEAN SECTIONS** · ARGO PROFILES · WAVE COMPASS · CANYON CURRENT · REEF HEAT |
+| Rivers, Lakes & Coasts | Ocean instruments | **OCEAN SECTIONS** · ARGO PROFILES · WAVE COMPASS · CANYON CURRENT · REEF HEAT · OCEAN PRODUCTION |
 | Rivers, Lakes & Coasts | Wave observations | **WAVE COMPASS** · DART TSUNAMI · WAVE SPECTRUM REPLAY · PACIFIC HARBOR REPLAY · PACIFIC WAVEFRONT · BYRON SPECTRA |
 | Earth & Physics | Crust & field | **PACIFIC MAGNETICS** · EARTHQUAKE RUPTURE REPLAY · GPS DISPLACEMENT REPLAY · FAULT GEOMETRY · RADAR DISPLACEMENT · STATION MOTION |
 | Earth & Physics | Geohazards | **SEISMOLOGY** · DART TSUNAMI · EARTHQUAKE RUPTURE REPLAY · VOLCANO INFRASOUND · HUNGA LIGHTNING REPLAY · PAVLOF ARRAY |
 | Earth & Physics | Earth observation | **EARTH L1 EPIC** · MAGNETOMETERS · EARTH ROTATION · GAMMA LAB · NIGHT MIGRATION RADAR · SWOT WATER LEVELS |
 | Earth & Physics | Terrain & water | **RIVER GAUGES & LAKES** · SEAFLOOR CANYON ATLAS · SNOWPACK REPLAY · COASTAL LIDAR CUTAWAY · RIVER VALLEY REPLAY · CANYON CURRENT |
 | Earth & Physics | Rivers & basins | **GRAVITY WATER ATLAS** · RIVER GAUGES & LAKES · SOIL PULSE · RIVER VALLEY REPLAY · SWOT WATER LEVELS · FRESHWATER USE |
-| Earth & Physics | Particles & radiation | **COLLISION SPECTRUM** · COSMIC IMPACT · GAMMA LAB |
+| Earth & Physics | Particles & radiation | **COLLISION SPECTRUM** · COSMIC IMPACT · GAMMA LAB · STELLAR STANDARDS · MERGER WAVES · ATOMIC LINES |
 | Space | Orbit & missions | **ORBITAL OBJECTS** · EARTH L1 EPIC · NASA DSN NOW · GLOBAL TRACKING · MARS IMPACT REPLAY · JEZERO WEATHER |
-| Space | Sun & eclipses | **SOLAR ACTIVITY** · SOLAR ECLIPSE · SOLAR BUTTERFLY · ECLIPSE GRID REPLAY · STELLAR STANDARDS · SUNSPOT CYCLE |
+| Space | Sun & eclipses | **SOLAR ACTIVITY** · SOLAR ECLIPSE · SOLAR BUTTERFLY · ECLIPSE GRID REPLAY · SUNSPOT CYCLE · DAYLIGHT |
 | Space | Space weather | **AURORAL OVAL** · SOLAR ACTIVITY · HF ABSORPTION · MAGNETOMETERS · SOLAR RADIO REPLAY · SUNSPOT CYCLE |
 | Space | Solar system | **LUNAR PHASE** · CNEOS BOLIDES · ASTEROID FLYBY · MARS MOLA 3D · SATURN RINGS · SUBSURFACE LAB |
 | Space | Exoplanets | **EXOPLANET ATLAS** · KEPLER TRANSIT LAB · WASP-39B TRANSMISSION |
-| Space | Deep space | **SUPERNOVA COLOR REPLAY** · EHT VLBI ARRAY · COSMIC IMPACT · STELLAR SPECTRA · STELLAR STANDARDS |
-| Logistics | Shipping | **OCEAN CARGO RADAR** · HARBOR BASIN |
+| Space | Deep space | **SUPERNOVA COLOR REPLAY** · EHT VLBI ARRAY · COSMIC IMPACT · STELLAR SPECTRA · STELLAR STANDARDS · MERGER WAVES |
+| Logistics | Shipping | **OCEAN CARGO RADAR** · HARBOR BASIN · FREIGHT MODES |
 | Logistics | Ports & canals | **CANALS & LOCKS REPLAY** · PORT CONTAINER FLOW · TRANSPORT ATLAS · BARGE PASSAGES · FINNISH PORTS · PORT PARTNERS |
 | Logistics | Aviation | **AIR TRAFFIC** · GLOBAL TRACKING · TRANSPORT ATLAS · INTERNATIONAL TOURISM |
-| Logistics | Land & rail | **PASSENGER RAIL REPLAY** · BORDER CROSSINGS · TRANSPORT ATLAS · BORDER CALENDAR · RAIL RECOVERY |
-| Logistics | Freight & supply | **PORT CONTAINER FLOW** · BORDER CROSSINGS · ETHANOL FLOW AND STOCK · TRANSPORT ATLAS · BARGE PASSAGES |
-| Logistics | Trade & traffic | **PORT PARTNERS** · BORDER CALENDAR · FINNISH PORTS · INTERNATIONAL TOURISM |
-| Energy & Markets | Agriculture | **CROP HARVEST** · LAND AND FOOD · ISLAND SOIL |
-| Energy & Markets | Grid operations | **GRID WEEK** · GRID PULSE · REGIONAL BATTERY CLOCK |
+| Logistics | Land & rail | **PASSENGER RAIL REPLAY** · BORDER CROSSINGS · TRANSPORT ATLAS · BORDER CALENDAR · RAIL RECOVERY · RAIL VOLUMES |
+| Logistics | Freight & supply | **PORT CONTAINER FLOW** · BORDER CROSSINGS · ETHANOL FLOW AND STOCK · TRANSPORT ATLAS · BARGE PASSAGES · FREIGHT MODES |
+| Logistics | Trade & traffic | **PORT PARTNERS** · BORDER CALENDAR · FINNISH PORTS · INTERNATIONAL TOURISM · GUEST NIGHTS · GOODS TRADE |
+| Energy & Markets | Agriculture | **CROP HARVEST** · LAND AND FOOD · ISLAND SOIL · COMMODITY PRICES · FARM INPUTS |
+| Energy & Markets | Grid operations | **GRID WEEK** · GRID PULSE · REGIONAL BATTERY CLOCK · ENERGY BALANCE |
 | Energy & Markets | Power grid | **GRID PULSE** · GRID HUM ENF · ECLIPSE GRID REPLAY · REGIONAL BATTERY CLOCK · ENERGY MIX · EMISSIONS ATLAS |
 | Energy & Markets | Production & GDP | **REAL GDP EXPENDITURE** · ETHANOL FLOW AND STOCK · NATIONAL ACCOUNTS · RESEARCH & INNOVATION · TRADE & INVESTMENT · STATE OUTPUT |
-| Energy & Markets | Markets | **MARKET TAPE** · YIELD CURVE · MEMPOOL QUARRY · REAL GDP EXPENDITURE |
-| World & Society | Agriculture | **CROP HARVEST** · LAND AND FOOD · ISLAND SOIL |
-| World & Society | Trade & traffic | **PORT PARTNERS** · BORDER CALENDAR · FINNISH PORTS · INTERNATIONAL TOURISM |
-| World & Society | People & services | **POPULATION ATLAS** · BASIC SERVICES · HEALTH ATLAS · EDUCATION |
+| Energy & Markets | Markets | **MARKET TAPE** · YIELD CURVE · MEMPOOL QUARRY · REAL GDP EXPENDITURE · COMMODITY PRICES · INCOME & RESERVES |
+| Energy & Markets | Materials & fuel | **ENERGY BALANCE** · COMMODITY PRICES · MATERIAL CYCLES · GOODS TRADE · RESOURCE RENTS |
+| World & Society | Agriculture | **CROP HARVEST** · LAND AND FOOD · ISLAND SOIL · COMMODITY PRICES · FARM INPUTS |
+| World & Society | Trade & traffic | **PORT PARTNERS** · BORDER CALENDAR · FINNISH PORTS · INTERNATIONAL TOURISM · GUEST NIGHTS · GOODS TRADE |
+| World & Society | People & services | **POPULATION ATLAS** · BASIC SERVICES · HEALTH ATLAS · EDUCATION · POPULATION FLOWS · CITY GROWTH |
 | World & Society | Land & resources | **LAND AND FOOD** · ENERGY MIX · FRESHWATER USE · FISHERIES · EMISSIONS ATLAS · COUNTRY CLIMATE |
-| World & Society | Work & education | **EMPLOYMENT** · EDUCATION · RESEARCH & INNOVATION |
-| World & Society | Economy & transport | **NATIONAL ACCOUNTS** · TRANSPORT ATLAS · EMPLOYMENT · TRADE & INVESTMENT · STATE OUTPUT |
+| World & Society | Work & education | **EMPLOYMENT** · EDUCATION · RESEARCH & INNOVATION · DIGITAL ACCESS |
+| World & Society | Economy & transport | **NATIONAL ACCOUNTS** · TRANSPORT ATLAS · EMPLOYMENT · TRADE & INVESTMENT · STATE OUTPUT · PUBLIC FINANCE |
+| Cities & Daily Life | Sky & daylight | **DAYLIGHT** · WEATHER · AIR QUALITY · SOLAR ECLIPSE · LUNAR PHASE |
+| Cities & Daily Life | Cities & growth | **CITY GROWTH** · POPULATION ATLAS · POPULATION FLOWS · DIGITAL ACCESS |
+| Cities & Daily Life | Homes & utilities | **HOME HEATING** · BASIC SERVICES · MATERIAL CYCLES · SAFE WATER · BANK ACCESS |
+| Cities & Daily Life | Income & banking | **INCOME SHARES** · EMPLOYMENT · BANK ACCESS · INCOME & RESERVES |
+| Cities & Daily Life | Food & health | **NUTRITION** · HEALTH ATLAS · CROP HARVEST · SAFE WATER · FARM INPUTS |
+| Cities & Daily Life | Travel & stays | **GUEST NIGHTS** · TRANSPORT ATLAS · INTERNATIONAL TOURISM · RAIL VOLUMES · TRAVEL MODES |
 | Network & Security | Local networks | **LAN REEF** · SOCKET MATRIX · TRANSFERS |
 | Network & Security | Internet infrastructure | **BGP STORM** · PATH PRISM · TOR MESH · OONI PRESSURE · CLOCK ORRERY |
 | Network & Security | Domains & trust | **WHODIS DOMAIN INTEL** · PATH PRISM · CT FRONTIER |
@@ -80,26 +87,29 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | Channel | Configuration key | Source | Directory paths |
 | --- | --- | --- | --- |
 | AEROSOL PRISM | `aerosol_prism` | ARCHIVE | Weather & Climate / Air quality |
-| AIR QUALITY | `air_quality` | FEED | Weather & Climate / Air quality |
+| AIR QUALITY | `air_quality` | FEED | Weather & Climate / Air quality<br>Cities & Daily Life / Sky & daylight |
 | AIR TRAFFIC | `flights` | FEED | Logistics / Aviation |
-| ARGO PROFILES | `argo_profiles` | ARCHIVE | Ocean / Currents & ice<br>Ocean / Ocean climate & life<br>Rivers, Lakes & Coasts / Ocean instruments |
+| ARGO PROFILES | `argo_profiles` | ARCHIVE | Ocean / Currents & ice<br>Rivers, Lakes & Coasts / Ocean instruments |
 | ASCII ART | `ascii` | VISUAL | Visuals & Terminal / Text art |
 | ASTEROID FLYBY | `flyby_desk` | FEED | Space / Solar system |
 | ATLANTIC CARBON | `atlantic_carbon` | ARCHIVE | Weather & Climate / Air quality |
+| ATOMIC LINES | `atomic_lines` | ARCHIVE | Earth & Physics / Particles & radiation |
 | AUDIO ANALYZER | `scope` | LOCAL | Audio & Radio / Audio |
 | AURORAL OVAL | `auroral_oval` | FEED | Space / Space weather |
+| BANK ACCESS | `bank_access` | ARCHIVE | Cities & Daily Life / Income & banking<br>Cities & Daily Life / Homes & utilities |
 | BANNERS | `banners` | VISUAL | Visuals & Terminal / Text art |
 | BARGE PASSAGES | `barge_passages` | ARCHIVE | Ocean / Ports & canals<br>Logistics / Ports & canals<br>Logistics / Freight & supply<br>Rivers, Lakes & Coasts / River networks |
-| BASIC SERVICES | `basic_services` | ARCHIVE | World & Society / People & services |
+| BASIC SERVICES | `basic_services` | ARCHIVE | World & Society / People & services<br>Cities & Daily Life / Homes & utilities |
 | BGP STORM | `bgp_storm` | FEED | Network & Security / Internet infrastructure |
 | BORDER CALENDAR | `border_calendar` | ARCHIVE | Logistics / Land & rail<br>World & Society / Trade & traffic<br>Logistics / Trade & traffic |
 | BORDER CROSSINGS | `border_replay` | ARCHIVE | Logistics / Land & rail<br>Logistics / Freight & supply |
 | BYRON SPECTRA | `byron_spectra` | ARCHIVE | Rivers, Lakes & Coasts / Wave observations |
-| CANADIAN SNOW | `canadian_snow` | ARCHIVE | Rivers, Lakes & Coasts / Snow & soil |
+| CANADIAN SNOW | `canadian_snow` | ARCHIVE | Rivers, Lakes & Coasts / Snow, soil & wells |
 | CANALS & LOCKS REPLAY | `gatun_replay` | ARCHIVE | Ocean / Ports & canals<br>Logistics / Ports & canals |
 | CANYON CURRENT | `canyon_current` | ARCHIVE | Rivers, Lakes & Coasts / Ocean instruments<br>Earth & Physics / Terrain & water |
 | CARBON HELIX | `carbon_helix` | ARCHIVE | Weather & Climate / Climate records<br>Weather & Climate / Air quality |
 | CIPHER STREAM | `passwords` | VISUAL | Visuals & Terminal / Code & streams |
+| CITY GROWTH | `city_growth` | ARCHIVE | Cities & Daily Life / Cities & growth<br>World & Society / People & services |
 | CLIMATE ASSESSMENT | `climate_assessment` | ARCHIVE | Weather & Climate / Heat & sea level |
 | CLOCK ORRERY | `clock_orrery` | FEED | Network & Security / Internet infrastructure<br>Systems & Ops / Probes & alerts |
 | CNEOS BOLIDES | `fireball_archive` | FEED | Space / Solar system |
@@ -108,75 +118,93 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | COASTAL SIGNAL | `coastal` | FEED | Ocean / Tides & waves |
 | CODE RAIN | `code` | VISUAL | Visuals & Terminal / Code & streams |
 | COLLISION SPECTRUM | `collision` | ARCHIVE | Earth & Physics / Particles & radiation |
+| COMMODITY PRICES | `commodity_prices` | ARCHIVE | Energy & Markets / Markets<br>Energy & Markets / Materials & fuel<br>World & Society / Agriculture<br>Energy & Markets / Agriculture |
 | CORAL THERMAL MEMORY | `coral_thermal_memory` | ARCHIVE | Ocean / Ocean climate & life<br>Weather & Climate / Climate records |
 | COSMIC IMPACT | `cosmic_impact` | FEED + ARCHIVE | Space / Deep space<br>Earth & Physics / Particles & radiation |
 | COUNTRY CLIMATE | `country_climate` | ARCHIVE | Weather & Climate / Heat & sea level<br>World & Society / Land & resources |
-| CROP HARVEST | `crop_harvest` | ARCHIVE | World & Society / Agriculture<br>Energy & Markets / Agriculture |
+| CROP HARVEST | `crop_harvest` | ARCHIVE | World & Society / Agriculture<br>Energy & Markets / Agriculture<br>Cities & Daily Life / Food & health |
 | CT FRONTIER | `ct_frontier` | FEED | Network & Security / Domains & trust |
 | CUSTOM PROBE | `probe` | FEED | Systems & Ops / Probes & alerts |
 | DART TSUNAMI | `dart_tsunami` | FEED + ARCHIVE | Ocean / Seafloor & hazards<br>Earth & Physics / Geohazards<br>Rivers, Lakes & Coasts / Wave observations |
+| DAYLIGHT | `daylight` | LOCAL | Cities & Daily Life / Sky & daylight<br>Weather & Climate / Forecast & storms<br>Space / Sun & eclipses |
+| DIGITAL ACCESS | `digital_access` | ARCHIVE | Cities & Daily Life / Cities & growth<br>World & Society / Work & education |
 | EARTH L1 EPIC | `earth_contact_sheet` | FEED | Earth & Physics / Earth observation<br>Space / Orbit & missions |
 | EARTH ROTATION | `earth_rotation` | FEED | Earth & Physics / Earth observation |
 | EARTHQUAKE RUPTURE REPLAY | `ridgecrest` | ARCHIVE | Earth & Physics / Geohazards<br>Earth & Physics / Crust & field |
 | ECLIPSE GRID REPLAY | `grid_eclipse` | ARCHIVE | Space / Sun & eclipses<br>Energy & Markets / Power grid |
 | EDUCATION | `education` | ARCHIVE | World & Society / Work & education<br>World & Society / People & services |
 | EHT VLBI ARRAY | `eht_array` | ARCHIVE | Space / Deep space<br>Audio & Radio / Radio |
-| EL NINO THERMAL REPLAY | `enso_replay` | ARCHIVE | Weather & Climate / Climate records<br>Ocean / Currents & ice<br>Ocean / Ocean climate & life |
+| EL NINO THERMAL REPLAY | `enso_replay` | ARCHIVE | Weather & Climate / Climate records<br>Ocean / Currents & ice |
 | EMISSIONS ATLAS | `emissions` | ARCHIVE | World & Society / Land & resources<br>Weather & Climate / Air quality<br>Energy & Markets / Power grid |
-| EMPLOYMENT | `employment` | ARCHIVE | World & Society / Work & education<br>World & Society / Economy & transport |
+| EMPLOYMENT | `employment` | ARCHIVE | World & Society / Work & education<br>World & Society / Economy & transport<br>Cities & Daily Life / Income & banking |
+| ENERGY BALANCE | `energy_balance` | ARCHIVE | Energy & Markets / Materials & fuel<br>Energy & Markets / Grid operations |
 | ENERGY MIX | `energy_mix` | ARCHIVE | World & Society / Land & resources<br>Energy & Markets / Power grid |
 | ETHANOL FLOW AND STOCK | `ethanol_flow_stock` | ARCHIVE | Energy & Markets / Production & GDP<br>Logistics / Freight & supply |
 | EVENT STREAM | `logs` | LOCAL | Systems & Ops / Logs & tracing<br>Visuals & Terminal / Terminal tools |
 | EXOPLANET ATLAS | `exoplanet_atlas` | FEED | Space / Exoplanets |
+| FARM INPUTS | `farm_inputs` | ARCHIVE | World & Society / Agriculture<br>Energy & Markets / Agriculture<br>Cities & Daily Life / Food & health |
 | FAULT GEOMETRY | `fault_geometry` | ARCHIVE | Earth & Physics / Crust & field |
 | FILE INDEX | `files` | LOCAL | Systems & Ops / Host<br>Visuals & Terminal / Terminal tools |
 | FINNISH PORTS | `finnish_ports` | ARCHIVE | Ocean / Ports & canals<br>Logistics / Ports & canals<br>World & Society / Trade & traffic<br>Logistics / Trade & traffic |
 | FISHERIES | `fisheries` | ARCHIVE | Ocean / Ocean climate & life<br>World & Society / Land & resources |
 | FLEET 42U RACK | `fleet_rack` | LOCAL | Systems & Ops / Fleet & containers |
+| FREIGHT MODES | `freight_modes` | ARCHIVE | Logistics / Freight & supply<br>Ocean / Shipping<br>Logistics / Shipping |
 | FRESHWATER USE | `water_use` | ARCHIVE | World & Society / Land & resources<br>Earth & Physics / Rivers & basins |
 | GAMMA LAB | `gamma_lab` | FEED | Earth & Physics / Earth observation<br>Earth & Physics / Particles & radiation |
+| GLACIER BALANCE | `glacier_balance` | ARCHIVE | Rivers, Lakes & Coasts / Snow, soil & wells<br>Weather & Climate / Water & ice |
 | GLOBAL THREATS | `global_threats` | FEED | Network & Security / Threats |
 | GLOBAL TRACKING | `globe` | FEED | Space / Orbit & missions<br>Logistics / Aviation |
+| GOODS TRADE | `goods_trade` | ARCHIVE | World & Society / Trade & traffic<br>Logistics / Trade & traffic<br>Energy & Markets / Materials & fuel |
 | GPS DISPLACEMENT REPLAY | `cascadia_gps` | ARCHIVE | Earth & Physics / Crust & field |
-| GRAVITY WATER ATLAS | `gravis` | ARCHIVE | Earth & Physics / Rivers & basins<br>Weather & Climate / Climate records |
+| GRAVITY WATER ATLAS | `gravis` | ARCHIVE | Earth & Physics / Rivers & basins |
 | GREAT LAKES ICE | `superior_ice` | ARCHIVE | Weather & Climate / Water & ice<br>Ocean / Currents & ice<br>Rivers, Lakes & Coasts / Lakes & channels |
 | GREAT LAKES STORM REPLAY | `erie_replay` | ARCHIVE | Ocean / Tides & waves<br>Weather & Climate / Water & ice<br>Rivers, Lakes & Coasts / Lakes & channels |
 | GRID HUM ENF | `grid_hum` | LOCAL | Energy & Markets / Power grid<br>Audio & Radio / Audio |
 | GRID PULSE | `grid_pulse` | FEED | Energy & Markets / Power grid<br>Energy & Markets / Grid operations |
 | GRID WEEK | `grid_week` | ARCHIVE | Energy & Markets / Grid operations |
+| GROUNDWATER | `groundwater` | ARCHIVE | Rivers, Lakes & Coasts / Snow, soil & wells |
+| GUEST NIGHTS | `guest_nights` | ARCHIVE | Cities & Daily Life / Travel & stays<br>World & Society / Trade & traffic<br>Logistics / Trade & traffic |
 | HARBOR BASIN | `harbor_clockwork` | FEED | Ocean / Shipping<br>Logistics / Shipping |
-| HEALTH ATLAS | `health_atlas` | ARCHIVE | World & Society / People & services |
+| HEALTH ATLAS | `health_atlas` | ARCHIVE | World & Society / People & services<br>Cities & Daily Life / Food & health |
 | HEX DUMP | `hex` | VISUAL | Visuals & Terminal / Code & streams |
 | HF ABSORPTION | `radio_absorption` | FEED | Space / Space weather<br>Audio & Radio / Radio |
+| HOME HEATING | `home_heating` | ARCHIVE | Cities & Daily Life / Homes & utilities |
 | HUNGA LIGHTNING REPLAY | `hunga_lightning` | ARCHIVE | Earth & Physics / Geohazards<br>Weather & Climate / Forecast & storms |
-| INTERNATIONAL TOURISM | `international_tourism` | ARCHIVE | World & Society / Trade & traffic<br>Logistics / Trade & traffic<br>Logistics / Aviation |
-| ISLAND SOIL | `island_soil` | ARCHIVE | Rivers, Lakes & Coasts / Snow & soil<br>World & Society / Agriculture<br>Energy & Markets / Agriculture |
+| INCOME & RESERVES | `income_finance` | ARCHIVE | Cities & Daily Life / Income & banking<br>Energy & Markets / Markets |
+| INCOME SHARES | `income_shares` | ARCHIVE | Cities & Daily Life / Income & banking |
+| INTERNATIONAL TOURISM | `international_tourism` | ARCHIVE | World & Society / Trade & traffic<br>Logistics / Trade & traffic<br>Logistics / Aviation<br>Cities & Daily Life / Travel & stays |
+| ISLAND SOIL | `island_soil` | ARCHIVE | Rivers, Lakes & Coasts / Snow, soil & wells<br>World & Society / Agriculture<br>Energy & Markets / Agriculture |
 | JEZERO WEATHER | `mars_weather` | ARCHIVE | Space / Orbit & missions |
 | KEPLER TRANSIT LAB | `transit_lab` | ARCHIVE | Space / Exoplanets |
 | LAKE SEASONS | `lake_seasons` | ARCHIVE | Rivers, Lakes & Coasts / Lakes & channels |
 | LAN REEF | `lan_reef` | LOCAL | Network & Security / Local networks |
 | LAND AND FOOD | `land_use` | ARCHIVE | World & Society / Land & resources<br>World & Society / Agriculture<br>Energy & Markets / Agriculture |
 | LOG RADAR | `log_radar` | LOCAL | Systems & Ops / Logs & tracing |
-| LUNAR PHASE | `moon` | FEED | Space / Solar system |
+| LUNAR PHASE | `moon` | FEED | Space / Solar system<br>Cities & Daily Life / Sky & daylight |
 | MAGNETOMETERS | `magnetometer` | FEED | Space / Space weather<br>Earth & Physics / Earth observation |
 | MANUAL | `manuals` | REFERENCE | Visuals & Terminal / Terminal tools |
 | MARKET TAPE | `stocks` | FEED | Energy & Markets / Markets |
 | MARS IMPACT REPLAY | `mars_impact` | ARCHIVE | Space / Orbit & missions |
 | MARS MOLA 3D | `mars_relief` | ARCHIVE | Space / Solar system |
+| MATERIAL CYCLES | `material_cycles` | ARCHIVE | Energy & Markets / Materials & fuel<br>Cities & Daily Life / Homes & utilities |
 | MATRIX | `matrix` | VISUAL | Visuals & Terminal / Visualizers |
 | MEMPOOL QUARRY | `mempool_quarry` | FEED | Energy & Markets / Markets |
+| MERGER WAVES | `merger_waves` | ARCHIVE | Space / Deep space<br>Earth & Physics / Particles & radiation |
 | MIGRATION SEASONS | `migration_seasons` | ARCHIVE | Weather & Climate / Weather stations |
 | NASA DSN NOW | `dsn_now` | FEED | Space / Orbit & missions<br>Audio & Radio / Radio |
 | NATIONAL ACCOUNTS | `national_accounts` | ARCHIVE | World & Society / Economy & transport<br>Energy & Markets / Production & GDP |
 | NETWORK THREATS | `threats` | FEED | Network & Security / Threats |
-| NIGHT MIGRATION RADAR | `migration_radar` | ARCHIVE | Weather & Climate / Forecast & storms<br>Earth & Physics / Earth observation |
+| NIGHT MIGRATION RADAR | `migration_radar` | ARCHIVE | Earth & Physics / Earth observation |
+| NUTRITION | `nutrition` | ARCHIVE | Cities & Daily Life / Food & health |
 | OCEAN CARGO RADAR | `ocean_cargo` | FEED + ARCHIVE | Ocean / Shipping<br>Logistics / Shipping |
 | OCEAN DRIFTERS | `ocean_drifters` | FEED | Ocean / Currents & ice |
+| OCEAN PRODUCTION | `ocean_production` | ARCHIVE | Ocean / Ocean climate & life<br>Rivers, Lakes & Coasts / Ocean instruments |
 | OCEAN SECTIONS | `ocean_sections` | ARCHIVE | Ocean / Currents & ice<br>Rivers, Lakes & Coasts / Ocean instruments |
 | OONI PRESSURE | `ooni_pressure` | FEED | Network & Security / Internet infrastructure |
 | OPSEC MAINFRAME | `opsec` | VISUAL | Visuals & Terminal / Visualizers |
 | ORBITAL OBJECTS | `satellites` | FEED | Space / Orbit & missions |
 | OZONE SOUNDINGS | `polar_soundings` | ARCHIVE | Weather & Climate / Climate records<br>Weather & Climate / Weather stations |
+| PACIFIC BANDS | `pacific_bands` | ARCHIVE | Ocean / Ocean climate & life<br>Weather & Climate / Climate records |
 | PACIFIC HARBOR REPLAY | `pacific_harbor` | ARCHIVE | Ocean / Seafloor & hazards<br>Ocean / Tides & waves<br>Rivers, Lakes & Coasts / Wave observations |
 | PACIFIC MAGNETICS | `pacific_magnetics` | ARCHIVE | Earth & Physics / Crust & field |
 | PACIFIC WAVEFRONT | `pacific_wavefront` | ARCHIVE | Rivers, Lakes & Coasts / Wave observations<br>Ocean / Seafloor & hazards |
@@ -189,53 +217,60 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | POLAR CHRONOLOGY | `polar_chronology` | ARCHIVE | Weather & Climate / Heat & sea level |
 | POLAR ICE | `polar_ice` | ARCHIVE | Weather & Climate / Water & ice<br>Ocean / Currents & ice |
 | POLAR ICE CORES | `ice_core` | ARCHIVE | Weather & Climate / Climate records |
-| POPULATION ATLAS | `population_atlas` | ARCHIVE | World & Society / People & services |
+| POPULATION ATLAS | `population_atlas` | ARCHIVE | World & Society / People & services<br>Cities & Daily Life / Cities & growth |
+| POPULATION FLOWS | `population_flows` | ARCHIVE | Cities & Daily Life / Cities & growth<br>World & Society / People & services |
 | PORT CONTAINER FLOW | `port_flow` | ARCHIVE | Ocean / Ports & canals<br>Logistics / Ports & canals<br>Logistics / Freight & supply |
 | PORT PARTNERS | `port_partners` | ARCHIVE | Ocean / Ports & canals<br>Logistics / Ports & canals<br>World & Society / Trade & traffic<br>Logistics / Trade & traffic |
 | POTOMAC GAUGES | `potomac_gauges` | ARCHIVE | Rivers, Lakes & Coasts / River networks |
 | PROCESS TREE | `trees` | LOCAL | Systems & Ops / Host<br>Visuals & Terminal / Terminal tools |
+| PUBLIC FINANCE | `public_finance` | ARCHIVE | World & Society / Economy & transport |
 | RADAR DISPLACEMENT | `radar_displacement` | ARCHIVE | Earth & Physics / Crust & field |
 | RADIOSONDE | `sounding_desk` | FEED | Weather & Climate / Forecast & storms<br>Weather & Climate / Weather stations |
 | RAIL RECOVERY | `rail_recovery` | ARCHIVE | Logistics / Land & rail |
+| RAIL VOLUMES | `rail_volumes` | ARCHIVE | Logistics / Land & rail<br>Cities & Daily Life / Travel & stays |
 | RANDOMART | `randomart` | VISUAL | Visuals & Terminal / Text art |
 | REAL GDP EXPENDITURE | `real_gdp_expenditure` | ARCHIVE | Energy & Markets / Production & GDP<br>Energy & Markets / Markets |
 | REEF HEAT | `reef_heat` | ARCHIVE | Rivers, Lakes & Coasts / Ocean instruments<br>Ocean / Ocean climate & life |
 | REGIONAL BATTERY CLOCK | `battery_clock` | ARCHIVE | Energy & Markets / Power grid<br>Energy & Markets / Grid operations |
 | RELEASE RADAR | `release_radar` | FEED | Systems & Ops / Services & releases |
 | RESEARCH & INNOVATION | `research` | ARCHIVE | World & Society / Work & education<br>Energy & Markets / Production & GDP |
+| RESOURCE RENTS | `resource_rents` | ARCHIVE | Energy & Markets / Materials & fuel |
 | RF FOUNDRY | `rf_foundry` | LOCAL | Audio & Radio / Radio |
 | RIVER GAUGES & LAKES | `river_gauge` | FEED | Weather & Climate / Water & ice<br>Earth & Physics / Terrain & water<br>Earth & Physics / Rivers & basins<br>Rivers, Lakes & Coasts / River networks |
 | RIVER SEASONS | `river_seasons` | ARCHIVE | Rivers, Lakes & Coasts / River networks |
 | RIVER VALLEY REPLAY | `merced` | ARCHIVE | Earth & Physics / Terrain & water<br>Earth & Physics / Rivers & basins<br>Rivers, Lakes & Coasts / River networks |
+| SAFE WATER | `safe_water` | ARCHIVE | Cities & Daily Life / Homes & utilities<br>Cities & Daily Life / Food & health |
 | SATURN RINGS | `saturn_occultation` | ARCHIVE | Space / Solar system |
 | SEA LEVEL RECORD | `sea_level_record` | ARCHIVE | Weather & Climate / Heat & sea level<br>Ocean / Tides & waves<br>Rivers, Lakes & Coasts / Coastal records |
 | SEAFLOOR CANYON ATLAS | `canyon_relief` | ARCHIVE | Ocean / Seafloor & hazards<br>Earth & Physics / Terrain & water |
 | SEISMOLOGY | `seismology` | FEED | Ocean / Seafloor & hazards<br>Earth & Physics / Geohazards |
+| SINKING PARTICLES | `particle_flux` | ARCHIVE | Ocean / Ocean climate & life |
 | SMOKE SPECTRA | `smoke_spectra` | ARCHIVE | Weather & Climate / Air quality |
-| SNOWPACK REPLAY | `sierra_snow` | ARCHIVE | Weather & Climate / Water & ice<br>Earth & Physics / Terrain & water<br>Rivers, Lakes & Coasts / Snow & soil |
+| SNOWPACK REPLAY | `sierra_snow` | ARCHIVE | Weather & Climate / Water & ice<br>Earth & Physics / Terrain & water<br>Rivers, Lakes & Coasts / Snow, soil & wells |
 | SOCKET MATRIX | `socket_matrix` | LOCAL | Network & Security / Local networks |
-| SOIL PULSE | `soil_pulse` | ARCHIVE | Earth & Physics / Rivers & basins<br>Weather & Climate / Forecast & storms<br>Rivers, Lakes & Coasts / Snow & soil |
+| SOIL PULSE | `soil_pulse` | ARCHIVE | Earth & Physics / Rivers & basins<br>Weather & Climate / Forecast & storms<br>Rivers, Lakes & Coasts / Snow, soil & wells |
 | SOLAR ACTIVITY | `solar` | FEED | Space / Sun & eclipses<br>Space / Space weather |
 | SOLAR BUTTERFLY | `solar_butterfly` | ARCHIVE | Space / Sun & eclipses |
-| SOLAR ECLIPSE | `eclipse_shadow` | ARCHIVE | Space / Sun & eclipses |
+| SOLAR ECLIPSE | `eclipse_shadow` | ARCHIVE | Space / Sun & eclipses<br>Cities & Daily Life / Sky & daylight |
 | SOLAR RADIO REPLAY | `solar_radio` | ARCHIVE | Space / Space weather<br>Audio & Radio / Radio |
 | STARFIELD | `starfield` | VISUAL | Visuals & Terminal / Visualizers |
 | STATE OUTPUT | `state_output` | ARCHIVE | Energy & Markets / Production & GDP<br>World & Society / Economy & transport |
 | STATION MOTION | `station_motion` | ARCHIVE | Earth & Physics / Crust & field |
 | STATUS DECK | `status_deck` | FEED | Systems & Ops / Services & releases |
 | STELLAR SPECTRA | `stellar_spectra` | ARCHIVE | Space / Deep space |
-| STELLAR STANDARDS | `stellar_standards` | ARCHIVE | Space / Deep space<br>Space / Sun & eclipses |
+| STELLAR STANDARDS | `stellar_standards` | ARCHIVE | Space / Deep space<br>Earth & Physics / Particles & radiation |
 | SUBSURFACE LAB | `subsurface_lab` | ARCHIVE | Space / Solar system |
 | SUNSPOT CYCLE | `sunspot_cycle` | ARCHIVE | Space / Sun & eclipses<br>Space / Space weather |
 | SUPERNOVA COLOR REPLAY | `supernova` | ARCHIVE | Space / Deep space |
-| SWOT WATER LEVELS | `swot_water` | ARCHIVE | Weather & Climate / Water & ice<br>Earth & Physics / Rivers & basins<br>Earth & Physics / Earth observation<br>Rivers, Lakes & Coasts / Lakes & channels |
+| SWOT WATER LEVELS | `swot_water` | ARCHIVE | Earth & Physics / Rivers & basins<br>Earth & Physics / Earth observation<br>Rivers, Lakes & Coasts / Lakes & channels |
 | SYSTEM TELEMETRY | `system` | LOCAL | Systems & Ops / Host |
-| TEMPERATURE RECORD | `temperature_record` | ARCHIVE | Weather & Climate / Heat & sea level<br>Ocean / Ocean climate & life |
+| TEMPERATURE RECORD | `temperature_record` | ARCHIVE | Weather & Climate / Heat & sea level |
 | TOR MESH | `tor_mesh` | FEED | Network & Security / Internet infrastructure |
 | TRACE LAB | `trace_lab` | LOCAL | Systems & Ops / Logs & tracing |
 | TRADE & INVESTMENT | `capital_flows` | ARCHIVE | World & Society / Economy & transport<br>Energy & Markets / Production & GDP |
 | TRANSFERS | `transfers` | LOCAL | Network & Security / Local networks<br>Systems & Ops / Host |
-| TRANSPORT ATLAS | `transport_atlas` | ARCHIVE | World & Society / Economy & transport<br>Logistics / Aviation<br>Logistics / Land & rail<br>Logistics / Freight & supply<br>Ocean / Ports & canals<br>Logistics / Ports & canals |
+| TRANSPORT ATLAS | `transport_atlas` | ARCHIVE | World & Society / Economy & transport<br>Logistics / Aviation<br>Logistics / Land & rail<br>Logistics / Freight & supply<br>Ocean / Ports & canals<br>Logistics / Ports & canals<br>Cities & Daily Life / Travel & stays |
+| TRAVEL MODES | `travel_modes` | ARCHIVE | Cities & Daily Life / Travel & stays |
 | UPPER WINDS | `upper_winds` | ARCHIVE | Weather & Climate / Weather stations |
 | VOLCANO INFRASOUND | `kilauea_pressure` | ARCHIVE | Earth & Physics / Geohazards<br>Audio & Radio / Audio |
 | WASP-39B TRANSMISSION | `wasp39` | ARCHIVE | Space / Exoplanets |
@@ -243,7 +278,7 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | WAVE COMPASS | `wave_compass` | ARCHIVE | Rivers, Lakes & Coasts / Wave observations<br>Rivers, Lakes & Coasts / Ocean instruments |
 | WAVE SPECTRUM REPLAY | `wave_spectrum` | ARCHIVE | Ocean / Tides & waves<br>Rivers, Lakes & Coasts / Wave observations |
 | WAVE WATCH | `wave_watch` | FEED | Ocean / Tides & waves |
-| WEATHER | `weather` | FEED | Weather & Climate / Forecast & storms |
+| WEATHER | `weather` | FEED | Weather & Climate / Forecast & storms<br>Cities & Daily Life / Sky & daylight |
 | WEATHER DIARY | `weather_diary` | ARCHIVE | Weather & Climate / Weather stations |
 | WEATHER RADAR | `weather_radar` | FEED | Weather & Climate / Forecast & storms |
 | WHODIS DOMAIN INTEL | `whodis` | FEED | Network & Security / Domains & trust |

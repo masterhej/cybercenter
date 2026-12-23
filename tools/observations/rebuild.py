@@ -38,25 +38,60 @@ def main():
         action="store_true",
         help="Replace the checked-in edition after validation",
     )
+    cli.add_argument(
+        "--atlas",
+        action="store_true",
+        help="Rebuild the second atlas edition independently",
+    )
     args = cli.parse_args()
     if not __debug__:
         cli.error("Archive validation requires Python assertions")
     published = files.FIXTURES / "observations"
     files.INPUTS.clear()
     files.EMITTED.clear()
-    for builder in BUILDERS:
+    builders, outputs, groups, name, manifest = (
+        BUILDERS,
+        OUTPUTS,
+        pack.sources,
+        "records",
+        "inputs.sha256",
+    )
+    if args.atlas:
+        from atlas_books import BOOKS
+
+        groups = BOOKS
+        builders = (
+            "indicators",
+            "sky_sites",
+            "signal_lab",
+            "water_records",
+            "benchmarks",
+            "civic",
+        )
+        name, manifest = "atlas", "atlas-inputs.sha256"
+        outputs = (
+            "atlas.inc",
+            "atlas.z",
+            "cities.inc",
+            "indicators.inc",
+            "indicators.z",
+            "indicators-flags.z",
+            "world-series.md",
+            manifest,
+        )
+    for builder in builders:
         runpy.run_path(
             str(Path(__file__).with_name(builder + ".py")), run_name="__main__"
         )
-    pack.check_groups(files.EMITTED)
-    pack.pack()
-    with (files.OUT / "inputs.sha256").open("w", encoding="utf-8", newline="\n") as out:
+    pack.check_groups(files.EMITTED, groups)
+    pack.pack(groups, name)
+    with (files.OUT / manifest).open("w", encoding="utf-8", newline="\n") as out:
         for p in sorted(files.INPUTS):
             with p.open("rb") as src:
                 digest = hashlib.file_digest(src, "sha256").hexdigest()
             print(digest, p.name, sep="  ", file=out)
     changed = []
-    for name in OUTPUTS:
+    for name in outputs:
         generated = files.OUT / name
         checked = published / name
         if args.write:
@@ -67,7 +102,7 @@ def main():
         raise SystemExit(
             "Rebuilt files differ in " + str(files.OUT) + ": " + ", ".join(changed)
         )
-    print("Verified", len(files.INPUTS), "inputs and", len(OUTPUTS), "archive files")
+    print("Verified", len(files.INPUTS), "inputs and", len(outputs), "archive files")
 
 
 if __name__ == "__main__":

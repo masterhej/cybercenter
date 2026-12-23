@@ -1067,7 +1067,12 @@ fn widget_search_matches_terms_in_feed_descriptions() {
     use cybercenter::scenes::Kind;
     assert_eq!(
         cybercenter::ui::picker_items("USGS river"),
-        vec![Kind::RiverGauge, Kind::PotomacGauges, Kind::Merced]
+        vec![
+            Kind::RiverGauge,
+            Kind::Merced,
+            Kind::PotomacGauges,
+            Kind::Groundwater
+        ]
     );
     assert_eq!(
         cybercenter::ui::picker_items("US AQI"),

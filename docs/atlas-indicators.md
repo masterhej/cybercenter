@@ -1,5 +1,7 @@
 # World Development Indicators
 
+See also the [84 additional series](../src/providers/fixtures/observations/world-series.md) used in Atlas Explorer.
+
 World Bank, World Development Indicators (WDI), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 Selected years and economies, compacted for offline use. Dates below identify the API release. Each linked indicator has its original definition and attribution.
 
