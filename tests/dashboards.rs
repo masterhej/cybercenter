@@ -392,3 +392,39 @@ fn atlas_search_respects_alternate_paths_and_deduplicates_topic_walls() {
         assert_eq!(on_wall.count(), 1);
     }
 }
+
+#[test]
+fn horizon_desks_cover_every_new_instrument_once() {
+    use cybercenter::catalog::{Collection, Match, Topic, search};
+    let kinds = preset_kinds("examples/atlas-horizons.toml", 2);
+    for &kind in cybercenter::catalog::PANELS
+        .iter()
+        .skip_while(|&&k| k != Kind::OceanHeat)
+        .take(10)
+    {
+        assert!(kinds.contains(&kind), "{kind:?}");
+    }
+    assert!(kinds.contains(&Kind::TemperatureRecord));
+    assert!(kinds.contains(&Kind::GlacierBalance));
+    assert_eq!(kinds.len(), 12);
+    assert_eq!(search("Planet Records")[0], Match::Topic(Topic::Planet));
+    assert_eq!(
+        search("Ocean heat & ice")[0],
+        Match::Collection(Collection::HeatBudget)
+    );
+    assert_eq!(
+        search("Deep time")[0],
+        Match::Collection(Collection::DeepTime)
+    );
+    assert_eq!(search("ocean_heat")[0], Match::Channel(Kind::OceanHeat));
+    let chrono = Match::Channel(Kind::PolarChronology);
+    assert_eq!(
+        chrono.path("deep time", None),
+        (Topic::Planet, Some(Collection::DeepTime))
+    );
+    let on_planet = Topic::Planet
+        .members()
+        .iter()
+        .filter(|&&k| k == Kind::PolarChronology);
+    assert_eq!(on_planet.count(), 1);
+}

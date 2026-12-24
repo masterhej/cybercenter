@@ -369,7 +369,9 @@ def pack(groups=sources, name="records"):
         )
         # Published coordinates are decimal degrees. 6.283 E is a measured
         # longitude, unrelated to the nearest mathematical constant.
-        browse = {"elements": "Species", "wells": "Well"}.get(key)
+        browse = {"elements": "Species", "wells": "Well", "snow_cover": "Region"}.get(
+            key
+        )
         if browse and not all(len(row["series"]) == 1 for row in rows):
             raise ValueError(f"{key} must keep its fields accessible")
         if key == "glaciers":

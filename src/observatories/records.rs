@@ -46,6 +46,7 @@ impl Group {
 }
 include!("../providers/fixtures/observations/records.inc");
 include!("../providers/fixtures/observations/atlas.inc");
+include!("../providers/fixtures/observations/horizon.inc");
 
 #[derive(Deserialize, PartialEq, Default)]
 enum Shape {
@@ -177,6 +178,10 @@ static BOOK: Book = Book::new(
 static ATLAS_BOOK: Book = Book::new(
     include_bytes!("../providers/fixtures/observations/atlas.z"),
     ATLAS_OFFSETS,
+);
+static HORIZON_BOOK: Book = Book::new(
+    include_bytes!("../providers/fixtures/observations/horizon.z"),
+    HORIZON_OFFSETS,
 );
 
 impl Group {
@@ -500,7 +505,7 @@ mod tests {
 
     #[test]
     fn browsing_single_field_sites_survives_redraw_until_the_place_changes() {
-        for group in [WELLS, ELEMENTS] {
+        for group in [WELLS, ELEMENTS, SNOW_COVER] {
             let mut s = State::default();
             s.locate(group, 0);
             s.action(group, WidgetOp::Item(1), 0);
@@ -551,7 +556,11 @@ mod tests {
 
     #[test]
     fn every_observation_decodes_at_the_declared_offset() {
-        for (groups, book) in [(GROUPS, &BOOK), (ATLAS_GROUPS, &ATLAS_BOOK)] {
+        for (groups, book) in [
+            (GROUPS, &BOOK),
+            (ATLAS_GROUPS, &ATLAS_BOOK),
+            (HORIZON_GROUPS, &HORIZON_BOOK),
+        ] {
             let mut count = 0;
             for &group in groups {
                 assert!(std::ptr::eq(group.book, book));
@@ -624,5 +633,131 @@ mod tests {
             let [v, lo, hi] = [0, 1, 2].map(|j| p.series[j].values[i].unwrap());
             assert!(lo <= v && v <= hi);
         }
+    }
+
+    fn assert_percentile_bounds(page: &Record) {
+        for i in 0..page.x.len() {
+            let triple = [0, 1, 2].map(|j| page.series[j].values[i]);
+            if let [Some(med), Some(lo), Some(hi)] = triple {
+                assert!(lo <= med && med <= hi, "{i}: {lo} {med} {hi}");
+            } else {
+                assert_eq!(triple, [None, None, None], "{i}");
+            }
+        }
+    }
+
+    fn check_horizon_ocean_and_glaciers() {
+        assert_eq!(OCEAN_HEAT.places.len(), 4);
+        let no_coords = OCEAN_HEAT.places.iter().all(|p| p.coordinates.is_none());
+        assert!(no_coords);
+        for i in 0..OCEAN_HEAT.places.len() {
+            let page = OCEAN_HEAT.get(i);
+            assert!(!page.overlay);
+            assert_eq!(page.x.len(), 71);
+            assert_eq!((page.x[0], page.x[70]), (1955., 2025.));
+            assert_eq!(page.series.len(), 6);
+            for deep in [2, 3, 5] {
+                let pre = &page.series[deep].values[..50];
+                assert!(pre.iter().all(Option::is_none));
+            }
+            let has_deep = page.series[2].values[50..].iter().any(Option::is_some);
+            let has_salt = page.series[5].values[50..].iter().any(Option::is_some);
+            assert!(has_deep && has_salt);
+        }
+        assert_eq!(GLACIER_REGIONS.places.len(), 21);
+        assert_eq!(GLACIER_REGIONS.places[0].id, "global");
+        let places = GLACIER_REGIONS.places;
+        assert!(places.iter().all(|p| p.coordinates.is_none()));
+        assert!(places.iter().any(|p| p.id == "rgi-sa1"));
+        assert!(places.iter().any(|p| p.id == "rgi-sa2"));
+        let glaciers = GLACIER_REGIONS.get(0);
+        assert!(!glaciers.overlay);
+        assert_eq!(glaciers.series.len(), 4);
+        assert!(glaciers.series.iter().all(|s| s.unit != "mmsle"));
+        for sigma in [1, 3] {
+            let vals = &glaciers.series[sigma].values;
+            assert!(vals.iter().flatten().all(|&v| v >= 0.));
+        }
+    }
+
+    fn check_horizon_snow_and_paleo() {
+        assert_eq!(SNOW_COVER.places.len(), 3);
+        assert_eq!(SNOW_COVER.browse, Some("Region"));
+        let nh = SNOW_COVER.get(position(SNOW_COVER, "nh-land"));
+        assert!(nh.shape == Shape::Seasons);
+        assert_eq!(nh.x.len(), 708);
+        assert_eq!(nh.x[0] % 12., 0.);
+        assert_eq!(nh.series.len(), 1);
+        let first = nh.labels[0].as_str();
+        let last = nh.labels[707].as_str();
+        assert_eq!((first, last), ("1967-01", "2025-12"));
+        let vals = &nh.series[0].values;
+        let missing: Vec<&str> = nh
+            .labels
+            .iter()
+            .zip(vals)
+            .filter_map(|(label, v)| v.is_none().then_some(label.as_str()))
+            .collect();
+        let expected = "1968-07 1969-06 1969-07 1969-08 1969-09 1969-10 1971-07 1971-08 1971-09";
+        assert_eq!(missing.join(" "), expected);
+        assert_eq!(COMMON_ERA.places.len(), 8);
+        for i in 0..COMMON_ERA.places.len() {
+            let page = COMMON_ERA.get(i);
+            assert!(page.overlay);
+            assert_eq!(page.x.len(), 2000);
+            assert_eq!((page.x[0], page.x[1999]), (1., 2000.));
+            assert_eq!(page.series.len(), 3);
+            assert_percentile_bounds(page);
+        }
+        assert_eq!(DEEP_TIME.places.len(), 8);
+        for i in 0..DEEP_TIME.places.len() {
+            let page = DEEP_TIME.get(i);
+            assert_eq!(page.axis, "ka BP");
+            assert!(page.x.iter().all(|&x| x <= 0.));
+            assert!(page.x.windows(2).all(|w| w[0] < w[1]));
+            assert!(page.sample(0).ends_with(" ka BP"));
+            assert!(!page.labels[0].starts_with('-'));
+        }
+        assert_eq!(DEEP_TIME.get(0).series.len(), 1);
+        assert_eq!(DEEP_TIME.get(0).series[0].unit, "m");
+        assert_eq!(DEEP_TIME.get(1).series.len(), 3);
+    }
+
+    fn check_horizon_society() {
+        assert_eq!(CONSUMER_PRICES.places[0].id, "DE");
+        let de = CONSUMER_PRICES.get(position(CONSUMER_PRICES, "DE"));
+        assert!(de.overlay);
+        assert_eq!(de.series.len(), 5);
+        assert!(de.series.iter().all(|s| s.unit == "%"));
+        let has_neg = de
+            .series
+            .iter()
+            .flat_map(|s| &s.values)
+            .flatten()
+            .any(|&v| v < 0.);
+        assert!(has_neg);
+        assert_eq!(HOUSING_SPACE.places[0].id, "IT");
+        let it = HOUSING_SPACE.get(0);
+        assert!(it.overlay);
+        assert_eq!(it.series.len(), 3);
+        assert!(it.series.iter().all(|s| s.unit == "%"));
+        assert_eq!(GREEN_ECONOMY.places[0].id, "DE");
+        let ee = GREEN_ECONOMY.get(position(GREEN_ECONOMY, "EE"));
+        assert!(!ee.overlay);
+        assert!(ee.shape == Shape::Volume);
+        let spending = ee.series.iter().find(|s| s.unit == "% GDP").unwrap();
+        assert!(spending.values.contains(&Some(-0.3)));
+        assert_eq!(CULTURAL_WORK.places[0].id, "FR");
+        let fr = CULTURAL_WORK.get(0);
+        assert!(!fr.overlay);
+        assert!(fr.shape == Shape::Volume);
+        assert_eq!(fr.series.len(), 4);
+    }
+
+    #[test]
+    fn horizon_records_preserve_gaps_bounds_and_geological_axes() {
+        check_horizon_ocean_and_glaciers();
+        check_horizon_snow_and_paleo();
+        check_horizon_society();
     }
 }

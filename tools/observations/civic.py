@@ -31,7 +31,7 @@ class Cube:
             stride *= len(index)
         self.flags = self.table.get("status", {})
 
-    def read(self, **selection):
+    def read(self, allow_negative=False, **selection):
         if selection.keys() - self.axes.keys():
             raise ValueError(selection)
         offset = 0
@@ -53,7 +53,7 @@ class Cube:
         if flag not in ("", "e", "p", "ep", "i"):
             raise ValueError(self.code, flag)
         value = self.table["value"].get(key)
-        if value is not None and value < 0:
+        if value is not None and not allow_negative and value < 0:
             raise ValueError(self.code, key, value)
         return value, flag
 

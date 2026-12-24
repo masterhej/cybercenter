@@ -1,4 +1,4 @@
-"""Index the supplied 22 December 2026 research atlas without republishing it.
+"""Index the supplied 22 or 24 December 2026 research atlas without republishing it.
 
 python3 tools/triage_atlas.py path/to/cybercenter-global-data-atlas.md
 Add --rows for TSV suitable for sorting and filtering by destination. This
@@ -18,6 +18,8 @@ from pathlib import Path
 WATER = "# Inland water, oceans"
 SOCIETY = "# Society, economics"
 SCIENCE = "# Specialist scientific observation"
+FRANCE_SDES = r"\*\*One distinct documented historical archive:\**\s*France SDES\b"
+CANDIDATE_ID = r"Candidate ID (CC-[A-Z0-9-]+) \|"
 SECTIONS = [
     (
         "Supplement",
@@ -32,7 +34,7 @@ SECTIONS = [
         "Water and oceans",
         WATER,
         "## Water measurement and integration crosswalk",
-        r"^[A-Z0-9-]+\. .*http",
+        r"^(?:[A-Z0-9-]+\. .*http|### [A-Z][A-Z0-9-]*\d+\s+[\u2014\u2013-] |\*\*[A-Z]{2,}[A-Z0-9-]*\d+[.\u2014\u2013\s-]|\| [A-Z]{2,}[A-Z0-9-]*\d+ \||[A-Z]{2,}[A-Z0-9-]*\d+(?:\.|\s+[\u2014\u2013-]) )",
         "Ocean / Rivers & basins",
     ),
     (
@@ -40,7 +42,7 @@ SECTIONS = [
         "Atmosphere and natural space science",
         "# Atmosphere, climate",
         "## Atmosphere, vertical/spectral fields",
-        r"^\|? ?[A-Z-]+\d*-?[A-Z]*\d+",
+        rf"^(?:\|? ?[A-Z-]+\d*-?[A-Z]*\d+|### (?:ATM|CA)-[A-Z0-9-]*\d+[A-Z0-9-]*(?:\s+[\u2014\u2013-]|\s+[A-Z])|{FRANCE_SDES})",
         "Weather & Climate",
     ),
     (
@@ -48,7 +50,7 @@ SECTIONS = [
         "Earth and biosphere",
         "# Earth, geology",
         SOCIETY,
-        r"^\| E[A-Z-]*\d+ ",
+        r"^(?:\| E[A-Z-]*\d+ |### EC-[A-Z0-9-]+\s+[\u2014\u2013-] )",
         "Earth & Physics",
     ),
     (
@@ -56,7 +58,7 @@ SECTIONS = [
         "Society and economics",
         SOCIETY,
         "## Statistical crosswalk and source-priority guide",
-        r"^\| ([A-Z0-9-]+\d+|\d+[. |])",
+        r"^(?:\| (?:[A-Z0-9-]+\d+|\d+[. |])|### (?:CS|SA)(?:-[A-Z0-9-]+|[A-Z0-9-]*\d[A-Z0-9-]*)(?:\s+[\u2014\u2013-]|\s+[A-Z])|\*\*CS-[A-Z0-9-]+\s+[\u2014\u2013-] )",
         "World & Society",
     ),
     (
@@ -64,7 +66,7 @@ SECTIONS = [
         "Civic places and aggregate mobility",
         "# Regional localization, public civic places",
         SCIENCE,
-        r"^(\d+\. |- CC-)",
+        rf"^(?:\d+\. |- CC-|{CANDIDATE_ID}|### (?:CC-[A-Z0-9-]+|LV|MN)\s+[\u2014\u2013-] )",
         "Place context",
     ),
     (
@@ -72,7 +74,7 @@ SECTIONS = [
         "Specialist natural science and public research metadata",
         SCIENCE,
         "# Geographic authority directory",
-        r"^\| [A-Z0-9-]+\d+",
+        r"^(?:\| [A-Z0-9-]+\d+|### (?:SCI|S)[A-Z0-9-]+\s+[\u2014\u2013-] |## S\d+-\d+\s+[\u2014\u2013-] |\*\*SCI-[A-Z0-9-]+\s+[\u2014\u2013-] )",
         "Reference",
     ),
 ]
@@ -192,6 +194,30 @@ for label, ids in [
     ("Research & Innovation", [91, 92]),
 ]:
     SELECTED.update({f"SOC-{i:02}": label for i in ids})
+
+# Additions and multi-channel updates introduced for the 24 December 2026
+# (10,513-record) atlas edition. Applied only when total >= 10,513 so the
+# 22 December 2026 (10,250-record) edition stays backwards-compatible.
+SELECTED_1224 = {
+    "CW-DEPTHAGGREGATE1-001": "Ocean Heat & Salt",
+    "E31": "Global Glacier Mass",
+    "ATM-CAI006": "Common Era Climate",
+    "CW-AGGARCH55-01": "Deep Time Oceans",
+    "CW-AGGARCH56-02": "Deep Time Oceans",
+    "SOC-19": "Consumer Prices",
+    "CW-AT-004": "Green Economy",
+    "CIV-51": "Cultural Work",
+    "CS-Z01": "Price Levels & PPP",
+    "SOC-18": "National Accounts / Consumer Prices",
+    "SOC-15": "National Accounts / Price Levels & PPP",
+}
+
+
+def selected_for(total):
+    """Return the active selection map for a 10,250- or 10,513-record atlas."""
+    if total >= 10513:
+        return {**SELECTED, **SELECTED_1224}
+    return SELECTED
 
 # Match the description with hosts stripped. Retain more than one potential
 # destination, including for discovery portals.
@@ -315,10 +341,14 @@ EXISTING = {
 
 
 def anchor(area, no, line, limits):
-    head = line.lstrip("|- ").split("|")[0].strip()
-    if area == "Water" and no < limits["water"]:
+    if area == "Atmosphere" and re.match(FRANCE_SDES, line):
+        return "CA-54-01"
+    if area == "Civic" and (match := re.match(CANDIDATE_ID, line)):
+        return match.group(1)
+    head = line.lstrip("#*|- ").split("|")[0].strip()
+    if area == "Water" and no < limits["water"] and line[0].isdigit():
         return "WAT-" + head.split(".", 1)[0].zfill(2)
-    if area == "Civic" and no < limits["civic3"]:
+    if area == "Civic" and no < limits["civic3"] and line[0].isdigit():
         return "CIV-" + head.split(".", 1)[0].zfill(2)
     if area == "Civic" and line[0].isdigit():
         # Two expansions restart at 1, then three add a printed CC identifier.
@@ -328,7 +358,7 @@ def anchor(area, no, line, limits):
         return f"CIV-{batch}-" + head.split(".", 1)[0].zfill(2)
     if area == "Society" and no < limits["society"]:
         return "SOC-" + head.split(".", 1)[0]
-    return head.split()[0].rstrip(".")
+    return re.split(r"[\s\u2014\u2013:]+", head, maxsplit=1)[0].rstrip(".*,;")
 
 
 def links(line):
@@ -344,9 +374,32 @@ def links(line):
     return found
 
 
-def decide(code, text, fallback):
-    if code in SELECTED:
-        return "selected family", SELECTED[code]
+def block_links(lines, n, end, pattern):
+    """Collect URLs from a candidate line and, when empty, its body lines."""
+    head = lines[n - 1]
+    found = links(head)
+    if found or head.startswith("|"):
+        return found
+    is_heading = head.startswith(("### ", "## "))
+    saw_body = False
+    for nxt in lines[n : end - 1]:
+        if not nxt.strip():
+            if is_heading and not saw_body:
+                continue
+            break
+        if nxt.startswith("#") or pattern.match(nxt):
+            break
+        saw_body = True
+        for url in links(nxt):
+            if url not in found:
+                found.append(url)
+    return found
+
+
+def decide(code, text, fallback, selected=None):
+    chosen = SELECTED if selected is None else selected
+    if code in chosen:
+        return "selected family", chosen[code]
     if code in EXISTING:
         return "existing coverage", EXISTING[code]
     routes = [target for pattern, target in MATCHERS if pattern.search(text)]
@@ -360,6 +413,7 @@ def decide(code, text, fallback):
 def records(path):
     lines = path.read_text(encoding="utf-8").splitlines()
     counts = inventory(lines)
+    selected = selected_for(sum(counts.values()))
     locate = boundaries(lines)
     limits = {
         "water": locate("## Regional water and ocean coverage"),
@@ -373,10 +427,11 @@ def records(path):
     seen = set()
     for area, label, opening, stop, pattern, fallback in SECTIONS:
         start, end, expected = locate(opening), locate(stop), counts[label]
+        compiled = re.compile(pattern)
         rows = []
         for n in range(start, end):
             line = lines[n - 1]
-            if not re.match(pattern, line):
+            if not compiled.match(line):
                 continue
             code = anchor(area, n, line, limits)
             if code in seen:
@@ -384,11 +439,15 @@ def records(path):
             seen.add(code)
             name = re.sub(r"\[([^\]]+)\]\(https?://[^)]*\)", r"\1", line)
             name = (
-                re.sub(r"https?://\S+", "", name).replace("*", "").strip("- |").strip()
+                re.sub(r"https?://\S+", "", name)
+                .replace("*", "")
+                .lstrip("#")
+                .strip("- |")
+                .strip()
             )
-            status, target = decide(code, name, fallback)
+            status, target = decide(code, name, fallback, selected)
             name = name[:150].strip()
-            urls = links(line)
+            urls = block_links(lines, n, end, compiled)
             overlap = [u for u in urls if u in existing]
             rows.append(
                 (area, status, target, n, code, name, " ".join(urls), " ".join(overlap))
@@ -396,7 +455,7 @@ def records(path):
         if len(rows) != expected:
             raise ValueError(f"{area} expected {expected} rows, found {len(rows)}")
         yield from rows
-    if missing := (SELECTED.keys() | EXISTING.keys()) - seen:
+    if missing := (selected.keys() | EXISTING.keys()) - seen:
         raise ValueError(f"Unmatched triage references: {sorted(missing)}")
 
 

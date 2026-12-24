@@ -95,10 +95,15 @@ include!("../providers/fixtures/observations/economic.inc");
 
 include!("../providers/fixtures/observations/indicators.inc");
 
+include!("../providers/fixtures/observations/prices.inc");
+
 static FLAGS: LazyLock<Vec<u8>> = LazyLock::new(|| {
     let mut flags = inflate_zlib(include_bytes!("../providers/fixtures/observations/flags.z"));
     flags.extend(inflate_zlib(include_bytes!(
         "../providers/fixtures/observations/indicators-flags.z"
+    )));
+    flags.extend(inflate_zlib(include_bytes!(
+        "../providers/fixtures/observations/prices-flags.z"
     )));
     flags
 });
@@ -109,6 +114,9 @@ static VALUES: LazyLock<Vec<f64>> = LazyLock::new(|| {
     )));
     data.extend(inflate_zlib(include_bytes!(
         "../providers/fixtures/observations/indicators.z"
+    )));
+    data.extend(inflate_zlib(include_bytes!(
+        "../providers/fixtures/observations/prices.z"
     )));
     let (rows, tail) = data.as_chunks::<8>();
     assert!(tail.is_empty());
@@ -652,7 +660,12 @@ mod tests {
     #[test]
     fn selectors_include_exactly_the_economies_with_a_series() {
         let mut offset = 0;
-        for &g in GROUPS.iter().chain(&[CROPS, TOURISM]).chain(INDICATORS) {
+        for &g in GROUPS
+            .iter()
+            .chain(&[CROPS, TOURISM])
+            .chain(INDICATORS)
+            .chain(PRICE_GROUPS)
+        {
             assert_eq!(g.sites.len(), g.places.len());
             for m in g.metrics {
                 assert_eq!(m.offset, offset);
@@ -742,5 +755,40 @@ mod tests {
                 .windows(2)
                 .any(|p| p[0].value == p[1].value && p[0].rank == p[1].rank)
         );
+    }
+
+    #[test]
+    fn price_levels_keep_signed_deflator_and_flag_alignment() {
+        assert_eq!(PRICES.provider, "WDI");
+        assert_eq!(PRICES.places.len(), 213);
+        assert_eq!(PRICES.places[0].id, "CHE");
+        assert_eq!(PRICES.metrics.len(), 5);
+        let signed: Vec<&str> = PRICES
+            .metrics
+            .iter()
+            .filter(|m| m.signed)
+            .map(|m| m.short)
+            .collect();
+        assert_eq!(signed, ["Deflat"]);
+        let deflator = PRICES.metrics[4];
+        let mut has_neg = false;
+        for &s in PRICES.sites {
+            has_neg |= (0..YEARS).any(|y| deflator.value(s, y).is_some_and(|v| v < 0.));
+        }
+        assert!(has_neg);
+        let base = VALUES.len() - FLAGS.len();
+        assert!(PRICES.metrics[0].offset >= base);
+        let end = PRICES.metrics[4].offset + (WORLD + 1) * YEARS;
+        assert_eq!(end, VALUES.len());
+        for m in PRICES.metrics {
+            let start = m.offset - base;
+            let slice = &FLAGS[start..start + (WORLD + 1) * YEARS];
+            assert!(slice.iter().all(|b| b" AEIX".contains(b)));
+            for &s in PRICES.sites {
+                for y in 0..YEARS {
+                    assert!(m.value(s, y).is_some() || m.flag(s, y).is_empty());
+                }
+            }
+        }
     }
 }

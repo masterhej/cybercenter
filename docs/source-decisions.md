@@ -1,8 +1,23 @@
 # Source decisions
 
-This review covers all 64 proposals in the December location survey and the 22 December atlas follow-ups. Each row names the result and links to the supporting material or candidate source. Some proposals combined several products. Only the measurements described here are in the app.
+This review covers all 64 proposals in the December location survey, the 22 December atlas follow-ups, and the 24 December Horizon additions. Each row names the result and links to the supporting material or candidate source. Some proposals combined several products. Only the measurements described here are in the app.
 
 Use [Places](places.md) for the full set of selections and [measurement notes](../src/providers/fixtures/observations/README.md) for methods and credits. The [source index](feed-survey.csv) groups these links under `Source review`. A link records what was considered. It does not certify uptime or redistribution rights.
+
+## Atlas Horizons
+
+The 24 December 2026 catalogue update adds 256 records (10,513 total) and priority-gap reviews. Ten channels met open-licence, measurement-purity, and distinct-view standards; seven candidates were cut after live upstream inspection. See [archive notes](../src/providers/fixtures/observations/README.md#atlas-horizons).
+
+| Decision | Rationale and scope | Reference |
+| --- | --- | --- |
+| **Ocean Heat & Salt** | Yearly 0–700 m heat and temperature (1955–2025) and yearly 0–2000 m heat and 0–700 m salinity (2005–2025) across four basins fill the deep-ocean heat-budget gap. Pre-2005 0–2000 m values stay blank rather than splicing 5-year pentads. | [NOAA NCEI OHC](https://www.ncei.noaa.gov/products/ocean-heat-salt-sea-level) |
+| **Global Glacier Mass** | WGMS AMCE provides global and 20 GTN-G/RGI regional annual totals (with Southern Andes split into Patagonia `SA1` and Central `SA2`) in Gt and m w.e. with 1-sigma uncertainties, complementing per-glacier Glacier Balance. Derived `mmsle` is omitted. | [WGMS AMCE](https://doi.org/10.5904/wgms-amce-2026-02-10) |
+| **Snow Cover** | NOAA Snow CDR v01r01 (`C00756`) adds hemispheric monthly snow-covered land area (1967–2025) for NH, Eurasia and North America with explicit no-restriction terms and the nine missing 1968–71 months left blank. | [NOAA Snow CDR](https://www.ncei.noaa.gov/products/climate-data-records/snow-cover-extent) |
+| **Common Era Climate** | PAGES2k compares eight independent 2,000-year proxy methods with shared-scale 2.5th–97.5th percentile bounds relative to 1961–1990 without splicing instrumental series. | [PAGES2k](https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=noaa-recon-26872) |
+| **Deep Time Oceans** | Combines Miller et al. (2020) proxy sea level and Stern & Lisiecki (2018) seven regional benthic δ¹⁸O stacks on a strictly increasing `ka BP` axis (Stern & Lisiecki age uncertainty assumes constant radiocarbon reservoir age). Climate model simulation Willeit et al. (2019) was excluded to keep the view proxy-only. | [PANGAEA.923139](https://doi.org/10.1594/PANGAEA.923139), [PANGAEA.891137](https://doi.org/10.1594/PANGAEA.891137) |
+| **Consumer Prices, Housing Space, Green Economy, Cultural Work** | Four Eurostat tables add monthly HICP inflation components (`prc_hicp_manr`), EU-SILC overcrowding by income threshold (`ilc_lvho05a`), green-sector FTE employment paired with COFOG GF05 government protection spending (`env_ac_egss1` + `gov_10a_exp`, replacing empty `env_esst_cepgg`), and cultural employment totals and sex-specific shares (`cult_emp_sex`). Negative HICP rates and negative ESA 2010 net spending are preserved. | [Eurostat](https://ec.europa.eu/eurostat/databrowser/) |
+| **Price Levels & PPP** | Five verified CC BY 4.0 WDI series (`PA.NUS.GDP.PLI`, `PA.NUS.PRVT.PLI`, `NY.GDP.PCAP.PP.KD`, `NY.GNP.PCAP.PP.KD`, signed `NY.GDP.DEFL.KD.ZG`) add purchasing-power comparisons across 213 economies without duplicating any indicator in the earlier WDI chunks. | [Horizon WDI definitions](../src/providers/fixtures/observations/horizon-series.md) |
+| **Excluded candidates (7)** | Plankton biomass (model hindcast and corrupted upstream numeric column `1.50E+272`), GISTEMP zonal bands (annual-only; monthly overlaps Temperature Record), UK wildlife trends (single-country recalculated index), HICP basket weights (awkward cursor semantics vs HICP rates), public libraries (two incompatible national series), galaxy spectra and dust extinction (unclear KC96 reuse terms and Prism rescaling of `A(λ)/A(V)`), and CODATA physical constants (no ordered axis across 60 orders of magnitude and NIST SRD copyright terms). | [NIST SRD terms](https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications) |
 
 ## Atlas Explorer
 

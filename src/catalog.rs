@@ -32,6 +32,7 @@ topics! {
     Systems => "Systems & Ops",
     Signals => "Audio & Radio",
     Visuals => "Visuals & Terminal",
+    Planet => "Planet Records",
 }
 
 macro_rules! collections {
@@ -72,7 +73,7 @@ collections! {
     AirQuality => "Air quality", [Weather], AirQuality, "air airborne aerosols",
     WaterIce => "Water & ice", [Weather], RiverGauge, "snowpack water hydrology cryosphere",
     Climate => "Climate records", [Weather], CarbonHelix, "climate records atmosphere history",
-    LongRecords => "Heat & sea level", [Weather], TemperatureRecord, "climate history warming sea level temperature records",
+    LongRecords => "Heat & sea level", [Weather, Planet], TemperatureRecord, "climate history warming sea level temperature records",
     Shipping => "Shipping", [Ocean, Logistics], OceanCargo, "ship ships vessel vessels cargo boat boats tanker port maritime nautical ais freight sea transport",
     Ports => "Ports & canals", [Ocean, Logistics], GatunReplay, "nautical port container canal maritime cargo port traffic trade",
     Tides => "Tides & waves", [Ocean], Coastal, "tide wave surf swell buoy coastal",
@@ -123,6 +124,8 @@ collections! {
     Streams => "Code & streams", [Visuals], Code, "code bytes streams hacker",
     TextArt => "Text art", [Visuals], Randomart, "ascii text typography art",
     Terminal => "Terminal tools", [Visuals], Manuals, "terminal tools console",
+    HeatBudget => "Ocean heat & ice", [Planet], OceanHeat, "ocean heat salinity glacier mass balance snow cover sea ice cryosphere",
+    DeepTime => "Deep time", [Planet], CommonEra, "paleoclimate common era pages2k deep time cenozoic benthic sea level ice core",
 }
 
 /// Capabilities, independent of the status of a particular observation.
@@ -192,6 +195,9 @@ macro_rules! archive_notes {
         "observations"
     };
     (world::TOURISM) => {
+        "observations"
+    };
+    (world::PRICES) => {
         "observations"
     };
     (world::$group:ident) => {
@@ -431,7 +437,7 @@ channels! {
         [Orbit, Radio], Feed, COMPACT, "nasa deep space network dish antennas",
         "NASA JPL Deep Space Network 3D parabolic Cassegrain dish gantries & -170dBm rack";
     PolarIce => "polar_ice", "POLAR ICE", "POLAR ICE",
-        [WaterIce, Currents], Archive, graphic(76, 27), "sea ice arctic antarctic extent",
+        [WaterIce, Currents, HeatBudget], Archive, graphic(76, 27), "sea ice arctic antarctic extent",
         "NOAA/NSIDC paired polar ice concentration, seasonal extent and historical comparison";
     OceanCargo => "ocean_cargo", "OCEAN CARGO RADAR", "CARGO RADAR",
         [Shipping], Hybrid, graphic(91, 27), "cargo shipping routes vessels ships norway maritime sea traffic",
@@ -548,7 +554,7 @@ channels! {
         [Climate, AirQuality], Archive, graphic(92, 26), "carbon dioxide co2 flask atmosphere mauna loa south pole seasonal",
         "Monthly NOAA flask CO2 observations with four reference stations, 1976-2025 where available";
     IceCore(ice_core, PLACES) => "ice_core", "POLAR ICE CORES", "ICE CORE",
-        [Climate], Archive, graphic(88, 25), "epica antarctica dome c greenland vostok deuterium ice age air temperature paleoclimate proxy isotope",
+        [Climate, DeepTime], Archive, graphic(88, 25), "epica antarctica dome c greenland vostok deuterium ice age air temperature paleoclimate proxy isotope",
         "Antarctic and Greenland ice cores with separate ice and air ages and site-specific climate indicators";
     PolarSoundings(polar_soundings, PLACES) => "polar_soundings", "OZONE SOUNDINGS", "OZONE",
         [Climate, Stations], Archive, graphic(92, 26), "antarctic ozone hole polar ozonesonde south pole balloon profiles stratosphere ozone watch",
@@ -743,7 +749,7 @@ channels! {
         [Stations], Archive, graphic(64, 18), "wind sounding jet stream balloon IGRA weather Hilo Resolute Sapporo",
         "Follow the seasonal shift of upper winds at three pressure levels";
     PolarChronology(polar_chronology, PLACES => records::CORES) => "polar_chronology", "POLAR CHRONOLOGY", "SPICECORE",
-        [LongRecords], Archive, graphic(64, 18), "SPICEcore Antarctica ice core climate accumulation age gas nitrate south pole age model",
+        [LongRecords, DeepTime], Archive, graphic(64, 18), "SPICEcore Antarctica ice core climate accumulation age gas nitrate south pole age model",
         "Trace the different ages of ice and trapped gas down a South Pole ice core";
     AtlanticCarbon(atlantic_carbon, PLACES => records::FLASKS) => "atlantic_carbon", "ATLANTIC CARBON", "CO2",
         [AirQuality], Archive, graphic(64, 18), "CO2 flasks carbon dioxide atmosphere Atlantic Azores Terceira Ascension",
@@ -844,6 +850,36 @@ channels! {
     DigitalAccess(digital_access, PLACES => world::CONNECTED) => "digital_access", "DIGITAL ACCESS", "DIGITAL",
         [Cities, Learning], Archive, graphic(64, 18), "world bank wdi internet use gender mobile subscriptions fixed broadband telephone ICT communications connectivity",
         "Trace changes from fixed phones to mobile and broadband and compare internet use by sex";
+    OceanHeat(ocean_heat, PLACES => records::OCEAN_HEAT) => "ocean_heat", "OCEAN HEAT & SALT", "OCEAN HEAT",
+        [HeatBudget], Archive, graphic(64, 18), "noaa ncei woa ocean heat content salinity temperature basin atlantic pacific indian world 700m 2000m",
+        "Yearly ocean heat content, temperature and salinity anomalies for the world and three basins";
+    GlacierRegions(glacier_regions, PLACES => records::GLACIER_REGIONS) => "glacier_regions", "GLOBAL GLACIER MASS", "GLACIER MASS",
+        [HeatBudget], Archive, graphic(64, 18), "wgms amce glacier mass balance rgi regions patagonia andes alaska ice loss gt mwe",
+        "Annual global and regional glacier mass change and specific balance with uncertainties";
+    SnowCover(snow_cover, PLACES => records::SNOW_COVER) => "snow_cover", "SNOW COVER", "SNOW COVER",
+        [HeatBudget], Archive, graphic(64, 18), "noaa ncei snow cover extent cdr northern hemisphere eurasia north america greenland monthly",
+        "Monthly snow-covered land area across the Northern Hemisphere, Eurasia and North America";
+    CommonEra(common_era, PLACES => records::COMMON_ERA) => "common_era", "COMMON ERA CLIMATE", "COMMON ERA",
+        [DeepTime], Archive, graphic(64, 18), "pages2k neukom common era paleoclimate proxy reconstruction temperature 1 2000 lmr",
+        "Common Era annual proxy temperature reconstructions and percentile bounds by method";
+    DeepTimeOceans(deep_time_oceans, PLACES => records::DEEP_TIME) => "deep_time_oceans", "DEEP TIME OCEANS", "DEEP TIME",
+        [DeepTime], Archive, graphic(64, 18), "pangaea miller stern lisiecki benthic d18o sea level cenozoic paleoclimate deep ocean ka bp",
+        "Cenozoic proxy sea level and regional benthic oxygen isotope stacks against age in ka BP";
+    ConsumerPrices(consumer_prices, PLACES => records::CONSUMER_PRICES) => "consumer_prices", "CONSUMER PRICES", "INFLATION",
+        [Livelihoods], Archive, graphic(64, 18), "eurostat hicp inflation consumer price index cpi food energy services core monthly europe",
+        "Monthly HICP annual inflation rates for headline, food, energy, services and core baskets";
+    HousingSpace(housing_space, PLACES => records::HOUSING_SPACE) => "housing_space", "HOUSING SPACE", "HOUSING",
+        [Homes], Archive, graphic(64, 18), "eurostat eu silc housing overcrowding space poverty threshold income europe",
+        "Overcrowding rates for the total population split at 60% of median equivalised income";
+    GreenEconomy(green_economy, PLACES => records::GREEN_ECONOMY) => "green_economy", "GREEN ECONOMY", "GREEN ECON",
+        [Materials], Archive, graphic(64, 18), "eurostat egss cofog gf05 green jobs environmental expenditure fte gdp europe",
+        "Environmental goods and services employment alongside government protection spending";
+    CulturalWork(cultural_work, PLACES => records::CULTURAL_WORK) => "cultural_work", "CULTURAL WORK", "CULTURE",
+        [Learning], Archive, graphic(64, 18), "eurostat culture cultural employment creative jobs workforce share gender female male europe",
+        "Cultural employment headcounts and shares of total, female and male employment";
+    PriceLevels(price_levels, PLACES => world::PRICES) => "price_levels", "PRICE LEVELS & PPP", "PPP PRICES",
+        [Livelihoods], Archive, graphic(64, 18), "world bank wdi ppp purchasing power parity price level index pli gdp gni deflator inflation",
+        "Compare PPP price level indices, income per person and GDP deflator inflation by economy";
 }
 
 /// Stable title ordering shared by All channels and the A-Z tab.

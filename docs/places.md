@@ -2,7 +2,7 @@
 
 # Places
 
-**15719 selections across 121 channels** include 2500 feed choices, 11697 archives and 1522 local calculations. A selection can cover a station, array, route, region, ocean section or stellar target. Several instruments can observe the same location.
+**16118 selections across 131 channels** include 2500 feed choices, 12096 archives and 1522 local calculations. A selection can cover a station, array, route, region, ocean section or stellar target. Several instruments can observe the same location.
 
 Press `p` on a channel, type a name or ID, and press `Enter` to remember the choice. `Tab` switches between one channel and all places. Search by topic or collection, such as `logistics Bergen`. Add `live`, `archive` or `local` to filter. `F2` lists places near the selected pin and restores your search when pressed again. Press `F3` to mark several results, `Ctrl+U` to clear a search and `Enter` to review a new desk. `Esc` cancels. From the [Library](channel-library.md), press `Tab` to search places using the same words.
 
@@ -30,11 +30,15 @@ Press `p` on a channel, type a name or ID, and press `Enter` to remember the cho
 | [COASTAL LIDAR CUTAWAY](#coastal-lidar-cutaway) | `tortugas_cutaway` | 0 | 6 | 0 | `place` |
 | [COASTAL SIGNAL](#coastal-signal) | `coastal` | 180 | 0 | 0 | `coastal_station` |
 | [COMMODITY PRICES](#commodity-prices) | `commodity_prices` | 0 | 11 | 0 | `place` |
+| [COMMON ERA CLIMATE](#common-era-climate) | `common_era` | 0 | 8 | 0 | `place` |
+| [CONSUMER PRICES](#consumer-prices) | `consumer_prices` | 0 | 38 | 0 | `place` |
 | [CORAL THERMAL MEMORY](#coral-thermal-memory) | `coral_thermal_memory` | 0 | 214 | 0 | `place` |
 | [COUNTRY CLIMATE](#country-climate) | `country_climate` | 0 | 292 | 0 | `place` |
 | [CROP HARVEST](#crop-harvest) | `crop_harvest` | 0 | 190 | 0 | `place` |
+| [CULTURAL WORK](#cultural-work) | `cultural_work` | 0 | 35 | 0 | `place` |
 | [DART TSUNAMI](#dart-tsunami) | `dart_tsunami` | 11 | 0 | 0 | `place` |
 | [DAYLIGHT](#daylight) | `daylight` | 0 | 0 | 1522 | `place` |
+| [DEEP TIME OCEANS](#deep-time-oceans) | `deep_time_oceans` | 0 | 8 | 0 | `place` |
 | [DIGITAL ACCESS](#digital-access) | `digital_access` | 0 | 214 | 0 | `place` |
 | [EARTHQUAKE RUPTURE REPLAY](#earthquake-rupture-replay) | `ridgecrest` | 0 | 27 | 0 | `place` |
 | [ECLIPSE GRID REPLAY](#eclipse-grid-replay) | `grid_eclipse` | 0 | 6 | 0 | `place` |
@@ -52,11 +56,13 @@ Press `p` on a channel, type a name or ID, and press `Enter` to remember the cho
 | [FRESHWATER USE](#freshwater-use) | `water_use` | 0 | 186 | 0 | `place` |
 | [GAMMA LAB](#gamma-lab) | `gamma_lab` | 1579 | 0 | 0 | `place` |
 | [GLACIER BALANCE](#glacier-balance) | `glacier_balance` | 0 | 248 | 0 | `place` |
+| [GLOBAL GLACIER MASS](#global-glacier-mass) | `glacier_regions` | 0 | 21 | 0 | `place` |
 | [GOODS TRADE](#goods-trade) | `goods_trade` | 0 | 195 | 0 | `place` |
 | [GPS DISPLACEMENT REPLAY](#gps-displacement-replay) | `cascadia_gps` | 0 | 13 | 0 | `place` |
 | [GRAVITY WATER ATLAS](#gravity-water-atlas) | `gravis` | 0 | 100 | 0 | `place` |
 | [GREAT LAKES ICE](#great-lakes-ice) | `superior_ice` | 0 | 6 | 0 | `place` |
 | [GREAT LAKES STORM REPLAY](#great-lakes-storm-replay) | `erie_replay` | 0 | 5 | 0 | `place` |
+| [GREEN ECONOMY](#green-economy) | `green_economy` | 0 | 31 | 0 | `place` |
 | [GRID PULSE](#grid-pulse) | `grid_pulse` | 20 | 0 | 0 | `place` |
 | [GRID WEEK](#grid-week) | `grid_week` | 0 | 15 | 0 | `place` |
 | [GROUNDWATER](#groundwater) | `groundwater` | 0 | 1034 | 0 | `place` |
@@ -64,6 +70,7 @@ Press `p` on a channel, type a name or ID, and press `Enter` to remember the cho
 | [HARBOR BASIN](#harbor-basin) | `harbor_clockwork` | 16 | 0 | 0 | `place` |
 | [HEALTH ATLAS](#health-atlas) | `health_atlas` | 0 | 217 | 0 | `place` |
 | [HOME HEATING](#home-heating) | `home_heating` | 0 | 37 | 0 | `place` |
+| [HOUSING SPACE](#housing-space) | `housing_space` | 0 | 38 | 0 | `place` |
 | [INCOME & RESERVES](#income--reserves) | `income_finance` | 0 | 207 | 0 | `place` |
 | [INCOME SHARES](#income-shares) | `income_shares` | 0 | 171 | 0 | `place` |
 | [INTERNATIONAL TOURISM](#international-tourism) | `international_tourism` | 0 | 208 | 0 | `place` |
@@ -79,6 +86,7 @@ Press `p` on a channel, type a name or ID, and press `Enter` to remember the cho
 | [NUTRITION](#nutrition) | `nutrition` | 0 | 192 | 0 | `place` |
 | [OCEAN CARGO RADAR](#ocean-cargo-radar) | `ocean_cargo` | 8 | 32 | 0 | `place` |
 | [OCEAN DRIFTERS](#ocean-drifters) | `ocean_drifters` | 53 | 0 | 0 | `place` |
+| [OCEAN HEAT & SALT](#ocean-heat--salt) | `ocean_heat` | 0 | 4 | 0 | `place` |
 | [OCEAN PRODUCTION](#ocean-production) | `ocean_production` | 0 | 462 | 0 | `place` |
 | [OCEAN SECTIONS](#ocean-sections) | `ocean_sections` | 0 | 47 | 0 | `place` |
 | [OZONE SOUNDINGS](#ozone-soundings) | `polar_soundings` | 0 | 8 | 0 | `place` |
@@ -95,6 +103,7 @@ Press `p` on a channel, type a name or ID, and press `Enter` to remember the cho
 | [PORT CONTAINER FLOW](#port-container-flow) | `port_flow` | 0 | 240 | 0 | `place` |
 | [PORT PARTNERS](#port-partners) | `port_partners` | 0 | 815 | 0 | `place` |
 | [POTOMAC GAUGES](#potomac-gauges) | `potomac_gauges` | 0 | 9 | 0 | `place` |
+| [PRICE LEVELS & PPP](#price-levels--ppp) | `price_levels` | 0 | 213 | 0 | `place` |
 | [PUBLIC FINANCE](#public-finance) | `public_finance` | 0 | 161 | 0 | `place` |
 | [RADAR DISPLACEMENT](#radar-displacement) | `radar_displacement` | 0 | 2 | 0 | `place` |
 | [RADIOSONDE](#radiosonde) | `sounding_desk` | 15 | 0 | 0 | `place` |
@@ -112,6 +121,7 @@ Press `p` on a channel, type a name or ID, and press `Enter` to remember the cho
 | [SEAFLOOR CANYON ATLAS](#seafloor-canyon-atlas) | `canyon_relief` | 0 | 18 | 0 | `place` |
 | [SINKING PARTICLES](#sinking-particles) | `particle_flux` | 0 | 4 | 0 | `place` |
 | [SMOKE SPECTRA](#smoke-spectra) | `smoke_spectra` | 0 | 13 | 0 | `place` |
+| [SNOW COVER](#snow-cover) | `snow_cover` | 0 | 3 | 0 | `place` |
 | [SNOWPACK REPLAY](#snowpack-replay) | `sierra_snow` | 0 | 14 | 0 | `place` |
 | [SOIL PULSE](#soil-pulse) | `soil_pulse` | 0 | 60 | 0 | `place` |
 | [STATE OUTPUT](#state-output) | `state_output` | 0 | 51 | 0 | `place` |
@@ -1943,6 +1953,78 @@ Compare monthly nominal prices in matching units across eleven international com
 | Sugar | Global markets | `sugar` | World Bank / Pink Sheet / 2 Dec 2026 / Monthly averages in nominal US dollars. Compare quotes within this market on one scale. |
 | Fertilizers | Global markets | `fertilizer` | World Bank / Pink Sheet / 2 Dec 2026 / Monthly averages in nominal US dollars. Compare quotes within this market on one scale. |
 
+## COMMON ERA CLIMATE
+
+Common Era annual proxy temperature reconstructions and percentile bounds by method
+
+**ARCHIVE · 8 choices** · `kind = "common_era"` · `place = "lmr-v2-1"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://www.ncei.noaa.gov/pub/data/paleo/pages2k/neukom2019temp/pages2k_ngeo19_recons.nc>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| LMRv2.1 | Global / PAGES2k | `lmr-v2-1` | NOAA WDS / PAGES2k (Neukom et al. 2019) / Annual May-April proxy reconstruction relative to 1961-1990 (1-2000 CE). Ensemble median and 2.5th-97.5th percentile bounds; no instrumental splice. |
+| BHM | Global / PAGES2k | `bhm` | NOAA WDS / PAGES2k (Neukom et al. 2019) / Annual May-April proxy reconstruction relative to 1961-1990 (1-2000 CE). Ensemble median and 2.5th-97.5th percentile bounds; no instrumental splice. |
+| DA | Global / PAGES2k | `da` | NOAA WDS / PAGES2k (Neukom et al. 2019) / Annual May-April proxy reconstruction relative to 1961-1990 (1-2000 CE). Ensemble median and 2.5th-97.5th percentile bounds; no instrumental splice. |
+| CPS | Global / PAGES2k | `cps` | NOAA WDS / PAGES2k (Neukom et al. 2019) / Annual May-April proxy reconstruction relative to 1961-1990 (1-2000 CE). Ensemble median and 2.5th-97.5th percentile bounds; no instrumental splice. |
+| OIE | Global / PAGES2k | `oie` | NOAA WDS / PAGES2k (Neukom et al. 2019) / Annual May-April proxy reconstruction relative to 1961-1990 (1-2000 CE). Ensemble median and 2.5th-97.5th percentile bounds; no instrumental splice. |
+| PAI | Global / PAGES2k | `pai` | NOAA WDS / PAGES2k (Neukom et al. 2019) / Annual May-April proxy reconstruction relative to 1961-1990 (1-2000 CE). Ensemble median and 2.5th-97.5th percentile bounds; no instrumental splice. |
+| PCR | Global / PAGES2k | `pcr` | NOAA WDS / PAGES2k (Neukom et al. 2019) / Annual May-April proxy reconstruction relative to 1961-1990 (1-2000 CE). Ensemble median and 2.5th-97.5th percentile bounds; no instrumental splice. |
+| M08 | Global / PAGES2k | `m08` | NOAA WDS / PAGES2k (Neukom et al. 2019) / Annual May-April proxy reconstruction relative to 1961-1990 (1-2000 CE). Ensemble median and 2.5th-97.5th percentile bounds; no instrumental splice. |
+
+## CONSUMER PRICES
+
+Monthly HICP annual inflation rates for headline, food, energy, services and core baskets
+
+**ARCHIVE · 38 choices** · `kind = "consumer_prices"` · `place = "DE"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table?lang=en>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Germany | Europe / DE | `DE` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Austria | Europe / AT | `AT` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Belgium | Europe / BE | `BE` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Bulgaria | Europe / BG | `BG` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Croatia | Europe / HR | `HR` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Cyprus | Europe / CY | `CY` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Czechia | Europe / CZ | `CZ` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Denmark | Europe / DK | `DK` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Estonia | Europe / EE | `EE` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Euro area (EA11-1999, EA12-2001, EA13-2007, EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026) | Europe / EA | `EA` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| European Union (EU6-1958, EU9-1973, EU10-1981, EU12-1986, EU15-1995, EU25-2004, EU27-2007, EU28-2013, EU27-2020) | Europe / EU | `EU` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Finland | Europe / FI | `FI` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| France | Europe / FR | `FR` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Greece | Europe / EL | `EL` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Hungary | Europe / HU | `HU` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Iceland | Europe / IS | `IS` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Ireland | Europe / IE | `IE` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Italy | Europe / IT | `IT` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Latvia | Europe / LV | `LV` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Lithuania | Europe / LT | `LT` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Luxembourg | Europe / LU | `LU` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Malta | Europe / MT | `MT` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Montenegro | Europe / ME | `ME` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Netherlands | Europe / NL | `NL` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| North Macedonia | Europe / MK | `MK` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Norway | Europe / NO | `NO` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Poland | Europe / PL | `PL` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Portugal | Europe / PT | `PT` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Romania | Europe / RO | `RO` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Serbia | Europe / RS | `RS` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Slovakia | Europe / SK | `SK` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Slovenia | Europe / SI | `SI` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Spain | Europe / ES | `ES` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Sweden | Europe / SE | `SE` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Switzerland | Europe / CH | `CH` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| Türkiye | Europe / TR | `TR` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| United Kingdom | Europe / UK | `UK` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+| United States | Europe / US | `US` | Eurostat / European Union / prc_hicp_manr / Monthly HICP annual rate of change (%) across headline, food, energy, services, and core (excluding energy, food, alcohol and tobacco). Shared scale; breaks and withheld values omitted. |
+
 ## CORAL THERMAL MEMORY
 
 Two 12-week calendars and an annual overlay of coral heat or sea temperature in 214 reef regions
@@ -2675,6 +2757,54 @@ Compare yield, tonnes and harvested area for eight crops by reporting economy
 | Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | FAOSTAT |
 | Zambia | Sub-Saharan Africa | `ZMB` | FAOSTAT |
 | Zimbabwe | Sub-Saharan Africa | `ZWE` | FAOSTAT |
+
+## CULTURAL WORK
+
+Cultural employment headcounts and shares of total, female and male employment
+
+**ARCHIVE · 35 choices** · `kind = "cultural_work"` · `place = "FR"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/cult_emp_sex/default/table?lang=en>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| France | Europe / FR | `FR` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Austria | Europe / AT | `AT` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Belgium | Europe / BE | `BE` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Bulgaria | Europe / BG | `BG` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Croatia | Europe / HR | `HR` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Cyprus | Europe / CY | `CY` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Czechia | Europe / CZ | `CZ` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Denmark | Europe / DK | `DK` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Estonia | Europe / EE | `EE` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Finland | Europe / FI | `FI` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Germany | Europe / DE | `DE` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Greece | Europe / EL | `EL` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Hungary | Europe / HU | `HU` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Iceland | Europe / IS | `IS` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Ireland | Europe / IE | `IE` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Italy | Europe / IT | `IT` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Latvia | Europe / LV | `LV` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Lithuania | Europe / LT | `LT` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Luxembourg | Europe / LU | `LU` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Malta | Europe / MT | `MT` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Montenegro | Europe / ME | `ME` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Netherlands | Europe / NL | `NL` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| North Macedonia | Europe / MK | `MK` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Norway | Europe / NO | `NO` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Poland | Europe / PL | `PL` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Portugal | Europe / PT | `PT` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Romania | Europe / RO | `RO` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Serbia | Europe / RS | `RS` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Slovakia | Europe / SK | `SK` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Slovenia | Europe / SI | `SI` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Spain | Europe / ES | `ES` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Sweden | Europe / SE | `SE` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Switzerland | Europe / CH | `CH` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| Türkiye | Europe / TR | `TR` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
+| United Kingdom | Europe / UK | `UK` | Eurostat / European Union / cult_emp_sex / Cultural employment headcount (thousands of persons) and shares: % of total employment (All), % of female employment (Female), and % of male employment (Male). Separate scales; breaks and withheld values omitted. |
 
 ## DART TSUNAMI
 
@@ -4230,6 +4360,27 @@ See the Sun's path, daylight hours and twilight for your city and around the wor
 | [Ziyang](<https://www.geonames.org/1783683/>) | Sichuan / China | `1783683` | GeoNames / Asia/Shanghai |
 | [Zoucheng](<https://www.geonames.org/1783633/>) | Shandong / China | `1783633` | GeoNames / Asia/Shanghai |
 | [Zunyi](<https://www.geonames.org/1783621/>) | Guizhou / China | `1783621` | GeoNames / Asia/Shanghai |
+
+## DEEP TIME OCEANS
+
+Cenozoic proxy sea level and regional benthic oxygen isotope stacks against age in ka BP
+
+**ARCHIVE · 8 choices** · `kind = "deep_time_oceans"` · `place = "miller-2020-sea-level"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Miller 2020 sea level](<https://doi.org/10.1594/PANGAEA.923139>) | Global | `miller-2020-sea-level` | Miller et al. 2020 / PANGAEA.923139 (CC BY 4.0) / Cenozoic proxy-based relative sea-level reconstruction (no model simulations). Age in ka BP runs toward present. |
+| [Intermediate North Atlantic][deep_time_oceans-1] | North Atlantic | `stern-2018-int-na` | Stern & Lisiecki 2018 / PANGAEA.891137 (CC BY 3.0) / Regional benthic d18O stack (VPDB), formal standard error, and core count. Age in ka BP runs toward present (chronology assumes constant radiocarbon reservoir age). Higher d18O indicates colder deep ocean or larger ice volume. |
+| [Deep North Atlantic][deep_time_oceans-1] | North Atlantic | `stern-2018-deep-na` | Stern & Lisiecki 2018 / PANGAEA.891137 (CC BY 3.0) / Regional benthic d18O stack (VPDB), formal standard error, and core count. Age in ka BP runs toward present (chronology assumes constant radiocarbon reservoir age). Higher d18O indicates colder deep ocean or larger ice volume. |
+| [Intermediate South Atlantic][deep_time_oceans-1] | South Atlantic | `stern-2018-int-sa` | Stern & Lisiecki 2018 / PANGAEA.891137 (CC BY 3.0) / Regional benthic d18O stack (VPDB), formal standard error, and core count. Age in ka BP runs toward present (chronology assumes constant radiocarbon reservoir age). Higher d18O indicates colder deep ocean or larger ice volume. |
+| [Deep South Atlantic][deep_time_oceans-1] | South Atlantic | `stern-2018-deep-sa` | Stern & Lisiecki 2018 / PANGAEA.891137 (CC BY 3.0) / Regional benthic d18O stack (VPDB), formal standard error, and core count. Age in ka BP runs toward present (chronology assumes constant radiocarbon reservoir age). Higher d18O indicates colder deep ocean or larger ice volume. |
+| [Intermediate Pacific][deep_time_oceans-1] | Pacific Ocean | `stern-2018-int-pac` | Stern & Lisiecki 2018 / PANGAEA.891137 (CC BY 3.0) / Regional benthic d18O stack (VPDB), formal standard error, and core count. Age in ka BP runs toward present (chronology assumes constant radiocarbon reservoir age). Higher d18O indicates colder deep ocean or larger ice volume. |
+| [Deep Pacific][deep_time_oceans-1] | Pacific Ocean | `stern-2018-deep-pac` | Stern & Lisiecki 2018 / PANGAEA.891137 (CC BY 3.0) / Regional benthic d18O stack (VPDB), formal standard error, and core count. Age in ka BP runs toward present (chronology assumes constant radiocarbon reservoir age). Higher d18O indicates colder deep ocean or larger ice volume. |
+| [Deep Indian][deep_time_oceans-1] | Indian Ocean | `stern-2018-deep-ind` | Stern & Lisiecki 2018 / PANGAEA.891137 (CC BY 3.0) / Regional benthic d18O stack (VPDB), formal standard error, and core count. Age in ka BP runs toward present (chronology assumes constant radiocarbon reservoir age). Higher d18O indicates colder deep ocean or larger ice volume. |
+
+[deep_time_oceans-1]: <https://doi.org/10.1594/PANGAEA.891137>
 
 ## DIGITAL ACCESS
 
@@ -8200,6 +8351,40 @@ Follow winter gains, summer losses and reported net change through hydrological 
 | Vavilov Ice Cap (No. 104) | RU / Russian Arctic | `wgms-707` | WGMS / 707 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
 | Spider | US / Western Canada Usa | `wgms-3941` | WGMS / 3941 / Hydrological year. Positive balance is gain in metres of water equivalent. Seasons and net uncertainty where reported. |
 
+## GLOBAL GLACIER MASS
+
+Annual global and regional glacier mass change and specific balance with uncertainties
+
+**ARCHIVE · 21 choices** · `kind = "glacier_regions"` · `place = "global"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://doi.org/10.5904/wgms-amce-2026-02-10>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Global | All RGI regions | `global` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Arctic Canada North | RGI ACN | `rgi-acn` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Arctic Canada South | RGI ACS | `rgi-acs` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Alaska | RGI ALA | `rgi-ala` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Antarctic and Subantarctic | RGI ANT | `rgi-ant` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Central Asia | RGI ASC | `rgi-asc` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| South Asia East | RGI ASE | `rgi-ase` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| North Asia | RGI ASN | `rgi-asn` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| South Asia West | RGI ASW | `rgi-asw` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Caucasus and Middle East | RGI CAU | `rgi-cau` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Central Europe | RGI CEU | `rgi-ceu` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Greenland Periphery | RGI GRL | `rgi-grl` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Iceland | RGI ISL | `rgi-isl` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| New Zealand | RGI NZL | `rgi-nzl` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Russian Arctic | RGI RUA | `rgi-rua` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Southern Andes (Patagonia) | RGI SA1 | `rgi-sa1` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Southern Andes (Central) | RGI SA2 | `rgi-sa2` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Scandinavia | RGI SCA | `rgi-sca` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Svalbard and Jan Mayen | RGI SJM | `rgi-sjm` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Low Latitudes | RGI TRP | `rgi-trp` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+| Western Canada and US | RGI WNA | `rgi-wna` | WGMS / AMCE 2026-02-10 / Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales. |
+
 ## GOODS TRADE
 
 Explore the composition of merchandise exports and imports by product group
@@ -8575,6 +8760,50 @@ December 2022 storm on all five Great Lakes, with four water gauges per lake and
 | [Lake Michigan](<https://tidesandcurrents.noaa.gov/stationhome.html?id=9087031>) | Wisconsin, Illinois and Michigan, US | `michigan` | 4 gauges with wind / Dec 22-25 2022 |
 | [Lake Huron](<https://tidesandcurrents.noaa.gov/stationhome.html?id=9075014>) | Michigan, US | `huron` | 4 gauges with wind / Dec 22-25 2022 |
 | [Lake Ontario](<https://tidesandcurrents.noaa.gov/stationhome.html?id=9052030>) | New York, US | `ontario` | 4 gauges, Oswego wind / Dec 22-25 2022 |
+
+## GREEN ECONOMY
+
+Environmental goods and services employment alongside government protection spending
+
+**ARCHIVE · 31 choices** · `kind = "green_economy"` · `place = "DE"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/env_ac_egss1/default/table?lang=en>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Germany | Europe / DE | `DE` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Austria | Europe / AT | `AT` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Belgium | Europe / BE | `BE` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Bulgaria | Europe / BG | `BG` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Croatia | Europe / HR | `HR` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Czechia | Europe / CZ | `CZ` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Denmark | Europe / DK | `DK` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Estonia | Europe / EE | `EE` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Finland | Europe / FI | `FI` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| France | Europe / FR | `FR` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Greece | Europe / EL | `EL` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Hungary | Europe / HU | `HU` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Iceland | Europe / IS | `IS` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Ireland | Europe / IE | `IE` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Italy | Europe / IT | `IT` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Latvia | Europe / LV | `LV` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Lithuania | Europe / LT | `LT` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Luxembourg | Europe / LU | `LU` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Malta | Europe / MT | `MT` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Netherlands | Europe / NL | `NL` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Poland | Europe / PL | `PL` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Portugal | Europe / PT | `PT` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Romania | Europe / RO | `RO` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Slovenia | Europe / SI | `SI` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Spain | Europe / ES | `ES` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Sweden | Europe / SE | `SE` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Switzerland | Europe / CH | `CH` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Cyprus | Europe / CY | `CY` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Norway | Europe / NO | `NO` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Serbia | Europe / RS | `RS` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
+| Slovakia | Europe / SK | `SK` | Eurostat / European Union / env_ac_egss1, gov_10a_exp / Environmental goods and services sector (EGSS) employment in FTE vs general-government environmental protection expenditure (COFOG GF05) as % of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks and withheld values omitted. |
 
 ## GRID PULSE
 
@@ -10306,6 +10535,57 @@ Compare the shares of people unable to heat their homes adequately by income gro
 | Türkiye | Europe / TR | `TR` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
 | United Kingdom | Europe / UK | `UK` | Eurostat / European Union / sdg_07_60 / People unable to heat home adequately. Income split at 60% of national median equivalised income. |
 
+## HOUSING SPACE
+
+Overcrowding rates for the total population split at 60% of median equivalised income
+
+**ARCHIVE · 38 choices** · `kind = "housing_space"` · `place = "IT"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho05a/default/table?lang=en>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Italy | Europe / IT | `IT` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Albania | Europe / AL | `AL` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Austria | Europe / AT | `AT` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Belgium | Europe / BE | `BE` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Bulgaria | Europe / BG | `BG` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Croatia | Europe / HR | `HR` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Cyprus | Europe / CY | `CY` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Czechia | Europe / CZ | `CZ` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Denmark | Europe / DK | `DK` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Estonia | Europe / EE | `EE` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Euro area (EA11-1999, EA12-2001, EA13-2007, EA15-2008, EA16-2009, EA17-2011, EA18-2014, EA19-2015, EA20-2023, EA21-2026) | Europe / EA | `EA` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| European Union (EU6-1958, EU9-1973, EU10-1981, EU12-1986, EU15-1995, EU25-2004, EU27-2007, EU28-2013, EU27-2020) | Europe / EU | `EU` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Finland | Europe / FI | `FI` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| France | Europe / FR | `FR` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Germany | Europe / DE | `DE` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Greece | Europe / EL | `EL` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Hungary | Europe / HU | `HU` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Iceland | Europe / IS | `IS` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Ireland | Europe / IE | `IE` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Latvia | Europe / LV | `LV` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Lithuania | Europe / LT | `LT` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Luxembourg | Europe / LU | `LU` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Malta | Europe / MT | `MT` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Montenegro | Europe / ME | `ME` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Netherlands | Europe / NL | `NL` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| North Macedonia | Europe / MK | `MK` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Norway | Europe / NO | `NO` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Poland | Europe / PL | `PL` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Portugal | Europe / PT | `PT` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Romania | Europe / RO | `RO` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Serbia | Europe / RS | `RS` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Slovakia | Europe / SK | `SK` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Slovenia | Europe / SI | `SI` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Spain | Europe / ES | `ES` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Sweden | Europe / SE | `SE` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Switzerland | Europe / CH | `CH` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| Türkiye | Europe / TR | `TR` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+| United Kingdom | Europe / UK | `UK` | Eurostat / European Union / ilc_lvho05a / EU-SILC overcrowding rate (%) for the total population, split at 60% of national median equivalised disposable income. Shared scale; breaks and withheld values omitted. |
+
 ## INCOME & RESERVES
 
 Compare national income, reserve cover, external debt service and development assistance
@@ -11908,6 +12188,21 @@ NOAA Global Drifter Program regional tracks, a 3D ocean globe and velocity roses
 | Wake Island | North Pacific | `wake` | NOAA SBD / four nearest tracks within 1200 km |
 | Marshall Islands | North Pacific | `marshalls` | NOAA SBD / four nearest tracks within 1200 km |
 | Emperor Seamounts | North Pacific | `emperors` | NOAA SBD / four nearest tracks within 1200 km |
+
+## OCEAN HEAT & SALT
+
+Yearly ocean heat content, temperature and salinity anomalies for the world and three basins
+
+**ARCHIVE · 4 choices** · `kind = "ocean_heat"` · `place = "world"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [World](<https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-w0-700m.dat>) | Global Ocean | `world` | NOAA NCEI / WOA Data Analysis / Yearly 0-700 m heat and temperature from 1955; yearly 0-2000 m heat and 0-700 m salinity start in 2005 (earlier years blank, never pentads). Independent scales. |
+| [Atlantic](<https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-a0-700m.dat>) | Atlantic Ocean | `atlantic` | NOAA NCEI / WOA Data Analysis / Yearly 0-700 m heat and temperature from 1955; yearly 0-2000 m heat and 0-700 m salinity start in 2005 (earlier years blank, never pentads). Independent scales. |
+| [Pacific](<https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-p0-700m.dat>) | Pacific Ocean | `pacific` | NOAA NCEI / WOA Data Analysis / Yearly 0-700 m heat and temperature from 1955; yearly 0-2000 m heat and 0-700 m salinity start in 2005 (earlier years blank, never pentads). Independent scales. |
+| [Indian](<https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-i0-700m.dat>) | Indian Ocean | `indian` | NOAA NCEI / WOA Data Analysis / Yearly 0-700 m heat and temperature from 1955; yearly 0-2000 m heat and 0-700 m salinity start in 2005 (earlier years blank, never pentads). Independent scales. |
 
 ## OCEAN PRODUCTION
 
@@ -14268,6 +14563,232 @@ Follow nine gauges from Williamsport through Washington into the tidal Potomac
 | [Alexandria](<https://api.water.noaa.gov/nwps/v1/gauges/AXTV2>) | VA | `axtv2` | NOAA NWPS / AXTV2 / Potomac River / Nov-Dec 2026 / hourly UTC except Williamsport at 11 UTC. Local zeros differ. Observations only. |
 | [Lewisetta (IN MLLW)](<https://api.water.noaa.gov/nwps/v1/gauges/LWTV2>) | VA | `lwtv2` | NOAA NWPS / LWTV2 / Potomac River / Nov-Dec 2026 / hourly UTC except Williamsport at 11 UTC. Local zeros differ. Observations only. |
 
+## PRICE LEVELS & PPP
+
+Compare PPP price level indices, income per person and GDP deflator inflation by economy
+
+**ARCHIVE · 213 choices** · `kind = "price_levels"` · `place = "CHE"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/PA.NUS.GDP.PLI>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| American Samoa | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Aruba | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bermuda | North America | `BMU` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Cayman Islands | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Channel Islands | Europe & Central Asia | `CHI` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cuba | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| Curacao | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominica | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Eritrea | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Faroe Islands | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| French Polynesia | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Greenland | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guam | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Isle of Man | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kosovo | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Liechtenstein | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Macao SAR, China | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Monaco | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Caledonia | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Northern Mariana Islands | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Puerto Rico (US) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| San Marino | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Sint Maarten (Dutch part) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Turks and Caicos Islands | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| Virgin Islands (U.S.) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
 ## PUBLIC FINANCE
 
 Read central government finances as shares of output or revenue
@@ -15938,6 +16459,22 @@ Inspect high optical depths during September 2015 at Palangkaraya
 | Palangkaraya / 2015-09-12 | Indonesia | `2015-09-12` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
 | Palangkaraya / 2015-09-13 | Indonesia | `2015-09-13` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
 | Palangkaraya / 2015-09-14 | Indonesia | `2015-09-14` | NASA AERONET / Herizal / Level 2.0 direct sun. Shared optical depth scale. Breaks over 30 min shown as gaps. |
+
+## SNOW COVER
+
+Monthly snow-covered land area across the Northern Hemisphere, Eurasia and North America
+
+**ARCHIVE · 3 choices** · `kind = "snow_cover"` · `place = "nh-land"`
+
+[Source notes and rebuild instructions](../src/providers/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://www.ncei.noaa.gov/data/snow-cover-extent/access/nhsce_v01r01_19661004_20261130.nc>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Northern Hemisphere | NH Land (incl. Greenland) | `nh-land` | NOAA NCEI / Snow Cover CDR v01r01 / Monthly mean snow-covered land area from weekly CDR grids (C00756). Months with fewer than 3 valid weeks (>=90% land coverage) stay blank. |
+| Eurasia | NH Land (lon >= -11 deg) | `eurasia` | NOAA NCEI / Snow Cover CDR v01r01 / Monthly mean snow-covered land area from weekly CDR grids (C00756). Months with fewer than 3 valid weeks (>=90% land coverage) stay blank. |
+| North America | NH Land (lon < -11 deg, incl. Greenland) | `north-america` | NOAA NCEI / Snow Cover CDR v01r01 / Monthly mean snow-covered land area from weekly CDR grids (C00756). Months with fewer than 3 valid weeks (>=90% land coverage) stay blank. |
 
 ## SNOWPACK REPLAY
 

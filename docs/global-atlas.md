@@ -1,6 +1,21 @@
 # The global atlas
 
-Press `/` to search the Library. Open **World & Society** for country comparisons, **Heat & sea level** for monthly records, **Ocean Sections** for repeat ocean surveys or **Stellar Spectra** for infrared measurements. The three presets cover 84 offline instruments plus Weather. The hourly forecast lives in **Weather**. Your Home layout stays the same.
+Press `/` to search the Library. Open **Planet Records** for ocean heat, glacier mass, snow cover and paleoclimate, **World & Society** for country comparisons, **Heat & sea level** for monthly records, **Ocean Sections** for repeat ocean surveys or **Stellar Spectra** for infrared measurements. The four presets cover 94 offline instruments plus Weather. The hourly forecast lives in **Weather**. Your Home layout stays the same.
+
+## Explore the two Horizon desks
+
+The [Atlas Horizons preset](../examples/atlas-horizons.toml) places all 10 additions from the 24 December 2026 catalogue update alongside Temperature Record and Glacier Balance on two desks. Run it from the repository and press `[` or `]` to switch desks.
+
+```sh
+cargo run --locked --bin cybercenter -- --demo --config examples/atlas-horizons.toml
+```
+
+| Desk | What to try |
+| --- | --- |
+| Planet records | Compare yearly 0–700 m and 0–2000 m heat content in Ocean Heat & Salt, inspect regional ice loss in Global Glacier Mass, step through hemispheric Snow Cover seasons with `W/S`, compare eight 2,000-year reconstructions in Common Era Climate and inspect proxy sea level and benthic δ¹⁸O in Deep Time Oceans alongside Temperature Record. |
+| Prices, living & glaciers | Compare monthly HICP inflation components in Consumer Prices and global purchasing-power indices in Price Levels & PPP. Check EU-SILC overcrowding in Housing Space, environmental jobs and government protection spending in Green Economy, cultural employment shares in Cultural Work and per-glacier series in Glacier Balance. |
+
+See the [Atlas Horizons measurement notes](../src/providers/fixtures/observations/README.md#atlas-horizons) for sampling rules, gap preservation, units and licences.
 
 ## Explore the five new desks
 
@@ -68,7 +83,7 @@ See [field data and processing](../src/providers/fixtures/observations/README.md
 
 ## Compare economies
 
-Twenty-nine instruments use the same globe, map and charts. Together they cover 218 measures across 217 economies. The table counts each economy with at least one published series for the instrument.
+Thirty instruments use the same globe, map and charts. Together they cover 223 measures across 217 economies. The table counts each economy with at least one published series for the instrument.
 
 Search for `population_atlas` with `/` and press Enter. Press Enter to engage the instrument. Use `p` to select a country or economy. Click a year on the graph and then select another country on the map. The year stays fixed for that comparison. Press `F` to return to the latest report for the selected measure.
 
@@ -103,13 +118,14 @@ Search for `population_atlas` with `/` and press Enter. Press Enter to engage th
 | Materials & fuel | Resource Rents | Economic rents from oil, gas, coal, minerals and forests | 214 |
 | Agriculture | Farm Inputs | Fertilizer, irrigation, land, cereal output and livestock | 211 |
 | Cities & growth | Digital Access | Subscription counts, fixed-line density and internet use by sex | 214 |
+| Income & banking | Price Levels & PPP | GDP and household price level indices, constant-PPP GDP and GNI per person and GDP deflator inflation | 213 |
 
 `A/D` changes the measure. `W/S` steps through 1990–2025. `+/-` changes economy and `T` plays the years. Drag the globe to rotate it. Click a small chart to choose that measure. `V` switches to a world map with neighboring ranks. When there is room, the map lists the number of reporting economies above it and the lowest and highest values below it, each with its economy code. A second press returns to the globe.
 
 - Color shows rank among economies reporting that measure in the selected year. Ties share a rank. A larger value can mean higher water stress or mortality. Color carries no judgment about performance.
 - The large graph covers the selected economy. Growth, inflation and signed balance bars extend from zero. Related charts each use their own scale. On the map the horizontal comparison bars share a zero and one scale for the visible economies.
 - **World** is the published aggregate for that product. When unavailable, **Median** is the middle value among reporting economies, with equal weight for each economy. Missing reports have no rank and do not enter this calculation.
-- A place appears when it has data for at least one measure. A gap stays blank even if another economy or nearby year has data. The same-year comparison can therefore be empty. See the [104 original WDI definitions](atlas-indicators.md) and the [30 additional FAO and UN Tourism measures](../src/providers/fixtures/observations/README.md#production-transport-and-energy).
+- A place appears when it has data for at least one measure. A gap stays blank even if another economy or nearby year has data. The same-year comparison can therefore be empty. See the [104 original WDI definitions](atlas-indicators.md), the [30 additional FAO and UN Tourism measures](../src/providers/fixtures/observations/README.md#production-transport-and-energy), the [84 Atlas Explorer WDI measures](../src/providers/fixtures/observations/world-series.md) and the [5 Atlas Horizons WDI measures](../src/providers/fixtures/observations/horizon-series.md).
 
 Read the units with each measure. ILO youth unemployment covers ages 15–24 and uses the youth labor force as its denominator. Gross enrollment can exceed 100% because pupils outside the official age range count. Gross savings covers the whole economy. Energy intensity uses megajoules per 2021 purchasing-power-adjusted dollar of GDP. The greenhouse gas series exclude land use, land-use change and forestry. Annual PM2.5 exposure and the current US AQI in Air Quality use different units and periods.
 
@@ -162,36 +178,36 @@ Use `+/-` to switch to **Sky** at the same hour. Read total cloud cover alongsid
 
 ## How the atlas was screened
 
-The supplied **22 December 2026** catalogue with corrections through 23 December contains 10,250 research entries. Its authority directory, overlap audits, readiness reviews and later corrections inform selection without adding to that count. For example, the ocean viewer uses the corrected 2025 release, and Sea Level Record keeps the local reference for each gauge. Some describe a variable, others an agency, a regional edition, a paper or an entire data portal. A feed is a good fit when it adds a distinct comparison, has a usable time or geographic axis and has traceable definitions, units, rights and gaps. A new variable or station can often use an existing view.
+The supplied **24 December 2026** catalogue contains 10,513 research entries (+256 over the 22 December edition). Its authority directory, overlap audits, readiness reviews and later corrections inform selection without adding to that count. For example, the ocean viewer uses the corrected 2025 release, Sea Level Record keeps the local reference for each gauge, and Deep Time Oceans retains proxy archives without model simulations. Some entries describe a variable, others an agency, a regional edition, a paper or an entire data portal. A feed is a good fit when it adds a distinct comparison, has a usable time or geographic axis and has traceable definitions, units, rights and gaps. A new variable or station can often use an existing view.
 
 | Atlas section | Entries | Decision |
 | --- | ---: | --- |
-| Water and oceans | 1,548 | Groundwater, bottle profiles and sinking flux join the gauge, reef, buoy and section records. Operational tides stay in the live viewer. |
-| Atmosphere and space | 1,852 | Hourly weather, stations, upper air and climate records share the forecast and history collections. Pacific Bands adds four temperature series alongside the existing buoy replay. |
-| Earth and biosphere | 1,948 | Glacier Balance adds individual glacier histories. Farm Inputs complements Crop Harvest. Material Cycles and Resource Rents distinguish material flows from economic value. |
-| Society and economics | 1,815 | Country charts use the same controls across 218 measures. Commodity benchmarks and regional housing data retain their own coverage, prices and units. |
-| Civic places and mobility | 1,512 | New mobility records keep rail journeys and freight shares distinct. Guest Nights includes NUTS 2 regions. City coordinates and civil zones power Daylight. |
-| Specialist science | 1,562 | Daylight uses published sunrise definitions. Spitzer spectra and CALSPEC stars retain their own wavelength coverage and uncertainty fields. |
+| Water and oceans | 1,588 | Ocean Heat & Salt and Deep Time Oceans join groundwater, bottle profiles, sinking flux, gauges, reefs, buoys and sections. Operational tides stay in the live viewer. |
+| Atmosphere and space | 1,872 | Common Era Climate and Snow Cover join hourly weather, stations, upper air, Pacific Bands and climate records. |
+| Earth and biosphere | 1,999 | Global Glacier Mass complements individual Glacier Balance histories. Farm Inputs, Material Cycles and Resource Rents keep flows distinct from economic value. |
+| Society and economics | 1,857 | Country charts use the same controls across 223 measures including Price Levels & PPP. Consumer Prices, Housing Space, Green Economy and commodity benchmarks retain their own periods, denominators and units. |
+| Civic places and mobility | 1,540 | Cultural Work joins rail volumes, travel and freight modes, NUTS 2 Guest Nights and Daylight. |
+| Specialist science | 1,644 | Daylight uses published sunrise definitions. Spitzer spectra and CALSPEC stars retain their own wavelength coverage and uncertainty fields. |
 | Supplemental sources | 13 | Atomic Lines and Merger Waves use separate views of the same measured-series engine. Digital Access expands the internet and telephone indicators in Basic Services. |
 
-The second pass added 44 matched entries and identified the Kepler light curves already in Transit Lab. `SCI-04` supplies the atomic spectroscopy use case. The viewer uses the NIST Handbook’s Strong Lines subset. `SCI3-36` supplies the rise and twilight definitions. Daylight calculates the times locally. The public finance, nutrition and travel entries identify measurements, so their periods and units can differ from the atlas proposals. Bank Access draws on Findex and WDI. Home Heating and Resource Rents are adjacent measurements from the reviewed Eurostat and WDI releases. Monthly stays let you inspect seasonality, but the viewer does not compute the separate `126` concentration statistic.
+The second pass added 44 matched entries and identified the Kepler light curves already in Transit Lab. The third pass (24 December) added 9 newly matched identifiers and updated `SOC-15` and `SOC-18` to cross-reference Price Levels & PPP and Consumer Prices, while keeping compatibility with the 22 December edition. `SCI-04` supplies the atomic spectroscopy use case. The viewer uses the NIST Handbook’s Strong Lines subset. `SCI3-36` supplies the rise and twilight definitions. Daylight calculates the times locally. The public finance, nutrition and travel entries identify measurements, so their periods and units can differ from the atlas proposals. Bank Access draws on Findex and WDI. Home Heating, Housing Space, Green Economy and Resource Rents are adjacent measurements from the reviewed Eurostat and WDI releases. Monthly stays let you inspect seasonality, but the viewer does not compute the separate `126` concentration statistic.
 
 The [indexer](../tools/triage_atlas.py) finds chapters by heading, compares every section with the document’s summary table and checks that each source ID is unique. Run it from a checkout to regenerate the full list locally. The report retains the source line, an excerpt, links, exact matches in the [source index](feed-survey.csv) and suggested destinations.
 
 | Decision | Entries | How to use it |
 | --- | ---: | --- |
-| Selected family | 119 | Products or measurements feeding the implemented views. An original agency and a WDI series can cover the same measurement. |
+| Selected family | 128 | Products or measurements feeding the implemented views. An original agency and a WDI series can cover the same measurement. |
 | Existing coverage | 18 | A specific product or measurement already appears in an existing channel. See scope below. |
-| Topic overlap | 5,592 | Topic matches alone give insufficient evidence of a distinct compatible series. |
-| Discovery only | 1,099 | Catalogs, gazetteers and portals aid discovery. |
-| No clear fit | 3,422 | The description does not establish a clear fit. |
+| Topic overlap | 5,686 | Topic matches alone give insufficient evidence of a distinct compatible series. |
+| Discovery only | 1,148 | Catalogs, gazetteers and portals aid discovery. |
+| No clear fit | 3,533 | The description does not establish a clear fit. |
 
-The last three decisions use text matching. They do not represent individual tests of every endpoint. For example, `DIG-02` and the ITU internet-use measurement both lead to Basic Services. The `ATM-130` gridded HadCRUT entry overlaps the series behind Temperature Record. The [source decisions](source-decisions.md) document the results for the atlas and regional candidates, including the Blackwall Peak measurements and the separation of wave spectra from bulk observations.
+The last three decisions use text matching. They do not represent individual tests of every endpoint. For example, `DIG-02` and the ITU internet-use measurement both lead to Basic Services. The `ATM-130` gridded HadCRUT entry overlaps the series behind Temperature Record. The [source decisions](source-decisions.md) document the results for the atlas and regional candidates, including the Blackwall Peak measurements, the separation of wave spectra from bulk observations and the seven Horizon candidates excluded after live verification.
 
 ### Selected families
 
 <details>
-<summary>Find a channel by atlas identifier across all 119 selected entries</summary>
+<summary>Find a channel by atlas identifier across all 128 selected entries</summary>
 
 Each row points to the channel or channels that use the measurement. For coverage dates, units and the exact provider, open a channel and press `X`.
 
@@ -207,9 +223,13 @@ Each row points to the channel or channels that use the measurement. For coverag
 | Climate Assessment | ATM-CAN004 |
 | Coastal History | WAT-51 |
 | Commodity Prices | SOC-52, SOC-53, SOC-54, SOC-55, SOC-56, SOC-57 |
+| Common Era Climate | ATM-CAI006 |
+| Consumer Prices | SOC-19 |
 | Coral Thermal Memory / Reef Heat | WAT-60 |
 | Country Climate | ATM-CAL031 |
+| Cultural Work | CIV-51 |
 | Daylight | CIV-02, CIV-03, SCI3-36 |
+| Deep Time Oceans | CW-AGGARCH55-01, CW-AGGARCH56-02 |
 | Education | SOC-84, SOC-85, SOC-86, SOC-87, SOC-88, SOC-89 |
 | Emissions Atlas | E120 |
 | Employment | SOC-26, SOC-27, SOC-28, SOC-29, SOC-32 |
@@ -220,7 +240,9 @@ Each row points to the channel or channels that use the measurement. For coverag
 | Freight Modes | CIV-40 |
 | Freshwater Use | WAT-37 |
 | Glacier Balance | E30 |
+| Global Glacier Mass | E31 |
 | Goods Trade | SOC-49, SOC-50 |
+| Green Economy | CW-AT-004 |
 | Groundwater | WAT-03 |
 | Guest Nights | 125, CIV-III-43 |
 | Health Atlas | SOC-08, SOC-73, SOC-75, SOC-78, SOC-79 |
@@ -232,14 +254,18 @@ Each row points to the channel or channels that use the measurement. For coverag
 | Land and Food / Crop Harvest / Farm Inputs | E62 |
 | Material Cycles | 176, 178, CW-AS-001 |
 | Merger Waves | SCI-06 |
-| National Accounts | SOC-13, SOC-14, SOC-15, SOC-17, SOC-18 |
+| National Accounts | SOC-13, SOC-14, SOC-17 |
+| National Accounts / Consumer Prices | SOC-18 |
+| National Accounts / Price Levels & PPP | SOC-15 |
 | Nutrition | CS-Z35, SOC-76 |
+| Ocean Heat & Salt | CW-DEPTHAGGREGATE1-001 |
 | Ocean Production | W4-033 |
 | Ocean Sections | W4-030 |
 | Pacific Bands | ATM-46 |
 | Population Atlas | SOC-01, SOC-02, SOC-03, SOC-05, SOC-10 |
 | Population Atlas / City Growth | SOC-09 |
 | Population Flows | SOC-06, SOC-07 |
+| Price Levels & PPP | CS-Z01 |
 | Public Finance | SOC-42, SOC-43, SOC-44, SOC-45 |
 | Rail Volumes / Freight Modes | CIV-16 |
 | Research & Innovation | SOC-91, SOC-92 |

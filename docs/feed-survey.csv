@@ -292,7 +292,6 @@ Atlas Explorer,WDI,databank.worldbank.org,https://databank.worldbank.org/data/do
 Atlas Explorer,country list,download.geonames.org,https://download.geonames.org/export/dump/countryInfo.txt,Source notes,,0,0,0
 Atlas Explorer,first-level regions,download.geonames.org,https://download.geonames.org/export/dump/admin1CodesASCII.txt,Source notes,,0,0,0
 Atlas Explorer,GeoNames cities15000,download.geonames.org,https://download.geonames.org/export/dump/cities15000.zip,Source notes,,0,0,0
-Atlas Explorer,Eurostat,ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/,Source review,,0,0,0
 Atlas Explorer,Eurostat,ec.europa.eu,https://ec.europa.eu/eurostat/web/main/help/copyright-notice,Source notes,,0,0,0
 Atlas Explorer,municipal recycling,ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table?lang=en,Source notes,,0,0,0
 Atlas Explorer,event records,gwosc.org,https://gwosc.org/eventapi/json/GWTC-1-confident/,Source notes,,0,0,0
@@ -302,6 +301,13 @@ Atlas Explorer,GLAMOS,www.glamos.ch,https://www.glamos.ch/en/downloads,Source re
 Atlas Explorer,IANA,www.iana.org,https://www.iana.org/time-zones,Source notes / Source review,,0,0,0
 Atlas Explorer,NIST Handbook,www.nist.gov,https://www.nist.gov/pml/handbook-basic-atomic-spectroscopic-data,Source notes / Source review,,0,0,0
 Atlas Explorer,Pink Sheet,www.worldbank.org,https://www.worldbank.org/en/research/commodity-markets,Source review,,0,0,0
+Atlas Horizons,Dussaillant et al. 2025,doi.org,https://doi.org/10.5194/essd-17-1977-2025,Source notes,,0,0,0
+Atlas Horizons,Eurostat,ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/,Source review,,0,0,0
+Atlas Horizons,gov_10a_exp,ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en,Source notes,,0,0,0
+Atlas Horizons,NOAA NCEI OHC,www.ncei.noaa.gov,https://www.ncei.noaa.gov/products/ocean-heat-salt-sea-level,Source notes / Source review,,0,0,0
+Atlas Horizons,NOAA Snow CDR,www.ncei.noaa.gov,https://www.ncei.noaa.gov/products/climate-data-records/snow-cover-extent,Source notes / Source review,,0,0,0
+Atlas Horizons,PAGES2k,www.ncei.noaa.gov,https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=noaa-recon-26872,Source notes / Source review,,0,0,0
+Atlas Horizons,NIST SRD terms,www.nist.gov,https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications,Source review,,0,0,0
 "Atmosphere, wildlife and energy",country,www.neso.energy,https://www.neso.energy/data-portal/country-carbon-intensity-forecast,Source notes,,0,0,0
 "Atmosphere, wildlife and energy",national,www.neso.energy,https://www.neso.energy/data-portal/national-carbon-intensity-forecast,Source notes,,0,0,0
 "Atmosphere, wildlife and energy",regional,www.neso.energy,https://www.neso.energy/data-portal/regional-carbon-intensity-forecast,Source notes,,0,0,0
@@ -1382,6 +1388,9 @@ Deep space / Particles & radiation,GD 71 / Infrared (CALSPEC) / GD 71 / Optical 
 Deep space / Particles & radiation,Sirius / Infrared (CALSPEC) / Sirius / Optical (CALSPEC),ssb.stsci.edu,https://ssb.stsci.edu/trds/calspec/sirius_stis_005.fits,Places,STELLAR STANDARDS,0,2,0
 Deep space / Particles & radiation,Sun / Optical (CALSPEC),ssb.stsci.edu,https://ssb.stsci.edu/trds/calspec/sun_reference_stis_002.fits,Places,STELLAR STANDARDS,0,1,0
 Deep space / Particles & radiation,Vega / Infrared (CALSPEC) / Vega / Optical (CALSPEC),ssb.stsci.edu,https://ssb.stsci.edu/trds/calspec/alpha_lyr_stis_012.fits,Places,STELLAR STANDARDS,0,2,0
+Deep time,DEEP TIME OCEANS (7 selections),doi.org,https://doi.org/10.1594/PANGAEA.891137,Places / Source notes / Source review,DEEP TIME OCEANS,0,7,0
+Deep time,Miller 2020 sea level (Global),doi.org,https://doi.org/10.1594/PANGAEA.923139,Places / Source notes / Source review,DEEP TIME OCEANS,0,1,0
+Deep time,COMMON ERA CLIMATE (8 selections),www.ncei.noaa.gov,https://www.ncei.noaa.gov/pub/data/paleo/pages2k/neukom2019temp/pages2k_ngeo19_recons.nc,Places,COMMON ERA CLIMATE,0,8,0
 Earth observation / Lakes & channels / Rivers & basins,Amu Darya (Afghanistan / Tajikistan),soto.podaac.earthdatacloud.nasa.gov,"https://soto.podaac.earthdatacloud.nasa.gov/hydrocron/v1/timeseries?feature=Reach&feature_id=46179000011&start_time=2023-07-01T00:00:00Z&end_time=2026-12-20T00:00:00Z&output=csv&fields=reach_id,time_str,wse,wse_u,width,width_u,reach_q,reach_q_b,ice_clim_f,ice_dyn_f,partial_f,n_good_nod,obs_frac_n,p_n_nodes,p_length,p_width,p_lon,p_lat,river_name,collection_shortname,crid,sword_version,cycle_id,pass_id&collection_name=SWOT_L2_HR_RiverSP_D",Places,SWOT WATER LEVELS,0,1,0
 Earth observation / Lakes & channels / Rivers & basins,Amur (Russia),soto.podaac.earthdatacloud.nasa.gov,"https://soto.podaac.earthdatacloud.nasa.gov/hydrocron/v1/timeseries?feature=Reach&feature_id=42213200011&start_time=2023-07-01T00:00:00Z&end_time=2026-12-20T00:00:00Z&output=csv&fields=reach_id,time_str,wse,wse_u,width,width_u,reach_q,reach_q_b,ice_clim_f,ice_dyn_f,partial_f,n_good_nod,obs_frac_n,p_n_nodes,p_length,p_width,p_lon,p_lat,river_name,collection_shortname,crid,sword_version,cycle_id,pass_id&collection_name=SWOT_L2_HR_RiverSP_D",Places,SWOT WATER LEVELS,0,1,0
 Earth observation / Lakes & channels / Rivers & basins,"Arkansas (Kansas, US)",soto.podaac.earthdatacloud.nasa.gov,"https://soto.podaac.earthdatacloud.nasa.gov/hydrocron/v1/timeseries?feature=Reach&feature_id=74249300091&start_time=2023-07-01T00:00:00Z&end_time=2026-12-20T00:00:00Z&output=csv&fields=reach_id,time_str,wse,wse_u,width,width_u,reach_q,reach_q_b,ice_clim_f,ice_dyn_f,partial_f,n_good_nod,obs_frac_n,p_n_nodes,p_length,p_width,p_lon,p_lat,river_name,collection_shortname,crid,sword_version,cycle_id,pass_id&collection_name=SWOT_L2_HR_RiverSP_D",Places,SWOT WATER LEVELS,0,1,0
@@ -3316,6 +3325,7 @@ Heat & sea level,Global analyses (Global) / HadCRUT5 interval (Global) / Land an
 Heat & sea level,Global (Earth) / Northern Hemisphere (Earth) / Southern Hemisphere (Earth),www.metoffice.gov.uk,https://www.metoffice.gov.uk/hadobs/hadcrut5/,Places / Source notes,TEMPERATURE RECORD,0,3,0
 Heat & sea level / Land & resources,COUNTRY CLIMATE (292 selections),crudata.uea.ac.uk,https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/crucy.2606161920.v4.10/countries/,Places / Source notes,COUNTRY CLIMATE,0,292,0
 Homes & utilities,HOME HEATING (37 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/sdg_07_60/default/table?lang=en,Places / Source notes,HOME HEATING,0,37,0
+Homes & utilities,HOUSING SPACE (38 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho05a/default/table?lang=en,Places / Source notes,HOUSING SPACE,0,38,0
 Homes & utilities / Income & banking,BANK ACCESS (194 selections),data.worldbank.org,https://data.worldbank.org/indicator/FB.CBK.BRCH.P5,Places / Source notes,BANK ACCESS,0,194,0
 Homes & utilities / Materials & fuel,MATERIAL CYCLES (32 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/sdg_12_41/default/table?lang=en,Places / Source notes,MATERIAL CYCLES,0,32,0
 Ice cores and ozone,Barnola et al. 1991,doi.org,https://doi.org/10.3402/tellusb.v43i2.15249,Survey / Source notes,,0,0,0
@@ -3360,6 +3370,8 @@ Ice cores and ozone,Vostok use constraints,www.ncei.noaa.gov,https://www.ncei.no
 Ice cores and ozone,WAIS Divide WD2014,www.ncei.noaa.gov,https://www.ncei.noaa.gov/access/paleo-search/study/20246,Survey / Source review,,0,0,0
 Ice cores and ozone / Water and transport,100 m files / GML archive,gml.noaa.gov,https://gml.noaa.gov/aftp/data/ozwv/Ozonesonde/,Survey,,0,0,0
 Income & banking,INCOME SHARES (171 selections),data.worldbank.org,https://data.worldbank.org/indicator/SI.POV.GINI,Places / Source notes,INCOME SHARES,0,171,0
+Income & banking,PRICE LEVELS & PPP (213 selections),data.worldbank.org,https://data.worldbank.org/indicator/PA.NUS.GDP.PLI,Places,PRICE LEVELS & PPP,0,213,0
+Income & banking,CONSUMER PRICES (38 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table?lang=en,Places / Source notes,CONSUMER PRICES,0,38,0
 Income & banking / Markets,INCOME & RESERVES (207 selections),data.worldbank.org,https://data.worldbank.org/indicator/NY.GNP.PCAP.CD,Places / Source notes,INCOME & RESERVES,0,207,0
 International tides,rolling seven-day file,apps.des.qld.gov.au,https://apps.des.qld.gov.au/data-sets/storm-tides/tide-7dayopdata.csv,Survey / Source notes,,0,0,0
 International tides,Environment Agency tide gauge API,environment.data.gov.uk,https://environment.data.gov.uk/flood-monitoring/doc/tidegauge,Survey / Source review,,0,0,0
@@ -3447,10 +3459,17 @@ Locks and canals,Great Lakes datums,www.tidesandcurrents.noaa.gov,https://www.ti
 Locks and canals,USGS National Hydrography Dataset,www.usgs.gov,https://www.usgs.gov/national-hydrography/national-hydrography-dataset,Survey,,0,0,0
 Locks and canals / River and lake gauges / Water and transport,France Hub'Eau Hydrométrie / Hub'Eau hydrometry / Service Central Vigicrues and PHyC producers,www.data.gouv.fr,https://www.data.gouv.fr/dataservices/hubeau-hydrometrie,Survey / Source notes,,0,0,0
 Materials & fuel,RESOURCE RENTS (214 selections),data.worldbank.org,https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS,Places / Source notes,RESOURCE RENTS,0,214,0
+Materials & fuel,GREEN ECONOMY (31 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/env_ac_egss1/default/table?lang=en,Places / Source notes,GREEN ECONOMY,0,31,0
 Materials & fuel / Trade & traffic,GOODS TRADE (195 selections),data.worldbank.org,https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN,Places / Source notes,GOODS TRADE,0,195,0
 Obtain and read the database,country file format,crudata.uea.ac.uk,https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/crucy.2606161920.v4.10/Read_Me_CRU_CY.txt,Source notes,,0,0,0
 Ocean climate & life,ALOHA / 150 m (Hawaii / Pacific) / ALOHA / 200 m (Hawaii / Pacific) / ALOHA / 300 m (Hawaii / Pacific) / ALOHA / 500 m (Hawaii / Pacific),doi.org,https://doi.org/10.26008/1912/bco-dmo.737393.4,Places / Source notes / Source review,SINKING PARTICLES,0,4,0
 Ocean climate & life / Ocean instruments,OCEAN PRODUCTION (462 selections),doi.org,https://doi.org/10.26008/1912/bco-dmo.893182.8,Places / Source notes / Source review,OCEAN PRODUCTION,0,462,0
+Ocean heat & ice,GLOBAL GLACIER MASS (21 selections),doi.org,https://doi.org/10.5904/wgms-amce-2026-02-10,Places / Source notes / Source review,GLOBAL GLACIER MASS,0,21,0
+Ocean heat & ice,Atlantic (Atlantic Ocean),www.ncei.noaa.gov,https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-a0-700m.dat,Places,OCEAN HEAT & SALT,0,1,0
+Ocean heat & ice,"Eurasia (NH Land (lon >= -11 deg)) / North America (NH Land (lon < -11 deg, incl. Greenland)) / Northern Hemisphere (NH Land (incl. Greenland))",www.ncei.noaa.gov,https://www.ncei.noaa.gov/data/snow-cover-extent/access/nhsce_v01r01_19661004_20261130.nc,Places,SNOW COVER,0,3,0
+Ocean heat & ice,Indian (Indian Ocean),www.ncei.noaa.gov,https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-i0-700m.dat,Places,OCEAN HEAT & SALT,0,1,0
+Ocean heat & ice,Pacific (Pacific Ocean),www.ncei.noaa.gov,https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-p0-700m.dat,Places,OCEAN HEAT & SALT,0,1,0
+Ocean heat & ice,World (Global Ocean),www.ncei.noaa.gov,https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-w0-700m.dat,Places,OCEAN HEAT & SALT,0,1,0
 Ocean instruments / Terrain & water,Monterey / MS1 A (2015) / Monterey / MS1 C (2016),doi.org,https://doi.org/10.5066/F7FT8J7Q,Places / Source notes,CANYON CURRENT,0,2,0
 Ocean instruments / Wave observations,WAVE COMPASS (27 selections),www.ndbc.noaa.gov,https://www.ndbc.noaa.gov/data/historical/swden/46035w2024.txt.gz,Places,WAVE COMPASS,0,27,0
 Paired river gauges,layer 50 flowlines,3dhp.nationalmap.gov,https://3dhp.nationalmap.gov/arcgis/rest/services/usgs_3dhp_all/FeatureServer/50,Survey,,0,0,0
@@ -5866,6 +5885,7 @@ Weather stations,Seattle Tacoma Airport (WA / US),www.ncei.noaa.gov,https://www.
 "Weather, climate and wildlife","provincial bulletin, p. 84",www2.gov.bc.ca,https://www2.gov.bc.ca/assets/gov/environment/air-land-water/water/river-forecast/2022.pdf#page=84,Source review,,0,0,0
 What the map represents,Natural Earth geography,www.naturalearthdata.com,https://www.naturalearthdata.com/downloads/50m-physical-vectors/,Source notes,,0,0,0
 What the records measure,grid cells assigned to Malta and Italy,crudata.uea.ac.uk,https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/crucy.2606161920.v4.10/Read_Me_CRU_CY_Updated_Country_Definitions.txt,Source notes,,0,0,0
+Work & education,CULTURAL WORK (35 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/cult_emp_sex/default/table?lang=en,Places / Source notes,CULTURAL WORK,0,35,0
 World Development Indicators,Access to clean fuels and technologies for cooking  (% of population),data.worldbank.org,https://data.worldbank.org/indicator/EG.CFT.ACCS.ZS,Source notes,,0,0,0
 World Development Indicators,Access to electricity (% of population),data.worldbank.org,https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS,Source notes,,0,0,0
 World Development Indicators,Account ownership at a financial institution or with a mobile-money-service provider (% of population ages 15+),data.worldbank.org,https://data.worldbank.org/indicator/FX.OWN.TOTL.ZS,Source notes,,0,0,0

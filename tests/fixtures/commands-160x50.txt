@@ -21,25 +21,25 @@
  │ Systems & Ops  │   SOLAR RADIO REPLAY                                                                                            Channel  │⠊⢉⣙⡣            │
  │ Audio & Radio  │                                                                                                                          │⠞⠛⠁             │
  │ Visuals & Termi│                                                                                                                          │  ⠁             │
- │                │                                                                                                                          │⠅⠄⠁             │
- │ ON THE WALL ───│                                                                                                                          │⠅⠁⠁             │
- │ [1] GLOBAL TRAC│                                                                                                                          │⠤⠔⠊             │
- │ [2] SYSTEM TELE│                                                                                                                          │⠁ ⠁             │
- │ [3] WEATHER RAD│                                                                                                                          │ C4        ⠄    │
- │ [4] SOLAR ACTIV│                                                                                                                          │  ⠁ ⠰  ⠄⠄⠄⠄⠅⠅⠅⠅⠄│
- │ [5] MARKET TAPE│                                                                                                                          │⠅ ⠅⠅⠅⠅⠑⠒⢢⠅⠅⠅⠅⠅⠅⠅│
- │ [6] AUDIO ANALY│                                                                                                                          │5KT · 944MB     │
- │                │                                                                                                                          │────────────────┘
- │ IN FOCUS ──────│                                                                                                                          │
- │ GLOBAL TRACKING│                                                                                                                          │────────── DEMO ┐
- │                │                                                                                                                          │Waterfall       │
- │ Orbital, air an│                                                                                                                          │  PK -3.5 dBFS  │
- │ network overlay│                                                                                                                          │▀▝▀▗⣄▀▀▘▘▀▗▖▀⠉⢹ │
- │                │                                                                                                                          │▄⢀⣠⡞⠹⢤▄▄⢀⢀▟⠙▙⣦▄ │
- │ FEED           │                                                                                                                          │▄⠾▀⠁▀⠈▐⣄⡞▀⠁▀⠉▝⣦ │
- │ Orbit & mission│                                                                                                                          │⠋▝▀▀▀▀▀⠈⠁▀▀▀▀⣀▝ │
- │ Aviation       │                                                                                                                          │  RMS -9.8 dBFS │
- │                │                                                                                                                          │  PK -4.8 dBFS  │
+ │ Planet Records │                                                                                                                          │⠅⠄⠁             │
+ │                │                                                                                                                          │⠅⠁⠁             │
+ │ ON THE WALL ───│                                                                                                                          │⠤⠔⠊             │
+ │ [1] GLOBAL TRAC│                                                                                                                          │⠁ ⠁             │
+ │ [2] SYSTEM TELE│                                                                                                                          │ C4        ⠄    │
+ │ [3] WEATHER RAD│                                                                                                                          │  ⠁ ⠰  ⠄⠄⠄⠄⠅⠅⠅⠅⠄│
+ │ [4] SOLAR ACTIV│                                                                                                                          │⠅ ⠅⠅⠅⠅⠑⠒⢢⠅⠅⠅⠅⠅⠅⠅│
+ │ [5] MARKET TAPE│                                                                                                                          │5KT · 944MB     │
+ │ [6] AUDIO ANALY│                                                                                                                          │────────────────┘
+ │                │                                                                                                                          │
+ │ IN FOCUS ──────│                                                                                                                          │────────── DEMO ┐
+ │ GLOBAL TRACKING│                                                                                                                          │Waterfall       │
+ │                │                                                                                                                          │  PK -3.5 dBFS  │
+ │ Orbital, air an│                                                                                                                          │▀▝▀▗⣄▀▀▘▘▀▗▖▀⠉⢹ │
+ │ network overlay│                                                                                                                          │▄⢀⣠⡞⠹⢤▄▄⢀⢀▟⠙▙⣦▄ │
+ │                │                                                                                                                          │▄⠾▀⠁▀⠈▐⣄⡞▀⠁▀⠉▝⣦ │
+ │ FEED           │                                                                                                                          │⠋▝▀▀▀▀▀⠈⠁▀▀▀▀⣀▝ │
+ │ Orbit & mission│                                                                                                                          │  RMS -9.8 dBFS │
+ │ Aviation       │                                                                                                                          │  PK -4.8 dBFS  │
  │                │                                                                                                                          │⣀⢀⡀▙▀▀▀▘▘▀▀▘⢀⡀⣀ │
  │                │                                                                                                                          │⠻⠟▚▜▄▖▄▄▙⢀⣀▄▟⠻⠏ │
  │                │ ↑↓ Select   Enter Run   Tab Configurations   Esc Close                                                                   │▀▝▀⠈⠉▜▛▄⢶▞▀▘⠁▀▀ │
@@ -49,4 +49,4 @@
  6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  WASD Move  E Full  / Library  p Places  \ Directory  * Favorite  H Home  R Replace  G Config  V Layout  C Theme  ~ Cmds  Z Help  QQ Quit                 ▸ RUN
 
-Styled buffer FNV: 6ac0c2cef332336c
+Styled buffer FNV: f996f43eaa5c675d

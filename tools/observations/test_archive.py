@@ -96,6 +96,47 @@ class ArchiveTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             table.read(geo="PT", time="2024", unit="USD")
 
+    def test_eurostat_signed_rates_require_opt_in(self):
+        def axis(*labels):
+            return {
+                "category": {
+                    "index": {v: i for i, v in enumerate(labels)},
+                    "label": {v: v for v in labels},
+                }
+            }
+
+        data = {
+            "id": ["geo", "time"],
+            "dimension": {"geo": axis("DE"), "time": axis("2020-01")},
+            "value": {"0": -0.7},
+            "status": {"0": "p"},
+        }
+        with patch.object(
+            civic,
+            "get",
+            return_value=Mock(read_bytes=lambda: json.dumps(data).encode()),
+        ):
+            table = civic.Cube("hicp")
+        with self.assertRaises(ValueError):
+            table.read(geo="DE", time="2020-01")
+        self.assertEqual(
+            table.read(allow_negative=True, geo="DE", time="2020-01"), (-0.7, "p")
+        )
+
+    def test_editions_keep_builders_groups_and_outputs_disjoint(self):
+        import rebuild
+
+        seen_builders, seen_outputs, seen_groups = set(), set(), set()
+        for edition in rebuild.EDITIONS:
+            builders, outputs, groups, _name, manifest = rebuild.edition_spec(edition)
+            self.assertIn(manifest, outputs)
+            self.assertFalse(seen_builders & set(builders), edition)
+            self.assertFalse(seen_outputs & set(outputs), edition)
+            self.assertFalse(seen_groups & set(groups), edition)
+            seen_builders.update(builders)
+            seen_outputs.update(outputs)
+            seen_groups.update(groups)
+
     def test_quality_labels_must_correspond_to_field_samples(self):
         page = example()
         for invalid in (["e"], ["", "", "unknown"]):

@@ -521,3 +521,47 @@ World Bank Commodity Price Data (Pink Sheet), 2 December 2026 edition.
 World Bank World Development Indicators, 18 December 2026 bulk edition,
 CC BY 4.0. Source agencies and indicator links for 84 additional series
 are listed in src/providers/fixtures/observations/world-series.md.
+
+Atlas Horizons, 24 December 2026
+--------------------------------
+The embedded extracts, selections, conversions and display methods are
+documented in src/providers/fixtures/observations/README.md. Changes were
+made by Cybercenter. No endorsement by the providers is implied.
+CC BY 4.0 terms: https://creativecommons.org/licenses/by/4.0/
+CC BY 3.0 terms: https://creativecommons.org/licenses/by/3.0/
+
+NOAA NCEI Global Ocean Heat and Salt Content (WOA Data Analysis),
+yearly basin tables, 1955-2025 (0-700 m) and 2005-2025 (0-2000 m and
+salinity). https://www.ncei.noaa.gov/products/ocean-heat-salt-sea-level
+
+World Glacier Monitoring Service (2026), Annual mass-change estimates for
+the world's glaciers, release 2026-02-10, CC BY 4.0.
+https://doi.org/10.5904/wgms-amce-2026-02-10
+Dussaillant et al. (2025), Earth System Science Data 17(5), 1977-2006.
+https://doi.org/10.5194/essd-17-1977-2025
+
+NOAA NCEI Climate Data Record of Northern Hemisphere Snow Cover Extent,
+Version 1 Revision 1 (C00756), 1967-2025 monthly regional averages.
+https://www.ncei.noaa.gov/products/climate-data-records/snow-cover-extent
+
+NOAA WDS Paleoclimatology / PAGES 2k Consortium (Neukom et al., 2019),
+Global Common Era Temperature Reconstructions (1-2000 CE), Nature
+Geoscience 12, 643-649.
+https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=noaa-recon-26872
+
+PANGAEA proxy paleoclimate archives:
+Miller, K. G., Browning, J. V., Schmelz, W. J., Kopp, R. E., Mountain, G. S.
+and Wright, J. D. (2020), Cenozoic sea-level and cryospheric evolution,
+PANGAEA, CC BY 4.0. https://doi.org/10.1594/PANGAEA.923139
+Stern, J. V. and Lisiecki, L. E. (2018), Regional benthic d18O stacks,
+PANGAEA, CC BY 3.0. https://doi.org/10.1594/PANGAEA.891137
+
+European Union, Eurostat, data extracted 24 December 2026.
+prc_hicp_manr, ilc_lvho05a, env_ac_egss1, gov_10a_exp and cult_emp_sex.
+Geographic subsets and date and quality selections by Cybercenter.
+Eurostat bears no responsibility for the transformations or conclusions.
+
+World Bank World Development Indicators, 18 December 2026 bulk edition,
+CC BY 4.0. Source agencies and indicator links for 5 price-level and
+purchasing-power series are listed in
+src/providers/fixtures/observations/horizon-series.md.

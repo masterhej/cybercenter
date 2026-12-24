@@ -31,6 +31,59 @@ OUTPUTS = (
 )
 
 
+def edition_spec(edition):
+    if edition == "records":
+        return BUILDERS, OUTPUTS, pack.sources, "records", "inputs.sha256"
+    if edition == "atlas":
+        from atlas_books import BOOKS
+
+        return (
+            (
+                "indicators",
+                "sky_sites",
+                "signal_lab",
+                "water_records",
+                "benchmarks",
+                "civic",
+            ),
+            (
+                "atlas.inc",
+                "atlas.z",
+                "cities.inc",
+                "indicators.inc",
+                "indicators.z",
+                "indicators-flags.z",
+                "world-series.md",
+                "atlas-inputs.sha256",
+            ),
+            BOOKS,
+            "atlas",
+            "atlas-inputs.sha256",
+        )
+    if edition == "horizon":
+        from horizon_books import HORIZON
+
+        return (
+            ("climate_records", "society_records", "prices"),
+            (
+                "horizon.inc",
+                "horizon.z",
+                "prices.inc",
+                "prices.z",
+                "prices-flags.z",
+                "horizon-series.md",
+                "horizon-inputs.sha256",
+            ),
+            HORIZON,
+            "horizon",
+            "horizon-inputs.sha256",
+        )
+    raise ValueError(f"Unknown edition {edition!r}")
+
+
+EDITIONS = ("records", "atlas", "horizon")
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument(
@@ -41,44 +94,24 @@ def main():
     cli.add_argument(
         "--atlas",
         action="store_true",
-        help="Rebuild the second atlas edition independently",
+        help="Alias for --edition atlas",
+    )
+    cli.add_argument(
+        "--edition",
+        choices=EDITIONS,
+        default=None,
+        help="Observation edition to rebuild (default: records)",
     )
     args = cli.parse_args()
+    if args.atlas and args.edition and args.edition != "atlas":
+        cli.error("--atlas cannot be combined with a different --edition")
+    edition = "atlas" if args.atlas else (args.edition or "records")
     if not __debug__:
         cli.error("Archive validation requires Python assertions")
     published = files.FIXTURES / "observations"
     files.INPUTS.clear()
     files.EMITTED.clear()
-    builders, outputs, groups, name, manifest = (
-        BUILDERS,
-        OUTPUTS,
-        pack.sources,
-        "records",
-        "inputs.sha256",
-    )
-    if args.atlas:
-        from atlas_books import BOOKS
-
-        groups = BOOKS
-        builders = (
-            "indicators",
-            "sky_sites",
-            "signal_lab",
-            "water_records",
-            "benchmarks",
-            "civic",
-        )
-        name, manifest = "atlas", "atlas-inputs.sha256"
-        outputs = (
-            "atlas.inc",
-            "atlas.z",
-            "cities.inc",
-            "indicators.inc",
-            "indicators.z",
-            "indicators-flags.z",
-            "world-series.md",
-            manifest,
-        )
+    builders, outputs, groups, name, manifest = edition_spec(edition)
     for builder in builders:
         runpy.run_path(
             str(Path(__file__).with_name(builder + ".py")), run_name="__main__"
@@ -91,13 +124,13 @@ def main():
                 digest = hashlib.file_digest(src, "sha256").hexdigest()
             print(digest, p.name, sep="  ", file=out)
     changed = []
-    for name in outputs:
-        generated = files.OUT / name
-        checked = published / name
+    for output_name in outputs:
+        generated = files.OUT / output_name
+        checked = published / output_name
         if args.write:
             shutil.copyfile(generated, checked)
         elif not checked.exists() or generated.read_bytes() != checked.read_bytes():
-            changed.append(name)
+            changed.append(output_name)
     if changed:
         raise SystemExit(
             "Rebuilt files differ in " + str(files.OUT) + ": " + ", ".join(changed)

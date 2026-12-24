@@ -1,4 +1,4 @@
- CHANNEL LIBRARY   200 instruments  /  65 collections                 Esc Close
+ CHANNEL LIBRARY   210 instruments  /  67 collections                 Esc Close
   / ship_
 
   All results   Channels A-Z   Favorites  Left / Right   Filter
@@ -23,4 +23,4 @@
  Tab   142 places    /    Åland Sea   CARGO RADAR
  Enter Open collection   Tab Places   Esc Close
 
-Styled buffer FNV: 2f1d805cb30eb2b2
+Styled buffer FNV: 4835cb016c740a89
