@@ -1,5 +1,11 @@
 # Cybercenter validation
 
+## v1.18.0 · Atlas Horizons · December 24, 2026
+
+The Linux check passed 1,403 Rust tests (1,331 lib + 22 dashboard + 30 screen + 17 VFX/grid parity + 2 catalog sync + 1 benchmark), 38 offline observation importer tests, and 6 atlas-triage tests, with zero Clippy or cyclomatic-complexity warnings. All **16,118** registered place selections across 131 channels rendered cleanly in the full catalog audit across **210 channels**, **14 topics**, and **67 collections**. The [Atlas Horizons preset](../examples/atlas-horizons.toml) covers all 10 new instruments alongside Temperature Record and Glacier Balance across two desks. All seven Horizon archive outputs (`horizon.*`, `prices.*`, `prices-flags.z`, `horizon-series.md`, `horizon-inputs.sha256`) matched an idempotent rebuild across 27 pinned inputs while leaving existing `records.*`, `atlas.*`, `economic.*`, `flags.z`, and `indicators.*` archives byte-identical.
+
+See the [v1.18.0 release](https://github.com/masterhej/cybercenter/releases/tag/v1.18.0) for downloads and platform checks.
+
 ## v1.17.0 · Atlas Explorer · December 23, 2026
 
 The Linux check passed 1,400 Rust tests and 11 offline importer tests. The [catalog audit](grid-graphics.md#catalog-display-audit) covers 200 channels in five themes, 6,057 control frames and 15,719 place selections. The [preset](../examples/atlas-explorer.toml) uses 30 distinct instruments across five desks. All eight new archive files matched a rebuild with the 180 recorded input hashes. The fixture tests exercise the city clock, changes of civil time, polar night, detector timing, measured wavelengths, missing observations and source qualifiers.

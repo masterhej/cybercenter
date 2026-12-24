@@ -4,7 +4,7 @@
 
 <p><strong>A native HiDPI terminal control wall for Linux, macOS and Windows.</strong><br>
 Keep CPU and GPU usage, your forecast and storm radar on one screen. Open any panel full screen, or switch to flight paths, satellite orbits and the rings of Saturn.<br>
-Choose from <strong>200 channels</strong> across 13 topics and 65 collections. Explore <strong>15,719 selections</strong> in 121 channels. One Rust binary includes the HOLOCORE v3 engine with Kitty graphics and a Braille fallback.<br>
+Choose from <strong>210 channels</strong> across 14 topics and 67 collections. Explore <strong>16,118 selections</strong> in 131 channels. One Rust binary includes the HOLOCORE v3 engine with Kitty graphics and a Braille fallback.<br>
 By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com"><strong>CYBERFRACTURE.COM</strong></a>.</p>
 
 <p>
@@ -15,7 +15,7 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
 
 <p>
   <a href="https://github.com/masterhej/cybercenter/releases"><img src="https://img.shields.io/github/downloads/masterhej/cybercenter/total?label=Downloads&amp;color=2dd4bf" alt="Total Downloads"></a>
-  <img src="https://img.shields.io/badge/Channels-200_Built--In-10b981" alt="200 Built-In Channels">
+  <img src="https://img.shields.io/badge/Channels-210_Built--In-10b981" alt="210 Built-In Channels">
   <img src="https://img.shields.io/badge/Rust-1.99%2B-f97316?logo=rust&amp;logoColor=white" alt="Rust 1.99+">
   <img src="https://img.shields.io/badge/Linux-x86__64%20%7C%20aarch64-22c55e?logo=linux&amp;logoColor=white" alt="Linux x86_64 and aarch64">
   <img src="https://img.shields.io/badge/macOS-Apple_Silicon-64748b?logo=apple&amp;logoColor=white" alt="macOS Apple Silicon">
@@ -33,37 +33,39 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
   <sub>Recorded in demo mode at normal speed &nbsp;·&nbsp; <em>Kuiperwave (Kuiper Conflict)</em> by CYBER FRACTURE &nbsp;·&nbsp; <a href="docs/cybercenter-showcase.mp4">Repository copy</a></sub>
 </p>
 
-<p><a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp; <a href="#atlas-explorer">Atlas Explorer</a> &nbsp;·&nbsp; <a href="docs/shot-control-wall.png">Home screenshot</a> &nbsp;·&nbsp; <a href="#find-a-channel">Find a channel</a> &nbsp;·&nbsp; <a href="docs/channel-index.md">All 200 channels</a> &nbsp;·&nbsp; <a href="docs/places.md">Browse places</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
+<p><a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp; <a href="#atlas-horizons">Atlas Horizons</a> &nbsp;·&nbsp; <a href="docs/shot-control-wall.png">Home screenshot</a> &nbsp;·&nbsp; <a href="#find-a-channel">Find a channel</a> &nbsp;·&nbsp; <a href="docs/channel-index.md">All 210 channels</a> &nbsp;·&nbsp; <a href="docs/places.md">Browse places</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
 
 </div>
 
 ---
 
-## Atlas Explorer
+## Atlas Horizons
 
-[**Download v1.17.0**](https://github.com/masterhej/cybercenter/releases/tag/v1.17.0) · [All 200 channels](docs/channel-index.md) · [Places directory](docs/places.md) · [Display checks](docs/grid-graphics.md#catalog-display-audit)
+[**Download v1.18.0**](https://github.com/masterhej/cybercenter/releases/tag/v1.18.0) · [All 210 channels](docs/channel-index.md) · [Places directory](docs/places.md) · [Display checks](docs/grid-graphics.md#catalog-display-audit)
 
-**28 new channels** bring local daylight, groundwater, glaciers, rail travel, atomic spectra and gravitational waves to the Library. Open **Cities & Daily Life** for household services, travel and income. Find **Freight Modes** through Shipping or Freight & supply. Both paths keep your selection. Your Home layout stays the same.
+**10 new channels** and the **Planet Records** topic bring NOAA ocean heat & salt content, WGMS regional glacier mass, Northern Hemisphere snow cover, PAGES2k 2,000-year Common Era reconstructions, deep-time proxy sea level & benthic δ¹⁸O stacks, Eurostat HICP inflation, housing overcrowding, green economy, cultural employment, and World Bank PPP price levels to the Library — bringing the total to **210 channels** across 14 topics and 67 collections. Your Home layout stays the same.
 
-[![Six new channels in the Atlas Explorer grid](docs/shot-atlas-explorer.png)](docs/global-atlas.md#explore-the-five-new-desks)
+[![Six new channels in the Atlas Explorer grid](docs/shot-atlas-explorer.png)](docs/global-atlas.md#explore-the-two-horizon-desks)
 
-Download the [five-desk preset](https://github.com/masterhej/cybercenter/releases/download/v1.17.0/atlas-explorer.toml) and run this command from the download directory.
+All ready-made desk presets live in the repository [`examples/`](examples/) folder. Run any preset from a checkout, or fetch a single file directly from `examples/`:
 
 ```sh
-cybercenter --config atlas-explorer.toml
+curl -fLO https://raw.githubusercontent.com/masterhej/cybercenter/main/examples/atlas-horizons.toml
+cybercenter --demo --config atlas-horizons.toml
 ```
 
-Use `[` and `]` to change desks, `p` to select a city or target, and `V` inside an instrument to change views. Daylight follows the local clock of your selected city. The other 27 new channels use embedded historical data. [Read the guide and source decisions](docs/global-atlas.md).
+Use `[` and `]` to change desks, `p` to select a city, region or target, and `V` inside an instrument to change views. [Read the guide and source decisions](docs/global-atlas.md).
 
 ### Offline presets
 
-Save a preset and run its command from the same directory. Each preset has its own configuration. Demo mode uses a fixed starting date for Daylight.
+Presets are stored in [`examples/`](examples/) (kept out of release downloads so GitHub Releases contain only binaries, packages and `SHA256SUMS`). Each preset has its own configuration. Demo mode uses a fixed starting date for Daylight.
 
 | Preset | What to try | Launch offline |
 | --- | --- | --- |
-| [Atlas Explorer](https://github.com/masterhej/cybercenter/releases/download/v1.17.0/atlas-explorer.toml) · 5 desks | Open **Across the atlas** to compare the two detectors in Merger Waves or view a year of daylight. | `cybercenter --demo --config atlas-explorer.toml` |
-| [Global Atlas](https://github.com/masterhej/cybercenter/releases/download/v1.17.0/global-atlas.toml) · 4 desks | Open **Ocean, stars and climate** to explore a Pacific survey and infrared spectra. | `cybercenter --demo --config global-atlas.toml` |
-| [Field Records](https://github.com/masterhej/cybercenter/releases/download/v1.17.0/field-records.toml) · 6 desks | Open **Field instruments** to follow a wave from a buoy to a coastal gauge. | `cybercenter --demo --config field-records.toml` |
+| [Atlas Horizons](examples/atlas-horizons.toml) · 2 desks | Open **Planet records** for ocean heat, glacier mass, snow cover, Common Era reconstructions and deep-time benthic records, or **Prices, living & glaciers** for HICP inflation, PPP price levels, housing and green jobs. | `cybercenter --demo --config examples/atlas-horizons.toml` |
+| [Atlas Explorer](examples/atlas-explorer.toml) · 5 desks | Open **Across the atlas** to compare the two detectors in Merger Waves or view a year of daylight. | `cybercenter --demo --config examples/atlas-explorer.toml` |
+| [Global Atlas](examples/global-atlas.toml) · 4 desks | Open **Ocean, stars and climate** to explore a Pacific survey and infrared spectra. | `cybercenter --demo --config examples/global-atlas.toml` |
+| [Field Records](examples/field-records.toml) · 6 desks | Open **Field instruments** to follow a wave from a buoy to a coastal gauge. | `cybercenter --demo --config examples/field-records.toml` |
 
 ## Quick Start
 
@@ -88,18 +90,18 @@ curl -fsSL https://raw.githubusercontent.com/masterhej/cybercenter/main/install.
 irm https://raw.githubusercontent.com/masterhej/cybercenter/main/install.ps1 | iex
 ```
 
-- **Windows portable ZIP (no install):** extract [cybercenter-x86_64-pc-windows-msvc.zip](https://github.com/masterhej/cybercenter/releases/download/v1.17.0/cybercenter-x86_64-pc-windows-msvc.zip) and run `.\cybercenter.exe --demo`.
+- **Windows portable ZIP (no install):** extract [cybercenter-x86_64-pc-windows-msvc.zip](https://github.com/masterhej/cybercenter/releases/download/v1.18.0/cybercenter-x86_64-pc-windows-msvc.zip) and run `.\cybercenter.exe --demo`.
 - **Native Linux Distro Packages (`x86_64` & `aarch64` — swap `x86_64`/`amd64` for `aarch64`/`arm64` on ARM64):**
 
 ```bash
 # Arch Linux (.pkg.tar.zst)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.17.0/cybercenter-1.17.0-1-x86_64.pkg.tar.zst && sudo pacman -U cybercenter-1.17.0-1-x86_64.pkg.tar.zst
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.18.0/cybercenter-1.18.0-1-x86_64.pkg.tar.zst && sudo pacman -U cybercenter-1.18.0-1-x86_64.pkg.tar.zst
 
 # Debian / Ubuntu (.deb)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.17.0/cybercenter_1.17.0_amd64.deb && sudo apt install ./cybercenter_1.17.0_amd64.deb
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.18.0/cybercenter_1.18.0_amd64.deb && sudo apt install ./cybercenter_1.18.0_amd64.deb
 
 # Alpine Linux (.apk — compatible with apk 2.x and 3.x)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.17.0/cybercenter-1.17.0-r0-x86_64.apk && sudo apk add --allow-untrusted ./cybercenter-1.17.0-r0-x86_64.apk
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.18.0/cybercenter-1.18.0-r0-x86_64.apk && sudo apk add --allow-untrusted ./cybercenter-1.18.0-r0-x86_64.apk
 ```
 
 ### Build from Source (Rust 1.99+, Linux, macOS & Windows)
@@ -219,9 +221,9 @@ Press lowercase **`p`** on a wall or inside an instrument. **Tab** switches betw
 2. Mark each place you want with **F3**. Use `Ctrl+U` to clear the search and keep your marks.
 3. Press **Enter** to review the desk, give it a name and press **Enter** to save. You can compare several sites on the same channel. Your Home layout stays intact.
 
-The [Places directory](docs/places.md) has **15,719 selections in 121 channels**. A selection can be a station, an array or an entire region. Search `Puerto Rico coral` for the reef calendars, `Iowa ethanol` for the Midwest supply district or `Fiji drifters` for buoy tracks across the date line.
+The [Places directory](docs/places.md) has **16,118 selections in 131 channels**. A selection can be a station, an array or an entire region. Search `Puerto Rico coral` for the reef calendars, `Iowa ethanol` for the Midwest supply district or `Fiji drifters` for buoy tracks across the date line.
 
-Browse [all locations and sources](docs/places.md) and [coverage and data quality](docs/location-sources.md). The [source index](docs/feed-survey.csv) connects 6,042 links to the channels that use them. The [source review](docs/source-decisions.md) explains the decisions for all 64 proposals.
+Browse [all locations and sources](docs/places.md) and [coverage and data quality](docs/location-sources.md). The [source index](docs/feed-survey.csv) connects 6,062 links to the channels that use them. The [source review](docs/source-decisions.md) explains the decisions for all 64 proposals and the atlas follow-ups.
 
 ## High-Resolution Gallery (HOLOCORE v3 GPU)
 
@@ -247,13 +249,20 @@ Browse [all locations and sources](docs/places.md) and [coverage and data qualit
 | **Real-Time Audio DSP Deck** | Native PipeWire/PulseAudio (Linux), Core Audio (macOS), and WASAPI (Windows) capture driving a 7-mode analyzer (`Waveform`, `512-pt FFT`, `L×R XY Phase Goniometer`, `64-Band HDR Waterfall`, `360° Polar Radar`, `Dual VU+RTA`, `3D Wave Terrain`) plus cross-channel audio reactivity. |
 | **Two-Stage WASD Focus & Pluggable Top Bar** | Left-hand `WASD` + arrow navigation with clean `Mainframe → Widget → Fullscreen` engagement (`E`/`Enter`, `Esc`), click-to-lock target tracking across every touring channel, and a flush 1-row HOLOCORE Top Bar with an optional vendor-neutral local **Usage HUD** (off by default; bring your own JSON snapshot or local script). |
 | **BLACK BOX DVR · SYNAPSE LENS · Optical Post-FX** | `Ctrl+R` opens an in-memory 32 MiB byte-accounted **Chrono-DVR** ring to scrub/replay snapshots and export compressed `CCR1` cassettes; **SYNAPSE LENS** links clicked/selected IPs, ASNs, prefixes, PIDs, domains, and MMSIs across panes (`Shift+Y` OSC-52 copies safe read-only commands); opt-in **P31 CRT Phosphor Afterglow** (`Shift+P`) & **2.5× Optical Focus Loupe** (`Shift+L`). |
-| **One Native Binary, Zero Bloat** | Single stripped static Linux `musl`, native macOS ARM64 Mach-O, or native Windows x64 PE executable with all 200 channels and their embedded archives — zero runtime dependencies, zero telemetry, private `0600`/user-ACL credential storage, and custom desks with 1–256 slots. |
+| **One Native Binary, Zero Bloat** | Single stripped static Linux `musl`, native macOS ARM64 Mach-O, or native Windows x64 PE executable with all 210 channels and their embedded archives — zero runtime dependencies, zero telemetry, private `0600`/user-ACL credential storage, and custom desks with 1–256 slots. |
 
 ---
 
-## All 200 Built-In Channels
+## All 210 Built-In Channels
 
-All 200 channels are available on first launch. Home starts with six. The [directory index](docs/channel-index.md) lists every topic, collection and shared path. The tables below describe the instruments by area of interest.
+All 210 channels are available on first launch. Home starts with six. The [directory index](docs/channel-index.md) lists every topic, collection and shared path. The tables below describe the instruments by area of interest.
+
+### Atlas Horizons *(10)*
+
+| Area | Channels |
+| --- | --- |
+| Planet records & deep time | [Ocean Heat & Salt, Global Glacier Mass, Snow Cover, Common Era Climate, Deep Time Oceans](src/providers/fixtures/observations/README.md#planet-records-and-deep-time) |
+| Prices, housing & work | [Consumer Prices, Price Levels & PPP, Housing Space, Green Economy, Cultural Work](src/providers/fixtures/observations/README.md#prices-housing-and-work) |
 
 ### Atlas Explorer *(28)*
 

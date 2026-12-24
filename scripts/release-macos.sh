@@ -40,8 +40,7 @@ name="cybercenter-${arch}-apple-darwin"
 rm -rf dist
 mkdir -p dist
 cp "$binary" "dist/$name"
-cp LICENSE NOTICE README.md config.example.toml dist/
 (
   cd dist
-  shasum -a 256 "$name" LICENSE NOTICE README.md config.example.toml > SHA256SUMS
+  shasum -a 256 "$name" > SHA256SUMS
 )

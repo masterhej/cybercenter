@@ -10,7 +10,7 @@ command -v sha256sum >/dev/null 2>&1 || { echo "release: sha256sum is required" 
 
 rustup target add x86_64-unknown-linux-musl aarch64-unknown-linux-musl
 rm -rf dist
-mkdir -p dist/docs
+mkdir -p dist
 for target in x86_64-unknown-linux-musl aarch64-unknown-linux-musl; do
   cargo zigbuild --locked --release --target "$target"
   binary="target/$target/release/cybercenter"
@@ -26,10 +26,7 @@ for target in x86_64-unknown-linux-musl aarch64-unknown-linux-musl; do
   cp "$binary" "dist/cybercenter-$target"
 done
 
-cp README.md LICENSE NOTICE config.example.toml dist/
-cp -R docs/. dist/docs/
 (
   cd dist
-  # shellcheck disable=SC2046
-  sha256sum cybercenter-* LICENSE NOTICE README.md config.example.toml $(find docs -type f | sort) > SHA256SUMS
+  sha256sum cybercenter-* > SHA256SUMS
 )
