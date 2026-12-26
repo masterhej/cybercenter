@@ -62,7 +62,7 @@ Presets are stored in [`examples/`](examples/) (kept out of release downloads so
 
 | Preset | What to try | Launch offline |
 | --- | --- | --- |
-| [Atlas Horizons](examples/atlas-horizons.toml) · 2 desks | Open **Planet records** for ocean heat, glacier mass, snow cover, Common Era reconstructions and deep-time benthic records, or **Prices, living & glaciers** for HICP inflation, PPP price levels, housing and green jobs. | `cybercenter --demo --config examples/atlas-horizons.toml` |
+| [Atlas Horizons](examples/atlas-horizons.toml) · 2 desks | Open **Planet records** for ocean heat, glacier mass, snow cover, Common Era reconstructions and deep-time benthic records, or **Prices, living & glaciers** for HICP inflation, PPP price levels, overcrowding, green-sector FTE and cultural employment. | `cybercenter --demo --config examples/atlas-horizons.toml` |
 | [Atlas Explorer](examples/atlas-explorer.toml) · 5 desks | Open **Across the atlas** to compare the two detectors in Merger Waves or view a year of daylight. | `cybercenter --demo --config examples/atlas-explorer.toml` |
 | [Global Atlas](examples/global-atlas.toml) · 4 desks | Open **Ocean, stars and climate** to explore a Pacific survey and infrared spectra. | `cybercenter --demo --config examples/global-atlas.toml` |
 | [Field Records](examples/field-records.toml) · 6 desks | Open **Field instruments** to follow a wave from a buoy to a coastal gauge. | `cybercenter --demo --config examples/field-records.toml` |

@@ -646,7 +646,20 @@ mod tests {
         }
     }
 
-    fn check_horizon_ocean_and_glaciers() {
+    fn name_and_unit(series: &Series) -> (&str, &str) {
+        (&series.name, &series.unit)
+    }
+
+    #[test]
+    fn ocean_heat_preserves_depths_units_and_2005_start() {
+        let expected = [
+            ("0-700 m heat anom", "10^22 J"),
+            ("0-700 m SE", "10^22 J"),
+            ("0-2000 m heat anom", "10^22 J"),
+            ("0-2000 m SE", "10^22 J"),
+            ("0-700 m temp anom", "deg C"),
+            ("0-700 m salt anom", "PSS"),
+        ];
         assert_eq!(OCEAN_HEAT.places.len(), 4);
         let no_coords = OCEAN_HEAT.places.iter().all(|p| p.coordinates.is_none());
         assert!(no_coords);
@@ -655,15 +668,18 @@ mod tests {
             assert!(!page.overlay);
             assert_eq!(page.x.len(), 71);
             assert_eq!((page.x[0], page.x[70]), (1955., 2025.));
-            assert_eq!(page.series.len(), 6);
+            assert_eq!(page.x[50], 2005.);
+            let fields: Vec<_> = page.series.iter().map(name_and_unit).collect();
+            assert_eq!(fields, expected, "basin {i}");
             for deep in [2, 3, 5] {
-                let pre = &page.series[deep].values[..50];
-                assert!(pre.iter().all(Option::is_none));
+                let values = &page.series[deep].values;
+                assert!(values[..50].iter().all(Option::is_none));
+                assert!(values[50].is_some(), "basin {i}, field {deep}");
             }
-            let has_deep = page.series[2].values[50..].iter().any(Option::is_some);
-            let has_salt = page.series[5].values[50..].iter().any(Option::is_some);
-            assert!(has_deep && has_salt);
         }
+    }
+
+    fn check_horizon_glaciers() {
         assert_eq!(GLACIER_REGIONS.places.len(), 21);
         assert_eq!(GLACIER_REGIONS.places[0].id, "global");
         let places = GLACIER_REGIONS.places;
@@ -683,6 +699,8 @@ mod tests {
     fn check_horizon_snow_and_paleo() {
         assert_eq!(SNOW_COVER.places.len(), 3);
         assert_eq!(SNOW_COVER.browse, Some("Region"));
+        let sources = SNOW_COVER.sources;
+        assert!(sources.iter().any(|s| s.contains("W/S steps regions.")));
         let nh = SNOW_COVER.get(position(SNOW_COVER, "nh-land"));
         assert!(nh.shape == Shape::Seasons);
         assert_eq!(nh.x.len(), 708);
@@ -720,7 +738,34 @@ mod tests {
         }
         assert_eq!(DEEP_TIME.get(0).series.len(), 1);
         assert_eq!(DEEP_TIME.get(0).series[0].unit, "m");
-        assert_eq!(DEEP_TIME.get(1).series.len(), 3);
+        for i in 1..DEEP_TIME.places.len() {
+            let page = DEEP_TIME.get(i);
+            assert_eq!(page.series.len(), 3);
+            assert_eq!(name_and_unit(&page.series[2]), ("Points", "count"));
+        }
+    }
+
+    fn assert_breaks(page: &Record, fields: usize, years: &[&str]) {
+        assert_eq!(page.series.len(), fields);
+        for &year in years {
+            let i = page.labels.iter().position(|label| label == year).unwrap();
+            for series in &page.series {
+                assert_eq!(series.values[i], None, "{} in {year}", series.name);
+            }
+        }
+    }
+
+    #[test]
+    fn eurostat_preserves_aggregates_and_break_gaps() {
+        for group in [HOUSING_SPACE, CONSUMER_PRICES] {
+            for id in ["EU", "EA"] {
+                assert!(group.places.iter().any(|p| p.id == id), "missing {id}");
+            }
+        }
+        let ie = HOUSING_SPACE.get(position(HOUSING_SPACE, "IE"));
+        assert_breaks(ie, 3, &["2019", "2020"]);
+        let fr = CULTURAL_WORK.get(position(CULTURAL_WORK, "FR"));
+        assert_breaks(fr, 4, &["2013", "2014", "2021", "2024"]);
     }
 
     fn check_horizon_society() {
@@ -728,6 +773,7 @@ mod tests {
         let de = CONSUMER_PRICES.get(position(CONSUMER_PRICES, "DE"));
         assert!(de.overlay);
         assert_eq!(de.series.len(), 5);
+        assert_eq!(name_and_unit(&de.series[1]), ("Food & non-alc.", "%"));
         assert!(de.series.iter().all(|s| s.unit == "%"));
         let has_neg = de
             .series
@@ -745,6 +791,7 @@ mod tests {
         let ee = GREEN_ECONOMY.get(position(GREEN_ECONOMY, "EE"));
         assert!(!ee.overlay);
         assert!(ee.shape == Shape::Volume);
+        assert_eq!(name_and_unit(&ee.series[0]), ("EGSS FTE", "FTE"));
         let spending = ee.series.iter().find(|s| s.unit == "% GDP").unwrap();
         assert!(spending.values.contains(&Some(-0.3)));
         assert_eq!(CULTURAL_WORK.places[0].id, "FR");
@@ -752,11 +799,12 @@ mod tests {
         assert!(!fr.overlay);
         assert!(fr.shape == Shape::Volume);
         assert_eq!(fr.series.len(), 4);
+        assert_eq!(name_and_unit(&fr.series[0]), ("Cultural emp.", "k persons"));
     }
 
     #[test]
     fn horizon_records_preserve_gaps_bounds_and_geological_axes() {
-        check_horizon_ocean_and_glaciers();
+        check_horizon_glaciers();
         check_horizon_snow_and_paleo();
         check_horizon_society();
     }

@@ -1,4 +1,4 @@
-"""Index the supplied 22 or 24 December 2026 research atlas without republishing it.
+"""Index the supplied 22, 24, or 26 December 2026 research atlas without republishing it.
 
 python3 tools/triage_atlas.py path/to/cybercenter-global-data-atlas.md
 Add --rows for TSV suitable for sorting and filtering by destination. This

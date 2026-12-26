@@ -3,6 +3,7 @@
 import json
 
 import civic
+from horizon_books import CULTURE_NOTE, GREEN_NOTE, HICP_NOTE, HOUSING_NOTE
 from io_data import emit, get
 
 QUERIES = {
@@ -94,16 +95,15 @@ def build_consumer_prices(hicp):
         (hicp, label, "%", {"coicop": key})
         for key, label in [
             ("CP00", "All items"),
-            ("CP01", "Food"),
+            ("CP01", "Food & non-alc."),
             ("NRG", "Energy"),
             ("SERV", "Services"),
             ("TOT_X_NRG_FOOD", "Core"),
         ]
     ]
-    note = (
-        "Monthly HICP annual rate of change (%) across headline, food, energy, "
-        "services, and core (excluding energy, food, alcohol and tobacco). "
-        "Shared scale; breaks and withheld values omitted."
+    note = HICP_NOTE + (
+        " CP01 covers food and non-alcoholic beverages. Core excludes energy, food,"
+        " alcohol and tobacco. Breaks and withheld values are omitted."
     )
     items = civic.rows(
         hicp,
@@ -138,10 +138,9 @@ def build_housing_space(overcrowding):
             ("A_60", "Above 60%"),
         ]
     ]
-    note = (
-        "EU-SILC overcrowding rate (%) for the total population, split at 60% of "
-        "national median equivalised disposable income. Shared scale; breaks and "
-        "withheld values omitted."
+    note = HOUSING_NOTE + (
+        " The survey counts people rather than dwellings and excludes institutional"
+        " residents. Withheld values stay blank."
     )
     return civic.ordered(
         civic.rows(overcrowding, dates, specs, "Year", note, overlay=True, min_count=8),
@@ -159,7 +158,7 @@ def build_green_economy(egss, gov):
     specs = [
         (
             egss,
-            "Green jobs",
+            "EGSS FTE",
             "FTE",
             {
                 "nace_r2": "TOTAL",
@@ -181,11 +180,9 @@ def build_green_economy(egss, gov):
             },
         ),
     ]
-    note = (
-        "Environmental goods and services sector (EGSS) employment in FTE vs "
-        "general-government environmental protection expenditure (COFOG GF05) as "
-        "% of GDP (net ESA 2010 outlays can be negative). Separate scales; breaks "
-        "and withheld values omitted."
+    note = GREEN_NOTE + (
+        " EGSS covers environmental goods and services. Breaks and withheld values"
+        " are omitted."
     )
     items = civic.rows(
         egss,
@@ -204,16 +201,16 @@ def build_cultural_work(culture):
     """Build cultural employment headcount and sex-specific employment shares."""
     dates = [d for d in civic.ANNUAL if d >= "2011" and d in culture.axes["time"]]
     specs = [
-        (culture, "Cultural jobs", "k jobs", {"unit": "THS_PER", "sex": "T"}),
+        (culture, "Cultural emp.", "k persons", {"unit": "THS_PER", "sex": "T"}),
         (culture, "All share", "% emp", {"unit": "PC_EMP", "sex": "T"}),
         (culture, "Female share", "% emp", {"unit": "PC_EMP", "sex": "F"}),
         (culture, "Male share", "% emp", {"unit": "PC_EMP", "sex": "M"}),
     ]
-    note = (
-        "Cultural employment headcount (thousands of persons) and shares: "
-        "% of total employment (All), % of female employment (Female), and "
-        "% of male employment (Male). Separate scales; breaks and withheld "
-        "values omitted."
+    note = CULTURE_NOTE + (
+        " Headcounts exclude secondary jobs and differ from job counts and FTE."
+        " Shares are % of total employment (All), % of female employment (Female),"
+        " and % of male employment (Male), not the sex distribution within culture."
+        " Breaks and withheld values are omitted."
     )
     return civic.ordered(
         civic.rows(culture, dates, specs, "Year", note, overlay=False, min_count=6),

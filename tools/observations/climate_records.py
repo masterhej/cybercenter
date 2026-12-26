@@ -8,6 +8,7 @@ from datetime import date, timedelta
 from pathlib import PurePosixPath
 from zipfile import ZipFile
 
+from horizon_books import COMMON_ERA_NOTE, GLACIER_NOTE, OCEAN_NOTE, SNOW_NOTE, STERN_NOTE
 from io_data import emit, get, rec
 
 NCEI_OCEAN_BASE = "https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/"
@@ -156,17 +157,17 @@ def build_ocean_basin_record(
         region,
         "NOAA NCEI / WOA Data Analysis",
         url,
-        "Yearly 0-700 m heat and temperature from 1955; yearly 0-2000 m heat and 0-700 m salinity start in 2005 (earlier years blank, never pentads). Independent scales.",
+        OCEAN_NOTE,
         "Year",
         years,
         [str(y) for y in years],
         [
-            ("0-700 m heat", "10^22 J", [h700.get(y) for y in years]),
+            ("0-700 m heat anom", "10^22 J", [h700.get(y) for y in years]),
             ("0-700 m SE", "10^22 J", [se700.get(y) for y in years]),
-            ("0-2000 m heat", "10^22 J", [h2000.get(y) for y in years]),
+            ("0-2000 m heat anom", "10^22 J", [h2000.get(y) for y in years]),
             ("0-2000 m SE", "10^22 J", [se2000.get(y) for y in years]),
-            ("0-700 m temp", "deg C", [temp.get(y) for y in years]),
-            ("0-700 m salt", "PSS", [salt.get(y) for y in years]),
+            ("0-700 m temp anom", "deg C", [temp.get(y) for y in years]),
+            ("0-700 m salt anom", "PSS", [salt.get(y) for y in years]),
         ],
     )
 
@@ -231,7 +232,7 @@ def _glacier_record(archive, member, *, is_global):
         region,
         "WGMS / AMCE 2026-02-10",
         WGMS_AMCE_DOI,
-        "Annual mass-change estimates. Hydrological years differ by hemisphere. Positive values indicate mass gain; sigmas are magnitudes. Independent scales.",
+        GLACIER_NOTE,
         "Year",
         years,
         [str(y) for y in years],
@@ -324,7 +325,7 @@ def build_snow_cover_records(monthly_samples):
                 region_label,
                 "NOAA NCEI / Snow Cover CDR v01r01",
                 SNOW_CDR_URL,
-                "Monthly mean snow-covered land area from weekly CDR grids (C00756). Months with fewer than 3 valid weeks (>=90% land coverage) stay blank.",
+                SNOW_NOTE + " Months need at least 3 valid weeks (>=90% land coverage).",
                 "Month",
                 x,
                 labels,
@@ -405,7 +406,7 @@ def build_common_era_record(method, place_id, years, median, lower, upper):
         "Global / PAGES2k",
         "NOAA WDS / PAGES2k (Neukom et al. 2019)",
         PAGES2K_URL,
-        "Annual May-April proxy reconstruction relative to 1961-1990 (1-2000 CE). Ensemble median and 2.5th-97.5th percentile bounds; no instrumental splice.",
+        COMMON_ERA_NOTE,
         "Year",
         years,
         [str(y) for y in years],
@@ -549,20 +550,20 @@ def parse_stern_lisiecki_2018(text):
                 )
             age = _normalize_age(cols[0])
             d18o = _parse_optional_float(cols[1 + 3 * k])
-            cores_raw = _parse_optional_float(cols[2 + 3 * k])
-            cores = (
-                int(cores_raw)
-                if cores_raw is not None and cores_raw.is_integer()
-                else cores_raw
+            points_raw = _parse_optional_float(cols[2 + 3 * k])
+            points = (
+                int(points_raw)
+                if points_raw is not None and points_raw.is_integer()
+                else points_raw
             )
             se = _parse_optional_float(cols[3 + 3 * k])
-            if d18o is None and se is None and cores is None:
+            if d18o is None and se is None and points is None:
                 continue
-            entries.append((age, (d18o, se, cores)))
+            entries.append((age, (d18o, se, points)))
         if not entries:
             raise ValueError(f"No valid rows for {name}")
         x, labels, triples = _dedup_by_age(entries)
-        d18o_vals, se_vals, core_vals = zip(*triples, strict=True)
+        d18o_vals, se_vals, point_vals = zip(*triples, strict=True)
         records.append(
             rec(
                 place_id,
@@ -570,14 +571,14 @@ def parse_stern_lisiecki_2018(text):
                 region,
                 "Stern & Lisiecki 2018 / PANGAEA.891137 (CC BY 3.0)",
                 STERN_DOI,
-                "Regional benthic d18O stack (VPDB), formal standard error, and core count. Age in ka BP runs toward present (chronology assumes constant radiocarbon reservoir age). Higher d18O indicates colder deep ocean or larger ice volume.",
+                STERN_NOTE + " Age in ka BP runs toward present.",
                 "ka BP",
                 x,
                 labels,
                 [
                     ("Benthic d18O", "per mil", d18o_vals),
                     ("Std error", "per mil", se_vals),
-                    ("Cores", "count", core_vals),
+                    ("Points", "count", point_vals),
                 ],
             )
         )

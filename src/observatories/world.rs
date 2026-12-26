@@ -758,6 +758,57 @@ mod tests {
     }
 
     #[test]
+    fn price_world_coverage_preserves_gni_end_gaps() {
+        let counts: Vec<_> = PRICES
+            .metrics
+            .iter()
+            .map(|m| (0..YEARS).filter(|&y| m.value(WORLD, y).is_some()).count())
+            .collect();
+        assert_eq!(counts, [0, 0, 36, 34, 36]);
+        let gni = PRICES.metrics[3];
+        assert_eq!(gni.short, "GNI-PPP");
+        for year in 1990..=2025 {
+            let reported = gni.value(WORLD, year - START).is_some();
+            assert_eq!(reported, (1991..=2024).contains(&year), "{year}");
+        }
+    }
+
+    fn price_view(metric: usize, year: usize) -> View {
+        let state = State {
+            metric,
+            year: Some(year - START),
+            ..Default::default()
+        };
+        View::new(PRICES, state, 0)
+    }
+
+    #[test]
+    fn price_reference_uses_world_only_when_reported() {
+        let cases = [
+            ("GDP-PLI", "Median "),
+            ("HH-PLI", "Median "),
+            ("GDP-PPP", "World "),
+            ("GNI-PPP", "World "),
+            ("Deflat", "World "),
+        ];
+        for (metric, (name, expected)) in cases.into_iter().enumerate() {
+            let view = price_view(metric, 2023);
+            assert_eq!(view.metric.short, name);
+            let reference = view.reference();
+            assert!(reference.starts_with(expected), "{name}: {reference}");
+        }
+        for year in [1990, 2025] {
+            let view = price_view(3, year);
+            let reference = view.reference();
+            if view.ranking.is_empty() {
+                assert_eq!(reference, "No reports");
+            } else {
+                assert!(reference.starts_with("Median "), "{year}: {reference}");
+            }
+        }
+    }
+
+    #[test]
     fn price_levels_keep_signed_deflator_and_flag_alignment() {
         assert_eq!(PRICES.provider, "WDI");
         assert_eq!(PRICES.places.len(), 213);

@@ -394,7 +394,7 @@ class SocietyRecordsTest(unittest.TestCase):
             [(s["name"], s["unit"]) for s in de["series"]],
             [
                 ("All items", "%"),
-                ("Food", "%"),
+                ("Food & non-alc.", "%"),
                 ("Energy", "%"),
                 ("Services", "%"),
                 ("Core", "%"),
@@ -422,6 +422,12 @@ class SocietyRecordsTest(unittest.TestCase):
             [(s["name"], s["unit"]) for s in it["series"]],
             [("All", "%"), ("Below 60%", "%"), ("Above 60%", "%")],
         )
+        for detail in (it["note"], HORIZON["housing_space"][2]):
+            self.assertIn("people in eligible private households", detail)
+            self.assertIn("population-weighted", detail)
+            self.assertIn("EU/EA", detail)
+            self.assertIn("60% of national median", detail)
+            self.assertIn("IE 2019-2020", detail)
         total = it["series"][0]
         self.assertIsNone(total["values"][2])
         self.assertIsNone(total["values"][5])
@@ -481,13 +487,13 @@ class SocietyRecordsTest(unittest.TestCase):
         self.assertEqual(de["labels"][-1], "2023")
         self.assertEqual(
             [(s["name"], s["unit"]) for s in de["series"]],
-            [("Green jobs", "FTE"), ("Env. spending", "% GDP")],
+            [("EGSS FTE", "FTE"), ("Env. spending", "% GDP")],
         )
         self.assertEqual(
             [(s["name"], s["unit"]) for s in at["series"]],
-            [("Green jobs", "FTE"), ("Env. spending", "% GDP")],
+            [("EGSS FTE", "FTE"), ("Env. spending", "% GDP")],
         )
-        self.assertEqual([(s["name"], s["unit"]) for s in fr["series"]], [("Green jobs", "FTE")])
+        self.assertEqual([(s["name"], s["unit"]) for s in fr["series"]], [("EGSS FTE", "FTE")])
         self.assertEqual([(s["name"], s["unit"]) for s in es["series"]], [("Env. spending", "% GDP")])
         self.assertAlmostEqual(es["series"][0]["values"][6], -0.3)
         self.assertIsNone(de["series"][0]["values"][0])
@@ -510,7 +516,7 @@ class SocietyRecordsTest(unittest.TestCase):
         self.assertEqual(
             [(s["name"], s["unit"]) for s in fr["series"]],
             [
-                ("Cultural jobs", "k jobs"),
+                ("Cultural emp.", "k persons"),
                 ("All share", "% emp"),
                 ("Female share", "% emp"),
                 ("Male share", "% emp"),

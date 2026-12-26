@@ -12,8 +12,8 @@ cargo run --locked --bin cybercenter -- --demo --config examples/atlas-horizons.
 
 | Desk | What to try |
 | --- | --- |
-| Planet records | Compare yearly 0–700 m and 0–2000 m heat content in Ocean Heat & Salt, inspect regional ice loss in Global Glacier Mass, step through hemispheric Snow Cover seasons with `W/S`, compare eight 2,000-year reconstructions in Common Era Climate and inspect proxy sea level and benthic δ¹⁸O in Deep Time Oceans alongside Temperature Record. |
-| Prices, living & glaciers | Compare monthly HICP inflation components in Consumer Prices and global purchasing-power indices in Price Levels & PPP. Check EU-SILC overcrowding in Housing Space, environmental jobs and government protection spending in Green Economy, cultural employment shares in Cultural Work and per-glacier series in Glacier Balance. |
+| Planet records | Compare yearly 0–700 m and 0–2000 m heat content anomalies in Ocean Heat & Salt, inspect regional ice loss in Global Glacier Mass, step through hemispheric Snow Cover seasons with `W/S`, compare eight reconstructions with shared proxy inputs in Common Era Climate and inspect proxy sea level and benthic δ¹⁸O in Deep Time Oceans alongside Temperature Record. |
+| Prices, living & glaciers | Compare monthly year-on-year HICP rates in Consumer Prices and global purchasing-power indices in Price Levels & PPP. Check EU-SILC overcrowding rates among people in private households in Housing Space, green-sector FTE and general-government environmental protection spending in Green Economy, main-job cultural employment shares in Cultural Work and per-glacier series in Glacier Balance. |
 
 See the [Atlas Horizons measurement notes](../src/providers/fixtures/observations/README.md#atlas-horizons) for sampling rules, gap preservation, units and licences.
 
@@ -124,7 +124,9 @@ Search for `population_atlas` with `/` and press Enter. Press Enter to engage th
 
 - Color shows rank among economies reporting that measure in the selected year. Ties share a rank. A larger value can mean higher water stress or mortality. Color carries no judgment about performance.
 - The large graph covers the selected economy. Growth, inflation and signed balance bars extend from zero. Related charts each use their own scale. On the map the horizontal comparison bars share a zero and one scale for the visible economies.
-- **World** is the published aggregate for that product. When unavailable, **Median** is the middle value among reporting economies, with equal weight for each economy. Missing reports have no rank and do not enter this calculation.
+- **World** shows the published aggregate for the selected measure and year. If absent, **Median** gives equal weight to each reporting economy. Missing reports have no rank. With no reporting economies and no aggregate, the viewer shows **No reports**.
+- In **Price Levels & PPP**, both price level indices (US = 100) use Median throughout 1990–2025. GNI per person uses Median in 1990 and 2025. GDP per person and the GDP deflator have World values every year. GDP and GNI per person use constant 2021 international dollars.
+- **Fisheries** production series share FAO inputs. Total production includes capture and aquaculture. WDI aquaculture covers harvest for consumption, including aquatic plants and excluding ornamentals.
 - A place appears when it has data for at least one measure. A gap stays blank even if another economy or nearby year has data. The same-year comparison can therefore be empty. See the [104 original WDI definitions](atlas-indicators.md), the [30 additional FAO and UN Tourism measures](../src/providers/fixtures/observations/README.md#production-transport-and-energy), the [84 Atlas Explorer WDI measures](../src/providers/fixtures/observations/world-series.md) and the [5 Atlas Horizons WDI measures](../src/providers/fixtures/observations/horizon-series.md).
 
 Read the units with each measure. ILO youth unemployment covers ages 15–24 and uses the youth labor force as its denominator. Gross enrollment can exceed 100% because pupils outside the official age range count. Gross savings covers the whole economy. Energy intensity uses megajoules per 2021 purchasing-power-adjusted dollar of GDP. The greenhouse gas series exclude land use, land-use change and forestry. Annual PM2.5 exposure and the current US AQI in Air Quality use different units and periods.
@@ -146,7 +148,11 @@ Each ridge runs from January to December. The highlighted profile is the selecte
 
 In **Country Climate**, press `V` to spot months that stand out for the selected area. Each calendar cell compares a month with its own 1991–2020 mean. The lower chart keeps the original values with a gold reference line. Annual values come directly from [CRU-CY](country-climate.md). Rainfall, wet days and ground frost use annual totals.
 
-**Temperature Record** uses a 1961–90 reference period. The uncertainty ribbon uses published 95% bounds for the blended and land series and total uncertainty for sea surface temperatures. Water levels use each gauge’s local mean sea level. Compare changes within a gauge. Two ports do not share a common vertical origin. The smoothed sunspot series ends earlier than the observed series. [Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md)
+**Temperature Record** uses a 1961–90 reference period. The uncertainty ribbon uses published 95% bounds for the blended and land series and total uncertainty for sea surface temperatures. Ensemble spread alone misses uncertainty components shared across members.
+
+Water levels use each gauge’s local mean sea level. Compare changes within a gauge. Two ports do not share a common vertical origin.
+
+**Sunspot Cycle** shows SWPC’s centered 13-month smoother derived from monthly observations. It requires six months on either side, so it ends earlier. The smoother is neither an independent observation nor a model prediction. [Source notes and rebuild instructions](../src/providers/fixtures/atlas/README.md)
 
 ## Explore ocean sections and stellar spectra
 
@@ -178,7 +184,7 @@ Use `+/-` to switch to **Sky** at the same hour. Read total cloud cover alongsid
 
 ## How the atlas was screened
 
-The supplied **24 December 2026** catalogue contains 10,513 research entries (+256 over the 22 December edition). Its authority directory, overlap audits, readiness reviews and later corrections inform selection without adding to that count. For example, the ocean viewer uses the corrected 2025 release, Sea Level Record keeps the local reference for each gauge, and Deep Time Oceans retains proxy archives without model simulations. Some entries describe a variable, others an agency, a regional edition, a paper or an entire data portal. A feed is a good fit when it adds a distinct comparison, has a usable time or geographic axis and has traceable definitions, units, rights and gaps. A new variable or station can often use an existing view.
+The **26 December 2026** QA update retains all 10,513 research identifiers from 24 December. It adds a 40-section measurement guide and reconciles the catalogue with v1.18.0. Its authority directory, overlap audits, readiness reviews and later corrections inform selection without adding to that count. For example, the ocean viewer uses the corrected 2025 release, Sea Level Record keeps the local reference for each gauge, and Deep Time Oceans retains proxy archives without model simulations. Some entries describe a variable, others an agency, a regional edition, a paper or an entire data portal. A feed is a good fit when it adds a distinct comparison, has a usable time or geographic axis and has traceable definitions, units, rights and gaps. A new variable or station can often use an existing view.
 
 | Atlas section | Entries | Decision |
 | --- | ---: | --- |
@@ -198,9 +204,9 @@ The [indexer](../tools/triage_atlas.py) finds chapters by heading, compares ever
 | --- | ---: | --- |
 | Selected family | 128 | Products or measurements feeding the implemented views. An original agency and a WDI series can cover the same measurement. |
 | Existing coverage | 18 | A specific product or measurement already appears in an existing channel. See scope below. |
-| Topic overlap | 5,686 | Topic matches alone give insufficient evidence of a distinct compatible series. |
-| Discovery only | 1,148 | Catalogs, gazetteers and portals aid discovery. |
-| No clear fit | 3,533 | The description does not establish a clear fit. |
+| Topic overlap | 5,691 | Topic matches alone give insufficient evidence of a distinct compatible series. |
+| Discovery only | 1,154 | Catalogs, gazetteers and portals aid discovery. |
+| No clear fit | 3,522 | The description does not establish a clear fit. |
 
 The last three decisions use text matching. They do not represent individual tests of every endpoint. For example, `DIG-02` and the ITU internet-use measurement both lead to Basic Services. The `ATM-130` gridded HadCRUT entry overlaps the series behind Temperature Record. The [source decisions](source-decisions.md) document the results for the atlas and regional candidates, including the Blackwall Peak measurements, the separation of wave spectra from bulk observations and the seven Horizon candidates excluded after live verification.
 

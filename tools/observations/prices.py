@@ -18,9 +18,19 @@ INDICATOR_TICK = re.compile(r"`([A-Z][A-Z0-9]*(?:\.[A-Z0-9]+)+)`")
 
 # A leading minus on a short code enables signed ranking colors. No
 # substitution of zeros, interpolation or rebasing across survey vintages.
-GROUPS = """
+PRICE_CAVEAT = (
+    "GDP and household price level indices (PLIs) compare PPP with market exchange rates (US=100). "
+    "GDP and GNI per person use constant 2021 international dollars "
+    "(December 2026 WDI release, superseding 2017 PPP metadata). "
+    "Deflat measures annual % change in the local-currency implicit GDP deflator, "
+    "distinct from PPP levels, real GDP growth and CPI/HICP. "
+    "The comparison line uses WDI World (WLD) where available by metric and year. "
+    "Both PLIs lack WLD throughout 1990-2025 and GNI-PPP lacks it in 1990 and 2025. "
+    "GDP-PPP and Deflat have full WLD coverage. Missing WLD values use the equal-weight median of reporting economies."
+)
+GROUPS = f"""
 @PRICES CHE
-Price level indices compare PPP to market exchange rates (US = 100). Constant 2021 international dollars adjust for price differences across economies. Deflator tracks economy-wide annual price change.
+{PRICE_CAVEAT}
 PA.NUS.GDP.PLI GDP-PLI | GDP price level | US=100
 PA.NUS.PRVT.PLI HH-PLI | Household price level | US=100
 NY.GDP.PCAP.PP.KD GDP-PPP | GDP per person, PPP | 2021 PPP $
@@ -119,7 +129,9 @@ def build(zip_path=None, out=None, docs_path=None):
     docs = [
         "# Horizon World Development Indicators",
         "",
-        "World Bank, December 2026 bulk edition, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each map uses published annual values for 1990–2025 where available. The World line uses the provider aggregate. Missing observations stay blank.",
+        "World Bank, December 2026 bulk edition, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Each map uses published annual values for 1990–2025 where available. Missing economy observations stay blank.",
+        "",
+        caveat,
         "",
     ]
     links, fields, signed = [], [], set()

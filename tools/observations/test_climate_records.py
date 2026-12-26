@@ -136,12 +136,25 @@ class ClimateRecordsTests(unittest.TestCase):
         self.assertEqual(len(urls), 16)
         self.assertTrue(all("pentad" not in u.lower() for u in urls))
         _validate_group("ocean_heat", rows)
+        for detail in (rows[0]["note"], horizon_books.HORIZON["ocean_heat"][2]):
+            self.assertIn("salinity start in 2005", detail)
+            self.assertIn("non-additive", detail)
         for row in rows:
             self.assertNotIn("lat", row)
             self.assertNotIn("lon", row)
             self.assertNotIn("overlay", row)
             self.assertEqual(row["x"], list(range(1955, 2026)))
-            self.assertEqual(len(row["series"]), 6)
+            self.assertEqual(
+                [(s["name"], s["unit"]) for s in row["series"]],
+                [
+                    ("0-700 m heat anom", "10^22 J"),
+                    ("0-700 m SE", "10^22 J"),
+                    ("0-2000 m heat anom", "10^22 J"),
+                    ("0-2000 m SE", "10^22 J"),
+                    ("0-700 m temp anom", "deg C"),
+                    ("0-700 m salt anom", "PSS"),
+                ],
+            )
             h700 = row["series"][0]["values"]
             h2000 = row["series"][2]["values"]
             se2000 = row["series"][3]["values"]
@@ -151,8 +164,7 @@ class ClimateRecordsTests(unittest.TestCase):
             self.assertTrue(all(v is None for v in h2000[:50]))
             self.assertTrue(all(v is None for v in se2000[:50]))
             self.assertTrue(all(v is None for v in salt[:50]))
-            self.assertIsNotNone(h2000[50])
-            self.assertIsNotNone(salt[50])
+            self.assertEqual((h2000[50], se2000[50], salt[50]), (6.0, 2.1, 0.0))
 
     def test_ocean_table_rejects_duplicate_year(self):
         text = "YEAR WO WOse\n1955.500 1.0 0.5\n1955.500 2.0 0.5\n"
@@ -172,6 +184,10 @@ class ClimateRecordsTests(unittest.TestCase):
         expected_ids = [f"rgi-{c.lower()}" for c in sorted(codes)]
         self.assertEqual([r["id"] for r in rows[1:]], expected_ids)
         _validate_group("glacier_regions", rows)
+        for detail in (rows[0]["note"], horizon_books.HORIZON["glacier_regions"][2]):
+            self.assertIn("NH Oct-Sep", detail)
+            self.assertIn("SH Apr-Mar", detail)
+            self.assertIn("WGMS FoG 2026-02-10", detail)
         self.assertEqual(rows[0]["x"], [1976, 1977, 1978])
         self.assertIsNone(rows[0]["series"][2]["values"][1])
         for row in rows:
@@ -221,6 +237,10 @@ class ClimateRecordsTests(unittest.TestCase):
                 samples["north-america"][(y, m)] = [8.0, 8.1, 8.2]
         rows = climate_records.build_snow_cover_records(samples)
         _validate_group("snow_cover", rows)
+        for detail in (rows[0]["note"], horizon_books.HORIZON["snow_cover"][2]):
+            self.assertIn("weekly CDR grids", detail)
+            self.assertIn("daily IMS", detail)
+            self.assertIn("include Greenland", detail)
         self.assertEqual(
             [r["id"] for r in rows], ["nh-land", "eurasia", "north-america"]
         )
@@ -260,6 +280,10 @@ class ClimateRecordsTests(unittest.TestCase):
                 )
             )
         _validate_group("common_era", rows)
+        for detail in (rows[0]["note"], horizon_books.HORIZON["common_era"][2]):
+            self.assertIn("LMRv2.1", detail)
+            self.assertIn("May-April", detail)
+            self.assertIn("April-March", detail)
         self.assertEqual(
             [r["id"] for r in rows],
             ["lmr-v2-1", "bhm", "da", "cps", "oie", "pai", "pcr", "m08"],
@@ -332,6 +356,10 @@ class ClimateRecordsTests(unittest.TestCase):
 
         self.assertEqual(len(rows), 8)
         _validate_group("deep_time", rows)
+        for detail in (rows[1]["note"], horizon_books.HORIZON["deep_time"][2]):
+            self.assertIn("overlapping age windows", detail)
+            self.assertIn("pointwise SE", detail)
+            self.assertIn("chronology uncertainty", detail)
         miller = rows[0]
         self.assertEqual(miller["id"], "miller-2020-sea-level")
         self.assertEqual(miller["axis"], "ka BP")
@@ -348,7 +376,7 @@ class ClimateRecordsTests(unittest.TestCase):
                 [
                     ("Benthic d18O", "per mil"),
                     ("Std error", "per mil"),
-                    ("Cores", "count"),
+                    ("Points", "count"),
                 ],
             )
             self.assertTrue(all(not lbl.startswith("-") for lbl in row["labels"]))
@@ -410,6 +438,7 @@ class ClimateRecordsTests(unittest.TestCase):
                     climate_records.parse_stern_lisiecki_2018(bad_tsv)
 
     def test_horizon_books_shapes_match_contract(self):
+        self.assertIn("W/S steps regions.", horizon_books.HORIZON["snow_cover"][2])
         expected = {
             "ocean_heat": "Signal",
             "glacier_regions": "Signal",

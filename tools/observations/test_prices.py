@@ -22,10 +22,14 @@ EXPECTED_SERIES = [
     ("NY.GNP.PCAP.PP.KD", "GNI-PPP", False),
     ("NY.GDP.DEFL.KD.ZG", "Deflat", True),
 ]
-EXPECTED_CAVEAT = (
-    "Price level indices compare PPP to market exchange rates (US = 100). "
-    "Constant 2021 international dollars adjust for price differences across economies. "
-    "Deflator tracks economy-wide annual price change."
+CAVEAT_TERMS = (
+    "US=100",
+    "constant 2021 international dollars",
+    "December 2026 WDI",
+    "annual % change in the local-currency implicit GDP deflator",
+    "Both PLIs lack WLD throughout 1990-2025",
+    "GNI-PPP lacks it in 1990 and 2025",
+    "equal-weight median of reporting economies",
 )
 
 
@@ -85,7 +89,8 @@ class PricesTests(unittest.TestCase):
         key, default, caveat, entries = prices.parse_price_group()
         self.assertEqual(key, "PRICES")
         self.assertEqual(default, "CHE")
-        self.assertEqual(caveat, EXPECTED_CAVEAT)
+        for term in CAVEAT_TERMS:
+            self.assertIn(term, caveat)
         self.assertEqual(
             [(code, short, is_signed) for code, short, is_signed, *_ in entries],
             EXPECTED_SERIES,
@@ -273,6 +278,7 @@ class PricesTests(unittest.TestCase):
 
             md = (out / "horizon-series.md").read_text(encoding="utf-8")
             self.assertIn("CC BY 4.0", md)
+            self.assertIn(prices.parse_price_group()[2], md)
             self.assertIn("World Bank Source for PA.NUS.GDP.PLI", md)
             self.assertTrue(md.endswith("\n"))
             for code, *_ in EXPECTED_SERIES:
