@@ -1,5 +1,11 @@
 # Cybercenter validation
 
+## v1.18.1 · Atlas Horizons Scientific Precision · December 26, 2026
+
+The Linux check passed 1,407 Rust tests (1,349 lib + 22 dashboard + 30 screen + 17 VFX/grid parity + 2 catalog sync + 1 benchmark), 38 offline observation importer tests, and 6 atlas-triage tests, with zero Clippy or cyclomatic-complexity warnings. The patch release corrects Stern & Lisiecki contributing data-point labels (`Points`), Eurostat cultural-employment person units (`k persons`), NOAA ocean heat/temperature/salinity anomaly labels, Eurostat HICP `Food & non-alc.` and `EGSS FTE` labels, and per-metric/year WDI `World`-versus-`Median` fallback documentation and tests. All seven Horizon outputs matched an idempotent offline rebuild across the 27 pinned inputs while keeping `horizon-inputs.sha256`, `prices.z`, `prices-flags.z`, and all earlier archives byte-identical.
+
+See the [v1.18.1 release](https://github.com/masterhej/cybercenter/releases/tag/v1.18.1) for downloads and platform checks.
+
 ## v1.18.0 · Atlas Horizons · December 24, 2026
 
 The Linux check passed 1,403 Rust tests (1,331 lib + 22 dashboard + 30 screen + 17 VFX/grid parity + 2 catalog sync + 1 benchmark), 38 offline observation importer tests, and 6 atlas-triage tests, with zero Clippy or cyclomatic-complexity warnings. All **16,118** registered place selections across 131 channels rendered cleanly in the full catalog audit across **210 channels**, **14 topics**, and **67 collections**. The [Atlas Horizons preset](../examples/atlas-horizons.toml) covers all 10 new instruments alongside Temperature Record and Glacier Balance across two desks. All seven Horizon archive outputs (`horizon.*`, `prices.*`, `prices-flags.z`, `horizon-series.md`, `horizon-inputs.sha256`) matched an idempotent rebuild across 27 pinned inputs while leaving existing `records.*`, `atlas.*`, `economic.*`, `flags.z`, and `indicators.*` archives byte-identical.

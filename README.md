@@ -41,7 +41,7 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
 
 ## Atlas Horizons
 
-[**Download v1.18.0**](https://github.com/masterhej/cybercenter/releases/tag/v1.18.0) · [All 210 channels](docs/channel-index.md) · [Places directory](docs/places.md) · [Display checks](docs/grid-graphics.md#catalog-display-audit)
+[**Download v1.18.1**](https://github.com/masterhej/cybercenter/releases/tag/v1.18.1) · [All 210 channels](docs/channel-index.md) · [Places directory](docs/places.md) · [Display checks](docs/grid-graphics.md#catalog-display-audit)
 
 **10 new channels** and the **Planet Records** topic bring NOAA ocean heat & salt content, WGMS regional glacier mass, Northern Hemisphere snow cover, PAGES2k 2,000-year Common Era reconstructions, deep-time proxy sea level & benthic δ¹⁸O stacks, Eurostat HICP inflation, housing overcrowding, green economy, cultural employment, and World Bank PPP price levels to the Library — bringing the total to **210 channels** across 14 topics and 67 collections. Your Home layout stays the same.
 
@@ -90,18 +90,18 @@ curl -fsSL https://raw.githubusercontent.com/masterhej/cybercenter/main/install.
 irm https://raw.githubusercontent.com/masterhej/cybercenter/main/install.ps1 | iex
 ```
 
-- **Windows portable ZIP (no install):** extract [cybercenter-x86_64-pc-windows-msvc.zip](https://github.com/masterhej/cybercenter/releases/download/v1.18.0/cybercenter-x86_64-pc-windows-msvc.zip) and run `.\cybercenter.exe --demo`.
+- **Windows portable ZIP (no install):** extract [cybercenter-x86_64-pc-windows-msvc.zip](https://github.com/masterhej/cybercenter/releases/download/v1.18.1/cybercenter-x86_64-pc-windows-msvc.zip) and run `.\cybercenter.exe --demo`.
 - **Native Linux Distro Packages (`x86_64` & `aarch64` — swap `x86_64`/`amd64` for `aarch64`/`arm64` on ARM64):**
 
 ```bash
 # Arch Linux (.pkg.tar.zst)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.18.0/cybercenter-1.18.0-1-x86_64.pkg.tar.zst && sudo pacman -U cybercenter-1.18.0-1-x86_64.pkg.tar.zst
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.18.1/cybercenter-1.18.1-1-x86_64.pkg.tar.zst && sudo pacman -U cybercenter-1.18.1-1-x86_64.pkg.tar.zst
 
 # Debian / Ubuntu (.deb)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.18.0/cybercenter_1.18.0_amd64.deb && sudo apt install ./cybercenter_1.18.0_amd64.deb
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.18.1/cybercenter_1.18.1_amd64.deb && sudo apt install ./cybercenter_1.18.1_amd64.deb
 
 # Alpine Linux (.apk — compatible with apk 2.x and 3.x)
-curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.18.0/cybercenter-1.18.0-r0-x86_64.apk && sudo apk add --allow-untrusted ./cybercenter-1.18.0-r0-x86_64.apk
+curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.18.1/cybercenter-1.18.1-r0-x86_64.apk && sudo apk add --allow-untrusted ./cybercenter-1.18.1-r0-x86_64.apk
 ```
 
 ### Build from Source (Rust 1.99+, Linux, macOS & Windows)
