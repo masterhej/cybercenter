@@ -308,6 +308,16 @@ Atlas Horizons,NOAA NCEI OHC,www.ncei.noaa.gov,https://www.ncei.noaa.gov/product
 Atlas Horizons,NOAA Snow CDR,www.ncei.noaa.gov,https://www.ncei.noaa.gov/products/climate-data-records/snow-cover-extent,Source notes / Source review,,0,0,0
 Atlas Horizons,PAGES2k,www.ncei.noaa.gov,https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=noaa-recon-26872,Source notes / Source review,,0,0,0
 Atlas Horizons,NIST SRD terms,www.nist.gov,https://www.nist.gov/open/copyright-fair-use-and-licensing-statements-srd-data-software-and-technical-series-publications,Source review,,0,0,0
+Atlas Wave 4 — Planetary Pulse,NASA GISTEMP v4,data.giss.nasa.gov,https://data.giss.nasa.gov/gistemp/,Source notes / Source review,,0,0,0
+Atlas Wave 4 — Planetary Pulse,World Bank WDI / UN WPP,data.worldbank.org,https://data.worldbank.org/indicator/SP.POP.DPND.OL,Source review,,0,0,0
+Atlas Wave 4 — Planetary Pulse,WorldData catalog,github.com,https://github.com/masterhej/worlddata,Source review,,0,0,0
+Atlas Wave 4 — Planetary Pulse,NOAA GML AGGI,gml.noaa.gov,https://gml.noaa.gov/aggi/aggi.html,Source notes / Source review,,0,0,0
+Atlas Wave 4 — Planetary Pulse,Station ALOHA / HOT,hahana.soest.hawaii.edu,https://hahana.soest.hawaii.edu/hot/,Source review,,0,0,0
+Atlas Wave 4 — Planetary Pulse,Station ALOHA Surface CO₂,hahana.soest.hawaii.edu,https://hahana.soest.hawaii.edu/hot/hotco2/hotco2.html,Source notes,,0,0,0
+Atlas Wave 4 — Planetary Pulse,NSIDC G02135,nsidc.org,https://nsidc.org/data/g02135,Source notes / Source review,,0,0,0
+Atlas Wave 4 — Planetary Pulse,US Census BDS,www.census.gov,https://www.census.gov/programs-surveys/bds.html,Source notes / Source review,,0,0,0
+Atlas Wave 4 — Planetary Pulse,GlobalTemp v6.1,www.ncei.noaa.gov,https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series,Source notes,,0,0,0
+Atlas Wave 4 — Planetary Pulse,NOAA GlobalTemp v6.1,www.ncei.noaa.gov,https://www.ncei.noaa.gov/products/land-based-station/noaa-global-temp,Source review,,0,0,0
 "Atmosphere, wildlife and energy",country,www.neso.energy,https://www.neso.energy/data-portal/country-carbon-intensity-forecast,Source notes,,0,0,0
 "Atmosphere, wildlife and energy",national,www.neso.energy,https://www.neso.energy/data-portal/national-carbon-intensity-forecast,Source notes,,0,0,0
 "Atmosphere, wildlife and energy",regional,www.neso.energy,https://www.neso.energy/data-portal/regional-carbon-intensity-forecast,Source notes,,0,0,0
@@ -338,6 +348,7 @@ Bird migration radar / Water and transport,Aloft / Aloft catalog / FAQ,aloftdata
 Buoy tracks,NOAA hourly quality-controlled drifters,doi.org,https://doi.org/10.25921/x46c-3620,Survey / Source notes,,0,0,0
 Buoy tracks,NOAA AOML Iridium SBD reports,erddap.aoml.noaa.gov,https://erddap.aoml.noaa.gov/gdp/erddap/info/SBD_RealTime/index.html,Survey / Places / Source notes,OCEAN DRIFTERS,53,0,0
 Cities & growth / Economy & transport / Food & health / Homes & utilities / Land & resources / People & services / Power grid / Production & GDP / Work & education,Kosovo (Europe & Central Asia),data.worldbank.org,https://data.worldbank.org/country/XKX,Places,BASIC SERVICES / ENERGY MIX / HEALTH ATLAS / NATIONAL ACCOUNTS / POPULATION ATLAS / RESEARCH & INNOVATION / TRADE & INVESTMENT,0,7,0
+"Cities & growth / Health, firms & R&D",DEMOGRAPHIC TRANSITION (217 selections),data.worldbank.org,https://data.worldbank.org/indicator/SP.POP.DPND.YG,Places,DEMOGRAPHIC TRANSITION,0,217,0
 Cities & growth / People & services,CITY GROWTH (217 selections),data.worldbank.org,https://data.worldbank.org/indicator/EN.URB.LCTY.UR.ZS,Places / Source notes,CITY GROWTH,0,217,0
 Cities & growth / People & services,POPULATION FLOWS (217 selections),data.worldbank.org,https://data.worldbank.org/indicator/SP.DYN.CBRT.IN,Places / Source notes,POPULATION FLOWS,0,217,0
 Cities & growth / Work & education,DIGITAL ACCESS (214 selections),data.worldbank.org,https://data.worldbank.org/indicator/IT.NET.BBND,Places / Source notes,DIGITAL ACCESS,0,214,0
@@ -1622,6 +1633,10 @@ Earthquake ruptures,USGS reuse terms,www.usgs.gov,https://www.usgs.gov/informati
 Earthquake ruptures / Water and transport,Pazarcik geometry / finite fault geometry,earthquake.usgs.gov,https://earthquake.usgs.gov/product/finite-fault/us6000jllz_1/us/1676951251912/FFM.geojson,Survey / Source review,,0,0,0
 Economy & transport,PUBLIC FINANCE (161 selections),data.worldbank.org,https://data.worldbank.org/indicator/GC.NLD.TOTL.GD.ZS,Places / Source notes,PUBLIC FINANCE,0,161,0
 Economy & transport / Production & GDP,STATE OUTPUT (51 selections),apps.bea.gov,https://apps.bea.gov/regional/zip/SAGDP.zip,Places / Source notes,STATE OUTPUT,0,51,0
+Energy & circularity,MUNICIPAL WASTE (37 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/env_wasmun/default/table?lang=en,Places / Source notes / Source review,MUNICIPAL WASTE,0,37,0
+Energy & circularity / Grid operations,RENEWABLE ENERGY SHARES (36 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=en,Places / Source notes / Source review,RENEWABLE ENERGY SHARES,0,36,0
+Energy & circularity / Homes & utilities / Materials & fuel,MATERIAL CYCLES (32 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/sdg_12_41/default/table?lang=en,Places / Source notes,MATERIAL CYCLES,0,32,0
+Energy & circularity / Materials & fuel,GREEN ECONOMY (31 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/env_ac_egss1/default/table?lang=en,Places / Source notes / Source review,GREEN ECONOMY,0,31,0
 European container ports,2019–20,ec.europa.eu,https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2020?lang=en&par_mar=TOTAL&cargo=TOTAL,Survey,,0,0,0
 European container ports,2021–22,ec.europa.eu,https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2022?lang=en&par_mar=TOTAL&cargo=TOTAL,Survey,,0,0,0
 European container ports,2023–24,ec.europa.eu,https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2024?lang=en&par_mar=TOTAL&cargo=TOTAL,Survey,,0,0,0
@@ -1637,6 +1652,7 @@ European container ports,UN/LOCODE directory,unlocode.unece.org,https://unlocode
 European container ports,GeoNames,www.geonames.org,https://www.geonames.org/export/,Survey,,0,0,0
 Follow the next 48 hours,Open-Meteo,open-meteo.com,https://open-meteo.com/en/docs,Source notes,,0,0,0
 Food & health,NUTRITION (192 selections),data.worldbank.org,https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS,Places / Source notes,NUTRITION,0,192,0
+"Food & health / Health, firms & R&D",HEALTH SPENDING (193 selections),data.worldbank.org,https://data.worldbank.org/indicator/SH.XPD.CHEX.PC.CD,Places / Source review,HEALTH SPENDING,0,193,0
 Food & health / Homes & utilities,SAFE WATER (200 selections),data.worldbank.org,https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS,Places / Source notes,SAFE WATER,0,200,0
 "Forecast & storms / Rivers & basins / Snow, soil & wells","Arco 17 SW (Idaho, USA)",www.ncei.noaa.gov,https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2023/CRNH0203-2023-ID_Arco_17_SW.txt,Places,SOIL PULSE,0,1,0
 "Forecast & storms / Rivers & basins / Snow, soil & wells","Austin 33 NW (Texas, USA)",www.ncei.noaa.gov,https://www.ncei.noaa.gov/pub/data/uscrn/products/hourly02/2023/CRNH0203-2023-TX_Austin_33_NW.txt,Places,SOIL PULSE,0,1,0
@@ -3321,13 +3337,14 @@ Grid operations,Great Britain / output (July 2025),api.neso.energy,https://api.n
 Grid operations,GRID WEEK (12 selections),odre.opendatasoft.com,https://odre.opendatasoft.com/api/explore/v2.1/catalog/datasets/eco2mix-regional-cons-def/exports/json?where=date_heure%20%3E%3D%20date'2025-07-14T00%3A00%3A00Z'%20AND%20date_heure%20%3C%20date'2025-07-21T00%3A00%3A00Z',Places,GRID WEEK,0,12,0
 Grid operations,Germany / output (July 2025),www.smard.de,https://www.smard.de/home/downloadcenter/download-marktdaten/,Places,GRID WEEK,0,1,0
 Grid operations / Materials & fuel,ENERGY BALANCE (209 selections),data.worldbank.org,https://data.worldbank.org/indicator/EG.IMP.CONS.ZS,Places / Source notes,ENERGY BALANCE,0,209,0
+"Health, firms & R&D",US Business Counts & Jobs (United States / Economy-wide) / US Business Turnover & Job Rates (United States / Economy-wide),www2.census.gov,https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/bds2023.csv,Places,US BUSINESS DYNAMICS,0,2,0
+"Health, firms & R&D / Work & education",R&D INTENSITY (39 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/rd_e_gerdtot/default/table?lang=en,Places / Source notes / Source review,R&D INTENSITY,0,39,0
 Heat & sea level,Global analyses (Global) / HadCRUT5 interval (Global) / Land and ocean (Global),catalogue.ceda.ac.uk,https://catalogue.ceda.ac.uk/uuid/b953c9c8b41d4339b2a0a80fdc3cb840/,Places / Source notes / Source review,CLIMATE ASSESSMENT,0,3,0
-Heat & sea level,Global (Earth) / Northern Hemisphere (Earth) / Southern Hemisphere (Earth),www.metoffice.gov.uk,https://www.metoffice.gov.uk/hadobs/hadcrut5/,Places / Source notes,TEMPERATURE RECORD,0,3,0
+Heat & sea level,Global (Earth) / Northern Hemisphere (Earth) / Southern Hemisphere (Earth),www.metoffice.gov.uk,https://www.metoffice.gov.uk/hadobs/hadcrut5/,Places / Source notes / Source review,TEMPERATURE RECORD,0,3,0
 Heat & sea level / Land & resources,COUNTRY CLIMATE (292 selections),crudata.uea.ac.uk,https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/crucy.2606161920.v4.10/countries/,Places / Source notes,COUNTRY CLIMATE,0,292,0
 Homes & utilities,HOME HEATING (37 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/sdg_07_60/default/table?lang=en,Places / Source notes,HOME HEATING,0,37,0
 Homes & utilities,HOUSING SPACE (38 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho05a/default/table?lang=en,Places / Source notes / Source review,HOUSING SPACE,0,38,0
 Homes & utilities / Income & banking,BANK ACCESS (194 selections),data.worldbank.org,https://data.worldbank.org/indicator/FB.CBK.BRCH.P5,Places / Source notes,BANK ACCESS,0,194,0
-Homes & utilities / Materials & fuel,MATERIAL CYCLES (32 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/sdg_12_41/default/table?lang=en,Places / Source notes,MATERIAL CYCLES,0,32,0
 Ice cores and ozone,Barnola et al. 1991,doi.org,https://doi.org/10.3402/tellusb.v43i2.15249,Survey / Source notes,,0,0,0
 Ice cores and ozone,Bazin et al. 2013,doi.org,https://doi.org/10.5194/cp-9-1715-2013,Survey / Source notes,,0,0,0
 Ice cores and ozone,NOAA/WDS AICC2012,doi.org,https://doi.org/10.25921/msps-9989,Survey / Source notes,,0,0,0
@@ -3459,7 +3476,6 @@ Locks and canals,Great Lakes datums,www.tidesandcurrents.noaa.gov,https://www.ti
 Locks and canals,USGS National Hydrography Dataset,www.usgs.gov,https://www.usgs.gov/national-hydrography/national-hydrography-dataset,Survey,,0,0,0
 Locks and canals / River and lake gauges / Water and transport,France Hub'Eau Hydrométrie / Hub'Eau hydrometry / Service Central Vigicrues and PHyC producers,www.data.gouv.fr,https://www.data.gouv.fr/dataservices/hubeau-hydrometrie,Survey / Source notes,,0,0,0
 Materials & fuel,RESOURCE RENTS (214 selections),data.worldbank.org,https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS,Places / Source notes,RESOURCE RENTS,0,214,0
-Materials & fuel,GREEN ECONOMY (31 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/env_ac_egss1/default/table?lang=en,Places / Source notes / Source review,GREEN ECONOMY,0,31,0
 Materials & fuel / Trade & traffic,GOODS TRADE (195 selections),data.worldbank.org,https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN,Places / Source notes,GOODS TRADE,0,195,0
 Obtain and read the database,country file format,crudata.uea.ac.uk,https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/crucy.2606161920.v4.10/Read_Me_CRU_CY.txt,Source notes,,0,0,0
 Ocean climate & life,ALOHA / 150 m (Hawaii / Pacific) / ALOHA / 200 m (Hawaii / Pacific) / ALOHA / 300 m (Hawaii / Pacific) / ALOHA / 500 m (Hawaii / Pacific),doi.org,https://doi.org/10.26008/1912/bco-dmo.737393.4,Places / Source notes / Source review,SINKING PARTICLES,0,4,0
@@ -3470,6 +3486,9 @@ Ocean heat & ice,"Eurasia (NH Land (lon >= -11 deg)) / North America (NH Land (l
 Ocean heat & ice,Indian (Indian Ocean),www.ncei.noaa.gov,https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-i0-700m.dat,Places,OCEAN HEAT & SALT,0,1,0
 Ocean heat & ice,Pacific (Pacific Ocean),www.ncei.noaa.gov,https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-p0-700m.dat,Places,OCEAN HEAT & SALT,0,1,0
 Ocean heat & ice,World (Global Ocean),www.ncei.noaa.gov,https://www.ncei.noaa.gov/data/oceans/woa/DATA_ANALYSIS/3M_HEAT_CONTENT/DATA/basin/yearly/h22-w0-700m.dat,Places,OCEAN HEAT & SALT,0,1,0
+Ocean heat & ice / Planetary benchmarks,Station ALOHA Acidification (North Pacific Subtropical Gyre) / Station ALOHA Carbon & Hydrography (North Pacific Subtropical Gyre),hahana.soest.hawaii.edu,https://hahana.soest.hawaii.edu/hot/hotco2/HOT_surface_CO2.txt,Places,OCEAN CHEMISTRY & PH,0,2,0
+Ocean heat & ice / Planetary benchmarks,Antarctic Sea Ice (Southern Hemisphere),noaadata.apps.nsidc.org,https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/,Places,SEA ICE EXTENT INDEX,0,1,0
+Ocean heat & ice / Planetary benchmarks,Arctic Sea Ice (Northern Hemisphere),noaadata.apps.nsidc.org,https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/,Places,SEA ICE EXTENT INDEX,0,1,0
 Ocean instruments / Terrain & water,Monterey / MS1 A (2015) / Monterey / MS1 C (2016),doi.org,https://doi.org/10.5066/F7FT8J7Q,Places / Source notes,CANYON CURRENT,0,2,0
 Ocean instruments / Wave observations,WAVE COMPASS (27 selections),www.ndbc.noaa.gov,https://www.ndbc.noaa.gov/data/historical/swden/46035w2024.txt.gz,Places,WAVE COMPASS,0,27,0
 Paired river gauges,layer 50 flowlines,3dhp.nationalmap.gov,https://3dhp.nationalmap.gov/arcgis/rest/services/usgs_3dhp_all/FeatureServer/50,Survey,,0,0,0
@@ -3532,6 +3551,16 @@ Particles & radiation,Tungsten / W I (Neutral),physics.nist.gov,https://physics.
 Particles & radiation,Vanadium / V I (Neutral),physics.nist.gov,https://physics.nist.gov/PhysRefData/Handbook/Tables/vanadiumtable2.htm,Places,ATOMIC LINES,0,1,0
 Particles & radiation,Xenon / Xe I (Neutral) / Xenon / Xe II (Singly ionized),physics.nist.gov,https://physics.nist.gov/PhysRefData/Handbook/Tables/xenontable2.htm,Places,ATOMIC LINES,0,2,0
 Particles & radiation,Zinc / Zn I (Neutral) / Zinc / Zn II (Singly ionized),physics.nist.gov,https://physics.nist.gov/PhysRefData/Handbook/Tables/zinctable2.htm,Places,ATOMIC LINES,0,2,0
+Planetary benchmarks,NASA GISTEMP Global (Global / 1951-1980 baseline),data.giss.nasa.gov,https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv,Places,TEMP BENCHMARKS,0,1,0
+Planetary benchmarks,NASA GISTEMP Northern Hemisphere (Northern Hemisphere / 1951-1980 baseline),data.giss.nasa.gov,https://data.giss.nasa.gov/gistemp/tabledata_v4/NH.Ts+dSST.csv,Places,TEMP BENCHMARKS,0,1,0
+Planetary benchmarks,NASA GISTEMP Southern Hemisphere (Southern Hemisphere / 1951-1980 baseline),data.giss.nasa.gov,https://data.giss.nasa.gov/gistemp/tabledata_v4/SH.Ts+dSST.csv,Places,TEMP BENCHMARKS,0,1,0
+Planetary benchmarks,GHG Radiative Forcing (Global / 1750 baseline) / NOAA AGGI Summary (Global / 1990 = 1),gml.noaa.gov,https://gml.noaa.gov/aggi/AGGI_Table.csv,Places,GHG RADIATIVE FORCING,0,2,0
+Planetary benchmarks,HadCRUT5 Global (Global / 1961-1990 baseline),www.metoffice.gov.uk,https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.annual.csv,Places,TEMP BENCHMARKS,0,1,0
+Planetary benchmarks,HadCRUT5 Northern Hemisphere (Northern Hemisphere / 1961-1990 baseline),www.metoffice.gov.uk,https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.northern_hemisphere.annual.csv,Places,TEMP BENCHMARKS,0,1,0
+Planetary benchmarks,HadCRUT5 Southern Hemisphere (Southern Hemisphere / 1961-1990 baseline),www.metoffice.gov.uk,https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.southern_hemisphere.annual.csv,Places,TEMP BENCHMARKS,0,1,0
+Planetary benchmarks,NOAA GlobalTemp Global (Global / 1901-2000 baseline),www.ncei.noaa.gov,https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/12/12/1850-2025/data.csv,Places,TEMP BENCHMARKS,0,1,0
+Planetary benchmarks,NOAA GlobalTemp Northern Hemisphere (Northern Hemisphere / 1901-2000 baseline),www.ncei.noaa.gov,https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/nhem/land_ocean/12/12/1850-2025/data.csv,Places,TEMP BENCHMARKS,0,1,0
+Planetary benchmarks,NOAA GlobalTemp Southern Hemisphere (Southern Hemisphere / 1901-2000 baseline),www.ncei.noaa.gov,https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/shem/land_ocean/12/12/1850-2025/data.csv,Places,TEMP BENCHMARKS,0,1,0
 Ports & canals,CANALS & LOCKS REPLAY (5 selections),www.data.gouv.fr,https://www.data.gouv.fr/datasets/trafic-aux-ecluses-2009-2026,Places / Source review,CANALS & LOCKS REPLAY,0,5,0
 Ports & canals / Trade & traffic,PORT PARTNERS (121 selections),ec.europa.eu,https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2026?lang=en&rep_mar=DE_1DEHAM&cargo=TOTAL,Places,PORT PARTNERS,0,121,0
 Ports & canals / Trade & traffic,PORT PARTNERS (14 selections),ec.europa.eu,https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/mar_go_qm_c2026?lang=en&rep_mar=FI_0FIRAU&cargo=TOTAL,Places,PORT PARTNERS,0,14,0

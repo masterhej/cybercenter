@@ -22,31 +22,31 @@
  │ Energy & Market│                                                                                                                          │⠞⠛⠁             │
  │ World & Society│                                                                                                                          │  ⠁             │
  │ Cities & Daily │                                                                                                                          │⠅⠄⠁             │
- │                │                                                                                                                          │⠅⠁⠁             │
- │ NET ───────────│                                                                                                                          │⠤⠔⠊             │
- │ Network & Secur│                                                                                                                          │⠁ ⠁             │
- │                │                                                                                                                          │ C4        ⠄    │
- │ SYS ───────────│                                                                                                                          │  ⠁ ⠰  ⠄⠄⠄⠄⠅⠅⠅⠅⠄│
- │ Systems & Ops  │                                                                                                                          │⠅ ⠅⠅⠅⠅⠑⠒⢢⠅⠅⠅⠅⠅⠅⠅│
- │ Audio & Radio  │                                                                                                                          │5KT · 944MB     │
- │                │                                                                                                                          │────────────────┘
- │ VIS ───────────│                                                                                                                          │
- │ Visuals & Termi│                                                                                                                          │────────── DEMO ┐
- │                │                                                                                                                          │Waterfall       │
- │ IN FOCUS ──────│                                                                                                                          │  PK -3.5 dBFS  │
- │ GLOBAL TRACKING│                                                                                                                          │▀▝▀▗⣄▀▀▘▘▀▗▖▀⠉⢹ │
- │ Orbital, air an│                                                                                                                          │▄⢀⣠⡞⠹⢤▄▄⢀⢀▟⠙▙⣦▄ │
- │ network overlay│                                                                                                                          │▄⠾▀⠁▀⠈▐⣄⡞▀⠁▀⠉▝⣦ │
- │                │                                                                                                                          │⠋▝▀▀▀▀▀⠈⠁▀▀▀▀⣀▝ │
- │ FEED           │                                                                                                                          │  RMS -9.8 dBFS │
- │ Orbit & mission│                                                                                                                          │  PK -4.8 dBFS  │
- │ Aviation       │                                                                                                                          │⣀⢀⡀▙▀▀▀▘▘▀▀▘⢀⡀⣀ │
- │ Composite Globa│ ↑/↓ or W/S Field   Enter/E/Space Activate   ←/A/Esc Sections                                                             │⠻⠟▚▜▄▖▄▄▙⢀⣀▄▟⠻⠏ │
- │ Feeds (CelesTra│ / Find channel   [/] Dashboard   Ctrl+S Save   Tab Commands                                                              │▀▝▀⠈⠉▜▛▄⢶▞▀▘⠁▀▀ │
- │ ADS-B, NetAPI, └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘▀▝▀▀▀▀▀⠉⠈⠁▀▀▀⣀⣸ │
- │ Natural Earth)        │ │0  ▇████▅▄▃▃▃▃▃▅▇███▇▆▄▃▃▃▃▃▄▆████▇▄▃▃▃▃▃│ │   77.23 ⣇▄▄▌▟⠆▀▙⣦▐▄▄▄▌⠇▙▄⣴▄⠸⠸▄▄▌▄▖▙▟▐▝⣸ │ │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰·|··  RMS -10.3 dBFS │
+ │ Transition & Pe│                                                                                                                          │⠅⠁⠁             │
+ │                │                                                                                                                          │⠤⠔⠊             │
+ │ NET ───────────│                                                                                                                          │⠁ ⠁             │
+ │ Network & Secur│                                                                                                                          │ C4        ⠄    │
+ │                │                                                                                                                          │  ⠁ ⠰  ⠄⠄⠄⠄⠅⠅⠅⠅⠄│
+ │ SYS ───────────│                                                                                                                          │⠅ ⠅⠅⠅⠅⠑⠒⢢⠅⠅⠅⠅⠅⠅⠅│
+ │ Systems & Ops  │                                                                                                                          │5KT · 944MB     │
+ │ Audio & Radio  │                                                                                                                          │────────────────┘
+ │                │                                                                                                                          │
+ │ VIS ───────────│                                                                                                                          │────────── DEMO ┐
+ │ Visuals & Termi│                                                                                                                          │Waterfall       │
+ │                │                                                                                                                          │  PK -3.5 dBFS  │
+ │ IN FOCUS ──────│                                                                                                                          │▀▝▀▗⣄▀▀▘▘▀▗▖▀⠉⢹ │
+ │ GLOBAL TRACKING│                                                                                                                          │▄⢀⣠⡞⠹⢤▄▄⢀⢀▟⠙▙⣦▄ │
+ │ Orbital, air an│                                                                                                                          │▄⠾▀⠁▀⠈▐⣄⡞▀⠁▀⠉▝⣦ │
+ │ network overlay│                                                                                                                          │⠋▝▀▀▀▀▀⠈⠁▀▀▀▀⣀▝ │
+ │                │                                                                                                                          │  RMS -9.8 dBFS │
+ │ FEED           │                                                                                                                          │  PK -4.8 dBFS  │
+ │ Orbit & mission│                                                                                                                          │⣀⢀⡀▙▀▀▀▘▘▀▀▘⢀⡀⣀ │
+ │ Aviation       │ ↑/↓ or W/S Field   Enter/E/Space Activate   ←/A/Esc Sections                                                             │⠻⠟▚▜▄▖▄▄▙⢀⣀▄▟⠻⠏ │
+ │ Composite Globa│ / Find channel   [/] Dashboard   Ctrl+S Save   Tab Commands                                                              │▀▝▀⠈⠉▜▛▄⢶▞▀▘⠁▀▀ │
+ │ Feeds (CelesTra└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘▀▝▀▀▀▀▀⠉⠈⠁▀▀▀⣀⣸ │
+ │ ADS-B, NetAPI,        │ │0  ▇████▅▄▃▃▃▃▃▅▇███▇▆▄▃▃▃▃▃▄▆████▇▄▃▃▃▃▃│ │   77.23 ⣇▄▄▌▟⠆▀▙⣦▐▄▄▄▌⠇▙▄⣴▄⠸⠸▄▄▌▄▖▙▟▐▝⣸ │ │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰·|··  RMS -10.3 dBFS │
  └───────────────────────┘ └─────────────────────────────────────────┘ └─────────────────────────────────────────┘ └──────────────────────────────────────────┘
  6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  WASD Move  E Full  / Library  p Places  \ Directory  * Favorite  H Home  R Replace  G Config  V Layout  C Theme  ~ Cmds  Z Help  QQ Quit                 ▸ RUN
 
-Styled buffer FNV: fe6da47b4ffe1530
+Styled buffer FNV: b20c60233eb60f45

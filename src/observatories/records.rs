@@ -56,6 +56,10 @@ include!(concat!(
     env!("WORLDDATA_FIXTURES_DIR"),
     "/observations/horizon.inc"
 ));
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/observations/pulse.inc"
+));
 
 #[derive(Deserialize, PartialEq, Default)]
 enum Shape {
@@ -200,6 +204,13 @@ static HORIZON_BOOK: Book = Book::new(
         "/observations/horizon.z"
     )),
     HORIZON_OFFSETS,
+);
+static PULSE_BOOK: Book = Book::new(
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/observations/pulse.z"
+    )),
+    PULSE_OFFSETS,
 );
 
 impl Group {
@@ -578,6 +589,7 @@ mod tests {
             (GROUPS, &BOOK),
             (ATLAS_GROUPS, &ATLAS_BOOK),
             (HORIZON_GROUPS, &HORIZON_BOOK),
+            (PULSE_GROUPS, &PULSE_BOOK),
         ] {
             let mut count = 0;
             for &group in groups {
@@ -825,5 +837,66 @@ mod tests {
         check_horizon_glaciers();
         check_horizon_snow_and_paleo();
         check_horizon_society();
+    }
+
+    fn page_mentions(group: Group, i: usize, token: &str) -> bool {
+        let in_name = group.places[i].name.contains(token);
+        let in_series = group.get(i).series.iter().any(|s| s.name.contains(token));
+        in_name || in_series
+    }
+
+    fn is_seasonal_name(series: &Series) -> bool {
+        series.name.contains("Winter") || series.name.contains("Summer")
+    }
+
+    fn check_pulse_climate() {
+        assert_eq!(TEMP_BENCHMARKS.places.len(), 9);
+        let has_djf = (0..9).any(|i| page_mentions(TEMP_BENCHMARKS, i, "DJF"));
+        let has_jja = (0..9).any(|i| page_mentions(TEMP_BENCHMARKS, i, "JJA"));
+        assert!(has_djf && has_jja);
+        for i in 0..9 {
+            assert!(!TEMP_BENCHMARKS.get(i).series.iter().any(is_seasonal_name));
+        }
+        assert_eq!(GHG_FORCING.places.len(), 2);
+        for i in 0..2 {
+            let page = GHG_FORCING.get(i);
+            assert!(page.labels[0].starts_with("1979"));
+            assert!(page.labels.last().unwrap().starts_with("2025"));
+        }
+    }
+
+    fn check_pulse_ocean_ice() {
+        assert_eq!(SEA_ICE_INDEX.places.len(), 2);
+        for i in 0..2 {
+            assert!(SEA_ICE_INDEX.get(i).shape == Shape::Seasons);
+        }
+        assert_eq!(OCEAN_CHEMISTRY.places.len(), 2);
+        for i in 0..2 {
+            let page = OCEAN_CHEMISTRY.get(i);
+            assert!(page.labels[0].starts_with("1988"));
+            assert!(page.labels.last().unwrap().starts_with("2024"));
+        }
+    }
+
+    fn check_pulse_transition() {
+        assert_eq!(RENEWABLE_SHARES.places.len(), 36);
+        assert_eq!(MUNICIPAL_WASTE.places.len(), 37);
+        assert_eq!(RD_INTENSITY.places.len(), 39);
+        assert_eq!(BUSINESS_DYNAMICS.places.len(), 2);
+        for group in [RENEWABLE_SHARES, MUNICIPAL_WASTE, RD_INTENSITY] {
+            assert!(!group.get(0).series.is_empty());
+        }
+        for i in 0..2 {
+            let page = BUSINESS_DYNAMICS.get(i);
+            assert!(page.labels[0].starts_with("1978"));
+            assert!(page.labels.last().unwrap().starts_with("2023"));
+        }
+    }
+
+    #[test]
+    fn pulse_records_cover_all_eight_wave4_groups() {
+        check_pulse_climate();
+        check_pulse_ocean_ice();
+        check_pulse_transition();
     }
 }

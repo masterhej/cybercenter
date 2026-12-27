@@ -1,9 +1,9 @@
- CHANNEL LIBRARY   210 instruments  /  67 collections                 Esc Close
+ CHANNEL LIBRARY   220 instruments  /  70 collections                 Esc Close
   / Search channels, topics, collections or keywords
 
   Explore   Logical   Favorites   Live   Archives   A-Z  Left / Right   Filter
 
-┌ RESULTS ─────────── 1 / 86 ┐  WEATHER & CLIMATE
+┌ RESULTS ─────────── 1 / 90 ┐  WEATHER & CLIMATE
 │ + Weather & Climate     33 │  33 channels   /   6 on overview
 │    Forecast & storms     6 │  WEATHER / WEATHER DIARY / AIR QUALITY / RIVER
 │    Weather stations      6 │  GAUGES & LAKES / CARBON HELIX / TEMPERATURE
@@ -23,4 +23,4 @@
 
  Enter Open overview   Tab Places   Esc Close
 
-Styled buffer FNV: faa3d864124d8f8e
+Styled buffer FNV: dcd27b33d9d0e1e0

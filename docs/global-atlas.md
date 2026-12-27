@@ -1,6 +1,21 @@
 # The global atlas
 
-Press `/` to search the Library. Open **Planet Records** for ocean heat, glacier mass, snow cover and paleoclimate, **World & Society** for country comparisons, **Heat & sea level** for monthly records, **Ocean Sections** for repeat ocean surveys or **Stellar Spectra** for infrared measurements. The four presets cover 94 offline instruments plus Weather. The hourly forecast lives in **Weather**. Your Home layout stays the same.
+Press `/` to search the Library. Open **Planet Records** for planetary benchmarks, ocean heat, glacier mass, snow cover and paleoclimate, **Transition & People** for renewables, circularity, R&D, firm dynamics, health spending and demographics, **World & Society** for country comparisons, **Heat & sea level** for monthly records, **Ocean Sections** for repeat ocean surveys or **Stellar Spectra** for infrared measurements. The five presets cover 104 offline instruments plus Weather. The hourly forecast lives in **Weather**. Your Home layout stays the same.
+
+## Explore the two Pulse desks
+
+The [Atlas Pulse preset](../examples/atlas-pulse.toml) places all 10 Atlas Wave 4 ("Planetary Pulse") open-licence additions alongside Ocean Heat & Salt and Global Glacier Mass on two desks. Run it from the repository and press `[` or `]` to switch desks. Press `X` on any instrument to inspect structured WorldData guardrails (`PERIOD`, `EDITION`, `MEASUREMENT`, `ATLAS`) alongside provider and licence metadata.
+
+```sh
+cargo run --locked --bin cybercenter -- --demo --config examples/atlas-pulse.toml
+```
+
+| Desk | What to try |
+| --- | --- |
+| Planetary pulse | Compare HadCRUT5, NOAA GlobalTemp v6.1 and NASA GISTEMP v4 on their native baselines with hemisphere-neutral DJF/JJA seasonal tracks in Temp Benchmarks, trace annual NOAA AGGI forcing by greenhouse gas since 1979 in GHG Radiative Forcing, inspect monthly NSIDC Arctic and Antarctic sea ice extent on a seasonal surface in Sea Ice Extent Index, and review Station ALOHA bottle-sampled seawater pH, pCO₂ and carbonate chemistry in Ocean Chemistry & pH alongside Ocean Heat & Salt and Global Glacier Mass. |
+| Transition & people | Track European renewable shares across electricity, heating/cooling and transport in Renewable Energy Shares, compare kg-per-capita waste generation and treatment paths in Municipal Waste, inspect European GERD shares of GDP by performing sector in R&D Intensity, follow US private-sector firm/establishment entry, exit and job reallocation since 1978 in US Business Dynamics, and compare 193 economies in Health Spending and 217 economies in Demographic Transition. |
+
+See [source decisions](source-decisions.md#atlas-wave-4--planetary-pulse) for scope, open-licence verification and live-probe exclusions.
 
 ## Explore the two Horizon desks
 
@@ -83,7 +98,7 @@ See [field data and processing](../src/providers/fixtures/observations/README.md
 
 ## Compare economies
 
-Thirty instruments use the same globe, map and charts. Together they cover 223 measures across 217 economies. The table counts each economy with at least one published series for the instrument.
+Thirty-two instruments use the same globe, map and charts. Together they cover 233 measures across 217 economies. The table counts each economy with at least one published series for the instrument.
 
 Search for `population_atlas` with `/` and press Enter. Press Enter to engage the instrument. Use `p` to select a country or economy. Click a year on the graph and then select another country on the map. The year stays fixed for that comparison. Press `F` to return to the latest report for the selected measure.
 
@@ -119,6 +134,8 @@ Search for `population_atlas` with `/` and press Enter. Press Enter to engage th
 | Agriculture | Farm Inputs | Fertilizer, irrigation, land, cereal output and livestock | 211 |
 | Cities & growth | Digital Access | Subscription counts, fixed-line density and internet use by sex | 214 |
 | Income & banking | Price Levels & PPP | GDP and household price level indices, constant-PPP GDP and GNI per person and GDP deflator inflation | 213 |
+| Health, firms & R&D | Health Spending | Per-capita health expenditure in USD and PPP alongside domestic government, private and out-of-pocket shares | 193 |
+| Health, firms & R&D | Demographic Transition | Young and old-age dependency ratios, female and male survival to age 65 and adolescent fertility | 217 |
 
 `A/D` changes the measure. `W/S` steps through 1990–2025. `+/-` changes economy and `T` plays the years. Drag the globe to rotate it. Click a small chart to choose that measure. `V` switches to a world map with neighboring ranks. When there is room, the map lists the number of reporting economies above it and the lowest and highest values below it, each with its economy code. A second press returns to the globe.
 
@@ -191,7 +208,7 @@ The **26 December 2026** QA update retains all 10,513 research identifiers from 
 | Water and oceans | 1,588 | Ocean Heat & Salt and Deep Time Oceans join groundwater, bottle profiles, sinking flux, gauges, reefs, buoys and sections. Operational tides stay in the live viewer. |
 | Atmosphere and space | 1,872 | Common Era Climate and Snow Cover join hourly weather, stations, upper air, Pacific Bands and climate records. |
 | Earth and biosphere | 1,999 | Global Glacier Mass complements individual Glacier Balance histories. Farm Inputs, Material Cycles and Resource Rents keep flows distinct from economic value. |
-| Society and economics | 1,857 | Country charts use the same controls across 223 measures including Price Levels & PPP. Consumer Prices, Housing Space, Green Economy and commodity benchmarks retain their own periods, denominators and units. |
+| Society and economics | 1,857 | Country charts use the same controls across 233 measures including Price Levels & PPP, Health Spending and Demographic Transition. Consumer Prices, Housing Space, Green Economy, Municipal Waste, R&D Intensity, US Business Dynamics and commodity benchmarks retain their own periods, denominators and units. |
 | Civic places and mobility | 1,540 | Cultural Work joins rail volumes, travel and freight modes, NUTS 2 Guest Nights and Daylight. |
 | Specialist science | 1,644 | Daylight uses published sunrise definitions. Spitzer spectra and CALSPEC stars retain their own wavelength coverage and uncertainty fields. |
 | Supplemental sources | 13 | Atomic Lines and Merger Waves use separate views of the same measured-series engine. Digital Access expands the internet and telephone indicators in Basic Services. |

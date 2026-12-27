@@ -428,3 +428,53 @@ fn horizon_desks_cover_every_new_instrument_once() {
         .filter(|&&k| k == Kind::PolarChronology);
     assert_eq!(on_planet.count(), 1);
 }
+
+#[test]
+fn pulse_desks_cover_every_wave4_instrument_once() {
+    use cybercenter::catalog::{Collection, Match, Topic, search};
+    let kinds = preset_kinds("examples/atlas-pulse.toml", 2);
+    for &kind in cybercenter::catalog::PANELS
+        .iter()
+        .skip_while(|&&k| k != Kind::TempBenchmarks)
+        .take(10)
+    {
+        assert!(kinds.contains(&kind), "{kind:?}");
+    }
+    assert!(kinds.contains(&Kind::OceanHeat));
+    assert!(kinds.contains(&Kind::GlacierRegions));
+    assert_eq!(kinds.len(), 12);
+    assert_eq!(
+        search("Transition & People")[0],
+        Match::Topic(Topic::Transition)
+    );
+    assert_eq!(
+        search("Planetary benchmarks")[0],
+        Match::Collection(Collection::PlanetaryPulse)
+    );
+    assert_eq!(
+        search("Energy & circularity")[0],
+        Match::Collection(Collection::CleanTransition)
+    );
+    assert_eq!(
+        search("Health, firms & R&D")[0],
+        Match::Collection(Collection::HumanPulse)
+    );
+    assert_eq!(
+        search("temp_benchmarks")[0],
+        Match::Channel(Kind::TempBenchmarks)
+    );
+    assert_eq!(
+        search("health_spending")[0],
+        Match::Channel(Kind::HealthSpending)
+    );
+    let sea_ice = Match::Channel(Kind::SeaIceIndex);
+    assert_eq!(
+        sea_ice.path("ocean heat", None),
+        (Topic::Planet, Some(Collection::HeatBudget))
+    );
+    let on_planet = Topic::Planet
+        .members()
+        .iter()
+        .filter(|&&k| k == Kind::SeaIceIndex);
+    assert_eq!(on_planet.count(), 1);
+}

@@ -37,6 +37,7 @@ topics! {
     Signals => "Audio & Radio",
     Visuals => "Visuals & Terminal",
     Planet => "Planet Records",
+    Transition => "Transition & People",
 }
 
 macro_rules! collections {
@@ -130,6 +131,9 @@ collections! {
     Terminal => "Terminal tools", [Visuals], Manuals, "terminal tools console",
     HeatBudget => "Ocean heat & ice", [Planet], OceanHeat, "ocean heat salinity glacier mass balance snow cover sea ice cryosphere",
     DeepTime => "Deep time", [Planet], CommonEra, "paleoclimate common era pages2k deep time cenozoic benthic sea level ice core",
+    PlanetaryPulse => "Planetary benchmarks", [Planet], TempBenchmarks, "global temperature hadcrut gistemp noaa globaltemp greenhouse radiative forcing aggi sea ice nsidc ocean ph acidification aloha",
+    CleanTransition => "Energy & circularity", [Transition], RenewableShares, "renewables clean energy solar wind waste recycling circular green economy eurostat",
+    HumanPulse => "Health, firms & R&D", [Transition], HealthSpending, "health spending out of pocket dependency ratio aging demography fertility r&d innovation startups business dynamics",
 }
 
 /// Capabilities, independent of the status of a particular observation.
@@ -202,6 +206,12 @@ macro_rules! archive_notes {
         "observations"
     };
     (world::PRICES) => {
+        "observations"
+    };
+    (world::HEALTH_SPENDING) => {
+        "observations"
+    };
+    (world::AGE_DEPENDENCY) => {
         "observations"
     };
     (world::$group:ident) => {
@@ -813,7 +823,7 @@ channels! {
         [Homes], Archive, graphic(64, 18), "eurostat warmth energy poverty household european affordability income winter heating survey adequate warm",
         "Compare the shares of people unable to heat their homes adequately by income group";
     MaterialCycles(material_cycles, PLACES => records::REUSE) => "material_cycles", "MATERIAL CYCLES", "REUSE",
-        [Materials, Homes], Archive, graphic(64, 18), "eurostat material reuse waste circular recovery recycling environment municipal resources europe",
+        [Materials, Homes, CleanTransition], Archive, graphic(64, 18), "eurostat material reuse waste circular recovery recycling environment municipal resources europe",
         "Trace circular material use alongside municipal recycling with each denominator kept separate";
     PopulationFlows(population_flows, PLACES => world::DEMOGRAPHY) => "population_flows", "POPULATION FLOWS", "FLOWS",
         [Cities, People], Archive, graphic(64, 18), "world bank wdi birth death migration remittances rates migrants population flows",
@@ -876,7 +886,7 @@ channels! {
         [Homes], Archive, graphic(64, 18), "eurostat eu silc housing overcrowding space poverty threshold income europe",
         "Overcrowding rates for the total population split at 60% of median equivalised income";
     GreenEconomy(green_economy, PLACES => records::GREEN_ECONOMY) => "green_economy", "GREEN ECONOMY", "GREEN ECON",
-        [Materials], Archive, graphic(64, 18), "eurostat egss cofog gf05 green jobs environmental expenditure fte gdp europe",
+        [Materials, CleanTransition], Archive, graphic(64, 18), "eurostat egss cofog gf05 green jobs environmental expenditure fte gdp europe",
         "Environmental goods and services employment alongside government protection spending";
     CulturalWork(cultural_work, PLACES => records::CULTURAL_WORK) => "cultural_work", "CULTURAL WORK", "CULTURE",
         [Learning], Archive, graphic(64, 18), "eurostat culture cultural employment creative jobs workforce share gender female male europe",
@@ -884,6 +894,36 @@ channels! {
     PriceLevels(price_levels, PLACES => world::PRICES) => "price_levels", "PRICE LEVELS & PPP", "PPP PRICES",
         [Livelihoods], Archive, graphic(64, 18), "world bank wdi ppp purchasing power parity price level index pli gdp gni deflator inflation",
         "Compare PPP price level indices, income per person and GDP deflator inflation by economy";
+    TempBenchmarks(temp_benchmarks, PLACES => records::TEMP_BENCHMARKS) => "temp_benchmarks", "TEMP BENCHMARKS", "TEMP BENCH",
+        [PlanetaryPulse], Archive, graphic(64, 18), "hadcrut5 noaa globaltemp nasa gistemp global temperature anomaly benchmark hemisphere baseline",
+        "Compare HadCRUT5, NOAA GlobalTemp v6.1 and NASA GISTEMP v4 temperature benchmarks on their native baselines";
+    GhgForcing(ghg_forcing, PLACES => records::GHG_FORCING) => "ghg_forcing", "GHG RADIATIVE FORCING", "GHG FORCE",
+        [PlanetaryPulse], Archive, graphic(64, 18), "noaa gml aggi greenhouse gas radiative forcing co2 ch4 n2o cfcs hcfcs hfcs climate",
+        "Annual NOAA AGGI radiative forcing by greenhouse gas and CO2-equivalent summary since 1979";
+    SeaIceIndex(sea_ice_index, PLACES => records::SEA_ICE_INDEX) => "sea_ice_index", "SEA ICE EXTENT INDEX", "SEA ICE",
+        [PlanetaryPulse, HeatBudget], Archive, graphic(64, 18), "nsidc sea ice extent area arctic antarctic cryosphere monthly satellite g02135",
+        "Monthly NSIDC Arctic and Antarctic sea ice extent and area from satellite records since 1979";
+    OceanChemistry(ocean_chemistry, PLACES => records::OCEAN_CHEMISTRY) => "ocean_chemistry", "OCEAN CHEMISTRY & PH", "OCEAN PH",
+        [PlanetaryPulse, HeatBudget], Archive, graphic(64, 18), "station aloha hot ocean acidification ph pco2 aragonite dic alkalinity seawater carbonate chemistry",
+        "Bottle-sampled surface seawater pH, pCO2, aragonite saturation and carbon chemistry at Station ALOHA";
+    RenewableShares(renewable_shares, PLACES => records::RENEWABLE_SHARES) => "renewable_shares", "RENEWABLE ENERGY SHARES", "RENEWABLES",
+        [CleanTransition, Generation], Archive, graphic(64, 18), "eurostat renewable energy share electricity heating cooling transport red nrg_ind_ren europe",
+        "European renewable energy shares overall and across electricity, heating and cooling, and transport";
+    MunicipalWaste(municipal_waste, PLACES => records::MUNICIPAL_WASTE) => "municipal_waste", "MUNICIPAL WASTE", "WASTE",
+        [CleanTransition], Archive, graphic(64, 18), "eurostat municipal waste recycling composting incineration landfill kg per capita env_wasmun europe",
+        "European municipal waste generated and treated by recycling, composting, incineration and landfill";
+    RdIntensity(rd_intensity, PLACES => records::RD_INTENSITY) => "rd_intensity", "R&D INTENSITY", "R&D GDP",
+        [HumanPulse, Learning], Archive, graphic(64, 18), "eurostat gerd research development intensity gdp business government higher education rd_e_gerdtot europe",
+        "European intramural R&D expenditure (GERD) as a share of GDP by performing sector";
+    BusinessDynamics(business_dynamics, PLACES => records::BUSINESS_DYNAMICS) => "business_dynamics", "US BUSINESS DYNAMICS", "FIRM DYN",
+        [HumanPulse], Archive, graphic(64, 18), "us census bds business dynamics firms establishments job creation destruction turnover reallocation",
+        "US private-sector firm and establishment counts, entry and exit rates, and job reallocation since 1978";
+    HealthSpending(health_spending, PLACES => world::HEALTH_SPENDING) => "health_spending", "HEALTH SPENDING", "HEALTH $",
+        [HumanPulse, Food], Archive, graphic(64, 18), "world bank wdi who health expenditure per capita ppp out of pocket government private share",
+        "Compare per-capita health spending in USD and PPP alongside government, private and out-of-pocket shares";
+    AgeDependency(age_dependency, PLACES => world::AGE_DEPENDENCY) => "age_dependency", "DEMOGRAPHIC TRANSITION", "AGE DEP",
+        [HumanPulse, Cities], Archive, graphic(64, 18), "world bank wdi un wpp age dependency ratio young old survival 65 adolescent fertility demographics",
+        "Track young and old-age dependency ratios, survival to age 65 and adolescent fertility by economy";
 }
 
 /// Stable title ordering shared by All channels and the A-Z tab.

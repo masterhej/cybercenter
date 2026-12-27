@@ -106,6 +106,11 @@ include!(concat!(
     "/observations/prices.inc"
 ));
 
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/observations/pulse-world.inc"
+));
+
 static FLAGS: LazyLock<Vec<u8>> = LazyLock::new(|| {
     let mut flags = inflate_zlib(include_bytes!(concat!(
         env!("WORLDDATA_FIXTURES_DIR"),
@@ -118,6 +123,10 @@ static FLAGS: LazyLock<Vec<u8>> = LazyLock::new(|| {
     flags.extend(inflate_zlib(include_bytes!(concat!(
         env!("WORLDDATA_FIXTURES_DIR"),
         "/observations/prices-flags.z"
+    ))));
+    flags.extend(inflate_zlib(include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/observations/pulse-world-flags.z"
     ))));
     flags
 });
@@ -137,6 +146,10 @@ static VALUES: LazyLock<Vec<f64>> = LazyLock::new(|| {
     data.extend(inflate_zlib(include_bytes!(concat!(
         env!("WORLDDATA_FIXTURES_DIR"),
         "/observations/prices.z"
+    ))));
+    data.extend(inflate_zlib(include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/observations/pulse-world.z"
     ))));
     let (rows, tail) = data.as_chunks::<8>();
     assert!(tail.is_empty());
@@ -685,6 +698,7 @@ mod tests {
             .chain(&[CROPS, TOURISM])
             .chain(INDICATORS)
             .chain(PRICE_GROUPS)
+            .chain(PULSE_WORLD_GROUPS)
         {
             assert_eq!(g.sites.len(), g.places.len());
             for m in g.metrics {
@@ -850,7 +864,7 @@ mod tests {
         let base = VALUES.len() - FLAGS.len();
         assert!(PRICES.metrics[0].offset >= base);
         let end = PRICES.metrics[4].offset + (WORLD + 1) * YEARS;
-        assert_eq!(end, VALUES.len());
+        assert_eq!(end, HEALTH_SPENDING.metrics[0].offset);
         for m in PRICES.metrics {
             let start = m.offset - base;
             let slice = &FLAGS[start..start + (WORLD + 1) * YEARS];
@@ -861,5 +875,36 @@ mod tests {
                 }
             }
         }
+    }
+
+    fn assert_group_flags(group: Group) {
+        let base = VALUES.len() - FLAGS.len();
+        assert!(group.metrics[0].offset >= base);
+        for m in group.metrics {
+            let start = m.offset - base;
+            let slice = &FLAGS[start..start + (WORLD + 1) * YEARS];
+            assert!(slice.iter().all(|b| b" AEIX".contains(b)));
+            for &s in group.sites {
+                for y in 0..YEARS {
+                    assert!(m.value(s, y).is_some() || m.flag(s, y).is_empty());
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn pulse_world_groups_keep_coverage_defaults_and_flag_alignment() {
+        assert_eq!(HEALTH_SPENDING.places.len(), 193);
+        assert_eq!(HEALTH_SPENDING.places[0].id, "USA");
+        assert_eq!(HEALTH_SPENDING.metrics.len(), 5);
+        assert_eq!(AGE_DEPENDENCY.places.len(), 217);
+        assert_eq!(AGE_DEPENDENCY.places[0].id, "JPN");
+        assert_eq!(AGE_DEPENDENCY.metrics.len(), 5);
+        let health_end = HEALTH_SPENDING.metrics[4].offset + (WORLD + 1) * YEARS;
+        assert_eq!(health_end, AGE_DEPENDENCY.metrics[0].offset);
+        let age_end = AGE_DEPENDENCY.metrics[4].offset + (WORLD + 1) * YEARS;
+        assert_eq!(age_end, VALUES.len());
+        assert_group_flags(HEALTH_SPENDING);
+        assert_group_flags(AGE_DEPENDENCY);
     }
 }

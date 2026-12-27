@@ -2,7 +2,7 @@
 
 # Places
 
-**16118 selections across 131 channels** include 2500 feed choices, 12096 archives and 1522 local calculations. A selection can cover a station, array, route, region, ocean section or stellar target. Several instruments can observe the same location.
+**16657 selections across 141 channels** include 2500 feed choices, 12635 archives and 1522 local calculations. A selection can cover a station, array, route, region, ocean section or stellar target. Several instruments can observe the same location.
 
 Press `p` on a channel, type a name or ID, and press `Enter` to remember the choice. `Tab` switches between one channel and all places. Search by topic or collection, such as `logistics Bergen`. Add `live`, `archive` or `local` to filter. `F2` lists places near the selected pin and restores your search when pressed again. Press `F3` to mark several results, `Ctrl+U` to clear a search and `Enter` to review a new desk. `Esc` cancels. From the [Library](channel-library.md), press `Tab` to search places using the same words.
 
@@ -39,6 +39,7 @@ Press `p` on a channel, type a name or ID, and press `Enter` to remember the cho
 | [DART TSUNAMI](#dart-tsunami) | `dart_tsunami` | 11 | 0 | 0 | `place` |
 | [DAYLIGHT](#daylight) | `daylight` | 0 | 0 | 1522 | `place` |
 | [DEEP TIME OCEANS](#deep-time-oceans) | `deep_time_oceans` | 0 | 8 | 0 | `place` |
+| [DEMOGRAPHIC TRANSITION](#demographic-transition) | `age_dependency` | 0 | 217 | 0 | `place` |
 | [DIGITAL ACCESS](#digital-access) | `digital_access` | 0 | 214 | 0 | `place` |
 | [EARTHQUAKE RUPTURE REPLAY](#earthquake-rupture-replay) | `ridgecrest` | 0 | 27 | 0 | `place` |
 | [ECLIPSE GRID REPLAY](#eclipse-grid-replay) | `grid_eclipse` | 0 | 6 | 0 | `place` |
@@ -55,6 +56,7 @@ Press `p` on a channel, type a name or ID, and press `Enter` to remember the cho
 | [FREIGHT MODES](#freight-modes) | `freight_modes` | 0 | 30 | 0 | `place` |
 | [FRESHWATER USE](#freshwater-use) | `water_use` | 0 | 186 | 0 | `place` |
 | [GAMMA LAB](#gamma-lab) | `gamma_lab` | 1579 | 0 | 0 | `place` |
+| [GHG RADIATIVE FORCING](#ghg-radiative-forcing) | `ghg_forcing` | 0 | 2 | 0 | `place` |
 | [GLACIER BALANCE](#glacier-balance) | `glacier_balance` | 0 | 248 | 0 | `place` |
 | [GLOBAL GLACIER MASS](#global-glacier-mass) | `glacier_regions` | 0 | 21 | 0 | `place` |
 | [GOODS TRADE](#goods-trade) | `goods_trade` | 0 | 195 | 0 | `place` |
@@ -69,6 +71,7 @@ Press `p` on a channel, type a name or ID, and press `Enter` to remember the cho
 | [GUEST NIGHTS](#guest-nights) | `guest_nights` | 0 | 301 | 0 | `place` |
 | [HARBOR BASIN](#harbor-basin) | `harbor_clockwork` | 16 | 0 | 0 | `place` |
 | [HEALTH ATLAS](#health-atlas) | `health_atlas` | 0 | 217 | 0 | `place` |
+| [HEALTH SPENDING](#health-spending) | `health_spending` | 0 | 193 | 0 | `place` |
 | [HOME HEATING](#home-heating) | `home_heating` | 0 | 37 | 0 | `place` |
 | [HOUSING SPACE](#housing-space) | `housing_space` | 0 | 38 | 0 | `place` |
 | [INCOME & RESERVES](#income--reserves) | `income_finance` | 0 | 207 | 0 | `place` |
@@ -81,10 +84,12 @@ Press `p` on a channel, type a name or ID, and press `Enter` to remember the cho
 | [MATERIAL CYCLES](#material-cycles) | `material_cycles` | 0 | 32 | 0 | `place` |
 | [MERGER WAVES](#merger-waves) | `merger_waves` | 0 | 10 | 0 | `place` |
 | [MIGRATION SEASONS](#migration-seasons) | `migration_seasons` | 0 | 5 | 0 | `place` |
+| [MUNICIPAL WASTE](#municipal-waste) | `municipal_waste` | 0 | 37 | 0 | `place` |
 | [NATIONAL ACCOUNTS](#national-accounts) | `national_accounts` | 0 | 214 | 0 | `place` |
 | [NIGHT MIGRATION RADAR](#night-migration-radar) | `migration_radar` | 0 | 48 | 0 | `place` |
 | [NUTRITION](#nutrition) | `nutrition` | 0 | 192 | 0 | `place` |
 | [OCEAN CARGO RADAR](#ocean-cargo-radar) | `ocean_cargo` | 8 | 32 | 0 | `place` |
+| [OCEAN CHEMISTRY & PH](#ocean-chemistry--ph) | `ocean_chemistry` | 0 | 2 | 0 | `place` |
 | [OCEAN DRIFTERS](#ocean-drifters) | `ocean_drifters` | 53 | 0 | 0 | `place` |
 | [OCEAN HEAT & SALT](#ocean-heat--salt) | `ocean_heat` | 0 | 4 | 0 | `place` |
 | [OCEAN PRODUCTION](#ocean-production) | `ocean_production` | 0 | 462 | 0 | `place` |
@@ -105,18 +110,21 @@ Press `p` on a channel, type a name or ID, and press `Enter` to remember the cho
 | [POTOMAC GAUGES](#potomac-gauges) | `potomac_gauges` | 0 | 9 | 0 | `place` |
 | [PRICE LEVELS & PPP](#price-levels--ppp) | `price_levels` | 0 | 213 | 0 | `place` |
 | [PUBLIC FINANCE](#public-finance) | `public_finance` | 0 | 161 | 0 | `place` |
+| [R&D INTENSITY](#rd-intensity) | `rd_intensity` | 0 | 39 | 0 | `place` |
 | [RADAR DISPLACEMENT](#radar-displacement) | `radar_displacement` | 0 | 2 | 0 | `place` |
 | [RADIOSONDE](#radiosonde) | `sounding_desk` | 15 | 0 | 0 | `place` |
 | [RAIL RECOVERY](#rail-recovery) | `rail_recovery` | 0 | 7 | 0 | `place` |
 | [RAIL VOLUMES](#rail-volumes) | `rail_volumes` | 0 | 31 | 0 | `place` |
 | [REEF HEAT](#reef-heat) | `reef_heat` | 0 | 6 | 0 | `place` |
 | [REGIONAL BATTERY CLOCK](#regional-battery-clock) | `battery_clock` | 0 | 12 | 0 | `place` |
+| [RENEWABLE ENERGY SHARES](#renewable-energy-shares) | `renewable_shares` | 0 | 36 | 0 | `place` |
 | [RESEARCH & INNOVATION](#research--innovation) | `research` | 0 | 209 | 0 | `place` |
 | [RESOURCE RENTS](#resource-rents) | `resource_rents` | 0 | 214 | 0 | `place` |
 | [RIVER GAUGES & LAKES](#river-gauges--lakes) | `river_gauge` | 501 | 0 | 0 | `river_station` |
 | [RIVER SEASONS](#river-seasons) | `river_seasons` | 0 | 4 | 0 | `place` |
 | [RIVER VALLEY REPLAY](#river-valley-replay) | `merced` | 0 | 33 | 0 | `place` |
 | [SAFE WATER](#safe-water) | `safe_water` | 0 | 200 | 0 | `place` |
+| [SEA ICE EXTENT INDEX](#sea-ice-extent-index) | `sea_ice_index` | 0 | 2 | 0 | `place` |
 | [SEA LEVEL RECORD](#sea-level-record) | `sea_level_record` | 0 | 30 | 0 | `place` |
 | [SEAFLOOR CANYON ATLAS](#seafloor-canyon-atlas) | `canyon_relief` | 0 | 18 | 0 | `place` |
 | [SINKING PARTICLES](#sinking-particles) | `particle_flux` | 0 | 4 | 0 | `place` |
@@ -129,11 +137,13 @@ Press `p` on a channel, type a name or ID, and press `Enter` to remember the cho
 | [STELLAR SPECTRA](#stellar-spectra) | `stellar_spectra` | 0 | 159 | 0 | `place` |
 | [STELLAR STANDARDS](#stellar-standards) | `stellar_standards` | 0 | 13 | 0 | `place` |
 | [SWOT WATER LEVELS](#swot-water-levels) | `swot_water` | 0 | 207 | 0 | `place` |
+| [TEMP BENCHMARKS](#temp-benchmarks) | `temp_benchmarks` | 0 | 9 | 0 | `place` |
 | [TEMPERATURE RECORD](#temperature-record) | `temperature_record` | 0 | 3 | 0 | `place` |
 | [TRADE & INVESTMENT](#trade--investment) | `capital_flows` | 0 | 210 | 0 | `place` |
 | [TRANSPORT ATLAS](#transport-atlas) | `transport_atlas` | 0 | 208 | 0 | `place` |
 | [TRAVEL MODES](#travel-modes) | `travel_modes` | 0 | 35 | 0 | `place` |
 | [UPPER WINDS](#upper-winds) | `upper_winds` | 0 | 3 | 0 | `place` |
+| [US BUSINESS DYNAMICS](#us-business-dynamics) | `business_dynamics` | 0 | 2 | 0 | `place` |
 | [VOLCANO INFRASOUND](#volcano-infrasound) | `kilauea_pressure` | 0 | 4 | 0 | `place` |
 | [WATERWAY LEVELS](#waterway-levels) | `waterway_levels` | 0 | 7 | 0 | `place` |
 | [WAVE COMPASS](#wave-compass) | `wave_compass` | 0 | 27 | 0 | `place` |
@@ -4382,6 +4392,236 @@ Cenozoic proxy sea level and regional benthic oxygen isotope stacks against age 
 
 [deep_time_oceans-1]: <https://doi.org/10.1594/PANGAEA.891137>
 
+## DEMOGRAPHIC TRANSITION
+
+Track young and old-age dependency ratios, survival to age 65 and adolescent fertility by economy
+
+**ARCHIVE · 217 choices** · `kind = "age_dependency"` · `place = "JPN"`
+
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/SP.POP.DPND.YG>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| American Samoa | East Asia & Pacific | `ASM` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Aruba | Latin America & Caribbean | `ABW` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bermuda | North America | `BMU` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| British Virgin Islands | Latin America & Caribbean | `VGB` | World Bank / annual indicators |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Cayman Islands | Latin America & Caribbean | `CYM` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Channel Islands | Europe & Central Asia | `CHI` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cuba | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| Curacao | Latin America & Caribbean | `CUW` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominica | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Eritrea | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Faroe Islands | Europe & Central Asia | `FRO` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| French Polynesia | East Asia & Pacific | `PYF` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Gibraltar | Europe & Central Asia | `GIB` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Greenland | Europe & Central Asia | `GRL` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guam | East Asia & Pacific | `GUM` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hong Kong SAR, China | East Asia & Pacific | `HKG` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Isle of Man | Europe & Central Asia | `IMN` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Dem. People's Rep. | East Asia & Pacific | `PRK` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kosovo | Europe & Central Asia | `XKX` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Liechtenstein | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Macao SAR, China | East Asia & Pacific | `MAC` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Monaco | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Caledonia | East Asia & Pacific | `NCL` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Northern Mariana Islands | East Asia & Pacific | `MNP` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Puerto Rico (US) | Latin America & Caribbean | `PRI` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| San Marino | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Sint Maarten (Dutch part) | Latin America & Caribbean | `SXM` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Martin (French part) | Latin America & Caribbean | `MAF` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Turks and Caicos Islands | Latin America & Caribbean | `TCA` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| Virgin Islands (U.S.) | Latin America & Caribbean | `VIR` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
 ## DIGITAL ACCESS
 
 Trace changes from fixed phones to mobile and broadband and compare internet use by sex
@@ -8090,6 +8330,21 @@ Select the nationwide group, a state or one station. Each reports hourly ambient
 | Wünschensuhl | Thüringen, Germany | `DEZ2886` |
 | Hong Kong | China | `hk` |
 
+## GHG RADIATIVE FORCING
+
+Annual NOAA AGGI radiative forcing by greenhouse gas and CO2-equivalent summary since 1979
+
+**ARCHIVE · 2 choices** · `kind = "ghg_forcing"` · `place = "radiative-forcing"`
+
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://gml.noaa.gov/aggi/AGGI_Table.csv>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| GHG Radiative Forcing | Global / 1750 baseline | `radiative-forcing` | NOAA GML / Annual Greenhouse Gas Index (Public Domain) / Global radiative forcing (W/m2) relative to 1750 from well-mixed long-lived greenhouse gases (1979-2025). Radiative forcing is distinct from annual emissions and from atmospheric concentrations. Individual gas forcings (CO2, CH4, N2O, CFCs, HCFCs, HFCs) share one W/m2 scale; summary metrics (total forcing, CO2-eq ppm, AGGI 1990=1, YoY %) use independent scales. |
+| NOAA AGGI Summary | Global / 1990 = 1 | `aggi-index` | NOAA GML / Annual Greenhouse Gas Index (Public Domain) / Global radiative forcing (W/m2) relative to 1750 from well-mixed long-lived greenhouse gases (1979-2025). Radiative forcing is distinct from annual emissions and from atmospheric concentrations. Individual gas forcings (CO2, CH4, N2O, CFCs, HCFCs, HFCs) share one W/m2 scale; summary metrics (total forcing, CO2-eq ppm, AGGI 1990=1, YoY %) use independent scales. |
+
 ## GLACIER BALANCE
 
 Follow winter gains, summer losses and reported net change through hydrological years
@@ -10485,6 +10740,212 @@ Track life expectancy at birth, infant and child mortality and health spending b
 | [Zambia](<https://data.worldbank.org/country/ZMB>) | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
 | [Zimbabwe](<https://data.worldbank.org/country/ZWE>) | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
 
+## HEALTH SPENDING
+
+Compare per-capita health spending in USD and PPP alongside government, private and out-of-pocket shares
+
+**ARCHIVE · 193 choices** · `kind = "health_spending"` · `place = "USA"`
+
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://data.worldbank.org/indicator/SH.XPD.CHEX.PC.CD>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| United States | North America | `USA` | World Bank / annual indicators |
+| Afghanistan | Middle East, North Africa, Afghanistan & Pakistan | `AFG` | World Bank / annual indicators |
+| Albania | Europe & Central Asia | `ALB` | World Bank / annual indicators |
+| Algeria | Middle East, North Africa, Afghanistan & Pakistan | `DZA` | World Bank / annual indicators |
+| Andorra | Europe & Central Asia | `AND` | World Bank / annual indicators |
+| Angola | Sub-Saharan Africa | `AGO` | World Bank / annual indicators |
+| Antigua and Barbuda | Latin America & Caribbean | `ATG` | World Bank / annual indicators |
+| Argentina | Latin America & Caribbean | `ARG` | World Bank / annual indicators |
+| Armenia | Europe & Central Asia | `ARM` | World Bank / annual indicators |
+| Australia | East Asia & Pacific | `AUS` | World Bank / annual indicators |
+| Austria | Europe & Central Asia | `AUT` | World Bank / annual indicators |
+| Azerbaijan | Europe & Central Asia | `AZE` | World Bank / annual indicators |
+| Bahamas, The | Latin America & Caribbean | `BHS` | World Bank / annual indicators |
+| Bahrain | Middle East, North Africa, Afghanistan & Pakistan | `BHR` | World Bank / annual indicators |
+| Bangladesh | South Asia | `BGD` | World Bank / annual indicators |
+| Barbados | Latin America & Caribbean | `BRB` | World Bank / annual indicators |
+| Belarus | Europe & Central Asia | `BLR` | World Bank / annual indicators |
+| Belgium | Europe & Central Asia | `BEL` | World Bank / annual indicators |
+| Belize | Latin America & Caribbean | `BLZ` | World Bank / annual indicators |
+| Benin | Sub-Saharan Africa | `BEN` | World Bank / annual indicators |
+| Bhutan | South Asia | `BTN` | World Bank / annual indicators |
+| Bolivia | Latin America & Caribbean | `BOL` | World Bank / annual indicators |
+| Bosnia and Herzegovina | Europe & Central Asia | `BIH` | World Bank / annual indicators |
+| Botswana | Sub-Saharan Africa | `BWA` | World Bank / annual indicators |
+| Brazil | Latin America & Caribbean | `BRA` | World Bank / annual indicators |
+| Brunei Darussalam | East Asia & Pacific | `BRN` | World Bank / annual indicators |
+| Bulgaria | Europe & Central Asia | `BGR` | World Bank / annual indicators |
+| Burkina Faso | Sub-Saharan Africa | `BFA` | World Bank / annual indicators |
+| Burundi | Sub-Saharan Africa | `BDI` | World Bank / annual indicators |
+| Cabo Verde | Sub-Saharan Africa | `CPV` | World Bank / annual indicators |
+| Cambodia | East Asia & Pacific | `KHM` | World Bank / annual indicators |
+| Cameroon | Sub-Saharan Africa | `CMR` | World Bank / annual indicators |
+| Canada | North America | `CAN` | World Bank / annual indicators |
+| Central African Republic | Sub-Saharan Africa | `CAF` | World Bank / annual indicators |
+| Chad | Sub-Saharan Africa | `TCD` | World Bank / annual indicators |
+| Chile | Latin America & Caribbean | `CHL` | World Bank / annual indicators |
+| China | East Asia & Pacific | `CHN` | World Bank / annual indicators |
+| Colombia | Latin America & Caribbean | `COL` | World Bank / annual indicators |
+| Comoros | Sub-Saharan Africa | `COM` | World Bank / annual indicators |
+| Congo, Dem. Rep. | Sub-Saharan Africa | `COD` | World Bank / annual indicators |
+| Congo, Rep. | Sub-Saharan Africa | `COG` | World Bank / annual indicators |
+| Costa Rica | Latin America & Caribbean | `CRI` | World Bank / annual indicators |
+| Cote d'Ivoire | Sub-Saharan Africa | `CIV` | World Bank / annual indicators |
+| Croatia | Europe & Central Asia | `HRV` | World Bank / annual indicators |
+| Cuba | Latin America & Caribbean | `CUB` | World Bank / annual indicators |
+| Cyprus | Europe & Central Asia | `CYP` | World Bank / annual indicators |
+| Czechia | Europe & Central Asia | `CZE` | World Bank / annual indicators |
+| Denmark | Europe & Central Asia | `DNK` | World Bank / annual indicators |
+| Djibouti | Middle East, North Africa, Afghanistan & Pakistan | `DJI` | World Bank / annual indicators |
+| Dominica | Latin America & Caribbean | `DMA` | World Bank / annual indicators |
+| Dominican Republic | Latin America & Caribbean | `DOM` | World Bank / annual indicators |
+| Ecuador | Latin America & Caribbean | `ECU` | World Bank / annual indicators |
+| Egypt, Arab Rep. | Middle East, North Africa, Afghanistan & Pakistan | `EGY` | World Bank / annual indicators |
+| El Salvador | Latin America & Caribbean | `SLV` | World Bank / annual indicators |
+| Equatorial Guinea | Sub-Saharan Africa | `GNQ` | World Bank / annual indicators |
+| Eritrea | Sub-Saharan Africa | `ERI` | World Bank / annual indicators |
+| Estonia | Europe & Central Asia | `EST` | World Bank / annual indicators |
+| Eswatini | Sub-Saharan Africa | `SWZ` | World Bank / annual indicators |
+| Ethiopia | Sub-Saharan Africa | `ETH` | World Bank / annual indicators |
+| Fiji | East Asia & Pacific | `FJI` | World Bank / annual indicators |
+| Finland | Europe & Central Asia | `FIN` | World Bank / annual indicators |
+| France | Europe & Central Asia | `FRA` | World Bank / annual indicators |
+| Gabon | Sub-Saharan Africa | `GAB` | World Bank / annual indicators |
+| Gambia, The | Sub-Saharan Africa | `GMB` | World Bank / annual indicators |
+| Georgia | Europe & Central Asia | `GEO` | World Bank / annual indicators |
+| Germany | Europe & Central Asia | `DEU` | World Bank / annual indicators |
+| Ghana | Sub-Saharan Africa | `GHA` | World Bank / annual indicators |
+| Greece | Europe & Central Asia | `GRC` | World Bank / annual indicators |
+| Grenada | Latin America & Caribbean | `GRD` | World Bank / annual indicators |
+| Guatemala | Latin America & Caribbean | `GTM` | World Bank / annual indicators |
+| Guinea | Sub-Saharan Africa | `GIN` | World Bank / annual indicators |
+| Guinea-Bissau | Sub-Saharan Africa | `GNB` | World Bank / annual indicators |
+| Guyana | Latin America & Caribbean | `GUY` | World Bank / annual indicators |
+| Haiti | Latin America & Caribbean | `HTI` | World Bank / annual indicators |
+| Honduras | Latin America & Caribbean | `HND` | World Bank / annual indicators |
+| Hungary | Europe & Central Asia | `HUN` | World Bank / annual indicators |
+| Iceland | Europe & Central Asia | `ISL` | World Bank / annual indicators |
+| India | South Asia | `IND` | World Bank / annual indicators |
+| Indonesia | East Asia & Pacific | `IDN` | World Bank / annual indicators |
+| Iran, Islamic Rep. | Middle East, North Africa, Afghanistan & Pakistan | `IRN` | World Bank / annual indicators |
+| Iraq | Middle East, North Africa, Afghanistan & Pakistan | `IRQ` | World Bank / annual indicators |
+| Ireland | Europe & Central Asia | `IRL` | World Bank / annual indicators |
+| Israel | Middle East, North Africa, Afghanistan & Pakistan | `ISR` | World Bank / annual indicators |
+| Italy | Europe & Central Asia | `ITA` | World Bank / annual indicators |
+| Jamaica | Latin America & Caribbean | `JAM` | World Bank / annual indicators |
+| Japan | East Asia & Pacific | `JPN` | World Bank / annual indicators |
+| Jordan | Middle East, North Africa, Afghanistan & Pakistan | `JOR` | World Bank / annual indicators |
+| Kazakhstan | Europe & Central Asia | `KAZ` | World Bank / annual indicators |
+| Kenya | Sub-Saharan Africa | `KEN` | World Bank / annual indicators |
+| Kiribati | East Asia & Pacific | `KIR` | World Bank / annual indicators |
+| Korea, Rep. | East Asia & Pacific | `KOR` | World Bank / annual indicators |
+| Kuwait | Middle East, North Africa, Afghanistan & Pakistan | `KWT` | World Bank / annual indicators |
+| Kyrgyz Republic | Europe & Central Asia | `KGZ` | World Bank / annual indicators |
+| Lao PDR | East Asia & Pacific | `LAO` | World Bank / annual indicators |
+| Latvia | Europe & Central Asia | `LVA` | World Bank / annual indicators |
+| Lebanon | Middle East, North Africa, Afghanistan & Pakistan | `LBN` | World Bank / annual indicators |
+| Lesotho | Sub-Saharan Africa | `LSO` | World Bank / annual indicators |
+| Liberia | Sub-Saharan Africa | `LBR` | World Bank / annual indicators |
+| Libya | Middle East, North Africa, Afghanistan & Pakistan | `LBY` | World Bank / annual indicators |
+| Liechtenstein | Europe & Central Asia | `LIE` | World Bank / annual indicators |
+| Lithuania | Europe & Central Asia | `LTU` | World Bank / annual indicators |
+| Luxembourg | Europe & Central Asia | `LUX` | World Bank / annual indicators |
+| Madagascar | Sub-Saharan Africa | `MDG` | World Bank / annual indicators |
+| Malawi | Sub-Saharan Africa | `MWI` | World Bank / annual indicators |
+| Malaysia | East Asia & Pacific | `MYS` | World Bank / annual indicators |
+| Maldives | South Asia | `MDV` | World Bank / annual indicators |
+| Mali | Sub-Saharan Africa | `MLI` | World Bank / annual indicators |
+| Malta | Middle East, North Africa, Afghanistan & Pakistan | `MLT` | World Bank / annual indicators |
+| Marshall Islands | East Asia & Pacific | `MHL` | World Bank / annual indicators |
+| Mauritania | Sub-Saharan Africa | `MRT` | World Bank / annual indicators |
+| Mauritius | Sub-Saharan Africa | `MUS` | World Bank / annual indicators |
+| Mexico | Latin America & Caribbean | `MEX` | World Bank / annual indicators |
+| Micronesia, Fed. Sts. | East Asia & Pacific | `FSM` | World Bank / annual indicators |
+| Moldova | Europe & Central Asia | `MDA` | World Bank / annual indicators |
+| Monaco | Europe & Central Asia | `MCO` | World Bank / annual indicators |
+| Mongolia | East Asia & Pacific | `MNG` | World Bank / annual indicators |
+| Montenegro | Europe & Central Asia | `MNE` | World Bank / annual indicators |
+| Morocco | Middle East, North Africa, Afghanistan & Pakistan | `MAR` | World Bank / annual indicators |
+| Mozambique | Sub-Saharan Africa | `MOZ` | World Bank / annual indicators |
+| Myanmar | East Asia & Pacific | `MMR` | World Bank / annual indicators |
+| Namibia | Sub-Saharan Africa | `NAM` | World Bank / annual indicators |
+| Naoero | East Asia & Pacific | `NRU` | World Bank / annual indicators |
+| Nepal | South Asia | `NPL` | World Bank / annual indicators |
+| Netherlands | Europe & Central Asia | `NLD` | World Bank / annual indicators |
+| New Zealand | East Asia & Pacific | `NZL` | World Bank / annual indicators |
+| Nicaragua | Latin America & Caribbean | `NIC` | World Bank / annual indicators |
+| Niger | Sub-Saharan Africa | `NER` | World Bank / annual indicators |
+| Nigeria | Sub-Saharan Africa | `NGA` | World Bank / annual indicators |
+| North Macedonia | Europe & Central Asia | `MKD` | World Bank / annual indicators |
+| Norway | Europe & Central Asia | `NOR` | World Bank / annual indicators |
+| Oman | Middle East, North Africa, Afghanistan & Pakistan | `OMN` | World Bank / annual indicators |
+| Pakistan | Middle East, North Africa, Afghanistan & Pakistan | `PAK` | World Bank / annual indicators |
+| Palau | East Asia & Pacific | `PLW` | World Bank / annual indicators |
+| Panama | Latin America & Caribbean | `PAN` | World Bank / annual indicators |
+| Papua New Guinea | East Asia & Pacific | `PNG` | World Bank / annual indicators |
+| Paraguay | Latin America & Caribbean | `PRY` | World Bank / annual indicators |
+| Peru | Latin America & Caribbean | `PER` | World Bank / annual indicators |
+| Philippines | East Asia & Pacific | `PHL` | World Bank / annual indicators |
+| Poland | Europe & Central Asia | `POL` | World Bank / annual indicators |
+| Portugal | Europe & Central Asia | `PRT` | World Bank / annual indicators |
+| Qatar | Middle East, North Africa, Afghanistan & Pakistan | `QAT` | World Bank / annual indicators |
+| Romania | Europe & Central Asia | `ROU` | World Bank / annual indicators |
+| Russian Federation | Europe & Central Asia | `RUS` | World Bank / annual indicators |
+| Rwanda | Sub-Saharan Africa | `RWA` | World Bank / annual indicators |
+| Samoa | East Asia & Pacific | `WSM` | World Bank / annual indicators |
+| San Marino | Europe & Central Asia | `SMR` | World Bank / annual indicators |
+| Sao Tome and Principe | Sub-Saharan Africa | `STP` | World Bank / annual indicators |
+| Saudi Arabia | Middle East, North Africa, Afghanistan & Pakistan | `SAU` | World Bank / annual indicators |
+| Senegal | Sub-Saharan Africa | `SEN` | World Bank / annual indicators |
+| Serbia | Europe & Central Asia | `SRB` | World Bank / annual indicators |
+| Seychelles | Sub-Saharan Africa | `SYC` | World Bank / annual indicators |
+| Sierra Leone | Sub-Saharan Africa | `SLE` | World Bank / annual indicators |
+| Singapore | East Asia & Pacific | `SGP` | World Bank / annual indicators |
+| Slovak Republic | Europe & Central Asia | `SVK` | World Bank / annual indicators |
+| Slovenia | Europe & Central Asia | `SVN` | World Bank / annual indicators |
+| Solomon Islands | East Asia & Pacific | `SLB` | World Bank / annual indicators |
+| Somalia, Fed. Rep. | Sub-Saharan Africa | `SOM` | World Bank / annual indicators |
+| South Africa | Sub-Saharan Africa | `ZAF` | World Bank / annual indicators |
+| South Sudan | Sub-Saharan Africa | `SSD` | World Bank / annual indicators |
+| Spain | Europe & Central Asia | `ESP` | World Bank / annual indicators |
+| Sri Lanka | South Asia | `LKA` | World Bank / annual indicators |
+| St. Kitts and Nevis | Latin America & Caribbean | `KNA` | World Bank / annual indicators |
+| St. Lucia | Latin America & Caribbean | `LCA` | World Bank / annual indicators |
+| St. Vincent and the Grenadines | Latin America & Caribbean | `VCT` | World Bank / annual indicators |
+| Sudan | Sub-Saharan Africa | `SDN` | World Bank / annual indicators |
+| Suriname | Latin America & Caribbean | `SUR` | World Bank / annual indicators |
+| Sweden | Europe & Central Asia | `SWE` | World Bank / annual indicators |
+| Switzerland | Europe & Central Asia | `CHE` | World Bank / annual indicators |
+| Syrian Arab Republic | Middle East, North Africa, Afghanistan & Pakistan | `SYR` | World Bank / annual indicators |
+| Tajikistan | Europe & Central Asia | `TJK` | World Bank / annual indicators |
+| Tanzania | Sub-Saharan Africa | `TZA` | World Bank / annual indicators |
+| Thailand | East Asia & Pacific | `THA` | World Bank / annual indicators |
+| Timor-Leste | East Asia & Pacific | `TLS` | World Bank / annual indicators |
+| Togo | Sub-Saharan Africa | `TGO` | World Bank / annual indicators |
+| Tonga | East Asia & Pacific | `TON` | World Bank / annual indicators |
+| Trinidad and Tobago | Latin America & Caribbean | `TTO` | World Bank / annual indicators |
+| Tunisia | Middle East, North Africa, Afghanistan & Pakistan | `TUN` | World Bank / annual indicators |
+| Turkiye | Europe & Central Asia | `TUR` | World Bank / annual indicators |
+| Turkmenistan | Europe & Central Asia | `TKM` | World Bank / annual indicators |
+| Tuvalu | East Asia & Pacific | `TUV` | World Bank / annual indicators |
+| Uganda | Sub-Saharan Africa | `UGA` | World Bank / annual indicators |
+| Ukraine | Europe & Central Asia | `UKR` | World Bank / annual indicators |
+| United Arab Emirates | Middle East, North Africa, Afghanistan & Pakistan | `ARE` | World Bank / annual indicators |
+| United Kingdom | Europe & Central Asia | `GBR` | World Bank / annual indicators |
+| Uruguay | Latin America & Caribbean | `URY` | World Bank / annual indicators |
+| Uzbekistan | Europe & Central Asia | `UZB` | World Bank / annual indicators |
+| Vanuatu | East Asia & Pacific | `VUT` | World Bank / annual indicators |
+| Venezuela, RB | Latin America & Caribbean | `VEN` | World Bank / annual indicators |
+| Viet Nam | East Asia & Pacific | `VNM` | World Bank / annual indicators |
+| West Bank and Gaza | Middle East, North Africa, Afghanistan & Pakistan | `PSE` | World Bank / annual indicators |
+| Yemen, Rep. | Middle East, North Africa, Afghanistan & Pakistan | `YEM` | World Bank / annual indicators |
+| Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
+| Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
+
 ## HOME HEATING
 
 Compare the shares of people unable to heat their homes adequately by income group
@@ -11577,6 +12038,56 @@ Compare two days of bird density and radar coverage at five European stations
 | [NLDHL](<https://aloftdata.s3-eu-west-1.amazonaws.com/baltrad/daily/nldhl/2020/nldhl_vpts_20200820.csv>) | Europe / 2020 | `nldhl` | Aloft / BALTRAD / Two sample days. Mean estimated density requires all ten 200 m layers from 800-2800 m. Coverage counts layers. |
 | [FRBOR](<https://aloftdata.s3-eu-west-1.amazonaws.com/baltrad/daily/frbor/2020/frbor_vpts_20200820.csv>) | Europe / 2020 | `frbor` | Aloft / BALTRAD / Two sample days. Mean estimated density requires all ten 200 m layers from 800-2800 m. Coverage counts layers. |
 
+## MUNICIPAL WASTE
+
+European municipal waste generated and treated by recycling, composting, incineration and landfill
+
+**ARCHIVE · 37 choices** · `kind = "municipal_waste"` · `place = "DE"`
+
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/env_wasmun/default/table?lang=en>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Germany | Europe / DE | `DE` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Albania | Europe / AL | `AL` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Austria | Europe / AT | `AT` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Belgium | Europe / BE | `BE` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Bosnia and Herzegovina | Europe / BA | `BA` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Bulgaria | Europe / BG | `BG` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Croatia | Europe / HR | `HR` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Cyprus | Europe / CY | `CY` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Czechia | Europe / CZ | `CZ` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Denmark | Europe / DK | `DK` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Estonia | Europe / EE | `EE` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Finland | Europe / FI | `FI` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| France | Europe / FR | `FR` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Greece | Europe / EL | `EL` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Hungary | Europe / HU | `HU` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Iceland | Europe / IS | `IS` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Ireland | Europe / IE | `IE` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Italy | Europe / IT | `IT` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Kosovo* | Europe / XK | `XK` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Latvia | Europe / LV | `LV` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Lithuania | Europe / LT | `LT` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Luxembourg | Europe / LU | `LU` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Malta | Europe / MT | `MT` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Montenegro | Europe / ME | `ME` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Netherlands | Europe / NL | `NL` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| North Macedonia | Europe / MK | `MK` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Norway | Europe / NO | `NO` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Poland | Europe / PL | `PL` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Portugal | Europe / PT | `PT` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Romania | Europe / RO | `RO` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Serbia | Europe / RS | `RS` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Slovakia | Europe / SK | `SK` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Slovenia | Europe / SI | `SI` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Spain | Europe / ES | `ES` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Sweden | Europe / SE | `SE` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Switzerland | Europe / CH | `CH` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+| Türkiye | Europe / TR | `TR` | Eurostat / European Union / env_wasmun / Municipal waste generated and treated by operation in kg per capita (1995-2024) on a shared scale. Treatment operations (material recycling, composting/digestion, incineration and energy recovery, landfill) need not sum to waste generated due to storage, exports, moisture loss, and reporting differences. Breaks and withheld values are omitted. |
+
 ## NATIONAL ACCOUNTS
 
 Compare GDP growth, inflation, trade and the contributions of agriculture, industry and services
@@ -12122,6 +12633,21 @@ Live commercial AIS in Norway and Finland, plus recorded US coastal and Great La
 [ocean_cargo-1]: <https://coast.noaa.gov/accessais/>
 [ocean_cargo-0]: <https://kystdatahuset.kystverket.no/ws/api/ais/realtime/geojson>
 [ocean_cargo-2]: <https://www.digitraffic.fi/en/marine-traffic/>
+
+## OCEAN CHEMISTRY & PH
+
+Bottle-sampled surface seawater pH, pCO2, aragonite saturation and carbon chemistry at Station ALOHA
+
+**ARCHIVE · 2 choices** · `kind = "ocean_chemistry"` · `place = "aloha-acidification"`
+
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://hahana.soest.hawaii.edu/hot/hotco2/HOT_surface_CO2.txt>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Station ALOHA Acidification | North Pacific Subtropical Gyre | `aloha-acidification` | HOT / Station ALOHA Surface CO2 (CC BY 4.0) / Bottle-sampled surface seawater carbonate chemistry at Station ALOHA (22.75 N, 158.0 W, 1988-2024), indexed by elapsed days since 1988-10-01. pH uses a logarithmic total-hydrogen-ion scale (a 0.1 unit decrease represents ~26% higher H+ activity). Acidification metrics (in-situ calculated/measured pH, pCO2, aragonite saturation Omega) and carbon/hydrography (DIC, TA, temperature, salinity) use independent scales. Missing -999 readings stay blank. |
+| Station ALOHA Carbon & Hydrography | North Pacific Subtropical Gyre | `aloha-carbon` | HOT / Station ALOHA Surface CO2 (CC BY 4.0) / Bottle-sampled surface seawater carbonate chemistry at Station ALOHA (22.75 N, 158.0 W, 1988-2024), indexed by elapsed days since 1988-10-01. pH uses a logarithmic total-hydrogen-ion scale (a 0.1 unit decrease represents ~26% higher H+ activity). Acidification metrics (in-situ calculated/measured pH, pCO2, aragonite saturation Omega) and carbon/hydrography (DIC, TA, temperature, salinity) use independent scales. Missing -999 readings stay blank. |
 
 ## OCEAN DRIFTERS
 
@@ -14963,6 +15489,58 @@ Read central government finances as shares of output or revenue
 | Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
 | Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
 
+## R&D INTENSITY
+
+European intramural R&D expenditure (GERD) as a share of GDP by performing sector
+
+**ARCHIVE · 39 choices** · `kind = "rd_intensity"` · `place = "DE"`
+
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/rd_e_gerdtot/default/table?lang=en>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Germany | Europe / DE | `DE` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Austria | Europe / AT | `AT` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Belgium | Europe / BE | `BE` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Bulgaria | Europe / BG | `BG` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Croatia | Europe / HR | `HR` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Cyprus | Europe / CY | `CY` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Czechia | Europe / CZ | `CZ` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Denmark | Europe / DK | `DK` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Estonia | Europe / EE | `EE` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Finland | Europe / FI | `FI` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| France | Europe / FR | `FR` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Greece | Europe / EL | `EL` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Hungary | Europe / HU | `HU` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Iceland | Europe / IS | `IS` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Ireland | Europe / IE | `IE` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Italy | Europe / IT | `IT` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Japan | Europe / JP | `JP` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Latvia | Europe / LV | `LV` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Lithuania | Europe / LT | `LT` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Luxembourg | Europe / LU | `LU` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Malta | Europe / MT | `MT` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Montenegro | Europe / ME | `ME` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Netherlands | Europe / NL | `NL` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| North Macedonia | Europe / MK | `MK` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Norway | Europe / NO | `NO` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Poland | Europe / PL | `PL` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Portugal | Europe / PT | `PT` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Republic of Korea | Europe / KR | `KR` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Romania | Europe / RO | `RO` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Russia | Europe / RU | `RU` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Serbia | Europe / RS | `RS` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Slovakia | Europe / SK | `SK` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Slovenia | Europe / SI | `SI` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Spain | Europe / ES | `ES` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Sweden | Europe / SE | `SE` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Switzerland | Europe / CH | `CH` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| Türkiye | Europe / TR | `TR` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| United Kingdom | Europe / UK | `UK` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+| United States | Europe / US | `US` | Eurostat / European Union / rd_e_gerdtot / Intramural R&D expenditure (GERD) by sector of performance as % of GDP (1995-2024) on a shared scale. All sectors (TOTAL) also includes private non-profit alongside business enterprise (BES), higher education (HES), and government (GOV). Measures spending intensity, not research output or funding source. Breaks and withheld values are omitted. |
+
 ## RADAR DISPLACEMENT
 
 Compare modeled motion against two satellite lines of sight on the Noto Peninsula
@@ -15109,6 +15687,55 @@ EIA hourly battery output, solar generation and demand for 12 US grid regions ov
 | Southern Company | Southeast, US | `soco` | Battery, solar and demand (MW) / Jul 14-20 and Dec 15-21, 2025 |
 | Duke Energy Progress East | Carolinas, US | `cple` | Battery, solar and demand (MW) / Jul 14-20 and Dec 15-21, 2025 |
 | ISO New England | Northeast, US | `isne` | Battery, solar and demand (MW) / Jul 14-20 and Dec 15-21, 2025 |
+
+## RENEWABLE ENERGY SHARES
+
+European renewable energy shares overall and across electricity, heating and cooling, and transport
+
+**ARCHIVE · 36 choices** · `kind = "renewable_shares"` · `place = "SE"`
+
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/nrg_ind_ren/default/table?lang=en>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| Sweden | Europe / SE | `SE` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Albania | Europe / AL | `AL` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Austria | Europe / AT | `AT` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Belgium | Europe / BE | `BE` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Bosnia and Herzegovina | Europe / BA | `BA` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Bulgaria | Europe / BG | `BG` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Croatia | Europe / HR | `HR` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Cyprus | Europe / CY | `CY` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Czechia | Europe / CZ | `CZ` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Denmark | Europe / DK | `DK` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Estonia | Europe / EE | `EE` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Finland | Europe / FI | `FI` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| France | Europe / FR | `FR` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Germany | Europe / DE | `DE` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Greece | Europe / EL | `EL` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Hungary | Europe / HU | `HU` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Iceland | Europe / IS | `IS` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Ireland | Europe / IE | `IE` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Italy | Europe / IT | `IT` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Kosovo* | Europe / XK | `XK` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Latvia | Europe / LV | `LV` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Lithuania | Europe / LT | `LT` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Luxembourg | Europe / LU | `LU` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Malta | Europe / MT | `MT` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Moldova | Europe / MD | `MD` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Montenegro | Europe / ME | `ME` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Netherlands | Europe / NL | `NL` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| North Macedonia | Europe / MK | `MK` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Norway | Europe / NO | `NO` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Poland | Europe / PL | `PL` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Portugal | Europe / PT | `PT` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Romania | Europe / RO | `RO` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Serbia | Europe / RS | `RS` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Slovakia | Europe / SK | `SK` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Slovenia | Europe / SI | `SI` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
+| Spain | Europe / ES | `ES` | Eurostat / European Union / nrg_ind_ren / Share of energy from renewable sources (%, 2004-2024 completed years) on a shared scale under Renewable Energy Directive accounting. Overall (REN) is not the sum of electricity (REN_ELC), heating and cooling (REN_HEAT_CL), and transport (REN_TRA), which each use their own sector denominator. Breaks and withheld values are omitted. |
 
 ## RESEARCH & INNOVATION
 
@@ -16345,6 +16972,19 @@ Compare safely managed water and sanitation in urban and rural communities
 | Zambia | Sub-Saharan Africa | `ZMB` | World Bank / annual indicators |
 | Zimbabwe | Sub-Saharan Africa | `ZWE` | World Bank / annual indicators |
 
+## SEA ICE EXTENT INDEX
+
+Monthly NSIDC Arctic and Antarctic sea ice extent and area from satellite records since 1979
+
+**ARCHIVE · 2 choices** · `kind = "sea_ice_index"` · `place = "arctic-ice"`
+
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [Arctic Sea Ice](<https://noaadata.apps.nsidc.org/NOAA/G02135/north/monthly/data/>) | Northern Hemisphere | `arctic-ice` | NSIDC / NOAA@NSIDC Sea Ice Index v4.0 (Public Domain) / Monthly Arctic and Antarctic sea ice extent and area (million km2, 1979-01 to 2025-12, incomplete 2026 excluded) share one scale. Extent counts ocean grid cells with at least 15% ice concentration; area weights each cell by its concentration fraction, so extent exceeds area and neither measures ice thickness or volume. Missing satellite months stay blank. |
+| [Antarctic Sea Ice](<https://noaadata.apps.nsidc.org/NOAA/G02135/south/monthly/data/>) | Southern Hemisphere | `antarctic-ice` | NSIDC / NOAA@NSIDC Sea Ice Index v4.0 (Public Domain) / Monthly Arctic and Antarctic sea ice extent and area (million km2, 1979-01 to 2025-12, incomplete 2026 excluded) share one scale. Extent counts ocean grid cells with at least 15% ice concentration; area weights each cell by its concentration fraction, so extent exceeds area and neither measures ice thickness or volume. Missing satellite months stay blank. |
+
 ## SEA LEVEL RECORD
 
 Explore monthly mean sea level, high water and low water relative to each local tide gauge datum
@@ -17099,6 +17739,26 @@ Water surface heights and uncertainty from individual SWOT satellite passes over
 | [Red River](<https://soto.podaac.earthdatacloud.nasa.gov/hydrocron/v1/timeseries?feature=Reach&feature_id=74227700071&start_time=2023-07-01T00:00:00Z&end_time=2026-12-20T00:00:00Z&output=csv&fields=reach_id,time_str,wse,wse_u,width,width_u,reach_q,reach_q_b,ice_clim_f,ice_dyn_f,partial_f,n_good_nod,obs_frac_n,p_n_nodes,p_length,p_width,p_lon,p_lat,river_name,collection_shortname,crid,sword_version,cycle_id,pass_id&collection_name=SWOT_L2_HR_RiverSP_D>) | Texas / Oklahoma, US | `river-red` | 31 passes / 2023-07 to 2026-11 |
 | [Churchill River](<https://soto.podaac.earthdatacloud.nasa.gov/hydrocron/v1/timeseries?feature=Reach&feature_id=72340100121&start_time=2023-07-01T00:00:00Z&end_time=2026-12-20T00:00:00Z&output=csv&fields=reach_id,time_str,wse,wse_u,width,width_u,reach_q,reach_q_b,ice_clim_f,ice_dyn_f,partial_f,n_good_nod,obs_frac_n,p_n_nodes,p_length,p_width,p_lon,p_lat,river_name,collection_shortname,crid,sword_version,cycle_id,pass_id&collection_name=SWOT_L2_HR_RiverSP_D>) | Labrador, Canada | `river-churchill` | 39 passes / 2023-07 to 2026-10 |
 
+## TEMP BENCHMARKS
+
+Compare HadCRUT5, NOAA GlobalTemp v6.1 and NASA GISTEMP v4 temperature benchmarks on their native baselines
+
+**ARCHIVE · 9 choices** · `kind = "temp_benchmarks"` · `place = "hadcrut5-global"`
+
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
+
+| Place and source | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| [HadCRUT5 Global](<https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.global.annual.csv>) | Global / 1961-1990 baseline | `hadcrut5-global` | Met Office Hadley Centre / CRU (HadCRUT 5.2.0.0, OGL v3.0) / HadCRUT 5.2.0.0 annual surface temperature anomaly relative to 1961-1990 (1850-2025 complete years; 2026 excluded) with 2.5% and 97.5% confidence limits on a shared deg C scale. Independent global and hemispheric surface temperature anomaly benchmarks kept on their published baselines without rebasing: HadCRUT 5.2.0.0 uses 1961-1990 (1850-2025, with 2.5% and 97.5% confidence limits on a shared deg C scale), NOAA GlobalTemp v6.1 uses 1901-2000 (1850-2025), and NASA GISTEMP v4 uses 1951-1980 (1880-2025, annual J-D with DJF and JJA seasonal anomalies on a shared deg C scale). Incomplete 2026 values are excluded; baseline offsets must be accounted for before comparing levels across agencies. |
+| [HadCRUT5 Northern Hemisphere](<https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.northern_hemisphere.annual.csv>) | Northern Hemisphere / 1961-1990 baseline | `hadcrut5-nh` | Met Office Hadley Centre / CRU (HadCRUT 5.2.0.0, OGL v3.0) / HadCRUT 5.2.0.0 annual surface temperature anomaly relative to 1961-1990 (1850-2025 complete years; 2026 excluded) with 2.5% and 97.5% confidence limits on a shared deg C scale. Independent global and hemispheric surface temperature anomaly benchmarks kept on their published baselines without rebasing: HadCRUT 5.2.0.0 uses 1961-1990 (1850-2025, with 2.5% and 97.5% confidence limits on a shared deg C scale), NOAA GlobalTemp v6.1 uses 1901-2000 (1850-2025), and NASA GISTEMP v4 uses 1951-1980 (1880-2025, annual J-D with DJF and JJA seasonal anomalies on a shared deg C scale). Incomplete 2026 values are excluded; baseline offsets must be accounted for before comparing levels across agencies. |
+| [HadCRUT5 Southern Hemisphere](<https://www.metoffice.gov.uk/hadobs/hadcrut5/data/HadCRUT.5.2.0.0/analysis/diagnostics/HadCRUT.5.2.0.0.analysis.summary_series.southern_hemisphere.annual.csv>) | Southern Hemisphere / 1961-1990 baseline | `hadcrut5-sh` | Met Office Hadley Centre / CRU (HadCRUT 5.2.0.0, OGL v3.0) / HadCRUT 5.2.0.0 annual surface temperature anomaly relative to 1961-1990 (1850-2025 complete years; 2026 excluded) with 2.5% and 97.5% confidence limits on a shared deg C scale. Independent global and hemispheric surface temperature anomaly benchmarks kept on their published baselines without rebasing: HadCRUT 5.2.0.0 uses 1961-1990 (1850-2025, with 2.5% and 97.5% confidence limits on a shared deg C scale), NOAA GlobalTemp v6.1 uses 1901-2000 (1850-2025), and NASA GISTEMP v4 uses 1951-1980 (1880-2025, annual J-D with DJF and JJA seasonal anomalies on a shared deg C scale). Incomplete 2026 values are excluded; baseline offsets must be accounted for before comparing levels across agencies. |
+| [NOAA GlobalTemp Global](<https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/globe/land_ocean/12/12/1850-2025/data.csv>) | Global / 1901-2000 baseline | `noaa-globaltemp-globe` | NOAA NCEI / GlobalTemp v6.1 (Public Domain) / NOAA GlobalTemp v6.1 annual land-ocean temperature departure relative to 1901-2000 (1850-2025) in deg C. Independent global and hemispheric surface temperature anomaly benchmarks kept on their published baselines without rebasing: HadCRUT 5.2.0.0 uses 1961-1990 (1850-2025, with 2.5% and 97.5% confidence limits on a shared deg C scale), NOAA GlobalTemp v6.1 uses 1901-2000 (1850-2025), and NASA GISTEMP v4 uses 1951-1980 (1880-2025, annual J-D with DJF and JJA seasonal anomalies on a shared deg C scale). Incomplete 2026 values are excluded; baseline offsets must be accounted for before comparing levels across agencies. |
+| [NOAA GlobalTemp Northern Hemisphere](<https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/nhem/land_ocean/12/12/1850-2025/data.csv>) | Northern Hemisphere / 1901-2000 baseline | `noaa-globaltemp-nh` | NOAA NCEI / GlobalTemp v6.1 (Public Domain) / NOAA GlobalTemp v6.1 annual land-ocean temperature departure relative to 1901-2000 (1850-2025) in deg C. Independent global and hemispheric surface temperature anomaly benchmarks kept on their published baselines without rebasing: HadCRUT 5.2.0.0 uses 1961-1990 (1850-2025, with 2.5% and 97.5% confidence limits on a shared deg C scale), NOAA GlobalTemp v6.1 uses 1901-2000 (1850-2025), and NASA GISTEMP v4 uses 1951-1980 (1880-2025, annual J-D with DJF and JJA seasonal anomalies on a shared deg C scale). Incomplete 2026 values are excluded; baseline offsets must be accounted for before comparing levels across agencies. |
+| [NOAA GlobalTemp Southern Hemisphere](<https://www.ncei.noaa.gov/access/monitoring/climate-at-a-glance/global/time-series/shem/land_ocean/12/12/1850-2025/data.csv>) | Southern Hemisphere / 1901-2000 baseline | `noaa-globaltemp-sh` | NOAA NCEI / GlobalTemp v6.1 (Public Domain) / NOAA GlobalTemp v6.1 annual land-ocean temperature departure relative to 1901-2000 (1850-2025) in deg C. Independent global and hemispheric surface temperature anomaly benchmarks kept on their published baselines without rebasing: HadCRUT 5.2.0.0 uses 1961-1990 (1850-2025, with 2.5% and 97.5% confidence limits on a shared deg C scale), NOAA GlobalTemp v6.1 uses 1901-2000 (1850-2025), and NASA GISTEMP v4 uses 1951-1980 (1880-2025, annual J-D with DJF and JJA seasonal anomalies on a shared deg C scale). Incomplete 2026 values are excluded; baseline offsets must be accounted for before comparing levels across agencies. |
+| [NASA GISTEMP Global](<https://data.giss.nasa.gov/gistemp/tabledata_v4/GLB.Ts+dSST.csv>) | Global / 1951-1980 baseline | `nasa-gistemp-glb` | NASA GISS / GISTEMP v4 (Public Domain) / NASA GISTEMP v4 annual (J-D) and seasonal (DJF, JJA) surface temperature anomalies relative to 1951-1980 (1880-2025 complete years; 2026 excluded, *** missing values omitted) on a shared deg C scale. Independent global and hemispheric surface temperature anomaly benchmarks kept on their published baselines without rebasing: HadCRUT 5.2.0.0 uses 1961-1990 (1850-2025, with 2.5% and 97.5% confidence limits on a shared deg C scale), NOAA GlobalTemp v6.1 uses 1901-2000 (1850-2025), and NASA GISTEMP v4 uses 1951-1980 (1880-2025, annual J-D with DJF and JJA seasonal anomalies on a shared deg C scale). Incomplete 2026 values are excluded; baseline offsets must be accounted for before comparing levels across agencies. |
+| [NASA GISTEMP Northern Hemisphere](<https://data.giss.nasa.gov/gistemp/tabledata_v4/NH.Ts+dSST.csv>) | Northern Hemisphere / 1951-1980 baseline | `nasa-gistemp-nh` | NASA GISS / GISTEMP v4 (Public Domain) / NASA GISTEMP v4 annual (J-D) and seasonal (DJF, JJA) surface temperature anomalies relative to 1951-1980 (1880-2025 complete years; 2026 excluded, *** missing values omitted) on a shared deg C scale. Independent global and hemispheric surface temperature anomaly benchmarks kept on their published baselines without rebasing: HadCRUT 5.2.0.0 uses 1961-1990 (1850-2025, with 2.5% and 97.5% confidence limits on a shared deg C scale), NOAA GlobalTemp v6.1 uses 1901-2000 (1850-2025), and NASA GISTEMP v4 uses 1951-1980 (1880-2025, annual J-D with DJF and JJA seasonal anomalies on a shared deg C scale). Incomplete 2026 values are excluded; baseline offsets must be accounted for before comparing levels across agencies. |
+| [NASA GISTEMP Southern Hemisphere](<https://data.giss.nasa.gov/gistemp/tabledata_v4/SH.Ts+dSST.csv>) | Southern Hemisphere / 1951-1980 baseline | `nasa-gistemp-sh` | NASA GISS / GISTEMP v4 (Public Domain) / NASA GISTEMP v4 annual (J-D) and seasonal (DJF, JJA) surface temperature anomalies relative to 1951-1980 (1880-2025 complete years; 2026 excluded, *** missing values omitted) on a shared deg C scale. Independent global and hemispheric surface temperature anomaly benchmarks kept on their published baselines without rebasing: HadCRUT 5.2.0.0 uses 1961-1990 (1850-2025, with 2.5% and 97.5% confidence limits on a shared deg C scale), NOAA GlobalTemp v6.1 uses 1901-2000 (1850-2025), and NASA GISTEMP v4 uses 1951-1980 (1880-2025, annual J-D with DJF and JJA seasonal anomalies on a shared deg C scale). Incomplete 2026 values are excluded; baseline offsets must be accounted for before comparing levels across agencies. |
+
 ## TEMPERATURE RECORD
 
 Read global or hemispheric temperature anomalies and uncertainty by year and month from 1850
@@ -17616,6 +18276,21 @@ Follow the seasonal shift of upper winds at three pressure levels
 | [Resolute](<https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-y2d/CAM00071924-data-beg2026.txt.zip>) | 00 UTC | `cam00071924` | NOAA IGRA / CAM00071924 / Jan-Nov 2026 soundings. Positive components toward east or north. Exact reported pressure levels only. |
 | [Sapporo](<https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-y2d/JAM00047412-data-beg2026.txt.zip>) | 00 UTC | `jam00047412` | NOAA IGRA / JAM00047412 / Jan-Nov 2026 soundings. Positive components toward east or north. Exact reported pressure levels only. |
 | [Hilo](<https://www.ncei.noaa.gov/data/integrated-global-radiosonde-archive/access/data-y2d/USM00091285-data-beg2026.txt.zip>) | 00 UTC | `usm00091285` | NOAA IGRA / USM00091285 / Jan-Nov 2026 soundings. Positive components toward east or north. Exact reported pressure levels only. |
+
+## US BUSINESS DYNAMICS
+
+US private-sector firm and establishment counts, entry and exit rates, and job reallocation since 1978
+
+**ARCHIVE · 2 choices** · `kind = "business_dynamics"` · `place = "us-firm-counts"`
+
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
+
+[Source for all locations](<https://www2.census.gov/programs-surveys/bds/tables/time-series/2023/bds2023.csv>)
+
+| Place | Region | ID | Coverage |
+| --- | --- | --- | --- |
+| US Business Counts & Jobs | United States / Economy-wide | `us-firm-counts` | US Census Bureau / BDS 2023 (Public Domain) / US economy-wide private-sector business dynamics (1978-2023). Firms (enterprise ownership units) are distinct from establishments (single physical operating locations); one firm can operate multiple establishments. Counts (firms, establishments, employment, job creation, job destruction) use independent scales; rates (entry, exit, job creation, job destruction, net job creation, reallocation %) share one scale and allow negative net job creation. |
+| US Business Turnover & Job Rates | United States / Economy-wide | `us-turnover-rates` | US Census Bureau / BDS 2023 (Public Domain) / US economy-wide private-sector business dynamics (1978-2023). Firms (enterprise ownership units) are distinct from establishments (single physical operating locations); one firm can operate multiple establishments. Counts (firms, establishments, employment, job creation, job destruction) use independent scales; rates (entry, exit, job creation, job destruction, net job creation, reallocation %) share one scale and allow negative net job creation. |
 
 ## VOLCANO INFRASOUND
 

@@ -1,0 +1,166 @@
+# cybercenter --demo --config examples/atlas-pulse.toml
+# Use [ and ] to move between the two desks.
+version = 3
+theme = "phosphor_mint"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = true
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "pulse-planet"
+name = "Planetary pulse"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "pulse-temp_benchmarks"
+kind = "temp_benchmarks"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "pulse-ghg_forcing"
+kind = "ghg_forcing"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "pulse-sea_ice_index"
+kind = "sea_ice_index"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "pulse-ocean_chemistry"
+kind = "ocean_chemistry"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "pulse-ocean_heat"
+kind = "ocean_heat"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "pulse-glacier_regions"
+kind = "glacier_regions"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards]]
+id = "pulse-transition"
+name = "Transition & people"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "pulse-renewable_shares"
+kind = "renewable_shares"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "pulse-municipal_waste"
+kind = "municipal_waste"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "pulse-rd_intensity"
+kind = "rd_intensity"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "pulse-business_dynamics"
+kind = "business_dynamics"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "pulse-health_spending"
+kind = "health_spending"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "pulse-age_dependency"
+kind = "age_dependency"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

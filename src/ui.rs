@@ -3244,6 +3244,21 @@ fn place_source_lines(
     }
 }
 
+fn append_worlddata_guardrails(meta: &worlddata_catalog::ChannelMeta, lines: &mut Vec<String>) {
+    if !meta.reference_period.is_empty() {
+        lines.push(format!("PERIOD     {}", meta.reference_period));
+    }
+    if !meta.source_edition.is_empty() {
+        lines.push(format!("EDITION    {}", meta.source_edition));
+    }
+    if !meta.measurement_note.is_empty() {
+        lines.push(format!("MEASUREMENT  {}", meta.measurement_note));
+    }
+    if !meta.atlas_ids.is_empty() {
+        lines.push(format!("ATLAS      {}", meta.atlas_ids.join(", ")));
+    }
+}
+
 fn append_worlddata_attribution(kind: Kind, commercial: bool, lines: &mut Vec<String>) {
     if let Some(meta) = kind.metadata() {
         let prov = meta.provider_for(commercial);
@@ -3253,6 +3268,7 @@ fn append_worlddata_attribution(kind: Kind, commercial: bool, lines: &mut Vec<St
         lines.push(format!("DOMAIN     {}", dom.label));
         lines.push(format!("PROVIDER   {}", prov.name));
         lines.push(format!("LICENSE    {}", prov.license));
+        append_worlddata_guardrails(meta, lines);
         if !has_url && !prov.url.is_empty() {
             lines.push(prov.url.into());
         }
@@ -3754,6 +3770,24 @@ mod tests {
                 .any(|l| l.starts_with("USGS HANS") && l.ends_with("RECEIVED"))
         );
         assert!(lines.iter().any(|l| l.contains("catalog locations")));
+    }
+
+    fn assert_guardrail(lines: &[String], prefix: &str) {
+        let found = lines.iter().find(|line| line.starts_with(prefix));
+        let line = found.unwrap_or_else(|| panic!("missing {prefix}"));
+        assert!(line.len() > prefix.len(), "empty value for {prefix}");
+    }
+
+    #[test]
+    fn temp_benchmarks_inspector_emits_worlddata_measurement_guardrails() {
+        let mut view = state();
+        view.selected = 0;
+        view.config.dashboards[0].widgets[0].kind = Kind::TempBenchmarks;
+        let lines = widget_source_lines(&view, &BTreeMap::new());
+        assert_guardrail(&lines, "PERIOD     ");
+        assert_guardrail(&lines, "EDITION    ");
+        assert_guardrail(&lines, "MEASUREMENT  ");
+        assert_guardrail(&lines, "ATLAS      ");
     }
 
     #[test]

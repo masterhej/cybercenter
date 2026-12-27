@@ -13,10 +13,10 @@ keywords = ["tui", "terminal", "dashboard", "monitoring", "visualization"]
 categories = ["command-line-utilities", "visualization"]
 
 [dependencies]
-worlddata-assets = { git = "https://github.com/masterhej/worlddata.git", rev = "7e2fbfb6596646930f6ee52296e893ccdff236b9" }
-worlddata-catalog = { git = "https://github.com/masterhej/worlddata.git", rev = "7e2fbfb6596646930f6ee52296e893ccdff236b9" }
-worlddata-model = { git = "https://github.com/masterhej/worlddata.git", rev = "7e2fbfb6596646930f6ee52296e893ccdff236b9" }
-worlddata-sources = { git = "https://github.com/masterhej/worlddata.git", rev = "7e2fbfb6596646930f6ee52296e893ccdff236b9" }
+worlddata-assets = { git = "https://github.com/masterhej/worlddata.git", rev = "614fe9cf002190e8f651c6efa47c50c31e6e7c85" }
+worlddata-catalog = { git = "https://github.com/masterhej/worlddata.git", rev = "614fe9cf002190e8f651c6efa47c50c31e6e7c85" }
+worlddata-model = { git = "https://github.com/masterhej/worlddata.git", rev = "614fe9cf002190e8f651c6efa47c50c31e6e7c85" }
+worlddata-sources = { git = "https://github.com/masterhej/worlddata.git", rev = "614fe9cf002190e8f651c6efa47c50c31e6e7c85" }
 capta = "=0.2.0"
 ratatui = { version = "=0.30.2", default-features = false, features = ["crossterm"] }
 crossterm = "=0.29.0"

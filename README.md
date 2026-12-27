@@ -4,7 +4,7 @@
 
 <p><strong>A native HiDPI terminal control wall for Linux, macOS and Windows.</strong><br>
 Keep CPU and GPU usage, your forecast and storm radar on one screen. Open any panel full screen, or switch to flight paths, satellite orbits and the rings of Saturn.<br>
-Choose from <strong>210 channels</strong> across 14 topics and 67 collections. Explore <strong>16,118 selections</strong> in 131 channels. One Rust binary includes the HOLOCORE v3 engine with Kitty graphics and a Braille fallback.<br>
+Choose from <strong>220 channels</strong> across 15 topics and 70 collections. Explore <strong>16,657 selections</strong> in 141 channels. One Rust binary includes the HOLOCORE v3 engine with Kitty graphics and a Braille fallback.<br>
 By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com"><strong>CYBERFRACTURE.COM</strong></a>.</p>
 
 <p>
@@ -15,7 +15,7 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
 
 <p>
   <a href="https://github.com/masterhej/cybercenter/releases"><img src="https://img.shields.io/github/downloads/masterhej/cybercenter/total?label=Downloads&amp;color=2dd4bf" alt="Total Downloads"></a>
-  <img src="https://img.shields.io/badge/Channels-210_Built--In-10b981" alt="210 Built-In Channels">
+  <img src="https://img.shields.io/badge/Channels-220_Built--In-10b981" alt="220 Built-In Channels">
   <img src="https://img.shields.io/badge/Rust-1.99%2B-f97316?logo=rust&amp;logoColor=white" alt="Rust 1.99+">
   <img src="https://img.shields.io/badge/Linux-x86__64%20%7C%20aarch64-22c55e?logo=linux&amp;logoColor=white" alt="Linux x86_64 and aarch64">
   <img src="https://img.shields.io/badge/macOS-Apple_Silicon-64748b?logo=apple&amp;logoColor=white" alt="macOS Apple Silicon">
@@ -33,25 +33,24 @@ By <strong>ALEKSANDR ORESKIN</strong> &amp; <a href="https://cyberfracture.com">
   <sub>Recorded in demo mode at normal speed &nbsp;·&nbsp; <em>Kuiperwave (Kuiper Conflict)</em> by CYBER FRACTURE &nbsp;·&nbsp; <a href="docs/cybercenter-showcase.mp4">Repository copy</a></sub>
 </p>
 
-<p><a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp; <a href="#atlas-horizons">Atlas Horizons</a> &nbsp;·&nbsp; <a href="docs/shot-control-wall.png">Home screenshot</a> &nbsp;·&nbsp; <a href="#find-a-channel">Find a channel</a> &nbsp;·&nbsp; <a href="docs/channel-index.md">All 210 channels</a> &nbsp;·&nbsp; <a href="docs/places.md">Browse places</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
+<p><a href="#quick-start"><strong>Quick start</strong></a> &nbsp;·&nbsp; <a href="#atlas-wave-4--planetary-pulse">Planetary Pulse</a> &nbsp;·&nbsp; <a href="docs/shot-control-wall.png">Home screenshot</a> &nbsp;·&nbsp; <a href="#find-a-channel">Find a channel</a> &nbsp;·&nbsp; <a href="docs/channel-index.md">All 220 channels</a> &nbsp;·&nbsp; <a href="docs/places.md">Browse places</a> &nbsp;·&nbsp; <a href="docs/channel-library.md">Customize the wall</a></p>
 
 </div>
 
 ---
 
-## Atlas Horizons
+## Atlas Wave 4 — Planetary Pulse
 
-[**Download v1.18.1**](https://github.com/masterhej/cybercenter/releases/tag/v1.18.1) · [All 210 channels](docs/channel-index.md) · [Places directory](docs/places.md) · [Display checks](docs/grid-graphics.md#catalog-display-audit)
+[All 220 channels](docs/channel-index.md) · [Places directory](docs/places.md) · [Display checks](docs/grid-graphics.md#catalog-display-audit) · [Latest tagged release (v1.18.1)](https://github.com/masterhej/cybercenter/releases/tag/v1.18.1)
 
-**10 new channels** and the **Planet Records** topic bring NOAA ocean heat & salt content, WGMS regional glacier mass, Northern Hemisphere snow cover, PAGES2k 2,000-year Common Era reconstructions, deep-time proxy sea level & benthic δ¹⁸O stacks, Eurostat HICP inflation, housing overcrowding, green economy, cultural employment, and World Bank PPP price levels to the Library — bringing the total to **210 channels** across 14 topics and 67 collections. Your Home layout stays the same.
+**10 new open-licence observation channels** and the **Transition & People** topic bring multi-benchmark global temperature anomalies (HadCRUT5, NOAA GlobalTemp v6.1, NASA GISTEMP v4), NOAA AGGI greenhouse-gas radiative forcing, NSIDC Arctic/Antarctic sea ice extent, Station ALOHA seawater pH and carbonate chemistry, European renewable energy shares, municipal waste treatment, R&D intensity, US Census business dynamics, global health spending, and demographic transition indicators to the Library — bringing the total to **220 channels** across 15 topics and 70 collections. The source inspector (`X`) also surfaces structured WorldData guardrails (`PERIOD`, `EDITION`, `MEASUREMENT`, `ATLAS`). Your Home layout stays the same.
 
-[![Six new channels in the Atlas Explorer grid](docs/shot-atlas-explorer.png)](docs/global-atlas.md#explore-the-two-horizon-desks)
+[![Six new channels in the Atlas Explorer grid](docs/shot-atlas-explorer.png)](docs/global-atlas.md#explore-the-two-pulse-desks)
 
-All ready-made desk presets live in the repository [`examples/`](examples/) folder. Run any preset from a checkout, or fetch a single file directly from `examples/`:
+All ready-made desk presets live in the repository [`examples/`](examples/) folder. Run the new Wave 4 **Atlas Pulse** preset directly from a `main` checkout:
 
 ```sh
-curl -fLO https://raw.githubusercontent.com/masterhej/cybercenter/main/examples/atlas-horizons.toml
-cybercenter --demo --config atlas-horizons.toml
+cargo run --locked --bin cybercenter -- --demo --config examples/atlas-pulse.toml
 ```
 
 Use `[` and `]` to change desks, `p` to select a city, region or target, and `V` inside an instrument to change views. [Read the guide and source decisions](docs/global-atlas.md).
@@ -62,6 +61,7 @@ Presets are stored in [`examples/`](examples/) (kept out of release downloads so
 
 | Preset | What to try | Launch offline |
 | --- | --- | --- |
+| [Atlas Pulse](examples/atlas-pulse.toml) · 2 desks | Open **Planetary pulse** for HadCRUT5/NOAA/GISTEMP temperature benchmarks, NOAA AGGI radiative forcing, NSIDC sea ice extent and Station ALOHA seawater pH, or **Transition & people** for European renewable shares, municipal waste, R&D intensity, US firm dynamics, health spending and demographic transition. | `cybercenter --demo --config examples/atlas-pulse.toml` |
 | [Atlas Horizons](examples/atlas-horizons.toml) · 2 desks | Open **Planet records** for ocean heat, glacier mass, snow cover, Common Era reconstructions and deep-time benthic records, or **Prices, living & glaciers** for HICP inflation, PPP price levels, overcrowding, green-sector FTE and cultural employment. | `cybercenter --demo --config examples/atlas-horizons.toml` |
 | [Atlas Explorer](examples/atlas-explorer.toml) · 5 desks | Open **Across the atlas** to compare the two detectors in Merger Waves or view a year of daylight. | `cybercenter --demo --config examples/atlas-explorer.toml` |
 | [Global Atlas](examples/global-atlas.toml) · 4 desks | Open **Ocean, stars and climate** to explore a Pacific survey and infrared spectra. | `cybercenter --demo --config examples/global-atlas.toml` |
@@ -199,7 +199,7 @@ See the [complete channel index](docs/channel-index.md) and the [Library guide](
 
 ### Explore the global atlas
 
-Open `World & Society` or `Cities & Daily Life` to compare 218 annual indicators, including jobs, education and trade. Search `Country Climate` for 125 years of monthly records, `Ocean Sections` to follow a survey across the Pacific, or `Stellar Spectra` to explore Spitzer’s infrared observations. The [four example desks](examples/global-atlas.toml) cover twenty atlas channels and Weather. See the [atlas guide](docs/global-atlas.md) for controls and coverage.
+Open `World & Society`, `Transition & People` or `Cities & Daily Life` to compare 233 annual indicators, including jobs, education, health spending, demographics and trade. Search `Country Climate` for 125 years of monthly records, `Ocean Sections` to follow a survey across the Pacific, or `Stellar Spectra` to explore Spitzer’s infrared observations. The [four example desks](examples/global-atlas.toml) cover twenty atlas channels and Weather. See the [atlas guide](docs/global-atlas.md) for controls and coverage.
 
 [![Stellar spectra, Pacific oxygen, country climate, cloud layers, trade and education in one grid](docs/shot-atlas-observations.png)](docs/global-atlas.md)
 
@@ -223,7 +223,7 @@ Press lowercase **`p`** on a wall or inside an instrument. **Tab** switches betw
 2. Mark each place you want with **F3**. Use `Ctrl+U` to clear the search and keep your marks.
 3. Press **Enter** to review the desk, give it a name and press **Enter** to save. You can compare several sites on the same channel. Your Home layout stays intact.
 
-The [Places directory](docs/places.md) has **16,118 selections in 131 channels**. A selection can be a station, an array or an entire region. Search `Puerto Rico coral` for the reef calendars, `Iowa ethanol` for the Midwest supply district or `Fiji drifters` for buoy tracks across the date line.
+The [Places directory](docs/places.md) has **16,657 selections in 141 channels**. A selection can be a station, an array or an entire region. Search `Puerto Rico coral` for the reef calendars, `Iowa ethanol` for the Midwest supply district or `Fiji drifters` for buoy tracks across the date line.
 
 Browse [all locations and sources](docs/places.md) and [coverage and data quality](docs/location-sources.md). The [source index](docs/feed-survey.csv) connects 6,062 links to the channels that use them. The [source review](docs/source-decisions.md) explains the decisions for all 64 proposals and the atlas follow-ups.
 
@@ -251,13 +251,20 @@ Browse [all locations and sources](docs/places.md) and [coverage and data qualit
 | **Real-Time Audio DSP Deck** | Native PipeWire/PulseAudio (Linux), Core Audio (macOS), and WASAPI (Windows) capture driving a 7-mode analyzer (`Waveform`, `512-pt FFT`, `L×R XY Phase Goniometer`, `64-Band HDR Waterfall`, `360° Polar Radar`, `Dual VU+RTA`, `3D Wave Terrain`) plus cross-channel audio reactivity. |
 | **Two-Stage WASD Focus & Pluggable Top Bar** | Left-hand `WASD` + arrow navigation with clean `Mainframe → Widget → Fullscreen` engagement (`E`/`Enter`, `Esc`), click-to-lock target tracking across every touring channel, and a flush 1-row HOLOCORE Top Bar with an optional vendor-neutral local **Usage HUD** (off by default; bring your own JSON snapshot or local script). |
 | **BLACK BOX DVR · SYNAPSE LENS · Optical Post-FX** | `Ctrl+R` opens an in-memory 32 MiB byte-accounted **Chrono-DVR** ring to scrub/replay snapshots and export compressed `CCR1` cassettes; **SYNAPSE LENS** links clicked/selected IPs, ASNs, prefixes, PIDs, domains, and MMSIs across panes (`Shift+Y` OSC-52 copies safe read-only commands); opt-in **P31 CRT Phosphor Afterglow** (`Shift+P`) & **2.5× Optical Focus Loupe** (`Shift+L`). |
-| **One Native Binary, Zero Bloat** | Single stripped static Linux `musl`, native macOS ARM64 Mach-O, or native Windows x64 PE executable with all 210 channels and their embedded archives — zero runtime dependencies, zero telemetry, private `0600`/user-ACL credential storage, and custom desks with 1–256 slots. |
+| **One Native Binary, Zero Bloat** | Single stripped static Linux `musl`, native macOS ARM64 Mach-O, or native Windows x64 PE executable with all 220 channels and their embedded archives — zero runtime dependencies, zero telemetry, private `0600`/user-ACL credential storage, and custom desks with 1–256 slots. |
 
 ---
 
-## All 210 Built-In Channels
+## All 220 Built-In Channels
 
-All 210 channels are available on first launch. Home starts with six. The [directory index](docs/channel-index.md) lists every topic, collection and shared path. The tables below describe the instruments by area of interest.
+All 220 channels are available on first launch. Home starts with six. The [directory index](docs/channel-index.md) lists every topic, collection and shared path. The tables below describe the instruments by area of interest.
+
+### Atlas Wave 4 — Planetary Pulse *(10)*
+
+| Area | Channels |
+| --- | --- |
+| Planetary benchmarks | [Temp Benchmarks, GHG Radiative Forcing, Sea Ice Extent Index, Ocean Chemistry & pH](docs/global-atlas.md#explore-the-two-pulse-desks) |
+| Transition, firms & health | [Renewable Energy Shares, Municipal Waste, R&D Intensity, US Business Dynamics, Health Spending, Demographic Transition](docs/global-atlas.md#explore-the-two-pulse-desks) |
 
 ### Atlas Horizons *(10)*
 
