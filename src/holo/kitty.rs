@@ -1,4 +1,4 @@
-//! Kitty Graphics Protocol GPU presenter for Ghostty 1.4+, Kitty, WezTerm, Konsole.
+//! Kitty Graphics Protocol GPU presenter for ShadowTerm, Ghostty 1.4+, Kitty, WezTerm, Konsole.
 //! Transmits native HiDPI RGBA32 framebuffers via zero-copy POSIX SHM (`t=s`) locally
 //! or chunked base64 (`t=d`) over SSH/WezTerm, placed at `z=-1` (above panel bg, below text).
 use super::fb::{PixelFb, fit_fb_size, fit_fb_size_max};
@@ -18,7 +18,7 @@ const ID_BASE: u32 = 4200;
 // A terminal can initialize its renderer or pause image processing for
 // several frames. Bound outstanding work, never expire an unread image.
 const SHM_BACKLOG: Duration = Duration::from_secs(2);
-const SHM_BUDGET: usize = 32 * 1024 * 1024;
+const SHM_BUDGET: usize = 64 * 1024 * 1024;
 const SHM_HARD_CAP: usize = MAX_SLOTS * 8;
 
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -77,11 +77,52 @@ impl GpuCaps {
     }
 }
 
+fn gpu_blocked_by(
+    gpu_env: Option<&str>,
+    has_tmux: bool,
+    has_sty: bool,
+    has_no_color: bool,
+) -> bool {
+    let disabled = gpu_env.is_some_and(|v| v == "0" || v.eq_ignore_ascii_case("off"));
+    disabled || has_tmux || has_sty || has_no_color
+}
+
 fn gpu_blocked_by_env() -> bool {
-    let disabled =
-        std::env::var("CYBERCENTER_GPU").is_ok_and(|v| v == "0" || v.eq_ignore_ascii_case("off"));
-    let mux = std::env::var_os("TMUX").is_some() || std::env::var_os("STY").is_some();
-    disabled || mux || std::env::var_os("NO_COLOR").is_some()
+    gpu_blocked_by(
+        std::env::var("CYBERCENTER_GPU").ok().as_deref(),
+        std::env::var_os("TMUX").is_some(),
+        std::env::var_os("STY").is_some(),
+        std::env::var_os("NO_COLOR").is_some(),
+    )
+}
+
+fn is_shadowterm_env(term_program: &str) -> bool {
+    term_program.eq_ignore_ascii_case("shadowterm")
+}
+
+fn is_shm_family(term: &str, prog: &str, has_ghostty_dir: bool, has_kitty_win: bool) -> bool {
+    is_shadowterm_env(prog)
+        || prog.eq_ignore_ascii_case("ghostty")
+        || has_ghostty_dir
+        || has_kitty_win
+        || term.contains("shadowterm")
+        || term.contains("ghostty")
+        || term.contains("kitty")
+}
+
+fn detect_kitty_family_from(
+    term: &str,
+    prog: &str,
+    has_ghostty_dir: bool,
+    has_kitty_win: bool,
+    has_konsole_ver: bool,
+) -> (bool, bool) {
+    if term == "dumb" {
+        return (false, false);
+    }
+    let shm_ok = is_shm_family(term, prog, has_ghostty_dir, has_kitty_win);
+    let direct_only = prog.eq_ignore_ascii_case("wezterm") || has_konsole_ver;
+    (shm_ok, shm_ok || direct_only)
 }
 
 fn detect_kitty_family() -> (bool, bool) {
@@ -90,14 +131,40 @@ fn detect_kitty_family() -> (bool, bool) {
         return (false, false);
     }
     let prog = std::env::var("TERM_PROGRAM").unwrap_or_default();
-    let shm_ok = prog.eq_ignore_ascii_case("ghostty")
-        || std::env::var_os("GHOSTTY_RESOURCES_DIR").is_some()
-        || std::env::var_os("KITTY_WINDOW_ID").is_some()
-        || term.contains("ghostty")
-        || term.contains("kitty");
-    let direct_only =
-        prog.eq_ignore_ascii_case("wezterm") || std::env::var_os("KONSOLE_VERSION").is_some();
-    (shm_ok, shm_ok || direct_only)
+    detect_kitty_family_from(
+        &term,
+        &prog,
+        std::env::var_os("GHOSTTY_RESOURCES_DIR").is_some(),
+        std::env::var_os("KITTY_WINDOW_ID").is_some(),
+        std::env::var_os("KONSOLE_VERSION").is_some(),
+    )
+}
+
+fn suppress_default_scanlines_for(term_program: &str, scanlines_env: Option<&str>) -> bool {
+    let forced_on = scanlines_env.is_some_and(|v| v == "1" || v.eq_ignore_ascii_case("on"));
+    is_shadowterm_env(term_program) && !forced_on
+}
+
+fn default_scanlines_suppressed() -> bool {
+    let prog = std::env::var("TERM_PROGRAM").unwrap_or_default();
+    let override_env = std::env::var("CYBERCENTER_SCANLINES").ok();
+    suppress_default_scanlines_for(&prog, override_env.as_deref())
+}
+
+fn resolve_gpu_mode(
+    blocked: bool,
+    shm_cap: bool,
+    any_cap: bool,
+    remote: bool,
+    has_shm: bool,
+) -> GpuMode {
+    if blocked || !any_cap {
+        GpuMode::Disabled
+    } else if shm_cap && !remote && has_shm {
+        GpuMode::KittyShm
+    } else {
+        GpuMode::KittyDirect
+    }
 }
 
 fn detect_mode() -> GpuMode {
@@ -110,11 +177,7 @@ fn detect_mode() -> GpuMode {
     }
     let remote =
         std::env::var_os("SSH_TTY").is_some() || std::env::var_os("SSH_CONNECTION").is_some();
-    if shm_cap && !remote && shm_supported() {
-        GpuMode::KittyShm
-    } else {
-        GpuMode::KittyDirect
-    }
+    resolve_gpu_mode(false, shm_cap, any_cap, remote, shm_supported())
 }
 
 fn shm_supported() -> bool {
@@ -219,6 +282,7 @@ struct KittyState {
     viewport: Option<Rect>,
     active_for_frame: bool,
     crt_scanlines: bool,
+    suppress_default_scanlines: bool,
     postfx: super::postfx::PostFxConfig,
     compress_direct: bool,
     used_mask: u64,
@@ -242,6 +306,7 @@ impl Default for KittyState {
             viewport: None,
             active_for_frame: false,
             crt_scanlines: false,
+            suppress_default_scanlines: default_scanlines_suppressed(),
             postfx: super::postfx::PostFxConfig::default(),
             compress_direct: std::env::var("CYBERCENTER_KITTY_ZLIB").as_deref() == Ok("1"),
             used_mask: 0,
@@ -422,6 +487,15 @@ fn resolve_fb_size(area: Rect, caps: GpuCaps, cap: Option<(u32, u32)>) -> (usize
     }
 }
 
+fn resolve_scanlines(
+    default_scanlines: bool,
+    suppress_default: bool,
+    crt: bool,
+    bg: [u8; 3],
+) -> Option<(bool, [u8; 3])> {
+    ((default_scanlines && !suppress_default) || crt).then_some((crt, bg))
+}
+
 fn acquire_slot(
     st: &mut KittyState,
     area: Rect,
@@ -439,7 +513,7 @@ fn acquire_slot(
     let (pw, ph) = resolve_fb_size(area, st.caps, cap);
     let crt = st.crt_scanlines;
     let bg = super::color_rgb(crate::theme::pal().panel);
-    let scanlines = (default_scanlines || crt).then_some((crt, bg));
+    let scanlines = resolve_scanlines(default_scanlines, st.suppress_default_scanlines, crt, bg);
     let was_active = (st.prev_mask & (1u64 << slot_idx)) != 0;
     // The loupe and afterglow modify the cached pixels in place. A clean
     // frame is needed on the first draw after either effect is disabled.
@@ -942,8 +1016,8 @@ mod shm_ring {
         ptr::NonNull,
     };
 
-    pub(super) const COUNT: usize = 8;
-    const LIMIT: usize = 16 * 1024 * 1024;
+    pub(super) const COUNT: usize = super::MAX_SLOTS * 2;
+    pub(super) const LIMIT: usize = 128 * 1024 * 1024;
 
     pub(super) fn sweep_once() {
         static SWEEP: std::sync::Once = std::sync::Once::new();
@@ -962,7 +1036,7 @@ mod shm_ring {
         });
     }
 
-    fn is_orphan(name: &str) -> bool {
+    pub(super) fn is_orphan(name: &str) -> bool {
         let Some((pid, index)) = name.strip_prefix(".cc_r_").and_then(|s| s.split_once('_')) else {
             return false;
         };
@@ -1075,7 +1149,7 @@ mod shm_ring {
     impl Default for Ring {
         fn default() -> Self {
             Self {
-                anchors: Default::default(),
+                anchors: std::array::from_fn(|_| None),
                 hardlink_ok: true,
             }
         }
@@ -1083,7 +1157,7 @@ mod shm_ring {
 
     impl Ring {
         pub(super) fn clear(&mut self) {
-            self.anchors = Default::default();
+            self.anchors = std::array::from_fn(|_| None);
         }
 
         pub(super) fn reclaim(&mut self, frame: u64) {
@@ -1837,16 +1911,18 @@ mod tests {
         let anchors: [String; shm_ring::COUNT] =
             std::array::from_fn(|i| format!("/dev/shm/.cc_r_{}_{i}", std::process::id()));
         let metadata = |path: &String| std::fs::metadata(path).unwrap();
-        let first = shm_frame(&[2; shm_ring::COUNT], 11);
+        let mut first = shm_frame(&[2; MAX_SLOTS], 11);
+        first.extend(shm_frame(&[2; MAX_SLOTS], 11));
         for (alias, anchor) in first.iter().zip(&anchors) {
             assert_eq!(metadata(alias).ino(), metadata(anchor).ino());
             assert_eq!(metadata(anchor).mode() & 0o777, 0o600);
         }
-        let inode = metadata(&first[0]).ino();
-        std::fs::remove_file(&first[0]).unwrap();
+        let target = MAX_SLOTS;
+        let inode = metadata(&first[target]).ino();
+        std::fs::remove_file(&first[target]).unwrap();
         let early = shm_frame(&[2], 22);
         assert_eq!(metadata(&early[0]).nlink(), 1);
-        assert_eq!(std::fs::read(&anchors[0]).unwrap()[0], 11);
+        assert_eq!(std::fs::read(&anchors[target]).unwrap()[0], 11);
         let reused = shm_frame(&[2], 33);
         assert_eq!(metadata(&reused[0]).ino(), inode);
         let busy = shm_frame(&[2], 44);
@@ -1920,5 +1996,230 @@ mod tests {
         let mut expected = String::new();
         encode_base64(&name, &mut expected);
         assert_eq!(&fast[..], expected.as_bytes());
+    }
+
+    #[test]
+    fn shadowterm_detection_preserves_existing_terminal_matrix() {
+        for (term, prog, ghostty_dir, kitty_win, konsole_ver, expected) in [
+            (
+                "xterm-256color",
+                "ShadowTerm",
+                false,
+                false,
+                false,
+                (true, true),
+            ),
+            (
+                "xterm-256color",
+                "shadowterm",
+                false,
+                false,
+                false,
+                (true, true),
+            ),
+            (
+                "xterm-256color",
+                "SHADOWTERM",
+                false,
+                false,
+                false,
+                (true, true),
+            ),
+            ("xterm-shadowterm", "", false, false, false, (true, true)),
+            ("dumb", "ShadowTerm", false, false, false, (false, false)),
+            (
+                "xterm-256color",
+                "ghostty",
+                false,
+                false,
+                false,
+                (true, true),
+            ),
+            ("xterm-256color", "", true, false, false, (true, true)),
+            ("xterm-256color", "", false, true, false, (true, true)),
+            ("xterm-ghostty", "", false, false, false, (true, true)),
+            ("xterm-kitty", "", false, false, false, (true, true)),
+            (
+                "xterm-256color",
+                "WezTerm",
+                false,
+                false,
+                false,
+                (false, true),
+            ),
+            ("xterm-256color", "", false, false, true, (false, true)),
+            ("xterm-256color", "", false, false, false, (false, false)),
+        ] {
+            assert_eq!(
+                detect_kitty_family_from(term, prog, ghostty_dir, kitty_win, konsole_ver),
+                expected,
+                "term={term} prog={prog}"
+            );
+        }
+    }
+
+    #[test]
+    fn shadowterm_scanlines_suppressed_unless_env_or_crt_enabled() {
+        for (prog, env_val, expected) in [
+            ("ShadowTerm", None, true),
+            ("shadowterm", Some(""), true),
+            ("SHADOWTERM", Some("0"), true),
+            ("ShadowTerm", Some("off"), true),
+            ("ShadowTerm", Some("1"), false),
+            ("ShadowTerm", Some("on"), false),
+            ("shadowterm", Some("ON"), false),
+            ("ghostty", None, false),
+            ("ghostty", Some("0"), false),
+            ("", None, false),
+        ] {
+            assert_eq!(
+                suppress_default_scanlines_for(prog, env_val),
+                expected,
+                "prog={prog} env={env_val:?}"
+            );
+        }
+        let caps = GpuCaps {
+            mode: GpuMode::KittyDirect,
+            ..GpuCaps::default()
+        };
+        let bg = super::super::color_rgb(crate::theme::pal().panel);
+        let prev = KITTY.with_borrow(|st| st.suppress_default_scanlines);
+        KITTY.with_borrow_mut(|st| st.suppress_default_scanlines = true);
+        begin_frame(caps, false, false, false);
+        assert!(render_panel(Rect::new(0, 0, 4, 2), 11, |_| {}));
+        assert_eq!(KITTY.with_borrow(|st| st.slots[0].scanlines), None);
+        begin_frame(caps, false, false, true);
+        assert!(render_panel(Rect::new(0, 0, 4, 2), 11, |_| {}));
+        assert_eq!(
+            KITTY.with_borrow(|st| st.slots[0].scanlines),
+            Some((true, bg))
+        );
+        KITTY.with_borrow_mut(|st| st.suppress_default_scanlines = false);
+        begin_frame(caps, false, false, false);
+        assert!(render_panel(Rect::new(0, 0, 4, 2), 11, |_| {}));
+        assert_eq!(
+            KITTY.with_borrow(|st| st.slots[0].scanlines),
+            Some((false, bg))
+        );
+        KITTY.with_borrow_mut(|st| st.suppress_default_scanlines = prev);
+        cleanup_on_exit(&mut io::sink());
+    }
+
+    #[test]
+    fn gpu_env_gates_and_mode_resolution_preserve_existing_rules() {
+        for (gpu_env, tmux, sty, no_color, expected) in [
+            (None, false, false, false, false),
+            (Some("1"), false, false, false, false),
+            (Some("on"), false, false, false, false),
+            (Some("0"), false, false, false, true),
+            (Some("off"), false, false, false, true),
+            (Some("OFF"), false, false, false, true),
+            (None, true, false, false, true),
+            (None, false, true, false, true),
+            (None, false, false, true, true),
+        ] {
+            assert_eq!(
+                gpu_blocked_by(gpu_env, tmux, sty, no_color),
+                expected,
+                "gpu_env={gpu_env:?} tmux={tmux} sty={sty} no_color={no_color}"
+            );
+        }
+        let (st_shm, st_any) =
+            detect_kitty_family_from("xterm-256color", "ShadowTerm", false, false, false);
+        assert_eq!(
+            resolve_gpu_mode(false, st_shm, st_any, false, true),
+            GpuMode::KittyShm
+        );
+        assert_eq!(
+            resolve_gpu_mode(false, st_shm, st_any, true, true),
+            GpuMode::KittyDirect
+        );
+        assert_eq!(
+            resolve_gpu_mode(false, st_shm, st_any, false, false),
+            GpuMode::KittyDirect
+        );
+        assert_eq!(
+            resolve_gpu_mode(true, st_shm, st_any, false, true),
+            GpuMode::Disabled
+        );
+        let (wz_shm, wz_any) =
+            detect_kitty_family_from("xterm-256color", "WezTerm", false, false, false);
+        assert_eq!(
+            resolve_gpu_mode(false, wz_shm, wz_any, false, true),
+            GpuMode::KittyDirect
+        );
+        let (uk_shm, uk_any) = detect_kitty_family_from("xterm-256color", "", false, false, false);
+        assert_eq!(
+            resolve_gpu_mode(false, uk_shm, uk_any, false, true),
+            GpuMode::Disabled
+        );
+    }
+
+    #[cfg(target_os = "linux")]
+    fn publish_ring_batch(ring: &mut shm_ring::Ring, slot: &SlotState, frame: u64) -> Vec<String> {
+        let pid = std::process::id();
+        (0..MAX_SLOTS)
+            .map(|i| {
+                let path = format!("/dev/shm/.cc_test_r64_{pid}_f{frame}_{i}");
+                ring.publish(&path, slot, frame)
+                    .unwrap_or_else(|err| panic!("frame {frame} slot {i} failed: {err}"));
+                path
+            })
+            .collect()
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn shm_ring_supports_continuous_32_panel_frames_and_orphan_bounds() {
+        use std::os::unix::fs::MetadataExt;
+        let _guard = SHM_TEST.lock().unwrap();
+        assert_eq!(shm_ring::COUNT, 64);
+        assert_eq!(shm_ring::LIMIT, 128 * 1024 * 1024);
+        assert_eq!(SHM_BUDGET, 64 * 1024 * 1024);
+        if std::path::Path::new("/proc/self").is_dir() {
+            let dead = u32::MAX;
+            assert!(shm_ring::is_orphan(&format!(".cc_r_{dead}_0")));
+            assert!(shm_ring::is_orphan(&format!(".cc_r_{dead}_63")));
+            assert!(!shm_ring::is_orphan(&format!(".cc_r_{dead}_64")));
+            assert!(!shm_ring::is_orphan(&format!(
+                ".cc_r_{}_0",
+                std::process::id()
+            )));
+        }
+        if !shm_supported() {
+            return;
+        }
+        let ino = |path: &str| std::fs::metadata(path).unwrap().ino();
+        let anchor = |i: usize| format!("/dev/shm/.cc_r_{}_{i}", std::process::id());
+        let mut ring = shm_ring::Ring::default();
+        let mut slot = SlotState {
+            w: 20,
+            h: 40,
+            ..SlotState::default()
+        };
+        slot.fb.resize_no_clear(slot.w, slot.h);
+        let f1 = publish_ring_batch(&mut ring, &slot, 1);
+        let f1_inos: Vec<u64> = (0..MAX_SLOTS).map(|i| ino(&anchor(i))).collect();
+        for (i, path) in f1.iter().enumerate() {
+            assert_eq!(ino(path), f1_inos[i]);
+            std::fs::remove_file(path).unwrap();
+        }
+        let f2 = publish_ring_batch(&mut ring, &slot, 2);
+        let f2_inos: Vec<u64> = (MAX_SLOTS..shm_ring::COUNT)
+            .map(|i| ino(&anchor(i)))
+            .collect();
+        for (i, path) in f2.iter().enumerate() {
+            assert_eq!(ino(path), f2_inos[i]);
+            std::fs::remove_file(path).unwrap();
+        }
+        let f3 = publish_ring_batch(&mut ring, &slot, 3);
+        for (i, path) in f3.iter().enumerate() {
+            assert_eq!(ino(path), f1_inos[i]);
+            std::fs::remove_file(path).unwrap();
+        }
+        ring.clear();
+        for i in 0..shm_ring::COUNT {
+            assert!(!std::path::Path::new(&anchor(i)).exists());
+        }
     }
 }
