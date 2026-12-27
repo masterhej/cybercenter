@@ -20,14 +20,26 @@ use super::display::{self, Pane, Point, Stage, fill, inks, label, line, px};
 
 mod lakes {
     use crate::places::Place;
-    include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/lake_heights/catalog.in"));
-    pub(super) const PACKED: &[u8] = include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/lake_heights/passes.z"));
+    include!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/lake_heights/catalog.in"
+    ));
+    pub(super) const PACKED: &[u8] = include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/lake_heights/passes.z"
+    ));
 }
 
 mod rivers {
     use crate::places::Place;
-    include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/lake_heights/rivers.in"));
-    pub(super) const PACKED: &[u8] = include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/lake_heights/rivers.z"));
+    include!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/lake_heights/rivers.in"
+    ));
+    pub(super) const PACKED: &[u8] = include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/lake_heights/rivers.z"
+    ));
 }
 
 const LAKES: usize = lakes::PLACES.len();

@@ -16,7 +16,10 @@ type Point = (f32, f32);
 type Rgb = [u8; 3];
 pub(crate) const MAP: [f32; 4] = [0.035, 0.10, 0.702, 0.794];
 pub(crate) const RULER: [f32; 4] = [0.075, 0.875, 0.693, 0.948];
-const COASTS_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/coasts.txt.zlib"));
+const COASTS_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/coasts.txt.zlib"
+));
 
 fn coasts() -> &'static str {
     static COASTS: OnceLock<String> = OnceLock::new();

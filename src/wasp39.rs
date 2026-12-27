@@ -23,7 +23,10 @@ use std::sync::OnceLock;
 #[allow(dead_code)] // Entry point for the scene host.
 pub(crate) const URL: &str = "https://doi.org/10.5281/zenodo.7709712";
 const TAG: u16 = 1012;
-const CSV: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/wasp39-native-bins.csv.zlib"));
+const CSV: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/wasp39-native-bins.csv.zlib"
+));
 const WATER: f64 = 1.4006;
 const DOMAIN: Window = Window(1.125, 1.660);
 const DEPTH: Window = Window(20_500., 22_250.);

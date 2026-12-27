@@ -112,7 +112,8 @@ impl Cast {
     fn grid(&self, width: usize) -> &[u16] {
         self.grid.get_or_init(|| {
             let raw = inflate_zlib(
-                &include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/atlas/sections.z"))[self.bytes.clone()],
+                &include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/atlas/sections.z"))
+                    [self.bytes.clone()],
             );
             assert_eq!(raw.len(), width * PRESSURES.len() * 3 * 2);
             let mut samples: Vec<_> = raw
@@ -131,7 +132,10 @@ impl Cast {
         })
     }
 }
-include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/atlas/sections.inc"));
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/atlas/sections.inc"
+));
 const NAMES: [&str; 3] = ["Temperature", "Practical salinity", "Dissolved oxygen"];
 const UNITS: [&str; 3] = ["deg C", "PSS-78", "umol/kg"];
 const SLICE: Pane = Pane(0.075, 0.085, 0.747, 0.741);

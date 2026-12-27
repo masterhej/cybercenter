@@ -4,7 +4,10 @@ use super::{Archive, Group, Place, Record, Sample, Scale, inflate_zlib};
 use std::sync::{LazyLock, OnceLock};
 const CRU: &str =
     "https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/crucy.2606161920.v4.10/countries/";
-include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/atlas/climate.inc"));
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/atlas/climate.inc"
+));
 pub(super) const ARCHIVE: Group = Group {
     record: Record::Regional,
     first: 0,

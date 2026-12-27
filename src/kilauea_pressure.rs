@@ -143,7 +143,10 @@ fn archive(place: usize) -> &'static Archive {
         )));
         let bytes = 2 * WINDOWS * BANDS * 2;
         assert_eq!(raw.len(), RECORDS.len() * bytes);
-        let csv = inflate_zlib_str(include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/rms.csv.zlib")));
+        let csv = inflate_zlib_str(include_bytes!(concat!(
+            env!("WORLDDATA_COMPRESSED_DIR"),
+            "/rms.csv.zlib"
+        )));
         let mut rows = csv.lines().skip(1);
         let data = raw
             .chunks_exact(bytes)

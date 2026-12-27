@@ -16,7 +16,10 @@ use crate::{
 pub(crate) const WIDTH: usize = 160;
 pub(crate) const HEIGHT: usize = 100;
 pub(crate) const YEARS: [u16; 2] = [2023, 2024];
-const DATA_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/ocean-lanes.bin.zlib"));
+const DATA_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/ocean-lanes.bin.zlib"
+));
 
 fn lanes() -> &'static [u8] {
     static DATA: OnceLock<Vec<u8>> = OnceLock::new();

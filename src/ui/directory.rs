@@ -104,6 +104,41 @@ fn below(area: Rect, height: u16) -> Rect {
     }
 }
 
+struct DividerPlan {
+    domain_groups: bool,
+    sections: bool,
+    spacer: bool,
+    top_pad: u16,
+}
+
+fn count_dividers(rows: &[Row], domain_groups: bool) -> usize {
+    rows.iter()
+        .enumerate()
+        .filter(|&(i, &item)| {
+            section_title(item, i.checked_sub(1).map(|n| rows[n]), domain_groups).is_some()
+        })
+        .count()
+}
+
+fn divider_plan(rows: &[Row], inner_height: u16, scroll: bool) -> DividerPlan {
+    let count = rows.len();
+    let h = usize::from(inner_height);
+    let domain_dividers = count_dividers(rows, true);
+    let domain_groups = !scroll && domain_dividers > 0 && h > count + domain_dividers;
+    let active = if domain_groups {
+        domain_dividers
+    } else {
+        count_dividers(rows, false)
+    };
+    let sections = !scroll && active > 0 && h > count + active;
+    DividerPlan {
+        domain_groups,
+        sections,
+        spacer: sections && h >= count + active * 2 + 2,
+        top_pad: u16::from(sections && h >= count + active + 3),
+    }
+}
+
 fn draw_list(
     buf: &mut Buffer,
     inner: Rect,
@@ -126,33 +161,8 @@ fn draw_list(
     let start = cursor
         .saturating_sub(usize::from(height / 2))
         .min(count.saturating_sub(usize::from(height)));
-    let domain_dividers = rows
-        .iter()
-        .enumerate()
-        .filter(|&(i, &item)| {
-            section_title(item, i.checked_sub(1).map(|n| rows[n]), true).is_some()
-        })
-        .count();
-    let compact_dividers = rows
-        .iter()
-        .enumerate()
-        .filter(|&(i, &item)| {
-            section_title(item, i.checked_sub(1).map(|n| rows[n]), false).is_some()
-        })
-        .count();
-    let domain_groups = !scroll
-        && domain_dividers > 0
-        && usize::from(inner.height) >= count + domain_dividers + 1;
-    let active_dividers = if domain_groups {
-        domain_dividers
-    } else {
-        compact_dividers
-    };
-    let sections = !scroll
-        && active_dividers > 0
-        && usize::from(inner.height) >= count + active_dividers + 1;
-    let spacer = sections && usize::from(inner.height) >= count + active_dividers * 2 + 2;
-    let mut y = u16::from(sections && usize::from(inner.height) >= count + active_dividers + 3);
+    let layout = divider_plan(rows, inner.height, scroll);
+    let mut y = layout.top_pad;
     for (i, &item) in rows
         .iter()
         .enumerate()
@@ -160,10 +170,10 @@ fn draw_list(
         .take(usize::from(height))
     {
         let prev = i.checked_sub(1).map(|n| rows[n]);
-        if sections && let Some(title) = section_title(item, prev, domain_groups) {
-            if spacer && y > 0 {
-                y += 1;
-            }
+        if layout.sections
+            && let Some(title) = section_title(item, prev, layout.domain_groups)
+        {
+            y += u16::from(layout.spacer && y > 0);
             if y >= height {
                 break;
             }
@@ -187,13 +197,11 @@ fn draw_list(
 
 fn section_title(item: Row, prev: Option<Row>, domain_groups: bool) -> Option<&'static str> {
     match (item, prev) {
-        (Row::Topic(t), Some(Row::Desks)) => {
-            Some(if domain_groups {
-                t.domain_meta().short
-            } else {
-                "TOPICS"
-            })
-        }
+        (Row::Topic(t), Some(Row::Desks)) => Some(if domain_groups {
+            t.domain_meta().short
+        } else {
+            "TOPICS"
+        }),
         (Row::Topic(t), Some(Row::Topic(p)))
             if domain_groups && t.domain_meta().id != p.domain_meta().id =>
         {
@@ -508,9 +516,9 @@ fn describe(kind: Kind) -> (String, String) {
         .map(|g| g.label())
         .collect::<Vec<_>>()
         .join(" / ");
-    let prov = kind.provider_meta().map_or_else(String::new, |p| {
-        format!("\n{} ({})", p.name, p.license)
-    });
+    let prov = kind
+        .provider_meta()
+        .map_or_else(String::new, |p| format!("\n{} ({})", p.name, p.license));
     (
         kind.title().into(),
         format!(

@@ -19,7 +19,10 @@ use std::sync::OnceLock;
 pub(crate) const URL: &str = "https://geodesy.unr.edu/";
 const TAG: u16 = 1013;
 const DAILY: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/daily.csv.zlib"));
-const COASTS: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/cascadia-coasts.txt.zlib"));
+const COASTS: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/cascadia-coasts.txt.zlib"
+));
 const DAYS: usize = 107;
 const EXAMPLE: usize = 82;
 const WEST: f32 = -125.25;
@@ -104,7 +107,10 @@ macro_rules! regions {
         ];
     }
 }
-include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/cascadia_gps/regions.in"));
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/cascadia_gps/regions.in"
+));
 
 #[derive(Clone, Copy)]
 struct Fix {

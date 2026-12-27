@@ -27,8 +27,14 @@ const DAYS: usize = 365;
 const ANCHOR: usize = 182;
 const MONTHS: [usize; 12] = [0, 31, 61, 92, 123, 151, 182, 212, 243, 273, 304, 335];
 const N: usize = 96;
-const DEM: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/sierra-3dep-96.i16le.zlib"));
-const ARCHIVE: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/sierra-snotel-daily.csv.zlib"));
+const DEM: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/sierra-3dep-96.i16le.zlib"
+));
+const ARCHIVE: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/sierra-snotel-daily.csv.zlib"
+));
 const COUNT: usize = 4;
 type Pt = (f32, f32);
 type World = (f32, f32, f32);
@@ -50,7 +56,10 @@ struct Area {
     sites: [Site; COUNT],
 }
 
-include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/sierra_snow/stations.rs"));
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/sierra_snow/stations.rs"
+));
 
 type Measure = [Option<f32>; 2];
 type Archive = [[[Measure; DAYS]; 2]; COUNT];

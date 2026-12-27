@@ -86,7 +86,10 @@ fn parse_ring(s: &str) -> Vec<Point> {
 fn archive() -> &'static Archive {
     static A: OnceLock<Archive> = OnceLock::new();
     A.get_or_init(|| {
-        let bytes = crate::asset_codec::inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/hunga_lightning/grid.z")));
+        let bytes = crate::asset_codec::inflate_zlib(include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/hunga_lightning/grid.z"
+        )));
         assert_eq!(bytes.len(), N * G * G * 4);
         let grids: Vec<u16> = bytes
             .as_chunks::<2>()

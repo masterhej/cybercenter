@@ -1,4 +1,4 @@
-//! Nominal station coordinates from NOAA. See providers/fixtures/coastal.
+//! Nominal station coordinates from NOAA. See worlddata/fixtures/coastal.
 use crate::places::Place;
 
 macro_rules! replay {

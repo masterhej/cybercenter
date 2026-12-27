@@ -3,7 +3,10 @@
 use super::*;
 use std::sync::OnceLock;
 
-const LAND: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/harbor-coast.txt.zlib"));
+const LAND: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/harbor-coast.txt.zlib"
+));
 type Point = (f32, f32);
 
 pub(super) struct Basin {

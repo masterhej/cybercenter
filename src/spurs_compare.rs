@@ -16,7 +16,10 @@ use ratatui::{buffer::Buffer, layout::Rect, style::Style};
 use std::{io::Read, sync::OnceLock};
 
 pub(crate) const SOURCE: &str = "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/noaa_sla_dt.html";
-const Z: &[u8] = include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/drifters/spurs-grid.zlib"));
+const Z: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/drifters/spurs-grid.zlib"
+));
 const DAYS: usize = 14;
 const W: usize = 40;
 const H: usize = 32;

@@ -3,7 +3,10 @@ use std::{io::Read, sync::OnceLock};
 
 pub(crate) const W: usize = 384;
 pub(crate) const H: usize = 240;
-const DATA: &[u8] = include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/rimfax/sol-00909.rf09"));
+const DATA: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/rimfax/sol-00909.rf09"
+));
 const HEADER: [u8; 8] = [b'R', b'F', b'0', b'9', 0x80, 0x01, 0xf0, 0x00];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

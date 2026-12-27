@@ -1656,19 +1656,31 @@ fn archived(place: &crate::places::Place) -> Option<(CoastalReport, u64)> {
         (
             CoastalDatum::Chart,
             &NORWAY,
-            include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/coastal/norway.json.zlib")).as_slice(),
+            include_bytes!(concat!(
+                env!("WORLDDATA_FIXTURES_DIR"),
+                "/coastal/norway.json.zlib"
+            ))
+            .as_slice(),
         )
     } else if place.id.starts_with("AU-") {
         (
             CoastalDatum::Lat,
             &QUEENSLAND,
-            include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/coastal/queensland.json.zlib")).as_slice(),
+            include_bytes!(concat!(
+                env!("WORLDDATA_FIXTURES_DIR"),
+                "/coastal/queensland.json.zlib"
+            ))
+            .as_slice(),
         )
     } else {
         (
             CoastalDatum::Mllw,
             &NOAA,
-            include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/coastal/levels.json.zlib")).as_slice(),
+            include_bytes!(concat!(
+                env!("WORLDDATA_FIXTURES_DIR"),
+                "/coastal/levels.json.zlib"
+            ))
+            .as_slice(),
         )
     };
     let archive = cache

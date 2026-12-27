@@ -75,8 +75,12 @@ struct Basin {
 }
 
 fn archive(k: usize) -> &'static Basin {
-    const CALENDAR: &str = include_str!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/gravis/calendar.csv"));
-    const BYTES: &[u8] = include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/gravis/basins.z"));
+    const CALENDAR: &str = include_str!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/gravis/calendar.csv"
+    ));
+    const BYTES: &[u8] =
+        include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/gravis/basins.z"));
     static DATA: [OnceLock<Basin>; PLACES.len()] = [const { OnceLock::new() }; PLACES.len()];
     DATA[k].get_or_init(|| {
         let raw = crate::asset_codec::inflate_zlib_str(&BYTES[RANGES[k].clone()]);

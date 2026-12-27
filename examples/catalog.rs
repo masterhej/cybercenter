@@ -122,7 +122,7 @@ fn place_table(out: &mut String, k: Kind) {
     writeln!(out, "\n## {}\n\n{}\n", k.title(), k.description()).unwrap();
     writeln!(out,
         "**{access} · {} choices** · `kind = \"{key}\"` · `{} = \"{}\"`\n\n\
-         [Source notes and rebuild instructions](../src/providers/fixtures/{}/README.md) · [Index](#places)\n",
+         [Source notes and rebuild instructions](../../worlddata/fixtures/{}/README.md) · [Index](#places)\n",
         sites.len(), places::setting(k), sites[0].id, fixture(k)).unwrap();
     // Refer to shared endpoints once. Many networks publish hundreds
     // of stations in one file, often with identical coverage.
@@ -279,7 +279,7 @@ fn place_directory_and_fixture_links_match_the_registry() {
         include_str!("../docs/places.md").replace("\r\n", "\n") == place_directory(),
         "Run cargo run --quiet --example catalog -- --write to update docs/places.md"
     );
-    let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/providers/fixtures");
+    let root = Path::new(env!("WORLDDATA_FIXTURES_DIR"));
     for kind in instruments() {
         assert!(
             root.join(fixture(kind)).join("README.md").is_file(),

@@ -20,10 +20,9 @@ pub const HOME_KINDS: &[Kind] = &[
 pub const MAX_DASHBOARD_WIDGETS: usize = PANELS.len().next_power_of_two();
 pub const MAX_SAVED_DESKS: usize = 99;
 pub use worlddata_model::config::{
-    COASTAL_DEFAULT_STATION, City, RELEASE_DEFAULT_REPOS, RELEASE_MAX_REPOS,
-    RIVER_DEFAULT_STATION, WAVE_DEFAULT_STATION, npm_release_name, pypi_release_name,
-    release_repositories, status_targets, valid_release_repo, valid_release_target,
-    valid_wave_station,
+    COASTAL_DEFAULT_STATION, City, RELEASE_DEFAULT_REPOS, RELEASE_MAX_REPOS, RIVER_DEFAULT_STATION,
+    WAVE_DEFAULT_STATION, npm_release_name, pypi_release_name, release_repositories,
+    status_targets, valid_release_repo, valid_release_target, valid_wave_station,
 };
 
 pub(crate) fn valid_river_station(id: &str) -> bool {

@@ -170,7 +170,10 @@ fn paint(
 fn land(fb: &mut PixelFb, pal: Palette) {
     use std::sync::LazyLock;
     static DATA: LazyLock<Vec<u8>> = LazyLock::new(|| {
-        crate::asset_codec::inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_ASSETS_DIR"), "/locator-land.z")))
+        crate::asset_codec::inflate_zlib(include_bytes!(concat!(
+            env!("WORLDDATA_ASSETS_DIR"),
+            "/locator-land.z"
+        )))
     });
     let dims = size(fb);
     let mut bytes = DATA.as_slice();

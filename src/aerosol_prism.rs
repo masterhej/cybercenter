@@ -22,7 +22,10 @@ const BANDS: [u16; 5] = [440, 500, 675, 870, 1020];
 type Ink = [u8; 3];
 type Pt = (f32, f32);
 type World = (f32, f32, f32);
-const CSV: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/direct-sun.csv.zlib"));
+const CSV: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/direct-sun.csv.zlib"
+));
 const HOURS: u32 = 14;
 const SPAN: u32 = HOURS * 3600;
 

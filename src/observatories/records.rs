@@ -44,9 +44,18 @@ impl Group {
         super::keys("Step", item, "View", "Peak", Some("Zoom"))
     }
 }
-include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/records.inc"));
-include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/atlas.inc"));
-include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/horizon.inc"));
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/observations/records.inc"
+));
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/observations/atlas.inc"
+));
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/observations/horizon.inc"
+));
 
 #[derive(Deserialize, PartialEq, Default)]
 enum Shape {
@@ -172,15 +181,24 @@ impl Book {
 }
 
 static BOOK: Book = Book::new(
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/records.z")),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/observations/records.z"
+    )),
     OFFSETS,
 );
 static ATLAS_BOOK: Book = Book::new(
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/atlas.z")),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/observations/atlas.z"
+    )),
     ATLAS_OFFSETS,
 );
 static HORIZON_BOOK: Book = Book::new(
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/horizon.z")),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/observations/horizon.z"
+    )),
     HORIZON_OFFSETS,
 );
 

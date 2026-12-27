@@ -10,6 +10,7 @@ import csv
 import html
 import io
 import json
+import os
 import re
 import sys
 from collections import defaultdict
@@ -17,6 +18,8 @@ from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+WORLDDATA = Path(os.environ.get("WORLDDATA_ROOT", ROOT.parent / "worlddata"))
+FIXTURES = WORLDDATA / "fixtures"
 DOCS = ROOT / "docs"
 SURVEY = DOCS / "feed-survey.csv"
 FIELDS = ("Topic", "Reference", "Host", "Source URL", "Listed in", "Channels",
@@ -87,7 +90,7 @@ def render(catalog):
     locations = place_index(catalog)
     review = named_links(DOCS / "source-decisions.md")
     guide = named_links(DOCS / "location-sources.md")
-    atlas = ROOT / "src/providers/fixtures/atlas"
+    atlas = FIXTURES / "atlas"
     guide.update(named_links(DOCS / "global-atlas.md"))
     guide.update(named_links(DOCS / "country-climate.md"))
     guide.update(named_links(atlas / "README.md"))
@@ -97,7 +100,7 @@ def render(catalog):
             if link.startswith("https://data.worldbank.org/indicator/"):
                 guide[link] = ("World Development Indicators", name)
     notes = set(guide)
-    for readme in (ROOT / "src/providers/fixtures").glob("*/README.md"):
+    for readme in FIXTURES.glob("*/README.md"):
         text = readme.read_text(encoding="utf-8")
         notes.update(html.unescape(u) for u in re.findall(r'https://[^\s)>\x60"\]]+', text))
     records = []

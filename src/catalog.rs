@@ -909,10 +909,7 @@ pub fn logical() -> &'static [Kind] {
 }
 
 /// Ordered channels according to WorldData's multi-axis catalog (`SortMode` + `Facet`).
-pub fn ordered(
-    mode: worlddata_catalog::SortMode,
-    facet: worlddata_catalog::Facet,
-) -> Vec<Kind> {
+pub fn ordered(mode: worlddata_catalog::SortMode, facet: worlddata_catalog::Facet) -> Vec<Kind> {
     worlddata_catalog::ordered_channels(mode, facet, false)
         .into_iter()
         .filter_map(|meta| Kind::from_key(meta.key))
@@ -941,7 +938,8 @@ impl Kind {
     }
 
     pub fn domain_meta(self) -> Option<&'static worlddata_catalog::DomainMeta> {
-        self.metadata().map(worlddata_catalog::ChannelMeta::domain_meta)
+        self.metadata()
+            .map(worlddata_catalog::ChannelMeta::domain_meta)
     }
 
     pub fn collections(self) -> &'static [Collection] {

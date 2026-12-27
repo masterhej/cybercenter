@@ -18,8 +18,12 @@ type Ink = [u8; 3];
 const WIDTH: usize = 2880;
 const HEIGHT: usize = WIDTH / 2;
 const CENTER: Point = (0.253, 0.456);
-static LAND: LazyLock<Vec<u8>> =
-    LazyLock::new(|| inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/atlas/borders.z"))));
+static LAND: LazyLock<Vec<u8>> = LazyLock::new(|| {
+    inflate_zlib(include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/atlas/borders.z"
+    )))
+});
 
 pub(super) fn color(k: Inks, t: f32) -> Ink {
     let ramp = [

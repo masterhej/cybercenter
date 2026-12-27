@@ -76,7 +76,10 @@ const fn radar(
     .aliases(ascii)
     .coords(lat, lon)
 }
-include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/migration_radar/sites.rs"));
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/migration_radar/sites.rs"
+));
 
 const XL: f32 = 0.568;
 const XR: f32 = 0.963;
@@ -97,8 +100,14 @@ struct Asset {
 fn asset() -> &'static Asset {
     static A0: OnceLock<Asset> = OnceLock::new();
     A0.get_or_init(|| {
-        let data = crate::asset_codec::inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/migration_radar/observations.z")));
-        let dem = crate::asset_codec::inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/migration_radar/relief.z")));
+        let data = crate::asset_codec::inflate_zlib(include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/migration_radar/observations.z"
+        )));
+        let dem = crate::asset_codec::inflate_zlib(include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/migration_radar/relief.z"
+        )));
         assert_eq!(data.len(), 2 * PLACES.len() * T * (2 + 6 * A));
         assert_eq!(
             dem.len(),

@@ -89,12 +89,30 @@ pub(crate) const PLACES: &[Place] = &[
     .aliases("St Clair Saint Clair Detroit Windsor Michigan Ontario"),
 ];
 const MAPS: [&[u8]; PLACES.len()] = [
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/superior_ice/superior.z")),
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/superior_ice/michigan.z")),
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/superior_ice/huron.z")),
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/superior_ice/erie.z")),
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/superior_ice/ontario.z")),
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/superior_ice/st-clair.z")),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/superior_ice/superior.z"
+    )),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/superior_ice/michigan.z"
+    )),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/superior_ice/huron.z"
+    )),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/superior_ice/erie.z"
+    )),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/superior_ice/ontario.z"
+    )),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/superior_ice/st-clair.z"
+    )),
 ];
 const TAG: u16 = Ctrl::TAG;
 const DAYS: usize = 28;

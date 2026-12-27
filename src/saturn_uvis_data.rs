@@ -1,7 +1,10 @@
 //! Lossless subset of the Cassini UVIS 2008 day 111 solar ingress.
 use std::sync::OnceLock;
 
-const DATA_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/2008-111-ingress.cuv.zlib"));
+const DATA_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/2008-111-ingress.cuv.zlib"
+));
 
 fn data() -> &'static [u8] {
     static DATA: OnceLock<Vec<u8>> = OnceLock::new();

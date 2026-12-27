@@ -103,7 +103,10 @@ fn archive() -> &'static Archive {
             bins[i / 3][i % 3] = std::array::from_fn(|_| c.next().unwrap().parse().unwrap());
             assert!(c.next().is_none());
         }
-        let decoded = crate::asset_codec::inflate_zlib_str(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/collision/examples.z")));
+        let decoded = crate::asset_codec::inflate_zlib_str(include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/collision/examples.z"
+        )));
         let mut examples = vec![None; 4 * 3 * N * 3];
         for line in decoded.lines() {
             let c: Vec<_> = line.split(',').collect();

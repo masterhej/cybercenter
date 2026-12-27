@@ -292,6 +292,7 @@ Atlas Explorer,WDI,databank.worldbank.org,https://databank.worldbank.org/data/do
 Atlas Explorer,country list,download.geonames.org,https://download.geonames.org/export/dump/countryInfo.txt,Source notes,,0,0,0
 Atlas Explorer,first-level regions,download.geonames.org,https://download.geonames.org/export/dump/admin1CodesASCII.txt,Source notes,,0,0,0
 Atlas Explorer,GeoNames cities15000,download.geonames.org,https://download.geonames.org/export/dump/cities15000.zip,Source notes,,0,0,0
+Atlas Explorer,Eurostat,ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/,Source review,,0,0,0
 Atlas Explorer,Eurostat,ec.europa.eu,https://ec.europa.eu/eurostat/web/main/help/copyright-notice,Source notes,,0,0,0
 Atlas Explorer,municipal recycling,ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/sdg_11_60/default/table?lang=en,Source notes,,0,0,0
 Atlas Explorer,event records,gwosc.org,https://gwosc.org/eventapi/json/GWTC-1-confident/,Source notes,,0,0,0
@@ -302,8 +303,7 @@ Atlas Explorer,IANA,www.iana.org,https://www.iana.org/time-zones,Source notes / 
 Atlas Explorer,NIST Handbook,www.nist.gov,https://www.nist.gov/pml/handbook-basic-atomic-spectroscopic-data,Source notes / Source review,,0,0,0
 Atlas Explorer,Pink Sheet,www.worldbank.org,https://www.worldbank.org/en/research/commodity-markets,Source review,,0,0,0
 Atlas Horizons,Dussaillant et al. 2025,doi.org,https://doi.org/10.5194/essd-17-1977-2025,Source notes,,0,0,0
-Atlas Horizons,Eurostat,ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/,Source review,,0,0,0
-Atlas Horizons,gov_10a_exp,ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en,Source notes,,0,0,0
+Atlas Horizons,Eurostat gov_10a_exp,ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/gov_10a_exp/default/table?lang=en,Source notes / Source review,,0,0,0
 Atlas Horizons,NOAA NCEI OHC,www.ncei.noaa.gov,https://www.ncei.noaa.gov/products/ocean-heat-salt-sea-level,Source notes / Source review,,0,0,0
 Atlas Horizons,NOAA Snow CDR,www.ncei.noaa.gov,https://www.ncei.noaa.gov/products/climate-data-records/snow-cover-extent,Source notes / Source review,,0,0,0
 Atlas Horizons,PAGES2k,www.ncei.noaa.gov,https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=noaa-recon-26872,Source notes / Source review,,0,0,0
@@ -3325,7 +3325,7 @@ Heat & sea level,Global analyses (Global) / HadCRUT5 interval (Global) / Land an
 Heat & sea level,Global (Earth) / Northern Hemisphere (Earth) / Southern Hemisphere (Earth),www.metoffice.gov.uk,https://www.metoffice.gov.uk/hadobs/hadcrut5/,Places / Source notes,TEMPERATURE RECORD,0,3,0
 Heat & sea level / Land & resources,COUNTRY CLIMATE (292 selections),crudata.uea.ac.uk,https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/crucy.2606161920.v4.10/countries/,Places / Source notes,COUNTRY CLIMATE,0,292,0
 Homes & utilities,HOME HEATING (37 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/sdg_07_60/default/table?lang=en,Places / Source notes,HOME HEATING,0,37,0
-Homes & utilities,HOUSING SPACE (38 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho05a/default/table?lang=en,Places / Source notes,HOUSING SPACE,0,38,0
+Homes & utilities,HOUSING SPACE (38 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho05a/default/table?lang=en,Places / Source notes / Source review,HOUSING SPACE,0,38,0
 Homes & utilities / Income & banking,BANK ACCESS (194 selections),data.worldbank.org,https://data.worldbank.org/indicator/FB.CBK.BRCH.P5,Places / Source notes,BANK ACCESS,0,194,0
 Homes & utilities / Materials & fuel,MATERIAL CYCLES (32 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/sdg_12_41/default/table?lang=en,Places / Source notes,MATERIAL CYCLES,0,32,0
 Ice cores and ozone,Barnola et al. 1991,doi.org,https://doi.org/10.3402/tellusb.v43i2.15249,Survey / Source notes,,0,0,0
@@ -3371,7 +3371,7 @@ Ice cores and ozone,WAIS Divide WD2014,www.ncei.noaa.gov,https://www.ncei.noaa.g
 Ice cores and ozone / Water and transport,100 m files / GML archive,gml.noaa.gov,https://gml.noaa.gov/aftp/data/ozwv/Ozonesonde/,Survey,,0,0,0
 Income & banking,INCOME SHARES (171 selections),data.worldbank.org,https://data.worldbank.org/indicator/SI.POV.GINI,Places / Source notes,INCOME SHARES,0,171,0
 Income & banking,PRICE LEVELS & PPP (213 selections),data.worldbank.org,https://data.worldbank.org/indicator/PA.NUS.GDP.PLI,Places,PRICE LEVELS & PPP,0,213,0
-Income & banking,CONSUMER PRICES (38 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table?lang=en,Places / Source notes,CONSUMER PRICES,0,38,0
+Income & banking,CONSUMER PRICES (38 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table?lang=en,Places / Source notes / Source review,CONSUMER PRICES,0,38,0
 Income & banking / Markets,INCOME & RESERVES (207 selections),data.worldbank.org,https://data.worldbank.org/indicator/NY.GNP.PCAP.CD,Places / Source notes,INCOME & RESERVES,0,207,0
 International tides,rolling seven-day file,apps.des.qld.gov.au,https://apps.des.qld.gov.au/data-sets/storm-tides/tide-7dayopdata.csv,Survey / Source notes,,0,0,0
 International tides,Environment Agency tide gauge API,environment.data.gov.uk,https://environment.data.gov.uk/flood-monitoring/doc/tidegauge,Survey / Source review,,0,0,0
@@ -3459,7 +3459,7 @@ Locks and canals,Great Lakes datums,www.tidesandcurrents.noaa.gov,https://www.ti
 Locks and canals,USGS National Hydrography Dataset,www.usgs.gov,https://www.usgs.gov/national-hydrography/national-hydrography-dataset,Survey,,0,0,0
 Locks and canals / River and lake gauges / Water and transport,France Hub'Eau Hydrométrie / Hub'Eau hydrometry / Service Central Vigicrues and PHyC producers,www.data.gouv.fr,https://www.data.gouv.fr/dataservices/hubeau-hydrometrie,Survey / Source notes,,0,0,0
 Materials & fuel,RESOURCE RENTS (214 selections),data.worldbank.org,https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS,Places / Source notes,RESOURCE RENTS,0,214,0
-Materials & fuel,GREEN ECONOMY (31 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/env_ac_egss1/default/table?lang=en,Places / Source notes,GREEN ECONOMY,0,31,0
+Materials & fuel,GREEN ECONOMY (31 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/env_ac_egss1/default/table?lang=en,Places / Source notes / Source review,GREEN ECONOMY,0,31,0
 Materials & fuel / Trade & traffic,GOODS TRADE (195 selections),data.worldbank.org,https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN,Places / Source notes,GOODS TRADE,0,195,0
 Obtain and read the database,country file format,crudata.uea.ac.uk,https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/crucy.2606161920.v4.10/Read_Me_CRU_CY.txt,Source notes,,0,0,0
 Ocean climate & life,ALOHA / 150 m (Hawaii / Pacific) / ALOHA / 200 m (Hawaii / Pacific) / ALOHA / 300 m (Hawaii / Pacific) / ALOHA / 500 m (Hawaii / Pacific),doi.org,https://doi.org/10.26008/1912/bco-dmo.737393.4,Places / Source notes / Source review,SINKING PARTICLES,0,4,0
@@ -5885,7 +5885,7 @@ Weather stations,Seattle Tacoma Airport (WA / US),www.ncei.noaa.gov,https://www.
 "Weather, climate and wildlife","provincial bulletin, p. 84",www2.gov.bc.ca,https://www2.gov.bc.ca/assets/gov/environment/air-land-water/water/river-forecast/2022.pdf#page=84,Source review,,0,0,0
 What the map represents,Natural Earth geography,www.naturalearthdata.com,https://www.naturalearthdata.com/downloads/50m-physical-vectors/,Source notes,,0,0,0
 What the records measure,grid cells assigned to Malta and Italy,crudata.uea.ac.uk,https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/crucy.2606161920.v4.10/Read_Me_CRU_CY_Updated_Country_Definitions.txt,Source notes,,0,0,0
-Work & education,CULTURAL WORK (35 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/cult_emp_sex/default/table?lang=en,Places / Source notes,CULTURAL WORK,0,35,0
+Work & education,CULTURAL WORK (35 selections),ec.europa.eu,https://ec.europa.eu/eurostat/databrowser/view/cult_emp_sex/default/table?lang=en,Places / Source notes / Source review,CULTURAL WORK,0,35,0
 World Development Indicators,Access to clean fuels and technologies for cooking  (% of population),data.worldbank.org,https://data.worldbank.org/indicator/EG.CFT.ACCS.ZS,Source notes,,0,0,0
 World Development Indicators,Access to electricity (% of population),data.worldbank.org,https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS,Source notes,,0,0,0
 World Development Indicators,Account ownership at a financial institution or with a mobile-money-service provider (% of population ages 15+),data.worldbank.org,https://data.worldbank.org/indicator/FX.OWN.TOTL.ZS,Source notes,,0,0,0

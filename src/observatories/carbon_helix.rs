@@ -51,7 +51,10 @@ macro_rules! stations {
         const CODE: [&str; PLACES.len()] = [$($code,)+];
     };
 }
-include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/carbon_helix/stations.in"));
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/carbon_helix/stations.in"
+));
 
 static RAW: std::sync::LazyLock<Vec<u8>> =
     archive_bytes!("carbon_helix/months.bin", PLACES.len() * N * 2);

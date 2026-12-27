@@ -3,20 +3,41 @@ use std::{io::Read, sync::OnceLock};
 
 const MAPS: [[&[u8]; 2]; 3] = [
     [
-        include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_ice/N-20230501.pice")),
-        include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_ice/S-20230501.pice")),
+        include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/polar_ice/N-20230501.pice"
+        )),
+        include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/polar_ice/S-20230501.pice"
+        )),
     ],
     [
-        include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_ice/N-20120916.pice")),
-        include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_ice/S-20120916.pice")),
+        include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/polar_ice/N-20120916.pice"
+        )),
+        include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/polar_ice/S-20120916.pice"
+        )),
     ],
     [
-        include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_ice/N-20230916.pice")),
-        include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_ice/S-20230916.pice")),
+        include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/polar_ice/N-20230916.pice"
+        )),
+        include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/polar_ice/S-20230916.pice"
+        )),
     ],
 ];
 pub(crate) const DATES: [&str; 3] = ["2023-05-01", "2012-09-16", "2023-09-16"];
-const SERIES_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/paired-extent.csv.zlib"));
+const SERIES_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/paired-extent.csv.zlib"
+));
 
 fn series_csv() -> &'static str {
     static SERIES: OnceLock<String> = OnceLock::new();

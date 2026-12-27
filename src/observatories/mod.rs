@@ -31,7 +31,12 @@ pub(crate) struct Instrument {
 // assets (.z) are included directly without a second compression pass.
 macro_rules! packed {
     ($path:literal) => {
-        include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/", $path, ".zlib"))
+        include_bytes!(concat!(
+            env!("WORLDDATA_COMPRESSED_DIR"),
+            "/",
+            $path,
+            ".zlib"
+        ))
     };
 }
 

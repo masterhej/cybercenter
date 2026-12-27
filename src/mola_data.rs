@@ -2,8 +2,14 @@
 //! Rows run north-to-south; longitudes are east-positive; elevations are metres relative to the Mars areoid.
 use std::sync::{Arc, OnceLock};
 
-const OLYMPUS_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/olympus.mola.zlib"));
-const HEBES_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/hebes.mola.zlib"));
+const OLYMPUS_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/olympus.mola.zlib"
+));
+const HEBES_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/hebes.mola.zlib"
+));
 const HEADER: usize = 13;
 pub const PPD: f64 = 16.0;
 pub const MARS_RADIUS_KM: f64 = 3396.0;

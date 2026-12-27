@@ -100,7 +100,10 @@ fn decimate_coasts(min_step_deg: f64) -> Vec<CoastRing> {
         .collect()
 }
 
-const COASTLINES_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/coastlines.txt.zlib"));
+const COASTLINES_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/coastlines.txt.zlib"
+));
 
 pub(crate) fn coasts() -> &'static [CoastRing] {
     static COASTS: OnceLock<Vec<CoastRing>> = OnceLock::new();

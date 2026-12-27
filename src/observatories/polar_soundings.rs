@@ -134,14 +134,38 @@ type P = (f32, f32);
 type Ink = [u8; 3];
 const STATIONS: [&str; PLACES.len()] = ["spo", "sum", "hih", "bld", "smo", "thd", "suv", "hva"];
 const PACKED: [&[u8]; PLACES.len()] = [
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_soundings/profiles.z")),
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_soundings/sum.z")),
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_soundings/hih.z")),
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_soundings/bld.z")),
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_soundings/smo.z")),
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_soundings/thd.z")),
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_soundings/suv.z")),
-    include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_soundings/hva.z")),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/polar_soundings/profiles.z"
+    )),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/polar_soundings/sum.z"
+    )),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/polar_soundings/hih.z"
+    )),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/polar_soundings/bld.z"
+    )),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/polar_soundings/smo.z"
+    )),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/polar_soundings/thd.z"
+    )),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/polar_soundings/suv.z"
+    )),
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/polar_soundings/hva.z"
+    )),
 ];
 
 fn data(site: usize) -> &'static [u8] {
@@ -183,9 +207,12 @@ fn flights(site: usize) -> &'static [Flight] {
                 .collect();
         }
         let mut selected = Vec::new();
-        for line in include_str!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/polar_soundings/regional.csv"))
-            .lines()
-            .skip(1)
+        for line in include_str!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/polar_soundings/regional.csv"
+        ))
+        .lines()
+        .skip(1)
         {
             let mut row = line.split(',');
             if row.next() != Some(STATIONS[site]) {

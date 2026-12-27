@@ -46,9 +46,18 @@ macro_rules! reef {
         .aliases($aliases)
     };
 }
-pub(crate) const PLACES: &[Place] = include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/rd6_rebuilt/reefs.in"));
-const OFFSETS: &[usize] = include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/rd6_rebuilt/reef-offsets.in"));
-const PACKED: &[u8] = include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/rd6_rebuilt/reefs.z"));
+pub(crate) const PLACES: &[Place] = include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/rd6_rebuilt/reefs.in"
+));
+const OFFSETS: &[usize] = include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/rd6_rebuilt/reef-offsets.in"
+));
+const PACKED: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/rd6_rebuilt/reefs.z"
+));
 const SLOTS: usize = 366;
 const AUG15: usize = 227;
 const HISTORY: usize = 84;
@@ -535,7 +544,10 @@ mod tests {
     use sgp4::chrono::{Datelike, NaiveDate};
     #[test]
     fn puerto_rico_handoff_matches_every_calendar_slot_and_unit() {
-        let csv = include_str!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/rd6_rebuilt/coral_thermal_memory.csv"));
+        let csv = include_str!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/rd6_rebuilt/coral_thermal_memory.csv"
+        ));
         assert_eq!(csv.lines().count(), 732);
         for line in csv.lines().skip(1) {
             let (ymd, values) = line.split_once(',').unwrap();

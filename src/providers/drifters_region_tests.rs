@@ -1,6 +1,7 @@
 use crate::places::distance_km;
-use crate::providers::drifters::{DrifterArray, DrifterTrack, Fix, parse_sbd_csv, reference_atlantic_2012, regions::*};
-use std::sync::Arc;
+use crate::providers::drifters::{
+    DrifterArray, DrifterTrack, Fix, parse_sbd_csv, reference_atlantic_2012, regions::*,
+};
 use crate::{
     config::{Config, Widget},
     credentials::Credentials,
@@ -9,6 +10,7 @@ use crate::{
     scenes::Kind,
 };
 use std::collections::HashSet;
+use std::sync::Arc;
 
 const CAPTURE_START_UTC: u64 = 1_797_786_000;
 const CAPTURE_END_UTC: u64 = 1_797_850_800;

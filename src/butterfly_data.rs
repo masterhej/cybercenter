@@ -1,7 +1,10 @@
 //! Facts-only replay of NASA Marshall's published Carrington rotation table.
 use std::sync::OnceLock;
 
-const SOURCE_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/solar-butterfly.cbf.zlib"));
+const SOURCE_ZLIB: &[u8] = include_bytes!(concat!(
+    env!("WORLDDATA_COMPRESSED_DIR"),
+    "/solar-butterfly.cbf.zlib"
+));
 
 fn source() -> &'static [u8] {
     static SOURCE: OnceLock<Vec<u8>> = OnceLock::new();

@@ -182,7 +182,10 @@ fn window(csv: &str, id: &str, label: &'static str) -> Capture {
 fn replays() -> &'static [[Capture; 2]] {
     static WINDOWS: OnceLock<Vec<[Capture; 2]>> = OnceLock::new();
     WINDOWS.get_or_init(|| {
-        let csv = inflate_zlib_str(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/wave_spectrum/replays.csv.zlib")));
+        let csv = inflate_zlib_str(include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/wave_spectrum/replays.csv.zlib"
+        )));
         let mut windows = csv.split('@').skip(1);
         let pairs = crate::wave_spectrum::PLACES[1..]
             .iter()

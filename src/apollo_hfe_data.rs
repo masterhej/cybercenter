@@ -1,7 +1,10 @@
 //! NASA PDS Apollo heat-flow probe 1 temperatures, aggregated by UTC date.
 use std::sync::OnceLock;
 
-const SOURCE: &str = include_str!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/apollo_hfe/daily-probe-1-1973.csv"));
+const SOURCE: &str = include_str!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/apollo_hfe/daily-probe-1-1973.csv"
+));
 pub(crate) const DAYS: usize = 60;
 pub(crate) const DEPTH_CM: [[u16; 4]; 2] = [[35, 84, 91, 139], [130, 177, 185, 233]];
 

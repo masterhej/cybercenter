@@ -266,7 +266,10 @@ fn gatun() -> &'static Replay {
                 item
             })
             .collect();
-        let relief = crate::asset_codec::inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/gatun_replay/relief.z")));
+        let relief = crate::asset_codec::inflate_zlib(include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/gatun_replay/relief.z"
+        )));
         assert_eq!(relief.len(), 2 * NX * NY);
         Replay {
             place: PLACES[0],
@@ -299,7 +302,10 @@ fn replay(site: usize) -> &'static Replay {
     }
     static CACHE: OnceLock<Vec<Replay>> = OnceLock::new();
     let locks = CACHE.get_or_init(|| {
-        let bytes = crate::asset_codec::inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/gatun_replay/locks.z")));
+        let bytes = crate::asset_codec::inflate_zlib(include_bytes!(concat!(
+            env!("WORLDDATA_FIXTURES_DIR"),
+            "/gatun_replay/locks.z"
+        )));
         let mut data = bytes.as_slice();
         let records = PLACES[1..]
             .iter()
