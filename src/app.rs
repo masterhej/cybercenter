@@ -238,6 +238,10 @@ impl App {
         let resolved = crate::credentials::Credentials::resolve_with(&self.credentials, |name| {
             std::env::var(name).ok()
         });
+        self.feeds.set_policy(
+            self.view.config.feed_profile,
+            self.view.config.endpoints.clone(),
+        );
         self.feeds.configure(&widgets, &resolved);
         self.sync_active_feeds();
         self.snapshots.retain(|key, _| match key.as_str() {

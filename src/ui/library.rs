@@ -453,14 +453,14 @@ fn source_tag(item: Match, lead: Kind) -> String {
     }
 }
 
-fn attribution_block(frame: &mut Frame, body: Rect, y: u16, item: Match) -> u16 {
+fn attribution_block(frame: &mut Frame, body: Rect, y: u16, item: Match, commercial: bool) -> u16 {
     let Match::Channel(k) = item else {
         return 0;
     };
     let Some(meta) = k.metadata().filter(|_| body.height > y + 2) else {
         return 0;
     };
-    let prov = meta.provider_meta();
+    let prov = meta.provider_for(commercial);
     let line = format!(
         "{}  ·  {} ({})",
         meta.domain_meta().label,
@@ -508,7 +508,13 @@ fn details(
         &source_tag(item, lead),
         fg(MUTED),
     );
-    let extra = attribution_block(frame, body, y, item);
+    let extra = attribution_block(
+        frame,
+        body,
+        y,
+        item,
+        state.config.feed_profile.is_commercial(),
+    );
     let used = y + extra + if area.height > 20 { 3 } else { 1 };
     let preview = Rect {
         y: area.y + used,

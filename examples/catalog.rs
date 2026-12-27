@@ -122,7 +122,7 @@ fn place_table(out: &mut String, k: Kind) {
     writeln!(out, "\n## {}\n\n{}\n", k.title(), k.description()).unwrap();
     writeln!(out,
         "**{access} · {} choices** · `kind = \"{key}\"` · `{} = \"{}\"`\n\n\
-         [Source notes and rebuild instructions](../../worlddata/fixtures/{}/README.md) · [Index](#places)\n",
+         [Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/{}/README.md) · [Index](#places)\n",
         sites.len(), places::setting(k), sites[0].id, fixture(k)).unwrap();
     // Refer to shared endpoints once. Many networks publish hundreds
     // of stations in one file, often with identical coverage.

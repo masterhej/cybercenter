@@ -92,6 +92,9 @@ enum Field {
     Symbols,
     Cities,
     Satellites,
+    WeatherEndpoint,
+    AirEndpoint,
+    FlightsEndpoint,
     RefreshStocks,
     RefreshWeather,
     RefreshSatellites,
@@ -1300,6 +1303,14 @@ impl Settings {
                 .unwrap_or_default(),
             Field::AiSource => self.config.top_bar.ai_source.clone(),
             Field::AiCommand => self.config.top_bar.ai_command.clone(),
+            Field::WeatherEndpoint => self.config.endpoints.weather.clone().unwrap_or_default(),
+            Field::AirEndpoint => self
+                .config
+                .endpoints
+                .air_quality
+                .clone()
+                .unwrap_or_default(),
+            Field::FlightsEndpoint => self.config.endpoints.flights.clone().unwrap_or_default(),
             _ => value,
         }
     }
@@ -1396,13 +1407,22 @@ impl Settings {
         Ok(())
     }
     fn apply_scalar_text(&mut self, field: Field, value: &str) -> Result<bool, String> {
-        if self.apply_dashboard_text(field, value)? {
-            return Ok(true);
-        }
-        if self.apply_top_bar_text(field, value)? {
+        if self.apply_dashboard_text(field, value)?
+            || self.apply_top_bar_text(field, value)?
+            || self.apply_endpoint_text(field, value)
+        {
             return Ok(true);
         }
         self.apply_credential_text(field, value)
+    }
+    fn apply_endpoint_text(&mut self, field: Field, value: &str) -> bool {
+        match field {
+            Field::WeatherEndpoint => self.config.endpoints.weather = nonempty(value),
+            Field::AirEndpoint => self.config.endpoints.air_quality = nonempty(value),
+            Field::FlightsEndpoint => self.config.endpoints.flights = nonempty(value),
+            _ => return false,
+        }
+        true
     }
     fn apply_dashboard_text(&mut self, field: Field, value: &str) -> Result<bool, String> {
         match field {
@@ -1672,6 +1692,21 @@ impl Settings {
         for &(field, label, _, slot) in REFRESH_FIELDS {
             add(field, label, slot(&mut refresh).to_string());
         }
+        add(
+            Field::WeatherEndpoint,
+            "Weather URL",
+            endpoint_preview(&self.config.endpoints.weather),
+        );
+        add(
+            Field::AirEndpoint,
+            "Air quality URL",
+            endpoint_preview(&self.config.endpoints.air_quality),
+        );
+        add(
+            Field::FlightsEndpoint,
+            "Flights URL",
+            endpoint_preview(&self.config.endpoints.flights),
+        );
     }
     fn display_rows(&self, add: &mut impl FnMut(Field, &str, String)) {
         add(Field::Fps, "FPS", self.config.fps.to_string());
@@ -2612,6 +2647,13 @@ fn masked(value: &Option<String>) -> String {
         "environment"
     }
     .into()
+}
+fn endpoint_preview(value: &Option<String>) -> String {
+    value
+        .as_deref()
+        .filter(|u| !u.is_empty())
+        .unwrap_or("default")
+        .into()
 }
 fn is_secret(field: Field) -> bool {
     matches!(

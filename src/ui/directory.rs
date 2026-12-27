@@ -417,7 +417,10 @@ fn draw_details(frame: &mut Frame, inner: Rect, state: &ViewState, plan: &Layout
     } else if plan.pane_count == 0 {
         ("Library".into(), "Press / to find an instrument.".into())
     } else {
-        describe(state.widget().kind)
+        describe(
+            state.widget().kind,
+            state.config.feed_profile.is_commercial(),
+        )
     };
     theme::ellipsize(frame.buffer_mut(), row(inner, 0), &details.0, bold(TEXT));
     let text = Paragraph::new(details.1)
@@ -442,7 +445,10 @@ fn describe_row(state: &ViewState, item: Row) -> (String, String) {
         }
         Row::TopicAll(t) => (format!("{} / All", t.label()), list_titles(t.members())),
         Row::Group(_, g) | Row::AlsoIn(_, g) => (g.label().into(), list_titles(g.members())),
-        Row::Member(i) => describe(state.widgets()[i].kind),
+        Row::Member(i) => describe(
+            state.widgets()[i].kind,
+            state.config.feed_profile.is_commercial(),
+        ),
         Row::Home => {
             let home = state
                 .config
@@ -508,7 +514,7 @@ fn saved_desks() -> (String, String) {
     ("Saved desks".into(), "Press R on a collection to save a personal copy. Change its layout and channels independently.".into())
 }
 
-fn describe(kind: Kind) -> (String, String) {
+fn describe(kind: Kind, commercial: bool) -> (String, String) {
     let info = kind.info();
     let route = kind
         .collections()
@@ -516,9 +522,10 @@ fn describe(kind: Kind) -> (String, String) {
         .map(|g| g.label())
         .collect::<Vec<_>>()
         .join(" / ");
-    let prov = kind
-        .provider_meta()
-        .map_or_else(String::new, |p| format!("\n{} ({})", p.name, p.license));
+    let prov = kind.metadata().map_or_else(String::new, |m| {
+        let p = m.provider_for(commercial);
+        format!("\n{} ({})", p.name, p.license)
+    });
     (
         kind.title().into(),
         format!(

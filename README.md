@@ -106,7 +106,7 @@ curl -fLO https://github.com/masterhej/cybercenter/releases/download/v1.18.1/cyb
 
 ### Build from Source (Rust 1.99+, Linux, macOS & Windows)
 
-CyberCenter depends on the sibling [`worlddata`](../worlddata) workspace (`MIT OR Apache-2.0`) at `../worlddata`, which owns the shared catalog manifests, vector map assets, offline scientific/economic fixtures, normalized models, and all 54 live/local data providers:
+CyberCenter pulls its shared catalog manifests, vector map assets, offline scientific/economic fixtures, normalized models, and all 54 live/local data providers directly from [`masterhej/worlddata`](https://github.com/masterhej/worlddata) (`MIT OR Apache-2.0`) via Cargo:
 
 ```bash
 git clone https://github.com/masterhej/cybercenter.git

@@ -193,6 +193,8 @@ pub struct FeedManager {
     dirty_entries: HashSet<String>,
     active_instances: Option<HashSet<String>>,
     provider_selection: HashMap<String, Option<&'static str>>,
+    feed_profile: worlddata_model::FeedProfile,
+    endpoints: worlddata_model::CustomEndpoints,
     cache_dir: Option<PathBuf>,
     cache_writes: u8,
 }
@@ -230,9 +232,22 @@ impl FeedManager {
             dirty_entries: HashSet::new(),
             active_instances: None,
             provider_selection: HashMap::new(),
+            feed_profile: worlddata_model::FeedProfile::Community,
+            endpoints: worlddata_model::CustomEndpoints::default(),
             cache_dir,
             cache_writes: 0,
         }
+    }
+
+    /// Set the active upstream feed profile (Community vs Commercial) and
+    /// operator-configured custom endpoint URLs before `configure()`.
+    pub fn set_policy(
+        &mut self,
+        profile: worlddata_model::FeedProfile,
+        endpoints: worlddata_model::CustomEndpoints,
+    ) {
+        self.feed_profile = profile;
+        self.endpoints = endpoints;
     }
 
     /// Restrict network scheduling to the given visible widget IDs while retaining
@@ -276,9 +291,11 @@ impl FeedManager {
 
     /// Configure only widgets on the currently visible dashboard.
     pub fn configure(&mut self, widgets: &[Widget], credentials: &Credentials) {
+        let profile = self.feed_profile;
+        let endpoints = &self.endpoints;
         let bindings: Vec<_> = widgets
             .iter()
-            .flat_map(|w| bindings_for(w, credentials))
+            .flat_map(|w| bindings_for(w, credentials, profile, endpoints))
             .collect();
         let changed_credentials = self.credentials != *credentials;
         if self.bindings == bindings && !changed_credentials {
@@ -425,7 +442,9 @@ impl FeedManager {
             .iter()
             .find(|w| w.id == binding.instance)
             .expect("active binding has widget");
-        let config = widget.feed_config();
+        let mut config = widget.feed_config();
+        config.feed_profile = self.feed_profile;
+        config.endpoints = self.endpoints.clone();
         let probe = widget.probe.clone();
         let signature = signature(&config, probe.as_ref(), provider);
         let mut entry = FeedEntry {
@@ -855,7 +874,12 @@ fn failure_backoff(failures: u32) -> u64 {
     (30u64.saturating_mul(1u64 << failures.min(7))).min(3600)
 }
 
-fn bindings_for(widget: &Widget, credentials: &Credentials) -> Vec<Binding> {
+fn bindings_for(
+    widget: &Widget,
+    credentials: &Credentials,
+    profile: worlddata_model::FeedProfile,
+    endpoints: &worlddata_model::CustomEndpoints,
+) -> Vec<Binding> {
     let providers: &[&str] = match widget.kind {
         Kind::Globe => &["satellites", "flights", "threats"],
         Kind::Stocks => &["stocks"],
@@ -888,7 +912,9 @@ fn bindings_for(widget: &Widget, credentials: &Credentials) -> Vec<Binding> {
         Kind::Probe => &["probe"],
         other => ext_providers(other),
     };
-    let config = widget.feed_config();
+    let mut config = widget.feed_config();
+    config.feed_profile = profile;
+    config.endpoints = endpoints.clone();
     providers
         .iter()
         .map(|&provider| Binding {
@@ -989,16 +1015,18 @@ fn fetch(agent: &ureq::Agent, job: &Job) -> Result<Acquired, FeedError> {
     match job.provider {
         "stocks" => stocks::fetch(agent, &src_cfg, job.credentials.finnhub_token.as_deref()),
         "satellites" => satellites::fetch(agent, &src_cfg),
-        "flights" => flights::fetch(
+        "flights" => flights::fetch_for(
             agent,
             job.credentials
                 .opensky_client_id
                 .as_deref()
                 .zip(job.credentials.opensky_client_secret.as_deref()),
             job.config.cities.first().map(|city| (city.lat, city.lon)),
+            src_cfg.profile,
+            src_cfg.endpoints.flights.as_deref(),
         ),
         "weather" => weather::fetch(agent, &src_cfg),
-        "radar" => radar::fetch(agent),
+        "radar" => radar::fetch_for(agent, src_cfg.profile),
         "threats" => threats::fetch(agent),
         "seismology" => seismology::fetch(agent),
         "solar" => solar::fetch(agent),
@@ -1028,7 +1056,12 @@ fn fetch(agent: &ureq::Agent, job: &Job) -> Result<Acquired, FeedError> {
         "coastal" => coastal::fetch(agent, coastal::station(&src_cfg)),
         "grid" => grid::fetch_at(agent, job.config.provider_place),
         "river" => river::fetch(agent, river::station(&src_cfg)),
-        "air" => air::fetch(agent, &job.config.cities),
+        "air" => air::fetch_for(
+            agent,
+            &job.config.cities,
+            src_cfg.profile,
+            src_cfg.endpoints.air_quality.as_deref(),
+        ),
         "service-status" => service_status::fetch(agent, &src_cfg),
         "wave" => wave::fetch(agent, wave::station(&src_cfg)),
         "treasury" => treasury::fetch(agent),
@@ -1482,13 +1515,32 @@ fn place_signature(kind: Kind, config: &Config) -> String {
         .map_or_else(String::new, |p| p.id.into())
 }
 
+fn policy_tag(config: &Config, endpoint: Option<&str>) -> String {
+    let mut tag = String::new();
+    if config.feed_profile.is_commercial() {
+        tag.push_str("|commercial");
+    }
+    if let Some(url) = endpoint.filter(|u| !u.is_empty()) {
+        tag.push('|');
+        tag.push_str(url);
+    }
+    tag
+}
+
 fn signature(config: &Config, probe: Option<&crate::probe::ProbeSpec>, id: &str) -> String {
     match id {
-        "stocks" => format!("{:?}", config.symbols),
-        "weather" => format!("{:?}", config.cities),
+        "stocks" => format!("{:?}{}", config.symbols, policy_tag(config, None)),
+        "weather" => format!(
+            "{:?}{}",
+            config.cities,
+            policy_tag(config, config.endpoints.weather.as_deref())
+        ),
+        "radar" => policy_tag(config, None),
+        "flights" => policy_tag(config, config.endpoints.flights.as_deref()),
         "air" => format!(
-            "{:?}",
-            &config.cities[..config.cities.len().min(air::MAX_CITIES)]
+            "{:?}{}",
+            &config.cities[..config.cities.len().min(air::MAX_CITIES)],
+            policy_tag(config, config.endpoints.air_quality.as_deref())
         ),
         "coastal" => coastal::station(&config.source_config()).into(),
         "river" => river::station(&config.source_config()).into(),
@@ -1585,9 +1637,14 @@ mod tests {
             let kind = Kind::GammaLab;
             let mut widget = Widget::new(kind, &Config::default());
             crate::places::Choice { kind, index }.apply(&mut widget);
-            bindings_for(&widget, &Credentials::default())[0]
-                .key
-                .clone()
+            bindings_for(
+                &widget,
+                &Credentials::default(),
+                worlddata_model::FeedProfile::Community,
+                &worlddata_model::CustomEndpoints::default(),
+            )[0]
+            .key
+            .clone()
         };
         assert_eq!(key(0), key(gamma::REGIONS));
         assert_ne!(key(0), key(gamma::HK));
@@ -1597,6 +1654,7 @@ mod tests {
     fn places_share_only_matching_station_or_array_jobs() {
         use crate::places;
         let creds = Credentials::default();
+        let endpoints = worlddata_model::CustomEndpoints::default();
         for kind in [
             Kind::RiverGauge,
             Kind::WaveWatch,
@@ -1611,11 +1669,21 @@ mod tests {
             for (index, place) in places::list(kind).iter().enumerate() {
                 let mut widget = Widget::new(kind, &Config::default());
                 places::Choice { kind, index }.apply(&mut widget);
-                let a = bindings_for(&widget, &creds);
+                let a = bindings_for(
+                    &widget,
+                    &creds,
+                    worlddata_model::FeedProfile::Community,
+                    &endpoints,
+                );
                 assert_eq!(a.len(), 1, "{kind:?}");
                 assert!(keys.insert(a[0].key.clone()), "{kind:?} {}", place.id);
                 widget.id = crate::config::new_id();
-                let b = bindings_for(&widget, &creds);
+                let b = bindings_for(
+                    &widget,
+                    &creds,
+                    worlddata_model::FeedProfile::Community,
+                    &endpoints,
+                );
                 assert_eq!(a[0].key, b[0].key);
                 assert_ne!(a[0].instance, b[0].instance);
             }

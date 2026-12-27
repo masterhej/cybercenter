@@ -148,7 +148,7 @@ NASA AERONET 3D dispersive optical crystal prism, 5-band AOD pillars & UTC obser
 
 **ARCHIVE · 10 choices** · `kind = "aerosol_prism"` · `place = "gsfc"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/aerosol_prism/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/aerosol_prism/README.md) · [Index](#places)
 
 [Source for all locations](<https://aeronet.gsfc.nasa.gov/print_web_data_help_v3.html>)
 
@@ -171,7 +171,7 @@ Dive through delayed-mode float profiles in the Pacific, Atlantic and Indian oce
 
 **ARCHIVE · 15 choices** · `kind = "argo_profiles"` · `place = "4903174-215"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -197,7 +197,7 @@ Check monthly surface CO2 and year-on-year change at two Atlantic islands
 
 **ARCHIVE · 2 choices** · `kind = "atlantic_carbon"` · `place = "azr"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://gml.noaa.gov/aftp/data/trace_gases/co2/flask/surface/co2_surface-flask_ccgg_text.zip>)
 
@@ -212,7 +212,7 @@ Resolve visible emission lines by wavelength for neutral atoms and singly ionize
 
 **ARCHIVE · 52 choices** · `kind = "atomic_lines"` · `place = "neon-I"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -296,7 +296,7 @@ Follow bank branch and ATM availability alongside survey measures of account own
 
 **ARCHIVE · 194 choices** · `kind = "bank_access"` · `place = "KEN"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/FB.CBK.BRCH.P5>)
 
@@ -503,7 +503,7 @@ Compare loaded and empty barge movements upstream and downstream at three US loc
 
 **ARCHIVE · 3 choices** · `kind = "barge_passages"` · `place = "mississippi"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://agtransport.usda.gov/resource/w6ip-grsn.csv?$limit=120000&$where=date%3E%3D%272019-01-01T00%3A00%3A00.000%27%20AND%20date%3C%272026-01-01T00%3A00%3A00.000%27>)
 
@@ -519,7 +519,7 @@ See how drinking water, sanitation, electricity, clean cooking and internet acce
 
 **ARCHIVE · 217 choices** · `kind = "basic_services"` · `place = "KEN"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -747,7 +747,7 @@ Check seven full years of monthly inbound traffic and reporting gaps by border p
 
 **ARCHIVE · 112 choices** · `kind = "border_calendar"` · `place = "2304"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.bts.gov/resource/keg4-3bc2.csv?$limit=100000&$where=date%3E%3D%272019-01-01%27%20AND%20date%3C%272026-01-01%27>)
 
@@ -872,7 +872,7 @@ BTS inbound crossings at US ports of entry on both land borders in 2019, 2020 an
 
 **ARCHIVE · 18 choices** · `kind = "border_replay"` · `place = "highlights"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/border_replay/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/border_replay/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.bts.gov/Research-and-Statistics/Border-Crossing-Entry-Data/keg4-3bc2>)
 
@@ -903,7 +903,7 @@ Inspect the changing relative spectral shape across three Australian buoy deploy
 
 **ARCHIVE · 33 choices** · `kind = "byron_spectra"` · `place = "2024-02-02"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -951,7 +951,7 @@ Compare measured snow depth and stored water over two snow seasons in Canada
 
 **ARCHIVE · 33 choices** · `kind = "canadian_snow"` · `place = "bce-2g03p"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://zenodo.org/records/19075529>)
 
@@ -997,7 +997,7 @@ Water levels and monthly vessel counts or grain tonnage in Panama, North America
 
 **ARCHIVE · 19 choices** · `kind = "gatun_replay"` · `place = "gatun"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/gatun_replay/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/gatun_replay/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -1031,7 +1031,7 @@ Study turbidity, temperature and current speed at a Monterey Canyon mooring
 
 **ARCHIVE · 2 choices** · `kind = "canyon_current"` · `place = "ms1A"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://doi.org/10.5066/F7FT8J7Q>)
 
@@ -1046,7 +1046,7 @@ Monthly NOAA flask CO2 observations with four reference stations, 1976-2025 wher
 
 **ARCHIVE · 45 choices** · `kind = "carbon_helix"` · `place = "brw"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/carbon_helix/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/carbon_helix/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -1102,7 +1102,7 @@ Track urban and rural growth and the share living in million-person agglomeratio
 
 **ARCHIVE · 217 choices** · `kind = "city_growth"` · `place = "JPN"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/EN.URB.LCTY.UR.ZS>)
 
@@ -1332,7 +1332,7 @@ Compare four published temperature analyses and their shared preindustrial refer
 
 **ARCHIVE · 3 choices** · `kind = "climate_assessment"` · `place = "analyses"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://catalogue.ceda.ac.uk/uuid/b953c9c8b41d4339b2a0a80fdc3cb840/>)
 
@@ -1348,7 +1348,7 @@ Explore monthly relative sea level against each gauge’s own 1991–2020 refere
 
 **ARCHIVE · 364 choices** · `kind = "coastal_history"` · `place = "psmsl-202"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -1723,7 +1723,7 @@ NOAA lidar returns and linked sections through coastal terrain, beaches, reefs a
 
 **ARCHIVE · 6 choices** · `kind = "tortugas_cutaway"` · `place = "garden-key"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/tortugas_cutaway/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/tortugas_cutaway/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -1742,7 +1742,7 @@ Observed and predicted coastal water levels relative to each station's own datum
 
 **FEED · 180 choices** · `kind = "coastal"` · `coastal_station = "9414290"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/coastal/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/coastal/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -1935,7 +1935,7 @@ Compare monthly nominal prices in matching units across eleven international com
 
 **ARCHIVE · 11 choices** · `kind = "commodity_prices"` · `place = "crude"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx>)
 
@@ -1959,7 +1959,7 @@ Common Era annual proxy temperature reconstructions and percentile bounds by met
 
 **ARCHIVE · 8 choices** · `kind = "common_era"` · `place = "lmr-v2-1"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://www.ncei.noaa.gov/pub/data/paleo/pages2k/neukom2019temp/pages2k_ngeo19_recons.nc>)
 
@@ -1980,7 +1980,7 @@ Monthly HICP annual inflation rates for headline, food, energy, services and cor
 
 **ARCHIVE · 38 choices** · `kind = "consumer_prices"` · `place = "DE"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table?lang=en>)
 
@@ -2031,7 +2031,7 @@ Two 12-week calendars and an annual overlay of coral heat or sea temperature in 
 
 **ARCHIVE · 214 choices** · `kind = "coral_thermal_memory"` · `place = "puerto_rico"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/rd6_rebuilt/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/rd6_rebuilt/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -2256,7 +2256,7 @@ Compare a region's monthly climate with 1991-2020 means and trace changes since 
 
 **ARCHIVE · 292 choices** · `kind = "country_climate"` · `place = "CY-USA"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://crudata.uea.ac.uk/cru/data/hrg/cru_ts_4.10/crucy.2606161920.v4.10/countries/>)
 
@@ -2561,7 +2561,7 @@ Compare yield, tonnes and harvested area for eight crops by reporting economy
 
 **ARCHIVE · 190 choices** · `kind = "crop_harvest"` · `place = "IND"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://www.fao.org/faostat/en/#data/QCL>)
 
@@ -2764,7 +2764,7 @@ Cultural employment headcounts and shares of total, female and male employment
 
 **ARCHIVE · 35 choices** · `kind = "cultural_work"` · `place = "FR"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/cult_emp_sex/default/table?lang=en>)
 
@@ -2812,7 +2812,7 @@ NOAA NDBC/NCEI DART deep-ocean tsunami buoys, 3D abyssal risers & Tohoku 2011 re
 
 **FEED · 11 choices** · `kind = "dart_tsunami"` · `place = "cascadia"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/dart/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/dart/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -2834,7 +2834,7 @@ See the Sun's path, daylight hours and twilight for your city and around the wor
 
 **LOCAL · 1522 choices** · `kind = "daylight"` · `place = "observer"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -4367,7 +4367,7 @@ Cenozoic proxy sea level and regional benthic oxygen isotope stacks against age 
 
 **ARCHIVE · 8 choices** · `kind = "deep_time_oceans"` · `place = "miller-2020-sea-level"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -4388,7 +4388,7 @@ Trace changes from fixed phones to mobile and broadband and compare internet use
 
 **ARCHIVE · 214 choices** · `kind = "digital_access"` · `place = "CHL"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/IT.NET.BBND>)
 
@@ -4615,7 +4615,7 @@ USGS finite-fault models and first-week earthquake catalogs from around the worl
 
 **ARCHIVE · 27 choices** · `kind = "ridgecrest"` · `place = "ridgecrest-2019"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/ridgecrest/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/ridgecrest/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -4653,7 +4653,7 @@ EIA 2024 solar eclipse 3D generation-mix prism bank, signed storage wells & hour
 
 **ARCHIVE · 6 choices** · `kind = "grid_eclipse"` · `place = "erco"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/grid_eclipse/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/grid_eclipse/README.md) · [Index](#places)
 
 [Source for all locations](<https://www.eia.gov/electricity/930-content/about.html>)
 
@@ -4672,7 +4672,7 @@ Follow school completion, gross enrollment, pupil ratios and adult literacy
 
 **ARCHIVE · 210 choices** · `kind = "education"` · `place = "IDN"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -4893,7 +4893,7 @@ Greenhouse gas emissions excluding land use and forestry, plus annual PM2.5 expo
 
 **ARCHIVE · 210 choices** · `kind = "emissions"` · `place = "CAN"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -5114,7 +5114,7 @@ Compare employment, labor participation and modeled unemployment across economie
 
 **ARCHIVE · 187 choices** · `kind = "employment"` · `place = "ESP"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -5312,7 +5312,7 @@ Track energy dependence, energy use per person and power losses
 
 **ARCHIVE · 209 choices** · `kind = "energy_balance"` · `place = "FRA"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/EG.IMP.CONS.ZS>)
 
@@ -5534,7 +5534,7 @@ Compare renewable energy use, sources of electricity and consumption per person
 
 **ARCHIVE · 214 choices** · `kind = "energy_mix"` · `place = "DEU"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -5759,7 +5759,7 @@ Weekly fuel ethanol output and ending stocks for the US and five supply district
 
 **ARCHIVE · 6 choices** · `kind = "ethanol_flow_stock"` · `place = "us"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/rd6_rebuilt/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/rd6_rebuilt/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -5776,7 +5776,7 @@ Explore fertilizer use, irrigation, cereal area, harvests and livestock producti
 
 **ARCHIVE · 211 choices** · `kind = "farm_inputs"` · `place = "ARG"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/AG.CON.FERT.ZS>)
 
@@ -6000,7 +6000,7 @@ Rotate four multi-plane rupture models and inspect slip, rake and timing at the 
 
 **ARCHIVE · 4 choices** · `kind = "fault_geometry"` · `place = "seis"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -6015,7 +6015,7 @@ Compare seven years of monthly foreign container traffic at nine Finnish ports
 
 **ARCHIVE · 9 choices** · `kind = "finnish_ports"` · `place = "fihel"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://pxdata.stat.fi/PxWeb/api/v1/en/StatFin/uvliik/12iy.px>)
 
@@ -6037,7 +6037,7 @@ Compare capture and farmed fisheries production and marine protection by economy
 
 **ARCHIVE · 216 choices** · `kind = "fisheries"` · `place = "NOR"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -6264,7 +6264,7 @@ Compare the shares of inland freight distance moved by road, rail and water
 
 **ARCHIVE · 30 choices** · `kind = "freight_modes"` · `place = "NL"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/tran_hv_frmod/default/table?lang=en>)
 
@@ -6307,7 +6307,7 @@ Examine water stress, internal freshwater, productivity and withdrawals by secto
 
 **ARCHIVE · 186 choices** · `kind = "water_use"` · `place = "EGY"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -6504,7 +6504,7 @@ Hourly ambient gamma from German BfS stations and states or the Hong Kong Observ
 
 **FEED · 1579 choices** · `kind = "gamma_lab"` · `place = "de"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/gamma_lab/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/gamma_lab/README.md) · [Index](#places)
 
 Select the nationwide group, a state or one station. Each reports hourly ambient gamma dose rate.
 
@@ -8096,7 +8096,7 @@ Follow winter gains, summer losses and reported net change through hydrological 
 
 **ARCHIVE · 248 choices** · `kind = "glacier_balance"` · `place = "wgms-2660"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://doi.org/10.5904/wgms-fog-2026-02-10>)
 
@@ -8357,7 +8357,7 @@ Annual global and regional glacier mass change and specific balance with uncerta
 
 **ARCHIVE · 21 choices** · `kind = "glacier_regions"` · `place = "global"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://doi.org/10.5904/wgms-amce-2026-02-10>)
 
@@ -8391,7 +8391,7 @@ Explore the composition of merchandise exports and imports by product group
 
 **ARCHIVE · 195 choices** · `kind = "goods_trade"` · `place = "MYS"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/TX.VAL.MANF.ZS.UN>)
 
@@ -8599,7 +8599,7 @@ Daily east, north and vertical GPS station displacements across North America in
 
 **ARCHIVE · 13 choices** · `kind = "cascadia_gps"` · `place = "cascadia"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/cascadia_gps/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/cascadia_gps/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -8623,7 +8623,7 @@ GRACE and GRACE-FO water storage anomalies for 100 basins with uncertainty and m
 
 **ARCHIVE · 100 choices** · `kind = "gravis"` · `place = "amazonas"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/gravis/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/gravis/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -8734,7 +8734,7 @@ NOAA ice concentration maps and lakewide totals for the Great Lakes and Lake St.
 
 **ARCHIVE · 6 choices** · `kind = "superior_ice"` · `place = "superior"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/superior_ice/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/superior_ice/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -8751,7 +8751,7 @@ December 2022 storm on all five Great Lakes, with four water gauges per lake and
 
 **ARCHIVE · 5 choices** · `kind = "erie_replay"` · `place = "erie"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/erie/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/erie/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -8767,7 +8767,7 @@ Environmental goods and services employment alongside government protection spen
 
 **ARCHIVE · 31 choices** · `kind = "green_economy"` · `place = "DE"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/env_ac_egss1/default/table?lang=en>)
 
@@ -8811,7 +8811,7 @@ Great Britain generation mix and regional carbon intensity forecasts in Britain 
 
 **FEED · 20 choices** · `kind = "grid_pulse"` · `place = "gb"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/grid_pulse/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/grid_pulse/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -8845,7 +8845,7 @@ Trace the same week of output and storage in Britain, Germany and twelve French 
 
 **ARCHIVE · 15 choices** · `kind = "grid_week"` · `place = "gb"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -8873,7 +8873,7 @@ Explore approved daily depths sampled on the first day of each month at US wells
 
 **ARCHIVE · 1034 choices** · `kind = "groundwater"` · `place = "USGS-333204087324601"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -9918,7 +9918,7 @@ Find seasonal peaks in reported overnight stays by country or region
 
 **ARCHIVE · 301 choices** · `kind = "guest_nights"` · `place = "HR"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -10233,7 +10233,7 @@ Harbor traffic in Finland and Norway from Fintraffic and Kystverket AIS reports
 
 **FEED · 16 choices** · `kind = "harbor_clockwork"` · `place = "finland"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/ocean_ais/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/ocean_ais/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -10263,7 +10263,7 @@ Track life expectancy at birth, infant and child mortality and health spending b
 
 **ARCHIVE · 217 choices** · `kind = "health_atlas"` · `place = "JPN"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -10491,7 +10491,7 @@ Compare the shares of people unable to heat their homes adequately by income gro
 
 **ARCHIVE · 37 choices** · `kind = "home_heating"` · `place = "PT"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/sdg_07_60/default/table?lang=en>)
 
@@ -10541,7 +10541,7 @@ Overcrowding rates for the total population split at 60% of median equivalised i
 
 **ARCHIVE · 38 choices** · `kind = "housing_space"` · `place = "IT"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho05a/default/table?lang=en>)
 
@@ -10592,7 +10592,7 @@ Compare national income, reserve cover, external debt service and development as
 
 **ARCHIVE · 207 choices** · `kind = "income_finance"` · `place = "IDN"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/NY.GNP.PCAP.CD>)
 
@@ -10812,7 +10812,7 @@ Explore survey income shares by fifth, the Gini index and the international pove
 
 **ARCHIVE · 171 choices** · `kind = "income_shares"` · `place = "BRA"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/SI.POV.GINI>)
 
@@ -10996,7 +10996,7 @@ Compare historical UN Tourism visits and spending through 2020
 
 **ARCHIVE · 208 choices** · `kind = "international_tourism"` · `place = "FRA"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/ST.INT.ARVL>)
 
@@ -11217,7 +11217,7 @@ Compare island soil moisture at measured depths from two to forty inches
 
 **ARCHIVE · 11 choices** · `kind = "island_soil"` · `place = "scan-2066"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -11239,7 +11239,7 @@ Read basin peak weeks and compare daily temperatures and ice across six lakes
 
 **ARCHIVE · 4 choices** · `kind = "lake_seasons"` · `place = "basin"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -11256,7 +11256,7 @@ Follow forest cover, farmland, cereal yields, food and crop production and prote
 
 **ARCHIVE · 216 choices** · `kind = "land_use"` · `place = "BRA"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -11483,7 +11483,7 @@ One-minute USGS magnetic field observations in groups of three, with vector path
 
 **FEED · 5 choices** · `kind = "magnetometer"` · `place = "western"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/magnetometer/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/magnetometer/README.md) · [Index](#places)
 
 [Source for all locations](<https://www.usgs.gov/programs/geomagnetism/science/observatories>)
 
@@ -11501,7 +11501,7 @@ Trace circular material use alongside municipal recycling with each denominator 
 
 **ARCHIVE · 32 choices** · `kind = "material_cycles"` · `place = "NL"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/sdg_12_41/default/table?lang=en>)
 
@@ -11546,7 +11546,7 @@ Compare the frequency sweep in two detectors during ten binary black hole merger
 
 **ARCHIVE · 10 choices** · `kind = "merger_waves"` · `place = "GW150914-v3"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -11567,7 +11567,7 @@ Compare two days of bird density and radar coverage at five European stations
 
 **ARCHIVE · 5 choices** · `kind = "migration_seasons"` · `place = "bejab"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -11583,7 +11583,7 @@ Compare GDP growth, inflation, trade and the contributions of agriculture, indus
 
 **ARCHIVE · 214 choices** · `kind = "national_accounts"` · `place = "USA"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -11808,7 +11808,7 @@ Aloft bird migration profiles from European weather radars on two nights in Octo
 
 **ARCHIVE · 48 choices** · `kind = "migration_radar"` · `place = "deeis"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/migration_radar/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/migration_radar/README.md) · [Index](#places)
 
 [Source for all locations](<https://aloftdata.eu/browse/?prefix=ecog-04003/>)
 
@@ -11869,7 +11869,7 @@ Compare food insecurity and nutrition indicators using their published populatio
 
 **ARCHIVE · 192 choices** · `kind = "nutrition"` · `place = "BGD"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/SN.ITK.DEFC.ZS>)
 
@@ -12074,7 +12074,7 @@ Live commercial AIS in Norway and Finland, plus recorded US coastal and Great La
 
 **MIXED · 40 choices** · `kind = "ocean_cargo"` · `place = "north-sea"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/ocean_ais/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/ocean_ais/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -12129,7 +12129,7 @@ NOAA Global Drifter Program regional tracks, a 3D ocean globe and velocity roses
 
 **FEED · 53 choices** · `kind = "ocean_drifters"` · `place = "mid-atlantic"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/drifters/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/drifters/README.md) · [Index](#places)
 
 [Source for all locations](<https://erddap.aoml.noaa.gov/gdp/erddap/info/SBD_RealTime/index.html>)
 
@@ -12195,7 +12195,7 @@ Yearly ocean heat content, temperature and salinity anomalies for the world and 
 
 **ARCHIVE · 4 choices** · `kind = "ocean_heat"` · `place = "world"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -12210,7 +12210,7 @@ Trace primary production, temperature and salinity through the water column on B
 
 **ARCHIVE · 462 choices** · `kind = "ocean_production"` · `place = "bats-10434-11"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://doi.org/10.26008/1912/bco-dmo.893182.8>)
 
@@ -12685,7 +12685,7 @@ Inspect GO-SHIP repeat surveys from the surface to 6500 dbar across five oceans
 
 **ARCHIVE · 47 choices** · `kind = "ocean_sections"` · `place = "P16"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://zenodo.org/records/16991635>)
 
@@ -12745,7 +12745,7 @@ Paired NOAA balloon profiles with ozone, temperature and partial columns at eigh
 
 **ARCHIVE · 8 choices** · `kind = "polar_soundings"` · `place = "south-pole"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/polar_soundings/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/polar_soundings/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -12764,7 +12764,7 @@ Compare monthly sea temperature and departures from normal across four tropical 
 
 **ARCHIVE · 4 choices** · `kind = "pacific_bands"` · `place = "nino34"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://www.cpc.ncep.noaa.gov/data/indices/ersst5.nino.mth.91-20.ascii>)
 
@@ -12781,7 +12781,7 @@ One-minute NOAA tide gauge records and relief around Pacific harbors during the 
 
 **ARCHIVE · 23 choices** · `kind = "pacific_harbor"` · `place = "hawaii"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/pacific_harbor/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/pacific_harbor/README.md) · [Index](#places)
 
 [Source for all locations](<https://www.ncei.noaa.gov/products/natural-hazards/tsunamis-earthquakes-volcanoes/tsunamis/recent-significant-events/kamchatka-jul-2025-tsunami-dart-summary>)
 
@@ -12817,7 +12817,7 @@ Compare simultaneous magnetic disturbances at Honolulu and Guam with a quiet day
 
 **ARCHIVE · 2 choices** · `kind = "pacific_magnetics"` · `place = "2025-11-12"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -12830,7 +12830,7 @@ Follow the July 2025 tsunami across 25 offshore buoys and 60 coastal gauges on a
 
 **ARCHIVE · 86 choices** · `kind = "pacific_wavefront"` · `place = "n46407"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -12927,7 +12927,7 @@ Fintraffic GPS, speeds and scheduled vs recorded station times on ten passenger 
 
 **ARCHIVE · 10 choices** · `kind = "rail_replay"` · `place = "945"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/rail_replay/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/rail_replay/README.md) · [Index](#places)
 
 [Source for all locations](<https://www.digitraffic.fi/en/railway-traffic/>)
 
@@ -12950,7 +12950,7 @@ Compare the pressure pulse at six microphones around Alaska’s Pavlof volcano
 
 **ARCHIVE · 2 choices** · `kind = "pavlof_array"` · `place = "av-20220224"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://doi.org/10.1016/j.jvolgeores.2025.108465>)
 
@@ -12965,7 +12965,7 @@ Trace the different ages of ice and trapped gas down a South Pole ice core
 
 **ARCHIVE · 3 choices** · `kind = "polar_chronology"` · `place = "spi"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -12979,7 +12979,7 @@ Antarctic and Greenland ice cores with separate ice and air ages and site-specif
 
 **ARCHIVE · 5 choices** · `kind = "ice_core"` · `place = "dome-c"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/ice_core/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/ice_core/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -12997,7 +12997,7 @@ Compare population, density, urbanization, age groups and fertility across econo
 
 **ARCHIVE · 217 choices** · `kind = "population_atlas"` · `place = "IND"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -13225,7 +13225,7 @@ Compare crude birth and death rates, net migration and remittances by economy
 
 **ARCHIVE · 217 choices** · `kind = "population_flows"` · `place = "KOR"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/SP.DYN.CBRT.IN>)
 
@@ -13455,7 +13455,7 @@ Monthly or quarterly container volumes in TEU, with direction and load status wh
 
 **ARCHIVE · 240 choices** · `kind = "port_flow"` · `place = "los-angeles"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/port_flow/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/port_flow/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -13713,7 +13713,7 @@ Follow container flows between reporting ports and trading partner areas by quar
 
 **ARCHIVE · 815 choices** · `kind = "port_partners"` · `place = "nl_0nlrtm-cn_x_hk"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -14549,7 +14549,7 @@ Follow nine gauges from Williamsport through Washington into the tidal Potomac
 
 **ARCHIVE · 9 choices** · `kind = "potomac_gauges"` · `place = "wllm2"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -14569,7 +14569,7 @@ Compare PPP price level indices, income per person and GDP deflator inflation by
 
 **ARCHIVE · 213 choices** · `kind = "price_levels"` · `place = "CHE"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/PA.NUS.GDP.PLI>)
 
@@ -14795,7 +14795,7 @@ Read central government finances as shares of output or revenue
 
 **ARCHIVE · 161 choices** · `kind = "public_finance"` · `place = "GBR"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/GC.NLD.TOTL.GD.ZS>)
 
@@ -14969,7 +14969,7 @@ Compare modeled motion against two satellite lines of sight on the Noto Peninsul
 
 **ARCHIVE · 2 choices** · `kind = "radar_displacement"` · `place = "p026"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://earthquake.usgs.gov/product/finite-fault/us6000m0xl_1/us/1704922177476/resampled_interferograms.zip>)
 
@@ -14984,7 +14984,7 @@ North American and Caribbean 00Z/12Z radiosonde profiles, wind hodograph and 3D 
 
 **FEED · 15 choices** · `kind = "sounding_desk"` · `place = "us-transect"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/sounding/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/sounding/README.md) · [Index](#places)
 
 [Source for all locations](<https://mesonet.agron.iastate.edu/archive/raob/>)
 
@@ -15012,7 +15012,7 @@ Check minutes lost and regained during each stop on seven runs of train 106
 
 **ARCHIVE · 7 choices** · `kind = "rail_recovery"` · `place = "2026-12-17"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -15030,7 +15030,7 @@ Compare railway passenger counts with passenger distance across European countri
 
 **ARCHIVE · 31 choices** · `kind = "rail_volumes"` · `place = "DE"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/rail_pa_quartal/default/table?lang=en>)
 
@@ -15074,7 +15074,7 @@ Read observed heat stress and alert codes for six Pacific, Caribbean and Atlanti
 
 **ARCHIVE · 6 choices** · `kind = "reef_heat"` · `place = "gbr_central"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -15091,7 +15091,7 @@ EIA hourly battery output, solar generation and demand for 12 US grid regions ov
 
 **ARCHIVE · 12 choices** · `kind = "battery_clock"` · `place = "erco"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/battery_clock/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/battery_clock/README.md) · [Index](#places)
 
 [Source for all locations](<https://www.eia.gov/electricity/930-content/about.html>)
 
@@ -15116,7 +15116,7 @@ Track R&D spending, researchers, articles, patents and high-tech exports
 
 **ARCHIVE · 209 choices** · `kind = "research"` · `place = "KOR"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -15336,7 +15336,7 @@ Compare the estimated value of natural resources after production costs as share
 
 **ARCHIVE · 214 choices** · `kind = "resource_rents"` · `place = "AUS"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/NY.GDP.TOTL.RT.ZS>)
 
@@ -15563,7 +15563,7 @@ River flow, stage or lake elevation at selected gauges in the Americas, Europe a
 
 **FEED · 501 choices** · `kind = "river_gauge"` · `river_station = "01646500"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/river/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/river/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -16079,7 +16079,7 @@ Compare discharge across matched seasons on the Fraser, Thames and Hutt rivers
 
 **ARCHIVE · 4 choices** · `kind = "river_seasons"` · `place = "hope"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -16094,7 +16094,7 @@ USGS terrain and paired discharge measurements along US rivers and streams, Apri
 
 **ARCHIVE · 33 choices** · `kind = "merced"` · `place = "yosemite"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/merced/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/merced/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -16138,7 +16138,7 @@ Compare safely managed water and sanitation in urban and rural communities
 
 **ARCHIVE · 200 choices** · `kind = "safe_water"` · `place = "IND"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://data.worldbank.org/indicator/SH.H2O.SMDW.ZS>)
 
@@ -16351,7 +16351,7 @@ Explore monthly mean sea level, high water and low water relative to each local 
 
 **ARCHIVE · 30 choices** · `kind = "sea_level_record"` · `place = "9414290"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -16392,7 +16392,7 @@ NOAA ETOPO 2022 relief and linked transects across submarine canyons around the 
 
 **ARCHIVE · 18 choices** · `kind = "canyon_relief"` · `place = "monterey"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/canyon_relief/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/canyon_relief/README.md) · [Index](#places)
 
 [Source for all locations](<https://www.ncei.noaa.gov/products/etopo-global-relief-model>)
 
@@ -16423,7 +16423,7 @@ Compare sinking material caught at four depths at Station ALOHA in the North Pac
 
 **ARCHIVE · 4 choices** · `kind = "particle_flux"` · `place = "hot-150"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://doi.org/10.26008/1912/bco-dmo.737393.4>)
 
@@ -16440,7 +16440,7 @@ Inspect high optical depths during September 2015 at Palangkaraya
 
 **ARCHIVE · 13 choices** · `kind = "smoke_spectra"` · `place = "2015-09-01"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://aeronet.gsfc.nasa.gov/cgi-bin/print_web_data_v3?site=Palangkaraya&year=2015&month=9&day=1&year2=2015&month2=9&day2=14&AOD20=1&AVG=10&if_no_html=1>)
 
@@ -16466,7 +16466,7 @@ Monthly snow-covered land area across the Northern Hemisphere, Eurasia and North
 
 **ARCHIVE · 3 choices** · `kind = "snow_cover"` · `place = "nh-land"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://www.ncei.noaa.gov/data/snow-cover-extent/access/nhsce_v01r01_19661004_20261130.nc>)
 
@@ -16482,7 +16482,7 @@ Western US terrain and SNOTEL measurements of snow depth and water content for w
 
 **ARCHIVE · 14 choices** · `kind = "sierra_snow"` · `place = "sierra"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/sierra_snow/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/sierra_snow/README.md) · [Index](#places)
 
 [Source for all locations](<https://www.nrcs.usda.gov/resources/data-and-reports/report-generator>)
 
@@ -16509,7 +16509,7 @@ Compare storms at paired NOAA stations using hourly rain, soil moisture and temp
 
 **ARCHIVE · 60 choices** · `kind = "soil_pulse"` · `place = "uscrn-03758"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/soil_pulse/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/soil_pulse/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -16580,7 +16580,7 @@ Compare real state GDP and five industry series across the US and DC
 
 **ARCHIVE · 51 choices** · `kind = "state_output"` · `place = "01000"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://apps.bea.gov/regional/zip/SAGDP.zip>)
 
@@ -16644,7 +16644,7 @@ Scrub five-minute position offsets and their uncertainties at JPLM
 
 **ARCHIVE · 29 choices** · `kind = "station_motion"` · `place = "jplm-296"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://geodesy.unr.edu/gps_timeseries/IGS20/rapids_5min/kenv/JPLM/JPLM.2026.kenv.zip>)
 
@@ -16686,7 +16686,7 @@ Inspect Spitzer infrared spectra, measured flux and uncertainty for 159 stellar 
 
 **ARCHIVE · 159 choices** · `kind = "stellar_spectra"` · `place = "WR2"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -16856,7 +16856,7 @@ Read CALSPEC reference spectra and uncertainties on their original wavelength gr
 
 **ARCHIVE · 13 choices** · `kind = "stellar_standards"` · `place = "alpha-lyr-optical"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -16887,7 +16887,7 @@ Water surface heights and uncertainty from individual SWOT satellite passes over
 
 **ARCHIVE · 207 choices** · `kind = "swot_water"` · `place = "titicaca"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/lake_heights/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/lake_heights/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -17105,7 +17105,7 @@ Read global or hemispheric temperature anomalies and uncertainty by year and mon
 
 **ARCHIVE · 3 choices** · `kind = "temperature_record"` · `place = "global"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 [Source for all locations](<https://www.metoffice.gov.uk/hadobs/hadcrut5/>)
 
@@ -17121,7 +17121,7 @@ Compare international balances, direct investment, consumption and savings as sh
 
 **ARCHIVE · 210 choices** · `kind = "capital_flows"` · `place = "JPN"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -17342,7 +17342,7 @@ Compare air travel, port container volumes, rail networks and freight by economy
 
 **ARCHIVE · 208 choices** · `kind = "transport_atlas"` · `place = "AUS"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/atlas/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/atlas/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -17561,7 +17561,7 @@ See how much inland passenger distance is covered by car, rail and bus
 
 **ARCHIVE · 35 choices** · `kind = "travel_modes"` · `place = "CH"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://ec.europa.eu/eurostat/databrowser/view/tran_hv_psmod/default/table?lang=en>)
 
@@ -17609,7 +17609,7 @@ Follow the seasonal shift of upper winds at three pressure levels
 
 **ARCHIVE · 3 choices** · `kind = "upper_winds"` · `place = "cam00071924"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -17623,7 +17623,7 @@ Paired pressure spectra and ten-second amplitude measurements from Hawaii and Al
 
 **ARCHIVE · 4 choices** · `kind = "kilauea_pressure"` · `place = "kilauea"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/kilauea_pressure/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/kilauea_pressure/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -17638,7 +17638,7 @@ Trace the December 2022 storm through the Great Lakes waterways and compare tida
 
 **ARCHIVE · 7 choices** · `kind = "waterway_levels"` · `place = "9014098"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -17656,7 +17656,7 @@ Read wave density, mean and principal directions across measured frequency bins
 
 **ARCHIVE · 27 choices** · `kind = "wave_compass"` · `place = "ndbc-202410041240"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://www.ndbc.noaa.gov/data/historical/swden/46035w2024.txt.gz>)
 
@@ -17696,7 +17696,7 @@ Recorded NOAA buoy spectra, frequency slices and swell partitions at multiple wa
 
 **ARCHIVE · 24 choices** · `kind = "wave_spectrum"` · `place = "46026"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/wave_spectrum/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/wave_spectrum/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -17731,7 +17731,7 @@ NOAA buoy wave height, dominant period, and direction
 
 **FEED · 112 choices** · `kind = "wave_watch"` · `wave_station = "46026"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/coastal/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/coastal/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -17854,7 +17854,7 @@ Scrub five years of daily highs, lows, precipitation and snow at US stations
 
 **ARCHIVE · 18 choices** · `kind = "weather_diary"` · `place = "usw00023234"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 | Place and source | Region | ID | Coverage |
 | --- | --- | --- | --- |
@@ -17883,7 +17883,7 @@ Inspect five-minute atmospheric delays, integrated water vapor and temperature
 
 **ARCHIVE · 19 choices** · `kind = "zenith_delay"` · `place = "trop-014"`
 
-[Source notes and rebuild instructions](../../worlddata/fixtures/observations/README.md) · [Index](#places)
+[Source notes and rebuild instructions](https://github.com/masterhej/worlddata/blob/main/fixtures/observations/README.md) · [Index](#places)
 
 [Source for all locations](<https://geodesy.unr.edu/gps_timeseries/IGS20/trop/JPLM/JPLM.2026.trop.zip>)
 

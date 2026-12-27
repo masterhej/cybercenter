@@ -76,7 +76,19 @@ pub struct Config {
     pub top_bar: TopBarConfig,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub disabled_channels: Vec<String>,
+    #[serde(default, skip_serializing_if = "is_default_feed_profile")]
+    pub feed_profile: worlddata_model::FeedProfile,
+    #[serde(default, skip_serializing_if = "is_default_endpoints")]
+    pub endpoints: worlddata_model::CustomEndpoints,
     pub refresh: Refresh,
+}
+
+fn is_default_feed_profile(p: &worlddata_model::FeedProfile) -> bool {
+    *p == worlddata_model::FeedProfile::Community
+}
+
+fn is_default_endpoints(e: &worlddata_model::CustomEndpoints) -> bool {
+    *e == worlddata_model::CustomEndpoints::default()
 }
 
 impl Config {
@@ -92,6 +104,8 @@ impl Config {
             river_station: self.river_station.clone(),
             air_cities: self.cities.clone(),
             provider_place: self.provider_place,
+            profile: self.feed_profile,
+            endpoints: self.endpoints.clone(),
         }
     }
 }
@@ -181,6 +195,8 @@ impl Default for Config {
             ticker: true,
             top_bar: TopBarConfig::default(),
             disabled_channels: vec![],
+            feed_profile: worlddata_model::FeedProfile::Community,
+            endpoints: worlddata_model::CustomEndpoints::default(),
             refresh: Refresh::default(),
         }
     }
@@ -402,8 +418,27 @@ impl Config {
         self.validate_places()?;
         self.validate_stations()?;
         self.validate_feeds()?;
+        self.validate_endpoints()?;
         validate_refresh(&self.refresh)?;
         self.top_bar.validate()?;
+        Ok(())
+    }
+
+    fn validate_endpoints(&self) -> Result<(), String> {
+        for (label, value) in [
+            ("Weather endpoint", &self.endpoints.weather),
+            ("Air quality endpoint", &self.endpoints.air_quality),
+            ("Flights endpoint", &self.endpoints.flights),
+            ("Stocks endpoint", &self.endpoints.stocks),
+        ] {
+            if let Some(url) = value
+                && !worlddata_model::valid_custom_endpoint(url)
+            {
+                return Err(format!(
+                    "{label} must be an https:// URL (or http://localhost)"
+                ));
+            }
+        }
         Ok(())
     }
 

@@ -3244,9 +3244,9 @@ fn place_source_lines(
     }
 }
 
-fn append_worlddata_attribution(kind: Kind, lines: &mut Vec<String>) {
+fn append_worlddata_attribution(kind: Kind, commercial: bool, lines: &mut Vec<String>) {
     if let Some(meta) = kind.metadata() {
-        let prov = meta.provider_meta();
+        let prov = meta.provider_for(commercial);
         let dom = meta.domain_meta();
         let has_url = lines.iter().any(|l| l.contains(prov.url));
         lines.push(String::new());
@@ -3264,7 +3264,7 @@ fn widget_source_lines(state: &ViewState, data: &dyn SnapshotLookup) -> Vec<Stri
     let widget = state.widget();
     let kind = widget.kind;
     let mut lines = source_lines(kind, data, state.clock());
-    append_worlddata_attribution(kind, &mut lines);
+    append_worlddata_attribution(kind, state.config.feed_profile.is_commercial(), &mut lines);
     let track = state.tracking.get(&widget.id);
     let Some(choice) = places::active(widget, track) else {
         if !places::list(kind).is_empty()
