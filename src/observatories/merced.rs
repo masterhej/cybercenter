@@ -63,7 +63,7 @@ macro_rules! corridors {
         static RIVERS: [LazyLock<River>; PLACES.len()] = [
             LazyLock::new(yosemite),
             $(LazyLock::new(|| unpack([($a, $left), ($b, $right)],
-                include_bytes!(concat!("../providers/fixtures/merced/", $id, ".z")))),)+
+                include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/merced/", $id, ".z")))),)+
         ];
     };
 }

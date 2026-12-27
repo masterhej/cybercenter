@@ -100,7 +100,7 @@ fn decimate_coasts(min_step_deg: f64) -> Vec<CoastRing> {
         .collect()
 }
 
-const COASTLINES_ZLIB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/coastlines.txt.zlib"));
+const COASTLINES_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/coastlines.txt.zlib"));
 
 pub(crate) fn coasts() -> &'static [CoastRing] {
     static COASTS: OnceLock<Vec<CoastRing>> = OnceLock::new();
@@ -1750,22 +1750,7 @@ fn draw_dossier(buf: &mut Buffer, r: Rect, fields: &[(&str, String)], emergency:
 }
 
 pub(crate) fn country_position(country: &str) -> Option<(f64, f64)> {
-    static POSITIONS: OnceLock<std::collections::BTreeMap<&str, (f64, f64)>> = OnceLock::new();
-    POSITIONS
-        .get_or_init(|| {
-            include_str!("../assets/countries.txt")
-                .lines()
-                .filter_map(|line| {
-                    let mut fields = line.split_ascii_whitespace();
-                    Some((
-                        fields.next()?,
-                        (fields.next()?.parse().ok()?, fields.next()?.parse().ok()?),
-                    ))
-                })
-                .collect()
-        })
-        .get(country)
-        .copied()
+    worlddata_sources::geo::country_position(country)
 }
 
 #[cfg(test)]

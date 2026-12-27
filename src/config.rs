@@ -19,137 +19,15 @@ pub const HOME_KINDS: &[Kind] = &[
 // A saved copy of the complete Library must fit, including on legacy desks.
 pub const MAX_DASHBOARD_WIDGETS: usize = PANELS.len().next_power_of_two();
 pub const MAX_SAVED_DESKS: usize = 99;
-pub(crate) const COASTAL_DEFAULT_STATION: &str = "9414290";
-pub(crate) const RELEASE_MAX_REPOS: usize = 12;
-pub(crate) const RELEASE_DEFAULT_REPOS: [&str; 4] = [
-    "masterhej/whodis",
-    "masterhej/stratacat",
-    "masterhej/cybercenter",
-    "masterhej/aeris",
-];
-
-pub(crate) fn valid_release_repo(value: &str) -> bool {
-    let Some((owner, repo)) = value.trim().split_once('/') else {
-        return false;
-    };
-    !owner.is_empty()
-        && owner.len() <= 39
-        && owner
-            .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || b == b'-')
-        && !repo.is_empty()
-        && repo.len() <= 100
-        && !matches!(repo, "." | "..")
-        && repo
-            .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
-}
-
-/// Registry targets are explicit so an npm package never shadows a GitHub slug.
-pub(crate) fn npm_release_name(value: &str) -> Option<&str> {
-    let name = value.trim().strip_prefix("npm:")?;
-    let valid_segment = |segment: &str| {
-        !segment.is_empty()
-            && segment.as_bytes()[0].is_ascii_alphanumeric()
-            && segment
-                .bytes()
-                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
-    };
-    if name.len() > 120 {
-        return None;
-    }
-    if let Some(scope) = name.strip_prefix('@') {
-        let (org, package) = scope.split_once('/')?;
-        (valid_segment(org) && valid_segment(package)).then_some(name)
-    } else {
-        valid_segment(name).then_some(name)
-    }
-}
-
-pub(crate) fn pypi_release_name(value: &str) -> Option<&str> {
-    let name = value.trim().strip_prefix("pypi:")?;
-    (name.len() <= 120
-        && name
-            .as_bytes()
-            .first()
-            .is_some_and(u8::is_ascii_alphanumeric)
-        && name
-            .as_bytes()
-            .last()
-            .is_some_and(u8::is_ascii_alphanumeric)
-        && name
-            .bytes()
-            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-')))
-    .then_some(name)
-}
-
-fn canonical_pypi_name(name: &str) -> String {
-    let mut name_out = String::with_capacity(name.len());
-    for b in name.bytes() {
-        if matches!(b, b'.' | b'_' | b'-') {
-            if !name_out.ends_with('-') {
-                name_out.push('-');
-            }
-        } else {
-            name_out.push(b.to_ascii_lowercase().into());
-        }
-    }
-    name_out
-}
-
-fn valid_release_target(value: &str) -> bool {
-    valid_release_repo(value)
-        || npm_release_name(value).is_some()
-        || pypi_release_name(value).is_some()
-}
-
-pub(crate) fn release_repositories(configured: &[String]) -> Vec<String> {
-    let mut out = Vec::new();
-    for repo in configured.iter().filter(|s| valid_release_target(s)) {
-        let repo = if let Some(package) = pypi_release_name(repo) {
-            format!("pypi:{}", canonical_pypi_name(package))
-        } else {
-            repo.trim().to_ascii_lowercase()
-        };
-        if !out.contains(&repo) {
-            out.push(repo);
-        }
-        if out.len() == RELEASE_MAX_REPOS {
-            break;
-        }
-    }
-    if out.is_empty() {
-        out.extend(RELEASE_DEFAULT_REPOS.map(str::to_owned));
-    }
-    out
-}
-
-pub(crate) fn status_targets(configured: &[String]) -> Vec<crate::model::ServiceId> {
-    use crate::model::ServiceId;
-    let mut ids = Vec::new();
-    for id in configured.iter().filter_map(|s| ServiceId::parse(s)) {
-        if !ids.contains(&id) {
-            ids.push(id);
-        }
-    }
-    if ids.is_empty() {
-        ids.extend(ServiceId::DEFAULT);
-    }
-    ids
-}
-
-pub(crate) const WAVE_DEFAULT_STATION: &str = "46026";
-
-pub(crate) fn valid_wave_station(id: &str) -> bool {
-    let id = id.trim();
-    id.len() == 5 && id.bytes().all(|b| b.is_ascii_digit())
-}
-
-pub(crate) const RIVER_DEFAULT_STATION: &str = "01646500";
+pub use worlddata_model::config::{
+    COASTAL_DEFAULT_STATION, City, RELEASE_DEFAULT_REPOS, RELEASE_MAX_REPOS,
+    RIVER_DEFAULT_STATION, WAVE_DEFAULT_STATION, npm_release_name, pypi_release_name,
+    release_repositories, status_targets, valid_release_repo, valid_release_target,
+    valid_wave_station,
+};
 
 pub(crate) fn valid_river_station(id: &str) -> bool {
-    ((8..=15).contains(&id.len()) && id.bytes().all(|b| b.is_ascii_digit()))
-        || crate::providers::river::valid_extra(id)
+    worlddata_sources::config::valid_river_station(id)
 }
 
 fn default_true() -> bool {
@@ -202,12 +80,21 @@ pub struct Config {
     pub refresh: Refresh,
 }
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(deny_unknown_fields)]
-pub struct City {
-    pub name: String,
-    pub lat: f64,
-    pub lon: f64,
+impl Config {
+    pub fn source_config(&self) -> worlddata_model::SourceConfig {
+        worlddata_model::SourceConfig {
+            cities: self.cities.clone(),
+            symbols: self.symbols.clone(),
+            satellites: self.satellites.clone(),
+            status_services: self.status_services.clone(),
+            release_repos: self.release_repos.clone(),
+            coastal_station: self.coastal_station.clone(),
+            wave_station: self.wave_station.clone(),
+            river_station: self.river_station.clone(),
+            air_cities: self.cities.clone(),
+            provider_place: self.provider_place,
+        }
+    }
 }
 
 #[derive(Clone, Debug, Serialize, Deserialize)]

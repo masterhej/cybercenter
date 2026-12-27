@@ -138,12 +138,12 @@ fn archive(place: usize) -> &'static Archive {
     static DATA: OnceLock<Vec<Archive>> = OnceLock::new();
     &DATA.get_or_init(|| {
         let raw = inflate_zlib(include_bytes!(concat!(
-            env!("OUT_DIR"),
+            env!("WORLDDATA_COMPRESSED_DIR"),
             "/pressure-db10.i16le.zlib"
         )));
         let bytes = 2 * WINDOWS * BANDS * 2;
         assert_eq!(raw.len(), RECORDS.len() * bytes);
-        let csv = inflate_zlib_str(include_bytes!(concat!(env!("OUT_DIR"), "/rms.csv.zlib")));
+        let csv = inflate_zlib_str(include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/rms.csv.zlib")));
         let mut rows = csv.lines().skip(1);
         let data = raw
             .chunks_exact(bytes)

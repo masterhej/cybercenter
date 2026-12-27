@@ -11,7 +11,7 @@ use crate::{astro, keymap::WidgetOp, places::Place, scenes::SceneState};
 use chrono_tz::Tz;
 use ratatui::{buffer::Buffer, layout::Rect};
 use sgp4::chrono::{DateTime, Datelike, Duration, NaiveDate, TimeZone};
-include!("../providers/fixtures/observations/cities.inc");
+include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/cities.inc"));
 
 pub(super) const BANDS: (u16, u16) = (3, 1);
 pub(super) const KEYS: crate::keymap::WidgetKeys =

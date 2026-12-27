@@ -37,7 +37,7 @@ const D: usize = 5;
 static RAW: std::sync::LazyLock<Vec<u8>> =
     archive_bytes!("soil_pulse/observations.bin", PLACES.len() * T * 22);
 const DEPTH: [usize; D] = [5, 10, 20, 50, 100];
-include!("../providers/fixtures/soil_pulse/stations.rs");
+include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/soil_pulse/stations.rs"));
 const XL: f32 = 0.558;
 const XR: f32 = 0.957;
 const RT: f32 = 0.139;

@@ -862,7 +862,7 @@ pub(crate) fn demo(snap: &mut Snapshot, widget: &Widget) {
     if let Some(id) = widget.wave_station.as_deref() {
         let Some(report) = DATA
             .get_or_init(|| {
-                let bytes = include_bytes!("providers/fixtures/coastal/waves.json.zlib");
+                let bytes = include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/coastal/waves.json.zlib"));
                 serde_json::from_slice(&crate::asset_codec::inflate_zlib(bytes)).unwrap()
             })
             .get(id.trim())

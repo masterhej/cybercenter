@@ -126,8 +126,33 @@ fn draw_list(
     let start = cursor
         .saturating_sub(usize::from(height / 2))
         .min(count.saturating_sub(usize::from(height)));
-    let mut y = u16::from(inner.height as usize >= count + 7);
-    let sections = inner.height as usize >= count + 4;
+    let domain_dividers = rows
+        .iter()
+        .enumerate()
+        .filter(|&(i, &item)| {
+            section_title(item, i.checked_sub(1).map(|n| rows[n]), true).is_some()
+        })
+        .count();
+    let compact_dividers = rows
+        .iter()
+        .enumerate()
+        .filter(|&(i, &item)| {
+            section_title(item, i.checked_sub(1).map(|n| rows[n]), false).is_some()
+        })
+        .count();
+    let domain_groups = !scroll
+        && domain_dividers > 0
+        && usize::from(inner.height) >= count + domain_dividers + 1;
+    let active_dividers = if domain_groups {
+        domain_dividers
+    } else {
+        compact_dividers
+    };
+    let sections = !scroll
+        && active_dividers > 0
+        && usize::from(inner.height) >= count + active_dividers + 1;
+    let spacer = sections && usize::from(inner.height) >= count + active_dividers * 2 + 2;
+    let mut y = u16::from(sections && usize::from(inner.height) >= count + active_dividers + 3);
     for (i, &item) in rows
         .iter()
         .enumerate()
@@ -135,10 +160,18 @@ fn draw_list(
         .take(usize::from(height))
     {
         let prev = i.checked_sub(1).map(|n| rows[n]);
-        if sections && let Some(title) = section_title(item, prev) {
-            y += u16::from(inner.height as usize >= count + 9);
+        if sections && let Some(title) = section_title(item, prev, domain_groups) {
+            if spacer && y > 0 {
+                y += 1;
+            }
+            if y >= height {
+                break;
+            }
             divider(buf, row(inner, y), title, state.ascii);
             y += 1;
+        }
+        if y >= height {
+            break;
         }
         let line = row(inner, y);
         hits.push(line, HitTarget::RailSlot(i));
@@ -152,9 +185,20 @@ fn draw_list(
     y
 }
 
-fn section_title(item: Row, prev: Option<Row>) -> Option<&'static str> {
+fn section_title(item: Row, prev: Option<Row>, domain_groups: bool) -> Option<&'static str> {
     match (item, prev) {
-        (Row::Topic(_), Some(Row::Desks)) => Some("TOPICS"),
+        (Row::Topic(t), Some(Row::Desks)) => {
+            Some(if domain_groups {
+                t.domain_meta().short
+            } else {
+                "TOPICS"
+            })
+        }
+        (Row::Topic(t), Some(Row::Topic(p)))
+            if domain_groups && t.domain_meta().id != p.domain_meta().id =>
+        {
+            Some(t.domain_meta().short)
+        }
         (Row::Group(..), Some(Row::TopicAll(_))) => Some("COLLECTIONS"),
         (Row::Group(..), Some(Row::Member(_) | Row::AlsoIn(..))) => Some("MORE IN TOPIC"),
         (Row::Member(_), Some(Row::Up)) => Some("INSTRUMENTS"),

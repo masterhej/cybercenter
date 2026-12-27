@@ -47,7 +47,7 @@ macro_rules! basins {
         static RANGES: [std::ops::Range<usize>; PLACES.len()] = [$($range,)+];
     };
 }
-include!("../providers/fixtures/gravis/basins.in");
+include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/gravis/basins.in"));
 
 const CARDS: [f32; 3] = [0.080, 0.373, 0.666];
 const CW: f32 = 0.251;
@@ -75,8 +75,8 @@ struct Basin {
 }
 
 fn archive(k: usize) -> &'static Basin {
-    const CALENDAR: &str = include_str!("../providers/fixtures/gravis/calendar.csv");
-    const BYTES: &[u8] = include_bytes!("../providers/fixtures/gravis/basins.z");
+    const CALENDAR: &str = include_str!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/gravis/calendar.csv"));
+    const BYTES: &[u8] = include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/gravis/basins.z"));
     static DATA: [OnceLock<Basin>; PLACES.len()] = [const { OnceLock::new() }; PLACES.len()];
     DATA[k].get_or_init(|| {
         let raw = crate::asset_codec::inflate_zlib_str(&BYTES[RANGES[k].clone()]);

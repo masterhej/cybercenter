@@ -113,7 +113,7 @@ impl Directory {
                     Row::Library,
                     Row::Desks,
                 ];
-                rows.extend(Topic::ALL.iter().copied().map(Row::Topic));
+                rows.extend(Topic::by_domain().iter().copied().map(Row::Topic));
                 rows
             }
             DirectoryPage::Desks => {

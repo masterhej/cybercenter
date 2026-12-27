@@ -19,7 +19,7 @@ use std::sync::OnceLock;
 pub(crate) const URL: &str = "https://www.ncei.noaa.gov/products/etopo-global-relief-model";
 const W: usize = 144;
 const H: usize = 112;
-const GRID_ZLIB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/etopo.bin.zlib"));
+const GRID_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/etopo.bin.zlib"));
 
 fn grid_bytes() -> &'static [u8] {
     static GRID: OnceLock<Vec<u8>> = OnceLock::new();

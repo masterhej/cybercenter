@@ -142,7 +142,7 @@ fn archives() -> &'static [Archive] {
                 rows: Vec::new(),
             })
             .collect();
-        let bytes = inflate_zlib(include_bytes!("../providers/fixtures/atlas/monthly.z"));
+        let bytes = inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/atlas/monthly.z")));
         assert!(bytes.len().is_multiple_of(16));
         for r in bytes.as_chunks::<16>().0 {
             let stream = &mut data[r[0] as usize * 3 + r[1] as usize];

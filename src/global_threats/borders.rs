@@ -2,7 +2,7 @@
 use crate::orbit::{Vec3, direction, dot, norm, scale};
 use std::sync::OnceLock;
 
-const BORDERS_ZLIB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/borders.txt.zlib"));
+const BORDERS_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/borders.txt.zlib"));
 
 pub struct BorderRing {
     pub code: [u8; 2],

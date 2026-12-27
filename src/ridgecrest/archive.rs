@@ -82,9 +82,7 @@ impl Entry {
 
 pub(super) fn get(index: usize) -> &'static Archive {
     static EXTRA: LazyLock<Vec<Archive>> = LazyLock::new(|| {
-        let bytes = crate::asset_codec::inflate_zlib(include_bytes!(
-            "../providers/fixtures/ridgecrest/ruptures.json.z"
-        ));
+        let bytes = crate::asset_codec::inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/ridgecrest/ruptures.json.z")));
         let entries: Vec<Entry> =
             serde_json::from_slice(&bytes).expect("USGS finite fault archive");
         assert!(

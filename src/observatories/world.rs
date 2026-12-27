@@ -75,7 +75,7 @@ pub(super) struct Group {
     metrics: &'static [Metric],
 }
 
-include!("../providers/fixtures/atlas/world.inc");
+include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/atlas/world.inc"));
 
 const fn external_places<const N: usize>(
     indices: [usize; N],
@@ -91,33 +91,23 @@ const fn external_places<const N: usize>(
     }
     out
 }
-include!("../providers/fixtures/observations/economic.inc");
+include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/economic.inc"));
 
-include!("../providers/fixtures/observations/indicators.inc");
+include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/indicators.inc"));
 
-include!("../providers/fixtures/observations/prices.inc");
+include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/prices.inc"));
 
 static FLAGS: LazyLock<Vec<u8>> = LazyLock::new(|| {
-    let mut flags = inflate_zlib(include_bytes!("../providers/fixtures/observations/flags.z"));
-    flags.extend(inflate_zlib(include_bytes!(
-        "../providers/fixtures/observations/indicators-flags.z"
-    )));
-    flags.extend(inflate_zlib(include_bytes!(
-        "../providers/fixtures/observations/prices-flags.z"
-    )));
+    let mut flags = inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/flags.z")));
+    flags.extend(inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/indicators-flags.z"))));
+    flags.extend(inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/prices-flags.z"))));
     flags
 });
 static VALUES: LazyLock<Vec<f64>> = LazyLock::new(|| {
-    let mut data = inflate_zlib(include_bytes!("../providers/fixtures/atlas/annual.z"));
-    data.extend(inflate_zlib(include_bytes!(
-        "../providers/fixtures/observations/economic.z"
-    )));
-    data.extend(inflate_zlib(include_bytes!(
-        "../providers/fixtures/observations/indicators.z"
-    )));
-    data.extend(inflate_zlib(include_bytes!(
-        "../providers/fixtures/observations/prices.z"
-    )));
+    let mut data = inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/atlas/annual.z")));
+    data.extend(inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/economic.z"))));
+    data.extend(inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/indicators.z"))));
+    data.extend(inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/observations/prices.z"))));
     let (rows, tail) = data.as_chunks::<8>();
     assert!(tail.is_empty());
     rows.iter().copied().map(f64::from_le_bytes).collect()

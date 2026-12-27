@@ -1,4 +1,6 @@
-use super::*;
+use crate::places::distance_km;
+use crate::providers::drifters::{DrifterArray, DrifterTrack, Fix, parse_sbd_csv, reference_atlantic_2012, regions::*};
+use std::sync::Arc;
 use crate::{
     config::{Config, Widget},
     credentials::Credentials,
@@ -254,7 +256,7 @@ fn shared_recorded_fleet_rebinds_two_widgets_without_sector_leakage() {
 
 #[test]
 fn spurs_gap_edge_hours_have_no_interpolated_fix() {
-    let arr = super::super::reference_atlantic_2012();
+    let arr = reference_atlantic_2012();
     let track = arr
         .tracks
         .iter()

@@ -12,6 +12,9 @@ macro_rules! topics {
         pub enum Topic { $($name,)+ }
         impl Topic {
             pub const ALL: &'static [Self] = &[$(Self::$name,)+];
+            pub const fn rust_ident(self) -> &'static str {
+                match self { $(Self::$name => stringify!($name),)+ }
+            }
             pub const fn label(self) -> &'static str {
                 match self { $(Self::$name => $label,)+ }
             }
@@ -975,6 +978,31 @@ impl Collection {
 }
 
 impl Topic {
+    pub fn meta(self) -> &'static worlddata_catalog::TopicMeta {
+        worlddata_catalog::topic_by_ident(self.rust_ident())
+            .expect("topic exists in worlddata-catalog")
+    }
+
+    pub fn domain_meta(self) -> &'static worlddata_catalog::DomainMeta {
+        &worlddata_catalog::DOMAINS[self.meta().domain_index]
+    }
+
+    /// Canonical topic order grouped by `worlddata_catalog` domain editorial order.
+    pub fn by_domain() -> &'static [Self] {
+        static ORDERED: std::sync::LazyLock<Vec<Topic>> = std::sync::LazyLock::new(|| {
+            let mut topics = Topic::ALL.to_vec();
+            topics.sort_by_key(|&t| {
+                let meta = t.meta();
+                (
+                    worlddata_catalog::DOMAINS[meta.domain_index].order,
+                    meta.order,
+                )
+            });
+            topics
+        });
+        &ORDERED
+    }
+
     pub fn collections(self) -> impl Iterator<Item = Collection> {
         Collection::ALL
             .iter()
@@ -1149,5 +1177,22 @@ mod tests {
         assert_eq!(log[1], Kind::WeatherRadar);
         assert_eq!(log[2], Kind::Flights);
         assert_ne!(log[0], Kind::AerosolPrism);
+
+        let grouped = Topic::by_domain();
+        assert_eq!(grouped.len(), Topic::ALL.len());
+        assert_eq!(grouped[0], Topic::Weather);
+        assert_eq!(grouped[1], Topic::Ocean);
+        let mut seen_domains = Vec::new();
+        for &topic in grouped {
+            let dom = topic.domain_meta().id;
+            if seen_domains.last() != Some(&dom) {
+                assert!(
+                    !seen_domains.contains(&dom),
+                    "domain {dom} split across non-contiguous topic blocks"
+                );
+                seen_domains.push(dom);
+            }
+        }
+        assert_eq!(seen_domains.len(), 6);
     }
 }

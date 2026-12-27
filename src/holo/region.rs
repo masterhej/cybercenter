@@ -187,7 +187,7 @@ impl Path {
 // Three zero-terminated lists of Natural Earth polylines. Keep this
 // geography out of the working set until a regional view opens.
 static LAYERS: LazyLock<[Vec<Path>; 3]> = LazyLock::new(|| {
-    let data = crate::asset_codec::inflate_zlib(include_bytes!("../../assets/locator-region.z"));
+    let data = crate::asset_codec::inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_ASSETS_DIR"), "/locator-region.z")));
     let mut bytes = data.as_slice();
     let layers = std::array::from_fn(|_| {
         let mut paths = Vec::new();

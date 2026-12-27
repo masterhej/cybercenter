@@ -19,9 +19,9 @@ mod archive;
 use archive::Archive;
 pub(crate) use archive::PLACES;
 pub(crate) const URL: &str = PLACES[0].url;
-const GRID_ZLIB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/grid.csv.zlib"));
-const RATE_ZLIB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/moment.csv.zlib"));
-const CATALOG_ZLIB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/catalog.csv.zlib"));
+const GRID_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/grid.csv.zlib"));
+const RATE_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/moment.csv.zlib"));
+const CATALOG_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/catalog.csv.zlib"));
 
 const COLS: usize = 28;
 const ROWS: usize = 12;

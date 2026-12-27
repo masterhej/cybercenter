@@ -172,10 +172,8 @@ dependencies = [
  "chrono-tz",
  "crossterm",
  "flate2",
- "jpeg-decoder",
  "libc",
  "ratatui",
- "roxmltree",
  "rustix",
  "serde",
  "serde_json",
@@ -185,6 +183,7 @@ dependencies = [
  "unicode-normalization",
  "ureq",
  "windows-sys 0.61.2",
+ "worlddata-assets",
  "worlddata-catalog",
  "worlddata-model",
  "worlddata-sources",
@@ -1348,6 +1347,13 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "23b97319f7b8343df12cc98938e5c3eb436064524c8d2b4e30a1d3a36eecdf81"
 
 [[package]]
+name = "worlddata-assets"
+version = "0.1.0"
+dependencies = [
+ "flate2",
+]
+
+[[package]]
 name = "worlddata-catalog"
 version = "0.1.0"
 dependencies = [
@@ -1367,12 +1373,18 @@ dependencies = [
 name = "worlddata-sources"
 version = "0.1.0"
 dependencies = [
+ "chrono-tz",
  "flate2",
+ "jpeg-decoder",
+ "libc",
  "roxmltree",
+ "rustix",
  "serde",
  "serde_json",
  "sgp4",
  "ureq",
+ "windows-sys 0.61.2",
+ "worlddata-assets",
  "worlddata-catalog",
  "worlddata-model",
 ]

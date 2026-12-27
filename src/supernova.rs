@@ -108,7 +108,7 @@ fn archive() -> &'static [Object; 3] {
     static DATA: OnceLock<[Object; 3]> = OnceLock::new();
     DATA.get_or_init(|| {
         let csv = crate::asset_codec::inflate_zlib_str(include_bytes!(concat!(
-            env!("OUT_DIR"),
+            env!("WORLDDATA_COMPRESSED_DIR"),
             "/ztf-dr1.csv.zlib"
         )));
         let mut rows: [Vec<Point>; 3] = std::array::from_fn(|_| Vec::new());

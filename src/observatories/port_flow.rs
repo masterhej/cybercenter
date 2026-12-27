@@ -277,7 +277,7 @@ const MONTHLY: &[Place] = &[
         .aliases("FIOUL, Uleaborg"),
 ];
 
-const QUARTERLY: &[Place] = &include!("../providers/fixtures/port_flow/eu-places.in");
+const QUARTERLY: &[Place] = &include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/port_flow/eu-places.in"));
 pub(crate) const PLACES: &[Place] = &{
     let mut all = [MONTHLY[0]; MONTHLY.len() + QUARTERLY.len()];
     let mut i = 0;
@@ -497,9 +497,7 @@ fn other_ports() -> Vec<Archive> {
     archive(&archive_text!("port_flow/ports.csv"), &MONTHLY[1..], 12)
 }
 fn quarterly_ports() -> Vec<Archive> {
-    let csv = crate::asset_codec::inflate_zlib_str(include_bytes!(
-        "../providers/fixtures/port_flow/eu-quarters.z"
-    ));
+    let csv = crate::asset_codec::inflate_zlib_str(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/port_flow/eu-quarters.z")));
     archive(&csv, QUARTERLY, 4)
 }
 

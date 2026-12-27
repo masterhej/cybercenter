@@ -1,7 +1,7 @@
  CHANNEL LIBRARY   210 instruments  /  67 collections                 Esc Close
   / ship_
 
-  All results   Channels A-Z   Favorites  Left / Right   Filter
+  All   Logical   Favorites   Live   Archives   A-Z  Left / Right   Filter
 
 ┌ RESULTS ─────────── 1 / 10 ┐  SHIPPING
 │ + Shipping           SET 3 │  Ocean  +  Logistics    >    Open in Ocean
@@ -23,4 +23,4 @@
  Tab   142 places    /    Åland Sea   CARGO RADAR
  Enter Open collection   Tab Places   Esc Close
 
-Styled buffer FNV: 4835cb016c740a89
+Styled buffer FNV: 446b35d4aac1a981

@@ -218,10 +218,10 @@ fn profile(site: usize) -> &'static [Sample] {
         return dome_c();
     }
     const PACKED: [&[u8]; PLACES.len() - 1] = [
-        include_bytes!("../providers/fixtures/ice_core/vostok.z"),
-        include_bytes!("../providers/fixtures/ice_core/taldice.z"),
-        include_bytes!("../providers/fixtures/ice_core/edml.z"),
-        include_bytes!("../providers/fixtures/ice_core/ngrip.z"),
+        include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/ice_core/vostok.z")),
+        include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/ice_core/taldice.z")),
+        include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/ice_core/edml.z")),
+        include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/ice_core/ngrip.z")),
     ];
     static CORES: [OnceLock<Vec<Sample>>; PACKED.len()] = [const { OnceLock::new() }; PACKED.len()];
     CORES[site - 1].get_or_init(|| unpack(PACKED[site - 1], site == 1))

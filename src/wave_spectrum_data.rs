@@ -4,9 +4,9 @@ use sgp4::chrono::NaiveDateTime;
 use std::sync::OnceLock;
 
 pub(crate) const N: usize = 46;
-const BINS: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/bins.csv.zlib"));
-const WIND: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/wind.csv.zlib"));
-const SWELL: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/swell.csv.zlib"));
+const BINS: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/bins.csv.zlib"));
+const WIND: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/wind.csv.zlib"));
+const SWELL: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/swell.csv.zlib"));
 const DATETIME: &str = "%Y-%m-%dT%H:%MZ";
 
 #[derive(Clone, Copy, Debug)]
@@ -182,9 +182,7 @@ fn window(csv: &str, id: &str, label: &'static str) -> Capture {
 fn replays() -> &'static [[Capture; 2]] {
     static WINDOWS: OnceLock<Vec<[Capture; 2]>> = OnceLock::new();
     WINDOWS.get_or_init(|| {
-        let csv = inflate_zlib_str(include_bytes!(
-            "providers/fixtures/wave_spectrum/replays.csv.zlib"
-        ));
+        let csv = inflate_zlib_str(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/wave_spectrum/replays.csv.zlib")));
         let mut windows = csv.split('@').skip(1);
         let pairs = crate::wave_spectrum::PLACES[1..]
             .iter()

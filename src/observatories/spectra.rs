@@ -46,7 +46,7 @@ struct Target {
     range: Range<usize>,
     observed: &'static str,
 }
-include!("../providers/fixtures/atlas/spectra.inc");
+include!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/atlas/spectra.inc"));
 
 #[derive(Clone, Copy)]
 struct Bin {
@@ -65,7 +65,7 @@ impl Bin {
     }
 }
 static DATA: LazyLock<Vec<Bin>> = LazyLock::new(|| {
-    let raw = inflate_zlib(include_bytes!("../providers/fixtures/atlas/spectra.z"));
+    let raw = inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/atlas/spectra.z")));
     let (bins, tail) = raw.as_chunks::<25>();
     assert!(tail.is_empty());
     bins.iter()

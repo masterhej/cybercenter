@@ -16,7 +16,7 @@ use crate::{
 use ratatui::{buffer::Buffer, layout::Rect, style::Style};
 
 pub(crate) const URL: &str = "https://archive.stsci.edu/missions-and-data/kepler";
-const DATA: &[u8] = include_bytes!("providers/fixtures/transit/kepler-q2.bin");
+const DATA: &[u8] = include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/transit/kepler-q2.bin"));
 const N: usize = 24;
 const PLOT: Bounds = Bounds([0.098, 0.135, 0.681, 0.491]);
 const STACK: Bounds = Bounds([0.098, 0.638, 0.681, 0.939]);

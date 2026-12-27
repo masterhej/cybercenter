@@ -20,37 +20,6 @@ use std::{
 mod places;
 pub(crate) use places::{HISTORY, PLACES};
 
-const ARCHIVE: &str = "NOAA CO-OPS / preliminary archive / 2026-12-21";
-const QLD_ARCHIVE: &str = "Queensland Government / Coastal Data System / archive / 2026-12-21";
-const NORWAY_ARCHIVE: &str =
-    "Kartverket / Norwegian Mapping Authority, Hydrographic Service / archive / 2026-12-21";
-
-impl CoastalDatum {
-    fn label(self) -> &'static str {
-        match self {
-            Self::Mllw => "MLLW",
-            Self::Chart => "CD",
-            Self::Lat => "LAT",
-        }
-    }
-
-    fn agency(self) -> &'static str {
-        match self {
-            Self::Mllw => "NOAA",
-            Self::Chart => "Kartverket",
-            Self::Lat => "Queensland",
-        }
-    }
-
-    fn archive(self) -> &'static str {
-        match self {
-            Self::Mllw => ARCHIVE,
-            Self::Chart => NORWAY_ARCHIVE,
-            Self::Lat => QLD_ARCHIVE,
-        }
-    }
-}
-
 // Both views of the water use exactly the same data window and vertical transform.
 #[cfg(test)]
 const STEP: u64 = 360;
@@ -1687,19 +1656,19 @@ fn archived(place: &crate::places::Place) -> Option<(CoastalReport, u64)> {
         (
             CoastalDatum::Chart,
             &NORWAY,
-            include_bytes!("providers/fixtures/coastal/norway.json.zlib").as_slice(),
+            include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/coastal/norway.json.zlib")).as_slice(),
         )
     } else if place.id.starts_with("AU-") {
         (
             CoastalDatum::Lat,
             &QUEENSLAND,
-            include_bytes!("providers/fixtures/coastal/queensland.json.zlib").as_slice(),
+            include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/coastal/queensland.json.zlib")).as_slice(),
         )
     } else {
         (
             CoastalDatum::Mllw,
             &NOAA,
-            include_bytes!("providers/fixtures/coastal/levels.json.zlib").as_slice(),
+            include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/coastal/levels.json.zlib")).as_slice(),
         )
     };
     let archive = cache
@@ -1741,7 +1710,7 @@ pub(crate) fn demo_for(snap: &mut Snapshot, widget: &crate::config::Widget) {
     };
     let Some((report, last)) = PLACES.iter().find(|p| p.id == id).and_then(archived) else {
         snap.coastal = None;
-        snap.source = ARCHIVE.into();
+        snap.source = CoastalDatum::Mllw.archive().into();
         snap.error = Some(format!("No archive for station {id}"));
         return;
     };

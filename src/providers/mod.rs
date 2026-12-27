@@ -1,87 +1,8 @@
-//! Bounded background acquisition and normalized feed snapshots.
+//! Bounded background acquisition scheduler over `worlddata-sources`.
 
-mod air;
-mod aurora;
-pub(crate) mod baltic_ais;
-pub mod bgp;
-pub mod clock_orrery;
-mod close_approaches;
-mod coastal;
-pub mod containers;
-pub mod cosmic;
-pub mod ct_logs;
-pub(crate) mod dart;
-mod drap;
-pub(crate) mod drifters;
-pub mod dsn;
-mod earth_epic;
-mod earth_rotation;
-mod exoplanets;
-mod fireballs;
-pub mod fleet;
-mod flights;
-pub mod gamma;
-pub(crate) mod grid;
-pub mod harbor;
-#[cfg_attr(
-    not(test),
-    expect(
-        dead_code,
-        reason = "Only HTTP tests still use get_json_bounded_with_headers"
-    )
-)]
-mod http;
-pub mod kev;
-pub mod lan;
-pub mod log_radar;
-pub(crate) mod magnetometer;
-pub mod mempool;
-pub mod net_recon;
-pub mod ocean_ais;
-pub mod ooni;
-mod releases;
-pub mod rf_sdr;
-mod service_status;
-pub mod sockets;
-pub mod tor_mesh;
-pub mod trace_lab;
-mod treasury;
-mod wave;
-pub mod whodis;
-pub(crate) use grid::PERIOD as GRID_PERIOD;
-mod radar;
-pub(crate) mod river;
-mod satellites;
-mod seismology;
-mod solar;
-pub(crate) mod sounding;
-mod stocks;
-mod threats;
-mod weather;
-
-pub(crate) use close_approaches::{
-    AU_KM as FLYBY_AU_KM, demo as demo_flyby, reference as flyby_reference,
-};
-pub use close_approaches::{Approach as FlybyApproach, Catalog as FlybyCatalog};
-pub use dart::{Array as DartArray, Buoy as DartBuoy, Sample as DartSample};
-pub(crate) use dart::{demo as demo_dart, reference_tohoku as dart_reference_tohoku};
-pub(crate) use drap::demo as demo_drap;
-pub use drifters::{DrifterArray, DrifterTrack, Fix as DrifterFix, SwarmFix as DrifterSwarmFix};
-pub(crate) use drifters::{
-    demo as demo_drifters, reference_atlantic_2012 as drifters_reference_2012,
-};
-pub(crate) use earth_epic::demo as demo_earth_epic;
-pub(crate) use earth_rotation::demo_snapshot as demo_earth_rotation;
-pub use earth_rotation::{Day as EarthRotationDay, Status as EarthRotationStatus};
-pub(crate) use exoplanets::demo as demo_exoplanets;
-pub(crate) use fireballs::demo as demo_fireballs;
-pub(crate) use flights::lookup_flight;
-pub(crate) use magnetometer::demo_snapshot as demo_magnetometer;
-pub use magnetometer::{Array as MagnetometerArray, Station as MagnetometerStation};
-pub use sounding::{Catalog as SoundingCatalog, Level as SoundingLevel, Sounding};
-pub(crate) use sounding::{
-    demo as demo_sounding, reference_heat_dome as sounding_reference_heat_dome,
-};
+pub use worlddata_sources::providers::*;
+#[cfg(test)]
+mod drifters_region_tests;
 
 use crate::config::{Config, Widget};
 use crate::credentials::Credentials;
@@ -117,88 +38,6 @@ struct ResultItem {
     key: String,
     ticket: u64,
     outcome: Option<Result<Acquired, FeedError>>,
-}
-
-struct Acquired {
-    snapshot: Snapshot,
-    satellite_json: Option<String>,
-    min_delay: Option<u64>,
-    retry_after: Option<u64>,
-}
-
-impl Acquired {
-    fn respecting_retry_after(mut self, delay: Option<u64>) -> Self {
-        self.retry_after = delay;
-        self
-    }
-}
-
-/// Match an Open-Meteo batch to requested locations without relying on response order.
-fn indexed_locations<T>(
-    rows: Vec<T>,
-    count: usize,
-    index: impl Fn(&T) -> Option<usize>,
-) -> Result<Vec<Option<T>>, FeedError> {
-    let mut locations: Vec<Option<T>> = (0..count).map(|_| None).collect();
-    for row in rows {
-        let slot = index(&row)
-            .and_then(|i| locations.get_mut(i))
-            .filter(|slot| slot.is_none())
-            .ok_or_else(|| FeedError::new("Unexpected Open-Meteo location index"))?;
-        *slot = Some(row);
-    }
-    Ok(locations)
-}
-
-struct FeedPair<L, R> {
-    left: Option<L>,
-    right: Option<R>,
-    retry_after: Option<u64>,
-}
-
-/// Fetch related products at one origin. Do not make the second request after throttling.
-fn fetch_pair<L, R>(
-    left: impl FnOnce() -> Result<L, FeedError>,
-    right: impl FnOnce() -> Result<R, FeedError>,
-) -> Result<FeedPair<L, R>, FeedError> {
-    let left = match left() {
-        Err(err) if err.retry_after.is_some() => return Err(err),
-        result => result,
-    };
-    match (left, right()) {
-        (Ok(left), Ok(right)) => Ok(FeedPair {
-            left: Some(left),
-            right: Some(right),
-            retry_after: None,
-        }),
-        (Ok(left), Err(err)) => Ok(FeedPair {
-            left: Some(left),
-            right: None,
-            retry_after: err.retry_after,
-        }),
-        (Err(_), Ok(right)) => Ok(FeedPair {
-            left: None,
-            right: Some(right),
-            retry_after: None,
-        }),
-        (Err(_), Err(err)) if err.retry_after.is_some() => Err(err),
-        (Err(err), Err(_)) => Err(err),
-    }
-}
-
-#[derive(Debug)]
-struct FeedError {
-    message: String,
-    retry_after: Option<u64>,
-}
-
-impl FeedError {
-    fn new(message: impl Into<String>) -> Self {
-        Self {
-            message: message.into(),
-            retry_after: None,
-        }
-    }
 }
 
 #[derive(Serialize, Deserialize)]
@@ -1146,9 +985,10 @@ fn spawn_worker(rx: Arc<Mutex<Receiver<Job>>>, tx: SyncSender<ResultItem>) {
 }
 
 fn fetch(agent: &ureq::Agent, job: &Job) -> Result<Acquired, FeedError> {
+    let src_cfg = job.config.source_config();
     match job.provider {
-        "stocks" => stocks::fetch(agent, &job.config, job.credentials.finnhub_token.as_deref()),
-        "satellites" => satellites::fetch(agent, &job.config),
+        "stocks" => stocks::fetch(agent, &src_cfg, job.credentials.finnhub_token.as_deref()),
+        "satellites" => satellites::fetch(agent, &src_cfg),
         "flights" => flights::fetch(
             agent,
             job.credentials
@@ -1157,7 +997,7 @@ fn fetch(agent: &ureq::Agent, job: &Job) -> Result<Acquired, FeedError> {
                 .zip(job.credentials.opensky_client_secret.as_deref()),
             job.config.cities.first().map(|city| (city.lat, city.lon)),
         ),
-        "weather" => weather::fetch(agent, &job.config),
+        "weather" => weather::fetch(agent, &src_cfg),
         "radar" => radar::fetch(agent),
         "threats" => threats::fetch(agent),
         "seismology" => seismology::fetch(agent),
@@ -1185,14 +1025,14 @@ fn fetch(agent: &ureq::Agent, job: &Job) -> Result<Acquired, FeedError> {
             s.drifters = Some(arr);
             acquired(s)
         }),
-        "coastal" => coastal::fetch(agent, coastal::station(&job.config)),
+        "coastal" => coastal::fetch(agent, coastal::station(&src_cfg)),
         "grid" => grid::fetch_at(agent, job.config.provider_place),
-        "river" => river::fetch(agent, river::station(&job.config)),
+        "river" => river::fetch(agent, river::station(&src_cfg)),
         "air" => air::fetch(agent, &job.config.cities),
-        "service-status" => service_status::fetch(agent, &job.config),
-        "wave" => wave::fetch(agent, wave::station(&job.config)),
+        "service-status" => service_status::fetch(agent, &src_cfg),
+        "wave" => wave::fetch(agent, wave::station(&src_cfg)),
         "treasury" => treasury::fetch(agent),
-        "releases" => releases::fetch(agent, &job.config),
+        "releases" => releases::fetch(agent, &src_cfg),
         "probe" => {
             let spec = job.probe.clone().unwrap_or_default();
             crate::probe::fetch(agent, &spec)
@@ -1499,7 +1339,7 @@ fn interval(
         }
         "weather" | "air" => config.refresh.weather.max(900),
         "radar" => config.refresh.radar.max(600),
-        "coastal" if coastal::station(config).contains('-') => 600,
+        "coastal" if coastal::station(&config.source_config()).contains('-') => 600,
         "coastal" => 360,
         "grid" => 600,
         "river" => 600,
@@ -1636,119 +1476,6 @@ fn prune_cache(dir: &PathBuf) {
     }
 }
 
-fn get(
-    agent: &ureq::Agent,
-    url: &str,
-    limit: usize,
-) -> Result<(String, Option<u64>, Option<u64>), FeedError> {
-    let response = agent
-        .get(url)
-        .config()
-        .http_status_as_error(false)
-        .build()
-        .call()
-        .map_err(|error| http_error(error, None))?;
-    finish_response(response, limit)
-}
-
-fn post(
-    agent: &ureq::Agent,
-    url: &str,
-    content_type: &str,
-    body: impl ureq::AsSendBody,
-    limit: usize,
-) -> Result<(String, Option<u64>, Option<u64>), FeedError> {
-    let response = agent
-        .post(url)
-        .header("Content-Type", content_type)
-        .config()
-        .http_status_as_error(false)
-        .build()
-        .send(body)
-        .map_err(|error| http_error(error, None))?;
-    finish_response(response, limit)
-}
-
-fn finish_response(
-    mut response: ureq::http::Response<ureq::Body>,
-    limit: usize,
-) -> Result<(String, Option<u64>, Option<u64>), FeedError> {
-    if response.status().is_client_error() || response.status().is_server_error() {
-        return Err(response_error(&response));
-    }
-    let remaining = header_number(&response, "x-rate-limit-remaining");
-    let retry = retry_after(&response);
-    let body = response
-        .body_mut()
-        .with_config()
-        .limit(limit as u64)
-        .read_to_string()
-        .map_err(|e| FeedError::new(e.to_string()))?;
-    Ok((body, remaining, retry))
-}
-
-fn response_error(response: &ureq::http::Response<ureq::Body>) -> FeedError {
-    http_error(
-        ureq::Error::StatusCode(response.status().as_u16()),
-        retry_after(response),
-    )
-}
-
-fn retry_after(response: &ureq::http::Response<ureq::Body>) -> Option<u64> {
-    header_number(response, "retry-after")
-        .or_else(|| header_number(response, "x-rate-limit-retry-after-seconds"))
-        .or_else(|| retry_after_date(response))
-}
-
-fn retry_after_date(response: &ureq::http::Response<ureq::Body>) -> Option<u64> {
-    let value = response.headers().get("retry-after")?.to_str().ok()?;
-    let date = sgp4::chrono::DateTime::parse_from_str(value, "%a, %d %b %Y %H:%M:%S GMT").ok()?;
-    let delay = date.timestamp() - now() as i64;
-    (delay > 0).then_some(delay as u64)
-}
-
-fn header_number(response: &ureq::http::Response<ureq::Body>, name: &str) -> Option<u64> {
-    response.headers().get(name)?.to_str().ok()?.parse().ok()
-}
-
-fn http_error(error: ureq::Error, retry_after: Option<u64>) -> FeedError {
-    match error {
-        ureq::Error::StatusCode(429) => FeedError {
-            message: "rate limit reached".into(),
-            retry_after: Some(retry_after.unwrap_or(3600)),
-        },
-        ureq::Error::StatusCode(503) => FeedError {
-            message: "HTTP status 503".into(),
-            retry_after,
-        },
-        ureq::Error::StatusCode(401) => FeedError::new("authentication expired or rejected"),
-        ureq::Error::StatusCode(code) => FeedError::new(format!("HTTP status {code}")),
-        ureq::Error::Timeout(kind) => FeedError::new(format!("request timed out: {kind:?}")),
-        ureq::Error::HostNotFound => FeedError::new("provider hostname not found"),
-        ureq::Error::Tls(_) => FeedError::new("TLS connection failed"),
-        _ => FeedError::new("network request failed"),
-    }
-}
-
-fn snapshot(id: &str, source: &str, observed: u64) -> Snapshot {
-    Snapshot {
-        id: id.into(),
-        source: source.into(),
-        observed,
-        fetched: now(),
-        ..Snapshot::default()
-    }
-}
-
-fn acquired(snapshot: Snapshot) -> Acquired {
-    Acquired {
-        snapshot,
-        satellite_json: None,
-        min_delay: None,
-        retry_after: None,
-    }
-}
-
 fn place_signature(kind: Kind, config: &Config) -> String {
     crate::places::list(kind)
         .get(config.provider_place)
@@ -1763,9 +1490,9 @@ fn signature(config: &Config, probe: Option<&crate::probe::ProbeSpec>, id: &str)
             "{:?}",
             &config.cities[..config.cities.len().min(air::MAX_CITIES)]
         ),
-        "coastal" => coastal::station(config).into(),
-        "river" => river::station(config).into(),
-        "wave" => wave::station(config).into(),
+        "coastal" => coastal::station(&config.source_config()).into(),
+        "river" => river::station(&config.source_config()).into(),
+        "wave" => wave::station(&config.source_config()).into(),
         "gamma_lab" if config.provider_place == gamma::HK => "hk".into(),
         "grid" if config.provider_place > 0 => place_signature(Kind::GridPulse, config),
         "harbor" => place_signature(Kind::HarborClockwork, config),

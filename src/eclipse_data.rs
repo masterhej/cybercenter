@@ -4,7 +4,7 @@ use serde::Deserialize;
 use sgp4::chrono::NaiveDate;
 use std::sync::{Arc, OnceLock};
 
-const RAW_JSON_ZLIB: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/paths.json.zlib"));
+const RAW_JSON_ZLIB: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/paths.json.zlib"));
 
 #[derive(Clone, Copy, Debug)]
 pub struct Sample {

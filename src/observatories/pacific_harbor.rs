@@ -256,9 +256,7 @@ struct Archive {
 }
 
 static DATA: LazyLock<Archive> = LazyLock::new(|| {
-    let bytes = crate::asset_codec::inflate_zlib(include_bytes!(
-        "../providers/fixtures/pacific_harbor/pacific.json.z"
-    ));
+    let bytes = crate::asset_codec::inflate_zlib(include_bytes!(concat!(env!("WORLDDATA_FIXTURES_DIR"), "/pacific_harbor/pacific.json.z")));
     let archive: Archive = serde_json::from_slice(&bytes).expect("Pacific Harbor archive");
     assert!(
         archive

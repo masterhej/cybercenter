@@ -2,25 +2,25 @@
 │                                                                              │
 │  / s▏                                                                        │
 │                                                                              │
-│   MARKET TAPE             ┌ PREVIEW ───────────────────────────────── DEMO ┐ │
-│   SOLAR ACTIVITY          │ Audio deck: wave, FFT, XY, waterfall, radial,  │ │
-│ ▸ AUDIO ANALYZER          │                                                │ │
-│   ORBITAL OBJECTS         │  Wave   FFT   XY Phase   Waterfall   Radial    │ │
-│   SEISMOLOGY              │  MICROPHONE                DEMO  PK -3.5 dBFS  │ │
-│   SYSTEM TELEMETRY   [2]  │ ⣄⠉▀▀▘▀▀▝▗⡀▀▀▘▀▀▘⣠▖▀▀▘▀▝▀⢀⣀⡀▀▘▀▝▀▚▄⡀▀▘▀▘▀▚▄⡀▀⠉⢹ │ │
-│   STARFIELD               │ ⠙▚▄▖▄▄⣀▟⠉▚⣦▄▄⢀⡀⣠⡏⠓⣦⣦▖▄▗⣀⡏⠙▙⣦⡀▄⢀⣀▞▀⠧▄⣄▄⢀⣀⣸⠏▜⣴⣆▄ │ │
-│   STATUS DECK             │ ▀⠈⠈⠻▄⡶▀▘▀▀▝⠸⣆▟▀▘▀▀⠈▝⢦⣸▀⠙⠁▀⠈⠈▜⣠⠞▀⠁▀▀⠉⢹⣀⡞▀⠉▀▝⠁⠙⣆ │ │
-│   RADIOSONDE              │ ⣇⣀▀▝▀▘▀▝▀▀▀▝⠉▘▀▘▀▀▀▀⠈⠉▝▀▀▀▀▀⠈⠋▝▀▀▀▀▀▝⠈⠁▀▀▀▀▀⣀▝ │ │
-│   SOLAR ECLIPSE           │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰··|··  RMS -9.8 dBFS │ │
-│   SOLAR BUTTERFLY         │  SPEAKERS                  DEMO  PK -4.8 dBFS  │ │
-│   SATURN RINGS            │ ⡀⣀⡀▄▘▀▀▝▘▀▀▀▘▀⣀⢀⣀▗▖▀▘▀▝▀▘▀▀▀⢀⡀⢀⡀▚▀▀▀▘▀▘▀▘▀▀⢀⡀⣀ │ │
-│   SUBSURFACE LAB          │ ⠷⠏▚▜⣄▄▄▟▄▄⢀⡀⡴⣴⠟⠾⠹▞▚⣠▖▄▟▄▄⣀▗▄▟⠹⠟⢳▛⣇▄⡀▄▄▙⢀⡀⣰⣦▛⠷⠇ │ │
-│   SOCKET MATRIX           │ ▀▀▀▝⠉⠸▟⢳⣴⢧⡞⠻▘⠉▀▘▀▀⠈⠉▜⡞⣇▞▄⠟▀⠉⠁▀▝▀▀⠉⠉▙▜⣴▚▟⠹⠏⠈⠁▀▀ │ │
-│   SEAFLOOR CANYON ATLAS   │ ⣇⣀▀▀▀▀▀⠈⠁⠈⠁▀▀▀▀▘▀▀▀▀▀▀⠈⠁⠉▀▀▀▀▀▝▀▀▀▀▀▝⠉⠈⠁▀▀▀▀⣀⣸ │ │
-│   SOLAR RADIO REPLAY      │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰··|··  RMS -10.3 dBFS │ │
-│   SNOWPACK REPLAY         └────────────────────────────────────────────────┘ │
+│   SOLAR ACTIVITY          ┌ PREVIEW ───────────────────────── DEMO PREVIEW ┐ │
+│   MARKET TAPE             │ Earthquakes, active & subsea volcanoes, tecton │ │
+│ ▸ SEISMOLOGY              │                                                │ │
+│   ORBITAL OBJECTS         │  ALL   QUAKES   VOLCANO   SUBSEA   PLATES      │ │
+│   SYSTEM TELEMETRY   [2]  │                                                │ │
+│   AUDIO ANALYZER          │          ⢀⣠⠄⠄⢲⠐⣶⣦⢤⣀            TSUNAMI! TRACK  │ │
+│   RADIOSONDE              │        ⣠⡀⠉⠉⣠⢶⠚⠋⣀⠶⣀⡈⠑⠄⡀        ⢀⡀⢀⢀ ⣀⢀⣠ ⢀⣀⢀⢀⢀⡀⡀ │ │
+│   STATUS DECK             │      ⢸⠤⡧⠒⢺⠒⢸⠎⠔⠈⢦⢔⣯⣥⠴⣆⡘⣄       ⠉⠉⠉⠉⠉⠈⠉⢁⠉⠁⠈⠉⠁⠉⠈⠈ │ │
+│   SOCKET MATRIX           │      ⡞⠈⡎⠉⡆⢀⠘⣆⡸⢀⣐⡶⠏⠯⠵⠈⢇⠈⡀      ⠉⠉⠉⠉⠉⠙⠉⠉⡊⡉⠉⠉⠉⠉⠉⠉ │ │
+│   SEAFLOOR CANYON ATLAS   │     ⢀⢀⢢⣀⣀⠤⡀⡶⠬⢠⠤⢄⣀⠫⡁ ⠙⠢⣷⢹      ⠒⠉⠙⠛⠙⠊⠚⠳⠑⠛⠊⠋⠒⠛⠙⠊ │ │
+│   SNOWPACK REPLAY         │     ⠈⠂⠈⠧⠂⠈⠎⠘⠐⠣⣈⡸⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠒⠂Alaska P… M6.9  │ │
+│   GREAT LAKES ICE         │     ⠈⣇⣄⡇⠓⠤⣀⢠⠃  ⢸ ⢀⡠⠁⠙⠓⠁⠃       D:33km · NA/P…  │ │
+│   SOIL PULSE              │      ⠘⢦⡀⡀  ⢹⠉⠓⠒⡀⡏⠁  ⢣⢀⠞        TSUNAMI WARNI…  │ │
+│   SWOT WATER LEVELS       │       ⠈⠂⠆⠆⣀⣇   ⠁⣇⣀⠤⢀⡰⠊                         │ │
+│   SOLAR ECLIPSE           │          ⠙⠂⡞⠄⡆⣀⣀⡠⠤⠚⠁                           │ │
+│   SOLAR BUTTERFLY         │            ⠉⠉⠁                                 │ │
+│   SATURN RINGS            └────────────────────────────────────────────────┘ │
 │                                                                              │
-│ ↑↓ Select   Enter Swap Home slots   Esc Back                                 │
+│ ↑↓ Select   Enter Replace   Esc Back                                         │
 └──────────────────────────────────────────────────────────────────────────────┘
 
-Styled buffer FNV: e61bdb6244a8a65f
+Styled buffer FNV: 8c1a33a924b9a0cc

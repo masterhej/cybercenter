@@ -115,23 +115,27 @@ macro_rules! crop {
             picks: [Cell($a, $row), Cell($b, $row), Cell($c, $row)],
             clouds: [
                 include_bytes!(concat!(
-                    "../providers/fixtures/tortugas_cutaway/",
+                    env!("WORLDDATA_FIXTURES_DIR"),
+                    "/tortugas_cutaway/",
                     $path,
                     "cloud-2.z"
                 )),
                 include_bytes!(concat!(
-                    "../providers/fixtures/tortugas_cutaway/",
+                    env!("WORLDDATA_FIXTURES_DIR"),
+                    "/tortugas_cutaway/",
                     $path,
                     "cloud-26.z"
                 )),
                 include_bytes!(concat!(
-                    "../providers/fixtures/tortugas_cutaway/",
+                    env!("WORLDDATA_FIXTURES_DIR"),
+                    "/tortugas_cutaway/",
                     $path,
                     "cloud-27.z"
                 )),
             ],
             stats: include_bytes!(concat!(
-                "../providers/fixtures/tortugas_cutaway/",
+                env!("WORLDDATA_FIXTURES_DIR"),
+                "/tortugas_cutaway/",
                 $path,
                 "surface-stats.z"
             )),

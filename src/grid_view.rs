@@ -8,7 +8,7 @@ use crate::{
         pip,
         stage25d::{self as stage, Box3D, StageBox25},
     },
-    model::{GridFuel, GridMix, GridPeriod, GridReport, Snapshot},
+    model::{GridMix, GridPeriod, GridReport, Snapshot},
     providers::{
         GRID_PERIOD,
         grid::{PLACES, is_danish},
@@ -17,7 +17,6 @@ use crate::{
     theme::{self, AMBER, BAR, GRID, MUTED, TEAL, TEXT, bold, fg, right, row, write},
 };
 use ratatui::{buffer::Buffer, layout::Rect, style::Color};
-use std::sync::Arc;
 
 const HORIZON: u64 = 48 * 3600;
 const TURN: u64 = 240;
@@ -1680,44 +1679,14 @@ fn braille_trace(g: &mut BrailleGrid, f: &Forecast, actual: bool) {
 }
 
 pub(crate) fn demo(snap: &mut Snapshot) {
-    const START: u64 = 1_791_072_000 / GRID_PERIOD * GRID_PERIOD;
-    let periods = (0..96)
-        .map(|i| GridPeriod {
-            start: START + i * GRID_PERIOD,
-            actual: (i == 0).then_some(143),
-            forecast: Some(
-                (111.0 + 52.0 * (i as f64 / 7.5).cos() + 21.0 * (i as f64 / 3.0).sin()) as u16,
-            ),
-        })
-        .collect();
-    let fuels = [
-        ("wind", 41.0),
-        ("gas", 22.0),
-        ("nuclear", 16.0),
-        ("imports", 11.0),
-        ("hydro", 6.0),
-        ("solar", 4.0),
-    ]
-    .into_iter()
-    .map(|(name, percent)| GridFuel {
-        name: name.into(),
-        percent,
-    })
-    .collect();
-    snap.grid = Some(Arc::new(GridReport {
-        periods,
-        mix: Some(GridMix {
-            start: START,
-            fuels,
-        }),
-        ..GridReport::default()
-    }));
+    worlddata_sources::providers::grid_demo(snap);
 }
 
 #[cfg(test)]
 pub(crate) mod tests {
     use super::*;
-    use crate::holo::kitty;
+    use crate::{holo::kitty, model::GridFuel};
+    use std::sync::Arc;
 
     pub(crate) fn test_state(snapshots: &dyn crate::model::SnapshotLookup) -> SceneState<'_> {
         SceneState {

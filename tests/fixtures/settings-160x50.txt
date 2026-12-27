@@ -7,46 +7,46 @@
  │ Search library │ Settings index               Shared channel  /  Markets                                                                  │⠁⠄ ⠄⠈⡠⠤⠒⠒⠤⢄⠄⢀⠄⠈ │
  │ Saved desks    │ Home slots                                                                                                               │⣀⣀⣀⡠⠔⠁⠅⠅ ⠅⢐⠉⠁⠙⢆ │
  │                │ Channels                     ▸ Channel                  MARKET TAPE                                                      │⠅⢕⢐⢐⠈⠅⠅⠅ ⠅⢐⢕ ⢕⢕ │
- │ TOPICS ────────│ Display                        Custom title                                                                              │⠔⠒⠒⠒⠉⠉⠉⠑⠒⠒⠢⠔⠒⠒⠒ │
+ │ EARTH ─────────│ Display                        Custom title                                                                              │⠔⠒⠒⠒⠉⠉⠉⠑⠒⠒⠢⠔⠒⠒⠒ │
  │ Weather & Clima│ Feeds & Refresh                Accent color             cyan                                                             │······    43.3% │
  │ Ocean          │ Dashboards                     Animation                On                                                               │···  39%  V:50% │
  │ Rivers, Lakes &│ Rotation                       Animation speed          1                                                                │↓1.5M/s ↑425K/s │
  │ Earth & Physics│ Finnhub                        Symbols (CSV)            AAPL, MSFT, NVDA, GOOGL, AMZN, META, TSLA, SPY                   │ R31M/s W5.7M/s │
- │ Space          │ OpenSky                        Refresh seconds          30                                                               │      Load 2.82 │
- │ Logistics      │ Top Bar                        Finnhub provider →                                                                        │────────────────┘
- │ Energy & Market│ MARKET TAPE                                                                                                              │
- │ World & Society│                                                                                                                          │────────── DEMO ┐
- │ Cities & Daily │                                                                                                                          │E           6/6 │
- │ Network & Secur│                                                                                                                          │t   Ortho 3D    │
- │ Systems & Ops  │                                                                                                                          │⠊⢉⣙⡣            │
- │ Audio & Radio  │                                                                                                                          │⠞⠛⠁             │
- │ Visuals & Termi│                                                                                                                          │  ⠁             │
- │ Planet Records │                                                                                                                          │⠅⠄⠁             │
+ │ Planet Records │ OpenSky                        Refresh seconds          30                                                               │      Load 2.82 │
+ │                │ Top Bar                        Finnhub provider →                                                                        │────────────────┘
+ │ SPACE ─────────│ MARKET TAPE                                                                                                              │
+ │ Space          │                                                                                                                          │────────── DEMO ┐
+ │                │                                                                                                                          │E           6/6 │
+ │ ECON ──────────│                                                                                                                          │t   Ortho 3D    │
+ │ Logistics      │                                                                                                                          │⠊⢉⣙⡣            │
+ │ Energy & Market│                                                                                                                          │⠞⠛⠁             │
+ │ World & Society│                                                                                                                          │  ⠁             │
+ │ Cities & Daily │                                                                                                                          │⠅⠄⠁             │
  │                │                                                                                                                          │⠅⠁⠁             │
- │ ON THE WALL ───│                                                                                                                          │⠤⠔⠊             │
- │ [1] GLOBAL TRAC│                                                                                                                          │⠁ ⠁             │
- │ [2] SYSTEM TELE│                                                                                                                          │ C4        ⠄    │
- │ [3] WEATHER RAD│                                                                                                                          │  ⠁ ⠰  ⠄⠄⠄⠄⠅⠅⠅⠅⠄│
- │ [4] SOLAR ACTIV│                                                                                                                          │⠅ ⠅⠅⠅⠅⠑⠒⢢⠅⠅⠅⠅⠅⠅⠅│
- │ [5] MARKET TAPE│                                                                                                                          │5KT · 944MB     │
- │ [6] AUDIO ANALY│                                                                                                                          │────────────────┘
- │                │                                                                                                                          │
- │ IN FOCUS ──────│                                                                                                                          │────────── DEMO ┐
- │ GLOBAL TRACKING│                                                                                                                          │Waterfall       │
- │                │                                                                                                                          │  PK -3.5 dBFS  │
- │ Orbital, air an│                                                                                                                          │▀▝▀▗⣄▀▀▘▘▀▗▖▀⠉⢹ │
- │ network overlay│                                                                                                                          │▄⢀⣠⡞⠹⢤▄▄⢀⢀▟⠙▙⣦▄ │
- │                │                                                                                                                          │▄⠾▀⠁▀⠈▐⣄⡞▀⠁▀⠉▝⣦ │
- │ FEED           │                                                                                                                          │⠋▝▀▀▀▀▀⠈⠁▀▀▀▀⣀▝ │
- │ Orbit & mission│                                                                                                                          │  RMS -9.8 dBFS │
- │ Aviation       │                                                                                                                          │  PK -4.8 dBFS  │
- │                │                                                                                                                          │⣀⢀⡀▙▀▀▀▘▘▀▀▘⢀⡀⣀ │
- │                │ ↑/↓ or W/S Field   Enter/E/Space Activate   ←/A/Esc Sections                                                             │⠻⠟▚▜▄▖▄▄▙⢀⣀▄▟⠻⠏ │
- │                │ / Find channel   [/] Dashboard   Ctrl+S Save   Tab Commands                                                              │▀▝▀⠈⠉▜▛▄⢶▞▀▘⠁▀▀ │
- │                └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘▀▝▀▀▀▀▀⠉⠈⠁▀▀▀⣀⣸ │
- │                       │ │0  ▇████▅▄▃▃▃▃▃▅▇███▇▆▄▃▃▃▃▃▄▆████▇▄▃▃▃▃▃│ │   77.23 ⣇▄▄▌▟⠆▀▙⣦▐▄▄▄▌⠇▙▄⣴▄⠸⠸▄▄▌▄▖▙▟▐▝⣸ │ │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰·|··  RMS -10.3 dBFS │
+ │ NET ───────────│                                                                                                                          │⠤⠔⠊             │
+ │ Network & Secur│                                                                                                                          │⠁ ⠁             │
+ │                │                                                                                                                          │ C4        ⠄    │
+ │ SYS ───────────│                                                                                                                          │  ⠁ ⠰  ⠄⠄⠄⠄⠅⠅⠅⠅⠄│
+ │ Systems & Ops  │                                                                                                                          │⠅ ⠅⠅⠅⠅⠑⠒⢢⠅⠅⠅⠅⠅⠅⠅│
+ │ Audio & Radio  │                                                                                                                          │5KT · 944MB     │
+ │                │                                                                                                                          │────────────────┘
+ │ VIS ───────────│                                                                                                                          │
+ │ Visuals & Termi│                                                                                                                          │────────── DEMO ┐
+ │                │                                                                                                                          │Waterfall       │
+ │ IN FOCUS ──────│                                                                                                                          │  PK -3.5 dBFS  │
+ │ GLOBAL TRACKING│                                                                                                                          │▀▝▀▗⣄▀▀▘▘▀▗▖▀⠉⢹ │
+ │ Orbital, air an│                                                                                                                          │▄⢀⣠⡞⠹⢤▄▄⢀⢀▟⠙▙⣦▄ │
+ │ network overlay│                                                                                                                          │▄⠾▀⠁▀⠈▐⣄⡞▀⠁▀⠉▝⣦ │
+ │                │                                                                                                                          │⠋▝▀▀▀▀▀⠈⠁▀▀▀▀⣀▝ │
+ │ FEED           │                                                                                                                          │  RMS -9.8 dBFS │
+ │ Orbit & mission│                                                                                                                          │  PK -4.8 dBFS  │
+ │ Aviation       │                                                                                                                          │⣀⢀⡀▙▀▀▀▘▘▀▀▘⢀⡀⣀ │
+ │ Composite Globa│ ↑/↓ or W/S Field   Enter/E/Space Activate   ←/A/Esc Sections                                                             │⠻⠟▚▜▄▖▄▄▙⢀⣀▄▟⠻⠏ │
+ │ Feeds (CelesTra│ / Find channel   [/] Dashboard   Ctrl+S Save   Tab Commands                                                              │▀▝▀⠈⠉▜▛▄⢶▞▀▘⠁▀▀ │
+ │ ADS-B, NetAPI, └──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘▀▝▀▀▀▀▀⠉⠈⠁▀▀▀⣀⣸ │
+ │ Natural Earth)        │ │0  ▇████▅▄▃▃▃▃▃▅▇███▇▆▄▃▃▃▃▃▄▆████▇▄▃▃▃▃▃│ │   77.23 ⣇▄▄▌▟⠆▀▙⣦▐▄▄▄▌⠇▙▄⣴▄⠸⠸▄▄▌▄▖▙▟▐▝⣸ │ │ ▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰▰·|··  RMS -10.3 dBFS │
  └───────────────────────┘ └─────────────────────────────────────────┘ └─────────────────────────────────────────┘ └──────────────────────────────────────────┘
  6 channels ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
  WASD Move  E Full  / Library  p Places  \ Directory  * Favorite  H Home  R Replace  G Config  V Layout  C Theme  ~ Cmds  Z Help  QQ Quit                 ▸ RUN
 
-Styled buffer FNV: 3f09e13b245eb09f
+Styled buffer FNV: fe6da47b4ffe1530

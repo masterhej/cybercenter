@@ -18,7 +18,7 @@ use std::sync::OnceLock;
 
 pub(crate) const URL: &str = "https://www.eia.gov/electricity/930-content/about.html";
 const TAG: u16 = 1006;
-const REPORTED: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/reported.csv.zlib"));
+const REPORTED: &[u8] = include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/reported.csv.zlib"));
 const HOURS: usize = 24;
 const FUELS: usize = 8;
 

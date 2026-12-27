@@ -38,7 +38,7 @@ struct Capture {
 
 static CAPTURES: [Capture; 2] = [
     Capture {
-        compressed: include_bytes!(concat!(env!("OUT_DIR"), "/rad2-20240515.bin.zlib")),
+        compressed: include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/rad2-20240515.bin.zlib")),
         bytes: OnceLock::new(),
         date: "2024-05-15",
         start: 10 * 60 + 15,
@@ -47,7 +47,7 @@ static CAPTURES: [Capture; 2] = [
         reference: (60, 51),
     },
     Capture {
-        compressed: include_bytes!(concat!(env!("OUT_DIR"), "/rad2-20240511.bin.zlib")),
+        compressed: include_bytes!(concat!(env!("WORLDDATA_COMPRESSED_DIR"), "/rad2-20240511.bin.zlib")),
         bytes: OnceLock::new(),
         date: "2024-05-11",
         start: 60,
