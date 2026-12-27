@@ -1,149 +1,53 @@
-//! Modeled air quality from Open-Meteo / CAMS ENSEMBLE.
-use super::{Acquired, FeedError, acquired, get, indexed_locations, snapshot};
-use crate::{
-    config::City,
-    model::{AirCity, AirSample, sanitize},
-};
-use serde::Deserialize;
+//! Modeled air quality from Open-Meteo / CAMS ENSEMBLE (delegated to worlddata-sources).
+use super::{Acquired, FeedError, acquired, get, snapshot};
+use crate::config::City;
 use std::sync::Arc;
+use worlddata_model::GeoCity;
+use worlddata_sources::{SourceError, SourcePayload, providers::air as wd};
 
-const URL: &str = "https://air-quality-api.open-meteo.com/v1/air-quality";
-pub(super) const MAX_CITIES: usize = 3;
+pub(super) const MAX_CITIES: usize = wd::MAX_CITIES;
+
+fn to_geo(cities: &[City]) -> Vec<GeoCity> {
+    cities
+        .iter()
+        .map(|c| GeoCity {
+            name: c.name.clone(),
+            lat: c.lat,
+            lon: c.lon,
+        })
+        .collect()
+}
+
+fn to_feed_error(err: SourceError) -> FeedError {
+    FeedError {
+        message: err.message,
+        retry_after: err.retry_after,
+    }
+}
 
 pub(super) fn fetch(agent: &ureq::Agent, cities: &[City]) -> Result<Acquired, FeedError> {
-    let cities = &cities[..cities.len().min(MAX_CITIES)];
-    if cities.is_empty() {
-        return Err(FeedError::new("No air quality cities configured"));
-    }
-    let lat = cities
-        .iter()
-        .map(|c| c.lat.to_string())
-        .collect::<Vec<_>>()
-        .join(",");
-    let lon = cities
-        .iter()
-        .map(|c| c.lon.to_string())
-        .collect::<Vec<_>>()
-        .join(",");
-    let query = format!(
-        "latitude={lat}&longitude={lon}&current=us_aqi,pm2_5,pm10&hourly=us_aqi,pm2_5,pm10&forecast_days=2&timezone=GMT&timeformat=unixtime"
-    );
-    let (raw, _, _) = get(agent, &format!("{URL}?{query}"), 128 * 1024)?;
-    let air = normalize(&raw, cities)?;
-    let observed = air
-        .iter()
-        .filter_map(|city| city.current.map(|p| p.time))
-        .max()
-        .unwrap_or(0);
-    let mut snap = snapshot("air", "Open-Meteo / CAMS ENSEMBLE (model)", observed);
-    snap.lines.push(format!("{} model locations", air.len()));
-    snap.air = Some(Arc::new(air));
-    Ok(acquired(snap))
-}
-
-#[derive(Deserialize)]
-#[serde(untagged)]
-enum Responses {
-    One(Box<SiteResponse>),
-    Many(Vec<SiteResponse>),
-}
-
-#[derive(Deserialize)]
-struct SiteResponse {
-    location_id: Option<usize>,
-    current: Option<Current>,
-    hourly: Option<Hourly>,
-}
-
-#[derive(Deserialize)]
-struct Current {
-    time: u64,
-    us_aqi: Option<u16>,
-    pm2_5: Option<f64>,
-    pm10: Option<f64>,
-}
-
-#[derive(Deserialize)]
-struct Hourly {
-    time: Vec<u64>,
-    #[serde(default)]
-    us_aqi: Vec<Option<u16>>,
-    #[serde(default)]
-    pm2_5: Vec<Option<f64>>,
-    #[serde(default)]
-    pm10: Vec<Option<f64>>,
-}
-
-fn valid_pm(p: Option<f64>) -> Option<f64> {
-    p.filter(|v| v.is_finite() && *v >= 0.0)
-}
-
-fn sample(time: u64, aqi: Option<u16>, pm25: Option<f64>, pm10: Option<f64>) -> AirSample {
-    AirSample {
-        time,
-        us_aqi: aqi,
-        pm25: valid_pm(pm25),
-        pm10: valid_pm(pm10),
-    }
-}
-
-fn has_value(sample: &AirSample) -> bool {
-    sample.us_aqi.is_some() || sample.pm25.is_some() || sample.pm10.is_some()
-}
-
-fn normalize(raw: &str, cities: &[City]) -> Result<Vec<AirCity>, FeedError> {
-    let rows = match serde_json::from_str::<Responses>(raw)
-        .map_err(|_| FeedError::new("Open-Meteo air quality response unavailable"))?
-    {
-        Responses::One(row) => vec![*row],
-        Responses::Many(rows) => rows,
+    let geo = to_geo(cities);
+    let data = wd::fetch_with(&geo, |url| {
+        get(agent, url, 128 * 1024)
+            .map(|(body, _, _)| (body, None))
+            .map_err(|err| SourceError {
+                message: err.message,
+                retry_after: err.retry_after,
+            })
+    })
+    .map_err(to_feed_error)?;
+    let SourcePayload::AirQuality(air) = data.payload else {
+        return Err(FeedError::new("Unexpected air quality payload"));
     };
-    if rows.len() != cities.len() {
-        return Err(FeedError::new(
-            "Open-Meteo did not return the requested city count",
-        ));
-    }
-    let indexed = indexed_locations(rows, cities.len(), |row| Some(row.location_id.unwrap_or(0)))?;
-    let air: Vec<_> = indexed
-        .into_iter()
-        .flatten()
-        .zip(cities)
-        .map(|(row, city)| {
-            let current = row
-                .current
-                .map(|p| sample(p.time, p.us_aqi, p.pm2_5, p.pm10))
-                .filter(has_value);
-            let mut hourly: Vec<_> = row.hourly.map_or_else(Vec::new, |h| {
-                h.time
-                    .into_iter()
-                    .take(48)
-                    .enumerate()
-                    .map(|(i, t)| {
-                        sample(
-                            t,
-                            h.us_aqi.get(i).copied().flatten(),
-                            h.pm2_5.get(i).copied().flatten(),
-                            h.pm10.get(i).copied().flatten(),
-                        )
-                    })
-                    .collect()
-            });
-            hourly.sort_by_key(|p| p.time);
-            hourly.dedup_by_key(|p| p.time);
-            AirCity {
-                name: sanitize(&city.name),
-                current,
-                hourly,
-            }
-        })
-        .collect();
-    if air
-        .iter()
-        .all(|city| city.current.is_none() && !city.hourly.iter().any(has_value))
-    {
-        return Err(FeedError::new("No air quality model readings"));
-    }
-    Ok(air)
+    let mut snap = snapshot(data.source_key, data.source_label, data.observed_unix);
+    snap.lines = data.lines;
+    snap.air = Some(Arc::new(air));
+    Ok(acquired(snap).respecting_retry_after(data.retry_after))
+}
+
+#[cfg(test)]
+fn normalize(raw: &str, cities: &[City]) -> Result<Vec<crate::model::AirCity>, FeedError> {
+    wd::normalize(raw, &to_geo(cities)).map_err(to_feed_error)
 }
 
 #[cfg(test)]

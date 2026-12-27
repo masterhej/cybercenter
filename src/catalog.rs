@@ -4,6 +4,7 @@
 
 mod search;
 pub use search::{Match, search, search_channels};
+pub use worlddata_catalog as worlddata;
 
 macro_rules! topics {
     ($($name:ident => $label:literal,)+) => {
@@ -892,7 +893,54 @@ pub fn alphabetical() -> &'static [Kind] {
     &ORDER
 }
 
+/// Machine-readable logical ordering sourced from WorldData's shared catalog:
+/// flagship Live Operations first, followed by logical Domains, tiers, and ranks.
+pub fn logical() -> &'static [Kind] {
+    static ORDER: std::sync::LazyLock<Vec<Kind>> = std::sync::LazyLock::new(|| {
+        ordered(
+            worlddata_catalog::SortMode::Logical,
+            worlddata_catalog::Facet::All,
+        )
+    });
+    &ORDER
+}
+
+/// Ordered channels according to WorldData's multi-axis catalog (`SortMode` + `Facet`).
+pub fn ordered(
+    mode: worlddata_catalog::SortMode,
+    facet: worlddata_catalog::Facet,
+) -> Vec<Kind> {
+    worlddata_catalog::ordered_channels(mode, facet, false)
+        .into_iter()
+        .filter_map(|meta| Kind::from_key(meta.key))
+        .collect()
+}
+
 impl Kind {
+    pub fn from_key(key: &str) -> Option<Self> {
+        static BY_KEY: std::sync::LazyLock<std::collections::HashMap<&'static str, Kind>> =
+            std::sync::LazyLock::new(|| {
+                PANELS
+                    .iter()
+                    .copied()
+                    .map(|kind| (kind.config_key(), kind))
+                    .collect()
+            });
+        BY_KEY.get(key).copied()
+    }
+
+    pub fn metadata(self) -> Option<&'static worlddata_catalog::ChannelMeta> {
+        worlddata_catalog::channel_by_key(self.config_key())
+    }
+
+    pub fn provider_meta(self) -> Option<&'static worlddata_catalog::ProviderMeta> {
+        worlddata_catalog::provider_for_channel(self.config_key())
+    }
+
+    pub fn domain_meta(self) -> Option<&'static worlddata_catalog::DomainMeta> {
+        self.metadata().map(worlddata_catalog::ChannelMeta::domain_meta)
+    }
+
     pub fn collections(self) -> &'static [Collection] {
         self.info().collections
     }
@@ -974,6 +1022,18 @@ impl crate::config::Config {
             .into_iter()
             .flat_map(|i| &self.dashboards[i].widgets);
         search::search_with_titles(query, widgets.map(|w| (w.kind, w.title.as_str())))
+    }
+
+    pub(crate) fn logical_channels(&self, facet: worlddata_catalog::Facet) -> Vec<Kind> {
+        if facet == worlddata_catalog::Facet::All {
+            logical().to_vec()
+        } else {
+            ordered(worlddata_catalog::SortMode::Logical, facet)
+        }
+    }
+
+    pub fn domain_channels(&self, facet: worlddata_catalog::Facet) -> Vec<Kind> {
+        ordered(worlddata_catalog::SortMode::ByDomain, facet)
     }
 
     pub(crate) fn ordered_channels(&self) -> std::borrow::Cow<'static, [Kind]> {
@@ -1068,5 +1128,26 @@ mod tests {
                 Kind::HarborClockwork
             );
         }
+    }
+
+    #[test]
+    fn cybercenter_matches_worlddata_catalog_1_to_1() {
+        assert_eq!(worlddata_catalog::CHANNELS.len(), PANELS.len());
+        for &kind in PANELS {
+            let meta = kind
+                .metadata()
+                .unwrap_or_else(|| panic!("missing worlddata channel for {}", kind.config_key()));
+            assert_eq!(meta.title, kind.title());
+            assert_eq!(meta.short, kind.short());
+            assert_eq!(meta.description, kind.description());
+            assert!(kind.provider_meta().is_some());
+            assert!(kind.domain_meta().is_some());
+        }
+        let log = logical();
+        assert_eq!(log.len(), PANELS.len());
+        assert_eq!(log[0], Kind::Globe);
+        assert_eq!(log[1], Kind::WeatherRadar);
+        assert_eq!(log[2], Kind::Flights);
+        assert_ne!(log[0], Kind::AerosolPrism);
     }
 }

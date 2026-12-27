@@ -187,6 +187,9 @@ pub enum LibraryScope {
     Explore,
     Channels,
     Favorites,
+    Live,
+    Archive,
+    Alphabetical,
 }
 
 fn prefer_place(matches: &[Match], config: &Config, query: &str) -> bool {
@@ -202,7 +205,14 @@ fn prefer_place(matches: &[Match], config: &Config, query: &str) -> bool {
 }
 
 impl LibraryScope {
-    pub const ALL: [Self; 3] = [Self::Explore, Self::Channels, Self::Favorites];
+    pub const ALL: [Self; 6] = [
+        Self::Explore,
+        Self::Channels,
+        Self::Favorites,
+        Self::Live,
+        Self::Archive,
+        Self::Alphabetical,
+    ];
 
     pub fn step(self, delta: isize) -> Self {
         Self::ALL[(self as isize + delta).rem_euclid(Self::ALL.len() as isize) as usize]
@@ -253,13 +263,28 @@ impl LibraryScope {
                 })
                 .collect(),
             Self::Channels => config
-                .ordered_channels()
-                .iter()
-                .copied()
+                .logical_channels(worlddata_catalog::Facet::All)
+                .into_iter()
                 .map(Match::Channel)
                 .collect(),
             Self::Favorites => config
                 .favorites
+                .iter()
+                .copied()
+                .map(Match::Channel)
+                .collect(),
+            Self::Live => config
+                .logical_channels(worlddata_catalog::Facet::Live)
+                .into_iter()
+                .map(Match::Channel)
+                .collect(),
+            Self::Archive => config
+                .logical_channels(worlddata_catalog::Facet::Archive)
+                .into_iter()
+                .map(Match::Channel)
+                .collect(),
+            Self::Alphabetical => config
+                .ordered_channels()
                 .iter()
                 .copied()
                 .map(Match::Channel)
@@ -270,10 +295,24 @@ impl LibraryScope {
     fn accepts(self, item: Match, config: &Config) -> bool {
         match self {
             Self::Explore => true,
-            Self::Channels => matches!(item, Match::Channel(_)),
+            Self::Channels | Self::Alphabetical => matches!(item, Match::Channel(_)),
             Self::Favorites => {
-                matches!(item,Match::Channel(kind) if config.favorites.contains(&kind))
+                matches!(item, Match::Channel(kind) if config.favorites.contains(&kind))
             }
+            Self::Live => matches!(
+                item,
+                Match::Channel(kind)
+                    if kind
+                        .metadata()
+                        .is_some_and(|m| worlddata_catalog::Facet::Live.matches(m))
+            ),
+            Self::Archive => matches!(
+                item,
+                Match::Channel(kind)
+                    if kind
+                        .metadata()
+                        .is_some_and(|m| worlddata_catalog::Facet::Archive.matches(m))
+            ),
         }
     }
 }

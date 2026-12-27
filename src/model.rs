@@ -351,20 +351,7 @@ pub struct RiverSample {
     pub provisional: bool,
 }
 
-#[derive(Clone, Copy, Debug, Serialize, Deserialize)]
-pub struct AirSample {
-    pub time: u64,
-    pub us_aqi: Option<u16>,
-    pub pm25: Option<f64>,
-    pub pm10: Option<f64>,
-}
-
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct AirCity {
-    pub name: String,
-    pub current: Option<AirSample>,
-    pub hourly: Vec<AirSample>,
-}
+pub use worlddata_model::{AirCity, AirSample, TreasuryCurve, TreasuryYield};
 
 /// An upstream provider's own declaration, not a connectivity measurement.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
@@ -455,17 +442,7 @@ pub struct WaveReport {
     pub hours: [Option<WaveSample>; 24],
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct TreasuryYield {
-    pub date: String,
-    pub basis_points: [Option<i16>; 7],
-}
-
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct TreasuryCurve {
-    pub latest: TreasuryYield,
-    pub prior: Option<TreasuryYield>,
-}
+// TreasuryYield and TreasuryCurve are re-exported from worlddata_model above.
 
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct ReleaseReading {

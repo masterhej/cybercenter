@@ -1,123 +1,49 @@
-//! U.S. Treasury daily par yield curve reference observations.
+//! U.S. Treasury daily par yield curve reference observations (delegated to worlddata-sources).
 use super::{Acquired, FeedError, acquired, get, snapshot};
-use crate::model::{TreasuryCurve, TreasuryYield, now};
-use roxmltree::{Document, ParsingOptions};
-use sgp4::chrono::{DateTime, Datelike, NaiveDate};
-
-const URL: &str =
-    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/pages/xml";
-const ATOM: &str = "http://www.w3.org/2005/Atom";
-const META: &str = "http://schemas.microsoft.com/ado/2007/08/dataservices/metadata";
-const DATA: &str = "http://schemas.microsoft.com/ado/2007/08/dataservices";
-const COLUMNS: [&str; 7] = [
-    "BC_3MONTH",
-    "BC_6MONTH",
-    "BC_1YEAR",
-    "BC_2YEAR",
-    "BC_5YEAR",
-    "BC_10YEAR",
-    "BC_30YEAR",
-];
+use crate::model::now;
+use sgp4::chrono::{DateTime, NaiveDate};
+use worlddata_sources::{SourceError, SourcePayload, providers::treasury as wd};
 
 pub(super) fn fetch(agent: &ureq::Agent) -> Result<Acquired, FeedError> {
     let today = DateTime::from_timestamp(now() as i64, 0)
         .ok_or_else(|| FeedError::new("Invalid clock"))?
         .date_naive();
-    fetch_from(agent, URL, today)
+    fetch_from(agent, wd::URL, today)
+}
+
+fn to_feed_error(err: SourceError) -> FeedError {
+    FeedError {
+        message: err.message,
+        retry_after: err.retry_after,
+    }
 }
 
 fn fetch_from(agent: &ureq::Agent, base: &str, today: NaiveDate) -> Result<Acquired, FeedError> {
-    let for_month = |month: NaiveDate| {
-        let month = month.format("%Y%m");
-        let url =
-            format!("{base}?data=daily_treasury_yield_curve&field_tdr_date_value_month={month}");
-        let (body, _, _) = get(agent, &url, 128 * 1024)?;
-        parse(&body, today)
+    let data = wd::fetch_from_with(
+        base,
+        |url| {
+            get(agent, url, 128 * 1024)
+                .map(|(body, _, _)| (body, None))
+                .map_err(|err| SourceError {
+                    message: err.message,
+                    retry_after: err.retry_after,
+                })
+        },
+        today,
+    )
+    .map_err(to_feed_error)?;
+    let SourcePayload::Treasury(curve) = data.payload else {
+        return Err(FeedError::new("Unexpected Treasury payload"));
     };
-    let mut rows = for_month(today)?;
-    let mut retry = None;
-    if rows.len() < 2
-        && let Some(prior) =
-            NaiveDate::from_ymd_opt(today.year(), today.month(), 1).and_then(|d| d.pred_opt())
-    {
-        match for_month(prior) {
-            Ok(more) => rows.extend(more),
-            Err(err) if rows.is_empty() => return Err(err),
-            Err(err) => retry = err.retry_after,
-        }
-    }
-    rows.sort_by(|a, b| b.date.cmp(&a.date));
-    rows.dedup_by(|a, b| a.date == b.date);
-    let mut rows = rows.into_iter();
-    let latest = rows
-        .next()
-        .ok_or_else(|| FeedError::new("No recent Treasury curve observations"))?;
-    let mut snap = snapshot("treasury", "U.S. Treasury daily par yield curve", 0);
-    snap.lines.push(format!("Reference date {}", latest.date));
-    snap.treasury = Some(std::sync::Arc::new(TreasuryCurve {
-        latest,
-        prior: rows.next(),
-    }));
-    Ok(acquired(snap).respecting_retry_after(retry))
+    let mut snap = snapshot(data.source_key, data.source_label, data.observed_unix);
+    snap.lines = data.lines;
+    snap.treasury = Some(std::sync::Arc::new(curve));
+    Ok(acquired(snap).respecting_retry_after(data.retry_after))
 }
 
-fn parse(xml: &str, today: NaiveDate) -> Result<Vec<TreasuryYield>, FeedError> {
-    let options = ParsingOptions {
-        allow_dtd: false,
-        nodes_limit: 15_000,
-        ..Default::default()
-    };
-    let doc = Document::parse_with_options(xml, options)
-        .map_err(|_| FeedError::new("Invalid Treasury XML response"))?;
-    let feed = doc.root_element();
-    if !feed.has_tag_name((ATOM, "feed")) {
-        return Err(FeedError::new("Unexpected Treasury XML feed"));
-    }
-    let mut result = Vec::new();
-    for entry in feed
-        .children()
-        .filter(|n| n.has_tag_name((ATOM, "entry")))
-        .take(60)
-    {
-        let Some(p) = entry
-            .children()
-            .find(|n| n.has_tag_name((ATOM, "content")))
-            .and_then(|content| {
-                content
-                    .children()
-                    .find(|n| n.has_tag_name((META, "properties")))
-            })
-        else {
-            continue;
-        };
-        let value = |key: &str| {
-            p.children()
-                .find(|n| n.has_tag_name((DATA, key)))
-                .filter(|n| n.attribute((META, "null")) != Some("true"))
-                .and_then(|n| n.text())
-        };
-        let date = value("NEW_DATE")
-            .and_then(|s| s.split('T').next())
-            .and_then(|s| NaiveDate::parse_from_str(s, "%Y-%m-%d").ok());
-        let Some(date) = date.filter(|d| *d <= today) else {
-            continue;
-        };
-        let basis_points = COLUMNS.map(|key| {
-            value(key)
-                .and_then(|s| s.trim().parse::<f64>().ok())
-                .filter(|x| (-5.0..=50.0).contains(x))
-                .map(|v| (v * 100.0).round() as i16)
-        });
-        if basis_points.iter().any(Option::is_some) {
-            result.push(TreasuryYield {
-                date: date.to_string(),
-                basis_points,
-            });
-        }
-    }
-    result.sort_by(|a, b| b.date.cmp(&a.date));
-    result.dedup_by(|a, b| a.date == b.date);
-    Ok(result)
+#[cfg(test)]
+fn parse(xml: &str, today: NaiveDate) -> Result<Vec<crate::model::TreasuryYield>, FeedError> {
+    wd::parse_xml(xml, today).map_err(to_feed_error)
 }
 
 #[cfg(test)]

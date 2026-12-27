@@ -464,8 +464,16 @@ fn describe(kind: Kind) -> (String, String) {
         .map(|g| g.label())
         .collect::<Vec<_>>()
         .join(" / ");
+    let prov = kind.provider_meta().map_or_else(String::new, |p| {
+        format!("\n{} ({})", p.name, p.license)
+    });
     (
         kind.title().into(),
-        format!("{}\n\n{}\n{}", info.description, info.source.label(), route),
+        format!(
+            "{}\n\n{}\n{}{prov}",
+            info.description,
+            info.source.label(),
+            route
+        ),
     )
 }

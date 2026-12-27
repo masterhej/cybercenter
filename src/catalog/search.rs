@@ -171,7 +171,7 @@ impl Entry {
 }
 
 static INDEX: LazyLock<Vec<Entry>> = LazyLock::new(|| {
-    PANELS
+    super::logical()
         .iter()
         .copied()
         .map(Match::Channel)

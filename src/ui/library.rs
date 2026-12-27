@@ -92,14 +92,32 @@ fn place_matches(buf: &mut Buffer, area: Rect, query: &str, hits: &mut HitMap) {
 
 fn tabs(buf: &mut Buffer, line: Rect, current: LibraryScope, query: &str, hits: &mut HitMap) {
     let mut x = line.x + 1;
+    let compact = line.width < 62;
     for scope in LibraryScope::ALL {
+        if x >= line.right() {
+            break;
+        }
         let label = match scope {
-            LibraryScope::Explore if query.trim().is_empty() => " Explore ",
-            LibraryScope::Explore => " All results ",
-            LibraryScope::Channels => " Channels A-Z ",
-            LibraryScope::Favorites => " Favorites ",
+            LibraryScope::Explore if query.trim().is_empty() => {
+                if compact { " Exp " } else { " Explore " }
+            }
+            LibraryScope::Explore => " All ",
+            LibraryScope::Channels => {
+                if compact { " Log " } else { " Logical " }
+            }
+            LibraryScope::Favorites => {
+                if compact { " Fav " } else { " Favorites " }
+            }
+            LibraryScope::Live => " Live ",
+            LibraryScope::Archive => {
+                if compact { " Arch " } else { " Archives " }
+            }
+            LibraryScope::Alphabetical => " A-Z ",
         };
         let width = (label.len() as u16).min(line.right().saturating_sub(x));
+        if width == 0 {
+            break;
+        }
         let rect = Rect { x, width, ..line };
         let style = if scope == current {
             bold(MINT).bg(BAR)
@@ -108,7 +126,7 @@ fn tabs(buf: &mut Buffer, line: Rect, current: LibraryScope, query: &str, hits: 
         };
         write(buf, rect, label, style);
         hits.push(rect, HitTarget::Navigate(Navigation::Scope(scope)));
-        x += width + 1;
+        x = x.saturating_add(width + 1);
     }
     if line.right().saturating_sub(x) > 22 {
         write(
@@ -446,8 +464,24 @@ fn details(
     } else {
         format!("Lead channel   /   {}", lead.title())
     };
-    write(frame.buffer_mut(), row(body, y), &tag, fg(MUTED));
-    let used = y + if area.height > 20 { 3 } else { 1 };
+    theme::ellipsize(frame.buffer_mut(), row(body, y), &tag, fg(MUTED));
+    let mut extra = 0u16;
+    if let Match::Channel(k) = item
+        && let Some(meta) = k.metadata()
+        && body.height > y + 2
+    {
+        let prov = meta.provider_meta();
+        let line = format!("{}  ·  {} ({})", meta.domain_meta().label, prov.name, prov.license);
+        extra = text_block(
+            frame,
+            body,
+            y + 1,
+            &line,
+            MUTED,
+            if body.height >= 24 { 2 } else { 1 },
+        );
+    }
+    let used = y + extra + if area.height > 20 { 3 } else { 1 };
     let preview = Rect {
         y: area.y + used,
         height: area.height.saturating_sub(used),

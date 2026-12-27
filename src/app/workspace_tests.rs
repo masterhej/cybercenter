@@ -623,7 +623,7 @@ fn selecting_a_library_result_keeps_its_position_for_double_click() {
     press_all(&mut app, [Char('/'), Right, PageDown]);
     assert_eq!(
         app.library_current(),
-        Some(Match::Channel(crate::catalog::alphabetical()[page]))
+        Some(Match::Channel(crate::catalog::logical()[page]))
     );
 }
 
