@@ -60,6 +60,10 @@ include!(concat!(
     env!("WORLDDATA_FIXTURES_DIR"),
     "/observations/pulse.inc"
 ));
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/observations/currents.inc"
+));
 
 #[derive(Deserialize, PartialEq, Default)]
 enum Shape {
@@ -211,6 +215,13 @@ static PULSE_BOOK: Book = Book::new(
         "/observations/pulse.z"
     )),
     PULSE_OFFSETS,
+);
+static CURRENTS_BOOK: Book = Book::new(
+    include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/observations/currents.z"
+    )),
+    CURRENTS_OFFSETS,
 );
 
 impl Group {
@@ -590,6 +601,7 @@ mod tests {
             (ATLAS_GROUPS, &ATLAS_BOOK),
             (HORIZON_GROUPS, &HORIZON_BOOK),
             (PULSE_GROUPS, &PULSE_BOOK),
+            (CURRENTS_GROUPS, &CURRENTS_BOOK),
         ] {
             let mut count = 0;
             for &group in groups {
@@ -898,5 +910,16 @@ mod tests {
         check_pulse_climate();
         check_pulse_ocean_ice();
         check_pulse_transition();
+    }
+
+    #[test]
+    fn currents_records_cover_all_three_wave5_groups() {
+        assert_eq!(ENERGY_PRICES.places.len(), 43);
+        assert_eq!(ENERGY_PRICES.places[0].id, "DE");
+        assert_eq!(AIR_TRANSPORT.places.len(), 37);
+        assert_eq!(AIR_TRANSPORT.places[0].id, "DE");
+        assert_eq!(METHANE_NITROUS.places.len(), 2);
+        assert_eq!(METHANE_NITROUS.places[0].id, "global-ch4");
+        assert_eq!(METHANE_NITROUS.places[1].id, "global-n2o");
     }
 }

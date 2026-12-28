@@ -2,7 +2,7 @@
 
 # Channel index
 
-The [Library](channel-library.md) has 220 channels in 70 collections across 15 topics. Press `/` and enter a name or configuration key to open it. Use [Places](places.md) to find a gauge, port, route or region.
+The [Library](channel-library.md) has 224 channels in 70 collections across 15 topics. Press `/` and enter a name or configuration key to open it. Use [Places](places.md) to find a gauge, port, route or region.
 
 ## Topics and collections
 
@@ -42,7 +42,7 @@ Each row is one path through the directory. Bold marks the default channel for t
 | Space | Deep space | **SUPERNOVA COLOR REPLAY** · EHT VLBI ARRAY · COSMIC IMPACT · STELLAR SPECTRA · STELLAR STANDARDS · MERGER WAVES |
 | Logistics | Shipping | **OCEAN CARGO RADAR** · HARBOR BASIN · FREIGHT MODES |
 | Logistics | Ports & canals | **CANALS & LOCKS REPLAY** · PORT CONTAINER FLOW · TRANSPORT ATLAS · BARGE PASSAGES · FINNISH PORTS · PORT PARTNERS |
-| Logistics | Aviation | **AIR TRAFFIC** · GLOBAL TRACKING · TRANSPORT ATLAS · INTERNATIONAL TOURISM |
+| Logistics | Aviation | **AIR TRAFFIC** · GLOBAL TRACKING · TRANSPORT ATLAS · INTERNATIONAL TOURISM · AIR PASSENGER VOLUME |
 | Logistics | Land & rail | **PASSENGER RAIL REPLAY** · BORDER CROSSINGS · TRANSPORT ATLAS · BORDER CALENDAR · RAIL RECOVERY · RAIL VOLUMES |
 | Logistics | Freight & supply | **PORT CONTAINER FLOW** · BORDER CROSSINGS · ETHANOL FLOW AND STOCK · TRANSPORT ATLAS · BARGE PASSAGES · FREIGHT MODES |
 | Logistics | Trade & traffic | **PORT PARTNERS** · BORDER CALENDAR · FINNISH PORTS · INTERNATIONAL TOURISM · GUEST NIGHTS · GOODS TRADE |
@@ -82,9 +82,9 @@ Each row is one path through the directory. Bold marks the default channel for t
 | Planet Records | Heat & sea level | **TEMPERATURE RECORD** · SEA LEVEL RECORD · COUNTRY CLIMATE · CLIMATE ASSESSMENT · COASTAL HISTORY · POLAR CHRONOLOGY |
 | Planet Records | Ocean heat & ice | **OCEAN HEAT & SALT** · POLAR ICE · GLOBAL GLACIER MASS · SNOW COVER · SEA ICE EXTENT INDEX · OCEAN CHEMISTRY & PH |
 | Planet Records | Deep time | **COMMON ERA CLIMATE** · POLAR ICE CORES · POLAR CHRONOLOGY · DEEP TIME OCEANS |
-| Planet Records | Planetary benchmarks | **TEMP BENCHMARKS** · GHG RADIATIVE FORCING · SEA ICE EXTENT INDEX · OCEAN CHEMISTRY & PH |
-| Transition & People | Energy & circularity | **RENEWABLE ENERGY SHARES** · MATERIAL CYCLES · GREEN ECONOMY · MUNICIPAL WASTE |
-| Transition & People | Health, firms & R&D | **HEALTH SPENDING** · R&D INTENSITY · US BUSINESS DYNAMICS · DEMOGRAPHIC TRANSITION |
+| Planet Records | Planetary benchmarks | **TEMP BENCHMARKS** · GHG RADIATIVE FORCING · SEA ICE EXTENT INDEX · OCEAN CHEMISTRY & PH · METHANE & NITROUS OXIDE |
+| Transition & People | Energy & circularity | **RENEWABLE ENERGY SHARES** · MATERIAL CYCLES · GREEN ECONOMY · MUNICIPAL WASTE · RETAIL ENERGY PRICES |
+| Transition & People | Health, firms & R&D | **HEALTH SPENDING** · R&D INTENSITY · US BUSINESS DYNAMICS · DEMOGRAPHIC TRANSITION · GENDER PARITY ATLAS |
 
 ## Channels A-Z
 
@@ -93,6 +93,7 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | Channel | Configuration key | Source | Directory paths |
 | --- | --- | --- | --- |
 | AEROSOL PRISM | `aerosol_prism` | ARCHIVE | Weather & Climate / Air quality |
+| AIR PASSENGER VOLUME | `air_transport` | ARCHIVE | Logistics / Aviation |
 | AIR QUALITY | `air_quality` | FEED | Weather & Climate / Air quality<br>Cities & Daily Life / Sky & daylight |
 | AIR TRAFFIC | `flights` | FEED | Logistics / Aviation |
 | ARGO PROFILES | `argo_profiles` | ARCHIVE | Ocean / Currents & ice<br>Rivers, Lakes & Coasts / Ocean instruments |
@@ -162,6 +163,7 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | FREIGHT MODES | `freight_modes` | ARCHIVE | Logistics / Freight & supply<br>Ocean / Shipping<br>Logistics / Shipping |
 | FRESHWATER USE | `water_use` | ARCHIVE | World & Society / Land & resources<br>Earth & Physics / Rivers & basins |
 | GAMMA LAB | `gamma_lab` | FEED | Earth & Physics / Earth observation<br>Earth & Physics / Particles & radiation |
+| GENDER PARITY ATLAS | `gender_parity` | ARCHIVE | Transition & People / Health, firms & R&D |
 | GHG RADIATIVE FORCING | `ghg_forcing` | ARCHIVE | Planet Records / Planetary benchmarks |
 | GLACIER BALANCE | `glacier_balance` | ARCHIVE | Rivers, Lakes & Coasts / Snow, soil & wells<br>Weather & Climate / Water & ice |
 | GLOBAL GLACIER MASS | `glacier_regions` | ARCHIVE | Planet Records / Ocean heat & ice |
@@ -206,6 +208,7 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | MATRIX | `matrix` | VISUAL | Visuals & Terminal / Visualizers |
 | MEMPOOL QUARRY | `mempool_quarry` | FEED | Energy & Markets / Markets |
 | MERGER WAVES | `merger_waves` | ARCHIVE | Space / Deep space<br>Earth & Physics / Particles & radiation |
+| METHANE & NITROUS OXIDE | `methane_nitrous` | ARCHIVE | Planet Records / Planetary benchmarks |
 | MIGRATION SEASONS | `migration_seasons` | ARCHIVE | Weather & Climate / Weather stations |
 | MUNICIPAL WASTE | `municipal_waste` | ARCHIVE | Transition & People / Energy & circularity |
 | NASA DSN NOW | `dsn_now` | FEED | Space / Orbit & missions<br>Audio & Radio / Radio |
@@ -257,6 +260,7 @@ The source column shows what a channel can use. The badge on an open pane shows 
 | RENEWABLE ENERGY SHARES | `renewable_shares` | ARCHIVE | Transition & People / Energy & circularity<br>Energy & Markets / Grid operations |
 | RESEARCH & INNOVATION | `research` | ARCHIVE | World & Society / Work & education<br>Energy & Markets / Production & GDP |
 | RESOURCE RENTS | `resource_rents` | ARCHIVE | Energy & Markets / Materials & fuel |
+| RETAIL ENERGY PRICES | `energy_prices` | ARCHIVE | Transition & People / Energy & circularity |
 | RF FOUNDRY | `rf_foundry` | LOCAL | Audio & Radio / Radio |
 | RIVER GAUGES & LAKES | `river_gauge` | FEED | Weather & Climate / Water & ice<br>Earth & Physics / Terrain & water<br>Earth & Physics / Rivers & basins<br>Rivers, Lakes & Coasts / River networks |
 | RIVER SEASONS | `river_seasons` | ARCHIVE | Rivers, Lakes & Coasts / River networks |

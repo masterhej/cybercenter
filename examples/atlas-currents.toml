@@ -1,0 +1,65 @@
+# cybercenter --demo --config examples/atlas-currents.toml
+# Four Atlas Wave 5 observation channels in one Command Grid.
+version = 3
+theme = "phosphor_mint"
+fps = 30
+ticker = false
+audio_reactive = false
+fx_transitions = true
+
+[rotation]
+enabled = false
+seconds = 12
+
+[[dashboards]]
+id = "currents"
+name = "Currents"
+layout = "command_grid"
+
+[[dashboards.widgets]]
+id = "currents-energy_prices"
+kind = "energy_prices"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "currents-air_transport"
+kind = "air_transport"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "currents-methane_nitrous"
+kind = "methane_nitrous"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []
+
+[[dashboards.widgets]]
+id = "currents-gender_parity"
+kind = "gender_parity"
+title = ""
+accent = "cyan"
+animation = true
+speed = 1.0
+symbols = []
+satellites = []
+refresh = {}
+cities = []

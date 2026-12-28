@@ -478,3 +478,44 @@ fn pulse_desks_cover_every_wave4_instrument_once() {
         .filter(|&&k| k == Kind::SeaIceIndex);
     assert_eq!(on_planet.count(), 1);
 }
+
+#[test]
+fn currents_desk_covers_every_wave5_instrument_once() {
+    use cybercenter::catalog::{Collection, Match, search};
+    let config = Config::load(Some(&std::path::PathBuf::from(
+        "examples/atlas-currents.toml",
+    )))
+    .unwrap();
+    config.validate().unwrap();
+    assert_eq!(config.dashboards.len(), 1);
+    assert_eq!(config.dashboards[0].widgets.len(), 4);
+    let mut kinds = std::collections::HashSet::new();
+    for widget in &config.dashboards[0].widgets {
+        assert!(kinds.insert(widget.kind));
+    }
+    for &kind in cybercenter::catalog::PANELS
+        .iter()
+        .skip_while(|&&k| k != Kind::EnergyPrices)
+        .take(4)
+    {
+        assert!(kinds.contains(&kind), "{kind:?}");
+    }
+    assert_eq!(kinds.len(), 4);
+    for (kind, collection) in [
+        (Kind::EnergyPrices, Collection::CleanTransition),
+        (Kind::AirTransport, Collection::Aviation),
+        (Kind::MethaneNitrous, Collection::PlanetaryPulse),
+        (Kind::GenderParity, Collection::HumanPulse),
+    ] {
+        assert!(kind.collections().contains(&collection), "{kind:?}");
+        assert!(collection.members().contains(&kind), "{kind:?}");
+    }
+    for (query, kind) in [
+        ("energy_prices", Kind::EnergyPrices),
+        ("air_transport", Kind::AirTransport),
+        ("methane_nitrous", Kind::MethaneNitrous),
+        ("gender_parity", Kind::GenderParity),
+    ] {
+        assert_eq!(search(query)[0], Match::Channel(kind));
+    }
+}

@@ -1349,7 +1349,7 @@ checksum = "23b97319f7b8343df12cc98938e5c3eb436064524c8d2b4e30a1d3a36eecdf81"
 [[package]]
 name = "worlddata-assets"
 version = "0.1.0"
-source = "git+https://github.com/masterhej/worlddata.git?rev=614fe9cf002190e8f651c6efa47c50c31e6e7c85#614fe9cf002190e8f651c6efa47c50c31e6e7c85"
+source = "git+https://github.com/masterhej/worlddata.git?rev=4c0c1fa98908f34c799ca106076553e725596001#4c0c1fa98908f34c799ca106076553e725596001"
 dependencies = [
  "flate2",
 ]
@@ -1357,7 +1357,7 @@ dependencies = [
 [[package]]
 name = "worlddata-catalog"
 version = "0.1.0"
-source = "git+https://github.com/masterhej/worlddata.git?rev=614fe9cf002190e8f651c6efa47c50c31e6e7c85#614fe9cf002190e8f651c6efa47c50c31e6e7c85"
+source = "git+https://github.com/masterhej/worlddata.git?rev=4c0c1fa98908f34c799ca106076553e725596001#4c0c1fa98908f34c799ca106076553e725596001"
 dependencies = [
  "serde",
  "toml",
@@ -1366,7 +1366,7 @@ dependencies = [
 [[package]]
 name = "worlddata-model"
 version = "0.1.0"
-source = "git+https://github.com/masterhej/worlddata.git?rev=614fe9cf002190e8f651c6efa47c50c31e6e7c85#614fe9cf002190e8f651c6efa47c50c31e6e7c85"
+source = "git+https://github.com/masterhej/worlddata.git?rev=4c0c1fa98908f34c799ca106076553e725596001#4c0c1fa98908f34c799ca106076553e725596001"
 dependencies = [
  "flate2",
  "serde",
@@ -1375,7 +1375,7 @@ dependencies = [
 [[package]]
 name = "worlddata-sources"
 version = "0.1.0"
-source = "git+https://github.com/masterhej/worlddata.git?rev=614fe9cf002190e8f651c6efa47c50c31e6e7c85#614fe9cf002190e8f651c6efa47c50c31e6e7c85"
+source = "git+https://github.com/masterhej/worlddata.git?rev=4c0c1fa98908f34c799ca106076553e725596001#4c0c1fa98908f34c799ca106076553e725596001"
 dependencies = [
  "chrono-tz",
  "flate2",

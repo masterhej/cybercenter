@@ -1,12 +1,23 @@
 # Source decisions
 
-This review covers all 64 proposals in the December location survey, the 22 December atlas follow-ups, the 24 December Horizon additions, and the Atlas Wave 4 ("Planetary Pulse") open-licence release. Each row names the result and links to the supporting material or candidate source. Some proposals combined several products. Only the measurements described here are in the app.
+This review covers all 64 proposals in the December location survey, the 22 December atlas follow-ups, the 24 December Horizon additions, the Atlas Wave 4 ("Planetary Pulse") open-licence release, and the Atlas Wave 5 ("Currents") open-licence release. Each row names the result and links to the supporting material or candidate source. Some proposals combined several products. Only the measurements described here are in the app.
 
 Use [Places](places.md) for the full set of selections and [measurement notes](../src/providers/fixtures/observations/README.md) for methods and credits. The [source index](feed-survey.csv) groups these links under `Source review`. A link records what was considered. It does not certify uptime or redistribution rights.
 
+## Atlas Wave 5 — Currents
+
+Four R1 open-licence observation channels (three record groups and one WDI economy group) met measurement-purity, native-scale and non-duplication standards, bringing the library to 224 channels across 15 topics and 70 collections.
+
+| Decision | Rationale and scope | Reference |
+| --- | --- | --- |
+| **Retail Energy Prices** | 43 European views (default `DE`) compare half-yearly nominal retail prices in EUR/kWh for household electricity (band DC), household natural gas (band D2) and non-household electricity (band IC), each with all taxes and levies included and excluding taxes and levies. Completed semesters through 2025-S2 are retained; prices are not inflation-adjusted or PPP-converted, and selected consumption bands are not economy-wide averages. | [Eurostat `nrg_pc_204`](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table?lang=en) · [Eurostat `nrg_pc_202`](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table?lang=en) · [Eurostat `nrg_pc_205`](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table?lang=en) |
+| **Air Passenger Volume** | 37 European views (default `DE`) preserve quarterly commercial air passengers carried in thousands across total, scheduled and non-scheduled services through 2025-Q4. Counts are airport passenger movements rather than unique travelers; domestic flights can be counted at both ends, and service-type components need not sum to the total where the type is unknown. | [Eurostat `avia_paoc`](https://ec.europa.eu/eurostat/databrowser/view/avia_paoc/default/table?lang=en) |
+| **Methane & Nitrous Oxide** | Two global marine-boundary-layer views preserve NOAA GML monthly mean dry-air mole fractions in ppb: CH₄ from 1983-07 and N₂O from 2001-01 through 2025-12. Mean, deseasonalized trend and 1-sigma uncertainty use independent scales; mole fractions are distinct from radiative forcing and emissions, and sentinel missing values remain gaps. | [NOAA GML CH₄ trends](https://gml.noaa.gov/ccgg/trends_ch4/) · [NOAA GML N₂O trends](https://gml.noaa.gov/ccgg/trends_n2o/) |
+| **Gender Parity Atlas** | Five CC BY 4.0 World Bank WDI series cover 211 economies (default `SWE`). Female/male labor-force participation and their ratio are modeled ILO estimates, primary and secondary school enrollment uses the UNESCO UIS Gender Parity Index (`GPI = 1` at parity), and women in national parliaments is the IPU single-or-lower-house seat share rather than executive or local representation. | [World Bank WDI gender series](https://data.worldbank.org/indicator/SL.TLF.CACT.FE.ZS) |
+
 ## Atlas Wave 4 — Planetary Pulse
 
-Ten open-licence observation channels (eight irregular/regional record groups and two WDI economy groups) met measurement-purity, native-baseline and non-duplication standards, bringing the library to 220 channels across 15 topics and 70 collections. Four additional candidates were excluded after live upstream probes.
+Ten open-licence observation channels (eight irregular/regional record groups and two WDI economy groups) met measurement-purity, native-baseline and non-duplication standards in the preceding release across 15 topics and 70 collections. Four additional candidates were excluded after live upstream probes.
 
 | Decision | Rationale and scope | Reference |
 | --- | --- | --- |

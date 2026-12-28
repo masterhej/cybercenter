@@ -111,6 +111,11 @@ include!(concat!(
     "/observations/pulse-world.inc"
 ));
 
+include!(concat!(
+    env!("WORLDDATA_FIXTURES_DIR"),
+    "/observations/currents-world.inc"
+));
+
 static FLAGS: LazyLock<Vec<u8>> = LazyLock::new(|| {
     let mut flags = inflate_zlib(include_bytes!(concat!(
         env!("WORLDDATA_FIXTURES_DIR"),
@@ -127,6 +132,10 @@ static FLAGS: LazyLock<Vec<u8>> = LazyLock::new(|| {
     flags.extend(inflate_zlib(include_bytes!(concat!(
         env!("WORLDDATA_FIXTURES_DIR"),
         "/observations/pulse-world-flags.z"
+    ))));
+    flags.extend(inflate_zlib(include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/observations/currents-world-flags.z"
     ))));
     flags
 });
@@ -150,6 +159,10 @@ static VALUES: LazyLock<Vec<f64>> = LazyLock::new(|| {
     data.extend(inflate_zlib(include_bytes!(concat!(
         env!("WORLDDATA_FIXTURES_DIR"),
         "/observations/pulse-world.z"
+    ))));
+    data.extend(inflate_zlib(include_bytes!(concat!(
+        env!("WORLDDATA_FIXTURES_DIR"),
+        "/observations/currents-world.z"
     ))));
     let (rows, tail) = data.as_chunks::<8>();
     assert!(tail.is_empty());
@@ -699,6 +712,7 @@ mod tests {
             .chain(INDICATORS)
             .chain(PRICE_GROUPS)
             .chain(PULSE_WORLD_GROUPS)
+            .chain(CURRENTS_WORLD_GROUPS)
         {
             assert_eq!(g.sites.len(), g.places.len());
             for m in g.metrics {
@@ -903,8 +917,19 @@ mod tests {
         let health_end = HEALTH_SPENDING.metrics[4].offset + (WORLD + 1) * YEARS;
         assert_eq!(health_end, AGE_DEPENDENCY.metrics[0].offset);
         let age_end = AGE_DEPENDENCY.metrics[4].offset + (WORLD + 1) * YEARS;
-        assert_eq!(age_end, VALUES.len());
+        assert_eq!(age_end, GENDER_PARITY.metrics[0].offset);
         assert_group_flags(HEALTH_SPENDING);
         assert_group_flags(AGE_DEPENDENCY);
+    }
+
+    #[test]
+    fn gender_parity_keeps_coverage_defaults_and_flag_alignment() {
+        assert_eq!(GENDER_PARITY.places.len(), 211);
+        assert_eq!(GENDER_PARITY.places[0].id, "SWE");
+        assert_eq!(GENDER_PARITY.metrics.len(), 5);
+        assert_eq!(GENDER_PARITY.metrics[0].offset, 1828584);
+        assert_group_flags(GENDER_PARITY);
+        let end = GENDER_PARITY.metrics[4].offset + (WORLD + 1) * YEARS;
+        assert_eq!(end, VALUES.len());
     }
 }

@@ -96,7 +96,7 @@ collections! {
     SolarSystem => "Solar system", [Space], Moon, "planet planets moons asteroid meteor bolide lunar",
     Exoplanets => "Exoplanets", [Space], ExoplanetAtlas, "exoplanet extrasolar planetary transit",
     DeepSpace => "Deep space", [Space], Supernova, "stars galaxy astronomy astrophysics black hole",
-    Aviation => "Aviation", [Logistics], Flights, "plane planes flight flights aircraft air traffic transport",
+    Aviation => "Aviation", [Logistics], Flights, "plane planes flight flights aircraft air traffic transport passengers carried aviation scheduled non-scheduled",
     Land => "Land & rail", [Logistics], RailReplay, "rail road train transport crossings",
     Supply => "Freight & supply", [Logistics], PortFlow, "freight cargo supply goods fuel",
     Trade => "Trade & traffic", [Society, Logistics], PortPartners, "trade container freight commerce transport international import export",
@@ -131,9 +131,9 @@ collections! {
     Terminal => "Terminal tools", [Visuals], Manuals, "terminal tools console",
     HeatBudget => "Ocean heat & ice", [Planet], OceanHeat, "ocean heat salinity glacier mass balance snow cover sea ice cryosphere",
     DeepTime => "Deep time", [Planet], CommonEra, "paleoclimate common era pages2k deep time cenozoic benthic sea level ice core",
-    PlanetaryPulse => "Planetary benchmarks", [Planet], TempBenchmarks, "global temperature hadcrut gistemp noaa globaltemp greenhouse radiative forcing aggi sea ice nsidc ocean ph acidification aloha",
-    CleanTransition => "Energy & circularity", [Transition], RenewableShares, "renewables clean energy solar wind waste recycling circular green economy eurostat",
-    HumanPulse => "Health, firms & R&D", [Transition], HealthSpending, "health spending out of pocket dependency ratio aging demography fertility r&d innovation startups business dynamics",
+    PlanetaryPulse => "Planetary benchmarks", [Planet], TempBenchmarks, "global temperature hadcrut gistemp noaa globaltemp greenhouse radiative forcing aggi sea ice nsidc ocean ph acidification aloha methane nitrous oxide ch4 n2o mole fraction",
+    CleanTransition => "Energy & circularity", [Transition], RenewableShares, "renewables clean energy solar wind waste recycling circular green economy eurostat retail electricity gas household prices",
+    HumanPulse => "Health, firms & R&D", [Transition], HealthSpending, "health spending out of pocket dependency ratio aging demography fertility r&d innovation startups business dynamics gender parity women parliament labor schooling",
 }
 
 /// Capabilities, independent of the status of a particular observation.
@@ -212,6 +212,9 @@ macro_rules! archive_notes {
         "observations"
     };
     (world::AGE_DEPENDENCY) => {
+        "observations"
+    };
+    (world::GENDER_PARITY) => {
         "observations"
     };
     (world::$group:ident) => {
@@ -924,6 +927,18 @@ channels! {
     AgeDependency(age_dependency, PLACES => world::AGE_DEPENDENCY) => "age_dependency", "DEMOGRAPHIC TRANSITION", "AGE DEP",
         [HumanPulse, Cities], Archive, graphic(64, 18), "world bank wdi un wpp age dependency ratio young old survival 65 adolescent fertility demographics",
         "Track young and old-age dependency ratios, survival to age 65 and adolescent fertility by economy";
+    EnergyPrices(energy_prices, PLACES => records::ENERGY_PRICES) => "energy_prices", "RETAIL ENERGY PRICES", "NRG PRICE",
+        [CleanTransition], Archive, graphic(64, 18), "eurostat retail energy prices household electricity gas non-household taxes levies eur kwh nrg_pc_204 nrg_pc_202 nrg_pc_205",
+        "Compare European household and non-household electricity and household gas retail price components";
+    AirTransport(air_transport, PLACES => records::AIR_TRANSPORT) => "air_transport", "AIR PASSENGER VOLUME", "AIR PAX",
+        [Aviation], Archive, graphic(64, 18), "eurostat air transport passengers carried aviation scheduled non-scheduled quarterly reporting country avia_paoc",
+        "Quarterly commercial air passengers carried by reporting European country and service type";
+    MethaneNitrous(methane_nitrous, PLACES => records::METHANE_NITROUS) => "methane_nitrous", "METHANE & NITROUS OXIDE", "CH4/N2O",
+        [PlanetaryPulse], Archive, graphic(64, 18), "noaa gml methane nitrous oxide ch4 n2o global marine boundary layer mole fraction ppb greenhouse gas atmosphere",
+        "Global monthly methane and nitrous oxide dry-air mole fractions from marine boundary layer sampling";
+    GenderParity(gender_parity, PLACES => world::GENDER_PARITY) => "gender_parity", "GENDER PARITY ATLAS", "GENDER",
+        [HumanPulse], Archive, graphic(64, 18), "world bank wdi gender parity labor force participation female male schooling enrollment gpi women parliament ipu",
+        "Compare labor-force, schooling and parliamentary gender parity indicators by economy";
 }
 
 /// Stable title ordering shared by All channels and the A-Z tab.

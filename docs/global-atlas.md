@@ -1,6 +1,20 @@
 # The global atlas
 
-Press `/` to search the Library. Open **Planet Records** for planetary benchmarks, ocean heat, glacier mass, snow cover and paleoclimate, **Transition & People** for renewables, circularity, R&D, firm dynamics, health spending and demographics, **World & Society** for country comparisons, **Heat & sea level** for monthly records, **Ocean Sections** for repeat ocean surveys or **Stellar Spectra** for infrared measurements. The five presets cover 104 offline instruments plus Weather. The hourly forecast lives in **Weather**. Your Home layout stays the same.
+Press `/` to search the Library. Open **Planet Records** for planetary benchmarks, ocean heat, glacier mass, snow cover, paleoclimate and atmospheric mole fractions, **Transition & People** for energy prices, renewables, circularity, R&D, firm dynamics, health spending, demographics and gender parity, **World & Society** for country comparisons, **Heat & sea level** for monthly records, **Ocean Sections** for repeat ocean surveys or **Stellar Spectra** for infrared measurements. The six presets cover 108 offline instruments plus Weather. The hourly forecast lives in **Weather**. Your Home layout stays the same.
+
+## Explore the Currents desk
+
+The [Atlas Currents preset](../examples/atlas-currents.toml) places all 4 Atlas Wave 5 ("Currents") R1 open-licence additions on one Command Grid desk. Run it from the repository. Press `X` on any instrument to inspect structured WorldData guardrails (`PERIOD`, `EDITION`, `MEASUREMENT`, `ATLAS`) alongside provider and licence metadata.
+
+```sh
+cargo run --locked --bin cybercenter -- --demo --config examples/atlas-currents.toml
+```
+
+| Desk | What to try |
+| --- | --- |
+| Currents | Compare tax-inclusive and ex-tax household electricity, household gas and non-household electricity prices in Retail Energy Prices (43 European views, default Germany); follow total, scheduled and non-scheduled quarterly passengers in Air Passenger Volume (37 European views, default Germany); inspect global monthly methane and nitrous oxide dry-air mole fractions in Methane & Nitrous Oxide; and compare labor-force participation, school enrollment gender parity and women in national parliaments across 211 economies in Gender Parity Atlas (default Sweden). |
+
+See [source decisions](source-decisions.md#atlas-wave-5--currents) for scope, open-licence verification and measurement guardrails.
 
 ## Explore the two Pulse desks
 
@@ -98,7 +112,7 @@ See [field data and processing](../src/providers/fixtures/observations/README.md
 
 ## Compare economies
 
-Thirty-two instruments use the same globe, map and charts. Together they cover 233 measures across 217 economies. The table counts each economy with at least one published series for the instrument.
+Thirty-three instruments use the same globe, map and charts. Together they cover 238 measures across 217 economies. The table counts each economy with at least one published series for the instrument.
 
 Search for `population_atlas` with `/` and press Enter. Press Enter to engage the instrument. Use `p` to select a country or economy. Click a year on the graph and then select another country on the map. The year stays fixed for that comparison. Press `F` to return to the latest report for the selected measure.
 
@@ -136,6 +150,7 @@ Search for `population_atlas` with `/` and press Enter. Press Enter to engage th
 | Income & banking | Price Levels & PPP | GDP and household price level indices, constant-PPP GDP and GNI per person and GDP deflator inflation | 213 |
 | Health, firms & R&D | Health Spending | Per-capita health expenditure in USD and PPP alongside domestic government, private and out-of-pocket shares | 193 |
 | Health, firms & R&D | Demographic Transition | Young and old-age dependency ratios, female and male survival to age 65 and adolescent fertility | 217 |
+| Health, firms & R&D | Gender Parity Atlas | Female and male labor-force participation, their ratio, school enrollment gender parity and women in national parliaments | 211 |
 
 `A/D` changes the measure. `W/S` steps through 1990–2025. `+/-` changes economy and `T` plays the years. Drag the globe to rotate it. Click a small chart to choose that measure. `V` switches to a world map with neighboring ranks. When there is room, the map lists the number of reporting economies above it and the lowest and highest values below it, each with its economy code. A second press returns to the globe.
 
@@ -143,8 +158,9 @@ Search for `population_atlas` with `/` and press Enter. Press Enter to engage th
 - The large graph covers the selected economy. Growth, inflation and signed balance bars extend from zero. Related charts each use their own scale. On the map the horizontal comparison bars share a zero and one scale for the visible economies.
 - **World** shows the published aggregate for the selected measure and year. If absent, **Median** gives equal weight to each reporting economy. Missing reports have no rank. With no reporting economies and no aggregate, the viewer shows **No reports**.
 - In **Price Levels & PPP**, both price level indices (US = 100) use Median throughout 1990–2025. GNI per person uses Median in 1990 and 2025. GDP per person and the GDP deflator have World values every year. GDP and GNI per person use constant 2021 international dollars.
+- In **Gender Parity Atlas**, female and male labor-force participation and their ratio are modeled ILO estimates. School enrollment uses the UNESCO Gender Parity Index (`GPI = 1` at parity), while women in national parliaments is an IPU legislative seat share rather than executive or local representation.
 - **Fisheries** production series share FAO inputs. Total production includes capture and aquaculture. WDI aquaculture covers harvest for consumption, including aquatic plants and excluding ornamentals.
-- A place appears when it has data for at least one measure. A gap stays blank even if another economy or nearby year has data. The same-year comparison can therefore be empty. See the [104 original WDI definitions](atlas-indicators.md), the [30 additional FAO and UN Tourism measures](../src/providers/fixtures/observations/README.md#production-transport-and-energy), the [84 Atlas Explorer WDI measures](../src/providers/fixtures/observations/world-series.md) and the [5 Atlas Horizons WDI measures](../src/providers/fixtures/observations/horizon-series.md).
+- A place appears when it has data for at least one measure. A gap stays blank even if another economy or nearby year has data. The same-year comparison can therefore be empty. See the [104 original WDI definitions](atlas-indicators.md), the [30 additional FAO and UN Tourism measures](../src/providers/fixtures/observations/README.md#production-transport-and-energy), the [84 Atlas Explorer WDI measures](../src/providers/fixtures/observations/world-series.md), the [5 Atlas Horizons WDI measures](../src/providers/fixtures/observations/horizon-series.md) and the [5 Atlas Wave 5 WDI measures](source-decisions.md#atlas-wave-5--currents).
 
 Read the units with each measure. ILO youth unemployment covers ages 15–24 and uses the youth labor force as its denominator. Gross enrollment can exceed 100% because pupils outside the official age range count. Gross savings covers the whole economy. Energy intensity uses megajoules per 2021 purchasing-power-adjusted dollar of GDP. The greenhouse gas series exclude land use, land-use change and forestry. Annual PM2.5 exposure and the current US AQI in Air Quality use different units and periods.
 
@@ -206,9 +222,9 @@ The **26 December 2026** QA update retains all 10,513 research identifiers from 
 | Atlas section | Entries | Decision |
 | --- | ---: | --- |
 | Water and oceans | 1,588 | Ocean Heat & Salt and Deep Time Oceans join groundwater, bottle profiles, sinking flux, gauges, reefs, buoys and sections. Operational tides stay in the live viewer. |
-| Atmosphere and space | 1,872 | Common Era Climate and Snow Cover join hourly weather, stations, upper air, Pacific Bands and climate records. |
+| Atmosphere and space | 1,872 | Common Era Climate, Snow Cover and global Methane & Nitrous Oxide join hourly weather, stations, upper air, Pacific Bands and climate records. |
 | Earth and biosphere | 1,999 | Global Glacier Mass complements individual Glacier Balance histories. Farm Inputs, Material Cycles and Resource Rents keep flows distinct from economic value. |
-| Society and economics | 1,857 | Country charts use the same controls across 233 measures including Price Levels & PPP, Health Spending and Demographic Transition. Consumer Prices, Housing Space, Green Economy, Municipal Waste, R&D Intensity, US Business Dynamics and commodity benchmarks retain their own periods, denominators and units. |
+| Society and economics | 1,857 | Country charts use the same controls across 238 measures including Price Levels & PPP, Health Spending, Demographic Transition and Gender Parity Atlas. Consumer Prices, Housing Space, Green Economy, Municipal Waste, R&D Intensity, US Business Dynamics, Retail Energy Prices, Air Passenger Volume and commodity benchmarks retain their own periods, denominators and units. |
 | Civic places and mobility | 1,540 | Cultural Work joins rail volumes, travel and freight modes, NUTS 2 Guest Nights and Daylight. |
 | Specialist science | 1,644 | Daylight uses published sunrise definitions. Spitzer spectra and CALSPEC stars retain their own wavelength coverage and uncertainty fields. |
 | Supplemental sources | 13 | Atomic Lines and Merger Waves use separate views of the same measured-series engine. Digital Access expands the internet and telephone indicators in Basic Services. |
